@@ -1,10 +1,19 @@
 package defpackage;
-public final class osb {
-    public final String a;
-    public final dp6 b;
 
-    public osb(String str, dp6 dp6Var) {
-        this.a = str;
-        this.b = dp6Var;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+public final class osb {
+    public final File a;
+    public long b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public TLRPC.InputFile f;
+    public TLRPC.InputEncryptedFile g;
+    public byte[] h;
+    public byte[] i;
+
+    public osb(File file) {
+        this.a = file;
     }
 }

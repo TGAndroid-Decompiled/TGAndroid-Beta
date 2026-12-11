@@ -23,25 +23,25 @@ public final class nx0 implements RequestDelegate {
         int i = this.b;
         switch (b) {
             case 0:
-                bm.f3(new ox0(i, (byte) 0));
+                am.f3(new ox0(i, (byte) 0));
                 return;
             case 1:
-                String str = LaunchActivity.C1;
-                bm.f3(new u66(tLObject, i, (byte) 1));
+                String str = LaunchActivity.D1;
+                am.f3(new p66(tLObject, i, (byte) 0));
                 return;
             case 2:
-                String str2 = LaunchActivity.C1;
-                bm.f3(new u66(tLObject, i, (byte) 0));
+                String str2 = LaunchActivity.D1;
+                am.f3(new p66(tLObject, i, (byte) 1));
                 return;
             case 3:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    qt7.a(i, (TL_feed.FeedSettings) tLObject);
+                    et7.a(i, (TL_feed.FeedSettings) tLObject);
                     return;
                 }
                 return;
             case 4:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    qt7.a(i, (TL_feed.FeedSettings) tLObject);
+                    et7.a(i, (TL_feed.FeedSettings) tLObject);
                     return;
                 }
                 return;
@@ -49,14 +49,14 @@ public final class nx0 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 6:
-                bm.f3(new u66(i, tLObject));
+                am.f3(new p66(i, tLObject));
                 return;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 return;
             case 8:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    xi7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    li7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
                 return;

@@ -3,9 +3,9 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public abstract class ne0 {
-    public static void a(kw1 kw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        jq5 parentLayout;
-        if ((chat != null || user != null) && (parentLayout = kw1Var.getParentLayout()) != null) {
+    public static void a(hw1 hw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
+        iq5 parentLayout;
+        if ((chat != null || user != null) && (parentLayout = hw1Var.getParentLayout()) != null) {
             if (parentLayout.getPulledDialogs() == null) {
                 parentLayout.setPulledDialogs(new ArrayList());
             }
@@ -22,7 +22,7 @@ public abstract class ne0 {
                 }
             }
             ?? obj = new Object();
-            obj.a = kw1.class;
+            obj.a = hw1.class;
             obj.b = i;
             obj.f = j;
             obj.h = i3;
@@ -34,7 +34,7 @@ public abstract class ne0 {
         }
     }
 
-    public static defpackage.o8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.iwb r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, iwb):o8");
+    public static defpackage.o8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.ewb r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, ewb):o8");
     }
 }

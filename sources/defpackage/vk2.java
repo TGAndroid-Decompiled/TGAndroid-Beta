@@ -1,5 +1,5 @@
 package defpackage;
-public final class vk2 implements jva {
+public final class vk2 implements dva {
     public final tk2 a;
     public final xk2 b;
 

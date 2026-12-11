@@ -1,14 +1,14 @@
 package defpackage;
-public final class tc1 extends jm0 {
+public final class tc1 extends km0 {
     public final byte s;
 
-    public tc1(int i, iwb iwbVar) {
-        super(i, iwbVar);
+    public tc1(int i, ewb ewbVar) {
+        super(i, ewbVar);
         this.s = (byte) 2;
     }
 
     @Override
-    public final int C0() {
+    public final int F0() {
         switch (this.s) {
             case 2:
                 if (c()) {
@@ -16,12 +16,12 @@ public final class tc1 extends jm0 {
                 }
                 return 536870912;
             default:
-                return super.C0();
+                return super.F0();
         }
     }
 
     @Override
-    public final int E1() {
+    public final int F1() {
         switch (this.s) {
             case 2:
                 if (c()) {
@@ -29,7 +29,7 @@ public final class tc1 extends jm0 {
                 }
                 return 536870912;
             default:
-                return super.E1();
+                return super.F1();
         }
     }
 
@@ -57,8 +57,8 @@ public final class tc1 extends jm0 {
         }
     }
 
-    public tc1(iwb iwbVar, int i, float f, byte b) {
-        super(iwbVar, i, f);
+    public tc1(ewb ewbVar, int i, float f, byte b) {
+        super(ewbVar, i, f);
         this.s = b;
     }
 }

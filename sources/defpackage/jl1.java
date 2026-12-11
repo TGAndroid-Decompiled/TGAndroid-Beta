@@ -1,46 +1,58 @@
 package defpackage;
-public final class jl1 {
-    public static final char[] a = new char[117];
-    public static final byte[] b = new byte[126];
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i < 33) {
-                bArr[i] = Byte.MAX_VALUE;
-                i++;
-            } else {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
+import java.util.Arrays;
+public class jl1 extends ol1 {
+    public final byte a = 0;
+    public final Object b;
+
+    public jl1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
+    }
+
+    @Override
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return !((ol1) obj).b(c);
         }
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
+    @Override
+    public final ol1 c() {
+        switch (this.a) {
+            case 1:
+                return (ol1) this.b;
+            default:
+                return super.c();
         }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(ol1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((ol1) obj) + ".negate()";
+        }
+    }
+
+    public jl1(ol1 ol1Var) {
+        this.b = ol1Var;
     }
 }

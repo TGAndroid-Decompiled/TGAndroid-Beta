@@ -1,17 +1,12 @@
 package defpackage;
-public final class pr5 extends h55 {
-    @Override
-    public final ib4[] f() {
-        return nsd.c;
-    }
+public final class pr5 {
+    public static final qr8 c = new qr8("|S||P|");
+    public static final qr8 d = new qr8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final p06 a;
+    public final String b;
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public pr5(defpackage.sl4 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pr5.<init>(sl4):void");
     }
 }

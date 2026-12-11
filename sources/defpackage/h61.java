@@ -9,7 +9,7 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
-public class h61 extends ic6 {
+public class h61 extends hc6 {
     private final Path M;
     public final RectF N;
     public i61 O;
@@ -27,7 +27,7 @@ public class h61 extends ic6 {
         if (this.P != null && getMeasuredWidth() > 0) {
             SpannableString spannableString = new SpannableString(" btn");
             spannableString.setSpan(this.P, 1, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - bm.M(4.0f), TextUtils.TruncateAt.END));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - am.M(4.0f), TextUtils.TruncateAt.END));
             spannableStringBuilder.append((CharSequence) spannableString);
             setText(spannableStringBuilder);
             this.P = null;
@@ -101,8 +101,8 @@ public class h61 extends ic6 {
         return true;
     }
 
-    public h61(Context context, iwb iwbVar) {
-        super(context, iwbVar);
+    public h61(Context context, ewb ewbVar) {
+        super(context, ewbVar);
         this.M = new Path();
         this.N = new RectF();
     }

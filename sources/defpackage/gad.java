@@ -1,27 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class gad implements sr4 {
-    public final Context a;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class gad {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    public gad(Context context) {
-        this.a = context;
+    public gad(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.b(new ih1(this.a, (byte) 29));
+    public static defpackage.gad a(java.lang.String r38, defpackage.cyb r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gad.a(java.lang.String, cyb, float):gad");
     }
 }

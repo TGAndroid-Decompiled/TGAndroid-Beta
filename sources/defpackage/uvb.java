@@ -1,45 +1,36 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
-public final class uvb {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class uvb extends Drawable {
+    public final int a;
+    public final int b;
 
-    public uvb(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    public uvb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public uvb(ArrayList arrayList, yo1 yo1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = yo1Var;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, jwb.z);
     }
 
-    public uvb(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

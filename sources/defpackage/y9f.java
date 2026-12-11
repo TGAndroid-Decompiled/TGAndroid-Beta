@@ -1,17 +1,7 @@
 package defpackage;
-public final class y9f implements sy7 {
-    public static final y9f a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import android.os.Binder;
+import android.os.IInterface;
+public abstract class y9f extends Binder implements fve, IInterface {
+    public static final int a = 0;
 }

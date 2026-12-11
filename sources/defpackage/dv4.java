@@ -1,4 +1,4 @@
 package defpackage;
-public interface dv4 extends uv4 {
-    Object invoke();
+public interface dv4 extends sv4 {
+    Object invoke(Object obj);
 }

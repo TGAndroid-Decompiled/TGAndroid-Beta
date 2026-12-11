@@ -1,38 +1,56 @@
 package defpackage;
-public final class ak0 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final CharSequence c;
-    public final kk0 d;
 
-    public ak0(kk0 kk0Var, int i, CharSequence charSequence, byte b) {
-        this.a = b;
-        this.d = kk0Var;
-        this.b = i;
-        this.c = charSequence;
+import java.util.Arrays;
+public final class ak0 {
+    public final int a;
+    public final CharSequence b;
+
+    public ak0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        CharSequence charSequence = this.c;
-        int i = this.b;
-        kk0 kk0Var = this.d;
-        switch (b) {
-            case 0:
-                vk0 vk0Var = kk0Var.m0;
-                j2e j2eVar = vk0Var.c;
-                j2e j2eVar2 = j2eVar;
-                if (j2eVar == null) {
-                    ?? obj = new Object();
-                    vk0Var.c = obj;
-                    j2eVar2 = obj;
+    public final boolean equals(Object obj) {
+        String str;
+        if (obj instanceof ak0) {
+            ak0 ak0Var = (ak0) obj;
+            if (this.a == ak0Var.a) {
+                CharSequence charSequence = ak0Var.b;
+                String str2 = null;
+                CharSequence charSequence2 = this.b;
+                if (charSequence2 != null) {
+                    str = charSequence2.toString();
+                } else {
+                    str = null;
                 }
-                j2eVar2.a(i, charSequence);
-                return;
-            default:
-                kk0Var.U(i, charSequence);
-                return;
+                if (charSequence != null) {
+                    str2 = charSequence.toString();
+                }
+                if (str == null) {
+                    if (str2 == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (str.equals(str2)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        String str;
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            str = charSequence.toString();
+        } else {
+            str = null;
+        }
+        return Arrays.hashCode(new Object[]{valueOf, str});
     }
 }

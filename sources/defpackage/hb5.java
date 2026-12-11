@@ -19,8 +19,8 @@ public abstract class hb5 extends gb5 {
     }
 
     @Override
-    public final void Y0(defpackage.mj2 r22, defpackage.fg9 r23, defpackage.pa6 r24, defpackage.oa6 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hb5.Y0(mj2, fg9, pa6, oa6):void");
+    public final void Y0(defpackage.mj2 r22, defpackage.wf9 r23, defpackage.na6 r24, defpackage.ma6 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hb5.Y0(mj2, wf9, na6, ma6):void");
     }
 
     @Override
@@ -31,7 +31,7 @@ public abstract class hb5 extends gb5 {
                 int i3 = r - 1;
                 for (int i4 = i3; i4 >= 0; i4--) {
                     View q = q(i4);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((uf9) q.getLayoutParams())).bottomMargin <= i) {
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((lf9) q.getLayoutParams())).bottomMargin <= i) {
                         if (q.getHeight() + q.getTop() <= i) {
                         }
                     }
@@ -42,7 +42,7 @@ public abstract class hb5 extends gb5 {
             }
             for (int i5 = 0; i5 < r; i5++) {
                 View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((uf9) q2.getLayoutParams())).bottomMargin <= i) {
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((lf9) q2.getLayoutParams())).bottomMargin <= i) {
                     if (q2.getHeight() + q2.getTop() <= i) {
                     }
                 }
@@ -74,7 +74,7 @@ public abstract class hb5 extends gb5 {
         fb5 fb5Var = (fb5) view.getLayoutParams();
         Rect rect = fb5Var.b;
         int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) fb5Var).topMargin + ((ViewGroup.MarginLayoutParams) fb5Var).bottomMargin;
-        w1(tf9.s(false, this.K[fb5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) fb5Var).width), tf9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) fb5Var).height), view, z);
+        w1(kf9.s(false, this.K[fb5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) fb5Var).width), kf9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) fb5Var).height), view, z);
     }
 
     public abstract boolean z1(int i);

@@ -1,320 +1,350 @@
 package defpackage;
 
-import android.graphics.BlendMode;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RecordingCanvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
 import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-public final class s29 implements t29 {
-    public final float f;
-    public final Paint i;
-    public final RectF j;
-    public final u29 k;
-    public final Paint a = new Paint(1);
-    public final RenderNode b = new RenderNode("render");
-    public final RenderNode c = new RenderNode("effectNotch");
-    public final RenderNode d = new RenderNode("effect");
-    public final RenderNode e = new RenderNode("blur");
-    public final RectF g = new RectF();
-    public final RectF h = new RectF();
+import org.telegram.messenger.Utilities;
+public class s29 extends View {
+    public final e61 E;
+    public int F;
+    public boolean G;
+    public float H;
+    public int I;
+    public boolean J;
+    public RadialGradient K;
+    public float L;
+    public final Paint M;
+    public final Matrix N;
+    public rm0 O;
+    public float P;
+    public float Q;
+    public final PorterDuffColorFilter a;
+    public final PorterDuffColorFilter b;
+    public ysb c;
+    public ysb d;
+    public s29 e;
+    public s29 f;
+    public final Paint h;
+    public final Paint n;
+    private final Path r;
+    public final Drawable s;
+    public final RectF w;
+    public final Paint x;
+    private final Path y;
 
-    public s29(u29 u29Var, float f) {
-        BlendMode blendMode;
-        this.k = u29Var;
+    public s29(Context context) {
+        super(context);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.a = new PorterDuffColorFilter(-1, mode);
+        this.b = new PorterDuffColorFilter(-16777216, mode);
+        this.h = new Paint();
         Paint paint = new Paint();
-        this.i = paint;
-        this.j = new RectF();
-        this.f = f;
-        paint.setColor(-16777216);
-        blendMode = BlendMode.SRC_IN;
-        paint.setBlendMode(blendMode);
+        this.n = paint;
+        Path path = new Path();
+        this.r = path;
+        this.w = new RectF();
+        this.x = new Paint(1);
+        this.y = new Path();
+        this.E = new e61(this);
+        this.F = -1;
+        this.M = new Paint(1);
+        this.N = new Matrix();
+        this.s = j10.e(context, 2131231078);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        path.moveTo(0.0f, -am.O(3.33f));
+        path.lineTo(am.O(3.16f), 0.0f);
+        path.lineTo(0.0f, am.O(3.33f));
+        setColor(null);
+        e("Author", " - Title");
+    }
+
+    public final void a() {
+        boolean z;
+        int i;
+        PorterDuffColorFilter porterDuffColorFilter;
+        if (this.H < 0.8f && am.B(this.I) > 0.72f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i = -16777216;
+        } else {
+            i = -1;
+        }
+        this.F = i;
+        if (z) {
+            porterDuffColorFilter = this.b;
+        } else {
+            porterDuffColorFilter = this.a;
+        }
+        this.s.setColorFilter(porterDuffColorFilter);
+        this.h.setColor(this.F);
+        this.n.setColor(jwb.r1(0.85f, this.F));
+        invalidate();
+    }
+
+    public void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        int M = am.M(13.0f);
+        int i = (int) height;
+        int i2 = M / 2;
+        int i3 = i - i2;
+        int i4 = i + i2;
+        Drawable drawable = this.s;
+        drawable.setBounds(0, i3, M, i4);
+        drawable.draw(canvas);
+        canvas.translate(am.M(16.6f), 0.0f);
+        this.c.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(this.c.j(), 0.0f);
+        this.d.c(0.0f, height, f * 0.85f, this.F, canvas);
+        canvas.translate(this.d.j(), 0.0f);
+        float O = am.O(1.16f);
+        Paint paint = this.n;
+        paint.setStrokeWidth(O);
+        canvas.translate(am.O(4.8f), height);
+        canvas.drawPath(this.r, paint);
+    }
+
+    public float c(float f) {
+        float max = Math.max(0.0f, ((f - am.M(16.0f)) - am.M(16.6f)) - am.M(8.0f));
+        ysb ysbVar = this.c;
+        ysbVar.p = max / 2.0f;
+        this.d.p = Math.max(0.0f, max - ysbVar.j());
+        float j = this.c.j();
+        return this.d.j() + j + am.M(16.6f) + am.M(8.0f);
+    }
+
+    public final void d(int i, boolean z) {
+        s29 s29Var = this.e;
+        if (s29Var != null) {
+            s29Var.d(i, z);
+        }
+        if (this.I == i && this.J == z) {
+            return;
+        }
+        this.I = i;
+        this.J = z;
+        this.K = null;
+        this.x.setColor(i);
+        a();
     }
 
     @Override
-    public final void a(p68 p68Var, Canvas canvas) {
-        Paint paint;
-        float U1;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (Utilities.l(this.Q / am.M(21.0f)) <= 0.0f) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        RectF rectF = this.w;
+        e61 e61Var = this.E;
+        if (action == 0) {
+            e61Var.c(rectF.contains(motionEvent.getX(), motionEvent.getY()));
+        } else if (motionEvent.getAction() == 2 && e61Var.i) {
+            if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                e61Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 3) {
+            e61Var.c(false);
+        } else if (motionEvent.getAction() == 1) {
+            if (e61Var.i) {
+                performClick();
+            }
+            e61Var.c(false);
+        }
+        return e61Var.i;
+    }
+
+    public final void e(String str, String str2) {
+        this.c = new ysb(str, 11.0f, am.o());
+        this.d = new ysb(str2, 11.0f, null);
+        setContentDescription(jh6.M0(2131754794, null) + " " + ((Object) str) + " — " + ((Object) str2));
+    }
+
+    public final void f(float f, float f2) {
+        s29 s29Var = this.e;
+        if (s29Var != null) {
+            s29Var.f(f, f2);
+        }
+        this.Q = f2;
+        setTranslationY(f - am.M(12.0f));
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float c;
+        float width;
         float f;
-        float f2;
-        float f3;
-        float f4;
-        Paint paint2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        Path path5;
-        Path path6;
-        Path path7;
-        Path path8;
-        Path path9;
-        Path path10;
-        Path path11;
-        Path path12;
-        Path path13;
-        Path path14;
-        Path path15;
-        Path path16;
-        Path path17;
-        Path path18;
-        Path path19;
-        Path path20;
-        Path path21;
-        Path path22;
-        Path path23;
-        Path path24;
-        u29 u29Var = this.k;
-        Paint paint3 = u29Var.a;
-        if (!canvas.isHardwareAccelerated()) {
-            return;
-        }
-        RectF rectF = this.g;
-        rectF.set(0.0f, 0.0f, u29Var.getWidth(), u29Var.getHeight());
-        int childCount = u29Var.getChildCount();
-        RectF rectF2 = this.j;
-        if (childCount > 0) {
-            View childAt = u29Var.getChildAt(0);
-            float scaleX = childAt.getScaleX() * childAt.getWidth();
-            float scaleY = childAt.getScaleY() * childAt.getHeight();
-            float x = childAt.getX();
-            float y = childAt.getY();
-            rectF2.set(x, y, scaleX + x, scaleY + y);
-            ou7 ou7Var = u29Var.n;
-            if (ou7Var != null) {
-                rectF2.union(ou7Var.e);
+        if (this.c != null && this.d != null) {
+            float l = Utilities.l(this.Q / am.M(21.0f));
+            float a = this.E.a(0.02f);
+            if (l <= 0.0f) {
+                rm0 rm0Var = this.O;
+                if (rm0Var != null) {
+                    rm0Var.setAlpha(0);
+                    return;
+                }
+                return;
             }
-            rectF2.inset(-bm.M(20.0f), -bm.M(20.0f));
-            rectF2.intersect(rectF);
-            rectF2.top = 0.0f;
-        } else {
-            rectF2.set(rectF);
-        }
-        rectF2.bottom += bm.M(32.0f);
-        int ceil = (int) Math.ceil(rectF2.width());
-        int ceil2 = (int) Math.ceil(rectF2.height());
-        float f5 = rectF2.left;
-        float f6 = rectF2.top;
-        this.b.setPosition(0, 0, ceil, ceil2);
-        this.e.setPosition(0, 0, ceil, ceil2);
-        this.d.setPosition(0, 0, ceil, ceil2);
-        this.c.setPosition(0, 0, ceil, ceil2);
-        float f7 = ceil;
-        float f8 = ceil2;
-        rectF2.set(0.0f, 0.0f, f7, f8);
-        RecordingCanvas beginRecording = this.b.beginRecording();
-        float f9 = -f5;
-        float f10 = -f6;
-        beginRecording.translate(f9, f10);
-        int A1 = (int) ((1.0f - bm.A1(u29Var.e, 0.5f, 1.0f)) * 255.0f);
-        int b = r2f.b(A1, 0, 255);
-        ((u29) p68Var.b).b(beginRecording);
-        this.b.endRecording();
-        float f11 = this.f;
-        float A = bh4.A(f11, 1.0f, 2.0f, k10.x(u29Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
-        RecordingCanvas beginRecording2 = this.e.beginRecording();
-        float f12 = 1.0f / A;
-        beginRecording2.scale(f12, f12, 0.0f, 0.0f);
-        beginRecording2.drawRenderNode(this.b);
-        this.e.endRecording();
-        float f13 = f11 + 2.0f;
-        RecordingCanvas beginRecording3 = this.d.beginRecording();
-        float f14 = 1.0f / f13;
-        beginRecording3.scale(f14, f14, 0.0f, 0.0f);
-        Paint paint4 = this.i;
-        if (b < 255) {
-            beginRecording3.saveLayer(rectF2, null);
-            beginRecording3.drawRenderNode(this.b);
-            beginRecording3.drawRect(rectF2, paint4);
-            beginRecording3.restore();
-        }
-        float M = bm.M(7.0f) * f13;
-        float f15 = u29Var.e;
-        if (f15 < 0.5f) {
-            paint = paint4;
-            U1 = bm.U1(0.0f, M, f15 / 0.5f);
-        } else {
-            paint = paint4;
-            U1 = bm.U1(M, 0.0f, (f15 - 0.5f) / 0.5f);
-        }
-        float f16 = U1;
-        if (u29Var.getChildCount() > 0) {
-            View childAt2 = u29Var.getChildAt(0);
-            float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
-            float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + bm.M(32.0f)) - f6;
-            float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
-            path19 = u29Var.b;
-            path19.rewind();
-            path20 = u29Var.b;
-            f2 = f16;
-            f = f13;
-            float f17 = scaleY2 - (0.70710677f * scaleX3);
-            path20.moveTo(scaleX2 - scaleX3, f17);
-            path21 = u29Var.b;
-            path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
-            path22 = u29Var.b;
-            path22.lineTo(scaleX2 + scaleX3, f17);
-            path23 = u29Var.b;
-            path23.close();
-            path24 = u29Var.b;
-            beginRecording3.drawPath(path24, paint3);
-        } else {
-            f = f13;
-            f2 = f16;
-        }
-        if (b > 0) {
-            if (b != 255) {
-                beginRecording3.saveLayerAlpha(rectF2, b);
+            int width2 = getWidth() - (am.M(12.0f) << 1);
+            s29 s29Var = this.e;
+            if (s29Var == null) {
+                s29Var = this.f;
             }
-            beginRecording3.drawRenderNode(this.b);
-            if (b != 255) {
-                beginRecording3.restore();
-            }
-        }
-        this.d.endRecording();
-        RecordingCanvas beginRecording4 = this.c.beginRecording();
-        beginRecording4.scale(f14, f14, 0.0f, 0.0f);
-        if (u29Var.n != null) {
-            beginRecording4.translate(f9, f10);
-            beginRecording4.translate(0.0f, bm.M(32.0f));
-            ou7 ou7Var2 = u29Var.n;
-            if (ou7Var2.c) {
-                float min = Math.min(ou7Var2.e.width(), u29Var.n.e.height()) / 2.0f;
-                RectF rectF3 = u29Var.n.e;
-                float width = rectF3.bottom - (rectF3.width() / 2.0f);
-                beginRecording4.drawCircle(u29Var.n.e.centerX(), width, min, paint3);
-                path13 = u29Var.b;
-                path13.rewind();
-                path14 = u29Var.b;
-                float f18 = f2 / 2.0f;
-                path14.moveTo(u29Var.n.e.centerX() - f18, width);
-                path15 = u29Var.b;
-                path15.lineTo(u29Var.n.e.centerX(), min + width + f2);
-                path16 = u29Var.b;
-                path16.lineTo(u29Var.n.e.centerX() + f18, width);
-                path17 = u29Var.b;
-                path17.close();
-                path18 = u29Var.b;
-                beginRecording4.drawPath(path18, paint3);
-            } else if (ou7Var2.b) {
-                beginRecording4.drawPath(ou7Var2.d, paint3);
+            if (s29Var != null && s29Var.getVisibility() == 0) {
+                s29 s29Var2 = this.f;
+                if (s29Var2 == null) {
+                    s29Var2 = this;
+                }
+                s29 s29Var3 = this.e;
+                if (s29Var3 == null) {
+                    s29Var3 = this;
+                }
+                float f2 = width2;
+                c = s29Var3.c(f2 / 2.0f) + am.M(16.0f);
+                float c2 = s29Var2.c(Math.max(0.0f, (f2 - c) - am.M(6.0f))) + am.M(16.0f);
+                width = (((getWidth() - c2) - am.M(6.0f)) - c) / 2.0f;
+                if (this.f != null) {
+                    width += c2 + am.M(6.0f);
+                } else {
+                    c = c2;
+                }
             } else {
-                float max = Math.max(ou7Var2.e.width(), u29Var.n.e.height()) / 2.0f;
-                RectF rectF4 = u29Var.n.e;
-                RectF rectF5 = this.h;
-                rectF5.set(rectF4);
-                beginRecording4.drawRoundRect(rectF5, max, max, paint3);
-                path7 = u29Var.b;
-                path7.rewind();
-                path8 = u29Var.b;
-                float f19 = f2 / 2.0f;
-                path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
-                path9 = u29Var.b;
-                path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
-                path10 = u29Var.b;
-                path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
-                path11 = u29Var.b;
-                path11.close();
-                path12 = u29Var.b;
-                beginRecording4.drawPath(path12, paint3);
+                c = c(width2) + am.M(16.0f);
+                width = (getWidth() - c) / 2.0f;
             }
-            f3 = f7;
-            f4 = A;
-            paint2 = paint;
-        } else {
-            f3 = f7;
-            f4 = A;
-            paint2 = paint;
-            beginRecording4.drawRect(0.0f, 0.0f, f3, bm.M(32.0f), paint3);
-            path = u29Var.b;
-            path.rewind();
-            path2 = u29Var.b;
-            path2.moveTo((f3 - f2) / 2.0f, bm.M(32.0f));
-            path3 = u29Var.b;
-            path3.lineTo(f3 / 2.0f, bm.M(32.0f) + f2);
-            path4 = u29Var.b;
-            path4.lineTo((f3 + f2) / 2.0f, bm.M(32.0f));
-            path5 = u29Var.b;
-            path5.close();
-            path6 = u29Var.b;
-            beginRecording4.drawPath(path6, paint3);
-        }
-        this.c.endRecording();
-        canvas.save();
-        canvas.translate(f5, f6 - bm.M(32.0f));
-        ou7 ou7Var3 = u29Var.n;
-        if (ou7Var3 != null) {
-            canvas.clipRect(0.0f, ou7Var3.e.top, f3, f8);
-        }
-        Paint paint5 = this.a;
-        canvas.saveLayer(rectF2, paint5);
-        float f20 = f;
-        canvas.scale(f20, f20);
-        canvas.drawRenderNode(this.c);
-        canvas.drawRenderNode(this.d);
-        canvas.restore();
-        int b2 = r2f.b((A1 * 3) / 4, 0, 255);
-        if (b2 < 255) {
-            canvas.saveLayer(rectF2, null);
-            if (u29Var.f != 0.0f) {
-                canvas.saveLayer(rectF2, paint5);
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(this.e);
-                canvas.restore();
+            RectF rectF = this.w;
+            rectF.set(width, am.M(10.0f), c + width, (am.M(17.0f) * l) + am.M(10.0f));
+            canvas.save();
+            canvas.scale(a, a, rectF.centerX(), getHeight() / 2.0f);
+            if (this.O != null) {
+                float height = rectF.height() / 2.0f;
+                if (this.P != height) {
+                    this.P = height;
+                    this.O.s(height);
+                }
+                this.O.setBounds((int) rectF.left, (int) rectF.top, (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
+                this.O.setAlpha((int) (255.0f * l));
+                this.O.draw(canvas);
             } else {
-                canvas.drawRenderNode(this.b);
+                if (this.J) {
+                    f = 0.1f;
+                } else {
+                    f = 1.0f;
+                }
+                Paint paint = this.x;
+                paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+                int alpha = paint.getAlpha();
+                paint.setAlpha((int) (alpha * l * f));
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+                paint.setAlpha(alpha);
+                if (this.J && this.I != 0) {
+                    RadialGradient radialGradient = this.K;
+                    Paint paint2 = this.M;
+                    if (radialGradient == null || this.L != rectF.width()) {
+                        this.L = rectF.width();
+                        RadialGradient radialGradient2 = new RadialGradient(rectF.width() / 2.0f, am.M(17.0f) / 2.0f, rectF.width() * 0.65f, jwb.r1(0.8f, this.I), this.I, Shader.TileMode.CLAMP);
+                        this.K = radialGradient2;
+                        paint2.setShader(radialGradient2);
+                    }
+                    float f3 = rectF.left;
+                    float f4 = rectF.top;
+                    Matrix matrix = this.N;
+                    matrix.setTranslate(f3, f4);
+                    this.K.setLocalMatrix(matrix);
+                    paint2.setAlpha((int) (255.0f * l));
+                    canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                }
             }
-            canvas.drawRect(rectF2, paint2);
+            this.y.rewind();
+            this.y.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.y);
+            canvas.translate(rectF.left + am.M(8.0f), 0.0f);
+            b(canvas, l);
+            canvas.restore();
             canvas.restore();
         }
-        if (b2 > 0) {
-            if (b2 != 255) {
-                canvas.saveLayerAlpha(rectF2, b2);
-            }
-            if (u29Var.f != 0.0f) {
-                canvas.saveLayer(rectF2, paint5);
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(this.e);
-                canvas.restore();
-            } else {
-                canvas.drawRenderNode(this.b);
-            }
-            if (b2 != 255) {
-                canvas.restore();
-            }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(37.0f), 1073741824));
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        s29 s29Var = this.e;
+        if (s29Var != null) {
+            s29Var.setAlpha(f);
         }
-        canvas.restore();
     }
 
-    @Override
-    public final void b(float f) {
-        RenderNode renderNode = this.d;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
-    }
-
-    @Override
-    public final void c(float f) {
-        Shader.TileMode tileMode;
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        RenderNode renderNode = this.e;
-        if (i == 0) {
-            renderNode.setRenderEffect(null);
-            return;
+    public void setColor(ai7 ai7Var) {
+        boolean z;
+        if (ai7Var != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        float f2 = (f * this.k.d) / this.f;
-        tileMode = Shader.TileMode.DECAL;
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+        this.G = z;
+        s29 s29Var = this.e;
+        if (s29Var != null) {
+            s29Var.setColor(ai7Var);
+        }
+        invalidate();
     }
 
-    @Override
-    public final void d(int i, int i2) {
+    public void setGlassFactory(tm0 tm0Var) {
+        rm0 rm0Var;
+        s29 s29Var = this.e;
+        if (s29Var != null) {
+            s29Var.setGlassFactory(tm0Var);
+        }
+        if (tm0Var != null) {
+            rm0Var = tm0Var.c(this, q09.r, false);
+        } else {
+            rm0Var = null;
+        }
+        this.O = rm0Var;
+        this.P = 0.0f;
+        invalidate();
+    }
+
+    public void setMusicDocument(org.telegram.tgnet.TLRPC.Document r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s29.setMusicDocument(org.telegram.tgnet.TLRPC$Document):void");
+    }
+
+    public void setParentExpanded(float f) {
+        s29 s29Var = this.e;
+        if (s29Var != null) {
+            s29Var.setParentExpanded(f);
+        }
+        if (this.H != f) {
+            this.H = f;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setTrailingView(s29 s29Var) {
+        this.e = s29Var;
+        s29Var.f = this;
+        invalidate();
+        s29Var.invalidate();
     }
 }

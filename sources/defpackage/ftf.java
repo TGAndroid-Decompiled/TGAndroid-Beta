@@ -1,48 +1,10 @@
 package defpackage;
-public final class ftf extends blf {
-    public static final ftf r = new ftf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public ftf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-    }
+import java.util.List;
+public interface ftf extends List {
+    Object b(int i);
 
-    @Override
-    public final Object get(int i) {
-        uff.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
+    ftf zzd();
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
-    }
+    List zzh();
 }

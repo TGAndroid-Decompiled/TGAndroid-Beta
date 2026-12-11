@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.io.Serializable;
-public final class wt0 implements ab4, ysa, ata, vd, elc {
+public final class wt0 implements za4, rsa, tsa, ud, vkc {
     public final ju0 a;
 
     public wt0(ju0 ju0Var) {
@@ -17,17 +17,7 @@ public final class wt0 implements ab4, ysa, ata, vd, elc {
 
     @Override
     public final float f(RecyclerView recyclerView) {
-        return cta.j(recyclerView);
-    }
-
-    @Override
-    public final RecyclerView h(View view) {
-        ju0 ju0Var = this.a;
-        if (ju0Var.a) {
-            return ((iu0) view).c;
-        }
-        ju0Var.L.getClass();
-        return ((v7b) view).a;
+        return vsa.j(recyclerView);
     }
 
     @Override
@@ -36,27 +26,37 @@ public final class wt0 implements ab4, ysa, ata, vd, elc {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.v0((sgc) obj);
+        this.a.w0((ggc) obj);
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final RecyclerView j(View view) {
+        ju0 ju0Var = this.a;
+        if (ju0Var.a) {
+            return ((iu0) view).c;
+        }
+        ju0Var.L.getClass();
+        return ((q7b) view).a;
+    }
+
+    @Override
+    public final void p(ce ceVar, int i) {
         ju0 ju0Var = this.a;
         ju0Var.getClass();
-        ju0Var.presentFragment(new fgc(6, null));
+        ju0Var.presentFragment(new tfc(6, null));
     }
 
     @Override
-    public final void q(RecyclerView recyclerView) {
-        op9.d(recyclerView);
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        this.a.z0();
     }
 
     @Override
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
-        this.a.y0();
+    public final void r(RecyclerView recyclerView) {
+        gp9.d(recyclerView);
     }
 
     @Override
-    public final void D(float f, int i) {
+    public final void I(float f, int i) {
     }
 }

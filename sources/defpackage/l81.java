@@ -6,8 +6,8 @@ public final class l81 {
     public long b;
     public long c;
     public byte d;
-    public wu5 e;
-    public pa7 f;
+    public vu5 e;
+    public ca7 f;
     public int g;
     public int h;
 

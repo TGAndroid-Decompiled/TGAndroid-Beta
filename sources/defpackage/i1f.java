@@ -1,17 +1,34 @@
 package defpackage;
-public final class i1f implements sy7 {
-    public static final i1f a = new Object();
+public final class i1f extends rfe {
+    private static final i1f zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
+        i1f i1fVar = new i1f();
+        zzb = i1fVar;
+        rfe.k(i1f.class, i1fVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new tde(zzb);
+                }
+                return new i1f();
+            }
+            return new ioe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", n4e.h, "zzf"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

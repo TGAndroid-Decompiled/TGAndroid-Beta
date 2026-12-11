@@ -1,33 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tc2 extends AnimatorListenerAdapter {
-    public final vd2 a;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class tc2 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
     public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final zc2 f;
+    public final xc2 c;
+    public final View d;
 
-    public tc2(zc2 zc2Var, vd2 vd2Var, float f, float f2, float f3, float f4) {
-        this.f = zc2Var;
-        this.a = vd2Var;
+    public tc2(xc2 xc2Var, View view, float f, byte b) {
+        this.a = b;
+        this.c = xc2Var;
+        this.d = view;
         this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        vd2 vd2Var = this.a;
-        vd2Var.getTransitionParams().e();
-        vd2Var.getPhotoImage().i0(this.b, this.c, this.d, this.e);
-        xb2 xb2Var = this.f.P;
-        if (xb2Var != null) {
-            xb2Var.h.setAlpha(1.0f);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        float f2 = 0.0f;
+        View view = this.d;
+        xc2 xc2Var = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw1 hw1Var = xc2Var.F;
+                nr0 nr0Var = (nr0) view;
+                float measuredHeight = ((((xc2Var.G.getMeasuredHeight() - hw1Var.R9) - hw1Var.eb) / 2.0f) - (nr0Var.getMeasuredHeight() / 2.0f)) + hw1Var.R9;
+                if (nr0Var.getTop() > measuredHeight) {
+                    f2 = measuredHeight - nr0Var.getTop();
+                }
+                nr0Var.setTranslationY((f2 * floatValue) + ((1.0f - floatValue) * f));
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw1 hw1Var2 = xc2Var.F;
+                mjc mjcVar = (mjc) view;
+                float measuredHeight2 = ((((xc2Var.G.getMeasuredHeight() - hw1Var2.R9) - hw1Var2.eb) / 2.0f) - (mjcVar.getMeasuredHeight() / 2.0f)) + hw1Var2.R9;
+                if (mjcVar.getTop() > measuredHeight2) {
+                    f2 = measuredHeight2 - mjcVar.getTop();
+                }
+                mjcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
+                return;
         }
-        vd2Var.invalidate();
     }
 }

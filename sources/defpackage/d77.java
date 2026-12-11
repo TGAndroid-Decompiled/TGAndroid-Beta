@@ -1,45 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class d77 implements Runnable {
-    public final String a;
-    public final String b;
-    public final xi7 c;
-    public final ml7 d;
-    public final k77 e;
+import org.telegram.ui.ActionBar.e;
+public final class d77 {
+    public final e a;
+    public final i77 b;
 
-    public d77(k77 k77Var, String str, String str2, xi7 xi7Var, ml7 ml7Var) {
-        this.e = k77Var;
-        this.a = str;
-        this.b = str2;
-        this.c = xi7Var;
-        this.d = ml7Var;
+    public d77(i77 i77Var, e eVar) {
+        this.b = i77Var;
+        this.a = eVar;
     }
 
-    @Override
-    public final void run() {
-        k77 k77Var = this.e;
-        if (k77Var.z0 == this) {
-            k77Var.z0 = null;
-            TLRPC.User user = k77Var.x0;
-            if (user == null && !k77Var.w0) {
-                String str = this.b;
-                k77Var.r0 = str;
-                xi7 xi7Var = this.c;
-                TLObject c2 = xi7Var.c2(str);
-                if (c2 instanceof TLRPC.User) {
-                    k77Var.R((TLRPC.User) c2);
-                    return;
-                }
-                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                tL_contacts_resolveUsername.username = k77Var.r0;
-                k77Var.u0 = ConnectionsManager.getInstance(k77Var.f).sendRequest(tL_contacts_resolveUsername, new jv0((Object) this, str, (Object) xi7Var, (Object) this.d, (byte) 9));
-            } else if (k77Var.w0) {
-            } else {
-                k77Var.T(true, user, this.a, "");
+    public final void a(boolean z) {
+        i77 i77Var = this.b;
+        y67 y67Var = i77Var.f;
+        boolean z2 = false;
+        if (i77Var.getNeededLayoutManager() != i77Var.getCurrentLayoutManager() && i77Var.a()) {
+            if (y67Var.N0 > 0) {
+                i77Var.P = true;
+                i77Var.o(false);
+                return;
             }
+            i77Var.b.setLayoutManager(i77Var.getNeededLayoutManager());
+        }
+        if (z && !i77Var.a()) {
+            z = false;
+        }
+        if (!z || y67Var.K() > 0) {
+            z2 = z;
+        }
+        i77Var.o(z2);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        long j;
+        i77 i77Var = this.b;
+        s76 s76Var = i77Var.L;
+        if (i77Var.b.getLayoutManager() != i77Var.d && i77Var.K) {
+            am.r(s76Var);
+            if (this.a.getFragmentBeginToShow()) {
+                j = 0;
+            } else {
+                j = 100;
+            }
+            am.g3(s76Var, j);
         }
     }
 }

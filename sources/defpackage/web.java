@@ -1,3 +1,31 @@
 package defpackage;
-public interface web {
+
+import org.telegram.tgnet.tl.TL_stories;
+public final class web implements Runnable {
+    public final byte a;
+    public final xeb b;
+    public final TL_stories.PeerStories c;
+
+    public web(xeb xebVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = xebVar;
+        this.c = peerStories;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        xeb xebVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    xebVar.l(fi3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                return;
+            default:
+                xebVar.g(fi3.n(peerStories.peer), peerStories);
+                return;
+        }
+    }
 }

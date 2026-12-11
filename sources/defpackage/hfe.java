@@ -1,54 +1,54 @@
 package defpackage;
-public final class hfe extends j1f {
+public final class hfe extends a1f {
     private static final hfe zzj;
-    private static volatile z9f zzk;
+    private static volatile q9f zzk;
     private int zzc;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private float zzi;
+    private long zze;
+    private nee zzf;
+    private afe zzh;
+    private pee zzi;
+    private String zzd = "";
+    private String zzg = "";
 
     static {
-        ?? j1fVar = new j1f();
-        zzj = j1fVar;
-        j1f.g(hfe.class, j1fVar);
+        hfe hfeVar = new hfe();
+        zzj = hfeVar;
+        a1f.g(hfe.class, hfeVar);
     }
 
     @Override
     public final Object d(int i) {
-        z9f z9fVar;
-        switch (hge.a[i - 1]) {
+        q9f q9fVar;
+        switch (age.a[i - 1]) {
             case 1:
-                return new j1f();
+                return new hfe();
             case 2:
-                return new f1f(zzj);
+                return new w0f(zzj);
             case 3:
-                return new oaf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", xge.f, "zze", xge.e, "zzf", xge.d, "zzg", "zzh", "zzi"});
+                return new faf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
                 return zzj;
             case 5:
-                z9f z9fVar2 = zzk;
-                if (z9fVar2 == null) {
+                q9f q9fVar2 = zzk;
+                if (q9fVar2 == null) {
                     synchronized (hfe.class) {
-                        z9f z9fVar3 = zzk;
-                        z9fVar = z9fVar3;
-                        if (z9fVar3 == null) {
+                        q9f q9fVar3 = zzk;
+                        q9fVar = q9fVar3;
+                        if (q9fVar3 == null) {
                             ?? obj = new Object();
                             zzk = obj;
-                            z9fVar = obj;
+                            q9fVar = obj;
                         }
                     }
-                    return z9fVar;
+                    return q9fVar;
                 }
-                return z9fVar2;
+                return q9fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                c9d.b();
+                t8d.b();
                 break;
         }
         return null;

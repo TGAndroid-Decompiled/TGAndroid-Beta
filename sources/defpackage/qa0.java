@@ -1,5 +1,5 @@
 package defpackage;
-public final class qa0 extends c23 {
+public final class qa0 extends a23 {
     public final ra0 a;
     public final String b;
     public final String c;
@@ -14,8 +14,8 @@ public final class qa0 extends c23 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof c23) {
-                qa0 qa0Var = (qa0) ((c23) obj);
+            if (obj instanceof a23) {
+                qa0 qa0Var = (qa0) ((a23) obj);
                 if (this.a.equals(qa0Var.a) && this.b.equals(qa0Var.b) && this.c.equals(qa0Var.c) && this.d == qa0Var.d) {
                     return true;
                 }
@@ -39,6 +39,6 @@ public final class qa0 extends c23 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return j07.p(sb, this.d, "}");
+        return xz6.p(sb, this.d, "}");
     }
 }

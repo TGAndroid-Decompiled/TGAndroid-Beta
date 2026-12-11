@@ -17,9 +17,9 @@ public final class ds implements IntSupplier {
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((fs) obj).w3.f() << 1;
+                return ((fs) obj).v3.f() << 1;
             case 1:
-                return ((fs) obj).y3.f() << 1;
+                return ((fs) obj).x3.f() << 1;
             case 2:
                 if (!ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
                     return 20;
@@ -41,7 +41,7 @@ public final class ds implements IntSupplier {
                 }
                 return 30;
             default:
-                return vo2.f(((dz9) obj).U, -1290001879, 1375731712);
+                return vo2.f(((uy9) obj).U, -1290001879, 1375731712);
         }
     }
 }

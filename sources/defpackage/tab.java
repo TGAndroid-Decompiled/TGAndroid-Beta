@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class tab {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final cu5 d;
-    public final cu5 e;
+import android.animation.ValueAnimator;
+public final class tab implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final wab b;
 
-    public tab(int i, long j, Uri uri, mh9 mh9Var, mh9 mh9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = cu5.q(mh9Var);
-        this.e = cu5.q(mh9Var2);
+    public tab(wab wabVar, byte b) {
+        this.a = b;
+        this.b = wabVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        wab wabVar = this.b;
+        switch (b) {
+            case 0:
+                wabVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wabVar.invalidate();
+                return;
+            case 1:
+                wabVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                wabVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wabVar.invalidate();
+                return;
         }
-        if (!(obj instanceof tab)) {
-            return false;
-        }
-        tab tabVar = (tab) obj;
-        if (this.a == tabVar.a && this.b == tabVar.b && Objects.equals(this.c, tabVar.c) && Objects.equals(this.d, tabVar.d) && Objects.equals(this.e, tabVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

@@ -1,21 +1,20 @@
 package defpackage;
-public abstract class qbf {
-    public static final Object a(g2a g2aVar, g2a g2aVar2, tv4 tv4Var) {
-        Object yr2Var;
-        Object C;
-        try {
-            hgc.a(2, tv4Var);
-            yr2Var = tv4Var.invoke(g2aVar2, g2aVar);
-        } catch (Throwable th) {
-            yr2Var = new yr2(th, false);
-        }
-        c03 c03Var = c03.a;
-        if (yr2Var != c03Var && (C = g2aVar.C(yr2Var)) != jod.b) {
-            if (!(C instanceof yr2)) {
-                return jod.a(C);
-            }
-            throw ((yr2) C).a;
-        }
-        return c03Var;
+public final class qbf implements fy7 {
+    public static final qbf a = new Object();
+    public static final be4 b = new be4("isForegroundConfidenceMaskEnabled", j10.n(gwb.p(wvd.class, new rtd(1))));
+    public static final be4 c = new be4("isForegroundBitmapEnabled", j10.n(gwb.p(wvd.class, new rtd(2))));
+    public static final be4 d = new be4("isMultipleSubjectsEnabled", j10.n(gwb.p(wvd.class, new rtd(3))));
+    public static final be4 e = new be4("isSubjectConfidenceMaskEnabled", j10.n(gwb.p(wvd.class, new rtd(4))));
+    public static final be4 f = new be4("isSubjectBitmapEnabled", j10.n(gwb.p(wvd.class, new rtd(5))));
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        bqf bqfVar = (bqf) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, bqfVar.a);
+        gy7Var.a(c, bqfVar.b);
+        gy7Var.a(d, bqfVar.c);
+        gy7Var.a(e, bqfVar.d);
+        gy7Var.a(f, bqfVar.e);
     }
 }

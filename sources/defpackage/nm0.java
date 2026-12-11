@@ -1,92 +1,75 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
-public final class nm0 extends s2e {
-    public NinePatchDrawable d;
-    public long e;
-    public final qm0 g;
-    public final enb a = new Object();
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+public final class nm0 extends l2e {
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final rm0 c;
 
-    public nm0(qm0 qm0Var) {
-        this.g = qm0Var;
+    public nm0(rm0 rm0Var) {
+        this.c = rm0Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(0);
     }
 
     @Override
     public final void b(Canvas canvas, q45 q45Var) {
-        int i;
-        q45 w = qm0.w(q45Var);
-        qm0 qm0Var = this.g;
-        if (Color.alpha(qm0Var.y) != 255 && (w instanceof s45)) {
-            i = ((s45) w).b;
-        } else {
-            i = 0;
-        }
-        c(canvas, vo2.k(qm0Var.y, i));
-    }
-
-    public final void c(Canvas canvas, int i) {
-        long j;
-        int i2;
-        qm0 qm0Var = this.g;
-        pm0 pm0Var = qm0Var.T;
-        if (Color.alpha(i) == 0 && Color.alpha(qm0Var.x) == 0) {
-            return;
-        }
-        if (pm0Var.e()) {
-            float f = qm0Var.c / 255.0f;
-            int r1 = nwb.r1(f, i);
-            Paint paint = this.b;
-            paint.setColor(r1);
-            int r12 = nwb.r1(f * qm0Var.Z, qm0Var.x);
-            if (Color.alpha(r12) != 0) {
-                paint.setShadowLayer(qm0Var.W, qm0Var.X, qm0Var.Y, r12);
-            } else {
-                paint.clearShadowLayer();
+        boolean z;
+        rm0 rm0Var = this.c;
+        qm0 qm0Var = rm0Var.T;
+        int i = rm0Var.c;
+        if (i != 0) {
+            int r1 = jwb.r1(i / 255.0f, rm0Var.y);
+            if (Color.alpha(rm0Var.x) > 0 && i == 255) {
+                float f = rm0Var.Z;
+                if (f > 0.0f) {
+                    float f2 = rm0Var.W;
+                    float f3 = rm0Var.X;
+                    float f4 = rm0Var.Y;
+                    int r12 = jwb.r1(f, rm0Var.x);
+                    Paint paint = this.b;
+                    paint.setShadowLayer(f2, f3, f4, r12);
+                    qm0Var.d(canvas, paint, rm0Var.V);
+                }
             }
-            canvas.drawPath(pm0Var.k, paint);
-            return;
-        }
-        enb enbVar = this.a;
-        enbVar.a = 0L;
-        enbVar.b = false;
-        enbVar.a(i);
-        enbVar.a(qm0Var.x);
-        for (float f2 : pm0Var.b) {
-            enbVar.c(f2);
-        }
-        enbVar.c(qm0Var.W);
-        enbVar.c(qm0Var.X);
-        enbVar.c(qm0Var.Y);
-        if (enbVar.b) {
-            j = -1;
-        } else {
-            j = enbVar.a;
-        }
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            if (Color.alpha(i) == 255) {
-                i2 = i;
+            Rect rect = qm0Var.m;
+            float f5 = rect.left;
+            float f6 = rm0Var.d;
+            float f7 = f5 + f6;
+            float f8 = rect.top;
+            float f9 = rm0Var.e;
+            float f10 = f8 + f9;
+            float f11 = rect.right;
+            float f12 = f11 + f6;
+            float f13 = rect.bottom;
+            float f14 = f13 + f9;
+            if (i != 255) {
+                z = true;
             } else {
-                i2 = 1;
+                z = false;
             }
-            NinePatchDrawable b = a4f.b(this.f, i, pm0Var.b, qm0Var.W, qm0Var.x, qm0Var.X, qm0Var.Y, i2);
-            this.d = b;
-            b.getPadding(rect);
+            boolean z2 = z;
+            if (z2) {
+                canvas.saveLayerAlpha(f5, f8, f11, f13, i);
+            }
+            canvas.save();
+            canvas.clipPath(qm0Var.k);
+            canvas.translate(rect.left, rect.top);
+            canvas.translate(-f7, -f10);
+            q45Var.P(f7, f10, f12, f14, canvas);
+            canvas.restore();
+            if (Color.alpha(r1) > 0) {
+                Paint paint2 = this.a;
+                paint2.setColor(r1);
+                qm0Var.c(canvas, paint2);
+            }
+            if (z2) {
+                canvas.restore();
+            }
         }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = pm0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(qm0Var.c);
-        ninePatchDrawable2.draw(canvas);
     }
 }

@@ -1,36 +1,33 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class pfa {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public gnc k;
-    public lu6 l;
-    public TLRPC.BotInlineResult m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public TLRPC.VideoSize v;
-    public long w;
-    public boolean x;
-    public hu6 y;
-    public long z;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class pfa extends FrameLayout {
+    public final sfa a;
+
+    public pfa(sfa sfaVar, Context context) {
+        super(context);
+        this.a = sfaVar;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        sfa sfaVar = this.a;
+        View contentView = sfaVar.getContentView();
+        contentView.getLocationInWindow(r3);
+        int[] iArr = {iArr[0] + sfaVar.F, iArr[1] + sfaVar.G};
+        int[] iArr2 = new int[2];
+        getLocationInWindow(iArr2);
+        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+            motionEvent.offsetLocation(iArr2[0] - iArr[0], (am.m + iArr2[1]) - iArr[1]);
+            return contentView.dispatchTouchEvent(motionEvent);
+        }
+        if (!sfaVar.B && !sfaVar.E) {
+            sfaVar.E = true;
+            sfaVar.l(new zxa[0]);
+        }
+        return true;
+    }
 }

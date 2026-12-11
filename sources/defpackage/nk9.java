@@ -1,53 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class nk9 extends rgc {
-    public static final int b = 0;
+public final class nk9 extends c8 {
+    public final int b0;
+    public long c0;
+    public lk9 d0;
 
-    static {
-        rgc.h(new rgc());
+    public nk9(int i, ewb ewbVar, Context context) {
+        super(0, ewbVar, context, false, false);
+        this.b0 = i;
+        setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+        c(jwb.E8, jwb.F8);
+        setIconColor(-1);
+        this.c.setTranslationX(am.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new hd(this, (byte) 15));
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        ok9 ok9Var = (ok9) view;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) sgcVar.H;
-        int i = sgcVar.A;
-        String str = (String) sgcVar.m;
-        boolean z2 = sgcVar.e;
-        ok9Var.getClass();
-        ShapeDrawable K = nwb.K(bm.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
-        SpannableStringBuilder spannableStringBuilder = stargiftattributebackdrop.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = bm.x1(spannableStringBuilder, str, ok9Var.P);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = am.M(250.0f);
         }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new pgc(bm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        ok9Var.k(spannableStringBuilder, 0, K);
-        ok9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        c8 c8Var = new c8(0, iwbVar, context, false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.c(nwb.E8, nwb.F8);
-        c8Var.h(-1, PorterDuff.Mode.MULTIPLY);
-        c8Var.c.setTranslationX(bm.M(2.0f));
-        c8Var.a(2);
-        c8Var.setBackground(null);
-        return c8Var;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

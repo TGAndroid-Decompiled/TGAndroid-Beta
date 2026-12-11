@@ -9,13 +9,4 @@ public abstract class aye {
         }
         return null;
     }
-
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
-        }
-        parcel.writeInt(0);
-    }
 }

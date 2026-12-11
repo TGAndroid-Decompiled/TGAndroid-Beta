@@ -1,30 +1,21 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class pdd extends Binder implements IInterface {
-    public pdd(String str) {
-        attachInterface(this, str);
-    }
-
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
+import android.util.Log;
+public final class pdd {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
             }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
+            sb.append("] ");
         }
-        return a(i, parcel, parcel2, i2);
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

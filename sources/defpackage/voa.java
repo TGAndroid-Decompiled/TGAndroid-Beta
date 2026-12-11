@@ -1,46 +1,28 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class voa extends yf9 {
-    public final loa a;
-    public final moa b;
-    public final kra c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class voa extends FragmentContextView {
+    public final era X0;
 
-    public voa(kra kraVar, loa loaVar, moa moaVar) {
-        this.c = kraVar;
-        this.a = loaVar;
-        this.b = moaVar;
+    public voa(era eraVar, Context context, e eVar, era eraVar2, ewb ewbVar) {
+        super(context, eVar, eraVar2, false, ewbVar);
+        this.X0 = eraVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
+    public final void setVisibility(int i) {
         boolean z;
-        if (i != 0) {
+        era eraVar = this.X0;
+        dm3 dm3Var = eraVar.S0;
+        FrameLayout frameLayout = eraVar.T0;
+        if (i == 0) {
             z = true;
         } else {
             z = false;
         }
-        this.c.e1 = z;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        kra kraVar = this.c;
-        zqa[] zqaVarArr = kraVar.w1;
-        moa moaVar = this.b;
-        loa loaVar = this.a;
-        kraVar.A(loaVar, (hf9) recyclerView, moaVar);
-        if (i2 != 0 && ((i4 = kraVar.n0[0].F) == 0 || i4 == 5)) {
-            zqaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = loaVar.F) == 0 || kra.m0(i3))) {
-            kra.q1(loaVar, zqaVarArr, true);
-        }
-        loaVar.h.Q0(true);
-        if (loaVar.G != null) {
-            loaVar.invalidate();
-        }
+        dm3Var.j(frameLayout, z, true);
     }
 }

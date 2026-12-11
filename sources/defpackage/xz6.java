@@ -1,220 +1,297 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class xz6 extends c4 {
-    public static final Parcelable.Creator<xz6> CREATOR = new eud((byte) 15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
-
-    public xz6(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str != null) {
-            try {
-                this.r = new JSONObject(this.n);
-                return;
-            } catch (JSONException unused) {
-                this.r = null;
-                this.n = null;
-                return;
-            }
-        }
-        this.r = null;
+import android.content.SharedPreferences;
+import android.media.MediaMetadataRetriever;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
+public abstract class xz6 {
+    public static int A(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.max(i, i2), i3));
     }
 
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
-        } else {
-            z = false;
-        }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
-        }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
-        }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
-            }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
+    public static float B(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) * f3);
+    }
+
+    public static String C(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        return "FAILED";
                     }
+                    throw null;
                 }
+                return "PENDING";
             }
-            z3 = true;
-            break;
-        } else {
-            jArr = null;
+            return "CANCELLED";
         }
-        if (z3) {
-            this.h = jArr;
-            z = true;
+        return "PAID";
+    }
+
+    public static int D(String str) {
+        if (str != null) {
+            if (str.equals("GET")) {
+                return 1;
+            }
+            if (str.equals("PUT")) {
+                return 2;
+            }
+            if (str.equals("POST")) {
+                return 3;
+            }
+            if (str.equals("DELETE")) {
+                return 4;
+            }
+            if (str.equals("HEAD")) {
+                return 5;
+            }
+            if (str.equals("OPTIONS")) {
+                return 6;
+            }
+            if (str.equals("TRACE")) {
+                return 7;
+            }
+            if (str.equals("CONNECT")) {
+                return 8;
+            }
+            if (str.equals("PATCH")) {
+                return 9;
+            }
+            if (str.equals("PROPFIND")) {
+                return 10;
+            }
+            if (str.equals("PROPPATCH")) {
+                return 11;
+            }
+            if (str.equals("MKCOL")) {
+                return 12;
+            }
+            if (str.equals("MOVE")) {
+                return 13;
+            }
+            if (str.equals("COPY")) {
+                return 14;
+            }
+            if (str.equals("LOCK")) {
+                return 15;
+            }
+            if (str.equals("UNLOCK")) {
+                return 16;
+            }
+            ih6.i("No enum constant fi.iki.elonen.NanoHTTPD.Method.".concat(str));
+            return 0;
         }
-        if (jSONObject.has("customData")) {
-            this.r = jSONObject.getJSONObject("customData");
+        t8d.i("Name is null");
+        return 0;
+    }
+
+    public static int a(int i, int i2, int i3, int i4) {
+        return i | i2 | i3 | 128 | i4;
+    }
+
+    public static String b(int i) {
+        switch (i) {
+            case 1:
+                return "Switching Protocols";
+            case 2:
+                return "OK";
+            case 3:
+                return "Created";
+            case 4:
+                return "Accepted";
+            case 5:
+                return "No Content";
+            case 6:
+                return "Partial Content";
+            case 7:
+                return "Multi-Status";
+            case 8:
+                return "Moved Permanently";
+            case 9:
+                return "Found";
+            case 10:
+                return "See Other";
+            case 11:
+                return "Not Modified";
+            case 12:
+                return "Temporary Redirect";
+            case 13:
+                return "Bad Request";
+            case 14:
+                return "Unauthorized";
+            case 15:
+                return "Forbidden";
+            case 16:
+                return "Not Found";
+            case 17:
+                return "Method Not Allowed";
+            case 18:
+                return "Not Acceptable";
+            case 19:
+                return "Request Timeout";
+            case 20:
+                return "Conflict";
+            case 21:
+                return "Gone";
+            case 22:
+                return "Length Required";
+            case 23:
+                return "Precondition Failed";
+            case 24:
+                return "Payload Too Large";
+            case 25:
+                return "Unsupported Media Type";
+            case 26:
+                return "Requested Range Not Satisfiable";
+            case 27:
+                return "Expectation Failed";
+            case 28:
+                return "Too Many Requests";
+            case 29:
+                return "Internal Server Error";
+            case 30:
+                return "Not Implemented";
+            case 31:
+                return "Service Unavailable";
+            case 32:
+                return "HTTP Version Not Supported";
+            default:
+                throw null;
+        }
+    }
+
+    public static boolean c(int i, boolean z) {
+        int i2 = i & 7;
+        if (i2 != 4) {
+            if (!z || i2 != 3) {
+                return false;
+            }
             return true;
         }
-        return z;
+        return true;
     }
 
-    public final JSONObject c() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
-            }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
-                }
-                jSONObject.put("activeTrackIds", jSONArray);
-            }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
+    public static float d(float f, float f2, float f3, float f4) {
+        return ((f * f2) / f3) + f4;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xz6)) {
-            return false;
-        }
-        xz6 xz6Var = (xz6) obj;
-        JSONObject jSONObject = this.r;
-        if (jSONObject != null) {
-            z = false;
+    public static int e(float f, int i, int i2) {
+        return Math.max(i2, am.M(f) + i);
+    }
+
+    public static int f(int i, int i2, int i3, int i4) {
+        return xm2.h(i) + i2 + i3 + i4;
+    }
+
+    public static int g(String str, String str2, SharedPreferences sharedPreferences, int i) {
+        return sharedPreferences.getInt(str + str2, i);
+    }
+
+    public static ie9 h(View view, View view2, int i, int i2) {
+        view.setLayoutParams(new lf9(i, i2));
+        return new zf9(view2);
+    }
+
+    public static SharedPreferences.Editor i(SharedPreferences.Editor editor, String str, String str2, String str3, String str4) {
+        return editor.remove(str).remove(str2).remove(str3).remove(str4);
+    }
+
+    public static Bundle j(int i, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(str, i);
+        return bundle;
+    }
+
+    public static Bundle k(long j, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putLong(str, j);
+        return bundle;
+    }
+
+    public static ClassCastException l(Iterator it) {
+        it.next().getClass();
+        return new ClassCastException();
+    }
+
+    public static String m(long j, char c, StringBuilder sb) {
+        sb.append(jh6.E(j, c));
+        return sb.toString();
+    }
+
+    public static String n(long j, String str) {
+        return str + j;
+    }
+
+    public static String o(String str, String str2, String str3, StringBuilder sb) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
+        return sb.toString();
+    }
+
+    public static String p(StringBuilder sb, long j, String str) {
+        sb.append(j);
+        sb.append(str);
+        return sb.toString();
+    }
+
+    public static void q(int i, String str, ArrayList arrayList) {
+        arrayList.add(new wj9(i, str));
+    }
+
+    public static void r(MediaMetadataRetriever mediaMetadataRetriever) {
+        if (mediaMetadataRetriever instanceof AutoCloseable) {
+            mediaMetadataRetriever.close();
+        } else if (!(mediaMetadataRetriever instanceof ExecutorService)) {
+            if (zr8.A(mediaMetadataRetriever)) {
+                mediaMetadataRetriever.release();
+            } else {
+                dc8.i();
+            }
         } else {
-            z = true;
+            throw null;
         }
-        JSONObject jSONObject2 = xz6Var.r;
-        if (jSONObject2 != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (z != z2) {
-            return false;
-        }
-        if ((jSONObject == null || jSONObject2 == null || q26.a(jSONObject, jSONObject2)) && bf1.d(this.a, xz6Var.a) && this.b == xz6Var.b && this.c == xz6Var.c && (((Double.isNaN(this.d) && Double.isNaN(xz6Var.d)) || this.d == xz6Var.d) && this.e == xz6Var.e && this.f == xz6Var.f && Arrays.equals(this.h, xz6Var.h))) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
+    public static void s(String str, String str2, int i, Object[] objArr, SpannableStringBuilder spannableStringBuilder) {
+        spannableStringBuilder.append((CharSequence) am.V2(jh6.a0(str, str2, i, objArr)));
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.r;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
-        }
-        this.n = jSONObject;
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        r7f.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        r7f.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        r7f.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        r7f.j(parcel, 8, this.h);
-        r7f.l(parcel, 9, this.n);
-        r7f.s(parcel, r);
+    public static void t(StringBuilder sb, char c, char c2, int i) {
+        sb.append(c);
+        sb.append(c2);
+        sb.append(jh6.M0(i, null));
     }
 
-    public xz6(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
+    public static void u(StringBuilder sb, String str, String str2, String str3, String str4) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+    }
+
+    public static boolean v(String str, long j, SharedPreferences sharedPreferences, boolean z) {
+        return sharedPreferences.getBoolean(str + j, z);
+    }
+
+    public static float w(float f, float f2, float f3, float f4) {
+        return Math.max(f4, Math.min(f3, f / f2));
+    }
+
+    public static int x(float f, int i, int i2) {
+        return (i - am.M(f)) - i2;
+    }
+
+    public static int y(int i, int i2, int i3, int i4) {
+        return ((i * i2) / i3) + i4;
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return Math.min(f4, (f / f2) + f3);
     }
 }

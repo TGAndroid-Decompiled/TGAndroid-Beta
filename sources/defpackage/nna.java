@@ -1,29 +1,32 @@
 package defpackage;
 public final class nna implements Runnable {
     public final byte a;
-    public final eqa b;
-    public final int c;
+    public final era b;
+    public final boolean c;
 
-    public nna(eqa eqaVar, int i, byte b) {
+    public nna(era eraVar, boolean z, byte b) {
         this.a = b;
-        this.b = eqaVar;
-        this.c = i;
+        this.b = eraVar;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        eqa eqaVar = this.b;
+        boolean z = this.c;
+        era eraVar = this.b;
         switch (b) {
             case 0:
-                eqaVar.h.scrollBy(0, i);
-                return;
-            case 1:
-                eqaVar.h.scrollBy(0, i);
+                if (!z) {
+                    eraVar.p0.setVisibility(8);
+                    return;
+                }
                 return;
             default:
-                eqaVar.h.scrollBy(0, i);
+                if (!z) {
+                    eraVar.t0.setVisibility(8);
+                    return;
+                }
                 return;
         }
     }

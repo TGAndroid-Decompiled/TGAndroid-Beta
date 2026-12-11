@@ -1,28 +1,38 @@
 package defpackage;
-
-import org.telegram.ui.Wallet.c;
-public final class cg7 implements glc {
+public final class cg7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final li7 b;
+    public final long c;
+    public final Runnable d;
 
-    public cg7(c2d c2dVar, glc glcVar, c cVar, x85 x85Var) {
-        this.a = (byte) 17;
-        this.b = c2dVar;
-        this.c = glcVar;
-        this.d = x85Var;
+    public cg7(li7 li7Var, long j, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = li7Var;
+        this.c = j;
+        this.d = runnable;
     }
 
     @Override
-    public final void a(java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cg7.a(java.lang.Object):void");
-    }
-
-    public cg7(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.d;
+        long j = this.c;
+        li7 li7Var = this.b;
+        switch (b) {
+            case 0:
+                li7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            default:
+                li7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

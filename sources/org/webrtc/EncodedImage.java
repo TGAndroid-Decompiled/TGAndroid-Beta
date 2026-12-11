@@ -31,7 +31,7 @@ public class EncodedImage implements RefCounted {
                     return frameType;
                 }
             }
-            jh6.j(op9.k(i, "Unknown native frame type: "));
+            ih6.i(gp9.k(i, "Unknown native frame type: "));
             return null;
         }
 

@@ -1,40 +1,53 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class mze {
-    public static void a(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 1.073741824E9d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & 255));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class mze extends c4 {
+    public static final Parcelable.Creator<mze> CREATOR = new fce((byte) 4);
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public mze(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static void b(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 65536.0d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & 255));
+    public final boolean equals(Object obj) {
+        String str;
+        String str2;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && mze.class == obj.getClass()) {
+            mze mzeVar = (mze) obj;
+            if (this.b == mzeVar.b && this.c == mzeVar.c && ((str2 = this.a) == (str = mzeVar.a) || (str2 != null && str2.equals(str)))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static void c(ByteBuffer byteBuffer, double d) {
-        short s = (short) (d * 256.0d);
-        byteBuffer.put((byte) ((65280 & s) >> 8));
-        byteBuffer.put((byte) (s & 255));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
     }
 
-    public static void d(int i, ByteBuffer byteBuffer) {
-        f((65535 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & 255));
+    public final String toString() {
+        Locale locale = Locale.US;
+        return j10.k(ku2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
     }
 
-    public static void e(int i, ByteBuffer byteBuffer) {
-        d((16777215 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & 255));
-    }
-
-    public static void f(int i, ByteBuffer byteBuffer) {
-        byteBuffer.put((byte) (i & 255));
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        i7f.s(parcel, r);
     }
 }

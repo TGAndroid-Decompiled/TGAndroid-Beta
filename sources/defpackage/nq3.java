@@ -1,22 +1,32 @@
 package defpackage;
 
+import android.graphics.Color;
 import android.os.SystemClock;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.text.style.UpdateAppearance;
 public final class nq3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    public final float a(long j) {
-        long j2 = this.a;
-        if (j2 == 0) {
-            return 0.5f;
-        }
-        return (rq3.b(Math.max(0.0f, Math.min(1.0f, ((float) (j - j2)) / 300.0f))) * 0.5f) + 0.5f;
+    public nq3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int f = vo2.f(qq3.b(Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - this.a)) / 750.0f))), this.c, this.d);
+        textPaint.setColor(f);
+        long j = this.b;
+        if (j > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(f) * kq1.h(max, max, max, 1.0f)));
+        }
     }
 }

@@ -1,40 +1,49 @@
 package defpackage;
+public final class sf8 extends ro {
+    public final byte b;
+    public final wf8 c;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class sf8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
+    public sf8(wf8 wf8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = wf8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
+                return;
+            default:
+                this.c = wf8Var;
+                return;
+        }
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, 1073741824), js8.B(2.0f, this.d, 1073741824));
-    }
-
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(2131232540);
-            imageView.setImageResource(2131232541);
-            textView.setText(kh6.M0(2131752567, null));
-            imageView2.setLayoutParams(k1f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(k1f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        wf8 wf8Var = this.c;
+        switch (b) {
+            case 0:
+                wf8Var.r = f;
+                ((wf8) obj).invalidate();
+                return;
+            default:
+                wf8Var.n = f;
+                ((wf8) obj).invalidate();
+                return;
         }
-        imageView2.setImageResource(2131232542);
-        imageView.setImageResource(2131232543);
-        textView.setText(kh6.M0(2131750430, null));
-        imageView2.setLayoutParams(k1f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(k1f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        byte b = this.b;
+        wf8 wf8Var = this.c;
+        switch (b) {
+            case 0:
+                wf8 wf8Var2 = (wf8) obj;
+                return Float.valueOf(wf8Var.r);
+            default:
+                wf8 wf8Var3 = (wf8) obj;
+                return Float.valueOf(wf8Var.n);
+        }
     }
 }

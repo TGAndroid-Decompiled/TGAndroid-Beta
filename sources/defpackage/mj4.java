@@ -1,9 +1,5 @@
 package defpackage;
 public interface mj4 {
-    int E(int i);
-
-    void L(nj4 nj4Var, boolean z);
-
     void a(float f);
 
     boolean b();
@@ -16,5 +12,9 @@ public interface mj4 {
 
     void i(int i);
 
-    void z(int i, int i2);
+    void j(int i, int i2);
+
+    int n(int i);
+
+    void y(nj4 nj4Var, boolean z);
 }

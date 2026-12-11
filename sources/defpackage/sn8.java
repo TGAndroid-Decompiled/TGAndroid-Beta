@@ -1,41 +1,66 @@
 package defpackage;
+public interface sn8 {
+    void A(int i, tn8 tn8Var, tn8 tn8Var2);
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-public final class sn8 implements Parcelable {
-    public static final Parcelable.Creator<sn8> CREATOR = new e37((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+    void B(uy6 uy6Var);
 
-    public sn8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(i37.class.getClassLoader());
-    }
+    void C(uy6 uy6Var);
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
+    void D(j0c j0cVar, int i);
 
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
+    void E(m84 m84Var);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
-    }
+    void F(m84 m84Var);
+
+    void G(dh9 dh9Var);
+
+    void H(int i, boolean z);
+
+    void J(fn8 fn8Var);
+
+    void K(qn8 qn8Var);
+
+    void L(kl7 kl7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void b(poc pocVar);
+
+    void c(int i);
+
+    void d(int i);
+
+    void e(rn8 rn8Var);
+
+    void f(boolean z);
+
+    void g(int i);
+
+    void h(boolean z);
+
+    void i(int i);
+
+    void l(x00 x00Var);
+
+    void m(iac iacVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, my6 my6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(u63 u63Var);
+
+    void z(lac lacVar);
 }

@@ -16,7 +16,7 @@ public final class w81 extends r81 {
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
+    public final boolean D(zf9 zf9Var) {
         return true;
     }
 
@@ -30,22 +30,22 @@ public final class w81 extends r81 {
         g91 g91Var = this.h;
         if (g91Var.h != null) {
             for (int i = 0; i < g91Var.h.b.size(); i++) {
-                ?? naVar = new na(1, true);
-                naVar.c = (c81) g91Var.h.b.get(i);
-                arrayList2.add(naVar);
+                ?? maVar = new ma(1, true);
+                maVar.c = (c81) g91Var.h.b.get(i);
+                arrayList2.add(maVar);
             }
         }
         E(arrayList, arrayList2);
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         boolean z;
         String G;
         float f;
         boolean z2;
-        if (ig9Var.f == 1) {
-            h81 h81Var = (h81) ig9Var.a;
+        if (zf9Var.f == 1) {
+            h81 h81Var = (h81) zf9Var.a;
             ArrayList arrayList = this.e;
             c81 c81Var = ((z81) arrayList.get(i)).c;
             g91 g91Var = this.h;
@@ -57,15 +57,15 @@ public final class w81 extends r81 {
                 z = false;
             }
             if (c81Var.a == Long.MAX_VALUE) {
-                G = kh6.M0(2131752621, null);
+                G = jh6.M0(2131752622, null);
                 h81Var.getImageView().getAvatarDrawable().f(14);
                 h81Var.getImageView().g(null, h81Var.getImageView().getAvatarDrawable());
             } else {
                 lf0 imageView = h81Var.getImageView();
                 if (imageView != null) {
-                    G = gi3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2);
+                    G = fi3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2);
                 } else {
-                    G = gi3.G(null, null, b2);
+                    G = fi3.G(null, null, b2);
                 }
             }
             h81Var.a = c81Var;
@@ -75,15 +75,15 @@ public final class w81 extends r81 {
             } else {
                 f = 19.0f;
             }
-            imageView2.setRoundRadius(bm.M(f));
-            String j0 = bm.j0(c81Var.c, false, false);
+            imageView2.setRoundRadius(am.M(f));
+            String j0 = am.j0(c81Var.c, false, false);
             if (i < arrayList.size() - 1) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             TextView textView = h81Var.c;
-            textView.setText(dy3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(ay3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
             io ioVar = h81Var.d;
             ioVar.c(j0, false, true);
             ioVar.setVisibility(0);
@@ -97,26 +97,26 @@ public final class w81 extends r81 {
                 }
                 mi2 mi2Var = new mi2(21, h81Var.b, h81Var.getContext());
                 h81Var.n = mi2Var;
-                mi2Var.b(-1, nwb.d6, nwb.k7);
+                mi2Var.b(-1, jwb.d6, jwb.k7);
                 h81Var.n.setDrawUnchecked(false);
                 int i2 = 3;
                 h81Var.n.setDrawBackgroundAsArc(3);
                 mi2 mi2Var2 = h81Var.n;
-                if (kh6.a0) {
+                if (jh6.a0) {
                     i2 = 5;
                 }
-                h81Var.addView(mi2Var2, k1f.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                h81Var.addView(mi2Var2, b1f.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
             }
             h81Var.n.a(contains, z);
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
+    public final zf9 x(ViewGroup viewGroup, int i) {
         h81 h81Var = null;
         if (i == 1) {
             h81Var = new h81(this.h.getContext(), null);
         }
-        return new ig9(h81Var);
+        return new zf9(h81Var);
     }
 }

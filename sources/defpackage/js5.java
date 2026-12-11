@@ -1,187 +1,154 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class js5 {
-    public final vs5 A;
-    public Runnable b;
-    public boolean c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public l6a h;
-    public ws5 i;
-    public Object j;
-    public long k;
-    public byte l;
-    public int m;
-    public int n;
-    public int o;
-    public File p;
-    public File q;
-    public File r;
-    public is5 s;
-    public qs5 t;
-    public ks5 u;
-    public boolean a = true;
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class js5 implements Runnable {
+    public Thread a;
+    public final Object b = new Object();
+    public final is5 c;
+    public boolean d;
+    public final us5 e;
 
-    public js5(vs5 vs5Var) {
-        this.A = vs5Var;
+    public js5(us5 us5Var, is5 is5Var) {
+        this.e = us5Var;
+        this.c = is5Var;
     }
 
-    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
-        ArrayList arrayList = this.v;
-        int indexOf = arrayList.indexOf(imageReceiver);
-        ArrayList arrayList2 = this.w;
-        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
-            arrayList2.set(indexOf, Integer.valueOf(i2));
-            return;
-        }
-        arrayList.add(imageReceiver);
-        arrayList2.add(Integer.valueOf(i2));
-        this.x.add(str);
-        this.y.add(str2);
-        this.z.add(Integer.valueOf(i));
-        this.A.k.put(imageReceiver.A(i), this);
-    }
-
-    public final void b(ImageReceiver imageReceiver) {
-        ArrayList arrayList;
-        int i = this.m;
-        int i2 = 0;
-        while (true) {
-            int size = this.v.size();
-            arrayList = this.v;
-            if (i2 >= size) {
-                break;
-            }
-            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
-            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
-                this.v.remove(i2);
-                this.w.remove(i2);
-                this.x.remove(i2);
-                this.y.remove(i2);
-                i = ((Integer) this.z.remove(i2)).intValue();
-                if (imageReceiver2 != null) {
-                    this.A.k.remove(imageReceiver2.A(i));
-                }
-                i2--;
-            }
-            i2++;
-        }
-        if (arrayList.isEmpty()) {
-            if (this.i != null && !this.A.w.containsKey(this.d)) {
-                ws5 ws5Var = this.i;
-                if (ws5Var.f != null) {
-                    hf4.H(this.o).e(null, null, null, this.i.f, this.g, null);
-                } else if (ws5Var.i != null) {
-                    hf4.H(this.o).g(this.i.i);
-                } else if (ws5Var.h != null) {
-                    hf4.H(this.o).e(null, this.i.h, null, null, null, null);
-                } else if (ws5Var.v != null) {
-                    hf4.H(this.o).e(null, null, this.i.v, null, null, null);
-                }
-            }
-            ks5 ks5Var = this.u;
-            if (ks5Var != null) {
-                vs5 vs5Var = this.A;
-                if (i == 1) {
-                    vs5Var.q.a(ks5Var);
+    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
+        int o;
+        int i;
+        if (wallPaper.pattern && wallPaper.settings != null) {
+            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            boolean z = true;
+            if (wallPaperSettings.second_background_color == 0) {
+                i = am.W0(wallPaperSettings.background_color, false);
+                canvas.drawColor(vo2.o(wallPaper.settings.background_color, 255));
+            } else {
+                int i2 = wallPaperSettings.third_background_color;
+                int i3 = wallPaperSettings.background_color;
+                if (i2 == 0) {
+                    int o2 = vo2.o(i3, 255);
+                    int o3 = vo2.o(wallPaper.settings.second_background_color, 255);
+                    int x0 = am.x0(o2, o3);
+                    GradientDrawable gradientDrawable = new GradientDrawable(gf0.c(wallPaper.settings.rotation), new int[]{o2, o3});
+                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    gradientDrawable.draw(canvas);
+                    i = x0;
                 } else {
-                    ((gr3) vs5Var.p.b).remove(ks5Var);
-                    zy2 zy2Var = this.A.p;
-                    Runnable runnable = this.b;
-                    if (runnable == null) {
-                        zy2Var.getClass();
+                    int o4 = vo2.o(i3, 255);
+                    int o5 = vo2.o(wallPaper.settings.second_background_color, 255);
+                    int o6 = vo2.o(wallPaper.settings.third_background_color, 255);
+                    int i4 = wallPaper.settings.fourth_background_color;
+                    if (i4 == 0) {
+                        o = 0;
                     } else {
-                        ((gr3) zy2Var.b).remove(runnable);
+                        o = vo2.o(i4, 255);
                     }
-                }
-                ks5 ks5Var2 = this.u;
-                synchronized (ks5Var2.b) {
-                    try {
-                        ks5Var2.d = true;
-                        Thread thread = ks5Var2.a;
-                        if (thread != null) {
-                            thread.interrupt();
-                        }
-                    } catch (Exception unused) {
+                    if (xm7.i(o4, o5, o6, o)) {
+                        i = -1;
+                    } else {
+                        i = -16777216;
                     }
+                    xm7 xm7Var = new xm7();
+                    xm7Var.p(true, o4, o5, o6, o);
+                    xm7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    xm7Var.u(wallPaper.settings.intensity, bitmap);
+                    xm7Var.draw(canvas);
+                    z = false;
                 }
-                this.u = null;
             }
-            qs5 qs5Var = this.t;
-            if (qs5Var != null) {
-                this.A.n.remove(qs5Var);
-                this.t.cancel(true);
-                this.t = null;
+            if (z) {
+                Paint paint = new Paint(2);
+                paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
             }
-            is5 is5Var = this.s;
-            if (is5Var != null) {
-                this.A.o.remove(is5Var);
-                this.s.cancel(true);
-                this.s = null;
-            }
-            String str = this.e;
-            if (str != null) {
-                this.A.g.remove(str);
-            }
-            String str2 = this.e;
-            if (str2 != null) {
-                this.A.h.remove(str2);
-            }
-            String str3 = this.d;
-            if (str3 != null) {
-                this.A.i.remove(str3);
-                this.A.j.remove(vs5.j(this.d));
-            }
+            return createBitmap;
         }
+        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
+        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
+            return Utilities.e(bitmap);
+        }
+        return bitmap;
     }
 
-    public final void c(Drawable drawable, String str) {
-        js5 js5Var;
-        vs5 vs5Var;
-        ArrayList arrayList = this.w;
-        ArrayList arrayList2 = this.v;
-        if (drawable != null) {
-            js5Var = this;
-            bm.f3(new v15(js5Var, drawable, new ArrayList(arrayList2), new ArrayList(arrayList), str, (byte) 8));
+    public final void b(z99 z99Var, int i, int i2, boolean z, boolean z2) {
+        Bitmap.Config config;
+        Bitmap createBitmap;
+        Canvas canvas;
+        int i3;
+        BitmapDrawable bitmapDrawable;
+        if (z && z2) {
+            float f = i * 1.2f;
+            float f2 = i2 * 1.2f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
+            canvas = new Canvas(createBitmap);
+            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
         } else {
-            js5Var = this;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap(i, i2, config);
+            canvas = new Canvas(createBitmap);
         }
-        int i = 0;
-        while (true) {
-            int size = arrayList2.size();
-            vs5Var = js5Var.A;
-            if (i >= size) {
-                break;
+        z99Var.b();
+        Bitmap createBitmap2 = Bitmap.createBitmap(z99Var.b, z99Var.c, config);
+        if (z) {
+            i3 = z99Var.e[0] - 1;
+        } else {
+            i3 = 0;
+        }
+        z99Var.D0 = i3;
+        z99Var.a(createBitmap2);
+        z99Var.c();
+        canvas.save();
+        if (!z || !z2) {
+            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
+        }
+        Paint paint = new Paint(1);
+        paint.setFilterBitmap(true);
+        if (z && z2) {
+            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        } else {
+            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        }
+        z99Var.y(false);
+        createBitmap2.recycle();
+        c(bitmapDrawable);
+    }
+
+    public final void c(BitmapDrawable bitmapDrawable) {
+        am.f3(new ti5(this, bitmapDrawable, (byte) 12));
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.js5.d():void");
+    }
+
+    @Override
+    public final void run() {
+        try {
+            d();
+            synchronized (this.b) {
+                this.a = null;
             }
-            vs5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(js5Var.m));
-            i++;
-        }
-        arrayList2.clear();
-        arrayList.clear();
-        String str2 = js5Var.e;
-        if (str2 != null) {
-            vs5Var.g.remove(str2);
-        }
-        String str3 = js5Var.e;
-        if (str3 != null) {
-            vs5Var.h.remove(str3);
-        }
-        String str4 = js5Var.d;
-        if (str4 != null) {
-            vs5Var.i.remove(str4);
-            vs5Var.j.remove(vs5.j(js5Var.d));
+            Thread.interrupted();
+        } catch (Throwable th) {
+            synchronized (this.b) {
+                this.a = null;
+                Thread.interrupted();
+                throw th;
+            }
         }
     }
 }

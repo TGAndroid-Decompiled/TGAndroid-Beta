@@ -7,7 +7,7 @@ import j$.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-public final class t50 implements znb {
+public final class t50 implements vnb {
     public final byte a;
 
     public t50(byte b) {
@@ -17,10 +17,10 @@ public final class t50 implements znb {
     @Override
     public final Object get() {
         boolean z;
-        Object cn7Var;
+        Object pm7Var;
         switch (this.a) {
             case 0:
-                if (Build.VERSION.SDK_INT > 37 && Objects.equals(wkc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
+                if (Build.VERSION.SDK_INT > 37 && Objects.equals(nkc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
                     z = true;
                 } else {
                     z = false;
@@ -28,27 +28,27 @@ public final class t50 implements znb {
                 return Boolean.valueOf(z);
             case 1:
                 ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
-                if (newSingleThreadExecutor instanceof cn7) {
-                    return (cn7) newSingleThreadExecutor;
+                if (newSingleThreadExecutor instanceof pm7) {
+                    return (pm7) newSingleThreadExecutor;
                 }
                 if (newSingleThreadExecutor instanceof ScheduledExecutorService) {
-                    cn7Var = new fn7((ScheduledExecutorService) newSingleThreadExecutor);
+                    pm7Var = new sm7((ScheduledExecutorService) newSingleThreadExecutor);
                 } else {
-                    cn7Var = new cn7(newSingleThreadExecutor);
+                    pm7Var = new pm7(newSingleThreadExecutor);
                 }
-                return cn7Var;
+                return pm7Var;
             case 2:
                 byte[] bArr = new byte[12];
-                xe3.i.nextBytes(bArr);
+                ve3.i.nextBytes(bArr);
                 return Base64.encodeToString(bArr, 10);
             case 3:
-                return new oe3(new kg0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, rh9.h);
+                return new me3(new kg0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, ih9.h);
             case 4:
-                String J = wkc.J("ro.vendor.api_level");
+                String J = nkc.J("ro.vendor.api_level");
                 if (J == null) {
                     J = "";
                 }
-                return jze.f(J);
+                return aze.f(J);
             case 5:
                 Resources system = Resources.getSystem();
                 int i = system.getDisplayMetrics().widthPixels;
@@ -61,7 +61,7 @@ public final class t50 implements znb {
                 try {
                     return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
                 } catch (Exception e) {
-                    zma.k(e);
+                    sma.l(e);
                     return null;
                 }
             default:

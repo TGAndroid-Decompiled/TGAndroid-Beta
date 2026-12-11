@@ -1,59 +1,24 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cw3 extends ShapeDrawable {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
+import android.text.Editable;
+public final class cw3 implements xkc {
+    public final hw3 a;
+    public final int b;
+    public final int c;
 
-    public cw3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public cw3(hw3 hw3Var, int i, int i2) {
+        this.a = hw3Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.H0 = true;
-                return;
-            default:
-                if (editTextBoldCursor.e1) {
-                    editTextBoldCursor.H0 = true;
-                    return;
-                } else {
-                    super.draw(canvas);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return bm.M(this.b.j0 + 20);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return bm.M(this.b.F0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public cw3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    public final void a(Object obj) {
+        CharSequence charSequence = (CharSequence) obj;
+        hw3 hw3Var = this.a;
+        Editable text = hw3Var.getText();
+        int i = this.b;
+        text.replace(i, this.c, charSequence);
+        hw3Var.setSelection(i, charSequence.length() + i);
     }
 }

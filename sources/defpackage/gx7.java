@@ -1,32 +1,48 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class gx7 implements ToDoubleFunction {
-    public final byte a;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class gx7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public mi2 c;
+    public boolean d;
+    public fx7 e;
 
-    public gx7(byte b) {
-        this.a = b;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (jh6.a0) {
+                f = 0.0f;
+            } else {
+                f = 60.0f;
+            }
+            float M = am.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!jh6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(M, height, measuredWidth - am.M(f2), getHeight() - 1, jwb.j0);
+        }
     }
 
     @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return qza.U0((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return qza.U0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return qza.U0((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((uoc) obj).a;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(50.0f), 1073741824));
     }
 }

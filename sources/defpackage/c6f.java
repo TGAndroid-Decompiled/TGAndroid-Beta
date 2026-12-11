@@ -1,8 +1,16 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface c6f extends IInterface {
-    void t(sje sjeVar);
-
-    void zze();
+import java.util.AbstractCollection;
+public final class c6f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

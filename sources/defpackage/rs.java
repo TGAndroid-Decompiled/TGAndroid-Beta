@@ -25,36 +25,36 @@ public final class rs extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    hf4.K.b(new mjc((byte) 17, hf4.H(i), p));
+                    gf4.K.b(new cjc((byte) 17, gf4.H(i), p));
                 }
                 return;
             case 1:
-                be6.h(intent);
+                ae6.h(intent);
                 return;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.z().U(MediaController.z().v0, true);
+                    MediaController.y().Q(MediaController.y().v0, true);
                     return;
                 }
                 return;
             case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (o21.a) {
-                        mf4.b("screen off");
+                        lf4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(njc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(djc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (o21.a) {
-                        mf4.b("screen on");
+                        lf4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(njc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(djc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                dv7.e().k(293, new Object[0]);
+                ru7.e().k(293, new Object[0]);
                 return;
             default:
-                Utilities.d.b(new mta((byte) 0));
+                Utilities.d.b(new fta((byte) 0));
                 return;
         }
     }

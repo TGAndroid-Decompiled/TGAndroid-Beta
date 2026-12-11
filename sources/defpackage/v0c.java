@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class v0c {
-    public final Bitmap a;
-    public final gn b;
+import java.util.concurrent.CancellationException;
+public final class v0c extends CancellationException {
+    public final transient w0c a;
 
-    public v0c(w0c w0cVar, Bitmap bitmap) {
-        this.b = new gn(0.0f, w0cVar.n, 0L, 240L, t63.h);
-        this.a = bitmap;
+    public v0c(String str, w0c w0cVar) {
+        super(str);
+        this.a = w0cVar;
     }
 }

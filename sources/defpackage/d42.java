@@ -1,113 +1,82 @@
 package defpackage;
 
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class d42 extends t22 {
-    public cv J;
-    public int K;
-    public is0 L;
-    public uz0 M;
-    public byte N;
-    public vv2 O;
+import androidx.recyclerview.widget.RecyclerView;
+public final class d42 extends dh4 {
+    public final byte U;
+    public final p22 V;
+
+    public d42(i62 i62Var, bv bvVar) {
+        super(0, 0, bvVar);
+        this.U = (byte) 2;
+        this.V = i62Var;
+    }
 
     @Override
-    public final void N(int i, int i2) {
-        int i3;
-        cv cvVar = this.J;
-        uz0 uz0Var = this.M;
-        f32 f32Var = this.d;
-        if (f32Var.m()) {
-            this.N = (byte) 4;
-        } else if (f32Var.o()) {
-            this.N = (byte) 4;
-        } else {
-            this.N = (byte) 3;
-        }
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = f32Var.N0();
-        int M = ((i - bm.M(12.0f)) - bm.M(10.0f)) / this.N;
-        if (this.K != M) {
-            this.K = M;
-            uz0Var.f();
-        }
-        this.L.x1(Math.max(1, ((this.N - 1) * bm.M(5.0f)) + (M * this.N)));
-        ((ArrayList) uz0Var.e).size();
-        f32Var.N0();
-        if (f32Var.l()) {
-            i3 = (int) (i2 / 3.5f);
-        } else {
-            i3 = (i2 / 5) << 1;
-        }
-        int M2 = i3 - bm.M(52.0f);
-        if (M2 < 0) {
-            M2 = 0;
-        }
-        if (cvVar.getPaddingTop() != M2) {
-            cvVar.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
+    public final int[] t(View view, Rect rect) {
+        switch (this.U) {
+            case 3:
+                int B = this.n - B();
+                int top = (view.getTop() + rect.top) - view.getScrollY();
+                int min = Math.min(0, top);
+                int max = Math.max(0, (rect.height() + top) - B);
+                if (min == 0) {
+                    min = Math.min(top, max);
+                }
+                return new int[]{0, min};
+            default:
+                return super.t(view, rect);
         }
     }
 
     @Override
-    public final void T(t22 t22Var) {
-        try {
-            this.d.h2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
+    public final void u0(RecyclerView recyclerView, wf9 wf9Var, int i) {
+        switch (this.U) {
+            case 0:
+                c42 c42Var = new c42(this, recyclerView.getContext());
+                c42Var.a = i;
+                v0(c42Var);
+                return;
+            case 1:
+                w42 w42Var = new w42(this, recyclerView.getContext());
+                w42Var.a = i;
+                v0(w42Var);
+                return;
+            case 2:
+                d62 d62Var = new d62(this, recyclerView.getContext());
+                d62Var.a = i;
+                v0(d62Var);
+                return;
+            case 3:
+                l82 l82Var = new l82(this, recyclerView.getContext());
+                l82Var.a = i;
+                v0(l82Var);
+                return;
+            default:
+                w82 w82Var = new w82(this, recyclerView.getContext());
+                w82Var.a = i;
+                v0(w82Var);
+                return;
         }
-        setHeaderTitle(kh6.M0(2131745327, null));
-        this.L.g1(0, 0);
     }
 
     @Override
-    public final void V() {
-        this.J.C0(0);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
-        cv cvVar = this.J;
-        if (cvVar.getChildCount() <= 0) {
-            cvVar.setTopGlowOffset(cvVar.getPaddingTop());
-            return Integer.MAX_VALUE;
+    public final void y0(wf9 wf9Var, int[] iArr) {
+        switch (this.U) {
+            case 2:
+                super.y0(wf9Var, iArr);
+                iArr[1] = Math.max(iArr[1], ((i62) this.V).g0.getHeight());
+                return;
+            default:
+                super.y0(wf9Var, iArr);
+                return;
         }
-        View childAt = cvVar.getChildAt(0);
-        re9 re9Var = (re9) cvVar.H(childAt);
-        int top = childAt.getTop();
-        int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || re9Var == null || re9Var.b() != 0) {
-            top = M;
-        }
-        cvVar.setTopGlowOffset(top);
-        return top;
     }
 
-    @Override
-    public int getFirstOffset() {
-        return bm.M(56.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.J.getPaddingTop();
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.J);
-    }
-
-    @Override
-    public final int q() {
-        return 1;
-    }
-
-    public void setDelegate(vv2 vv2Var) {
-        this.O = vv2Var;
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
+    public d42(p22 p22Var, int i, ye9 ye9Var, byte b) {
+        super(i, 0, ye9Var);
+        this.U = b;
+        this.V = p22Var;
     }
 }

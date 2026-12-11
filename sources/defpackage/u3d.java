@@ -1,18 +1,13 @@
 package defpackage;
-public abstract class u3d {
-    public static er3 a;
-    public static final int[] b = new int[129];
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i < 129) {
-                iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-                i++;
-            } else {
-                return;
-            }
-        }
+import android.graphics.Bitmap;
+import java.util.List;
+public final class u3d {
+    public final Bitmap a;
+    public final List b;
+
+    public u3d(Bitmap bitmap, int i, List list) {
+        this.b = list;
+        this.a = bitmap;
     }
 }

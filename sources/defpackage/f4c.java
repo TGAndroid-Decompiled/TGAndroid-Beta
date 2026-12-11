@@ -1,29 +1,42 @@
 package defpackage;
-public enum f4c extends g5c {
+public enum f4c extends a5c {
     public f4c() {
-        super("Comment", 46);
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        g2c g2cVar = q2cVar.n;
-        char i = ul1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    g2cVar.e.append(ul1Var.g('-', 0));
-                    return;
-                }
-                q2cVar.l(this);
-                q2cVar.i();
-                q2cVar.c = g5c.a;
-                return;
-            }
-            q2cVar.a(g5c.l0);
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        b2c b2cVar = k2cVar.m;
+        boolean o = rl1Var.o();
+        g4c g4cVar = a5c.q0;
+        if (o) {
+            b2cVar.s();
+            k2cVar.c = g4cVar;
             return;
         }
-        q2cVar.m(this);
-        ul1Var.a();
-        g2cVar.e.append((char) 65533);
+        char d = rl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        b2cVar.s();
+                        b2cVar.e.append(d);
+                        k2cVar.c = g4cVar;
+                        return;
+                    }
+                    return;
+                }
+                k2cVar.l(this);
+                b2cVar.s();
+                k2cVar.j();
+                k2cVar.c = a5c.a;
+                return;
+            }
+            return;
+        }
+        k2cVar.m(this);
+        b2cVar.s();
+        b2cVar.e.append((char) 65533);
+        k2cVar.c = g4cVar;
     }
 }

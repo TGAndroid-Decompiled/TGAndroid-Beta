@@ -1,113 +1,151 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-public final class tqa extends gf9 {
-    public final Context c;
-    public final int d;
-    public final iwb e;
-    public final rqa f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public ooa r;
-    public final kra s;
+import java.util.HashMap;
+public final class tqa {
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public int t;
+    public int u;
+    public boolean v;
+    public boolean w;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final ArrayList s = new ArrayList();
+    public final rf9 x = new rf9();
 
-    public tqa(kra kraVar, Context context, int i, iwb iwbVar) {
-        this.s = kraVar;
-        this.c = context;
-        this.d = i;
-        this.e = iwbVar;
-        this.f = new rqa(this, i, iwbVar);
-        E();
-    }
-
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList c = this.s.w1[8].c();
-        int i = 0;
-        for (int i2 = 0; i2 < c.size(); i2++) {
-            pa7 pa7Var = (pa7) c.get(i2);
-            if (pa7Var.X != i) {
-                int i3 = pa7Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = kh6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                pa7 pa7Var2 = new pa7(this.d, tL_message, false, false);
-                pa7Var2.D = 10;
-                pa7Var2.U = 1;
-                pa7Var2.l0 = true;
-                arrayList.add(pa7Var2);
-                i = pa7Var.X;
-            }
-            arrayList.add(pa7Var);
+    public final boolean a(ca7 ca7Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int f1 = ca7Var.f1();
+        String str = ca7Var.Y;
+        if (sparseArray.indexOfKey(f1) >= 0) {
+            return false;
         }
-    }
-
-    @Override
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ((pa7) arrayList.get(i)).U;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                pa7 pa7Var = (pa7) arrayList.get(i);
-                int i2 = ig9Var.f;
-                View view = ig9Var.a;
-                if (i2 == 0) {
-                    ((vd2) view).w3(pa7Var, null, false, false, false, false);
-                } else {
-                    ((pm1) view).setMessageObject(pa7Var);
-                }
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
             }
         }
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, ca7Var);
+            arrayList3.add(0, ca7Var);
+        } else {
+            arrayList.add(ca7Var);
+            arrayList3.add(ca7Var);
+        }
+        sparseArrayArr[i].put(ca7Var.f1(), ca7Var);
+        int[] iArr = this.j;
+        if (!z2) {
+            if (ca7Var.f1() > 0) {
+                iArr[i] = Math.min(ca7Var.f1(), iArr[i]);
+                this.k = Math.max(ca7Var.f1(), this.k);
+            }
+        } else {
+            iArr[i] = Math.max(ca7Var.f1(), iArr[i]);
+            this.k = Math.min(ca7Var.f1(), this.k);
+        }
+        if (!this.v && ca7.L4(ca7Var.k)) {
+            this.v = true;
+        }
+        if (!this.w && ca7.S3(ca7Var.k)) {
+            this.w = true;
+        }
+        return true;
     }
 
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            sqa sqaVar = new sqa(this.c, this.d, false, null, this.e);
-            sqaVar.setDelegate(this.f);
-            return new ig9(sqaVar);
+    public final ca7 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        ca7 ca7Var = (ca7) sparseArrayArr[i2].get(i);
+        if (ca7Var != null) {
+            String str = ca7Var.Y;
+            HashMap hashMap = this.d;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList == null) {
+                return null;
+            }
+            arrayList.remove(ca7Var);
+            this.a.remove(ca7Var);
+            sparseArrayArr[i2].remove(ca7Var.f1());
+            if (arrayList.isEmpty()) {
+                hashMap.remove(str);
+                this.c.remove(str);
+            }
+            int[] iArr = this.f;
+            int i3 = iArr[i2] - 1;
+            iArr[i2] = i3;
+            if (i3 < 0) {
+                iArr[i2] = 0;
+            }
+            return ca7Var;
         }
-        return new ig9(new pm1(this.e, this.c, false));
+        return null;
+    }
+
+    public final ArrayList c() {
+        if (this.r) {
+            return this.s;
+        }
+        return this.a;
+    }
+
+    public final int d() {
+        if (this.r) {
+            return this.t;
+        }
+        return this.m;
+    }
+
+    public final int e() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
+    }
+
+    public final void f(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        ca7 ca7Var = (ca7) sparseArrayArr[i].get(i2);
+        if (ca7Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, ca7Var);
+            ca7Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
+        }
+    }
+
+    public final void g(boolean z) {
+        if (this.r != z) {
+            this.r = z;
+            if (z) {
+                this.t = this.m;
+                this.u = this.n;
+                ArrayList arrayList = this.s;
+                arrayList.clear();
+                arrayList.addAll(this.a);
+            }
+        }
     }
 }

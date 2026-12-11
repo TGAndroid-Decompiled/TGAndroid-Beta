@@ -1,53 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.TextView;
-public final class ff6 extends TextView {
-    public int a;
-    public final xo3 b;
+public final class ff6 extends fgc {
+    public static final int b = 0;
 
-    public ff6(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new xo3((byte) 8);
+    static {
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            if (getLayout() == null) {
-                i = 0;
-            } else {
-                i = (int) getLayout().getLineWidth(0);
-            }
-            this.a = i;
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ((gf6) view).set((if6) ggcVar.H);
+    }
+
+    @Override
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new gf6(context);
+    }
+
+    @Override
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        if (ggcVar.H == ggcVar2.H) {
+            return true;
         }
-        if (i > bm.M(100.0f)) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            super.onDraw(canvas);
-            canvas.save();
-            RectF rectF = bm.P;
-            rectF.set(getWidth() - bm.M(15.0f), 0.0f, getWidth(), getHeight());
-            this.b.r(canvas, rectF, 2, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            return;
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE), i2);
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.a = -1;
+        return false;
     }
 }

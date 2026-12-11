@@ -1,24 +1,24 @@
 package defpackage;
 public final class i94 {
-    public boolean a;
-    public on8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final b57 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-    public i94(on8 on8Var) {
-        this.b = on8Var;
-    }
-
-    public final void a(int i) {
-        boolean z;
-        boolean z2 = this.a;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z2 | z;
-        this.c += i;
+    public i94(b57 b57Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = b57Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

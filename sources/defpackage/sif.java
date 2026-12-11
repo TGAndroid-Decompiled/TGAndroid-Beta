@@ -1,26 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class sif extends c4 implements em9 {
-    public static final Parcelable.Creator<sif> CREATOR = new ydf((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
-
+import android.os.IBinder;
+import android.os.IInterface;
+public final class sif extends h55 {
     @Override
-    public final Status a() {
-        return this.a;
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        if (queryLocalInterface instanceof eld) {
+            return (eld) queryLocalInterface;
+        }
+        return new tcd(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.p(parcel, 2, this.b);
-        r7f.m(parcel, 3, this.c);
-        r7f.s(parcel, r);
+    public final hb4[] f() {
+        return csd.e;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

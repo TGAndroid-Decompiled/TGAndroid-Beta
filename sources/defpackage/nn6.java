@@ -59,11 +59,10 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProxyListActivity;
-public final class nn6 extends e implements zu7 {
+public final class nn6 extends e implements nu7 {
     public static final short C0;
     public boolean A0;
-    public fk6 B0;
+    public ek6 B0;
     public boolean E;
     public boolean F;
     public byte G;
@@ -73,24 +72,24 @@ public final class nn6 extends e implements zu7 {
     public boolean K;
     public final AnimatorSet[] L;
     public AnimatorSet M;
-    public ibc N;
-    public it4 O;
-    public kv9 P;
+    public cbc N;
+    public gt4 O;
+    public op9 P;
     public int Q;
     public final boolean[] R;
-    public de S;
+    public ce S;
     public ha1 T;
     public cn6 U;
     public ImageView V;
     public RadialProgressView W;
     public ImageView X;
-    public n59 Y;
+    public d59 Y;
     public LinearLayout Z;
     public int a;
-    public i46 a0;
-    public final nva[] b;
+    public u76 a0;
+    public final hva[] b;
     public boolean b0;
-    public t73 c;
+    public r73 c;
     public bn6 c0;
     public ValueAnimator d;
     public boolean d0;
@@ -100,7 +99,7 @@ public final class nn6 extends e implements zu7 {
     public int f0;
     public Runnable g0;
     public Dialog h;
-    public lj3 h0;
+    public kj3 h0;
     public TextView i0;
     public boolean j0;
     public boolean k0;
@@ -114,7 +113,7 @@ public final class nn6 extends e implements zu7 {
     public final ArrayList r;
     public boolean r0;
     public final ArrayList s;
-    public ry5 s0;
+    public ty5 s0;
     public boolean t0;
     public TLRPC.TL_help_termsOfService u0;
     public int v0;
@@ -128,7 +127,7 @@ public final class nn6 extends e implements zu7 {
 
     static {
         short s;
-        if (bna.o() <= 1) {
+        if (uma.o() <= 1) {
             s = 150;
         } else {
             s = 100;
@@ -138,7 +137,7 @@ public final class nn6 extends e implements zu7 {
 
     public nn6(int i) {
         super(null);
-        this.b = new nva[19];
+        this.b = new hva[19];
         this.r = new ArrayList();
         this.s = new ArrayList();
         this.w = true;
@@ -156,97 +155,93 @@ public final class nn6 extends e implements zu7 {
         this.y = true;
     }
 
-    public static int A0(nn6 nn6Var) {
-        return nn6Var.currentAccount;
-    }
-
-    public static void A1(e eVar, String str, xo3 xo3Var, boolean z) {
+    public static void B1(e eVar, String str, wo3 wo3Var, boolean z) {
         List list;
         if (eVar != null && eVar.getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
-            de deVar = alertDialog$Builder.a;
+            ce ceVar = alertDialog$Builder.a;
             if (z) {
-                deVar.S = kh6.M0(2131745734, null);
-                deVar.U = kh6.M0(2131753710, "BannedPhoneNumber");
-            } else if (xo3Var != null && (list = (List) xo3Var.d) != null && !list.isEmpty() && ((n03) xo3Var.b) != null) {
+                ceVar.S = jh6.M0(2131745726, null);
+                ceVar.U = jh6.M0(2131753711, "BannedPhoneNumber");
+            } else if (wo3Var != null && (list = (List) wo3Var.d) != null && !list.isEmpty() && ((k03) wo3Var.b) != null) {
                 int i = Integer.MAX_VALUE;
-                for (String str2 : (List) xo3Var.d) {
+                for (String str2 : (List) wo3Var.d) {
                     int length = str2.replace(" ", "").length();
                     if (length < i) {
                         i = length;
                     }
                 }
-                if (ze8.i(str, false).length() - ((n03) xo3Var.b).c.length() < i) {
-                    deVar.S = kh6.M0(2131742348, null);
-                    deVar.U = bm.V2(kh6.a0("ShortNumberInfo", null, 2131745020, ((n03) xo3Var.b).a, (String) xo3Var.c));
+                if (qe8.i(str, false).length() - ((k03) wo3Var.b).c.length() < i) {
+                    ceVar.S = jh6.M0(2131742334, null);
+                    ceVar.U = am.V2(jh6.a0("ShortNumberInfo", null, 2131745006, ((k03) wo3Var.b).a, (String) wo3Var.c));
                 } else {
-                    deVar.S = kh6.M0(2131745734, null);
-                    deVar.U = kh6.M0(2131748917, null);
+                    ceVar.S = jh6.M0(2131745726, null);
+                    ceVar.U = jh6.M0(2131748909, null);
                 }
             } else {
-                deVar.S = kh6.M0(2131745734, null);
-                deVar.U = kh6.M0(2131748917, null);
+                ceVar.S = jh6.M0(2131745726, null);
+                ceVar.U = jh6.M0(2131748909, null);
             }
-            alertDialog$Builder.h(kh6.M0(2131753047, "BotHelp"), new vh(str, eVar, z));
-            alertDialog$Builder.j(kh6.M0(2131747497, "OK"), null);
-            eVar.showDialog(deVar);
+            alertDialog$Builder.h(jh6.M0(2131753048, "BotHelp"), new uh(str, eVar, z));
+            alertDialog$Builder.j(jh6.M0(2131747489, "OK"), null);
+            eVar.showDialog(ceVar);
         }
     }
 
-    public static void E1(View view, boolean z) {
+    public static void F1(View view, boolean z) {
         try {
             view.performHapticFeedback(3, 2);
         } catch (Exception unused) {
         }
-        bm.D3(3.5f, view, null);
-        if (z && (view instanceof c28)) {
+        am.D3(3.5f, view, null);
+        if (z && (view instanceof r18)) {
             Runnable runnable = (Runnable) view.getTag(2131296715);
             if (runnable != null) {
                 view.removeCallbacks(runnable);
             }
-            c28 c28Var = (c28) view;
+            r18 r18Var = (r18) view;
             AtomicReference atomicReference = new AtomicReference();
-            EditText attachedEditText = c28Var.getAttachedEditText();
-            b00 b00Var = new b00(attachedEditText, atomicReference, false, (byte) 5);
-            c28Var.a(1.0f);
-            tb5 tb5Var = new tb5(c28Var, view, attachedEditText, b00Var, (byte) 15);
+            EditText attachedEditText = r18Var.getAttachedEditText();
+            a00 a00Var = new a00(attachedEditText, atomicReference, false, (byte) 5);
+            r18Var.a(1.0f);
+            tb5 tb5Var = new tb5(r18Var, view, attachedEditText, a00Var, (byte) 15);
             atomicReference.set(tb5Var);
             view.postDelayed(tb5Var, 2000L);
             view.setTag(2131296715, tb5Var);
             if (attachedEditText != null) {
-                attachedEditText.addTextChangedListener(b00Var);
+                attachedEditText.addTextChangedListener(a00Var);
             }
         }
     }
 
-    public static void H1(Bundle bundle, SharedPreferences.Editor editor, String str) {
+    public static void I1(Bundle bundle, SharedPreferences.Editor editor, String str) {
         for (String str2 : bundle.keySet()) {
             Object obj = bundle.get(str2);
             if (obj instanceof String) {
                 if (str != null) {
-                    editor.putString(bh4.y(str, "_|_", str2), (String) obj);
+                    editor.putString(ah4.y(str, "_|_", str2), (String) obj);
                 } else {
                     editor.putString(str2, (String) obj);
                 }
             } else if (obj instanceof Integer) {
                 if (str != null) {
-                    editor.putInt(bh4.y(str, "_|_", str2), ((Integer) obj).intValue());
+                    editor.putInt(ah4.y(str, "_|_", str2), ((Integer) obj).intValue());
                 } else {
                     editor.putInt(str2, ((Integer) obj).intValue());
                 }
             } else if (obj instanceof Boolean) {
                 if (str != null) {
-                    editor.putBoolean(bh4.y(str, "_|_", str2), ((Boolean) obj).booleanValue());
+                    editor.putBoolean(ah4.y(str, "_|_", str2), ((Boolean) obj).booleanValue());
                 } else {
                     editor.putBoolean(str2, ((Boolean) obj).booleanValue());
                 }
             } else if (obj instanceof Bundle) {
-                H1((Bundle) obj, editor, str2);
+                I1((Bundle) obj, editor, str2);
             }
         }
     }
 
-    public static void m1(ImageView imageView, int i, int i2, PorterDuff.Mode mode) {
+    public static void n1(ImageView imageView, int i, int i2, PorterDuff.Mode mode) {
         if (imageView != null) {
             if (i != i2 || imageView.getColorFilter() == null) {
                 imageView.setColorFilter(new PorterDuffColorFilter(i, mode));
@@ -254,18 +249,18 @@ public final class nn6 extends e implements zu7 {
         }
     }
 
-    public static void n1(ImageView imageView, int i, int i2) {
+    public static void o1(ImageView imageView, int i, int i2) {
         if (imageView != null) {
             Drawable background = imageView.getBackground();
             if (background == null) {
-                imageView.setBackground(nwb.f0(i, 1, -1));
+                imageView.setBackground(jwb.f0(i, 1, -1));
             } else if (i != i2) {
-                nwb.H1(background, i, true);
+                jwb.H1(background, i, true);
             }
         }
     }
 
-    public static String p1(Exception exc) {
+    public static String q1(Exception exc) {
         if (exc == null) {
             return "NULL";
         }
@@ -279,7 +274,7 @@ public final class nn6 extends e implements zu7 {
         return simpleName.toUpperCase().replaceAll(" ", "_");
     }
 
-    public static Bundle x1(int i, boolean z) {
+    public static Bundle y1(int i, boolean z) {
         String str;
         try {
             Bundle bundle = new Bundle();
@@ -318,57 +313,68 @@ public final class nn6 extends e implements zu7 {
             }
             return bundle;
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
             return null;
         }
     }
 
-    public static int y0(nn6 nn6Var) {
+    public static int z0(nn6 nn6Var) {
         return nn6Var.currentAccount;
     }
 
-    public final void B1(int i, boolean z) {
+    public final void A1(String str, String str2) {
+        if (str2 != null && getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            ce ceVar = alertDialog$Builder.a;
+            ceVar.S = str;
+            ceVar.U = str2;
+            alertDialog$Builder.j(jh6.M0(2131747489, "OK"), null);
+            showDialog(ceVar);
+        }
+    }
+
+    public final void C1(int i, boolean z) {
         if (this.G == 1 && i == 0) {
             if (this.S == null && getParentActivity() != null && !getParentActivity().isFinishing()) {
-                de deVar = new de(3, null, getParentActivity());
-                this.S = deVar;
-                deVar.j0 = false;
-                deVar.show();
+                ce ceVar = new ce(3, null, getParentActivity());
+                this.S = ceVar;
+                ceVar.j0 = false;
+                ceVar.show();
                 return;
             }
             return;
         }
         this.Q = i;
-        M1(true, z, false);
+        N1(true, z, false);
     }
 
-    public final void C1(TLRPC.TL_auth_authorization tL_auth_authorization, boolean z) {
-        xi7.s1(this.currentAccount).O();
+    public final void D1(TLRPC.TL_auth_authorization tL_auth_authorization, boolean z) {
+        li7.s1(this.currentAccount).O();
         ConnectionsManager.getInstance(this.currentAccount).setUserId(tL_auth_authorization.user.id);
-        njc.h(this.currentAccount).b();
-        xi7.s1(this.currentAccount).O();
-        njc.h(this.currentAccount).V = this.E;
-        njc.h(this.currentAccount).v(tL_auth_authorization.user);
-        njc.h(this.currentAccount).u(true);
-        ml7 a0 = ml7.a0(this.currentAccount);
-        a0.a.b(new lk7(a0, true, (byte) 1));
+        djc.h(this.currentAccount).b();
+        li7.s1(this.currentAccount).O();
+        djc.h(this.currentAccount).V = this.E;
+        djc.h(this.currentAccount).v(tL_auth_authorization.user);
+        djc.h(this.currentAccount).u(true);
+        zk7 a0 = zk7.a0(this.currentAccount);
+        a0.a.b(new yj7(a0, true, (byte) 1));
         ArrayList arrayList = new ArrayList();
         arrayList.add(tL_auth_authorization.user);
-        ml7.a0(this.currentAccount).o1(arrayList, null, true, true);
-        xi7.s1(this.currentAccount).j4(tL_auth_authorization.user, false, false);
-        sx2 r = sx2.r(this.currentAccount);
+        zk7.a0(this.currentAccount).o1(arrayList, null, true, true);
+        li7.s1(this.currentAccount).j4(tL_auth_authorization.user, false, false);
+        px2 r = px2.r(this.currentAccount);
         r.a = null;
-        Utilities.e.b(new ww2(r, (byte) 0));
-        Utilities.d.b(new kg7(xi7.s1(this.currentAccount), (byte) 9));
+        Utilities.e.b(new uw2(r, (byte) 0));
+        Utilities.d.b(new xf7(li7.s1(this.currentAccount), (byte) 9));
         ConnectionsManager.getInstance(this.currentAccount).updateDcSettings();
-        Utilities.d.b(new lta(ota.b(this.currentAccount), (byte) 3));
-        xi7.s1(this.currentAccount).a3(true);
-        xi7.s1(this.currentAccount).p3();
-        xi7.s1(this.currentAccount).K(false);
+        Utilities.d.b(new eta(hta.b(this.currentAccount), (byte) 3));
+        li7.s1(this.currentAccount).a3(true);
+        li7.s1(this.currentAccount).p3();
+        li7.s1(this.currentAccount).K(false);
         byte[] bArr = tL_auth_authorization.future_auth_token;
         if (bArr != null) {
             boolean z2 = o21.a;
-            mf4.b("saveLogInToken ".concat(new String(bArr, StandardCharsets.UTF_8)));
+            lf4.b("saveLogInToken ".concat(new String(bArr, StandardCharsets.UTF_8)));
             ArrayList b = y50.b();
             if (b == null) {
                 b = new ArrayList();
@@ -392,79 +398,79 @@ public final class nn6 extends e implements zu7 {
                 BackupAgent.a();
             }
         } else {
-            mf4.b("onAuthSuccess future_auth_token is empty");
+            lf4.b("onAuthSuccess future_auth_token is empty");
         }
         if (z) {
-            xi7 s1 = xi7.s1(this.currentAccount);
+            li7 s1 = li7.s1(this.currentAccount);
             s1.W1.put(0, true);
             s1.X1.put(0, true);
         }
-        dy6.d0(this.currentAccount).e1("tg_placeholders_android", false, true);
+        rx6.d0(this.currentAccount).e1("tg_placeholders_android", false, true);
         boolean z3 = tL_auth_authorization.setup_password_required;
         int i3 = tL_auth_authorization.otherwise_relogin_days;
         if (getParentActivity() != null) {
-            bm.n3(getParentActivity(), false);
+            am.n3(getParentActivity(), false);
         }
-        o1();
+        p1();
         if (getParentActivity() instanceof LaunchActivity) {
             if (this.y) {
                 this.y = false;
                 this.r0 = true;
-                ((LaunchActivity) getParentActivity()).O0(this.currentAccount, new t84((byte) 2, z));
+                ((LaunchActivity) getParentActivity()).O0(this.currentAccount, new s84((byte) 2, z));
                 this.r0 = false;
                 finishFragment();
                 return;
             }
             if (z && z3) {
-                fgc fgcVar = new fgc(6, null);
-                fgcVar.H = i3;
-                fgcVar.I = true;
-                presentFragment(fgcVar, true);
+                tfc tfcVar = new tfc(6, null);
+                tfcVar.J = i3;
+                tfcVar.K = true;
+                presentFragment(tfcVar, true);
             } else {
-                Bundle k = lu2.k("afterSignup", z);
-                cp6 cp6Var = new cp6();
-                cp6Var.t0(k);
-                presentFragment(cp6Var, true);
+                Bundle k = ku2.k("afterSignup", z);
+                bp6 bp6Var = new bp6();
+                bp6Var.u0(k);
+                presentFragment(bp6Var, true);
             }
-            dv7.f(this.currentAccount).k(dv7.l0, new Object[0]);
-            kh6.D0().V0(this.currentAccount, true);
-            am9.Z(true);
+            ru7.f(this.currentAccount).k(ru7.l0, new Object[0]);
+            jh6.D0().V0(this.currentAccount, true);
+            sl9.a0(true);
         } else if (getParentActivity() instanceof ExternalActionActivity) {
             ExternalActionActivity externalActionActivity = (ExternalActionActivity) getParentActivity();
             externalActionActivity.d(externalActionActivity.h, externalActionActivity.n, externalActionActivity.w, true, externalActionActivity.r, externalActionActivity.s ? 1 : 0);
-            externalActionActivity.c.Z();
+            externalActionActivity.c.Y();
             ActionBarLayout actionBarLayout = externalActionActivity.d;
             if (actionBarLayout != null) {
-                actionBarLayout.Z();
+                actionBarLayout.Y();
             }
-            hva hvaVar = externalActionActivity.e;
-            if (hvaVar != null) {
-                hvaVar.setVisibility(0);
+            bva bvaVar = externalActionActivity.e;
+            if (bvaVar != null) {
+                bvaVar.setVisibility(0);
             }
         }
     }
 
-    public final void D1() {
+    public final void E1() {
         if (this.R[this.K ? 1 : 0]) {
             if (this.W.getTag() != null) {
                 if (getParentActivity() == null) {
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = kh6.M0(2131744422, "StopLoadingTitle");
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = kh6.M0(2131744423, "StopLoading");
-                alertDialog$Builder.j(kh6.M0(2131742798, "WaitMore"), null);
-                alertDialog$Builder.g(kh6.M0(2131744431, "Stop"), new hk6(this, (byte) 0));
-                showDialog(deVar);
+                String M0 = jh6.M0(2131744408, "StopLoadingTitle");
+                ce ceVar = alertDialog$Builder.a;
+                ceVar.S = M0;
+                ceVar.U = jh6.M0(2131744409, "StopLoading");
+                alertDialog$Builder.j(jh6.M0(2131742784, "WaitMore"), null);
+                alertDialog$Builder.g(jh6.M0(2131744417, "Stop"), new gk6(this, (byte) 0));
+                showDialog(ceVar);
                 return;
             }
             this.b[this.a].h(null);
         }
     }
 
-    public final void F1() {
+    public final void G1() {
         int i = this.f0;
         if (i > 0) {
             i--;
@@ -474,18 +480,18 @@ public final class nn6 extends e implements zu7 {
             this.e0 = false;
             int i2 = this.a;
             if (i2 == 0) {
-                nva nvaVar = this.b[i2];
-                if (nvaVar instanceof mn6) {
+                hva hvaVar = this.b[i2];
+                if (hvaVar instanceof mn6) {
                     int i3 = mn6.i0;
-                    ((mn6) nvaVar).s();
+                    ((mn6) hvaVar).s();
                 }
             }
         }
     }
 
-    public final void G1(String str, TLRPC.auth_SentCode auth_sentcode) {
+    public final void H1(String str, TLRPC.auth_SentCode auth_sentcode) {
         if (this.fragmentView == null) {
-            this.s0 = new ry5(this, str, auth_sentcode, (byte) 20);
+            this.s0 = new ty5(this, str, auth_sentcode, (byte) 22);
             return;
         }
         this.e = true;
@@ -493,60 +499,60 @@ public final class nn6 extends e implements zu7 {
         bundle.putString("phone", "+" + str);
         bundle.putString("ephone", "+" + str);
         bundle.putString("phoneFormated", str);
-        q1(bundle, auth_sentcode, true);
+        r1(bundle, auth_sentcode, true);
     }
 
-    public final void I1(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str) {
+    public final void J1(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str) {
         if (!this.t0) {
             return;
         }
-        y1(false, true);
+        z1(false, true);
         this.t0 = false;
         TLRPC.TL_auth_resendCode tL_auth_resendCode = new TLRPC.TL_auth_resendCode();
         tL_auth_resendCode.phone_number = bundle.getString("phoneFormated");
         tL_auth_resendCode.phone_code_hash = auth_sentcode.phone_code_hash;
         tL_auth_resendCode.flags |= 1;
         tL_auth_resendCode.reason = str;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_resendCode, new zy3(this, bundle, (byte) 19), 10);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_resendCode, new xy3(this, bundle, (byte) 19), 10);
     }
 
-    public final void J1(boolean z, boolean z2) {
+    public final void K1(boolean z, boolean z2) {
         if (this.b0 == z && z2) {
             return;
         }
         this.b0 = z;
-        if (bm.D1()) {
+        if (am.D1()) {
             z = false;
         }
         if (z) {
-            bm.w1(this.fragmentView);
-            bm.Z2(getParentActivity(), this.classGuid);
+            am.w1(this.fragmentView);
+            am.Z2(getParentActivity(), this.classGuid);
             if (z2) {
                 ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
                 this.d = duration;
-                duration.setInterpolator(t63.f);
-                this.d.addUpdateListener(new gk6(this, (byte) 0));
-                this.d.addListener(new pk6(this, (byte) 0));
+                duration.setInterpolator(r63.f);
+                this.d.addUpdateListener(new fk6(this, (byte) 0));
+                this.d.addListener(new ok6(this, (byte) 0));
                 this.d.start();
                 return;
             }
             this.c.setVisibility(0);
             return;
         }
-        bm.C2(getParentActivity(), this.classGuid);
+        am.C2(getParentActivity(), this.classGuid);
         if (z2) {
             ValueAnimator duration2 = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(300L);
             this.d = duration2;
-            duration2.setInterpolator(pv3.e);
-            this.d.addUpdateListener(new gk6(this, (byte) 1));
-            this.d.addListener(new pk6(this, (byte) 1));
+            duration2.setInterpolator(nv3.e);
+            this.d.addUpdateListener(new fk6(this, (byte) 1));
+            this.d.addListener(new ok6(this, (byte) 1));
             this.d.start();
             return;
         }
         this.c.setVisibility(8);
     }
 
-    public final void K1(int i, boolean z, Bundle bundle, boolean z2) {
+    public final void L1(int i, boolean z, Bundle bundle, boolean z2) {
         boolean z3;
         int i2;
         if (i != 0 && i != 5 && i != 6 && i != 9 && i != 10 && i != 12 && i != 17 && i != 16) {
@@ -564,73 +570,73 @@ public final class nn6 extends e implements zu7 {
                 this.x = true;
             }
             this.K = true;
-            L1(false, z);
-            M1(false, z, false);
+            M1(false, z);
+            N1(false, z, false);
             this.K = false;
-            M1(false, z, false);
+            N1(false, z, false);
             if (!z) {
-                L1(true, false);
+                M1(true, false);
             }
         } else {
             this.K = false;
-            L1(false, z);
-            M1(false, z, false);
+            M1(false, z);
+            N1(false, z, false);
             if (i != 8) {
                 this.K = true;
             }
         }
-        nva[] nvaVarArr = this.b;
+        hva[] hvaVarArr = this.b;
         if (z) {
-            nva nvaVar = nvaVarArr[this.a];
-            nva nvaVar2 = nvaVarArr[i];
+            hva hvaVar = hvaVarArr[this.a];
+            hva hvaVar2 = hvaVarArr[i];
             this.a = i;
             ImageView imageView = this.V;
-            if (nvaVar2.b() || this.y) {
+            if (hvaVar2.b() || this.y) {
                 i3 = 0;
             }
             imageView.setVisibility(i3);
-            nvaVar2.m(bundle, false);
-            setParentActivityTitle(nvaVar2.getHeaderName());
-            nvaVar2.j();
-            Point point = bm.q;
+            hvaVar2.m(bundle, false);
+            setParentActivityTitle(hvaVar2.getHeaderName());
+            hvaVar2.j();
+            Point point = am.q;
             int i4 = point.x;
             if (z2) {
                 i4 = -i4;
             }
-            nvaVar2.setX(i4);
-            nvaVar2.setVisibility(0);
+            hvaVar2.setX(i4);
+            hvaVar2.setVisibility(0);
             AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.addListener(new nx(this, z3, nvaVar, (byte) 6));
+            animatorSet.addListener(new mx(this, z3, hvaVar, (byte) 6));
             Property property = View.TRANSLATION_X;
             int i5 = point.x;
             if (!z2) {
                 i5 = -i5;
             }
-            animatorSet.playTogether(ObjectAnimator.ofFloat(nvaVar, property, i5), ObjectAnimator.ofFloat(nvaVar2, property, 0.0f));
+            animatorSet.playTogether(ObjectAnimator.ofFloat(hvaVar, property, i5), ObjectAnimator.ofFloat(hvaVar2, property, 0.0f));
             animatorSet.setDuration(300L);
             animatorSet.setInterpolator(new AccelerateDecelerateInterpolator());
             animatorSet.start();
-            J1(nvaVar2.a(), true);
+            K1(hvaVar2.a(), true);
             return;
         }
         ImageView imageView2 = this.V;
-        if (!nvaVarArr[i].b() && !this.y) {
+        if (!hvaVarArr[i].b() && !this.y) {
             i2 = 8;
         } else {
             i2 = 0;
         }
         imageView2.setVisibility(i2);
-        nvaVarArr[this.a].setVisibility(8);
-        nvaVarArr[this.a].g();
+        hvaVarArr[this.a].setVisibility(8);
+        hvaVarArr[this.a].g();
         this.a = i;
-        nvaVarArr[i].m(bundle, false);
-        nvaVarArr[i].setVisibility(0);
-        setParentActivityTitle(nvaVarArr[i].getHeaderName());
-        nvaVarArr[i].j();
-        J1(nvaVarArr[i].a(), false);
+        hvaVarArr[i].m(bundle, false);
+        hvaVarArr[i].setVisibility(0);
+        setParentActivityTitle(hvaVarArr[i].getHeaderName());
+        hvaVarArr[i].j();
+        K1(hvaVarArr[i].a(), false);
     }
 
-    public final void L1(boolean z, boolean z2) {
+    public final void M1(boolean z, boolean z2) {
         TimeInterpolator timeInterpolator;
         boolean z3 = this.K;
         boolean z4 = !z3 ? 1 : 0;
@@ -655,10 +661,10 @@ public final class nn6 extends e implements zu7 {
                 int i = 150;
                 if (!z3) {
                     if (z) {
-                        timeInterpolator = bm.F;
+                        timeInterpolator = am.F;
                         i = 200;
                     } else {
-                        timeInterpolator = bm.G;
+                        timeInterpolator = am.G;
                     }
                 } else {
                     timeInterpolator = null;
@@ -672,13 +678,13 @@ public final class nn6 extends e implements zu7 {
         }
     }
 
-    public final void M1(boolean z, boolean z2, boolean z3) {
+    public final void N1(boolean z, boolean z2, boolean z3) {
         boolean[] zArr = this.l0;
         if (z2 && zArr[this.K ? 1 : 0] == z && !z3) {
             return;
         }
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            bm.f3(new kk6(this, z, z2, z3));
+            am.f3(new jk6(this, z, z2, z3));
             return;
         }
         boolean z4 = this.K;
@@ -689,13 +695,13 @@ public final class nn6 extends e implements zu7 {
                 boolean z5 = zArr2[z4 ? 1 : 0];
                 Runnable[] runnableArr = this.m0;
                 if (z5) {
-                    bm.r(runnableArr[z4 ? 1 : 0]);
+                    am.r(runnableArr[z4 ? 1 : 0]);
                     zArr2[this.K ? 1 : 0] = false;
                     return;
                 } else if (z) {
-                    kk6 kk6Var = new kk6(this, z4 ? 1 : 0, z, z2);
-                    runnableArr[z4 ? 1 : 0] = kk6Var;
-                    bm.g3(kk6Var, 2000L);
+                    jk6 jk6Var = new jk6(this, z4 ? 1 : 0, z, z2);
+                    runnableArr[z4 ? 1 : 0] = jk6Var;
+                    am.g3(jk6Var, 2000L);
                     zArr2[this.K ? 1 : 0] = true;
                     return;
                 }
@@ -709,7 +715,7 @@ public final class nn6 extends e implements zu7 {
             animatorSet.cancel();
         }
         if (!z4) {
-            this.O.f(z, z2);
+            this.O.b.a(z, z2);
             return;
         }
         float f = 0.0f;
@@ -721,8 +727,8 @@ public final class nn6 extends e implements zu7 {
                 f = 1.0f;
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            ofFloat.addListener(new si4((byte) 12, this, z));
-            ofFloat.addUpdateListener(new gk6(this, (byte) 2));
+            ofFloat.addListener(new ri4((byte) 12, this, z));
+            ofFloat.addUpdateListener(new fk6(this, (byte) 2));
             this.M.playTogether(ofFloat);
             this.M.setDuration(150L);
             this.M.start();
@@ -743,20 +749,20 @@ public final class nn6 extends e implements zu7 {
         this.W.setAlpha(0.0f);
     }
 
-    public final boolean N1(View view) {
-        if (!s1()) {
-            return bm.H3(view);
+    public final boolean O1(View view) {
+        if (!t1()) {
+            return am.H3(view);
         }
         return true;
     }
 
-    public final void O1(boolean z, boolean z2) {
+    public final void P1(boolean z, boolean z2) {
         if (z == this.A0) {
             return;
         }
-        fk6 fk6Var = this.B0;
-        if (fk6Var != null) {
-            bm.r(fk6Var);
+        ek6 ek6Var = this.B0;
+        if (ek6Var != null) {
+            am.r(ek6Var);
             this.B0 = null;
         }
         this.A0 = z;
@@ -770,7 +776,7 @@ public final class nn6 extends e implements zu7 {
             if (z) {
                 f = 1.0f;
             }
-            animate.alpha(f).withEndAction(new mjc((byte) 26, this, z)).start();
+            animate.alpha(f).withEndAction(new cjc((byte) 26, this, z)).start();
             return;
         }
         if (!z) {
@@ -784,69 +790,69 @@ public final class nn6 extends e implements zu7 {
         imageView2.setAlpha(f);
     }
 
-    public final void P1(String str, String str2, String str3) {
+    public final void Q1(String str, String str2, String str3) {
         if (this.W.getTag() != null) {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = kh6.M0(2131745760, "ResetMyAccountWarningText");
-        de deVar = alertDialog$Builder.a;
-        deVar.U = M0;
-        deVar.S = kh6.M0(2131745762, "ResetMyAccountWarning");
-        alertDialog$Builder.j(kh6.M0(2131745761, "ResetMyAccountWarningReset"), new lu((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
-        alertDialog$Builder.g(kh6.M0(2131752563, "Cancel"), null);
-        showDialog(deVar);
+        String M0 = jh6.M0(2131745752, "ResetMyAccountWarningText");
+        ce ceVar = alertDialog$Builder.a;
+        ceVar.U = M0;
+        ceVar.S = jh6.M0(2131745754, "ResetMyAccountWarning");
+        alertDialog$Builder.j(jh6.M0(2131745753, "ResetMyAccountWarningReset"), new lu((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
+        alertDialog$Builder.g(jh6.M0(2131752564, "Cancel"), null);
+        showDialog(ceVar);
     }
 
-    public final void Q1() {
+    public final void R1() {
         boolean z;
-        this.fragmentView.setBackgroundColor(nwb.x0(null, nwb.d6, false));
+        this.fragmentView.setBackgroundColor(jwb.x0(null, jwb.d6, false));
         ImageView imageView = this.V;
-        int i = nwb.G6;
-        int x0 = nwb.x0(null, i, false);
-        m1(imageView, x0, this.v0, PorterDuff.Mode.SRC_ATOP);
+        int i = jwb.G6;
+        int x0 = jwb.x0(null, i, false);
+        n1(imageView, x0, this.v0, PorterDuff.Mode.SRC_ATOP);
         this.v0 = x0;
         ImageView imageView2 = this.V;
-        int i2 = nwb.i6;
-        int x02 = nwb.x0(null, i2, false);
-        n1(imageView2, x02, this.w0);
+        int i2 = jwb.i6;
+        int x02 = jwb.x0(null, i2, false);
+        o1(imageView2, x02, this.w0);
         this.w0 = x02;
-        int x03 = nwb.x0(null, i, false);
+        int x03 = jwb.x0(null, i, false);
         if (x03 != this.x0 || this.Y.getColorFilter() == null) {
             this.Y.setColorFilter(new PorterDuffColorFilter(x03, PorterDuff.Mode.SRC_IN));
             this.x0 = x03;
         }
         ImageView imageView3 = this.X;
-        int x04 = nwb.x0(null, i2, false);
-        n1(imageView3, x04, this.y0);
+        int x04 = jwb.x0(null, i2, false);
+        o1(imageView3, x04, this.y0);
         this.y0 = x04;
         RadialProgressView radialProgressView = this.W;
-        int i3 = nwb.P9;
-        radialProgressView.setProgressColor(nwb.x0(null, i3, false));
+        int i3 = jwb.P9;
+        radialProgressView.setProgressColor(jwb.x0(null, i3, false));
         this.O.updateColors();
-        this.N.setColor(nwb.x0(null, nwb.O9, false));
-        this.N.setBackgroundColor(nwb.x0(null, i3, false));
-        for (nva nvaVar : this.b) {
-            nvaVar.updateColors();
+        this.N.setColor(jwb.x0(null, jwb.O9, false));
+        this.N.setBackgroundColor(jwb.x0(null, i3, false));
+        for (hva hvaVar : this.b) {
+            hvaVar.updateColors();
         }
-        t73 t73Var = this.c;
-        r73 r73Var = t73Var.a;
-        int x05 = nwb.x0(null, nwb.G6, false);
-        if (x05 != t73Var.s || r73Var.getColorFilter() == null) {
-            t73Var.s = x05;
-            r73Var.setColorFilter(x05, PorterDuff.Mode.SRC_ATOP);
+        r73 r73Var = this.c;
+        p73 p73Var = r73Var.a;
+        int x05 = jwb.x0(null, jwb.G6, false);
+        if (x05 != r73Var.s || p73Var.getColorFilter() == null) {
+            r73Var.s = x05;
+            p73Var.setColorFilter(x05, PorterDuff.Mode.SRC_ATOP);
         }
-        int x06 = nwb.x0(null, nwb.i6, false);
+        int x06 = jwb.x0(null, jwb.i6, false);
         int o = vo2.o(x06, 30);
-        if (x06 != t73Var.w) {
+        if (x06 != r73Var.w) {
             z = true;
         } else {
             z = false;
         }
-        t73Var.w = x06;
+        r73Var.w = x06;
         int i4 = 0;
         while (true) {
-            View[] viewArr = t73Var.c;
+            View[] viewArr = r73Var.c;
             if (i4 >= viewArr.length) {
                 break;
             }
@@ -854,14 +860,14 @@ public final class nn6 extends e implements zu7 {
             if (view != null) {
                 if (view.getBackground() != null) {
                     if (z) {
-                        nwb.H1(view.getBackground(), x06, false);
-                        nwb.H1(view.getBackground(), o, true);
+                        jwb.H1(view.getBackground(), x06, false);
+                        jwb.H1(view.getBackground(), o, true);
                     }
                 } else {
-                    t73.a(i4, view);
+                    r73.a(i4, view);
                 }
-                if (view instanceof s73) {
-                    ((s73) view).updateColors();
+                if (view instanceof q73) {
+                    ((q73) view).updateColors();
                 }
             }
             i4++;
@@ -873,7 +879,7 @@ public final class nn6 extends e implements zu7 {
         }
     }
 
-    public final void R1(boolean z, boolean z2) {
+    public final void S1(boolean z, boolean z2) {
         boolean z3;
         boolean z4;
         boolean z5;
@@ -901,22 +907,22 @@ public final class nn6 extends e implements zu7 {
                 }
                 if (z3) {
                     this.Y.b(true, z4, z);
-                    O1(true, z);
-                } else if ((getMessagesController().n3 && !bna.u1.isEmpty()) || z5) {
+                    P1(true, z);
+                } else if ((getMessagesController().n3 && !uma.u1.isEmpty()) || z5) {
                     this.Y.b(true, z4, z);
                     if (this.A0) {
                         return;
                     }
-                    fk6 fk6Var = this.B0;
-                    if (fk6Var != null) {
-                        bm.r(fk6Var);
+                    ek6 ek6Var = this.B0;
+                    if (ek6Var != null) {
+                        am.r(ek6Var);
                     }
                     this.A0 = true;
-                    fk6 fk6Var2 = new fk6(this, (byte) 1);
-                    this.B0 = fk6Var2;
-                    bm.g3(fk6Var2, 5000L);
+                    ek6 ek6Var2 = new ek6(this, (byte) 1);
+                    this.B0 = ek6Var2;
+                    am.g3(ek6Var2, 5000L);
                 } else {
-                    O1(false, z);
+                    P1(false, z);
                 }
             }
         }
@@ -932,7 +938,7 @@ public final class nn6 extends e implements zu7 {
                     onRemoveFromParent();
                     viewGroup.removeViewInLayout(this.fragmentView);
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                 }
             }
             if (this.r0) {
@@ -947,7 +953,7 @@ public final class nn6 extends e implements zu7 {
                 try {
                     viewGroup2.removeViewInLayout(this.actionBar);
                 } catch (Exception e2) {
-                    mf4.g(e2, true);
+                    lf4.g(e2, true);
                 }
             }
             this.actionBar = null;
@@ -957,401 +963,16 @@ public final class nn6 extends e implements zu7 {
     }
 
     @Override
-    public final View createView(Context context) {
-        int i;
-        Bundle bundle;
-        int i2;
-        int i3;
-        boolean z;
-        boolean z2;
-        int i4;
-        int i5;
-        boolean z3;
-        float f;
-        float f2;
-        float f3;
-        View view = this.q0;
-        if (view != null) {
-            this.fragmentView = view;
-            this.q0 = null;
-            return view;
-        }
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setActionBarMenuOnItemClick(new rx5(this, (byte) 5));
-        this.K = false;
-        boolean[] zArr = this.R;
-        zArr[0] = true;
-        zArr[1] = false;
-        ha1 ha1Var = new ha1((byte) 5, context, this);
-        this.T = ha1Var;
-        ha1Var.setDelegate(new gx0(this, (byte) 1));
-        this.fragmentView = this.T;
-        jd jdVar = new jd(this, context, (byte) 4);
-        jdVar.setFillViewport(true);
-        this.T.addView(jdVar, k1f.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.Z = linearLayout;
-        linearLayout.setOrientation(1);
-        jdVar.addView(this.Z, k1f.x(-1, -2, 51));
-        Space space = new Space(context);
-        this.p0 = space;
-        if (bm.R1()) {
-            i = 0;
-        } else {
-            i = bm.m;
-        }
-        space.setMinimumHeight(i);
-        this.Z.addView(this.p0);
-        i46 i46Var = new i46((byte) 2, context, this);
-        this.a0 = i46Var;
-        this.Z.addView(i46Var, k1f.l(1.0f, -1, 0));
-        t73 t73Var = new t73(context);
-        this.c = t73Var;
-        t73Var.setViewToFindFocus(this.a0);
-        this.Z.addView(this.c, k1f.o(-1, 230));
-        mn6 mn6Var = new mn6(this, context);
-        nva[] nvaVarArr = this.b;
-        nvaVarArr[0] = mn6Var;
-        nvaVarArr[1] = new rm6(this, context, 1);
-        nvaVarArr[2] = new rm6(this, context, 2);
-        nvaVarArr[3] = new rm6(this, context, 3);
-        nvaVarArr[4] = new rm6(this, context, 4);
-        nvaVarArr[5] = new am6(this, context);
-        nvaVarArr[6] = new il6(this, context);
-        nvaVarArr[7] = new tl6(this, context);
-        nvaVarArr[8] = new bm6(this, context);
-        nvaVarArr[9] = new fl6(this, context, 0);
-        nvaVarArr[10] = new fl6(this, context, 1);
-        nvaVarArr[11] = new rm6(this, context, 11);
-        nvaVarArr[12] = new dm6(this, context);
-        nvaVarArr[13] = new al6(this, context, true);
-        nvaVarArr[14] = new al6(this, context, false);
-        nvaVarArr[15] = new rm6(this, context, 15);
-        nvaVarArr[16] = new pl6(this, context, 16);
-        nvaVarArr[17] = new pl6(this, context, 17);
-        int i6 = 18;
-        nvaVarArr[18] = new wm6(this, context);
-        int i7 = 0;
-        while (i7 < nvaVarArr.length) {
-            nva nvaVar = nvaVarArr[i7];
-            if (i7 == 0) {
-                i5 = 0;
-            } else {
-                i5 = 8;
-            }
-            nvaVar.setVisibility(i5);
-            if (i7 != i6) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            i46 i46Var2 = this.a0;
-            nva nvaVar2 = nvaVarArr[i7];
-            if (bm.R1()) {
-                f = 26.0f;
-            } else {
-                f = 18.0f;
-            }
-            if (z3) {
-                f2 = 30.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            if (bm.R1()) {
-                f3 = 26.0f;
-            } else {
-                f3 = 18.0f;
-            }
-            i46Var2.addView(nvaVar2, k1f.d(-1, -1.0f, 17, f, f2, f3, 0.0f));
-            i7++;
-            i6 = 18;
-        }
-        if (this.G == 0) {
-            bundle = x1(this.currentAccount, this.y);
-        } else {
-            bundle = null;
-        }
-        if (bundle != null && ((i4 = bundle.getInt("currentViewNum", 0)) < 0 || i4 >= nvaVarArr.length)) {
-            bundle = null;
-        }
-        if (bundle != null) {
-            this.a = bundle.getInt("currentViewNum", 0);
-            if (bundle.getInt("syncContacts", 1) == 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            int i8 = this.a;
-            if (i8 >= 1 && i8 <= 4) {
-                int i9 = bundle.getInt("open");
-                if (i9 != 0 && Math.abs((System.currentTimeMillis() / 1000) - i9) >= 86400) {
-                    this.a = 0;
-                    o1();
-                    bundle = null;
-                }
-            } else if (i8 == 6) {
-                if (((il6) nvaVarArr[6]).n == null) {
-                    this.a = 0;
-                    o1();
-                    bundle = null;
-                }
-            } else if (i8 == 7 && ((tl6) nvaVarArr[7]).h == null) {
-                this.a = 0;
-                o1();
-                bundle = null;
-            }
-        }
-        it4 it4Var = new it4(this.resourceProvider, context, false);
-        this.O = it4Var;
-        it4Var.e(zArr[0], false);
-        this.P = new kv9(this.O);
-        ha1 ha1Var2 = this.T;
-        it4 it4Var2 = this.O;
-        if (kh6.a0) {
-            i2 = 3;
-        } else {
-            i2 = 5;
-        }
-        ha1Var2.addView(it4Var2, k1f.d(56, 56.0f, i2 | 80, 20.0f, 0.0f, 20.0f, 14.0f));
-        this.O.setOnClickListener(new View.OnClickListener(this) {
-            public final nn6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                nn6 nn6Var = this.b;
-                switch (b) {
-                    case 0:
-                        nn6Var.D1();
-                        return;
-                    case 1:
-                        if (nn6Var.onBackPressed(true)) {
-                            nn6Var.finishFragment();
-                            return;
-                        }
-                        return;
-                    case 2:
-                        lj3 lj3Var = nn6Var.h0;
-                        if (lj3Var != null) {
-                            lj3Var.run();
-                        }
-                        nn6Var.finishFragment();
-                        return;
-                    default:
-                        nn6Var.presentFragment(new ProxyListActivity());
-                        return;
-                }
-            }
-        });
-        ((fya) this.P.c).b(new q20(this, (byte) 6));
-        ImageView imageView = new ImageView(context);
-        this.V = imageView;
-        imageView.setImageResource(2131231246);
-        this.V.setOnClickListener(new View.OnClickListener(this) {
-            public final nn6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                nn6 nn6Var = this.b;
-                switch (b) {
-                    case 0:
-                        nn6Var.D1();
-                        return;
-                    case 1:
-                        if (nn6Var.onBackPressed(true)) {
-                            nn6Var.finishFragment();
-                            return;
-                        }
-                        return;
-                    case 2:
-                        lj3 lj3Var = nn6Var.h0;
-                        if (lj3Var != null) {
-                            lj3Var.run();
-                        }
-                        nn6Var.finishFragment();
-                        return;
-                    default:
-                        nn6Var.presentFragment(new ProxyListActivity());
-                        return;
-                }
-            }
-        });
-        this.V.setContentDescription(kh6.M0(2131754874, null));
-        int M = bm.M(4.0f);
-        this.V.setPadding(M, M, M, M);
-        this.T.addView(this.V, k1f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
-        if (this.h0 != null && !this.j0 && this.k0) {
-            TextView textView = new TextView(context);
-            this.i0 = textView;
-            textView.setGravity(19);
-            this.i0.setTextSize(1, 15.0f);
-            this.i0.setLineSpacing(bm.M(2.0f), 1.0f);
-            this.i0.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-            this.i0.setText(kh6.M0(2131742308, null));
-            lxb.X(this.i0, nwb.q6, null);
-            this.T.addView(this.i0, k1f.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
-            this.i0.setOnClickListener(new View.OnClickListener(this) {
-                public final nn6 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view2) {
-                    byte b = r2;
-                    nn6 nn6Var = this.b;
-                    switch (b) {
-                        case 0:
-                            nn6Var.D1();
-                            return;
-                        case 1:
-                            if (nn6Var.onBackPressed(true)) {
-                                nn6Var.finishFragment();
-                                return;
-                            }
-                            return;
-                        case 2:
-                            lj3 lj3Var = nn6Var.h0;
-                            if (lj3Var != null) {
-                                lj3Var.run();
-                            }
-                            nn6Var.finishFragment();
-                            return;
-                        default:
-                            nn6Var.presentFragment(new ProxyListActivity());
-                            return;
-                    }
-                }
-            });
-        }
-        ImageView imageView2 = new ImageView(context);
-        this.X = imageView2;
-        n59 n59Var = new n59(context);
-        this.Y = n59Var;
-        imageView2.setImageDrawable(n59Var);
-        this.X.setOnClickListener(new View.OnClickListener(this) {
-            public final nn6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                nn6 nn6Var = this.b;
-                switch (b) {
-                    case 0:
-                        nn6Var.D1();
-                        return;
-                    case 1:
-                        if (nn6Var.onBackPressed(true)) {
-                            nn6Var.finishFragment();
-                            return;
-                        }
-                        return;
-                    case 2:
-                        lj3 lj3Var = nn6Var.h0;
-                        if (lj3Var != null) {
-                            lj3Var.run();
-                        }
-                        nn6Var.finishFragment();
-                        return;
-                    default:
-                        nn6Var.presentFragment(new ProxyListActivity());
-                        return;
-                }
-            }
-        });
-        this.X.setAlpha(0.0f);
-        this.X.setVisibility(8);
-        this.T.addView(this.X, k1f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
-        R1(false, true);
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.W = radialProgressView;
-        radialProgressView.setSize(bm.M(20.0f));
-        this.W.setAlpha(0.0f);
-        this.W.setScaleX(0.1f);
-        this.W.setScaleY(0.1f);
-        this.T.addView(this.W, k1f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
-        ibc ibcVar = new ibc(context);
-        this.N = ibcVar;
-        ibcVar.setTransformType(0);
-        this.N.setProgress(1.0f);
-        this.N.setDrawBackground(false);
-        this.O.setContentDescription(kh6.M0(2131751312, null));
-        this.O.addView(this.N, k1f.e(56, 56, 17));
-        this.O.a(this.N);
-        if (bundle != null) {
-            this.f = true;
-        }
-        for (int i10 = 0; i10 < nvaVarArr.length; i10++) {
-            nva nvaVar3 = nvaVarArr[i10];
-            if (bundle != null) {
-                if (i10 >= 1 && i10 <= 4) {
-                    if (i10 == this.a) {
-                        nvaVar3.k(bundle);
-                    }
-                } else {
-                    nvaVar3.k(bundle);
-                }
-            }
-            if (this.a == i10) {
-                ImageView imageView3 = this.V;
-                if (!nvaVar3.b() && !this.y && this.G != 2) {
-                    i3 = 8;
-                } else {
-                    i3 = 0;
-                }
-                imageView3.setVisibility(i3);
-                nvaVar3.setVisibility(0);
-                nvaVar3.j();
-                J1(nvaVar3.a(), false);
-                this.K = false;
-                if (i10 != 0 && i10 != 5 && i10 != 6 && i10 != 9 && i10 != 10 && i10 != 12) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                L1(z, false);
-                if (i10 == 1 || i10 == 2 || i10 == 3 || i10 == 4) {
-                    this.K = true;
-                }
-            } else if (nvaVar3.getVisibility() != 8) {
-                nvaVar3.setVisibility(8);
-                nvaVar3.g();
-            }
-        }
-        this.f = false;
-        Q1();
-        if (this.G == 1) {
-            q1(this.I, this.J, false);
-        }
-        ry5 ry5Var = this.s0;
-        if (ry5Var != null) {
-            this.s0 = null;
-            ry5Var.run();
-        }
-        return this.fragmentView;
+    public final android.view.View createView(android.content.Context r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn6.createView(android.content.Context):android.view.View");
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.V1) {
-            R1(true, false);
-        } else if (i == dv7.u1 && this.k0) {
-            xi7 messagesController = getMessagesController();
+        if (i == ru7.V1) {
+            S1(true, false);
+        } else if (i == ru7.u1 && this.k0) {
+            li7 messagesController = getMessagesController();
             if (!messagesController.x3.contains("SETUP_LOGIN_EMAIL") && !messagesController.x3.contains("SETUP_LOGIN_EMAIL_NOSKIP")) {
                 finishFragment();
             }
@@ -1360,12 +981,12 @@ public final class nn6 extends e implements zu7 {
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return o8f.a(new c20(this, (byte) 9), nwb.G6, nwb.D6, nwb.H6, nwb.i6, nwb.P9, nwb.O9, nwb.k6, nwb.l6, nwb.I6, nwb.q7, nwb.y6, nwb.i7, nwb.q6, nwb.Li, nwb.Q9, nwb.p7, nwb.J6, nwb.Y6, nwb.W6, nwb.X6, nwb.h5, nwb.q5, nwb.j5);
+        return f8f.a(new b20(this, (byte) 9), jwb.G6, jwb.D6, jwb.H6, jwb.i6, jwb.P9, jwb.O9, jwb.k6, jwb.l6, jwb.I6, jwb.q7, jwb.y6, jwb.i7, jwb.q6, jwb.Li, jwb.Q9, jwb.p7, jwb.J6, jwb.Y6, jwb.W6, jwb.X6, jwb.h5, jwb.q5, jwb.j5);
     }
 
     @Override
     public final boolean isLightStatusBar() {
-        if (vo2.h(nwb.x0(null, nwb.d6, true)) > 0.699999988079071d) {
+        if (vo2.h(jwb.x0(null, jwb.d6, true)) > 0.699999988079071d) {
             return true;
         }
         return false;
@@ -1376,24 +997,11 @@ public final class nn6 extends e implements zu7 {
         return !this.k0;
     }
 
-    public final void o1() {
-        String str;
-        Context context = a.b;
-        if (this.y) {
-            str = "_" + this.currentAccount;
-        } else {
-            str = "";
-        }
-        SharedPreferences.Editor edit = context.getSharedPreferences("logininfo2".concat(str), 0).edit();
-        edit.clear();
-        edit.commit();
-    }
-
     @Override
     public final void onActivityResultFragment(int i, int i2, Intent intent) {
-        am6 am6Var = (am6) this.b[5];
-        if (am6Var != null) {
-            am6Var.N.h(i, i2, intent);
+        zl6 zl6Var = (zl6) this.b[5];
+        if (zl6Var != null) {
+            zl6Var.N.h(i, i2, intent);
         }
     }
 
@@ -1401,59 +1009,59 @@ public final class nn6 extends e implements zu7 {
     public final boolean onBackPressed(boolean z) {
         if (!this.k0 || this.a != 12) {
             int i = this.a;
-            nva[] nvaVarArr = this.b;
+            hva[] hvaVarArr = this.b;
             if (i == 0 || (this.G == 3 && i == 12)) {
                 if (z) {
-                    for (nva nvaVar : nvaVarArr) {
-                        if (nvaVar != null) {
-                            nvaVar.f();
+                    for (hva hvaVar : hvaVarArr) {
+                        if (hvaVar != null) {
+                            hvaVar.f();
                         }
                     }
-                    o1();
+                    p1();
                 }
                 return true;
             } else if (i == 6) {
                 if (z) {
-                    nvaVarArr[i].c(true);
-                    K1(0, true, null, true);
+                    hvaVarArr[i].c(true);
+                    L1(0, true, null, true);
                     return false;
                 }
             } else if (i != 7 && i != 8) {
                 if ((i < 1 || i > 4) && i != 11 && i != 15) {
                     if (i == 5) {
                         if (z) {
-                            ((am6) nvaVarArr[i]).x.callOnClick();
+                            ((zl6) hvaVarArr[i]).x.callOnClick();
                             return false;
                         }
                     } else if (i == 9) {
                         if (z) {
-                            nvaVarArr[i].c(true);
-                            K1(7, true, null, true);
+                            hvaVarArr[i].c(true);
+                            L1(7, true, null, true);
                             return false;
                         }
                     } else if (i == 10) {
                         if (z) {
-                            nvaVarArr[i].c(true);
-                            K1(9, true, null, true);
+                            hvaVarArr[i].c(true);
+                            L1(9, true, null, true);
                             return false;
                         }
                     } else if (i == 13) {
                         if (z) {
-                            nvaVarArr[i].c(true);
-                            K1(12, true, null, true);
+                            hvaVarArr[i].c(true);
+                            L1(12, true, null, true);
                             return false;
                         }
-                    } else if (z && nvaVarArr[i].c(true)) {
-                        K1(0, true, null, true);
+                    } else if (z && hvaVarArr[i].c(true)) {
+                        L1(0, true, null, true);
                         return false;
                     }
-                } else if (z && nvaVarArr[i].c(false)) {
-                    K1(0, true, null, true);
+                } else if (z && hvaVarArr[i].c(false)) {
+                    L1(0, true, null, true);
                     return false;
                 }
             } else if (z) {
-                nvaVarArr[i].c(true);
-                K1(6, true, null, true);
+                hvaVarArr[i].c(true);
+                L1(6, true, null, true);
             }
         }
         return false;
@@ -1461,7 +1069,7 @@ public final class nn6 extends e implements zu7 {
 
     @Override
     public final void onConfigurationChanged(Configuration configuration) {
-        J1(this.b[this.a].a(), false);
+        K1(this.b[this.a].a(), false);
         bn6 bn6Var = this.c0;
         if (bn6Var != null) {
             int i = bn6.G;
@@ -1490,12 +1098,12 @@ public final class nn6 extends e implements zu7 {
         if (dialog == this.n) {
             ArrayList arrayList2 = this.s;
             if (!arrayList2.isEmpty() && getParentActivity() != null) {
-                bm.g3(new fk6(this, (byte) 0), 200L);
+                am.g3(new ek6(this, (byte) 0), 200L);
                 this.f0++;
                 try {
                     getParentActivity().requestPermissions((String[]) arrayList2.toArray(new String[0]), 7);
                 } catch (Exception unused2) {
-                    F1();
+                    G1();
                 }
             }
         }
@@ -1503,8 +1111,8 @@ public final class nn6 extends e implements zu7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, dv7.V1);
-        getNotificationCenter().b(this, dv7.u1);
+        getNotificationCenter().b(this, ru7.V1);
+        getNotificationCenter().b(this, ru7.u1);
         return super.onFragmentCreate();
     }
 
@@ -1514,28 +1122,28 @@ public final class nn6 extends e implements zu7 {
         super.onFragmentDestroy();
         int i = 0;
         while (true) {
-            nva[] nvaVarArr = this.b;
-            if (i >= nvaVarArr.length) {
+            hva[] hvaVarArr = this.b;
+            if (i >= hvaVarArr.length) {
                 break;
             }
-            nva nvaVar = nvaVarArr[i];
-            if (nvaVar != null) {
-                nvaVar.f();
+            hva hvaVar = hvaVarArr[i];
+            if (hvaVar != null) {
+                hvaVar.f();
             }
             i++;
         }
-        de deVar = this.S;
-        if (deVar != null) {
-            deVar.dismiss();
+        ce ceVar = this.S;
+        if (ceVar != null) {
+            ceVar.dismiss();
             this.S = null;
         }
         for (Runnable runnable : this.m0) {
             if (runnable != null) {
-                bm.r(runnable);
+                am.r(runnable);
             }
         }
-        getNotificationCenter().n(this, dv7.V1);
-        getNotificationCenter().n(this, dv7.u1);
+        getNotificationCenter().n(this, ru7.V1);
+        getNotificationCenter().n(this, ru7.u1);
     }
 
     @Override
@@ -1544,57 +1152,57 @@ public final class nn6 extends e implements zu7 {
         if (this.y) {
             ConnectionsManager.getInstance(this.currentAccount).setAppPaused(true, false);
         }
-        bm.C2(getParentActivity(), this.classGuid);
+        am.C2(getParentActivity(), this.classGuid);
     }
 
     @Override
     public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
         boolean z;
         if (i == 7 && (strArr.length == 0 || iArr.length == 0)) {
-            F1();
+            G1();
         } else if (strArr.length != 0 && iArr.length != 0) {
             if (iArr[0] == 0) {
                 z = true;
             } else {
                 z = false;
             }
-            nva[] nvaVarArr = this.b;
+            hva[] hvaVarArr = this.b;
             if (i == 6) {
                 this.w = false;
                 int i2 = this.a;
                 if (i2 == 0) {
-                    nva nvaVar = nvaVarArr[i2];
-                    ((mn6) nvaVar).O = true;
-                    nvaVar.h(null);
+                    hva hvaVar = hvaVarArr[i2];
+                    ((mn6) hvaVar).O = true;
+                    hvaVar.h(null);
                 }
             } else if (i == 7) {
                 this.x = false;
                 int i3 = this.a;
                 if (i3 == 0) {
-                    ((mn6) nvaVarArr[i3]).p();
+                    ((mn6) hvaVarArr[i3]).p();
                 }
-                F1();
+                G1();
             } else if (i == 20) {
                 if (z) {
-                    ((am6) nvaVarArr[5]).N.l();
+                    ((zl6) hvaVarArr[5]).N.l();
                 }
             } else if (i == 151 && z) {
-                am6 am6Var = (am6) nvaVarArr[5];
-                am6Var.post(new ok6(am6Var, (byte) 0));
+                zl6 zl6Var = (zl6) hvaVarArr[5];
+                zl6Var.post(new nk6(zl6Var, (byte) 0));
             }
         }
     }
 
     @Override
     public final void onResume() {
-        nva nvaVar;
+        hva hvaVar;
         int i;
-        nva[] nvaVarArr = this.b;
+        hva[] hvaVarArr = this.b;
         super.onResume();
         if (this.y) {
             ConnectionsManager.getInstance(this.currentAccount).setAppPaused(false, false);
         }
-        bm.Y2(getParentActivity(), this.classGuid);
+        am.Y2(getParentActivity(), this.classGuid);
         View view = this.fragmentView;
         if (view != null) {
             view.requestLayout();
@@ -1602,26 +1210,26 @@ public final class nn6 extends e implements zu7 {
         try {
             int i2 = this.a;
             if (i2 >= 1 && i2 <= 4) {
-                nva nvaVar2 = nvaVarArr[i2];
-                if ((nvaVar2 instanceof rm6) && (i = ((rm6) nvaVar2).W) != 0 && Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
-                    nvaVarArr[this.a].c(true);
-                    K1(0, false, null, true);
+                hva hvaVar2 = hvaVarArr[i2];
+                if ((hvaVar2 instanceof qm6) && (i = ((qm6) hvaVar2).W) != 0 && Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                    hvaVarArr[this.a].c(true);
+                    L1(0, false, null, true);
                 }
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
         int i3 = this.a;
-        if (i3 == 0 && !this.d0 && (nvaVar = nvaVarArr[i3]) != null) {
-            nvaVar.j();
+        if (i3 == 0 && !this.d0 && (hvaVar = hvaVarArr[i3]) != null) {
+            hvaVar.j();
         }
-        if (s1()) {
-            bm.w1(this.fragmentView);
-            bm.Z2(getParentActivity(), this.classGuid);
+        if (t1()) {
+            am.w1(this.fragmentView);
+            am.Z2(getParentActivity(), this.classGuid);
         }
         int i4 = this.a;
-        if (i4 >= 0 && i4 < nvaVarArr.length) {
-            nvaVarArr[i4].i();
+        if (i4 >= 0 && i4 < hvaVarArr.length) {
+            hvaVarArr[i4].i();
         }
     }
 
@@ -1629,19 +1237,32 @@ public final class nn6 extends e implements zu7 {
     public final void onThemeColorsChanged() {
         try {
             if (this.fragmentView != null && this.V != null && this.Y != null && this.X != null && this.W != null && this.O != null && this.N != null && this.c != null) {
-                for (nva nvaVar : this.b) {
-                    if (nvaVar == null) {
+                for (hva hvaVar : this.b) {
+                    if (hvaVar == null) {
                         return;
                     }
                 }
-                Q1();
+                R1();
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
-    public final void q1(final Bundle bundle, final TLRPC.auth_SentCode auth_sentcode, boolean z) {
+    public final void p1() {
+        String str;
+        Context context = a.b;
+        if (this.y) {
+            str = "_" + this.currentAccount;
+        } else {
+            str = "";
+        }
+        SharedPreferences.Editor edit = context.getSharedPreferences("logininfo2".concat(str), 0).edit();
+        edit.clear();
+        edit.commit();
+    }
+
+    public final void r1(final Bundle bundle, final TLRPC.auth_SentCode auth_sentcode, boolean z) {
         if (auth_sentcode instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
             TLRPC.TL_auth_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLRPC.TL_auth_sentCodePaymentRequired) auth_sentcode;
             bundle.putString("product", tL_auth_sentCodePaymentRequired.store_product);
@@ -1651,21 +1272,21 @@ public final class nn6 extends e implements zu7 {
             bundle.putString("currency", tL_auth_sentCodePaymentRequired.currency);
             bundle.putInt("premium_days", tL_auth_sentCodePaymentRequired.premium_days);
             bundle.putLong("amount", tL_auth_sentCodePaymentRequired.amount);
-            K1(18, true, bundle, true);
+            L1(18, true, bundle, true);
             return;
         }
         TLRPC.auth_SentCodeType auth_sentcodetype = auth_sentcode.type;
         if ((auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms) && !auth_sentcodetype.verifiedFirebase && !this.t0) {
             if (b.b.hasServices()) {
                 TLRPC.TL_auth_sentCodeTypeFirebaseSms tL_auth_sentCodeTypeFirebaseSms = (TLRPC.TL_auth_sentCodeTypeFirebaseSms) auth_sentcode.type;
-                B1(0, true);
+                C1(0, true);
                 this.t0 = true;
                 String string = bundle.getString("phoneFormated");
                 if (tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce != null) {
                     IntegrityManager create = IntegrityManagerFactory.create(getParentActivity());
                     String str = new String(Base64.encode(tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce, 8));
-                    mf4.b("getting classic integrity with nonce = ".concat(str));
-                    create.requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str).setCloudProjectNumber(tL_auth_sentCodeTypeFirebaseSms.play_integrity_project_id).build()).addOnSuccessListener(new ik6(this, bundle, auth_sentcode, string, z)).addOnFailureListener(new OnFailureListener(this) {
+                    lf4.b("getting classic integrity with nonce = ".concat(str));
+                    create.requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str).setCloudProjectNumber(tL_auth_sentCodeTypeFirebaseSms.play_integrity_project_id).build()).addOnSuccessListener(new hk6(this, bundle, auth_sentcode, string, z)).addOnFailureListener(new OnFailureListener(this) {
                         public final nn6 b;
 
                         {
@@ -1680,28 +1301,28 @@ public final class nn6 extends e implements zu7 {
                             nn6 nn6Var = this.b;
                             switch (b) {
                                 case 0:
-                                    String str2 = "PLAYINTEGRITY_EXCEPTION_" + nn6.p1(exc);
-                                    mf4.e("{" + str2 + "} Resend firebase sms because integrity threw error", exc);
-                                    nn6Var.I1(bundle2, auth_sentcode2, str2);
+                                    String str2 = "PLAYINTEGRITY_EXCEPTION_" + nn6.q1(exc);
+                                    lf4.e("{" + str2 + "} Resend firebase sms because integrity threw error", exc);
+                                    nn6Var.J1(bundle2, auth_sentcode2, str2);
                                     return;
                                 default:
-                                    mf4.g(exc, true);
-                                    String str3 = "SAFETYNET_EXCEPTION_" + nn6.p1(exc);
-                                    mf4.b("{" + str3 + "} Resend firebase sms because of safetynet exception");
-                                    nn6Var.I1(bundle2, auth_sentcode2, str3);
+                                    lf4.g(exc, true);
+                                    String str3 = "SAFETYNET_EXCEPTION_" + nn6.q1(exc);
+                                    lf4.b("{" + str3 + "} Resend firebase sms because of safetynet exception");
+                                    nn6Var.J1(bundle2, auth_sentcode2, str3);
                                     return;
                             }
                         }
                     });
                     return;
                 }
-                k55 k55Var = new k55(a.b, p0a.a, (wo) null, new zrf((byte) 13));
+                k55 k55Var = new k55(a.b, g0a.a, (wo) null, new rrf((byte) 13));
                 byte[] bArr = auth_sentcode.type.nonce;
                 String str2 = o21.f;
-                tfd tfdVar = k55Var.i;
-                mee meeVar = new mee(tfdVar, bArr, str2);
-                tfdVar.b.d(0, meeVar);
-                zpd.a(meeVar, new ehd(new Object(), (byte) 0)).addOnSuccessListener(new ik6(this, string, auth_sentcode, bundle, z)).addOnFailureListener(new OnFailureListener(this) {
+                mfd mfdVar = k55Var.i;
+                fee feeVar = new fee(mfdVar, bArr, str2);
+                mfdVar.b.d(0, feeVar);
+                spd.a(feeVar, new r6d(new Object(), (byte) 3)).addOnSuccessListener(new hk6(this, string, auth_sentcode, bundle, z)).addOnFailureListener(new OnFailureListener(this) {
                     public final nn6 b;
 
                     {
@@ -1716,23 +1337,23 @@ public final class nn6 extends e implements zu7 {
                         nn6 nn6Var = this.b;
                         switch (b) {
                             case 0:
-                                String str22 = "PLAYINTEGRITY_EXCEPTION_" + nn6.p1(exc);
-                                mf4.e("{" + str22 + "} Resend firebase sms because integrity threw error", exc);
-                                nn6Var.I1(bundle2, auth_sentcode2, str22);
+                                String str22 = "PLAYINTEGRITY_EXCEPTION_" + nn6.q1(exc);
+                                lf4.e("{" + str22 + "} Resend firebase sms because integrity threw error", exc);
+                                nn6Var.J1(bundle2, auth_sentcode2, str22);
                                 return;
                             default:
-                                mf4.g(exc, true);
-                                String str3 = "SAFETYNET_EXCEPTION_" + nn6.p1(exc);
-                                mf4.b("{" + str3 + "} Resend firebase sms because of safetynet exception");
-                                nn6Var.I1(bundle2, auth_sentcode2, str3);
+                                lf4.g(exc, true);
+                                String str3 = "SAFETYNET_EXCEPTION_" + nn6.q1(exc);
+                                lf4.b("{" + str3 + "} Resend firebase sms because of safetynet exception");
+                                nn6Var.J1(bundle2, auth_sentcode2, str3);
                                 return;
                         }
                     }
                 });
                 return;
             }
-            mf4.b("{GOOGLE_PLAY_SERVICES_NOT_AVAILABLE} Resend firebase sms because firebase is not available");
-            I1(bundle, auth_sentcode, "GOOGLE_PLAY_SERVICES_NOT_AVAILABLE");
+            lf4.b("{GOOGLE_PLAY_SERVICES_NOT_AVAILABLE} Resend firebase sms because firebase is not available");
+            J1(bundle, auth_sentcode, "GOOGLE_PLAY_SERVICES_NOT_AVAILABLE");
             return;
         }
         bundle.putString("phoneHash", auth_sentcode.phone_code_hash);
@@ -1751,7 +1372,7 @@ public final class nn6 extends e implements zu7 {
         if (auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeApp) {
             bundle.putInt("type", 1);
             bundle.putInt("length", auth_sentcode.type.length);
-            K1(1, z, bundle, false);
+            L1(1, z, bundle, false);
             return;
         }
         int i = auth_sentcode.timeout;
@@ -1765,25 +1386,25 @@ public final class nn6 extends e implements zu7 {
         if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeCall) {
             bundle.putInt("type", 4);
             bundle.putInt("length", auth_sentcode.type.length);
-            K1(4, z, bundle, false);
+            L1(4, z, bundle, false);
         } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFlashCall) {
             bundle.putInt("type", 3);
             bundle.putString("pattern", auth_sentcode.type.pattern);
-            K1(3, z, bundle, false);
+            L1(3, z, bundle, false);
         } else if (!(auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSms) && !(auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
             if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFragmentSms) {
                 bundle.putInt("type", 15);
                 bundle.putString("url", auth_sentcode.type.url);
                 bundle.putInt("length", auth_sentcode.type.length);
-                K1(15, z, bundle, false);
+                L1(15, z, bundle, false);
             } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeMissedCall) {
                 bundle.putInt("type", 11);
                 bundle.putInt("length", auth_sentcode.type.length);
                 bundle.putString("prefix", auth_sentcode.type.prefix);
-                K1(11, z, bundle, false);
+                L1(11, z, bundle, false);
             } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSetUpEmailRequired) {
                 bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
-                K1(12, z, bundle, false);
+                L1(12, z, bundle, false);
             } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
                 bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
                 bundle.putString("emailPattern", auth_sentcode.type.email_pattern);
@@ -1791,29 +1412,29 @@ public final class nn6 extends e implements zu7 {
                 bundle.putInt("nextPhoneLoginDate", auth_sentcode.type.next_phone_login_date);
                 bundle.putInt("resetAvailablePeriod", auth_sentcode.type.reset_available_period);
                 bundle.putInt("resetPendingDate", auth_sentcode.type.reset_pending_date);
-                K1(14, z, bundle, false);
+                L1(14, z, bundle, false);
             } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
                 String str3 = auth_sentcodetype2.beginning;
                 if (str3 != null) {
                     bundle.putString("beginning", str3);
                 }
-                K1(16, z, bundle, false);
+                L1(16, z, bundle, false);
             } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
                 String str4 = auth_sentcodetype2.beginning;
                 if (str4 != null) {
                     bundle.putString("beginning", str4);
                 }
-                K1(17, z, bundle, false);
+                L1(17, z, bundle, false);
             }
         } else {
             bundle.putInt("type", 2);
             bundle.putInt("length", auth_sentcode.type.length);
             bundle.putBoolean("firebase", auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms);
-            K1(2, z, bundle, false);
+            L1(2, z, bundle, false);
         }
     }
 
-    public final HashSet r1() {
+    public final HashSet s1() {
         List<SubscriptionInfo> list;
         HashSet hashSet = new HashSet();
         try {
@@ -1822,7 +1443,7 @@ public final class nn6 extends e implements zu7 {
                 hashSet.add(line1Number);
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
         try {
             SubscriptionManager from = SubscriptionManager.from(getParentActivity());
@@ -1847,16 +1468,9 @@ public final class nn6 extends e implements zu7 {
                 }
             }
         } catch (Exception e2) {
-            mf4.g(e2, true);
+            lf4.g(e2, true);
         }
         return hashSet;
-    }
-
-    public final boolean s1() {
-        if (this.b[this.a].a() && !bm.D1()) {
-            return true;
-        }
-        return false;
     }
 
     @Override
@@ -1867,9 +1481,9 @@ public final class nn6 extends e implements zu7 {
             bundle2.putInt("currentViewNum", this.a);
             bundle2.putInt("syncContacts", this.E ? 1 : 0);
             for (int i = 0; i <= this.a; i++) {
-                nva nvaVar = this.b[i];
-                if (nvaVar != null) {
-                    nvaVar.l(bundle2);
+                hva hvaVar = this.b[i];
+                if (hvaVar != null) {
+                    hvaVar.l(bundle2);
                 }
             }
             Context context = a.b;
@@ -1883,18 +1497,25 @@ public final class nn6 extends e implements zu7 {
             sb.append(str);
             SharedPreferences.Editor edit = context.getSharedPreferences(sb.toString(), 0).edit();
             edit.clear();
-            H1(bundle2, edit, null);
+            I1(bundle2, edit, null);
             edit.commit();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
-    public final void t1(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z, IntegrityTokenResponse integrityTokenResponse) {
+    public final boolean t1() {
+        if (this.b[this.a].a() && !am.D1()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void u1(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z, IntegrityTokenResponse integrityTokenResponse) {
         String str2 = integrityTokenResponse.token();
         if (str2 == null) {
-            mf4.b("Resend firebase sms because integrity token = null");
-            I1(bundle, auth_sentcode, "PLAYINTEGRITY_TOKEN_NULL");
+            lf4.b("Resend firebase sms because integrity token = null");
+            J1(bundle, auth_sentcode, "PLAYINTEGRITY_TOKEN_NULL");
             return;
         }
         TLRPC.TL_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLRPC.TL_auth_requestFirebaseSms();
@@ -1902,16 +1523,16 @@ public final class nn6 extends e implements zu7 {
         tL_auth_requestFirebaseSms.phone_code_hash = auth_sentcode.phone_code_hash;
         tL_auth_requestFirebaseSms.play_integrity_token = str2;
         tL_auth_requestFirebaseSms.flags |= 4;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_requestFirebaseSms, new lk6((byte) 1, this, bundle, auth_sentcode, z), 10);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_requestFirebaseSms, new kk6((byte) 1, this, bundle, auth_sentcode, z), 10);
     }
 
-    public final void u1(String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, q0a q0aVar) {
+    public final void v1(String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, h0a h0aVar) {
         String str2;
-        qid qidVar = ((elf) ((em9) q0aVar.a)).b;
-        if (qidVar == null) {
+        iid iidVar = ((wkf) ((wl9) h0aVar.a)).b;
+        if (iidVar == null) {
             str2 = null;
         } else {
-            str2 = qidVar.a;
+            str2 = iidVar.a;
         }
         if (str2 != null) {
             TLRPC.TL_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLRPC.TL_auth_requestFirebaseSms();
@@ -1928,51 +1549,51 @@ public final class nn6 extends e implements zu7 {
                     try {
                         if (optBoolean) {
                             if (optBoolean2) {
-                                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_requestFirebaseSms, new lk6((byte) 0, this, bundle, auth_sentcode, z), 10);
+                                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_requestFirebaseSms, new kk6((byte) 0, this, bundle, auth_sentcode, z), 10);
                             } else if (!optBoolean2) {
-                                mf4.b("{SAFETYNET_CTSPROFILEMATCH_FALSE} Resend firebase sms because ctsProfileMatch = false");
-                                I1(bundle, auth_sentcode, "SAFETYNET_CTSPROFILEMATCH_FALSE");
+                                lf4.b("{SAFETYNET_CTSPROFILEMATCH_FALSE} Resend firebase sms because ctsProfileMatch = false");
+                                J1(bundle, auth_sentcode, "SAFETYNET_CTSPROFILEMATCH_FALSE");
                             }
                         } else if (!optBoolean2) {
-                            mf4.b("{SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE} Resend firebase sms because ctsProfileMatch = false and basicIntegrity = false");
-                            I1(bundle, auth_sentcode, "SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE");
+                            lf4.b("{SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE} Resend firebase sms because ctsProfileMatch = false and basicIntegrity = false");
+                            J1(bundle, auth_sentcode, "SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE");
                         } else {
-                            mf4.b("{SAFETYNET_BASICINTEGRITY_FALSE} Resend firebase sms because basicIntegrity = false");
-                            I1(bundle, auth_sentcode, "SAFETYNET_BASICINTEGRITY_FALSE");
+                            lf4.b("{SAFETYNET_BASICINTEGRITY_FALSE} Resend firebase sms because basicIntegrity = false");
+                            J1(bundle, auth_sentcode, "SAFETYNET_BASICINTEGRITY_FALSE");
                         }
                     } catch (JSONException e) {
                         e = e;
-                        mf4.g(e, true);
-                        mf4.b("{SAFETYNET_JSON_EXCEPTION} Resend firebase sms because of exception");
-                        I1(bundle, auth_sentcode, "SAFETYNET_JSON_EXCEPTION");
+                        lf4.g(e, true);
+                        lf4.b("{SAFETYNET_JSON_EXCEPTION} Resend firebase sms because of exception");
+                        J1(bundle, auth_sentcode, "SAFETYNET_JSON_EXCEPTION");
                     }
                 } catch (JSONException e2) {
                     e = e2;
                 }
             } else {
-                mf4.b("{SAFETYNET_CANT_SPLIT} Resend firebase sms because can't split JWS token");
-                I1(bundle, auth_sentcode, "SAFETYNET_CANT_SPLIT");
+                lf4.b("{SAFETYNET_CANT_SPLIT} Resend firebase sms because can't split JWS token");
+                J1(bundle, auth_sentcode, "SAFETYNET_CANT_SPLIT");
             }
         } else {
-            mf4.b("{SAFETYNET_NULL_JWS} Resend firebase sms because JWS = null");
-            I1(bundle, auth_sentcode, "SAFETYNET_NULL_JWS");
+            lf4.b("{SAFETYNET_NULL_JWS} Resend firebase sms because JWS = null");
+            J1(bundle, auth_sentcode, "SAFETYNET_NULL_JWS");
         }
     }
 
-    public final void v1(TLRPC.TL_error tL_error, String str, String str2, String str3) {
-        y1(false, true);
+    public final void w1(TLRPC.TL_error tL_error, String str, String str2, String str3) {
+        z1(false, true);
         if (tL_error == null) {
             if (str != null && str2 != null && str3 != null) {
                 Bundle bundle = new Bundle();
                 bundle.putString("phoneFormated", str);
                 bundle.putString("phoneHash", str2);
                 bundle.putString("code", str3);
-                K1(5, true, bundle, false);
+                L1(5, true, bundle, false);
                 return;
             }
-            K1(0, true, null, true);
+            L1(0, true, null, true);
         } else if (tL_error.text.equals("2FA_RECENT_CONFIRM")) {
-            z1(kh6.M0(2131745734, null), kh6.M0(2131745778, "ResetAccountCancelledAlert"));
+            A1(jh6.M0(2131745726, null), jh6.M0(2131745770, "ResetAccountCancelledAlert"));
         } else if (tL_error.text.startsWith("2FA_CONFIRM_WAIT_")) {
             Bundle bundle2 = new Bundle();
             bundle2.putString("phoneFormated", str);
@@ -1980,48 +1601,37 @@ public final class nn6 extends e implements zu7 {
             bundle2.putString("code", str3);
             bundle2.putInt("startTime", ConnectionsManager.getInstance(this.currentAccount).getCurrentTime());
             bundle2.putInt("waitTime", Utilities.z(tL_error.text.replace("2FA_CONFIRM_WAIT_", "")).intValue());
-            K1(8, true, bundle2, false);
+            L1(8, true, bundle2, false);
         } else {
-            z1(kh6.M0(2131745734, null), tL_error.text);
+            A1(jh6.M0(2131745726, null), tL_error.text);
         }
     }
 
-    public final void w1(String str, String str2, String str3) {
-        B1(0, true);
+    public final void x1(String str, String str2, String str3) {
+        C1(0, true);
         TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
         deleteaccount.reason = "Forgot password";
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(deleteaccount, new jv0(this, str, str2, str3), 10);
     }
 
-    public final void y1(boolean z, boolean z2) {
-        de deVar;
+    public final void z1(boolean z, boolean z2) {
+        ce ceVar;
         if (this.Q != 0) {
             if (z) {
                 ConnectionsManager.getInstance(this.currentAccount).cancelRequest(this.Q, true);
             }
             this.Q = 0;
         }
-        if (this.G == 1 && (deVar = this.S) != null) {
-            deVar.dismiss();
+        if (this.G == 1 && (ceVar = this.S) != null) {
+            ceVar.dismiss();
             this.S = null;
         }
-        M1(false, z2, false);
-    }
-
-    public final void z1(String str, String str2) {
-        if (str2 != null && getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            de deVar = alertDialog$Builder.a;
-            deVar.S = str;
-            deVar.U = str2;
-            alertDialog$Builder.j(kh6.M0(2131747497, "OK"), null);
-            showDialog(deVar);
-        }
+        N1(false, z2, false);
     }
 
     public nn6() {
         super(null);
-        this.b = new nva[19];
+        this.b = new hva[19];
         this.r = new ArrayList();
         this.s = new ArrayList();
         this.w = true;

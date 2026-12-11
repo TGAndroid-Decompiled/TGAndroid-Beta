@@ -1,37 +1,20 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class std extends zqd {
-    public final transient cud h;
-    public final transient wtd n;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class std extends c4 {
+    public static final Parcelable.Creator<std> CREATOR = new ytd((byte) 0);
+    public final int a;
 
-    public std(cud cudVar, wtd wtdVar) {
-        super((byte) 1);
-        this.h = cudVar;
-        this.n = wtdVar;
+    public std(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.s(parcel, r);
     }
 }

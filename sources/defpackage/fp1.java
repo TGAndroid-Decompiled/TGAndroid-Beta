@@ -1,37 +1,48 @@
 package defpackage;
-
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ProfileActivity;
-public final class fp1 implements ToIntFunction {
+public final class fp1 implements qkc {
     public final byte a;
-    public final Object b;
+    public final hw1 b;
+    public final String c;
+    public final xw0 d;
 
-    public fp1(Object obj, byte b) {
+    public fp1(byte b, xw0 xw0Var, hw1 hw1Var, String str) {
         this.a = b;
-        this.b = obj;
+        this.b = hw1Var;
+        this.c = str;
+        this.d = xw0Var;
     }
 
     @Override
-    public final int applyAsInt(Object obj) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj2 = this.b;
+        xw0 xw0Var = this.d;
+        String str = this.c;
+        hw1 hw1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        hw1Var.getClass();
         switch (b) {
             case 0:
-                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
-            case 1:
-                RectF rectF = ProfileActivity.s7;
-                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
-            case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((ys9) obj);
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        hw1Var.getMessagesController().m(str, true);
+                    }
+                    xw0Var.run();
+                    v11.o(hw1Var.getParentActivity(), str, false, null);
+                    return;
+                }
+                return;
             default:
-                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        hw1Var.getMessagesController().m(str, false);
+                    }
+                    xw0Var.run();
+                    hw1Var.getParentActivity();
+                    v11.p(str);
+                    return;
+                }
+                return;
         }
     }
 }

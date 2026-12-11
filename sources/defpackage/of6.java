@@ -1,91 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class of6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final gn d;
-    public boolean e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class of6 implements RequestDelegate {
+    public final byte a;
+    public final rf6 b;
 
-    public of6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new gn(this, 0L, 320L, t63.h);
-        w7f.a(this);
-        this.a = context.getResources().getDrawable(2131231755).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
+    public of6(rf6 rf6Var, byte b) {
+        this.a = b;
+        this.b = rf6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            Paint paint = this.c;
-            paint.setStrokeWidth(bm.M(4.0f));
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - bm.M(4.0f), height2 - bm.M(4.0f), bm.U1(width3 - bm.M(4.0f), bm.M(4.0f) + width2, d), bm.U1(height2 - bm.M(4.0f), bm.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + bm.M(4.0f), height + bm.M(4.0f), bm.U1(bm.M(4.0f) + width2, width3 - bm.M(4.0f), d), bm.U1(bm.M(4.0f) + height, height2 - bm.M(4.0f), d), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (i > 0) {
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(bm.M(2.0f));
-            if (this.e) {
-                canvas2.drawLine(width3, height2, bm.U1(width3, width2, d), bm.U1(height2, height, d), paint2);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        rf6 rf6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    li7.s1(rf6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
                 return;
-            }
-            canvas.drawLine(width2, height, bm.U1(width2, width3, d), bm.U1(height, height2, d), paint2);
+            case 1:
+                am.f3(new ty5(rf6Var, tLObject, tL_error, (byte) 16));
+                return;
+            case 2:
+                int i = rf6Var.e;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    li7.s1(i).k4(updates.users, false);
+                    li7.s1(i).d4(updates.chats, false);
+                    li7.s1(i).Z3(updates, false);
+                    return;
+                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                    am.f3(new pf6(rf6Var, (byte) 7));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    li7.s1(rf6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824));
     }
 }

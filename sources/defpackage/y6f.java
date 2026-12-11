@@ -1,15 +1,17 @@
 package defpackage;
+public final class y6f implements fy7 {
+    public static final y6f a = new Object();
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-public abstract class y6f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

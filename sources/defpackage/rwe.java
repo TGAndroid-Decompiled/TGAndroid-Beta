@@ -1,43 +1,17 @@
 package defpackage;
+public final class rwe implements fy7 {
+    public static final rwe a = new Object();
 
-import java.util.concurrent.Future;
-public abstract class rwe {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (future.isDone()) {
-            while (true) {
-                try {
-                    obj = future.get();
-                    break;
-                } catch (InterruptedException unused) {
-                    z = true;
-                } catch (Throwable th) {
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-            return obj;
-        }
-        bqb.d(t8f.a("Future was expected to be done: %s", future));
-        return null;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
     }
 
-    public static pt5 b(RuntimeException runtimeException) {
-        ?? obj = new Object();
-        obj.m(runtimeException);
-        return obj;
-    }
-
-    public static qt5 c(Object obj) {
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return qt5.b;
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return new qt5(obj);
+        throw new ClassCastException();
     }
 }

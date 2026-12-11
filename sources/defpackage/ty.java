@@ -1,48 +1,64 @@
 package defpackage;
-public final class ty implements y49 {
-    public final byte a;
 
-    public ty(int i) {
-        this.a = i;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ty implements yva {
+    public final byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
+
+    public ty(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override
-    public final Class annotationType() {
-        return y49.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof y49) {
-                y49 y49Var = (y49) obj;
-                if (this.a == y49Var.tag() && x49.a.equals(y49Var.intEncoding())) {
-                    return true;
-                }
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
                 return false;
             }
+        } else if (this.c >= i2) {
             return false;
         }
         return true;
     }
 
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (x49.a.hashCode() ^ 2041407134);
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            if (b != 3) {
+                return 14;
+            }
+            return 16;
+        }
+        return 15;
     }
 
-    @Override
-    public final x49 intEncoding() {
-        return x49.a;
-    }
-
-    @Override
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + x49.a + ')';
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                sb.append(nkc.f0(this.c));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return gp9.l(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    public ty(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    public ty(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

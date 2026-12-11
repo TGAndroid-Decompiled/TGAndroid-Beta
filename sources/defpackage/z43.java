@@ -1,47 +1,36 @@
 package defpackage;
-
-import org.json.JSONException;
 public final class z43 implements Runnable {
     public final byte a;
-    public final d53 b;
-    public final JSONException c;
+    public final b53 b;
 
-    public z43(d53 d53Var, JSONException jSONException, byte b) {
+    public z43(b53 b53Var, byte b) {
         this.a = b;
-        this.b = d53Var;
-        this.c = jSONException;
+        this.b = b53Var;
     }
 
     @Override
     public final void run() {
-        a43 a43Var;
         byte b = this.a;
-        JSONException jSONException = this.c;
-        d53 d53Var = this.b;
+        b53 b53Var = this.b;
         switch (b) {
             case 0:
-                p43 p43Var = d53Var.f;
-                if (p43Var != null) {
-                    p43Var.F(new a43(new i1((byte) 4), jSONException.getMessage()));
+                n43 n43Var = b53Var.f;
+                if (n43Var != null) {
+                    n43Var.D(new a33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                     return;
                 } else {
-                    hx5.e("callback");
+                    fx5.e("callback");
                     throw null;
                 }
             default:
-                p43 p43Var2 = d53Var.f;
-                if (p43Var2 != null) {
-                    String message = jSONException.getMessage();
-                    if (message != null && message.length() > 0) {
-                        a43Var = new a43(new i1((byte) 4), message);
-                    } else {
-                        a43Var = new a43(new i1((byte) 4), "Unknown error");
-                    }
-                    p43Var2.F(a43Var);
+                n43 n43Var2 = b53Var.f;
+                if (n43Var2 != null) {
+                    n43Var2.D(new y33(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
                     return;
+                } else {
+                    fx5.e("callback");
+                    throw null;
                 }
-                hx5.e("callback");
-                throw null;
         }
     }
 }

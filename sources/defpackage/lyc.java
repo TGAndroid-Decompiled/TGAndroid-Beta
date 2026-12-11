@@ -1,150 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class lyc extends FrameLayout {
-    public final byte a;
-    public final ozc b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class lyc implements TextWatcher {
+    public final String[] a;
+    public final xvc b;
+    public final Runnable[] c;
+    public final kl0 d;
 
-    public lyc(ozc ozcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ozcVar;
+    public lyc(String[] strArr, xvc xvcVar, Runnable[] runnableArr, kl0 kl0Var) {
+        this.a = strArr;
+        this.b = xvcVar;
+        this.c = runnableArr;
+        this.d = kl0Var;
     }
 
     @Override
-    public final void dispatchSetPressed(boolean z) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.dispatchSetPressed(z);
-                return;
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
+        kl0 kl0Var = this.d;
+        am.r(kl0Var);
+        am.g3(kl0Var, 1000L);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int i;
-        int i2;
-        int i3;
-        switch (this.a) {
-            case 0:
-                ozc ozcVar = this.b;
-                if (ozcVar.v0) {
-                    za zaVar = ozcVar.a;
-                    if (zaVar != null) {
-                        i3 = zaVar.getPaddingTop();
-                    } else {
-                        i3 = 0;
-                    }
-                    i = -i3;
-                } else {
-                    i = 0;
-                }
-                canvas.save();
-                int width = getWidth();
-                int height = getHeight();
-                za zaVar2 = ozcVar.a;
-                if (zaVar2 != null) {
-                    i2 = zaVar2.getPaddingBottom();
-                } else {
-                    i2 = 0;
-                }
-                canvas.clipRect(0, i, width, i2 + height);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                if (getParent() instanceof ViewGroup) {
-                    ((ViewGroup) getParent()).setClipChildren(false);
-                    return;
-                }
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        switch (this.a) {
-            case 0:
-                ozc ozcVar = this.b;
-                ts1 ts1Var = ozcVar.x0;
-                za zaVar = ozcVar.a;
-                if (zaVar != null) {
-                    i5 = zaVar.getPaddingTop();
-                } else {
-                    i5 = 0;
-                }
-                int i7 = -i5;
-                int i8 = i3 - i;
-                int i9 = i4 - i2;
-                za zaVar2 = ozcVar.a;
-                if (zaVar2 != null) {
-                    i6 = zaVar2.getPaddingBottom();
-                } else {
-                    i6 = 0;
-                }
-                ts1Var.layout(0, i7, i8, i6 + i9);
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        byte b = this.a;
-        ozc ozcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                int i4 = 0;
-                ozcVar.h1(0);
-                ozcVar.h1(1);
-                ts1 ts1Var = ozcVar.x0;
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                za zaVar = ozcVar.a;
-                if (zaVar != null) {
-                    i3 = zaVar.getPaddingTop();
-                } else {
-                    i3 = 0;
-                }
-                int i5 = i3 + size2;
-                za zaVar2 = ozcVar.a;
-                if (zaVar2 != null) {
-                    i4 = zaVar2.getPaddingBottom();
-                }
-                ts1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4 + i5, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(ozcVar.T.c(bm.M(4.0f))));
-                return;
-        }
-    }
-
-    private final void a(boolean z) {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

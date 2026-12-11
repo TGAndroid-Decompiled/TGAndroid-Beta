@@ -21,7 +21,7 @@ public final class n05 extends Drawable {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(1.33f));
+        paint.setStrokeWidth(am.M(1.33f));
     }
 
     public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
@@ -52,9 +52,9 @@ public final class n05 extends Drawable {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
         this.d = ofFloat;
-        ofFloat.addUpdateListener(new gc4(this, (byte) 14));
+        ofFloat.addUpdateListener(new wc4(this, (byte) 12));
         this.d.setDuration(200L);
-        this.d.setInterpolator(t63.g);
+        this.d.setInterpolator(r63.g);
         this.d.start();
     }
 
@@ -65,20 +65,20 @@ public final class n05 extends Drawable {
         canvas.translate(bounds.left, bounds.top);
         float width = bounds.width() / 54.0f;
         float f = this.c;
-        float U1 = bm.U1(8.75f, 7.75f, f);
-        a(width, bm.U1(15.5f, 18.5f, f), bm.U1(-1.0f, 1.0f, f), U1, canvas);
-        a(width, bm.U1(38.5f, 35.5f, f), bm.U1(1.0f, -1.0f, f), U1, canvas);
+        float U1 = am.U1(8.75f, 7.75f, f);
+        a(width, am.U1(15.5f, 18.5f, f), am.U1(-1.0f, 1.0f, f), U1, canvas);
+        a(width, am.U1(38.5f, 35.5f, f), am.U1(1.0f, -1.0f, f), U1, canvas);
         canvas.restore();
     }
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+        return am.M(18.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
+        return am.M(18.0f);
     }
 
     @Override

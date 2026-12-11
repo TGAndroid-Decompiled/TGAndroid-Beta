@@ -21,15 +21,15 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.camera.CameraView;
-public abstract class kn2 extends FrameLayout implements vz5 {
+public abstract class kn2 extends FrameLayout implements tz5 {
     public final int E;
     public final LinearGradient F;
     public final Matrix G;
-    public final bn0 H;
+    public final cn0 H;
     public final gn2 I;
-    public final gn J;
-    public final gn[] K;
-    public final gn L;
+    public final fn J;
+    public final fn[] K;
+    public final fn L;
     public final float[] M;
     public final float[] N;
     public Object O;
@@ -43,9 +43,9 @@ public abstract class kn2 extends FrameLayout implements vz5 {
     public float W;
     public final FrameLayout a;
     public float a0;
-    public final g83 b;
+    public final e83 b;
     public float b0;
-    public final x69 c;
+    public final n69 c;
     public float c0;
     public CameraView d;
     public float d0;
@@ -69,8 +69,8 @@ public abstract class kn2 extends FrameLayout implements vz5 {
     public jn2 r;
     public boolean r0;
     public jn2 s;
-    public y0c s0;
-    public pu8 t0;
+    public t0c s0;
+    public gu8 t0;
     public boolean u0;
     public long v0;
     public final Paint w;
@@ -79,9 +79,9 @@ public abstract class kn2 extends FrameLayout implements vz5 {
     public final gn2 x0;
     public final float[] y;
 
-    public kn2(Activity activity, bn0 bn0Var, FrameLayout frameLayout, g83 g83Var) {
+    public kn2(Activity activity, cn0 cn0Var, FrameLayout frameLayout, e83 e83Var) {
         super(activity);
-        this.c = new x69(new gn2(this, (byte) 1));
+        this.c = new n69(new gn2(this, (byte) 1));
         this.f = new an2(".");
         ArrayList arrayList = new ArrayList();
         this.h = arrayList;
@@ -91,10 +91,10 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         this.x = new Path();
         this.y = new float[8];
         this.I = new gn2(this, (byte) 2);
-        t63 t63Var = t63.h;
-        this.J = new gn(this, 0L, 320L, t63Var);
-        this.K = new gn[]{new gn(this, 0L, 320L, t63Var), new gn(this, 0L, 320L, t63Var), new gn(this, 0L, 320L, t63Var), new gn(this, 0L, 320L, t63Var), new gn(this, 0L, 320L, t63Var)};
-        this.L = new gn(this, 0L, 320L, t63Var);
+        r63 r63Var = r63.h;
+        this.J = new fn(this, 0L, 320L, r63Var);
+        this.K = new fn[]{new fn(this, 0L, 320L, r63Var), new fn(this, 0L, 320L, r63Var), new fn(this, 0L, 320L, r63Var), new fn(this, 0L, 320L, r63Var), new fn(this, 0L, 320L, r63Var)};
+        this.L = new fn(this, 0L, 320L, r63Var);
         this.M = new float[5];
         this.N = new float[5];
         this.Q = new RectF();
@@ -103,9 +103,9 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         this.r0 = true;
         this.u0 = true;
         this.x0 = new gn2(this, (byte) 3);
-        this.H = bn0Var;
+        this.H = cn0Var;
         this.a = frameLayout;
-        this.b = g83Var;
+        this.b = e83Var;
         setBackgroundColor(-14737633);
         jn2 jn2Var = new jn2(this);
         jn2Var.b((zm2) this.f.e.get(0), false);
@@ -118,8 +118,8 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         this.s = null;
         paint.setStyle(Paint.Style.STROKE);
         paint.setColor(-1);
-        paint.setStrokeWidth(bm.M(8.0f));
-        int M = bm.M(300.0f);
+        paint.setStrokeWidth(am.M(8.0f));
+        int M = am.M(300.0f);
         this.E = M;
         LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{0, -1, -1, 0}, new float[]{0.0f, 0.2f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
         this.F = linearGradient;
@@ -143,7 +143,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
         drawable.draw(canvas);
         if (f > 0.0f) {
-            canvas.drawColor(nwb.r1(drawable.getAlpha() * f, -16777216));
+            canvas.drawColor(jwb.r1(drawable.getAlpha() * f, -16777216));
         }
         canvas.restore();
     }
@@ -157,7 +157,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         invalidate();
         gn2 gn2Var = this.j0;
         if (gn2Var != null) {
-            bm.r(gn2Var);
+            am.r(gn2Var);
             this.j0 = null;
             return true;
         }
@@ -204,7 +204,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         float f3;
         RectF rectF;
         float f4;
-        bn0 bn0Var;
+        cn0 cn0Var;
         float f5;
         float f6;
         float f7;
@@ -213,7 +213,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         float f9;
         int i;
         if (this.O != null && Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            RenderNode e = zn0.e(this.O);
+            RenderNode e = ao0.e(this.O);
             e.setPosition(0, 0, getWidth(), getHeight());
             recordingCanvas = e.beginRecording();
         } else {
@@ -221,15 +221,15 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         }
         super.dispatchDraw(recordingCanvas);
         boolean i2 = i();
-        gn gnVar = this.J;
-        gn[] gnVarArr = this.K;
+        fn fnVar = this.J;
+        fn[] fnVarArr = this.K;
         float f10 = 0.0f;
         if (!i2 && !this.g0 && !this.f0) {
-            float f11 = gnVar.c;
+            float f11 = fnVar.c;
             an2 an2Var = this.f;
-            if (f11 == an2Var.c && gnVarArr[0].c == an2Var.d[0]) {
-                x69 x69Var = this.c;
-                if (!x69Var.b && x69Var.d.c <= 0.0f) {
+            if (f11 == an2Var.c && fnVarArr[0].c == an2Var.d[0]) {
+                n69 n69Var = this.c;
+                if (!n69Var.b && n69Var.d.c <= 0.0f) {
                     setCameraNeedsBlur(false);
                     h(canvas);
                     return;
@@ -241,7 +241,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         }
         recordingCanvas.drawColor(-14737633);
         float d2 = this.L.d(this.f0);
-        float e2 = gnVar.e(false, this.f.c);
+        float e2 = fnVar.e(false, this.f.c);
         int i3 = 0;
         while (true) {
             d = e2;
@@ -258,10 +258,10 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         int i5 = this.f.c;
         while (true) {
             f = 1.0f;
-            if (i5 >= gnVarArr.length) {
+            if (i5 >= fnVarArr.length) {
                 break;
             }
-            gnVarArr[i5].e(false, 1.0f);
+            fnVarArr[i5].e(false, 1.0f);
             i5++;
         }
         int i6 = 0;
@@ -282,14 +282,14 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             float f13 = d2;
             int i8 = zm2Var.b;
             float f14 = e2;
-            gn[] gnVarArr2 = gnVarArr;
-            float e3 = gnVarArr[i7].e(false, zm2Var.a.d[i7]);
+            fn[] fnVarArr2 = fnVarArr;
+            float e3 = fnVarArr[i7].e(false, zm2Var.a.d[i7]);
             if (!this.g0 && !this.f0) {
                 i = i7;
                 rectF.set((getMeasuredWidth() / e3) * i8, (getMeasuredHeight() / f14) * i7, (getMeasuredWidth() / e3) * (i8 + 1), (getMeasuredHeight() / f14) * (i + 1));
             } else {
                 i = i7;
-                bm.Y1(jn2Var2.l, jn2Var2.j, jn2Var2.k, rectF);
+                am.Y1(jn2Var2.l, jn2Var2.j, jn2Var2.k, rectF);
             }
             fArr2[i] = Math.min(fArr2[i], rectF.left);
             fArr[i] = Math.max(fArr[i], rectF.right);
@@ -305,11 +305,11 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             f10 = f3;
             d2 = f13;
             e2 = f14;
-            gnVarArr = gnVarArr2;
+            fnVarArr = fnVarArr2;
         }
         float f15 = d2;
         float f16 = e2;
-        gn[] gnVarArr3 = gnVarArr;
+        fn[] fnVarArr3 = fnVarArr;
         int i9 = 0;
         while (true) {
             ArrayList arrayList2 = this.n;
@@ -320,7 +320,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             zm2 zm2Var2 = jn2Var3.h;
             int i10 = zm2Var2.c;
             int i11 = zm2Var2.b;
-            gn gnVar2 = gnVarArr3[i10];
+            fn fnVar2 = fnVarArr3[i10];
             int[] iArr = this.f.d;
             int i12 = i9;
             if (i10 >= iArr.length) {
@@ -328,7 +328,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             } else {
                 f9 = iArr[i10];
             }
-            float e4 = gnVar2.e(false, f9);
+            float e4 = fnVar2.e(false, f9);
             rectF.set((getMeasuredWidth() / e4) * i11, (getMeasuredHeight() / f16) * i10, (getMeasuredWidth() / e4) * (i11 + 1), (i10 + 1) * (getMeasuredHeight() / f16));
             fArr2[i10] = Math.min(fArr2[i10], rectF.left);
             fArr[i10] = Math.max(fArr[i10], rectF.right);
@@ -367,14 +367,14 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             zm2 zm2Var3 = jn2Var.h;
             int i14 = zm2Var3.c;
             int i15 = zm2Var3.b;
-            float e5 = gnVarArr3[i14].e(false, this.f.d[i14]);
+            float e5 = fnVarArr3[i14].e(false, this.f.d[i14]);
             if (this.f0) {
-                bm.Y1(jn2Var.l, jn2Var.j, jn2Var.k, rectF);
+                am.Y1(jn2Var.l, jn2Var.j, jn2Var.k, rectF);
             } else {
                 rectF.set((getMeasuredWidth() / e5) * i15, (getMeasuredHeight() / f16) * i14, (getMeasuredWidth() / e5) * (i15 + 1), (getMeasuredHeight() / f16) * (i14 + 1));
             }
             recordingCanvas.save();
-            recordingCanvas.translate(bm.U1(this.b0, this.d0, jn2Var.l) * f15, bm.U1(this.c0, this.e0, jn2Var.l) * f15);
+            recordingCanvas.translate(am.U1(this.b0, this.d0, jn2Var.l) * f15, am.U1(this.c0, this.e0, jn2Var.l) * f15);
             f(recordingCanvas, rectF, jn2Var);
             recordingCanvas.restore();
         }
@@ -386,20 +386,20 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 int i17 = zm2Var4.c;
                 int i18 = zm2Var4.c;
                 int i19 = zm2Var4.b;
-                float e7 = gnVarArr3[i17].e(false, zm2Var4.a.d[i17]);
+                float e7 = fnVarArr3[i17].e(false, zm2Var4.a.d[i17]);
                 if (!this.g0 && !this.f0) {
                     rectF.set((getMeasuredWidth() / e7) * i19, (getMeasuredHeight() / f16) * i18, (getMeasuredWidth() / e7) * (i19 + 1), (getMeasuredHeight() / f16) * (i18 + 1));
                 } else {
-                    bm.Y1(jn2Var4.l, jn2Var4.j, jn2Var4.k, rectF);
+                    am.Y1(jn2Var4.l, jn2Var4.j, jn2Var4.k, rectF);
                 }
-                RectF rectF2 = bm.P;
+                RectF rectF2 = am.P;
                 rectF2.set(rectF);
-                rectF2.inset(bm.M(4.0f), bm.M(4.0f));
+                rectF2.inset(am.M(4.0f), am.M(4.0f));
                 Matrix matrix = this.G;
                 matrix.reset();
                 float f17 = rectF.left;
                 int i20 = this.E;
-                matrix.postTranslate(bm.U1(((float) Math.sqrt((i20 * i20) << 1)) * (-1.4f), (float) Math.sqrt((rectF.height() * rectF.height()) + (rectF.width() * rectF.width())), f2 - e6) + f17, 0.0f);
+                matrix.postTranslate(am.U1(((float) Math.sqrt((i20 * i20) << 1)) * (-1.4f), (float) Math.sqrt((rectF.height() * rectF.height()) + (rectF.width() * rectF.width())), f2 - e6) + f17, 0.0f);
                 matrix.postRotate(-25.0f);
                 this.F.setLocalMatrix(matrix);
                 Paint paint = this.w;
@@ -407,7 +407,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 this.x.rewind();
                 zm2 zm2Var5 = jn2Var4.h;
                 if (zm2Var5.b == 0 && zm2Var5.c == 0) {
-                    f5 = bm.M(8.0f);
+                    f5 = am.M(8.0f);
                 } else {
                     f5 = 0.0f;
                 }
@@ -416,7 +416,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 fArr3[0] = f5;
                 zm2 zm2Var6 = jn2Var4.h;
                 if (zm2Var6.b == zm2Var6.a.b - 1 && zm2Var6.c == 0) {
-                    f6 = bm.M(8.0f);
+                    f6 = am.M(8.0f);
                 } else {
                     f6 = 0.0f;
                 }
@@ -426,7 +426,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 int i21 = zm2Var7.b;
                 an2 an2Var2 = zm2Var7.a;
                 if (i21 == an2Var2.b - 1 && zm2Var7.c == an2Var2.c - 1) {
-                    f7 = bm.M(8.0f);
+                    f7 = am.M(8.0f);
                 } else {
                     f7 = 0.0f;
                 }
@@ -434,7 +434,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 fArr3[3] = f7;
                 zm2 zm2Var8 = jn2Var4.h;
                 if (zm2Var8.b == 0 && zm2Var8.c == zm2Var8.a.c - 1) {
-                    f8 = bm.M(8.0f);
+                    f8 = am.M(8.0f);
                 } else {
                     f8 = 0.0f;
                 }
@@ -444,8 +444,8 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 recordingCanvas.drawPath(this.x, paint);
             }
         }
-        if (z && (bn0Var = this.H) != null) {
-            bn0Var.d();
+        if (z && (cn0Var = this.H) != null) {
+            cn0Var.d();
         }
         h(canvas);
     }
@@ -457,7 +457,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.d && bm.n0) {
+        if (view == this.d && am.n0) {
             return false;
         }
         return super.drawChild(canvas, view, j);
@@ -488,7 +488,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
     }
 
     public final void g(float f, Canvas canvas, RectF rectF, View view) {
-        x69 x69Var;
+        n69 n69Var;
         TextureView textureView;
         Bitmap bitmap;
         if (view != null) {
@@ -498,7 +498,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             canvas.clipRect((-rectF.width()) / 2.0f, (-rectF.height()) / 2.0f, rectF.width() / 2.0f, rectF.height() / 2.0f);
             canvas.scale(max, max);
             canvas.translate((-view.getWidth()) / 2.0f, (-view.getHeight()) / 2.0f);
-            if (bm.n0) {
+            if (am.n0) {
                 if (view instanceof TextureView) {
                     textureView = (TextureView) view;
                 } else if (view instanceof CameraView) {
@@ -514,11 +514,11 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 view.draw(canvas);
             }
             if (f > 0.0f) {
-                canvas.drawColor(nwb.r1(view.getAlpha() * f, -16777216));
+                canvas.drawColor(jwb.r1(view.getAlpha() * f, -16777216));
             }
             canvas.restore();
-            if (view == this.d && (x69Var = this.c) != null) {
-                x69Var.a(canvas, rectF);
+            if (view == this.d && (n69Var = this.c) != null) {
+                n69Var.a(canvas, rectF);
             }
         }
     }
@@ -530,22 +530,22 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             RenderNode renderNode = new RenderNode("CameraViewRenderNodeBlur");
             this.P = renderNode;
             tileMode = Shader.TileMode.DECAL;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(bm.M(32.0f), bm.M(32.0f), tileMode));
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(am.M(32.0f), am.M(32.0f), tileMode));
         }
         return this.P;
     }
 
-    public ArrayList<pgb> getContent() {
-        ArrayList<pgb> arrayList = new ArrayList<>();
+    public ArrayList<kgb> getContent() {
+        ArrayList<kgb> arrayList = new ArrayList<>();
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList2.get(i);
             i++;
-            pgb pgbVar = ((jn2) obj).n;
-            if (pgbVar != null) {
-                arrayList.add(pgbVar);
+            kgb kgbVar = ((jn2) obj).n;
+            if (kgbVar != null) {
+                arrayList.add(kgbVar);
             }
         }
         return arrayList;
@@ -557,11 +557,11 @@ public abstract class kn2 extends FrameLayout implements vz5 {
 
     public long getDuration() {
         jn2 mainPart;
-        pgb pgbVar;
-        if (!this.o0 || (mainPart = getMainPart()) == null || (pgbVar = mainPart.n) == null) {
+        kgb kgbVar;
+        if (!this.o0 || (mainPart = getMainPart()) == null || (kgbVar = mainPart.n) == null) {
             return 1L;
         }
-        return Math.max(Math.min((pgbVar.W - pgbVar.V) * ((float) pgbVar.h0), 59500L), 1L);
+        return Math.max(Math.min((kgbVar.W - kgbVar.V) * ((float) kgbVar.h0), 59500L), 1L);
     }
 
     public int getFilledCount() {
@@ -601,9 +601,9 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             Object obj = arrayList.get(i);
             i++;
             jn2 jn2Var2 = (jn2) obj;
-            pgb pgbVar = jn2Var2.n;
-            if (pgbVar != null && pgbVar.K) {
-                long j2 = pgbVar.h0;
+            kgb kgbVar = jn2Var2.n;
+            if (kgbVar != null && kgbVar.K) {
+                long j2 = kgbVar.h0;
                 in2 in2Var = jn2Var2.d;
                 if (in2Var != null && in2Var.getDuration() > 0) {
                     j2 = jn2Var2.d.getDuration();
@@ -627,7 +627,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         while (true) {
             ArrayList arrayList2 = this.h;
             if (i < arrayList2.size()) {
-                i = bh4.g(((jn2) arrayList2.get(i)).a, i, 1, arrayList);
+                i = ah4.g(((jn2) arrayList2.get(i)).a, i, 1, arrayList);
             } else {
                 return arrayList;
             }
@@ -657,8 +657,8 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         getPosition();
         jn2 mainPart = getMainPart();
         if (mainPart != null) {
-            pgb pgbVar = mainPart.n;
-            j = pgbVar.X + (pgbVar.V * ((float) pgbVar.h0));
+            kgb kgbVar = mainPart.n;
+            j = kgbVar.X + (kgbVar.V * ((float) kgbVar.h0));
         }
         return getPosition() + j;
     }
@@ -669,12 +669,12 @@ public abstract class kn2 extends FrameLayout implements vz5 {
 
     public final void h(Canvas canvas) {
         if (this.O != null && Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            RenderNode e = zn0.e(this.O);
+            RenderNode e = ao0.e(this.O);
             e.endRecording();
             canvas.drawRenderNode(e);
             Object obj = this.P;
             if (obj != null) {
-                RenderNode e2 = zn0.e(obj);
+                RenderNode e2 = ao0.e(obj);
                 e2.setPosition(0, 0, getWidth(), getHeight());
                 e2.beginRecording().drawRenderNode(e);
                 e2.endRecording();
@@ -693,7 +693,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         int measuredWidth = getMeasuredWidth();
         int measuredHeight = getMeasuredHeight();
         if (measuredWidth <= 0 || measuredHeight <= 0) {
-            Point point = bm.q;
+            Point point = am.q;
             measuredWidth = point.x;
             measuredHeight = point.y;
         }
@@ -713,7 +713,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         int measuredWidth = getMeasuredWidth();
         int measuredHeight = getMeasuredHeight();
         if (measuredWidth <= 0 || measuredHeight <= 0) {
-            Point point = bm.q;
+            Point point = am.q;
             int i = point.x;
             measuredHeight = point.y;
             measuredWidth = i;
@@ -756,8 +756,8 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         }
     }
 
-    public final boolean l(pgb pgbVar) {
-        if (pgbVar.K) {
+    public final boolean l(kgb kgbVar) {
+        if (kgbVar.K) {
             ArrayList arrayList = this.h;
             int size = arrayList.size();
             int i = 0;
@@ -767,16 +767,16 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 }
                 Object obj = arrayList.get(i);
                 i++;
-                pgb pgbVar2 = ((jn2) obj).n;
-                if (pgbVar2 != null && pgbVar2.K && pgbVar2.P > 0.0f) {
-                    pgbVar.P = 0.0f;
+                kgb kgbVar2 = ((jn2) obj).n;
+                if (kgbVar2 != null && kgbVar2.K && kgbVar2.P > 0.0f) {
+                    kgbVar.P = 0.0f;
                     break;
                 }
             }
         }
         jn2 jn2Var = this.r;
         if (jn2Var != null) {
-            jn2Var.a(pgbVar);
+            jn2Var.a(kgbVar);
         }
         q();
         requestLayout();
@@ -796,20 +796,20 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             this.q0 = z;
             if (this.o0) {
                 gn2 gn2Var = this.x0;
-                bm.r(gn2Var);
+                am.r(gn2Var);
                 gn2Var.run();
             }
         }
     }
 
-    public final void n(pgb pgbVar) {
-        if (pgbVar != null && pgbVar.T != null) {
-            o(pgbVar.S);
+    public final void n(kgb kgbVar) {
+        if (kgbVar != null && kgbVar.T != null) {
+            o(kgbVar.S);
             int i = 0;
             while (true) {
                 ArrayList arrayList = this.h;
                 if (i < arrayList.size()) {
-                    ((jn2) arrayList.get(i)).a((pgb) pgbVar.T.get(i));
+                    ((jn2) arrayList.get(i)).a((kgb) kgbVar.T.get(i));
                     i++;
                 } else {
                     return;
@@ -829,7 +829,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         ArrayList arrayList = an2Var.e;
         this.f = an2Var;
         gn2 gn2Var = this.I;
-        bm.r(gn2Var);
+        am.r(gn2Var);
         int i = 0;
         while (true) {
             int size = arrayList.size();
@@ -864,7 +864,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             } else {
                 q();
                 invalidate();
-                bm.g3(gn2Var, 360L);
+                am.g3(gn2Var, 360L);
                 return;
             }
         }
@@ -897,7 +897,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 i++;
             } else {
                 this.l0 = false;
-                bm.r(this.x0);
+                am.r(this.x0);
                 return;
             }
         }
@@ -906,7 +906,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
     @Override
     public final void onMeasure(int i, int i2) {
         jn2 jn2Var;
-        pgb pgbVar;
+        kgb kgbVar;
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
@@ -931,8 +931,8 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                         break;
                     }
                 }
-                if (jn2Var != null && (pgbVar = jn2Var.n) != null && (i3 = pgbVar.k0) > 0 && (i4 = pgbVar.l0) > 0) {
-                    if (pgbVar.Q % 90 == 1) {
+                if (jn2Var != null && (kgbVar = jn2Var.n) != null && (i3 = kgbVar.k0) > 0 && (i4 = kgbVar.l0) > 0) {
+                    if (kgbVar.Q % 90 == 1) {
                         i4 = i3;
                         i3 = i4;
                     }
@@ -1024,13 +1024,13 @@ public abstract class kn2 extends FrameLayout implements vz5 {
         CameraView cameraView2 = this.d;
         if (cameraView2 != cameraView && cameraView2 != null) {
             cameraView2.unlistenDraw(new gn2(this, (byte) 1));
-            bm.E2(this.d);
+            am.E2(this.d);
             this.d = null;
             p();
         }
         this.d = cameraView;
         if (cameraView != null) {
-            addView(cameraView, k1f.e(-1, -1, 119));
+            addView(cameraView, b1f.e(-1, -1, 119));
         }
         CameraView cameraView3 = this.d;
         if (cameraView3 != null) {
@@ -1073,7 +1073,7 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             }
             if (this.o0) {
                 gn2 gn2Var = this.x0;
-                bm.r(gn2Var);
+                am.r(gn2Var);
                 gn2Var.run();
             }
         }
@@ -1085,9 +1085,9 @@ public abstract class kn2 extends FrameLayout implements vz5 {
             ArrayList arrayList = this.h;
             int i = 0;
             if (z) {
-                bn0 bn0Var = this.H;
-                if (bn0Var != null) {
-                    bn0Var.d();
+                cn0 cn0Var = this.H;
+                if (cn0Var != null) {
+                    cn0Var.d();
                 }
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
                     ((jn2) arrayList.get(i2)).a = i2;
@@ -1111,16 +1111,16 @@ public abstract class kn2 extends FrameLayout implements vz5 {
                 }
             }
             gn2 gn2Var = this.x0;
-            bm.r(gn2Var);
+            am.r(gn2Var);
             if (z) {
                 this.p0 = System.currentTimeMillis();
-                bm.g3(gn2Var, 1000.0f / bm.r);
+                am.g3(gn2Var, 1000.0f / am.r);
             }
         }
     }
 
-    public void setPreviewView(pu8 pu8Var) {
-        this.t0 = pu8Var;
+    public void setPreviewView(gu8 gu8Var) {
+        this.t0 = gu8Var;
     }
 
     public void setResetState(Runnable runnable) {
@@ -1129,10 +1129,10 @@ public abstract class kn2 extends FrameLayout implements vz5 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        bh4.a(this, z);
+        ah4.a(this, z);
     }
 
-    public void setTimelineView(y0c y0cVar) {
-        this.s0 = y0cVar;
+    public void setTimelineView(t0c t0cVar) {
+        this.s0 = t0cVar;
     }
 }

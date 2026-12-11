@@ -1,32 +1,23 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class goc implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-    public final float c;
+import android.graphics.drawable.Drawable;
+public final class goc extends zo2 {
+    public final hoc E;
 
-    public goc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
-        this.c = f;
+    public goc(hoc hocVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = hocVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.c;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$setSpeed$5(f);
-                return;
-            case 1:
-                videoPlayerHolderBase.lambda$play$7(f);
-                return;
-            default:
-                videoPlayerHolderBase.lambda$setVolume$10(f);
-                return;
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        hoc hocVar = this.E;
+        boolean z = hocVar.d;
+        float f = hocVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
     }
 }

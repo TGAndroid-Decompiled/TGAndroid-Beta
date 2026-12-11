@@ -1,47 +1,12 @@
 package defpackage;
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class med {
-    public final String a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class med extends scd {
+    public final TaskCompletionSource b;
 
-    public med(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
-    }
-
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = bh4.q(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
-        }
-        return bh4.y(str, " : ", str2);
-    }
-
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    public med(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

@@ -7,12 +7,12 @@ public abstract class mff {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                jh6.j(op9.k(i2, "negative size: "));
+                ih6.i(gp9.k(i2, "negative size: "));
                 return;
             }
-            a = nff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            a = xff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
         } else {
-            a = nff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            a = xff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
         throw new IndexOutOfBoundsException(a);
     }
@@ -24,7 +24,7 @@ public abstract class mff {
         }
         if (i >= 0 && i <= i3) {
             if (i2 >= 0 && i2 <= i3) {
-                c = nff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+                c = xff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
             } else {
                 c = c(i2, i3, "end index");
             }
@@ -36,12 +36,12 @@ public abstract class mff {
 
     public static String c(int i, int i2, String str) {
         if (i < 0) {
-            return nff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+            return xff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
         if (i2 >= 0) {
-            return nff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+            return xff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        jh6.j(op9.k(i2, "negative size: "));
+        ih6.i(gp9.k(i2, "negative size: "));
         return null;
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class x3f {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            xi7.s1(i).a4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            bm.f3(new ox0(i, (byte) 6));
+public final class x3f implements fy7 {
+    public static final x3f a = new Object();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

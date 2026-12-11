@@ -1,45 +1,26 @@
 package defpackage;
 public final class yec {
     public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-    public yec(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
-        } else {
-            str = nq1.p(i, "/");
-        }
+    public yec(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
         this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
-    }
-
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
-        } else {
-            i = i2 + this.c;
-        }
+        this.b = f;
+        this.c = f2;
         this.d = i;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
-        }
-        bqb.d("generateNewId() must be called before retrieving ids.");
-    }
-
-    public yec(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

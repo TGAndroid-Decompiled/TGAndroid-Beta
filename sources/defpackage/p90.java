@@ -1,5 +1,5 @@
 package defpackage;
-public final class p90 extends j13 {
+public final class p90 extends h13 {
     public final String a;
     public final String b;
 
@@ -10,8 +10,8 @@ public final class p90 extends j13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof j13) {
-                p90 p90Var = (p90) ((j13) obj);
+            if (obj instanceof h13) {
+                p90 p90Var = (p90) ((h13) obj);
                 if (this.a.equals(p90Var.a) && this.b.equals(p90Var.b)) {
                     return true;
                 }
@@ -30,6 +30,6 @@ public final class p90 extends j13 {
         StringBuilder sb = new StringBuilder("CustomAttribute{key=");
         sb.append(this.a);
         sb.append(", value=");
-        return k10.k(sb, this.b, "}");
+        return j10.k(sb, this.b, "}");
     }
 }

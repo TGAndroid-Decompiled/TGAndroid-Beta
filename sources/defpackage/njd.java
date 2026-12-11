@@ -1,57 +1,100 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class njd {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final c73 c = new c73(this, (byte) 2);
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class njd extends erd {
+    public final byte r;
+    public final ph9 s;
 
-    public njd(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public njd(ph9 ph9Var) {
+        super(ph9Var, true);
+        this.r = (byte) 4;
+        this.s = ph9Var;
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query != null) {
-                while (query.moveToNext()) {
-                    hashMap.put(query.getString(0), query.getString(1));
+    @Override
+    public final void n() {
+        byte b = this.r;
+        ph9 ph9Var = this.s;
+        switch (b) {
+            case 0:
+                qmd qmdVar = ph9Var.c;
+                xmd o = o();
+                qmdVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = qmdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put("type", "GET_STATUS");
+                    p57 p57Var = qmdVar.f;
+                    if (p57Var != null) {
+                        jSONObject.put("mediaSessionId", p57Var.b);
+                    }
+                } catch (JSONException unused) {
                 }
-                query.close();
-                return hashMap;
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
+                qmdVar.n(l, jSONObject.toString());
+                qmdVar.p.a(l, o);
+                return;
+            case 1:
+                ph9Var.c.a(o(), -1, null);
+                return;
+            case 2:
+                ph9Var.c.a(o(), 1, null);
+                return;
+            case 3:
+                ph9Var.c.a(o(), 0, 2);
+                return;
+            case 4:
+                qmd qmdVar2 = ph9Var.c;
+                xmd o2 = o();
+                qmdVar2.getClass();
+                JSONObject jSONObject2 = new JSONObject();
+                long l2 = qmdVar2.l();
+                try {
+                    jSONObject2.put("requestId", l2);
+                    jSONObject2.put("type", "QUEUE_GET_ITEM_IDS");
+                    jSONObject2.put("mediaSessionId", qmdVar2.p());
+                } catch (JSONException unused2) {
+                }
+                qmdVar2.n(l2, jSONObject2.toString());
+                qmdVar2.r.a(l2, o2);
+                return;
+            case 5:
+                qmd qmdVar3 = ph9Var.c;
+                xmd o3 = o();
+                qmdVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = qmdVar3.l();
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put("type", "PAUSE");
+                    jSONObject3.put("mediaSessionId", qmdVar3.p());
+                } catch (JSONException unused3) {
+                }
+                qmdVar3.n(l3, jSONObject3.toString());
+                qmdVar3.k.a(l3, o3);
+                return;
+            default:
+                qmd qmdVar4 = ph9Var.c;
+                xmd o4 = o();
+                qmdVar4.getClass();
+                JSONObject jSONObject4 = new JSONObject();
+                long l4 = qmdVar4.l();
+                try {
+                    jSONObject4.put("requestId", l4);
+                    jSONObject4.put("type", "PLAY");
+                    jSONObject4.put("mediaSessionId", qmdVar4.p());
+                } catch (JSONException unused4) {
+                }
+                qmdVar4.n(l4, jSONObject4.toString());
+                qmdVar4.l.a(l4, o4);
+                return;
         }
     }
 
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
+    public njd(ph9 ph9Var, byte b) {
+        super(ph9Var, false);
+        this.r = b;
+        this.s = ph9Var;
     }
 }

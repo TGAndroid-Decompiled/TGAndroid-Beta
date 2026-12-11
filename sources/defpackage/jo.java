@@ -18,7 +18,7 @@ public final class jo implements Drawable.Callback {
                 ((mo) this.b).invalidateSelf();
                 return;
             case 1:
-                ((zm0) this.b).invalidateSelf();
+                ((an0) this.b).invalidateSelf();
                 return;
             case 2:
                 ((cj2) this.b).invalidateSelf();
@@ -35,18 +35,18 @@ public final class jo implements Drawable.Callback {
                 ((i35) this.b).c.invalidate();
                 return;
             case 7:
-                pm1 pm1Var = ((p09) this.b).g;
-                if (pm1Var != null) {
-                    pm1Var.invalidate();
+                mm1 mm1Var = ((f09) this.b).g;
+                if (mm1Var != null) {
+                    mm1Var.invalidate();
                     return;
                 }
                 return;
             case 8:
-                zc9 zc9Var = (zc9) this.b;
-                View view = zc9Var.V;
+                qc9 qc9Var = (qc9) this.b;
+                View view = qc9Var.V;
                 if (view != null) {
                     view.invalidate();
-                    if (zc9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                    if (qc9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
                         ((View) view.getParent().getParent()).invalidate();
                         return;
                     }
@@ -54,16 +54,16 @@ public final class jo implements Drawable.Callback {
                 }
                 return;
             case 9:
-                ((mn9) this.b).b.invalidate();
+                ((dn9) this.b).b.invalidate();
                 return;
             case 10:
-                ((z6a) this.b).b.run();
+                ((t6a) this.b).b.run();
                 return;
             case 11:
-                ((v2b) this.b).h.invalidate();
+                ((q2b) this.b).h.invalidate();
                 return;
             default:
-                ((fbc) this.b).invalidateSelf();
+                ((zac) this.b).invalidateSelf();
                 return;
         }
     }
@@ -75,7 +75,7 @@ public final class jo implements Drawable.Callback {
                 ((mo) this.b).scheduleSelf(runnable, j);
                 return;
             case 1:
-                ((zm0) this.b).scheduleSelf(runnable, j);
+                ((an0) this.b).scheduleSelf(runnable, j);
                 return;
             case 2:
                 ((cj2) this.b).scheduleSelf(runnable, j);
@@ -99,7 +99,7 @@ public final class jo implements Drawable.Callback {
             case 7:
                 return;
             case 8:
-                View view = ((zc9) this.b).V;
+                View view = ((qc9) this.b).V;
                 if (view != null) {
                     view.scheduleDrawable(drawable, runnable, j);
                     return;
@@ -120,7 +120,7 @@ public final class jo implements Drawable.Callback {
                 ((mo) this.b).unscheduleSelf(runnable);
                 return;
             case 1:
-                ((zm0) this.b).unscheduleSelf(runnable);
+                ((an0) this.b).unscheduleSelf(runnable);
                 return;
             case 2:
                 ((cj2) this.b).unscheduleSelf(runnable);
@@ -144,7 +144,7 @@ public final class jo implements Drawable.Callback {
             case 7:
                 return;
             case 8:
-                View view = ((zc9) this.b).V;
+                View view = ((qc9) this.b).V;
                 if (view != null) {
                     view.unscheduleDrawable(drawable, runnable);
                     return;

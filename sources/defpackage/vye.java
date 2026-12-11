@@ -1,17 +1,20 @@
 package defpackage;
-public final class vye implements sy7 {
-    public static final vye a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public abstract class vye {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, sv5 sv5Var) {
+        if (editorInfo != null) {
+            if (Build.VERSION.SDK_INT >= 25) {
+                return new qv5(inputConnection, sv5Var);
+            }
+            if (ex3.a(editorInfo).length == 0) {
+                return inputConnection;
+            }
+            return new rv5(inputConnection, sv5Var);
         }
-        throw new ClassCastException();
+        t8d.i("editorInfo must be non-null");
+        return null;
     }
 }

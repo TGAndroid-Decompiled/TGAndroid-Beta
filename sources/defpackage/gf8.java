@@ -1,15 +1,8 @@
 package defpackage;
-public final class gf8 extends d6 {
-    public final lf8 a;
 
-    public gf8(lf8 lf8Var) {
-        this.a = lf8Var;
-    }
+import java.util.ArrayList;
+public interface gf8 {
+    void F();
 
-    @Override
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
-        }
-    }
+    void i(ArrayList arrayList);
 }

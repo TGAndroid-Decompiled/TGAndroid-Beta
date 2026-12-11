@@ -1,175 +1,158 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class w78 extends FrameLayout {
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.p;
+public final class w78 implements Runnable {
     public final byte a;
-    public Object b;
-    public float c;
-    public final KeyEvent.Callback d;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public w78(u69 u69Var, Context context, m51 m51Var) {
-        super(context);
-        this.a = (byte) 3;
-        this.d = u69Var;
-        this.b = m51Var;
+    public w78(rca rcaVar, TLObject tLObject, TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        this.a = (byte) 21;
+        this.c = rcaVar;
+        this.d = tLObject;
+        this.e = tL_inputStorePaymentGiftPremium;
+        this.b = tL_error;
+        this.f = tL_payments_canPurchaseStore;
+    }
+
+    private final void a() {
+        ifa ifaVar = (ifa) this.c;
+        uea ueaVar = (uea) this.b;
+        TLRPC.Document document = (TLRPC.Document) this.e;
+        ca7 ca7Var = (ca7) this.f;
+        ueaVar.l = null;
+        ueaVar.m.k.attachPath = ((File) this.d).toString();
+        if (!document.thumbs.isEmpty()) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(0);
+            if (!(photoSize instanceof TLRPC.TL_photoStrippedSize)) {
+                ueaVar.g = photoSize;
+                ueaVar.h = document;
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ca7Var.k);
+        ifaVar.getMessagesStorage().l1(arrayList, false, true, false, 0, false, ca7Var.r1 ? 1 : 0, 0L);
+        ueaVar.p = true;
+        ifaVar.L(ueaVar, -1);
+        ifaVar.getNotificationCenter().k(ru7.n0, ueaVar.m.k);
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w78.b():void");
+    }
+
+    private final void c() {
+        o5b o5bVar = (o5b) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
+        og2 og2Var = (og2) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) this.f;
+        if (tL_error != null) {
+            og2Var.a(Boolean.FALSE, tL_error.text);
+            return;
+        }
+        p pVar = null;
+        if (tLObject instanceof TLRPC.PaymentForm) {
+            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            paymentForm.invoice.recurring = true;
+            li7.s1(o5bVar.a).k4(paymentForm.users, false);
+            pVar = new p(paymentForm, tL_inputInvoiceStars, null);
+        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
+            pVar = new p((TLRPC.PaymentReceipt) tLObject);
+        }
+        if (pVar != null) {
+            pVar.a1 = new una(og2Var, (byte) 11);
+            e Q = LaunchActivity.Q();
+            if (Q == 0) {
+                return;
+            }
+            if (am.v1(Q)) {
+                ?? obj = new Object();
+                obj.a = true;
+                Q.showAsSheet(pVar, obj);
+                return;
+            }
+            Q.presentFragment(pVar);
+            return;
+        }
+        og2Var.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
+    }
+
+    private final void d() {
+        o5b o5bVar = (o5b) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
+        iz4 iz4Var = (iz4) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) this.f;
+        if (tL_error != null) {
+            iz4Var.a(Boolean.FALSE, tL_error.text);
+            return;
+        }
+        p pVar = null;
+        if (tLObject instanceof TLRPC.PaymentForm) {
+            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            paymentForm.invoice.recurring = true;
+            li7.s1(o5bVar.a).k4(paymentForm.users, false);
+            pVar = new p(paymentForm, tL_inputInvoiceStars, null);
+        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
+            pVar = new p((TLRPC.PaymentReceipt) tLObject);
+        }
+        if (pVar != null) {
+            pVar.a1 = new una(iz4Var, (byte) 10);
+            e Q = LaunchActivity.Q();
+            if (Q == 0) {
+                return;
+            }
+            if (am.v1(Q)) {
+                ?? obj = new Object();
+                obj.a = true;
+                Q.showAsSheet(pVar, obj);
+                return;
+            }
+            Q.presentFragment(pVar);
+            return;
+        }
+        iz4Var.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(bm.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + bm.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            case 1:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(bm.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + bm.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            case 2:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(bm.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + bm.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w78.run():void");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        u69 u69Var;
-        byte b = this.a;
-        int i3 = 0;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i) - bm.M(34.0f);
-                StaticLayout p = ((EditTextBoldCursor) callback).p(size);
-                this.b = p;
-                if (p != null) {
-                    int lineCount = p.getLineCount();
-                    if (lineCount > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount - 1) - ((StaticLayout) this.b).getLineBottom(0)) + bm.M(64.0f), 1073741824);
-                    }
-                    if (kh6.a0) {
-                        float f = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f = Math.max(f, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount - 1) {
-                                        this.c = size - f;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 1:
-                int size2 = View.MeasureSpec.getSize(i) - bm.M(34.0f);
-                StaticLayout p2 = ((EditTextBoldCursor) callback).p(size2);
-                this.b = p2;
-                if (p2 != null) {
-                    int lineCount2 = p2.getLineCount();
-                    if (lineCount2 > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount2 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + bm.M(64.0f), 1073741824);
-                    }
-                    if (kh6.a0) {
-                        float f2 = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount2) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f2 = Math.max(f2, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount2 - 1) {
-                                        this.c = size2 - f2;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                int size3 = View.MeasureSpec.getSize(i) - bm.M(34.0f);
-                StaticLayout p3 = ((EditTextBoldCursor) callback).p(size3);
-                this.b = p3;
-                if (p3 != null) {
-                    int lineCount3 = p3.getLineCount();
-                    if (lineCount3 > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount3 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + bm.M(64.0f), 1073741824);
-                    }
-                    if (kh6.a0) {
-                        float f3 = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount3) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f3 = Math.max(f3, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount3 - 1) {
-                                        this.c = size3 - f3;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                la9 la9Var = ((u69) callback).m1;
-                float measuredHeight = (u69Var.l1 / 768.0f) * ((m51) this.b).getMeasuredHeight();
-                if (this.c != measuredHeight) {
-                    this.c = measuredHeight;
-                    ViewGroup.LayoutParams layoutParams = la9Var.getLayoutParams();
-                    int i4 = (int) measuredHeight;
-                    la9Var.getLayoutParams().width = i4;
-                    layoutParams.height = i4;
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                return;
-        }
-    }
-
-    public w78(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
-        super(context);
+    public w78(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
         this.a = b;
-        this.d = editTextBoldCursor;
+        this.c = obj;
+        this.d = obj2;
+        this.b = tL_error;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public w78(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+    }
+
+    public w78(Object obj, TLObject tLObject, Object obj2, Object obj3, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = tLObject;
+        this.e = obj2;
+        this.f = obj3;
+        this.b = tL_error;
     }
 }

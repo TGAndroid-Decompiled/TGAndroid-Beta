@@ -1,29 +1,19 @@
 package defpackage;
+public final class rk3 extends pa6 {
+    public final zl3 I;
+    public final sk3 J;
 
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class rk3 extends an0 {
-    @Override
-    public final int G1() {
-        return bm.M(48.0f);
+    public rk3(sk3 sk3Var, zl3 zl3Var) {
+        this.J = sk3Var;
+        this.I = zl3Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final int Q0() {
+        zl3 zl3Var = this.I;
+        if (zl3Var.s == 0 && this.J.a0.y3() && zl3Var.w == 2) {
+            return 1;
+        }
+        return 0;
     }
 }

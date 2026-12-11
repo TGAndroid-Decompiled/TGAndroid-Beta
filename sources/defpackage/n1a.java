@@ -1,51 +1,47 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.Map;
-public final class n1a implements r1a {
-    public final np a;
-    public boolean b;
-    public Bundle c;
-    public final gpb d;
+import org.telegram.ui.ActionBar.e;
+public final class n1a implements xkc {
+    public final byte a;
+    public final r1a b;
 
-    public n1a(np npVar, kqc kqcVar) {
-        npVar.getClass();
-        this.a = npVar;
-        this.d = new gpb(new lg4(kqcVar, (byte) 3));
-    }
-
-    public final void a() {
-        if (!this.b) {
-            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-            Bundle bundle = new Bundle();
-            Bundle bundle2 = this.c;
-            if (bundle2 != null) {
-                bundle.putAll(bundle2);
-            }
-            if (c != null) {
-                bundle.putAll(c);
-            }
-            this.c = bundle;
-            this.b = true;
-            o1a o1aVar = (o1a) this.d.getValue();
-        }
+    public n1a(r1a r1aVar, byte b) {
+        this.a = b;
+        this.b = r1aVar;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    public final void a(Object obj) {
+        boolean z;
+        byte b = this.a;
+        r1a r1aVar = this.b;
+        switch (b) {
+            case 0:
+                q1a q1aVar = (q1a) obj;
+                r1aVar.I = null;
+                r1aVar.F = q1aVar;
+                if (q1aVar != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                r1aVar.E = z;
+                r1aVar.a();
+                r1aVar.invalidate();
+                jib jibVar = r1aVar.b;
+                if (jibVar != null) {
+                    jibVar.run();
+                    return;
+                }
+                return;
+            default:
+                e eVar = (e) obj;
+                q1a q1aVar2 = r1aVar.F;
+                if (q1aVar2 != null || eVar == null) {
+                    q1aVar2.c(eVar);
+                    return;
+                }
+                return;
         }
-        for (Map.Entry entry : ((o1a) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((l1a) entry.getValue()).e.c();
-            if (!hx5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
     }
 }

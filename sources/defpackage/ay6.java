@@ -1,6 +1,9 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface ay6 {
-    void h(String str, ArrayList arrayList);
+public final class ay6 {
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 }

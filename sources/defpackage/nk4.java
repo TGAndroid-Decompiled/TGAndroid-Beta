@@ -21,10 +21,10 @@ public final class nk4 implements Runnable {
                 filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
             case 1:
-                filtersSetupActivity.a.j1(new nw3(filtersSetupActivity, (byte) 21));
+                filtersSetupActivity.a.j1(new lw3(filtersSetupActivity, (byte) 21));
                 return;
             case 2:
-                filtersSetupActivity.showDialog(new ys8((e) filtersSetupActivity, 9, true));
+                filtersSetupActivity.showDialog(new os8((e) filtersSetupActivity, 9, true));
                 return;
             default:
                 filtersSetupActivity.getMessagesController().k3(true, null);

@@ -1,31 +1,15 @@
 package defpackage;
+public final class gr3 implements Runnable {
+    public final boolean a;
+    public final js5 b;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class gr3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final zy2 a;
-
-    public gr3(zy2 zy2Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = zy2Var;
+    public gr3(int i, js5 js5Var) {
+        this.a = i;
+        this.b = js5Var;
     }
 
     @Override
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                mf4.g(e, true);
-            }
-        }
-    }
-
-    @Override
-    public final void close() {
-        a3.d(this);
+    public final void run() {
+        this.b.run();
     }
 }

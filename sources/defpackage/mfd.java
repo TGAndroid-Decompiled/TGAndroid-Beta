@@ -1,10 +1,8 @@
 package defpackage;
-public abstract class mfd {
-    public final lfd a;
+public final class mfd extends p55 {
+    public final k55 b;
 
-    public mfd(lfd lfdVar) {
-        this.a = lfdVar;
+    public mfd(k55 k55Var) {
+        this.b = k55Var;
     }
-
-    public abstract void a();
 }

@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class ey5 extends ClickableSpan {
-    public final vy0[] a;
-    public final TLRPC.TL_chatInviteImporter b;
+public final class ey5 extends bb6 {
+    public final iy5 N;
 
-    public ey5(vy0[] vy0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = vy0VarArr;
-        this.b = tL_chatInviteImporter;
+    public ey5(iy5 iy5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
+        super(context, eVar, vy0Var, false, z);
+        this.N = iy5Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ProfileActivity.a3(this.b.user_id));
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        ny5 ny5Var = this.N.c;
+        my0 my0Var = ny5Var.c;
+        int i = ny5.d2;
+        e41 Q = new m41(my0Var, ny5Var.H0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.RectF;
 import android.view.View;
-public final class hj4 implements we9, xe9 {
+public final class hj4 implements ne9, oe9 {
     public final rj4 a;
 
     public hj4(rj4 rj4Var) {
@@ -17,7 +17,7 @@ public final class hj4 implements we9, xe9 {
             pj4 pj4Var = (pj4) view;
             if (rj4Var.n) {
                 if (i != 0) {
-                    int M = bm.M(6.0f);
+                    int M = am.M(6.0f);
                     RectF rectF = pj4Var.f;
                     float f3 = M;
                     if (rectF.left - f3 < f && rectF.right + f3 > f) {
@@ -43,11 +43,11 @@ public final class hj4 implements we9, xe9 {
     }
 
     @Override
-    public final boolean p0(View view) {
+    public final boolean o0(View view) {
         return false;
     }
 
     @Override
-    public final void Q(View view, float f, float f2) {
+    public final void O(View view, float f, float f2) {
     }
 }

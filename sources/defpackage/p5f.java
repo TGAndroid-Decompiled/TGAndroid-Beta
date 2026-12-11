@@ -1,135 +1,31 @@
 package defpackage;
-public abstract class p5f {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return t8f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return t8f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        jh6.j(op9.k(i2, "negative size: "));
-        return null;
+
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class p5f extends bkd {
+    public final byte c;
+    public final TaskCompletionSource d;
+
+    public p5f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        jh6.j(t8f.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        jh6.j(t8f.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        jh6.j(t8f.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        jh6.j(str);
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        mc8.i();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        jh6.j(t8f.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        jh6.j(t8f.a(str, comparable));
-    }
-
-    public static void i(boolean z, String str, Object obj, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        jh6.j(t8f.a(str, obj, comparable));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                jh6.j(op9.k(i2, "negative size: "));
+    @Override
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
                 return;
-            }
-            a = t8f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = t8f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                return;
+            default:
+                taskCompletionSource.setResult(bundle);
+                return;
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void k(Object obj) {
-        obj.getClass();
-    }
-
-    public static void l(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        c9d.i(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        hu3.g(a(i, i2, "index"));
-    }
-
-    public static void n(int i, int i2, int i3) {
-        String a;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                a = t8f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                a = a(i2, i3, "end index");
-            }
-        } else {
-            a = a(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void o(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        bqb.d(str);
-    }
-
-    public static void p(boolean z) {
-        if (z) {
-            return;
-        }
-        bqb.b();
     }
 }

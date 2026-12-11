@@ -1,13 +1,10 @@
 package defpackage;
-public final class v30 {
-    public static final v30 d = new u30().a();
-    public final long a;
-    public final o0c b;
-    public final Object c;
+public final class v30 extends Exception {
+    public v30(String str, s30 s30Var) {
+        super(str + " " + s30Var);
+    }
 
-    public v30(u30 u30Var) {
-        this.a = u30Var.a;
-        this.b = (o0c) u30Var.b;
-        this.c = u30Var.c;
+    public v30(s30 s30Var) {
+        this("Unhandled input format:", s30Var);
     }
 }

@@ -1,36 +1,28 @@
 package defpackage;
+public final class g36 {
+    public static final g36 a;
+    public static final g36 b;
+    public static final g36 c;
+    public static final g36 d;
+    public static final g36[] e;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class g36 implements View.OnAttachStateChangeListener {
-    public final boolean a;
-    public final View b;
-    public final h36 c;
-
-    public g36(h36 h36Var, boolean z, View view) {
-        this.c = h36Var;
-        this.a = z;
-        this.b = view;
+    static {
+        ?? r0 = new Enum("STATE_FULLY_HIDDEN", 0);
+        a = r0;
+        ?? r1 = new Enum("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = r1;
+        ?? r3 = new Enum("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = r3;
+        ?? r5 = new Enum("STATE_FULLY_VISIBLE", 3);
+        d = r5;
+        e = new g36[]{r0, r1, r3, r5};
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        h36 h36Var = this.c;
-        if (z) {
-            h36Var.b = view.getRootView();
-        }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(h36Var.j);
-        view2.addOnLayoutChangeListener(h36Var.i);
+    public static g36 valueOf(String str) {
+        return (g36) Enum.valueOf(g36.class, str);
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        h36 h36Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(h36Var.j);
-        view2.removeOnLayoutChangeListener(h36Var.i);
+    public static g36[] values() {
+        return (g36[]) e.clone();
     }
 }

@@ -33,34 +33,34 @@ public final class fu implements Runnable {
                 HttpGetFileTask.a((HttpGetFileTask) obj, f);
                 return;
             case 3:
-                ew8 ew8Var = (ew8) obj;
+                vv8 vv8Var = (vv8) obj;
                 int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                ysc yscVar = ew8Var.c;
-                int i2 = yscVar.x;
+                psc pscVar = vv8Var.c;
+                int i2 = pscVar.x;
                 if (i > 0) {
                     if (i2 < 2) {
-                        yscVar.c(i2 + 1, true);
+                        pscVar.c(i2 + 1, true);
                     }
                 } else if (i2 > 0) {
-                    yscVar.c(i2 - 1, true);
+                    pscVar.c(i2 - 1, true);
                 }
-                ew8Var.b = false;
+                vv8Var.b = false;
                 return;
             case 4:
-                dz9 dz9Var = ((sy9) obj).a;
-                if (dz9Var.t0 != f) {
-                    dz9Var.t0 = f;
-                    dz9Var.r();
-                    dz9Var.f.requestLayout();
+                uy9 uy9Var = ((jy9) obj).a;
+                if (uy9Var.t0 != f) {
+                    uy9Var.t0 = f;
+                    uy9Var.r();
+                    uy9Var.f.requestLayout();
                     return;
                 }
                 return;
             default:
-                pz9 pz9Var = (pz9) obj;
-                pz9Var.i = f;
-                b94 b94Var = pz9Var.f;
-                if (b94Var != null) {
-                    b94Var.R(f);
+                gz9 gz9Var = (gz9) obj;
+                gz9Var.i = f;
+                a94 a94Var = gz9Var.f;
+                if (a94Var != null) {
+                    a94Var.R(f);
                     return;
                 }
                 return;

@@ -1,66 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class gec extends dh4 {
-    public final pec Y;
+import android.animation.ValueAnimator;
+public final class gec implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final int b;
+    public final kec c;
 
-    public gec(pec pecVar, int i, fec fecVar) {
-        super(5, i, fecVar);
-        this.Y = pecVar;
+    public gec(kec kecVar, int i) {
+        this.c = kecVar;
+        this.b = i;
     }
 
     @Override
-    public final boolean A1() {
-        pec pecVar = this.Y;
-        if (pecVar.n.getAdapter() == pecVar.w) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean X0() {
-        return kh6.a0;
-    }
-
-    @Override
-    public final int n0(int i, mj2 mj2Var, fg9 fg9Var) {
-        int i2;
-        View m;
-        pec pecVar = this.Y;
-        if (pecVar.O) {
-            return super.n0(i, mj2Var, fg9Var);
-        }
-        int i3 = 0;
-        if (pecVar.M != null) {
-            return 0;
-        }
-        if (pecVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                fec fecVar = pecVar.n;
-                View q = q(i3);
-                fecVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = pecVar.r.m(i2)) != null && m.getTop() - i > bm.M(58.0f)) {
-                i = m.getTop() - bm.M(58.0f);
-            }
-        }
-        return super.n0(i, mj2Var, fg9Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        kec kecVar = this.c;
+        kecVar.O = true;
+        kecVar.n.scrollBy(0, floatValue - this.a);
+        kecVar.O = false;
+        this.a = floatValue;
     }
 }

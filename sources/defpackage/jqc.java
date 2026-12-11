@@ -1,14 +1,11 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class jqc {
-    public final LinkedHashMap a = new LinkedHashMap();
-
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (fqc fqcVar : linkedHashMap.values()) {
-            fqcVar.a();
-        }
-        linkedHashMap.clear();
-    }
+import android.view.ViewGroup;
+public final class jqc extends ViewGroup.LayoutParams {
+    public boolean a;
+    public int b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
 }

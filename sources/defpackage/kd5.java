@@ -22,7 +22,7 @@ public final class kd5 extends TextView {
     public final void dispatchDraw(Canvas canvas) {
         RectF rectF = this.a;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.b);
         super.dispatchDraw(canvas);
     }
 
@@ -32,7 +32,7 @@ public final class kd5 extends TextView {
         paint.setColor(-16711936);
         RectF rectF = this.a;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), paint);
         super.onDraw(canvas);
     }
 

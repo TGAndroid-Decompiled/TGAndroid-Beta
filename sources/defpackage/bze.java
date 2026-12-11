@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class bze {
-    public static final sye a = new Object();
-    public static final sye b;
+public final class bze implements fy7 {
+    public static final bze a = new Object();
 
     static {
-        sye syeVar = null;
-        try {
-            syeVar = (sye) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        b = syeVar;
+        throw new ClassCastException();
     }
 }

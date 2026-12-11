@@ -1,63 +1,98 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-public final class v7e extends cod {
-    public static final v7e c;
-    public final ArrayList b;
+import java.lang.reflect.Field;
+import java.util.Arrays;
+public final class v7e {
+    public Object A;
+    public final bo5 a;
+    public final Object[] b;
+    public final Class c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final int[] m;
+    public int n;
+    public int o;
+    public int p = Integer.MAX_VALUE;
+    public int q = Integer.MIN_VALUE;
+    public int r = 0;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public int w;
+    public Field x;
+    public Object y;
+    public Object z;
 
-    static {
-        v7e v7eVar = new v7e(new ArrayList(10));
-        c = v7eVar;
-        v7eVar.a = false;
-    }
-
-    public v7e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final jyd f(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new v7e(arrayList2);
+    public v7e(Class cls, String str, Object[] objArr) {
+        this.c = cls;
+        bo5 bo5Var = new bo5(str, (byte) 4);
+        this.a = bo5Var;
+        this.b = objArr;
+        this.d = bo5Var.b();
+        int b = bo5Var.b();
+        this.e = b;
+        if (b == 0) {
+            this.f = 0;
+            this.g = 0;
+            this.h = 0;
+            this.i = 0;
+            this.k = 0;
+            this.j = 0;
+            this.l = 0;
+            this.m = null;
+            return;
         }
-        mc8.i();
-        return null;
+        int b2 = bo5Var.b();
+        this.f = b2;
+        int b3 = bo5Var.b();
+        this.g = bo5Var.b();
+        this.h = bo5Var.b();
+        this.k = bo5Var.b();
+        this.j = bo5Var.b();
+        this.i = bo5Var.b();
+        this.l = bo5Var.b();
+        int b4 = bo5Var.b();
+        this.m = b4 != 0 ? new int[b4] : null;
+        this.n = (b2 << 1) + b3;
     }
 
-    @Override
-    public final Object get(int i) {
-        return this.b.get(i);
+    public static Field b(Class cls, String str) {
+        try {
+            return cls.getDeclaredField(str);
+        } catch (NoSuchFieldException unused) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (str.equals(field.getName())) {
+                    return field;
+                }
+            }
+            String name = cls.getName();
+            String arrays = Arrays.toString(declaredFields);
+            StringBuilder sb = new StringBuilder(String.valueOf(arrays).length() + name.length() + String.valueOf(str).length() + 40);
+            sb.append("Field ");
+            sb.append(str);
+            sb.append(" for ");
+            sb.append(name);
+            ul4.i(j10.k(sb, " not found. Known fields are ", arrays));
+            return null;
+        }
     }
 
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v7e.a():boolean");
     }
 
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+    public final Object c() {
+        int i = this.n;
+        this.n = i + 1;
+        return this.b[i];
     }
 }

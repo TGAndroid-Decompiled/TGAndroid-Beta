@@ -1,17 +1,15 @@
 package defpackage;
-public final class kwd implements sy7 {
-    public static final kwd a = new Object();
-
+public final class kwd {
     static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+        int i = ssd.a;
+        Class cls = lsd.a;
+        if (cls != null) {
+            try {
+                ssd ssdVar = (ssd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw new ClassCastException();
+        int i2 = ssd.a;
     }
 }

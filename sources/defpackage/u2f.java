@@ -1,17 +1,9 @@
 package defpackage;
-public final class u2f implements sy7 {
-    public static final u2f a = new Object();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class u2f {
+    public Long a;
+    public Long b;
+    public Long c;
+    public Long d;
+    public Long e;
+    public Long f;
 }

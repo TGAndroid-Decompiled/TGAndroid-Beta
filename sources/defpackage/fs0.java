@@ -1,24 +1,34 @@
 package defpackage;
-public final class fs0 extends xp {
-    public final byte c;
-    public final os0 d;
 
-    public fs0(os0 os0Var, byte b) {
-        this.c = b;
-        this.d = os0Var;
+import android.view.View;
+public final class fs0 implements View.OnClickListener {
+    public final byte a;
+    public final ps0 b;
+
+    public fs0(ps0 ps0Var, byte b) {
+        this.a = b;
+        this.b = ps0Var;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        os0 os0Var = this.d;
+    public final void onClick(View view) {
+        String str;
+        byte b = this.a;
+        ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                os0Var.w.getClass();
-                return 1;
+                zna znaVar = ps0Var.a0;
+                zdb zdbVar = ps0Var.a;
+                if (zdbVar == null) {
+                    str = "";
+                } else {
+                    str = zdbVar.E;
+                }
+                znaVar.a(str);
+                return;
             default:
-                os0Var.w.getClass();
-                return 1;
+                ps0Var.a0.b(ps0Var.a.E);
+                return;
         }
     }
 }

@@ -1,20 +1,11 @@
 package defpackage;
-public final class g2c extends zz5 {
-    public final StringBuilder e;
+public abstract class g2c {
+    public static final lua b = new lua(null, 0, 0);
+    public final g2c a;
 
-    public g2c() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+    public g2c(g2c g2cVar) {
+        this.a = g2cVar;
     }
 
-    @Override
-    public final zz5 s() {
-        zz5.t(this.e);
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
-    }
+    public abstract void a(al0 al0Var, byte[] bArr);
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class oa0 extends a23 {
+public final class oa0 extends y13 {
     public final String a;
 
     public oa0(String str) {
@@ -10,8 +10,8 @@ public final class oa0 extends a23 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a23) {
-            return this.a.equals(((oa0) ((a23) obj)).a);
+        if (obj instanceof y13) {
+            return this.a.equals(((oa0) ((y13) obj)).a);
         }
         return false;
     }
@@ -21,6 +21,6 @@ public final class oa0 extends a23 {
     }
 
     public final String toString() {
-        return k10.k(new StringBuilder("Log{content="), this.a, "}");
+        return j10.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

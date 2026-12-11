@@ -1,18 +1,118 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class uqd implements em9 {
-    public final byte a;
-    public final Status b;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class uqd implements Serializable, Iterable {
+    public static final uqd c = new uqd(uwd.b);
+    public static final hqd d;
+    public int a = 0;
+    public final byte[] b;
 
-    public uqd(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+    static {
+        ?? r0;
+        if (bod.a()) {
+            r0 = new Object();
+        } else {
+            r0 = new Object();
+        }
+        d = r0;
+    }
+
+    public uqd(byte[] bArr) {
+        this.b = bArr;
+    }
+
+    public static uqd i(int i, int i2, byte[] bArr) {
+        return new uqd(d.c(i, i2, bArr));
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof uqd) && size() == ((uqd) obj).size()) {
+                if (size() != 0) {
+                    if (obj instanceof uqd) {
+                        uqd uqdVar = (uqd) obj;
+                        int i = this.a;
+                        int i2 = uqdVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int size = size();
+                            if (size <= uqdVar.size()) {
+                                if (size <= uqdVar.size()) {
+                                    byte[] bArr = uqdVar.b;
+                                    int h = h() + size;
+                                    int h2 = h();
+                                    int h3 = uqdVar.h();
+                                    while (h2 < h) {
+                                        if (this.b[h2] != bArr[h3]) {
+                                            return false;
+                                        }
+                                        h2++;
+                                        h3++;
+                                    }
+                                    return true;
+                                }
+                                int size2 = uqdVar.size();
+                                StringBuilder sb = new StringBuilder(59);
+                                sb.append("Ran off end of other: 0, ");
+                                sb.append(size);
+                                sb.append(", ");
+                                sb.append(size2);
+                                throw new IllegalArgumentException(sb.toString());
+                            }
+                            int size3 = size();
+                            StringBuilder sb2 = new StringBuilder(40);
+                            sb2.append("Length too large: ");
+                            sb2.append(size);
+                            sb2.append(size3);
+                            throw new IllegalArgumentException(sb2.toString());
+                        }
+                        return false;
+                    }
+                    return obj.equals(this);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int h() {
+        return 0;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int size = size();
+            int h = h();
+            int i2 = size;
+            for (int i3 = h; i3 < h + size; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
     }
 
     @Override
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public final Iterator iterator() {
+        return new t61(this);
+    }
+
+    public final byte j(int i) {
+        return this.b[i];
+    }
+
+    public final int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

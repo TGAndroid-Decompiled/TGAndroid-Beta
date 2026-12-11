@@ -1,18 +1,22 @@
 package defpackage;
+public interface ma4 extends g93 {
+    void b(int i, int i2, byte[] bArr);
 
-import java.util.List;
-public interface ma4 {
-    ma4 a();
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    int b(na4 na4Var, e31 e31Var);
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    boolean c(na4 na4Var);
+    long f();
 
-    void d(long j, long j2);
+    void g(int i);
 
-    List e();
+    long getLength();
 
-    void f(oa4 oa4Var);
+    long getPosition();
 
-    void release();
+    void i();
+
+    void p(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

@@ -1,71 +1,77 @@
 package defpackage;
+public abstract class abd {
+    public final kbd a;
+    public xv5[] b;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class abd extends WindowInsetsAnimation$Callback {
-    public final qad a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
-
-    public abd(qad qadVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = qadVar;
+    public abd() {
+        this(new kbd());
     }
 
-    public final dbd a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        dbd dbdVar = (dbd) hashMap.get(windowInsetsAnimation);
-        if (dbdVar == null) {
-            dbdVar = new dbd(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                dbdVar.a = new bbd(windowInsetsAnimation);
+    public final void a() {
+        xv5[] xv5VarArr = this.b;
+        if (xv5VarArr != null) {
+            xv5 xv5Var = xv5VarArr[0];
+            xv5 xv5Var2 = xv5VarArr[1];
+            kbd kbdVar = this.a;
+            if (xv5Var2 == null) {
+                xv5Var2 = kbdVar.a.f(2);
             }
-            hashMap.put(windowInsetsAnimation, dbdVar);
+            if (xv5Var == null) {
+                xv5Var = kbdVar.a.f(1);
+            }
+            h(xv5.a(xv5Var, xv5Var2));
+            xv5 xv5Var3 = this.b[icf.a(16)];
+            if (xv5Var3 != null) {
+                g(xv5Var3);
+            }
+            xv5 xv5Var4 = this.b[icf.a(32)];
+            if (xv5Var4 != null) {
+                e(xv5Var4);
+            }
+            xv5 xv5Var5 = this.b[icf.a(64)];
+            if (xv5Var5 != null) {
+                i(xv5Var5);
+            }
         }
-        return dbdVar;
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
+    public abstract kbd b();
 
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
+    public void c(int i, xv5 xv5Var) {
+        if (this.b == null) {
+            this.b = new xv5[10];
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            dbd a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            if ((i & i2) != 0) {
+                this.b[icf.a(i2)] = xv5Var;
+            }
         }
-        sbd h = sbd.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        yxa e = this.a.e(a(windowInsetsAnimation), new yxa(bounds));
-        e.getClass();
-        ef3.d();
-        return ef3.a(((yv5) e.b).d(), ((yv5) e.c).d());
+    public void d(int i, xv5 xv5Var) {
+        if (i != 8) {
+            return;
+        }
+        ih6.i("Ignoring visibility inset not available for IME");
+    }
+
+    public abstract void f(xv5 xv5Var);
+
+    public abstract void h(xv5 xv5Var);
+
+    public abd(kbd kbdVar) {
+        this.a = kbdVar;
+    }
+
+    public void e(xv5 xv5Var) {
+    }
+
+    public void g(xv5 xv5Var) {
+    }
+
+    public void i(xv5 xv5Var) {
+    }
+
+    public void j(int i, boolean z) {
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class caf implements sy7 {
-    public static final caf a = new Object();
+public final class caf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final xsf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public caf(c6f c6fVar) {
+        this.a = c6fVar.a;
+        this.b = c6fVar.b;
+        this.c = c6fVar.c;
+        this.d = c6fVar.d;
+        this.e = (xsf) c6fVar.k;
+        this.f = c6fVar.e;
+        this.g = c6fVar.f;
+        this.h = c6fVar.g;
+        this.i = c6fVar.h;
+        this.j = c6fVar.i;
+        this.k = c6fVar.j;
     }
 }

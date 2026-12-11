@@ -1,13 +1,14 @@
 package defpackage;
+public final class kq0 extends o77 {
+    public final nq0 p;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class kq0 extends LinearLayout {
-    public TextView a;
-    public ac b;
-    public String c;
+    public kq0(nq0 nq0Var) {
+        this.p = nq0Var;
+    }
 
-    public String getCommand() {
-        return this.c;
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.p.invalidate();
     }
 }

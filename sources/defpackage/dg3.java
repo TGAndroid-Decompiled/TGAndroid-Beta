@@ -1,109 +1,299 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import sun.misc.Unsafe;
 public abstract class dg3 {
-    public static final sv2 a = new sv2("CLOSED", (byte) 3);
+    public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
+    public static final int[] b = {1, 2, 3, 6};
+    public static final int[] c = {48000, 44100, 32000};
+    public static final int[] d = {24000, 22050, 16000};
+    public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
+    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640};
+    public static final int[] g = {69, 87, 104, 121, 139, 174, 208, 243, 278, 348, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
-    public static void a(qd qdVar, qd qdVar2) {
-        boolean j0;
-        int[] iArr = {0};
-        do {
-            j0 = qdVar.j0(iArr[0]);
-            iArr[0] = iArr[0] + 1;
-            int p0 = qdVar.p0(iArr, 2);
-            if (p0 != 0) {
-                if (p0 != 1) {
-                    if (p0 == 2) {
-                        hr[] hrVarArr = new hr[2];
-                        eg3.d(qdVar, iArr, hrVarArr);
-                        c(qdVar, iArr, qdVar2, hrVarArr[0], hrVarArr[1]);
-                    } else {
-                        throw new Exception(String.format("[%s] Bad compression type '11' at the bit index '%d'.", dg3.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                    }
-                } else {
-                    c(qdVar, iArr, qdVar2, jn4.e, en4.e);
-                }
-            } else {
-                int i = ((iArr[0] + 7) & (-8)) / 8;
-                int g0 = (qdVar.g0(i) & 255) + ((qdVar.g0(i + 1) & 255) << 8);
-                int i2 = i + 4;
-                qdVar2.getClass();
-                byte[] array = ((ByteBuffer) qdVar.c).array();
-                int capacity = ((ByteBuffer) qdVar2.c).capacity();
-                int i3 = qdVar2.b + g0;
-                if (capacity < i3) {
-                    qdVar2.d0(i3 + 1024);
-                }
-                ((ByteBuffer) qdVar2.c).put(array, i2, g0);
-                qdVar2.b += g0;
-                iArr[0] = (i2 + g0) << 3;
+    public static int a(int i, int i2) {
+        int i3 = i2 / 2;
+        if (i >= 0 && i < 3 && i2 >= 0 && i3 < 19) {
+            int i4 = c[i];
+            if (i4 == 44100) {
+                return ((i2 % 2) + g[i3]) << 1;
             }
-            if (qdVar.b <= iArr[0] / 8) {
-                j0 = true;
-                continue;
+            int i5 = f[i3];
+            if (i4 == 32000) {
+                return i5 * 6;
             }
-        } while (!j0);
+            return i5 << 2;
+        }
+        return -1;
     }
 
-    public static final Object b(e7a e7aVar, long j, tv4 tv4Var) {
-        while (true) {
-            e7a e7aVar2 = e7aVar;
-            while (true) {
-                if (e7aVar2.d >= j && !e7aVar2.d()) {
-                    return e7aVar2;
+    public static void b(pd pdVar, int[] iArr, int[] iArr2, hr hrVar) {
+        int i;
+        int p0;
+        int p02;
+        int i2 = 0;
+        while (i2 < iArr2.length) {
+            int p = hrVar.p(pdVar, iArr);
+            if (p >= 0 && p <= 15) {
+                iArr2[i2] = p;
+            } else {
+                switch (p) {
+                    case 16:
+                        i = iArr2[i2 - 1];
+                        p0 = pdVar.p0(iArr, 2) + 3;
+                        break;
+                    case 17:
+                        p02 = pdVar.p0(iArr, 3) + 3;
+                        p0 = p02;
+                        i = 0;
+                        break;
+                    case 18:
+                        p02 = pdVar.p0(iArr, 7) + 11;
+                        p0 = p02;
+                        i = 0;
+                        break;
+                    default:
+                        throw new Exception(String.format("[%s] Bad code length '%d' at the bit index '%d'.", dg3.class.getSimpleName(), Integer.valueOf(p), iArr));
                 }
-                Object objectVolatile = cy.a.getObjectVolatile(e7aVar2, st2.a);
-                sv2 sv2Var = a;
-                if (objectVolatile == sv2Var) {
-                    return sv2Var;
+                for (int i3 = 0; i3 < p0; i3++) {
+                    iArr2[i2 + i3] = i;
                 }
-                e7aVar = (e7a) ((st2) objectVolatile);
-                if (e7aVar == null) {
-                    e7a e7aVar3 = (e7a) tv4Var.invoke(Long.valueOf(e7aVar2.d + 1), e7aVar2);
-                    while (true) {
-                        Unsafe unsafe = cy.a;
-                        long j2 = st2.a;
-                        if (unsafe.compareAndSwapObject(e7aVar2, j2, (Object) null, e7aVar3)) {
-                            if (e7aVar2.d()) {
-                                e7aVar2.e();
-                            }
-                            e7aVar2 = e7aVar3;
-                        } else if (unsafe.getObjectVolatile(e7aVar2, j2) != null) {
-                            break;
-                        }
-                    }
-                }
+                i2 += p0 - 1;
             }
+            i2++;
         }
     }
 
-    public static void c(qd qdVar, int[] iArr, qd qdVar2, hr hrVar, hr hrVar2) {
-        while (true) {
-            int p = hrVar.p(qdVar, iArr);
-            if (p == 256) {
-                return;
-            }
-            if (p >= 0 && p <= 255) {
-                qdVar2.n0(p);
-            } else {
-                int e = eg3.e(qdVar, iArr, p);
-                int c = eg3.c(qdVar, iArr, hrVar2);
-                int i = qdVar2.b;
-                byte[] bArr = new byte[e];
-                int i2 = i - c;
-                int i3 = 0;
-                int i4 = i2;
-                while (i3 < e) {
-                    if (i <= i4) {
-                        i4 = i2;
-                    }
-                    bArr[i3] = qdVar2.g0(i4);
-                    i3++;
-                    i4++;
-                }
-                qdVar2.o0(bArr);
-            }
+    public static int c(pd pdVar, int[] iArr, hr hrVar) {
+        int i;
+        int p = hrVar.p(pdVar, iArr);
+        int i2 = 2;
+        int i3 = 5;
+        switch (p) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return p + 1;
+            case 4:
+                i2 = 1;
+                break;
+            case 5:
+                i2 = 1;
+                i3 = 7;
+                break;
+            case 6:
+                i3 = 9;
+                break;
+            case 7:
+                i3 = 13;
+                break;
+            case 8:
+                i3 = 17;
+                i2 = 3;
+                break;
+            case 9:
+                i3 = 25;
+                i2 = 3;
+                break;
+            case 10:
+                i3 = 33;
+                i2 = 4;
+                break;
+            case 11:
+                i3 = 49;
+                i2 = 4;
+                break;
+            case 12:
+                i = 65;
+                i2 = 5;
+                i3 = i;
+                break;
+            case 13:
+                i = 97;
+                i2 = 5;
+                i3 = i;
+                break;
+            case 14:
+                i3 = 129;
+                i2 = 6;
+                break;
+            case 15:
+                i3 = 193;
+                i2 = 6;
+                break;
+            case 16:
+                i3 = 257;
+                i2 = 7;
+                break;
+            case 17:
+                i3 = 385;
+                i2 = 7;
+                break;
+            case 18:
+                i3 = 513;
+                i2 = 8;
+                break;
+            case 19:
+                i3 = 769;
+                i2 = 8;
+                break;
+            case 20:
+                i3 = 1025;
+                i2 = 9;
+                break;
+            case 21:
+                i3 = 1537;
+                i2 = 9;
+                break;
+            case 22:
+                i3 = 2049;
+                i2 = 10;
+                break;
+            case 23:
+                i3 = 3073;
+                i2 = 10;
+                break;
+            case 24:
+                i3 = 4097;
+                i2 = 11;
+                break;
+            case 25:
+                i3 = 6145;
+                i2 = 11;
+                break;
+            case 26:
+                i3 = 8193;
+                i2 = 12;
+                break;
+            case 27:
+                i3 = 12289;
+                i2 = 12;
+                break;
+            case 28:
+                i3 = 16385;
+                i2 = 13;
+                break;
+            case 29:
+                i3 = 24577;
+                i2 = 13;
+                break;
+            default:
+                throw new Exception(String.format("[%s] Bad distance code '%d' at the bit index '%d'.", dg3.class.getSimpleName(), Integer.valueOf(p), Integer.valueOf(iArr[0])));
         }
+        return pdVar.p0(iArr, i2) + i3;
+    }
+
+    public static void d(pd pdVar, int[] iArr, hr[] hrVarArr) {
+        int p0 = pdVar.p0(iArr, 5) + 257;
+        int p02 = pdVar.p0(iArr, 5) + 1;
+        int p03 = pdVar.p0(iArr, 4) + 4;
+        int[] iArr2 = new int[19];
+        for (int i = 0; i < p03; i++) {
+            iArr2[a[i]] = (byte) pdVar.p0(iArr, 3);
+        }
+        hr hrVar = new hr(iArr2);
+        int[] iArr3 = new int[p0];
+        b(pdVar, iArr, iArr3, hrVar);
+        hr hrVar2 = new hr(iArr3);
+        int[] iArr4 = new int[p02];
+        b(pdVar, iArr, iArr4, hrVar);
+        hr hrVar3 = new hr(iArr4);
+        hrVarArr[0] = hrVar2;
+        hrVarArr[1] = hrVar3;
+    }
+
+    public static int e(pd pdVar, int[] iArr, int i) {
+        int i2;
+        int i3 = 1;
+        switch (i) {
+            case 257:
+            case 258:
+            case 259:
+            case 260:
+            case 261:
+            case 262:
+            case 263:
+            case 264:
+                return i - 254;
+            case 265:
+                i2 = 11;
+                break;
+            case 266:
+                i2 = 13;
+                break;
+            case 267:
+                i2 = 15;
+                break;
+            case 268:
+                i2 = 17;
+                break;
+            case 269:
+                i2 = 19;
+                i3 = 2;
+                break;
+            case 270:
+                i2 = 23;
+                i3 = 2;
+                break;
+            case 271:
+                i2 = 27;
+                i3 = 2;
+                break;
+            case 272:
+                i2 = 31;
+                i3 = 2;
+                break;
+            case 273:
+                i2 = 35;
+                i3 = 3;
+                break;
+            case 274:
+                i2 = 43;
+                i3 = 3;
+                break;
+            case 275:
+                i2 = 51;
+                i3 = 3;
+                break;
+            case 276:
+                i2 = 59;
+                i3 = 3;
+                break;
+            case 277:
+                i2 = 67;
+                i3 = 4;
+                break;
+            case 278:
+                i2 = 83;
+                i3 = 4;
+                break;
+            case 279:
+                i2 = 99;
+                i3 = 4;
+                break;
+            case 280:
+                i2 = 115;
+                i3 = 4;
+                break;
+            case 281:
+                i2 = 131;
+                i3 = 5;
+                break;
+            case 282:
+                i2 = 163;
+                i3 = 5;
+                break;
+            case 283:
+                i2 = 195;
+                i3 = 5;
+                break;
+            case 284:
+                i2 = 227;
+                i3 = 5;
+                break;
+            case 285:
+                return 258;
+            default:
+                throw new Exception(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", dg3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
+        }
+        return pdVar.p0(iArr, i3) + i2;
     }
 }

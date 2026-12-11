@@ -1,17 +1,19 @@
 package defpackage;
+
+import java.io.Serializable;
+import java.util.Arrays;
 public abstract class ize {
-    public static gz2 a(gz2 gz2Var) {
-        hz2 hz2Var;
-        gz2 intercepted;
-        gz2Var.getClass();
-        if (gz2Var instanceof hz2) {
-            hz2Var = (hz2) gz2Var;
-        } else {
-            hz2Var = null;
+    public static final Object a(ep7 ep7Var, qr8 qr8Var, Serializable serializable) {
+        ep7Var.getClass();
+        qr8Var.getClass();
+        Object obj = ep7Var.a.get(qr8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        if (hz2Var != null && (intercepted = hz2Var.intercepted()) != null) {
-            return intercepted;
+        if (obj == null) {
+            return serializable;
         }
-        return gz2Var;
+        return obj;
     }
 }

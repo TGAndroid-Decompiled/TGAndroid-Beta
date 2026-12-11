@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.regex.Pattern;
-public final class vl2 implements rcd {
+public final class vl2 implements jcd {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -30,7 +30,7 @@ public final class vl2 implements rcd {
         int[] iArr;
         int i2 = i % 103;
         if (i2 >= 0) {
-            int[][] iArr2 = a93.a;
+            int[][] iArr2 = y83.a;
             arrayList.add(iArr2[i2]);
             arrayList.add(iArr2[106]);
             int size = arrayList.size();
@@ -67,12 +67,12 @@ public final class vl2 implements rcd {
             }
             return zArr;
         }
-        jh6.j("Unable to compute a valid input checksum");
+        ih6.i("Unable to compute a valid input checksum");
         return null;
     }
 
     @Override
-    public final defpackage.al0 s(java.lang.String r28, defpackage.jg0 r29, java.util.EnumMap r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl2.s(java.lang.String, jg0, java.util.EnumMap):al0");
+    public final defpackage.bl0 m(java.lang.String r28, defpackage.jg0 r29, java.util.EnumMap r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl2.m(java.lang.String, jg0, java.util.EnumMap):bl0");
     }
 }

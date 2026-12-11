@@ -1,10 +1,18 @@
 package defpackage;
-public final class rxd {
-    public static final rxd c = new Object();
-    public volatile Thread a;
-    public volatile rxd b;
 
-    public rxd() {
-        xxd.h.d(this, Thread.currentThread());
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class rxd extends sq5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public rxd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
+    }
+
+    @Override
+    public final void T(Status status) {
+        z8f.a(status, this.b, this.c);
     }
 }

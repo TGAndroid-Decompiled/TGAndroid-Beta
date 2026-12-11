@@ -1,38 +1,45 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class oh7 implements glc {
-    public final byte a;
-    public final xi7 b;
+public final class oh7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
+    public int f;
+    public int g;
 
-    public oh7(xi7 xi7Var, byte b) {
-        this.a = b;
-        this.b = xi7Var;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        xi7 xi7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
-                if (xi7Var.b5 != messages_availableeffects) {
-                    xi7Var.b5 = messages_availableeffects;
-                    if (messages_availableeffects != null) {
-                        qm.g(xi7Var.currentAccount).f(xi7Var.b5.documents);
-                    }
-                    xi7Var.getNotificationCenter().k(221, new Object[0]);
-                }
-                xi7Var.a5 = false;
-                return;
-            case 1:
-                bm.f3(new le7(xi7Var, (TLRPC.TL_help_appConfig) obj, (byte) 5));
-                return;
-            default:
-                bm.f3(new oe7(xi7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
-                return;
+    public oh7(int i, long j) {
+        long j2;
+        int i2;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (!this.c && !this.d) {
+            boolean isEmpty = arrayList.isEmpty();
+            this.c = true;
+            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+            tL_messages_getCommonChats.user_id = li7.s1(i).o1(j);
+            if (arrayList.isEmpty()) {
+                j2 = 0;
+            } else {
+                j2 = ((TLRPC.Chat) j10.g(1, arrayList)).id;
+            }
+            tL_messages_getCommonChats.max_id = j2;
+            if (isEmpty) {
+                i2 = 15;
+            } else {
+                i2 = 30;
+            }
+            tL_messages_getCommonChats.limit = i2;
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new fk1(this, r7, isEmpty, (byte) 10));
+            this.f = sendRequest;
+            int[] iArr = {sendRequest};
         }
     }
 }

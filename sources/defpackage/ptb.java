@@ -1,37 +1,22 @@
 package defpackage;
+public final class ptb {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.content.Context;
-public final class ptb extends ic6 {
-    public final byte M;
-    public final qtb N;
-
-    public ptb(qtb qtbVar, Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
-        this.M = b;
-        this.N = qtbVar;
+    static {
+        String str = nkc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final int c() {
-        byte b = this.M;
-        qtb qtbVar = this.N;
-        switch (b) {
-            case 0:
-                return qtbVar.a(super.c());
-            default:
-                return qtbVar.a(super.c());
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b = this.M;
-        qtb qtbVar = this.N;
-        switch (b) {
-            case 0:
-                return qtbVar.a(i);
-            default:
-                return qtbVar.a(i);
-        }
+    public ptb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

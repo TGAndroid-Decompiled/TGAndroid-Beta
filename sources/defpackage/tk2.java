@@ -19,7 +19,7 @@ public final class tk2 extends NestedScrollView {
         xk2 xk2Var = this.a0;
         int scrollY = (int) ((getScrollY() + (xk2Var.m1 - xk2Var.r0)) - getTranslationY());
         Drawable drawable = xk2Var.h1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), bm.M(19.0f) + xk2Var.j1.getMeasuredHeight() + scrollY + xk2Var.r0);
+        drawable.setBounds(0, scrollY, getMeasuredWidth(), am.M(19.0f) + xk2Var.j1.getMeasuredHeight() + scrollY + xk2Var.r0);
         drawable.draw(canvas);
     }
 

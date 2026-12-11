@@ -1,3 +1,3 @@
 package defpackage;
-public final class ngd extends add {
+public final class ngd extends tcd {
 }

@@ -18,31 +18,31 @@ public final class to2 extends vy0 {
     public final ko2 j1;
     private Path k1;
     public int l1;
-    public vv2 m1;
-    public oy n1;
+    public tv2 m1;
+    public ny n1;
     public boolean o1;
 
-    public to2(Context context, iwb iwbVar) {
-        super(1, iwbVar, context, true);
+    public to2(Context context, ewb ewbVar) {
+        super(1, ewbVar, context, true);
         this.k1 = new Path();
-        H(-14342875);
+        G(-14342875);
         Drawable mutate = context.getResources().getDrawable(2131232755).mutate();
         this.q0 = mutate;
         mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, bm.M(16.0f), 0, 0);
+        linearLayout.setPadding(0, am.M(16.0f), 0, 0);
         ImageView imageView = new ImageView(context);
         this.i1 = imageView;
         imageView.setImageResource(2131232564);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(nwb.f0(1090519039, 1, -1));
+        imageView.setBackground(jwb.f0(1090519039, 1, -1));
         imageView.setOnClickListener(new cd1(this, context, (byte) 22));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231248);
         imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(nwb.f0(1090519039, 1, -1));
+        imageView2.setBackground(jwb.f0(1090519039, 1, -1));
         imageView2.setOnClickListener(new u81(this, (byte) 17));
         ko2 ko2Var = new ko2(this, context);
         this.j1 = ko2Var;
@@ -56,19 +56,19 @@ public final class to2 extends vy0 {
         po2Var.a(this.l1);
         qi2Var.c = new oo2(this, context);
         qi2Var.d = new so2(this, context);
-        mrc mrcVar = new mrc(context, this.H0);
-        mrcVar.setAdapter(new mo2(qi2Var, (byte) 0));
-        qi2Var.addView(mrcVar, k1f.l(1.0f, -1, 0));
-        qi2Var.addView(ko2Var, k1f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        crc crcVar = new crc(context, this.H0);
+        crcVar.setAdapter(new mo2(qi2Var, (byte) 0));
+        qi2Var.addView(crcVar, b1f.l(1.0f, -1, 0));
+        qi2Var.addView(ko2Var, b1f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, k1f.o(28, 28));
-        linearLayout2.addView(mrcVar.k(8, false), k1f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, k1f.o(28, 28));
-        qi2Var.addView(linearLayout2, k1f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        linearLayout2.addView(imageView, b1f.o(28, 28));
+        linearLayout2.addView(crcVar.k(8, false), b1f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, b1f.o(28, 28));
+        qi2Var.addView(linearLayout2, b1f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
         this.h1 = qi2Var;
-        linearLayout.addView(qi2Var, k1f.o(-1, 0));
+        linearLayout.addView(qi2Var, b1f.o(-1, 0));
         jo2 jo2Var = new jo2(this, context, linearLayout);
         jo2Var.addView(linearLayout);
         this.N = jo2Var;
@@ -77,19 +77,19 @@ public final class to2 extends vy0 {
     @Override
     public final void dismiss() {
         super.dismiss();
-        vv2 vv2Var = this.m1;
-        if (vv2Var != null) {
-            vv2Var.accept(Integer.valueOf(this.l1));
+        tv2 tv2Var = this.m1;
+        if (tv2Var != null) {
+            tv2Var.accept(Integer.valueOf(this.l1));
         }
     }
 
     @Override
     public final void show() {
-        oy oyVar = this.n1;
+        ny nyVar = this.n1;
         boolean z = false;
-        switch (oyVar.a) {
+        switch (nyVar.a) {
             case 6:
-                if (((Bitmap) oyVar.c) != null) {
+                if (((Bitmap) nyVar.c) != null) {
                     z = true;
                     break;
                 }
@@ -114,7 +114,7 @@ public final class to2 extends vy0 {
         qi2 qi2Var = this.h1;
         if (i2 != 5 && (findFocus = qi2Var.findFocus()) != null) {
             findFocus.clearFocus();
-            bm.w1(findFocus);
+            am.w1(findFocus);
         }
         if (i2 != 3) {
             ((po2) qi2Var.b).a(i);
@@ -135,7 +135,7 @@ public final class to2 extends vy0 {
                 if (f2 <= 0.5f) {
                     B = 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f);
                 } else {
-                    B = j07.B(1.0f, f2, 0.22f, 1.0f);
+                    B = xz6.B(1.0f, f2, 0.22f, 1.0f);
                 }
                 oo2Var.d = f - B;
                 oo2Var.e = fArr[0] / 360.0f;

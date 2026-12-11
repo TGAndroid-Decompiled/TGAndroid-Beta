@@ -23,11 +23,11 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
         switch (b) {
             case 0:
                 super.onFocusChanged(z, i, rect);
-                c28 c28Var = mn6Var.f;
+                r18 r18Var = mn6Var.f;
                 if (!z && !mn6Var.b.isFocused()) {
                     f = 0.0f;
                 }
-                c28Var.b(f, f, true);
+                r18Var.b(f, f, true);
                 if (z) {
                     mn6Var.h0.c.setEditText(this);
                     return;
@@ -36,16 +36,16 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
             default:
                 super.onFocusChanged(z, i, rect);
                 nn6 nn6Var = mn6Var.h0;
-                c28 c28Var2 = mn6Var.f;
+                r18 r18Var2 = mn6Var.f;
                 if (!z && !mn6Var.a.isFocused()) {
                     f = 0.0f;
                 }
-                c28Var2.b(f, f, true);
+                r18Var2.b(f, f, true);
                 if (z) {
                     nn6Var.c.setEditText(this);
                     nn6Var.c.setDispatchBackWhenEmpty(true);
                     if (mn6Var.F == 2) {
-                        mn6.n(mn6Var, kh6.M0(2131742350, null));
+                        mn6.n(mn6Var, jh6.M0(2131742336, null));
                         return;
                     }
                     return;
@@ -82,7 +82,7 @@ public final class kn6 extends AnimatedPhoneNumberEditText {
                 if (motionEvent.getAction() == 0) {
                     nn6 nn6Var = this.e2.h0;
                     short s = nn6.C0;
-                    if (!nn6Var.N1(this)) {
+                    if (!nn6Var.O1(this)) {
                         clearFocus();
                         requestFocus();
                     }

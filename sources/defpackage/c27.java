@@ -1,29 +1,20 @@
 package defpackage;
+public interface c27 {
+    void a(int i, zga zgaVar);
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-public abstract class c27 {
-    public static void a(MediaRoute2Info.Builder builder, x07 x07Var) {
-        if (x07Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(x07Var.a());
-        }
-    }
+    void b(int i);
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
+    void c(int i, int i2, int i3);
 
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
+    void d(int i, l86 l86Var);
 
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
+    void e();
 
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
-    }
+    void f(int i, qn8 qn8Var);
+
+    void g(int i, yha yhaVar);
+
+    void h(int i, bo8 bo8Var, qn8 qn8Var, boolean z, boolean z2);
+
+    void i(int i, vha vhaVar, boolean z, boolean z2, int i2);
 }

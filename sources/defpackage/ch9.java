@@ -1,76 +1,74 @@
 package defpackage;
+public final class ch9 extends rt5 {
+    public static final ch9 r = new ch9();
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+    public final transient ch9 n;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-public final class ch9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final cd b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final ih9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
-
-    public ch9(ih9 ih9Var, Messenger messenger) {
-        this.r = ih9Var;
-        this.a = messenger;
-        cd cdVar = new cd(this);
-        this.b = cdVar;
-        this.c = new Messenger(cdVar);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i != 2) {
-                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-                return false;
-            }
-            return false;
+    public ch9(int i, Object[] objArr) {
+        int i2;
+        this.e = objArr;
+        this.h = i;
+        this.f = false;
+        if (i >= 2) {
+            i2 = nu5.o(i);
+        } else {
+            i2 = 0;
         }
+        Object h = ih9.h(objArr, i, i2, 0);
+        if (!(h instanceof Object[])) {
+            this.d = h;
+            Object h2 = ih9.h(objArr, i, i2, 1);
+            if (!(h2 instanceof Object[])) {
+                this.n = new ch9(h2, objArr, i, this);
+                return;
+            }
+            throw ((eu5) ((Object[]) h2)[2]).a();
+        }
+        throw ((eu5) ((Object[]) h)[2]).a();
     }
 
     @Override
-    public final void binderDied() {
-        this.r.s.post(new bh9(this, (byte) 1));
+    public final fh9 c() {
+        boolean z = this.f;
+        return new fh9(this, this.e, z ? 1 : 0, this.h);
     }
 
-    public final void c(int i, int i2) {
-        Bundle j = j07.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, j);
+    @Override
+    public final gh9 d() {
+        boolean z = this.f;
+        return new gh9(this, new hh9(z ? 1 : 0, this.h, this.e));
     }
 
-    public final void d(int i, int i2) {
-        Bundle j = j07.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, j);
+    @Override
+    public final Object get(Object obj) {
+        Object i = ih9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
+        if (i == null) {
+            return null;
+        }
+        return i;
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
+    }
+
+    public ch9() {
+        this.d = null;
+        this.e = new Object[0];
+        this.f = false;
+        this.h = 0;
+        this.n = this;
+    }
+
+    public ch9(Object obj, Object[] objArr, int i, ch9 ch9Var) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = true;
+        this.h = i;
+        this.n = ch9Var;
     }
 }

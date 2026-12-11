@@ -1,91 +1,129 @@
 package defpackage;
 
-import android.view.View;
-public final class ap0 implements bk, jva, fa2, i64 {
-    public final ip0 a;
+import android.content.DialogInterface;
+public final class ap0 implements Runnable {
+    public final byte a;
+    public final jp0 b;
 
-    public ap0(ip0 ip0Var) {
-        this.a = ip0Var;
+    public ap0(jp0 jp0Var, byte b) {
+        this.a = b;
+        this.b = jp0Var;
     }
 
     @Override
-    public final void A(int i, int i2, boolean z) {
-        ip0 ip0Var = this.a;
-        ip0Var.d2 = i * 1000;
-        ip0Var.a1(false, true);
-    }
-
-    @Override
-    public final void k(int i) {
-        String str;
-        int i2;
-        String M0;
-        String str2;
-        String G;
-        ip0 ip0Var = this.a;
-        int i3 = ip0Var.Y1;
-        int i4 = xo0.w;
-        if (i3 == 2) {
-            ip0Var.e2 = i;
-        } else {
-            ip0Var.f2 = i;
-        }
-        ip0Var.h2.a.c(ip0Var.V0(), true);
-        if (ip0Var.Y1 == 3) {
-            ip0Var.a1(true, true);
-        } else {
-            ip0Var.a1(false, false);
-        }
-        sn0 sn0Var = ip0Var.X1;
-        int V0 = ip0Var.V0();
-        for (int i5 = 0; i5 < sn0Var.f.getChildCount(); i5++) {
-            View childAt = sn0Var.f.getChildAt(i5);
-            if (childAt instanceof hnb) {
-                io ioVar = ((hnb) childAt).r;
-                if (V0 <= 0) {
-                    G = "";
-                } else {
-                    G = kh6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
-                }
-                ioVar.a();
-                ioVar.c(G, true, true);
-            }
-            if (childAt instanceof ga2) {
-                ga2 ga2Var = (ga2) childAt;
-                int F = sn0Var.F(ga2Var.getChat());
-                boolean V = we2.V(ga2Var.x);
-                if (ga2Var.y) {
-                    if (F >= 1) {
-                        if (V) {
-                            str2 = "Subscribers";
-                        } else {
-                            str2 = "Members";
+    public final void run() {
+        byte b = this.a;
+        final jp0 jp0Var = this.b;
+        switch (b) {
+            case 0:
+                am.w1(jp0Var.j1);
+                return;
+            case 1:
+                ru7.f(djc.t0).k(195, jp0Var.S1, Boolean.TRUE);
+                return;
+            case 2:
+                ru7.f(djc.t0).k(195, jp0Var.S1, Boolean.FALSE);
+                return;
+            case 3:
+                bt8 bt8Var = new bt8(jp0Var.n1, jp0Var.a, null, jp0Var.H0);
+                bt8Var.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                    @Override
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b2 = r2;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b2) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(false);
+                                    return;
+                                }
+                                return;
                         }
-                        M0 = kh6.G(F, str2, new Object[0]);
-                    } else {
-                        if (V) {
-                            i2 = 2131751348;
-                        } else {
-                            i2 = 2131754872;
+                    }
+                });
+                bt8Var.setOnShowListener(new DialogInterface.OnShowListener() {
+                    @Override
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b2 = r2;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b2) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(true);
+                                    return;
+                                }
+                                return;
                         }
-                        M0 = kh6.M0(i2, null);
                     }
-                    ga2Var.setSubtitle(M0);
-                } else {
-                    if (V) {
-                        str = "BoostingChannelWillReceiveBoost";
-                    } else {
-                        str = "BoostingGroupWillReceiveBoost";
+                });
+                bt8Var.show();
+                return;
+            default:
+                bt8 bt8Var2 = new bt8(jp0Var.n1, jp0Var.a, null, jp0Var.H0);
+                bt8Var2.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                    @Override
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b2 = r2;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b2) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(false);
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    ga2Var.setSubtitle(kh6.G(V0, str, new Object[0]));
-                }
-            }
+                });
+                bt8Var2.setOnShowListener(new DialogInterface.OnShowListener() {
+                    @Override
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b2 = r2;
+                        jp0 jp0Var2 = jp0Var;
+                        switch (b2) {
+                            case 0:
+                                xk5 xk5Var = jp0Var2.X1.r;
+                                if (xk5Var != null) {
+                                    xk5Var.setPaused(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                xk5 xk5Var2 = jp0Var2.X1.r;
+                                if (xk5Var2 != null) {
+                                    xk5Var2.setPaused(true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                bt8Var2.show();
+                return;
         }
-        sn0Var.g(8);
-        sn0Var.m(sn0Var.e.size() - 12, 12);
-    }
-
-    @Override
-    public final void n() {
     }
 }

@@ -16,7 +16,7 @@ public final class xl4 {
             return false;
         }
         xl4 xl4Var = (xl4) obj;
-        if (hx5.a(this.a, xl4Var.a) && hx5.a(this.b, xl4Var.b)) {
+        if (fx5.a(this.a, xl4Var.a) && fx5.a(this.b, xl4Var.b)) {
             return true;
         }
         return false;

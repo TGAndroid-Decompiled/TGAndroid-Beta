@@ -1,58 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.app.Activity;
+import android.graphics.Matrix;
 import android.view.View;
-public final class qjb extends View {
-    public final boolean a;
-    public final Canvas b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Paint f;
-    public final Bitmap h;
-    public final Paint n;
-    public final float r;
-    public final float s;
-    public final gkb w;
+public final class qjb extends gu8 {
+    public final bkb D0;
 
-    public qjb(gkb gkbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
-        super(context);
-        this.w = gkbVar;
-        this.a = z;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+    public qjb(bkb bkbVar, Activity activity, cn0 cn0Var, v10 v10Var) {
+        super(activity, cn0Var, v10Var);
+        this.D0 = bkbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        gkb gkbVar = this.w;
-        float f = gkbVar.F2;
-        Paint paint = this.n;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
-        if (this.a) {
-            if (f > 0.0f) {
-                this.b.drawCircle(f4, f3, f2 * f, this.f);
+    public final void a() {
+        kgb kgbVar = this.d;
+        if (kgbVar != null && !kgbVar.u) {
+            if (this.n != null) {
+                Matrix matrix = kgbVar.n0;
+                Matrix matrix2 = this.a0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
+                }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.k0;
+                matrix3.reset();
+                this.j0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
             }
-            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
-        } else {
-            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
+            invalidate();
         }
-        canvas.save();
-        canvas.translate(this.r, this.s);
-        gkbVar.j1.draw(canvas);
-        canvas.restore();
+        this.D0.h();
+    }
+
+    @Override
+    public final void h() {
+        fjb fjbVar;
+        bkb bkbVar = this.D0;
+        kgb kgbVar = bkbVar.L1;
+        if (kgbVar != null && kgbVar.u && kgbVar.K && (fjbVar = bkbVar.w1) != null && fjbVar.r0 != null) {
+            for (int i = 0; i < bkbVar.w1.r0.getChildCount(); i++) {
+                View childAt = bkbVar.w1.r0.getChildAt(i);
+                if (childAt instanceof m97) {
+                    ((m97) childAt).s();
+                }
+            }
+        }
     }
 }

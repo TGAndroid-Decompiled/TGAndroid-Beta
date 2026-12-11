@@ -1,21 +1,20 @@
 package defpackage;
+public enum bye implements mkd {
+    SOURCE_UNKNOWN(0),
+    BITMAP(1),
+    BYTEARRAY(2),
+    BYTEBUFFER(3),
+    FILEPATH(4),
+    ANDROID_MEDIA_IMAGE(5);
+    
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class bye {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    bye(int i) {
+        this.a = i;
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

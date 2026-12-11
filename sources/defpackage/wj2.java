@@ -55,7 +55,7 @@ public final class wj2 {
                 float f13 = f2 - f12;
                 fArr2[1] = f13;
                 float f14 = f7;
-                fArr2[2] = k10.x(f11, fArr[b], f8, f + f9);
+                fArr2[2] = j10.x(f11, fArr[b], f8, f + f9);
                 fArr2[3] = f13;
                 matrix.mapPoints(fArr2);
                 int i2 = b + 1;
@@ -75,7 +75,7 @@ public final class wj2 {
                 float f16 = f2 - ((fArr[i] * f15) + f4);
                 fArr3[1] = f16;
                 float f17 = f6;
-                fArr3[2] = k10.x(f15, fArr[i], f8, f - f9);
+                fArr3[2] = j10.x(f15, fArr[i], f8, f - f9);
                 fArr3[3] = f16;
                 matrix.reset();
                 matrix.setRotate(f10 * i, f, f2);

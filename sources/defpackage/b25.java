@@ -4,5 +4,5 @@ public final class b25 {
     public boolean b;
     public boolean c;
     public int d;
-    public glc e;
+    public xkc e;
 }

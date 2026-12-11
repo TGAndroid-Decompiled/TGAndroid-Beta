@@ -1,21 +1,47 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fed extends c4 {
-    public static final Parcelable.Creator<fed> CREATOR = new e37((byte) 25);
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
+public final class fed {
     public final String a;
 
     public fed(String str) {
-        str.getClass();
-        this.a = str;
+        int myUid = Process.myUid();
+        int myPid = Process.myPid();
+        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 1, this.a);
-        r7f.s(parcel, r);
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = ah4.q(str2, " [", TextUtils.join(", ", objArr), "]");
+            }
+        }
+        return ah4.y(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
+        }
     }
 }

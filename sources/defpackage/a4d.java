@@ -1,101 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class a4d extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public v0d c;
-    public float d;
-    public float e;
-    public boolean f;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public abstract class a4d {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    public a4d(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, k1f.c(16.0f, 16));
-    }
-
-    public final void a() {
-        float f;
-        float height = (((getHeight() * 0.5f) - bm.M(19.0f)) * this.d) + bm.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - bm.M(8.0f));
-        imageView.setTranslationY(height - bm.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        v0d v0dVar = this.c;
-        if (v0dVar != null) {
-            v0dVar.setTranslationX(width - bm.M(20.0f));
-            this.c.setTranslationY(height - bm.M(20.0f));
-            this.c.setPivotX(bm.M(20.0f));
-            this.c.setPivotY(bm.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            v0d v0dVar2 = this.c;
-            if (this.f) {
-                f = 0.0f;
-            } else {
-                f = this.d;
+    public static boolean a(File file, File file2) {
+        boolean renameTo;
+        if (file == null) {
+            return false;
+        }
+        if (file.equals(file2)) {
+            return true;
+        }
+        synchronized (b) {
+            File parentFile = file2.getParentFile();
+            File file3 = new File(parentFile, file2.getName() + ".tmp");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            FileOutputStream fileOutputStream = new FileOutputStream(file3);
+            try {
+                fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                fileOutputStream.getFD().sync();
+                fileOutputStream.close();
+                fileInputStream.close();
+                renameTo = file3.renameTo(file2);
+                if (!renameTo) {
+                    file3.delete();
+                }
+            } catch (Throwable th) {
+                try {
+                    fileOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
             }
-            v0dVar2.setAlpha(f);
+        }
+        return renameTo;
+    }
+
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (!file2.exists()) {
+            synchronized (b) {
+                File file3 = new File(a.h(), str);
+                if (file3.isFile() && !file2.exists() && !file3.renameTo(file2)) {
+                    return file3;
+                }
+                return file2;
+            }
+        }
+        return file2;
+    }
+
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File parentFile = file.getParentFile();
+            File file2 = new File(parentFile, file.getName() + ".tmp");
+            FileOutputStream fileOutputStream = new FileOutputStream(file2);
+            if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                fileOutputStream.close();
+                file2.delete();
+                return false;
+            }
+            fileOutputStream.flush();
+            fileOutputStream.getFD().sync();
+            fileOutputStream.close();
+            boolean renameTo = file2.renameTo(file);
+            if (!renameTo) {
+                file2.delete();
+            }
+            return renameTo;
         }
     }
 
-    public final float b() {
-        return ((bm.M(7.0f) - bm.M(2.0f)) * this.d) + bm.M(2.0f);
-    }
-
-    public final float c() {
-        return ((bm.M(23.0f) - bm.M(16.0f)) * this.d) + bm.M(16.0f);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, bm.M(16.0f), bm.M(16.0f));
-        v0d v0dVar = this.c;
-        if (v0dVar != null) {
-            v0dVar.layout(0, 0, bm.M(40.0f), bm.M(40.0f));
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
+        } else {
+            str2 = Utilities.a(str) + ".wp";
         }
-        a();
+        return b(str2);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), 1073741824);
-        TextView textView = this.a;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), 1073741824));
-        v0d v0dVar = this.c;
-        if (v0dVar != null) {
-            v0dVar.measure(View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
         }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + kwb.z(this.d, 0.42857146f, 1.0f, textView.getMeasuredWidth())), i), View.resolveSize(bm.M(40.0f), i2));
+        return b(str);
     }
 }

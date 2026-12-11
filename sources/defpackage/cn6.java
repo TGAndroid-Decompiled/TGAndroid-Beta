@@ -26,10 +26,10 @@ public final class cn6 implements Runnable {
                         if (!mn6Var.U) {
                             kn6Var2.setSelection(kn6Var2.length());
                         }
-                        nn6Var.N1(kn6Var2);
+                        nn6Var.O1(kn6Var2);
                     } else {
                         kn6Var.requestFocus();
-                        nn6Var.N1(kn6Var);
+                        nn6Var.O1(kn6Var);
                     }
                 }
                 if (nn6Var.G == 0) {
@@ -47,7 +47,7 @@ public final class cn6 implements Runnable {
                 mn6Var.t(true);
                 return;
             default:
-                mn6Var.h0.N1(mn6Var.b);
+                mn6Var.h0.O1(mn6Var.b);
                 return;
         }
     }

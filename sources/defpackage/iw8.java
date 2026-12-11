@@ -1,70 +1,34 @@
 package defpackage;
-public final class iw8 implements my4 {
-    public static final iw8 a;
-    private static final oga descriptor;
 
-    static {
-        ?? obj = new Object();
-        a = obj;
-        vo8 vo8Var = new vo8("com.google.firebase.sessions.ProcessData", obj, 2);
-        vo8Var.j("pid", false);
-        vo8Var.j("uuid", false);
-        descriptor = vo8Var;
-    }
+import android.os.Handler;
+public final class iw8 implements z86 {
+    public static final iw8 r = new iw8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final b96 f = new b96(this);
+    public final ok8 h = new ok8(this, (byte) 16);
+    public final tf8 n = new tf8(this, (byte) 4);
 
-    @Override
-    public final x26[] a() {
-        return new x26[]{ww5.a, olb.a};
-    }
-
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        kw8 kw8Var = (kw8) obj;
-        kw8Var.getClass();
-        oga ogaVar = descriptor;
-        k40 a2 = k40Var.a(ogaVar);
-        int i = kw8Var.a;
-        a2.c(ogaVar, 0);
-        a2.d(i);
-        String str = kw8Var.b;
-        str.getClass();
-        a2.c(ogaVar, 1);
-        a2.k(str);
-        a2.l(ogaVar);
-    }
-
-    @Override
-    public final Object c(duf dufVar) {
-        oga ogaVar = descriptor;
-        duf b = dufVar.b(ogaVar);
-        String str = null;
-        boolean z = true;
-        int i = 0;
-        int i2 = 0;
-        while (z) {
-            int c = b.c(ogaVar);
-            if (c != -1) {
-                if (c != 0) {
-                    if (c == 1) {
-                        str = b.n(ogaVar, 1);
-                        i |= 2;
-                    } else {
-                        throw new o26(c);
-                    }
-                } else {
-                    i2 = b.e(ogaVar, 0);
-                    i |= 1;
-                }
-            } else {
-                z = false;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(p86.ON_RESUME);
+                this.c = false;
+                return;
             }
+            Handler handler = this.e;
+            handler.getClass();
+            handler.removeCallbacks(this.h);
         }
-        b.o(ogaVar);
-        return new kw8(i, i2, str);
     }
 
     @Override
-    public final oga d() {
-        return descriptor;
+    public final b96 m() {
+        return this.f;
     }
 }

@@ -1,34 +1,100 @@
 package defpackage;
 
 import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
-public final class uqa extends yh3 {
-    public final vqa a5;
+import java.util.HashSet;
+public abstract class uqa extends xpa {
+    public final HashSet l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public final ArrayList o3;
+    public TextPaint p3;
+    public StaticLayout q3;
+    public float r3;
+    public float s3;
+    public ojc t3;
+    public int u3;
+    public final ArrayList v3;
 
-    public uqa(vqa vqaVar, Context context, int i, iwb iwbVar) {
-        super(null, context, true, i, iwbVar);
-        this.a5 = vqaVar;
+    public uqa(Context context) {
+        super(context, null);
+        this.l3 = new HashSet();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.o3 = new ArrayList();
+        this.v3 = new ArrayList();
+    }
+
+    public abstract boolean H1();
+
+    public boolean I1() {
+        return true;
+    }
+
+    public boolean J1() {
+        return true;
     }
 
     @Override
-    public final boolean W() {
-        return false;
+    public void dispatchDraw(android.graphics.Canvas r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uqa.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final boolean getIsPinned() {
-        vqa vqaVar = this.a5;
-        ArrayList arrayList = vqaVar.f;
-        ooa ooaVar = vqaVar.s;
-        if (ooaVar != null && ooaVar.getAdapter() == vqaVar) {
-            vqaVar.s.getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S < arrayList.size()) {
-                return ((j1a) arrayList.get(S)).b;
-            }
-            return false;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ge9 movingAdapter = getMovingAdapter();
+        if (J1() && getAdapter() == movingAdapter && H1() && (view instanceof hra)) {
+            return true;
         }
-        return false;
+        return super.drawChild(canvas, view, j);
+    }
+
+    public int getAnimateToColumnsCount() {
+        return 3;
+    }
+
+    public float getChangeColumnsProgress() {
+        return 0.0f;
+    }
+
+    public int getColumnsCount() {
+        return 3;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    public ge9 getMovingAdapter() {
+        return null;
+    }
+
+    public int getPinchCenterPosition() {
+        return 0;
+    }
+
+    public ge9 getSupportingAdapter() {
+        return null;
+    }
+
+    public xpa getSupportingListView() {
+        return null;
+    }
+
+    public void G1(hra hraVar) {
+    }
+
+    public uqa(Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.l3 = new HashSet();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.o3 = new ArrayList();
+        this.v3 = new ArrayList();
     }
 }

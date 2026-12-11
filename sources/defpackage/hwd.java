@@ -1,32 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class hwd extends btd {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hwd extends c4 {
+    public static final Parcelable.Creator<hwd> CREATOR = new ytd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public hwd(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public hwd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final Object get(int i) {
-        jef.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        i7f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

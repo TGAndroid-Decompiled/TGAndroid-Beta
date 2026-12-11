@@ -1,37 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.TLRPC;
 public final class ck1 implements Runnable {
     public final byte a;
-    public final vk1 b;
-    public final hab c;
-    public final TwoStepVerificationActivity d;
+    public final TLRPC.TL_error b;
 
-    public ck1(vk1 vk1Var, hab habVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public ck1(TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = vk1Var;
-        this.c = habVar;
-        this.d = twoStepVerificationActivity;
+        this.b = tL_error;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        hab habVar = this.c;
-        vk1 vk1Var = this.b;
+        TLRPC.TL_error tL_error = this.b;
         switch (b) {
             case 0:
-                vk1Var.A0.setLoading(false);
-                habVar.presentFragment(twoStepVerificationActivity);
-                return;
-            case 1:
-                vk1Var.G0.setLoading(false);
-                habVar.presentFragment(twoStepVerificationActivity);
+                m41.e0(tL_error);
                 return;
             default:
-                vk1Var.G0.setLoading(false);
-                habVar.presentFragment(twoStepVerificationActivity);
+                if (tL_error != null) {
+                    m41.e0(tL_error);
+                    return;
+                }
                 return;
         }
     }

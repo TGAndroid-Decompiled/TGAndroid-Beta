@@ -1,56 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class sxc extends o0d {
-    public final byte E = 1;
-    public final Object F;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class sxc implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
 
-    public sxc(f2d f2dVar, Context context, e2d e2dVar) {
-        super(context, e2dVar, 0);
-        this.F = f2dVar;
+    public sxc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a() {
-        byte b = this.E;
-        Object obj = this.F;
+    public final void onClick(View view) {
+        float f;
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                txc txcVar = (txc) obj;
-                txcVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                txcVar.a.invalidate();
+                v11.w((Activity) obj, "https://fragment.com/", false);
                 return;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((f2d) obj).a.setVisibility(0);
-                return;
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.E) {
             case 1:
-                ImageView imageView = ((f2d) this.F).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
+                ((eyc) obj).dismiss();
+                return;
+            case 2:
+                m0d m0dVar = (m0d) obj;
+                if (!m0dVar.y && m0dVar.r && !m0dVar.h.b()) {
+                    m0dVar.h.setProgress(0.0f);
+                    m0dVar.h.d();
                     return;
                 }
                 return;
+            case 3:
+                y1d y1dVar = (y1d) obj;
+                y1dVar.b(!y1dVar.E);
+                return;
+            case 4:
+                k2d k2dVar = ((o2d) obj).c;
+                k2dVar.requestFocus();
+                am.H3(k2dVar);
+                return;
+            case 5:
+                ((nxc) obj).run();
+                return;
             default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
+                b6d b6dVar = (b6d) obj;
+                ri2 ri2Var = b6dVar.a;
+                ri2Var.c(!ri2Var.b(), true);
+                b6dVar.c.setEnabled(b6dVar.a.b());
+                ViewPropertyAnimator animate = b6dVar.c.animate();
+                if (b6dVar.a.b()) {
+                    f = 1.0f;
+                } else {
+                    f = 0.5f;
+                }
+                animate.alpha(f).start();
                 return;
         }
-    }
-
-    public sxc(txc txcVar, Context context, pxc pxcVar) {
-        super(context, pxcVar, 2);
-        this.F = txcVar;
     }
 }

@@ -1,108 +1,102 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class ra4 {
-    public static ra4 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.HashSet;
+public final class ra4 extends k43 {
+    public final jj2 b;
+    public final bpd c;
+    public final Object d;
+    public boolean e;
 
-    public ra4(Context context) {
-        this.d = context;
+    public ra4(bpd bpdVar) {
+        super((byte) 2);
+        this.b = new jj2((byte) 3);
+        this.d = new Object();
+        this.e = true;
+        this.c = bpdVar;
     }
 
-    public static ra4 c() {
-        ra4 ra4Var = e;
-        if (ra4Var == null) {
-            ?? obj = new Object();
-            e = obj;
-            return obj;
-        }
-        return ra4Var;
-    }
-
-    public final sa4 a() {
-        boolean z;
-        ?? obj = new Object();
-        boolean z2 = this.c;
-        obj.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        obj.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        obj.c = 0;
-        obj.d = false;
-        obj.e = this.b;
-        obj.f = -1.0f;
-        if (!z2 && z3) {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
-        } else {
-            z = true;
-        }
-        if (obj.b == 2 && obj.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new sa4(new ipd((Context) this.d, (oce) obj));
-        }
-        jh6.j("Invalid build options");
-        return null;
-    }
-
-    public final e7d b(String str) {
-        d();
-        e7d e7dVar = (e7d) ((HashMap) this.d).get(str);
-        if (e7dVar == null) {
-            return null;
-        }
-        e7dVar.a = Math.max(e7dVar.a, System.currentTimeMillis());
-        e();
-        return e7dVar;
-    }
-
+    @Override
     public final void d() {
-        if (!this.a && !this.b) {
-            this.b = true;
-            if (((HashMap) this.d) == null) {
-                this.d = new HashMap();
+        super.d();
+        synchronized (this.d) {
+            if (!this.e) {
+                return;
             }
-            Utilities.e.b(new b7d(this, (byte) 1));
+            this.c.l();
+            this.e = false;
         }
     }
 
-    public final void e() {
-        bm.r(new b7d(this, (byte) 0));
-        if (this.c) {
-            return;
+    public final void finalize() {
+        try {
+            synchronized (this.d) {
+                if (this.e) {
+                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
+                    d();
+                }
+            }
+        } finally {
+            super.finalize();
         }
-        b7d b7dVar = new b7d(this, (byte) 0);
-        boolean z = o21.a;
-        bm.g3(b7dVar, 1000L);
     }
 
-    public final void f(int i) {
-        if (i != 0 && i != 1 && i != 2) {
-            StringBuilder sb = new StringBuilder(34);
-            sb.append("Invalid landmark type: ");
-            sb.append(i);
-            throw new IllegalArgumentException(sb.toString());
+    public final SparseArray h(wo3 wo3Var) {
+        ByteBuffer v;
+        pa4[] n;
+        Bitmap bitmap = (Bitmap) wo3Var.d;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i = width * height;
+            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
+            int i2 = i;
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = i3 % width;
+                int i5 = i3 / width;
+                int pixel = bitmap.getPixel(i4, i5);
+                float red = Color.red(pixel);
+                float green = Color.green(pixel);
+                float blue = Color.blue(pixel);
+                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
+                if (i5 % 2 == 0 && i4 % 2 == 0) {
+                    float g = ku2.g(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
+                    float g2 = ku2.g(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
+                    int i6 = i2 + 1;
+                    v.put(i2, (byte) g);
+                    i2 += 2;
+                    v.put(i6, (byte) g2);
+                }
+            }
+        } else {
+            v = wo3Var.v();
         }
-        this.a = i;
-    }
-
-    public final void g(int i) {
-        if (i != 0 && i != 1 && i != 2) {
-            StringBuilder sb = new StringBuilder(25);
-            sb.append("Invalid mode: ");
-            sb.append(i);
-            throw new IllegalArgumentException(sb.toString());
+        synchronized (this.d) {
+            if (this.e) {
+                bpd bpdVar = this.c;
+                f5f.h(v);
+                n = bpdVar.n(v, iqf.b(wo3Var));
+            } else {
+                throw new IllegalStateException("Cannot use detector after release()");
+            }
         }
-        this.c = i;
+        HashSet hashSet = new HashSet();
+        SparseArray sparseArray = new SparseArray(n.length);
+        int i7 = 0;
+        for (pa4 pa4Var : n) {
+            int i8 = pa4Var.a;
+            i7 = Math.max(i7, i8);
+            if (hashSet.contains(Integer.valueOf(i8))) {
+                i8 = i7 + 1;
+                i7 = i8;
+            }
+            hashSet.add(Integer.valueOf(i8));
+            sparseArray.append(this.b.S(i8), pa4Var);
+        }
+        return sparseArray;
     }
 }

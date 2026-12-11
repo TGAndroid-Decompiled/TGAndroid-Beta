@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.app.Activity;
-import android.window.OnBackInvokedDispatcher;
-public abstract class ls2 {
-    public static OnBackInvokedDispatcher a(Activity activity) {
-        return activity.getOnBackInvokedDispatcher();
-    }
+public final class ls2 {
+    public zpc a;
 }

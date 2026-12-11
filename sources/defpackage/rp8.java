@@ -1,203 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class rp8 implements b44 {
-    public final xp8 a;
+public final class rp8 extends cp8 {
+    public final ho d;
+    public final ea9 e;
+    public final on0 f;
+    public float h;
 
-    public rp8(xp8 xp8Var) {
-        this.a = xp8Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        xp8 xp8Var = this.a;
-        xp8Var.C0 = z;
-        xp8Var.e.requestLayout();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = dy3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            mf4.g(e, true);
+    public rp8(View view, ewb ewbVar) {
+        super(ewbVar);
+        ea9 ea9Var = new ea9(view);
+        this.e = ea9Var;
+        ea9Var.d(null, true, false);
+        ea9Var.t = 650.0f;
+        ea9Var.e(false, 0.69f);
+        ea9Var.p.setStrokeWidth(am.M(1.5f));
+        this.f = new on0(260L, view, r63.h);
+        ho hoVar = new ho(true, false, false);
+        this.d = hoVar;
+        hoVar.x(am.o());
+        hoVar.w(am.M(13.0f));
+        hoVar.b = 17;
+        int w0 = jwb.w0(jwb.i6, ewbVar);
+        if (this.b != w0) {
+            jwb.H1(this.a, w0, false);
+            this.b = w0;
         }
     }
 
     @Override
-    public final void n() {
-        iwb iwbVar;
-        xp8 xp8Var = this.a;
-        Activity parentActivity = xp8Var.getParentActivity();
-        iwbVar = ((e) xp8Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, parentActivity);
-        String M0 = kh6.M0(2131752026, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = kh6.M0(2131752027, null);
-        alertDialog$Builder.j(kh6.M0(2131752057, null), new p68(this, (byte) 11));
-        alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-        alertDialog$Builder.o();
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        this.d.C = i;
     }
 
-    @Override
-    public final float o() {
-        return 0.0f;
+    public final float b() {
+        return this.f.e;
     }
 
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        bn bnVar;
-        xp8 xp8Var = this.a;
-        EditTextBoldCursor editField = xp8Var.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                bnVar = new bn(document, editField.getPaint().getFontMetricsInt());
-            } else {
-                bnVar = new bn(j, editField.getPaint().getFontMetricsInt());
-            }
-            bnVar.cacheType = xp8Var.S.c;
-            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            mf4.g(e, true);
+    public final void c(int i) {
+        this.d.u(i);
+        this.e.o = i;
+    }
+
+    public final void d(float f) {
+        if (this.h != f) {
+            this.h = f;
+            Rect bounds = getBounds();
+            int i = (int) this.h;
+            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
         }
     }
 
     @Override
-    public final boolean z() {
-        return this.a.C0;
+    public final void draw(Canvas canvas) {
+        float f = this.f.e;
+        if (f < 1.0f) {
+            kt3.b(canvas, this.d, 1.0f - f);
+        }
+        if (f > 0.0f) {
+            float exactCenterX = getBounds().exactCenterX();
+            float exactCenterY = getBounds().exactCenterY();
+            canvas.save();
+            canvas.scale(f, f, exactCenterX, exactCenterY);
+            this.e.a(canvas);
+            canvas.restore();
+        }
     }
 
     @Override
-    public final void g(pec pecVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, la7 la7Var, boolean z, int i) {
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        Rect bounds = getBounds();
+        int i = (int) this.h;
+        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+        int M = am.M(11.0f);
+        int centerX = rect.centerX();
+        int centerY = rect.centerY();
+        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
     }
 }

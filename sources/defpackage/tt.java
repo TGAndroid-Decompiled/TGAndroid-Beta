@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class tt implements glc {
+public final class tt implements xkc {
     public final byte a;
     public final o b;
 
@@ -22,7 +22,7 @@ public final class tt implements glc {
                 b6 b6Var = oVar.r0;
                 float f = -((Integer) obj).intValue();
                 oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * bm.M(51.0f)) + f);
+                b6Var.setTranslationY(((1.0f - oVar.a1) * am.M(51.0f)) + f);
                 return;
             case 1:
                 String str = (String) obj;
@@ -30,7 +30,7 @@ public final class tt implements glc {
                     oVar.i0.c0.setText(str);
                     gu0 gu0Var = oVar.i0.c0;
                     gu0Var.setSelection(gu0Var.getText().length());
-                    bm.H3(oVar.i0.c0);
+                    am.H3(oVar.i0.c0);
                     return;
                 }
                 return;
@@ -39,9 +39,9 @@ public final class tt implements glc {
                 if (oVar.M != null && str2 != null) {
                     oVar.i0.k(false);
                     if (v11.g(Uri.parse(str2), false, null)) {
-                        px pxVar = oVar.L;
-                        if (pxVar != null) {
-                            pxVar.a(true);
+                        ox oxVar = oVar.L;
+                        if (oxVar != null) {
+                            oxVar.a(true);
                         }
                         v11.m(oVar.M, str2, false, false, null);
                         return;

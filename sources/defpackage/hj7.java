@@ -1,17 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class hj7 implements Runnable {
-    public final byte a;
-    public final ml7 b;
-    public final ArrayList c;
-    public final boolean d;
+    public final byte a = 2;
+    public final zk7 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final int f;
+    public final Object h;
 
-    public hj7(ml7 ml7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = ml7Var;
-        this.d = z;
-        this.c = arrayList;
+    public hj7(zk7 zk7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
+        this.b = zk7Var;
+        this.c = j;
+        this.e = i;
+        this.h = inputChannel;
+        this.f = i2;
+        this.d = j2;
     }
 
     @Override
@@ -19,10 +24,21 @@ public final class hj7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.hj7.run():void");
     }
 
-    public hj7(ml7 ml7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = ml7Var;
-        this.c = arrayList;
-        this.d = z;
+    public hj7(zk7 zk7Var, long j, long j2, Integer num, int i, int i2) {
+        this.b = zk7Var;
+        this.c = j;
+        this.d = j2;
+        this.h = num;
+        this.e = i;
+        this.f = i2;
+    }
+
+    public hj7(t09 t09Var, int i, zk7 zk7Var, long j, long j2, int i2) {
+        this.h = t09Var;
+        this.e = i;
+        this.b = zk7Var;
+        this.c = j;
+        this.d = j2;
+        this.f = i2;
     }
 }

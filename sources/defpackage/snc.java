@@ -1,67 +1,136 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
+import android.net.Uri;
+import java.io.File;
+import java.net.URLEncoder;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 public final class snc {
-    public final Context a;
+    public int a;
     public boolean b;
-    public pnc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
+    public long c;
+    public Uri d;
+    public long e;
+    public Uri f;
+    public TLRPC.Document g;
+    public TLRPC.Document h;
+    public int i;
+    public int j;
     public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+    public double l;
+    public String m;
 
-    public snc(Context context) {
-        this.a = context;
-    }
-
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
-            this.g = 0.0f;
-            ssa.x(this.e, 0.0f);
+    public static Uri a(int i, int i2, TLRPC.Document document) {
+        StringBuilder m = gp9.m(i, "?account=", "&id=");
+        m.append(document.id);
+        m.append("&hash=");
+        m.append(document.access_hash);
+        m.append("&dc=");
+        m.append(document.dc_id);
+        m.append("&size=");
+        m.append(document.size);
+        m.append("&mime=");
+        m.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+        m.append("&rid=");
+        m.append(i2);
+        m.append("&name=");
+        m.append(URLEncoder.encode(gf4.C(document), "UTF-8"));
+        m.append("&reference=");
+        byte[] bArr = document.file_reference;
+        if (bArr == null) {
+            bArr = new byte[0];
         }
+        m.append(Utilities.f(bArr));
+        String sb = m.toString();
+        return Uri.parse("tg://" + gf4.s(null, document) + sb);
     }
 
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
+    public static snc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
+        String str;
+        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
+        String str2;
+        ?? obj = new Object();
+        int i3 = 0;
+        while (true) {
+            str = null;
+            if (i3 < document.attributes.size()) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                    tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
+                    break;
+                }
+                i3++;
+            } else {
+                tL_documentAttributeVideo = null;
+                break;
+            }
+        }
+        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
+            str = str2.toLowerCase();
+        }
+        obj.a = i;
+        obj.g = document;
+        obj.c = document.id;
+        obj.d = a(i, i2, document);
+        if (document2 != null) {
+            obj.h = document2;
+            obj.e = document2.id;
+            obj.f = a(i, i2, document2);
+        }
+        obj.m = str;
+        long j = document.size;
+        obj.k = j;
+        if (tL_documentAttributeVideo != null) {
+            double d = tL_documentAttributeVideo.duration;
+            obj.i = tL_documentAttributeVideo.w;
+            obj.j = tL_documentAttributeVideo.h;
+            obj.l = j / d;
+        }
+        return obj;
     }
 
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
-            if (this.d) {
-                float f2 = this.f;
-                if (f2 != -1.0f) {
-                    f = f2 * this.h;
-                    if (!z || this.g != f) {
-                        this.g = f;
-                        ssa.x(this.e, f);
-                    }
-                    return;
+    public final boolean b() {
+        Uri uri = this.d;
+        if (uri != null && "file".equalsIgnoreCase(uri.getScheme())) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        Uri uri = this.f;
+        if (uri != null && "file".equalsIgnoreCase(uri.getScheme())) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void e(boolean z) {
+        if (!b() && this.g != null) {
+            gf4.H(this.a);
+            File L = gf4.L(this.g, null, false, z);
+            if (sf4.e(L)) {
+                this.d = Uri.fromFile(L);
+            } else {
+                gf4.H(this.a);
+                File L2 = gf4.L(this.g, null, true, z);
+                if (sf4.e(L2)) {
+                    this.d = Uri.fromFile(L2);
                 }
             }
-            f = 0.0f;
-            if (!z) {
+        }
+        if (!c() && this.h != null) {
+            gf4.H(this.a);
+            File L3 = gf4.L(this.h, null, false, z);
+            if (sf4.e(L3)) {
+                this.f = Uri.fromFile(L3);
+                return;
             }
-            this.g = f;
-            ssa.x(this.e, f);
+            gf4.H(this.a);
+            File L4 = gf4.L(this.h, null, true, z);
+            if (sf4.e(L4)) {
+                this.f = Uri.fromFile(L4);
+            }
         }
     }
 }

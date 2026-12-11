@@ -1,131 +1,33 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class uz implements zkc {
+import android.content.Context;
+import android.view.View;
+public final class uz implements View.OnClickListener {
     public final byte a;
-    public final long b;
-    public final Object c;
+    public final Context b;
+    public final ewb c;
 
-    public uz(xi7 xi7Var, long j, xq0 xq0Var) {
-        this.a = (byte) 4;
-        this.c = xi7Var;
-        this.b = j;
+    public uz(Context context, ewb ewbVar, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = ewbVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        int i;
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.c;
-        switch (b) {
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                e00 e00Var = (e00) obj3;
-                Boolean bool = (Boolean) obj;
-                String str = (String) obj2;
-                FrameLayout frameLayout = e00Var.b2;
-                e00Var.R1.setLoading(false);
-                e00Var.q2 = false;
-                if (bool != null) {
-                    if (j > 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    a41 a41Var = new a41(e00Var.getContext(), e00Var.H0);
-                    a41Var.a.setImageResource(2131231122);
-                    if (z) {
-                        i = 2131750261;
-                    } else {
-                        i = 2131750260;
-                    }
-                    String M0 = kh6.M0(i, null);
-                    TextView textView = a41Var.b;
-                    textView.setText(M0);
-                    textView.setSingleLine(true);
-                    textView.setTextSize(1, 15.0f);
-                    textView.setMaxLines(1);
-                    textView.setTypeface(bm.o());
-                    String a0 = kh6.a0(null, null, 2131750296, Integer.valueOf(e00Var.c2.d.gifts_per_round));
-                    TextView textView2 = a41Var.c;
-                    textView2.setText(a0);
-                    textView2.setSingleLine(false);
-                    textView2.setMaxLines(5);
-                    e00Var.X0();
-                    e41.f(frameLayout, a41Var, 2750).j();
-                    s5b.v(e00Var.a, false).n(null, false, true);
-                }
-                if (str != null) {
-                    e00Var.X0();
-                    new m41(frameLayout, e00Var.H0).Q(2131624012, 36, kh6.a0(null, null, 2131743466, str)).j();
-                    return;
-                }
+                new j7b(this.b, this.c).show();
                 return;
             case 1:
-                e eVar = (e) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    if (TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                        gr2.d(2, -j, eVar);
-                        return;
-                    } else {
-                        m41.b0(eVar).g0(tL_error, false);
-                        return;
-                    }
-                }
-                gr2.d(1, -j, eVar);
+                new j7b(this.b, this.c).show();
                 return;
             case 2:
-                qz4 qz4Var = (qz4) obj3;
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = qz4Var.e;
-                if (tL_StarGiftAuctionState != null) {
-                    qz4Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
-                    qz4Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
-                    Boolean bool3 = Boolean.FALSE;
-                    long j2 = this.b;
-                    if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
-                        longSparseArray.put(j2, Boolean.TRUE);
-                        qz4Var.j(j2, new bdc(qz4Var, j2, tL_StarGiftAuctionState, (byte) 3));
-                        return;
-                    }
-                    qz4Var.f(j2, tL_StarGiftAuctionState);
-                    return;
-                }
-                return;
-            case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj3;
-                Long l = (Long) obj2;
-                String str2 = LaunchActivity.C1;
-                if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    bm.f3(new tg2(launchActivity, l, this.b, (byte) 26));
-                    return;
-                }
+                new j7b(this.b, this.c).show();
                 return;
             default:
-                xi7 xi7Var = (xi7) obj3;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (((TLRPC.Bool) obj) != null) {
-                    xi7Var.e3(0, j, true);
-                    return;
-                }
+                new j7b(this.b, this.c).show();
                 return;
         }
-    }
-
-    public uz(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
     }
 }

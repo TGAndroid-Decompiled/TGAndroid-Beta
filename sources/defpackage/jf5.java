@@ -21,9 +21,9 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
+public final class jf5 extends ViewGroup implements al2, nu7, za4 {
     public static final Rect M = new Rect();
-    public final k75 E;
+    public final cb5 E;
     public RenderNode F;
     public float G;
     public View H;
@@ -31,50 +31,50 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
     public gf5 J;
     public final j41 K;
     public final RectF L;
-    public final nn0 a;
-    public final nn0 b;
+    public final on0 a;
+    public final on0 b;
     public final bl2 c;
     public final ImageReceiver d;
     public final Paint e;
     public final Paint f;
-    public final qf1 h;
+    public final pf1 h;
     public final ImageReceiver n;
-    public qm r;
-    public bd9 s;
-    public final dya w;
+    public pm r;
+    public sc9 s;
+    public final xxa w;
     public hf5 x;
     public boolean y;
 
     public jf5(Context context) {
         super(context);
-        t63 t63Var = t63.h;
-        this.a = new nn0(0, this, t63Var, 320L, false);
-        this.b = new nn0(1, this, t63Var, 320L, false);
+        r63 r63Var = r63.h;
+        this.a = new on0(0, this, r63Var, 320L, false);
+        this.b = new on0(1, this, r63Var, 320L, false);
         this.c = new bl2(this);
         Paint paint = new Paint(1);
         this.e = paint;
         Paint paint2 = new Paint(1);
         this.f = paint2;
-        qf1 qf1Var = new qf1();
-        this.h = qf1Var;
-        this.E = new k75(this, (byte) 7);
+        pf1 pf1Var = new pf1();
+        this.h = pf1Var;
+        this.E = new cb5(this, (byte) 4);
         this.K = new j41(this, (byte) 6);
         this.L = new RectF();
-        dya dyaVar = new dya(context);
-        this.w = dyaVar;
-        dyaVar.setDisablePaddingsOffset(true);
-        dyaVar.setTextSize(14.0f);
-        dyaVar.setTextColor(-1);
-        dyaVar.setLinkTextColor(-11683585);
-        dyaVar.setHintTextColor(-1);
-        addView(dyaVar);
+        xxa xxaVar = new xxa(context);
+        this.w = xxaVar;
+        xxaVar.setDisablePaddingsOffset(true);
+        xxaVar.setTextSize(14.0f);
+        xxaVar.setTextColor(-1);
+        xxaVar.setLinkTextColor(-11683585);
+        xxaVar.setHintTextColor(-1);
+        addView(xxaVar);
         paint.setColor(-13946053);
         paint2.setColor(-65536);
         paint2.setAlpha(0);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.d = imageReceiver;
-        imageReceiver.q0(bm.M(11.0f));
-        qf1Var.c.setStrokeWidth(bm.M(1.0f));
+        imageReceiver.q0(am.M(11.0f));
+        pf1Var.c.setStrokeWidth(am.M(1.0f));
         this.n = new ImageReceiver(this);
         setWillNotDraw(false);
     }
@@ -93,7 +93,7 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
     }
 
     @Override
-    public final boolean U0(float f, float f2) {
+    public final boolean R0(float f, float f2) {
         if (a(f, f2) == 1) {
             return true;
         }
@@ -101,12 +101,12 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
     }
 
     @Override
-    public final boolean V0(View view, float f, float f2) {
+    public final boolean U0(View view, float f, float f2) {
         return false;
     }
 
     @Override
-    public final boolean Z1() {
+    public final boolean Y1() {
         return false;
     }
 
@@ -116,7 +116,7 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
             RectF rectF = hf5Var.e;
             RectF rectF2 = this.L;
             rectF2.set(rectF);
-            rectF2.inset(-bm.M(5.0f), -bm.M(5.0f));
+            rectF2.inset(-am.M(5.0f), -am.M(5.0f));
             if (rectF2.contains(f, f2)) {
                 return 1;
             }
@@ -129,8 +129,13 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
     }
 
     @Override
+    public final boolean d0() {
+        return true;
+    }
+
+    @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.n4) {
+        if (i == ru7.n4) {
             invalidate();
         }
     }
@@ -168,23 +173,18 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
                 RectF rectF = this.x.c;
                 RectF rectF2 = this.L;
                 rectF2.set(rectF);
-                rectF2.inset(bm.M(1.0f), bm.M(1.0f));
-                this.h.a(bm.M(14.0f), canvas, rectF2, null);
+                rectF2.inset(am.M(1.0f), am.M(1.0f));
+                this.h.a(am.M(14.0f), canvas, rectF2, null);
                 invalidate();
             }
             super.dispatchDraw(canvas);
             this.d.h(canvas, null);
             this.n.h(canvas, null);
-            qm qmVar = this.r;
-            if (qmVar != null) {
-                qmVar.draw(canvas);
+            pm pmVar = this.r;
+            if (pmVar != null) {
+                pmVar.draw(canvas);
             }
         }
-    }
-
-    @Override
-    public final boolean e0() {
-        return true;
     }
 
     @Override
@@ -209,11 +209,11 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
         super.onAttachedToWindow();
         this.d.I();
         this.n.I();
-        qm qmVar = this.r;
-        if (qmVar != null) {
-            qmVar.b(this);
+        pm pmVar = this.r;
+        if (pmVar != null) {
+            pmVar.b(this);
         }
-        dv7.e().b(this, dv7.n4);
+        ru7.e().b(this, ru7.n4);
         GroupCallMessage groupCallMessage = this.I;
         if (groupCallMessage != null) {
             groupCallMessage.subscribeToStateUpdates(this.E);
@@ -225,11 +225,11 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
         super.onDetachedFromWindow();
         this.d.K();
         this.n.K();
-        qm qmVar = this.r;
-        if (qmVar != null) {
-            qmVar.o(this);
+        pm pmVar = this.r;
+        if (pmVar != null) {
+            pmVar.o(this);
         }
-        dv7.e().n(this, dv7.n4);
+        ru7.e().n(this, ru7.n4);
         GroupCallMessage groupCallMessage = this.I;
         if (groupCallMessage != null) {
             groupCallMessage.unsubscribeFromStateUpdates(this.E);
@@ -244,8 +244,8 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
         }
         int round = Math.round(hf5Var.g.x);
         int round2 = Math.round(this.x.g.y);
-        dya dyaVar = this.w;
-        dyaVar.layout(round, round2, dyaVar.getMeasuredWidth() + round, dyaVar.getMeasuredHeight() + round2);
+        xxa xxaVar = this.w;
+        xxaVar.layout(round, round2, xxaVar.getMeasuredWidth() + round, xxaVar.getMeasuredHeight() + round2);
     }
 
     @Override
@@ -257,53 +257,53 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
         if (hf5Var == null || this.y || hf5Var.a != size) {
             int paddingLeft = getPaddingLeft();
             int paddingRight = getPaddingRight();
-            bd9 bd9Var = this.s;
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(((size - paddingLeft) - paddingRight) - bm.M(44.0f), Integer.MIN_VALUE);
-            dya dyaVar = this.w;
-            dyaVar.measure(makeMeasureSpec, 0);
-            float measuredWidth = dyaVar.getMeasuredWidth();
-            if (bd9Var == null) {
-                ceil = bm.M(44.0f) + ((int) Math.ceil(measuredWidth));
+            sc9 sc9Var = this.s;
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(((size - paddingLeft) - paddingRight) - am.M(44.0f), Integer.MIN_VALUE);
+            xxa xxaVar = this.w;
+            xxaVar.measure(makeMeasureSpec, 0);
+            float measuredWidth = xxaVar.getMeasuredWidth();
+            if (sc9Var == null) {
+                ceil = am.M(44.0f) + ((int) Math.ceil(measuredWidth));
             } else {
-                ceil = ((int) Math.ceil(measuredWidth)) + bm.M(70.0f);
+                ceil = ((int) Math.ceil(measuredWidth)) + am.M(70.0f);
             }
-            int e = j07.e(8.0f, dyaVar.getMeasuredHeight(), bm.M(28.0f));
+            int e = xz6.e(8.0f, xxaVar.getMeasuredHeight(), am.M(28.0f));
             hf5 hf5Var2 = new hf5();
             hf5Var2.a = size;
             hf5Var2.b = e;
             RectF rectF = hf5Var2.c;
             rectF.set(0.0f, 0.0f, ceil, e);
             rectF.offset((size - ceil) / 2.0f, 0.0f);
-            hf5Var2.d.addRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), Path.Direction.CW);
-            if (dyaVar.getLayout().getParagraphDirection(0) == -1) {
+            hf5Var2.d.addRoundRect(rectF, am.M(14.0f), am.M(14.0f), Path.Direction.CW);
+            if (xxaVar.getLayout().getParagraphDirection(0) == -1) {
                 z = true;
             } else {
                 z = false;
             }
             RectF rectF2 = hf5Var2.e;
-            rectF2.set(0.0f, 0.0f, bm.M(22.0f), bm.M(22.0f));
+            rectF2.set(0.0f, 0.0f, am.M(22.0f), am.M(22.0f));
             if (z) {
                 rectF2.offset(rectF.right, rectF.top);
-                rectF2.offset((-bm.M(4.0f)) - rectF2.width(), bm.M(3.0f));
+                rectF2.offset((-am.M(4.0f)) - rectF2.width(), am.M(3.0f));
             } else {
                 rectF2.offset(rectF.left, rectF.top);
-                rectF2.offset(bm.M(4.0f), bm.M(3.0f));
+                rectF2.offset(am.M(4.0f), am.M(3.0f));
             }
             RectF rectF3 = hf5Var2.f;
-            rectF3.set(0.0f, 0.0f, bm.M(28.0f), bm.M(28.0f));
+            rectF3.set(0.0f, 0.0f, am.M(28.0f), am.M(28.0f));
             if (z) {
-                rectF3.offset(rectF.left + bm.M(5.0f), 0.0f);
+                rectF3.offset(rectF.left + am.M(5.0f), 0.0f);
             } else {
-                rectF3.offset(rectF.right - bm.M(33.0f), 0.0f);
+                rectF3.offset(rectF.right - am.M(33.0f), 0.0f);
             }
-            rectF3.inset(bm.M(1.0f), bm.M(1.0f));
-            float M2 = (rectF.top + bm.M(19.0f)) - dyaVar.getLayout().getLineBaseline(0);
+            rectF3.inset(am.M(1.0f), am.M(1.0f));
+            float M2 = (rectF.top + am.M(19.0f)) - xxaVar.getLayout().getLineBaseline(0);
             PointF pointF = hf5Var2.g;
             pointF.set(0.0f, M2);
             if (z) {
-                pointF.offset((rectF.right - bm.M(32.0f)) - measuredWidth, 0.0f);
+                pointF.offset((rectF.right - am.M(32.0f)) - measuredWidth, 0.0f);
             } else {
-                pointF.offset(rectF.left + bm.M(32.0f), 0.0f);
+                pointF.offset(rectF.left + am.M(32.0f), 0.0f);
             }
             this.x = hf5Var2;
             this.d.k0(rectF2);
@@ -316,7 +316,7 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
             }
         }
         setMeasuredDimension(size, this.x.b);
-        this.h.f = Math.round(this.x.c.width() + bm.M(48.0f));
+        this.h.f = Math.round(this.x.c.width() + am.M(48.0f));
     }
 
     @Override
@@ -324,27 +324,37 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
         return this.c.a(this, motionEvent);
     }
 
+    @Override
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        this.f.setAlpha(Math.round(this.b.e * 100.0f));
+        int round = Math.round(this.a.e * 220.0f);
+        pf1 pf1Var = this.h;
+        pf1Var.a.setAlpha(round);
+        pf1Var.c.setAlpha(round);
+        invalidate();
+    }
+
     public void set(GroupCallMessage groupCallMessage) {
         char c;
         GroupCallMessage groupCallMessage2;
         GroupCallMessage groupCallMessage3;
         boolean isAttachedToWindow = isAttachedToWindow();
-        k75 k75Var = this.E;
+        cb5 cb5Var = this.E;
         if (isAttachedToWindow && (groupCallMessage3 = this.I) != null) {
-            groupCallMessage3.unsubscribeFromStateUpdates(k75Var);
+            groupCallMessage3.unsubscribeFromStateUpdates(cb5Var);
         }
         this.I = groupCallMessage;
         if (isAttachedToWindow() && (groupCallMessage2 = this.I) != null) {
-            groupCallMessage2.subscribeToStateUpdates(k75Var);
+            groupCallMessage2.subscribeToStateUpdates(cb5Var);
         }
         GroupCallMessage groupCallMessage4 = this.I;
         if (groupCallMessage4 != null) {
             this.a.a(groupCallMessage4.isSendDelayed(), false);
             this.b.a(this.I.isSendError(), false);
         }
-        TLObject b2 = xi7.s1(njc.t0).b2(groupCallMessage.fromId);
-        String l = gi3.l(b2);
-        zc0 zc0Var = new zc0((iwb) null);
+        TLObject b2 = li7.s1(djc.t0).b2(groupCallMessage.fromId);
+        String l = fi3.l(b2);
+        zc0 zc0Var = new zc0((ewb) null);
         zc0Var.o(b2);
         this.d.U(b2, zc0Var, null);
         ImageReceiver imageReceiver = this.n;
@@ -354,12 +364,12 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
         }
         this.r = null;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(l);
-        spannableStringBuilder.setSpan(new pgc(bm.o()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.setSpan(new dgc(am.o()), 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.setSpan(this.K, 0, spannableStringBuilder.length(), 33);
-        bd9 bd9Var = groupCallMessage.visibleReaction;
-        dya dyaVar = this.w;
-        if (bd9Var == null) {
-            CharSequence j0 = pa7.j0(groupCallMessage.message, false, true, dyaVar.getPaint());
+        sc9 sc9Var = groupCallMessage.visibleReaction;
+        xxa xxaVar = this.w;
+        if (sc9Var == null) {
+            CharSequence j0 = ca7.j0(groupCallMessage.message, false, true, xxaVar.getPaint());
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
             boolean b = b(spannableStringBuilder);
             boolean b3 = b(j0);
@@ -378,22 +388,22 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
             spannableStringBuilder2.append((CharSequence) "  ");
             spannableStringBuilder2.append(j0);
             spannableStringBuilder = spannableStringBuilder2;
-        } else if (bd9Var.f != null) {
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) dy6.d0(groupCallMessage.currentAccount).r.get(groupCallMessage.visibleReaction.f);
+        } else if (sc9Var.f != null) {
+            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) rx6.d0(groupCallMessage.currentAccount).r.get(groupCallMessage.visibleReaction.f);
             if (tL_availableReaction != null) {
-                imageReceiver.d0(ws5.b(tL_availableReaction.select_animation), "28_28", null, null, null, 0);
+                imageReceiver.d0(vs5.b(tL_availableReaction.select_animation), "28_28", null, null, null, 0);
             }
-        } else if (bd9Var.g != 0) {
-            qm qmVar = new qm(0, groupCallMessage.currentAccount, groupCallMessage.visibleReaction.g);
-            this.r = qmVar;
-            qmVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        } else if (sc9Var.g != 0) {
+            pm pmVar = new pm(0, groupCallMessage.currentAccount, groupCallMessage.visibleReaction.g);
+            this.r = pmVar;
+            pmVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
             if (isAttachedToWindow()) {
                 this.r.b(this);
             }
         }
         this.s = groupCallMessage.visibleReaction;
         this.y = true;
-        dyaVar.setText(spannableStringBuilder);
+        xxaVar.setText(spannableStringBuilder);
         requestLayout();
     }
 
@@ -407,25 +417,15 @@ public final class jf5 extends ViewGroup implements al2, zu7, ab4 {
     }
 
     @Override
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
-        this.f.setAlpha(Math.round(this.b.e * 100.0f));
-        int round = Math.round(this.a.e * 220.0f);
-        qf1 qf1Var = this.h;
-        qf1Var.a.setAlpha(round);
-        qf1Var.c.setAlpha(round);
-        invalidate();
+    public final void o0() {
     }
 
     @Override
-    public final void p0() {
+    public final void w0() {
     }
 
     @Override
-    public final void x0() {
-    }
-
-    @Override
-    public final void D(float f, int i) {
+    public final void I(float f, int i) {
     }
 
     @Override

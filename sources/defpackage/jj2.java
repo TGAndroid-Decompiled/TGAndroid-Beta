@@ -51,10 +51,10 @@ import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e59 {
+public class jj2 implements uha, il0, qk7, dr2, SuccessContinuation, pe9, zm5, t49 {
     public static volatile jj2 d;
     public static final int[] e = {16843067, 16843068};
-    public static final yje f = new Object();
+    public static final rje f = new Object();
     public static final Object h = new Object();
     public static int n;
     public final byte a;
@@ -69,7 +69,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                 this.c = new SparseIntArray();
                 return;
             case 10:
-                this.b = new fid((byte) 11);
+                this.b = new ou9((byte) 13);
                 this.c = new SparseIntArray();
                 return;
             case 20:
@@ -81,51 +81,51 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                 this.c = new DataOutputStream(byteArrayOutputStream);
                 return;
             default:
-                te1 c = te1.c(a.b);
-                t32 t32Var = new t32((byte) 12);
+                se1 c = se1.c(a.b);
+                p32 p32Var = new p32((byte) 12);
                 c.getClass();
-                o5f.e("Must be called from the main thread.");
-                bia biaVar = c.c;
-                biaVar.getClass();
+                f5f.e("Must be called from the main thread.");
+                tha thaVar = c.c;
+                thaVar.getClass();
                 try {
-                    mod modVar = biaVar.a;
-                    pjd pjdVar = new pjd(t32Var);
-                    Parcel R = modVar.R();
-                    fud.d(R, pjdVar);
-                    modVar.V(R, 4);
+                    fod fodVar = thaVar.a;
+                    hjd hjdVar = new hjd(p32Var);
+                    Parcel R = fodVar.R();
+                    ztd.d(R, hjdVar);
+                    fodVar.V(R, 4);
                 } catch (RemoteException e2) {
-                    bia.c.a(e2, "Unable to call %s on %s.", "addCastStateListener", mod.class.getSimpleName());
+                    tha.c.a(e2, "Unable to call %s on %s.", "addCastStateListener", fod.class.getSimpleName());
                 }
-                this.b = new j37((byte) 23);
-                bia b2 = c.b();
+                this.b = new x27((byte) 23);
+                tha b2 = c.b();
                 this.c = b2;
                 b2.a(this);
-                N(b2.c());
+                R(b2.c());
                 return;
         }
     }
 
-    public static void b(ArrayList arrayList, int i, int[] iArr, int[] iArr2, int i2) {
-        arrayList.add(a93.a[i]);
+    public static void p(ArrayList arrayList, int i, int[] iArr, int[] iArr2, int i2) {
+        arrayList.add(y83.a[i]);
         if (i2 != 0) {
             iArr2[0] = iArr2[0] + 1;
         }
         iArr[0] = (i * iArr2[0]) + iArr[0];
     }
 
-    public static boolean e(int r7, int r8, java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jj2.e(int, int, java.lang.CharSequence):boolean");
+    public static boolean q(int r7, int r8, java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jj2.q(int, int, java.lang.CharSequence):boolean");
     }
 
-    public static boolean f(Editable editable, KeyEvent keyEvent, boolean z) {
-        ogc[] ogcVarArr;
+    public static boolean r(Editable editable, KeyEvent keyEvent, boolean z) {
+        cgc[] cgcVarArr;
         if (KeyEvent.metaStateHasNoModifiers(keyEvent.getMetaState())) {
             int selectionStart = Selection.getSelectionStart(editable);
             int selectionEnd = Selection.getSelectionEnd(editable);
-            if (selectionStart != -1 && selectionEnd != -1 && selectionStart == selectionEnd && (ogcVarArr = (ogc[]) editable.getSpans(selectionStart, selectionEnd, ogc.class)) != null && ogcVarArr.length > 0) {
-                for (ogc ogcVar : ogcVarArr) {
-                    int spanStart = editable.getSpanStart(ogcVar);
-                    int spanEnd = editable.getSpanEnd(ogcVar);
+            if (selectionStart != -1 && selectionEnd != -1 && selectionStart == selectionEnd && (cgcVarArr = (cgc[]) editable.getSpans(selectionStart, selectionEnd, cgc.class)) != null && cgcVarArr.length > 0) {
+                for (cgc cgcVar : cgcVarArr) {
+                    int spanStart = editable.getSpanStart(cgcVar);
+                    int spanEnd = editable.getSpanEnd(cgcVar);
                     if (z) {
                         if (spanStart == selectionStart) {
                             editable.delete(spanStart, spanEnd);
@@ -149,7 +149,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         return false;
     }
 
-    public static jj2 r() {
+    public static jj2 x() {
         jj2 jj2Var;
         jj2 jj2Var2 = d;
         if (jj2Var2 == null) {
@@ -165,79 +165,141 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         return jj2Var2;
     }
 
-    public static boolean s(defpackage.yz3 r7, android.text.Editable r8, int r9, int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jj2.s(yz3, android.text.Editable, int, int, boolean):boolean");
+    public static boolean y(defpackage.wz3 r7, android.text.Editable r8, int r9, int r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jj2.y(wz3, android.text.Editable, int, int, boolean):boolean");
     }
 
-    public final boolean A(h9 h9Var, y77 y77Var) {
-        ViewGroup viewGroup = ((aq) this.c).K;
-        WeakHashMap weakHashMap = aqc.a;
-        qpc.c(viewGroup);
-        t7d t7dVar = (t7d) this.b;
-        ActionMode.Callback callback = (ActionMode.Callback) t7dVar.a;
-        cob i = t7dVar.i(h9Var);
-        hua huaVar = (hua) t7dVar.d;
-        Menu menu = (Menu) huaVar.get(y77Var);
-        if (menu == null) {
-            menu = new w87((Context) t7dVar.b, y77Var);
-            huaVar.put(y77Var, menu);
+    public final boolean A() {
+        if (((ij2) ((x27) this.b).d) != null) {
+            return true;
         }
-        return callback.onPrepareActionMode(i, menu);
+        return false;
+    }
+
+    public void B(AttributeSet attributeSet, int i) {
+        AbsSeekBar absSeekBar = (AbsSeekBar) this.b;
+        op9 v = op9.v(absSeekBar.getContext(), attributeSet, e, i);
+        Drawable o = v.o(0);
+        if (o != null) {
+            if (o instanceof AnimationDrawable) {
+                AnimationDrawable animationDrawable = (AnimationDrawable) o;
+                int numberOfFrames = animationDrawable.getNumberOfFrames();
+                AnimationDrawable animationDrawable2 = new AnimationDrawable();
+                animationDrawable2.setOneShot(animationDrawable.isOneShot());
+                for (int i2 = 0; i2 < numberOfFrames; i2++) {
+                    Drawable P = P(animationDrawable.getFrame(i2), true);
+                    P.setLevel(10000);
+                    animationDrawable2.addFrame(P, animationDrawable.getDuration(i2));
+                }
+                animationDrawable2.setLevel(10000);
+                o = animationDrawable2;
+            }
+            absSeekBar.setIndeterminateDrawable(o);
+        }
+        Drawable o2 = v.o(1);
+        if (o2 != null) {
+            absSeekBar.setProgressDrawable(P(o2, false));
+        }
+        v.y();
+    }
+
+    public final void C(h9 h9Var) {
+        k7d k7dVar = (k7d) this.b;
+        ((ActionMode.Callback) k7dVar.a).onDestroyActionMode(k7dVar.h(h9Var));
+        aq aqVar = (aq) this.c;
+        if (aqVar.F != null) {
+            aqVar.f.getDecorView().removeCallbacks(aqVar.G);
+        }
+        if (aqVar.E != null) {
+            grc grcVar = aqVar.H;
+            if (grcVar != null) {
+                grcVar.b();
+            }
+            grc a = qpc.a(aqVar.E);
+            a.a(0.0f);
+            aqVar.H = a;
+            a.d(new qp(this, (byte) 2));
+        }
+        aqVar.y = null;
+        ViewGroup viewGroup = aqVar.K;
+        WeakHashMap weakHashMap = qpc.a;
+        gpc.c(viewGroup);
+        aqVar.w();
     }
 
     @Override
-    public final void B(vga vgaVar) {
-        Log.d("CAST_SESSION", "onSessionEnding " + ((xe1) vgaVar).a());
+    public final pd6 F(uy6 uy6Var) {
+        Uri uri;
+        byte[] bArr;
+        x27 x27Var = (x27) this.c;
+        if (x27Var != null && (((uri = (Uri) x27Var.c) != null && uri.equals(uy6Var.n)) || ((bArr = (byte[]) x27Var.b) != null && Arrays.equals(bArr, uy6Var.k)))) {
+            pd6 pd6Var = (pd6) ((x27) this.c).d;
+            pd6Var.getClass();
+            return pd6Var;
+        }
+        pd6 F = ((il0) this.b).F(uy6Var);
+        if (F == null) {
+            return null;
+        }
+        this.c = new x27(uy6Var, F);
+        return F;
+    }
+
+    public final void G(long j, File file) {
+        synchronized (((b40) this.c).c) {
+            ((b40) this.c).d.put(Long.valueOf(j), file);
+        }
+    }
+
+    public final void H(long j, File file) {
+        synchronized (((b40) this.c).c) {
+            ((b40) this.c).d.put(Long.valueOf(j), file);
+        }
+        ((b40) this.c).a.post(new a40(this, j, (ft6) this.b, file, (byte) 1));
+    }
+
+    public final boolean I(h9 h9Var, m77 m77Var) {
+        ViewGroup viewGroup = ((aq) this.c).K;
+        WeakHashMap weakHashMap = qpc.a;
+        gpc.c(viewGroup);
+        k7d k7dVar = (k7d) this.b;
+        ActionMode.Callback callback = (ActionMode.Callback) k7dVar.a;
+        ynb h2 = k7dVar.h(h9Var);
+        aua auaVar = (aua) k7dVar.d;
+        Menu menu = (Menu) auaVar.get(m77Var);
+        if (menu == null) {
+            menu = new k87((Context) k7dVar.b, m77Var);
+            auaVar.put(m77Var, menu);
+        }
+        return callback.onPrepareActionMode(h2, menu);
     }
 
     @Override
-    public final void C(vga vgaVar, boolean z) {
-        Log.d("CAST_SESSION", "onSessionResumed " + ((xe1) vgaVar).a() + " " + z);
+    public final void J(long j) {
+        ((e) this.b).presentFragment(hw1.ha(j));
+        ((wq2) this.c).dismiss();
     }
 
-    @Override
-    public final void D(vga vgaVar, int i) {
-        Log.d("CAST_SESSION", "onSessionResumeFailed " + ((xe1) vgaVar).a() + " " + i);
-    }
-
-    public final void E(Exception exc, boolean z) {
+    public final void K(Exception exc, boolean z) {
         int i;
         this.c = null;
         HashSet hashSet = (HashSet) this.b;
-        cu5 q = cu5.q(hashSet);
+        bu5 q = bu5.q(hashSet);
         hashSet.clear();
-        au5 listIterator = q.listIterator(0);
+        zt5 listIterator = q.listIterator(0);
         while (listIterator.hasNext()) {
-            cd3 cd3Var = (cd3) listIterator.next();
-            cd3Var.getClass();
+            ad3 ad3Var = (ad3) listIterator.next();
+            ad3Var.getClass();
             if (z) {
                 i = 1;
             } else {
                 i = 3;
             }
-            cd3Var.l(i, exc);
+            ad3Var.l(i, exc);
         }
     }
 
-    @Override
-    public final qd6 F(gz6 gz6Var) {
-        Uri uri;
-        byte[] bArr;
-        j37 j37Var = (j37) this.c;
-        if (j37Var != null && (((uri = (Uri) j37Var.c) != null && uri.equals(gz6Var.n)) || ((bArr = (byte[]) j37Var.b) != null && Arrays.equals(bArr, gz6Var.k)))) {
-            qd6 qd6Var = (qd6) ((j37) this.c).d;
-            qd6Var.getClass();
-            return qd6Var;
-        }
-        qd6 F = ((hl0) this.b).F(gz6Var);
-        if (F == null) {
-            return null;
-        }
-        this.c = new j37(gz6Var, F);
-        return F;
-    }
-
-    public final void G(Object obj) {
+    public final void L(Object obj) {
         Runnable runnable = (Runnable) this.c;
         if (runnable != null && obj.equals(this.b)) {
             this.c = null;
@@ -245,27 +307,27 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         }
     }
 
-    public final void H(cd3 cd3Var) {
-        ((HashSet) this.b).add(cd3Var);
-        if (((cd3) this.c) != null) {
+    public final void M(ad3 ad3Var) {
+        ((HashSet) this.b).add(ad3Var);
+        if (((ad3) this.c) != null) {
             return;
         }
-        this.c = cd3Var;
-        l84 e2 = cd3Var.b.e();
-        cd3Var.z = e2;
-        ad3 ad3Var = cd3Var.s;
-        String str = wkc.a;
+        this.c = ad3Var;
+        k84 e2 = ad3Var.b.e();
+        ad3Var.z = e2;
+        yc3 yc3Var = ad3Var.s;
+        String str = nkc.a;
         e2.getClass();
-        ad3Var.getClass();
-        ad3Var.obtainMessage(1, new bd3(eg6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), e2)).sendToTarget();
+        yc3Var.getClass();
+        yc3Var.obtainMessage(1, new zc3(dg6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), e2)).sendToTarget();
     }
 
-    public final void I(oj2 oj2Var) {
+    public final void N(oj2 oj2Var) {
         lj2 lj2Var;
         oj2 oj2Var2;
         Log.d("CAST_CONTROLLER", "set current media");
-        j37 j37Var = (j37) this.b;
-        oj2 oj2Var3 = (oj2) j37Var.c;
+        x27 x27Var = (x27) this.b;
+        oj2 oj2Var3 = (oj2) x27Var.c;
         if (fp.w()) {
             if (oj2Var3 == null) {
                 if (oj2Var == null) {
@@ -287,26 +349,40 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                 }
             }
         }
-        if (((ij2) j37Var.d) != null && oj2Var != null) {
-            j37Var.i(oj2Var);
+        if (((ij2) x27Var.d) != null && oj2Var != null) {
+            x27Var.i(oj2Var);
         }
-        if (((ij2) j37Var.d) != null && (oj2Var2 = (oj2) j37Var.c) != null) {
-            j37Var.m0(oj2Var2);
+        if (((ij2) x27Var.d) != null && (oj2Var2 = (oj2) x27Var.c) != null) {
+            x27Var.j0(oj2Var2);
         }
-        if (oj2Var != null && oj2Var.a.size() > 0 && !oj2Var.e(0).a.startsWith("audio/") && (lj2Var = (lj2) j37Var.b) != null) {
+        if (oj2Var != null && oj2Var.a.size() > 0 && !oj2Var.e(0).a.startsWith("audio/") && (lj2Var = (lj2) x27Var.b) != null) {
             lj2Var.k(null, null);
         }
-        ij2 ij2Var = (ij2) j37Var.d;
+        ij2 ij2Var = (ij2) x27Var.d;
         if (ij2Var != null && oj2Var != null) {
             ij2Var.d = oj2Var;
             ij2Var.g = 0;
             ij2Var.h = 0;
             ij2Var.p();
         }
-        j37Var.c = oj2Var;
+        x27Var.c = oj2Var;
     }
 
-    public final Drawable J(Drawable drawable, boolean z) {
+    @Override
+    public final pd6 O(byte[] bArr) {
+        byte[] bArr2;
+        x27 x27Var = (x27) this.c;
+        if (x27Var != null && (bArr2 = (byte[]) x27Var.b) != null && Arrays.equals(bArr2, bArr)) {
+            pd6 pd6Var = (pd6) ((x27) this.c).d;
+            pd6Var.getClass();
+            return pd6Var;
+        }
+        pd6 O = ((il0) this.b).O(bArr);
+        this.c = new x27(bArr, O);
+        return O;
+    }
+
+    public final Drawable P(Drawable drawable, boolean z) {
         boolean z2;
         if (drawable instanceof LayerDrawable) {
             LayerDrawable layerDrawable = (LayerDrawable) drawable;
@@ -320,7 +396,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                 } else {
                     z2 = true;
                 }
-                drawableArr[i] = J(drawable2, z2);
+                drawableArr[i] = P(drawable2, z2);
             }
             LayerDrawable layerDrawable2 = new LayerDrawable(drawableArr);
             for (int i2 = 0; i2 < numberOfLayers; i2++) {
@@ -354,47 +430,36 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         }
     }
 
-    @Override
-    public final void K(vga vgaVar, int i) {
-        Log.d("CAST_SESSION", "onSessionStartFailed " + ((xe1) vgaVar).a() + " " + i);
-    }
-
-    public final jac L(int i) {
+    public final dac Q(int i) {
         int i2 = 0;
         while (true) {
             int[] iArr = (int[]) this.b;
             if (i2 < iArr.length) {
                 if (i == iArr[i2]) {
-                    return ((v0a[]) this.c)[i2];
+                    return ((m0a[]) this.c)[i2];
                 }
                 i2++;
             } else {
-                ood.c("BaseMediaChunkOutput", "Unmatched track of type: " + i);
-                return new zq3();
+                hod.c("BaseMediaChunkOutput", "Unmatched track of type: " + i);
+                return new yq3();
             }
         }
     }
 
-    @Override
-    public final void M(long j) {
-        ((e) this.b).presentFragment(kw1.ga(j));
-        ((xq2) this.c).dismiss();
-    }
-
-    public final void N(xe1 xe1Var) {
+    public final void R(we1 we1Var) {
         String str;
         String M0;
-        j37 j37Var = (j37) this.b;
-        if (xe1Var != null) {
-            o5f.e("Must be called from the main thread.");
-            yh9 yh9Var = xe1Var.j;
-            String a = xe1Var.a();
-            if (!TextUtils.isEmpty(a) && yh9Var != null) {
-                ij2 ij2Var = (ij2) j37Var.d;
+        x27 x27Var = (x27) this.b;
+        if (we1Var != null) {
+            f5f.e("Must be called from the main thread.");
+            ph9 ph9Var = we1Var.j;
+            String a = we1Var.a();
+            if (!TextUtils.isEmpty(a) && ph9Var != null) {
+                ij2 ij2Var = (ij2) x27Var.d;
                 if (ij2Var == null || !TextUtils.equals(ij2Var.c.a(), a)) {
-                    j37Var.r0(new ij2(xe1Var, (bia) this.c, yh9Var));
-                    o5f.e("Must be called from the main thread.");
-                    CastDevice castDevice = xe1Var.k;
+                    x27Var.p0(new ij2(we1Var, (tha) this.c, ph9Var));
+                    f5f.e("Must be called from the main thread.");
+                    CastDevice castDevice = we1Var.k;
                     if (castDevice != null) {
                         str = castDevice.d;
                     } else {
@@ -403,11 +468,11 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                     PhotoViewer r0 = PhotoViewer.r0();
                     lj2.h();
                     if (r0.F != null && r0.f0 != null && r0.V0()) {
-                        m41 m41Var = new m41(r0.f0, new g83());
+                        m41 m41Var = new m41(r0.f0, new e83());
                         if (!TextUtils.isEmpty(str)) {
-                            M0 = kh6.a0(null, null, 2131752060, str);
+                            M0 = jh6.a0(null, null, 2131752061, str);
                         } else {
-                            M0 = kh6.M0(2131752061, null);
+                            M0 = jh6.M0(2131752062, null);
                         }
                         m41Var.Q(2131624029, 36, M0).j();
                     }
@@ -416,33 +481,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         }
     }
 
-    @Override
-    public final void O(vga vgaVar, String str) {
-        Log.d("CAST_SESSION", "onSessionResuming " + ((xe1) vgaVar).a() + " " + str);
-    }
-
-    @Override
-    public final void P(vga vgaVar, String str) {
-        xe1 xe1Var = (xe1) vgaVar;
-        Log.d("CAST_SESSION", "onSessionStarted " + xe1Var.a() + " " + str);
-        N(xe1Var);
-    }
-
-    @Override
-    public final qd6 Q(byte[] bArr) {
-        byte[] bArr2;
-        j37 j37Var = (j37) this.c;
-        if (j37Var != null && (bArr2 = (byte[]) j37Var.b) != null && Arrays.equals(bArr2, bArr)) {
-            qd6 qd6Var = (qd6) ((j37) this.c).d;
-            qd6Var.getClass();
-            return qd6Var;
-        }
-        qd6 Q = ((hl0) this.b).Q(bArr);
-        this.c = new j37(bArr, Q);
-        return Q;
-    }
-
-    public final int R(int i) {
+    public final int S(int i) {
         synchronized (h) {
             int i2 = ((SparseIntArray) this.b).get(i, -1);
             if (i2 != -1) {
@@ -457,44 +496,51 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
     }
 
     @Override
-    public final d68 a(wm5 wm5Var, sm5 sm5Var) {
-        ((edf) this.b).getClass();
-        return new i37(new zm5(wm5Var, sm5Var), (List) this.c, false, (byte) 26);
+    public final void Z() {
+        wq2 wq2Var = (wq2) this.c;
+        wq2Var.r1.d.h3.O(true);
+        wq2Var.q1.d.h3.O(true);
     }
 
     @Override
-    public final void b0() {
-        xq2 xq2Var = (xq2) this.c;
-        xq2Var.r1.d.h3.O(true);
-        xq2Var.q1.d.h3.O(true);
+    public final void a(nga ngaVar, int i) {
+        Log.d("CAST_SESSION", "onSessionEnded " + ((we1) ngaVar).a() + " " + i);
+        ((x27) this.b).p0(null);
     }
 
     @Override
-    public final boolean mo0c(float f2, float f3, int i, View view) {
+    public final void b(nga ngaVar) {
+        we1 we1Var = (we1) ngaVar;
+        Log.d("CAST_SESSION", "onSessionStarting " + we1Var.a());
+        R(we1Var);
+    }
+
+    @Override
+    public final boolean mo14c(float f2, float f3, int i, View view) {
         switch (this.a) {
             case 23:
-                bm3 bm3Var = (bm3) this.c;
-                if (view instanceof yh3) {
-                    yh3 yh3Var = (yh3) view;
-                    if (yh3Var.n2) {
-                        bm3Var.i5(yh3Var.getDialogId(), view);
+                am3 am3Var = (am3) this.c;
+                if (view instanceof xh3) {
+                    xh3 xh3Var = (xh3) view;
+                    if (xh3Var.n2) {
+                        am3Var.j5(xh3Var.getDialogId(), view);
                         return true;
                     }
                 }
-                pl3 pl3Var = bm3Var.A0;
-                if (pl3Var != null && pl3Var.getVisibility() == 0 && bm3Var.A0.n) {
+                ol3 ol3Var = am3Var.A0;
+                if (ol3Var != null && ol3Var.getVisibility() == 0 && am3Var.A0.n) {
                     return false;
                 }
-                return bm3Var.D4(view, i, f2, ((am3) this.b).d);
+                return am3Var.E4(view, i, f2, ((zl3) this.b).d);
             default:
                 Rect rect = (Rect) this.b;
-                fx3 fx3Var = (fx3) this.c;
-                if (fx3Var.getParentActivity() != null && (view instanceof ni5)) {
+                dx3 dx3Var = (dx3) this.c;
+                if (dx3Var.getParentActivity() != null && (view instanceof mi5)) {
                     ((ImageView) view.getTag(2131296587)).getHitRect(rect);
                     if (!rect.contains((int) f2, (int) f3)) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(fx3Var.getParentActivity());
-                        alertDialog$Builder.e(new CharSequence[]{kh6.M0(2131751556, null)}, new ax3(this, i, (byte) 0));
-                        fx3Var.showDialog(alertDialog$Builder.a);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dx3Var.getParentActivity());
+                        alertDialog$Builder.e(new CharSequence[]{jh6.M0(2131751557, null)}, new yw3(this, i, (byte) 0));
+                        dx3Var.showDialog(alertDialog$Builder.a);
                         return true;
                     }
                 }
@@ -504,41 +550,114 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
 
     @Override
     public final void close() {
-        ((xq2) this.c).j1.E(0);
+        ((wq2) this.c).j1.C(0);
     }
 
     @Override
-    public final d68 d() {
-        return new i37(((edf) this.b).d(), (List) this.c, false, (byte) 26);
+    public final void d(nga ngaVar, int i) {
+        Log.d("CAST_SESSION", "onSessionStartSuspended " + ((we1) ngaVar).a() + " " + i);
     }
 
     @Override
-    public final void g(boolean z) {
+    public final void e(nga ngaVar) {
+        Log.d("CAST_SESSION", "onSessionEnding " + ((we1) ngaVar).a());
+    }
+
+    @Override
+    public final void f(boolean z) {
         s91 s91Var = ((q91) this.c).b;
         s91Var.y.finishFragment();
         v91 v91Var = s91Var.y;
-        ((kw1) this.b).k6(v91Var.Q, v91Var.R + 86400, z);
+        ((hw1) this.b).l6(v91Var.Q, v91Var.R + 86400, z);
     }
 
     @Override
-    public final Object mo9get() {
-        Context context = (Context) ((bw5) this.b).a;
-        tz2 tz2Var = (tz2) ((bw5) this.c).a;
-        context.getClass();
-        tz2Var.getClass();
-        return rm4.a(xsf.d, new wl8(new uz2((byte) 1), (byte) 8), vne.a(tz2Var), new qm4(context, (byte) 0));
+    public final void g() {
+        switch (this.a) {
+            case 23:
+                Point point = am.q;
+                if (point.x > point.y) {
+                    ((am3) this.c).finishPreviewFragment();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
-    public final void h(yb3 yb3Var) {
-        synchronized (yb3Var) {
+    @Override
+    public final Object mo8get() {
+        Context context = (Context) ((u9) this.b).a;
+        qz2 qz2Var = (qz2) ((u9) this.c).a;
+        context.getClass();
+        qz2Var.getClass();
+        return rm4.a(psf.d, new tf8(new rz2((byte) 1), (byte) 11), nne.a(qz2Var), new qm4(context, (byte) 0));
+    }
+
+    @Override
+    public final s58 h(vm5 vm5Var, rm5 rm5Var) {
+        ((wcf) this.b).getClass();
+        return new w27(new ym5(vm5Var, rm5Var), (List) this.c, false, (byte) 26);
+    }
+
+    @Override
+    public final void i(nga ngaVar, boolean z) {
+        Log.d("CAST_SESSION", "onSessionResumed " + ((we1) ngaVar).a() + " " + z);
+    }
+
+    @Override
+    public final void j(nga ngaVar, int i) {
+        Log.d("CAST_SESSION", "onSessionResumeFailed " + ((we1) ngaVar).a() + " " + i);
+    }
+
+    @Override
+    public final void k(nga ngaVar, int i) {
+        Log.d("CAST_SESSION", "onSessionStartFailed " + ((we1) ngaVar).a() + " " + i);
+    }
+
+    @Override
+    public final s58 l() {
+        return new w27(((wcf) this.b).l(), (List) this.c, false, (byte) 26);
+    }
+
+    @Override
+    public final void m(nga ngaVar, String str) {
+        Log.d("CAST_SESSION", "onSessionResuming " + ((we1) ngaVar).a() + " " + str);
+    }
+
+    @Override
+    public final void n(float f2) {
+        switch (this.a) {
+            case 23:
+                Point point = am.q;
+                if (point.x > point.y) {
+                    ((am3) this.c).movePreviewFragment(f2);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void o(nga ngaVar, String str) {
+        we1 we1Var = (we1) ngaVar;
+        Log.d("CAST_SESSION", "onSessionStarted " + we1Var.a() + " " + str);
+        R(we1Var);
+    }
+
+    public final void s(wb3 wb3Var) {
+        synchronized (wb3Var) {
         }
         Handler handler = (Handler) this.b;
         if (handler != null) {
-            handler.post(new s40(this, yb3Var, (byte) 0));
+            handler.post(new s40(this, wb3Var, (byte) 0));
         }
     }
 
-    public final int i(int i, int i2, CharSequence charSequence) {
+    public final int t(int i, int i2, CharSequence charSequence) {
         boolean z;
         int i3;
         int i4;
@@ -549,7 +668,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         int i8;
         int i9;
         String str;
-        int i10 = ((int[][]) this.b)[js8.F(i)][i2];
+        int i10 = ((int[][]) this.b)[zr8.F(i)][i2];
         if (i10 > 0) {
             return i10;
         }
@@ -564,7 +683,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         int i13 = Integer.MAX_VALUE;
         int i14 = 5;
         for (int i15 = 1; i12 <= i15; i15 = 1) {
-            if (e(iArr[i12], i2, charSequence)) {
+            if (q(iArr[i12], i2, charSequence)) {
                 int i16 = iArr[i12];
                 if (i != i16) {
                     z2 = z;
@@ -600,7 +719,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                     } else if (str.equals("NONE")) {
                         i8 = 5;
                     } else {
-                        jh6.j("No enum constant com.google.zxing.oned.Code128Writer.MinimalEncoder.Latch.".concat(str));
+                        ih6.i("No enum constant com.google.zxing.oned.Code128Writer.MinimalEncoder.Latch.".concat(str));
                         i8 = 0;
                     }
                     i7 = 2;
@@ -611,7 +730,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                     i8 = 5;
                 }
                 if (!z2) {
-                    i7 += i(iArr[i12], i11, charSequence);
+                    i7 += t(iArr[i12], i11, charSequence);
                 }
                 if (i7 < i13) {
                     i13 = i7;
@@ -619,7 +738,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                 }
                 if (i == iArr[(i12 + 1) % 2]) {
                     if (!z2) {
-                        i9 = i(i, i11, charSequence) + 2;
+                        i9 = t(i, i11, charSequence) + 2;
                     } else {
                         i9 = 2;
                     }
@@ -634,7 +753,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
             i12++;
             z = z2;
         }
-        if (e(3, i2, charSequence)) {
+        if (q(3, i2, charSequence)) {
             if (i != 3) {
                 i4 = 3;
                 i3 = 2;
@@ -649,7 +768,7 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
             }
             int i17 = i2 + i5;
             if (i17 < charSequence.length()) {
-                i3 += i(3, i17, charSequence);
+                i3 += t(3, i17, charSequence);
             }
             if (i3 < i13) {
                 i13 = i3;
@@ -657,8 +776,8 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
             }
         }
         if (i13 != Integer.MAX_VALUE) {
-            ((int[][]) this.b)[js8.F(i)][i2] = i13;
-            ((int[][]) this.c)[js8.F(i)][i2] = i14;
+            ((int[][]) this.b)[zr8.F(i)][i2] = i13;
+            ((int[][]) this.c)[zr8.F(i)][i2] = i14;
             return i13;
         }
         ul4.e(charSequence.charAt(i2), "Bad character in input: ASCII value=");
@@ -666,83 +785,85 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
     }
 
     @Override
-    public final void j() {
+    public final Task then(Object obj) {
+        Boolean bool = (Boolean) obj;
+        b13 b13Var = (b13) this.c;
+        if (!bool.booleanValue()) {
+            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                Log.v("FirebaseCrashlytics", "Deleting cached crash reports...", null);
+            }
+            qg4 qg4Var = b13Var.g;
+            for (File file : qg4.g(((File) qg4Var.c).listFiles(b13.r))) {
+                file.delete();
+            }
+            qg4 qg4Var2 = b13Var.m.b.b;
+            k23.b(qg4.g(((File) qg4Var2.e).listFiles()));
+            k23.b(qg4.g(((File) qg4Var2.f).listFiles()));
+            k23.b(qg4.g(((File) qg4Var2.h).listFiles()));
+            b13Var.q.trySetResult(null);
+            return Tasks.forResult(null);
+        }
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Sending cached crash reports...", null);
+        }
+        boolean booleanValue = bool.booleanValue();
+        w83 w83Var = b13Var.b;
+        if (booleanValue) {
+            w83Var.h.trySetResult(null);
+            return ((Task) this.b).onSuccessTask((m23) b13Var.e.b, new ou9(this, (byte) 26));
+        }
+        xpb.d("An invalid data collection token was used.");
+        return null;
+    }
+
+    public final String toString() {
         switch (this.a) {
-            case 23:
-                Point point = bm.q;
-                if (point.x > point.y) {
-                    ((bm3) this.c).finishPreviewFragment();
-                    return;
+            case 9:
+                try {
+                    bl0 bl0Var = (bl0) this.c;
+                    if (bl0Var == null) {
+                        bl0Var = ((x27) this.b).J();
+                        this.c = bl0Var;
+                    }
+                    return bl0Var.toString();
+                } catch (bu7 unused) {
+                    return "";
                 }
-                return;
             default:
-                return;
+                return super.toString();
         }
     }
 
-    public final byte[] k(o74 o74Var) {
+    public final byte[] u(n74 n74Var) {
         DataOutputStream dataOutputStream = (DataOutputStream) this.c;
         ByteArrayOutputStream byteArrayOutputStream = (ByteArrayOutputStream) this.b;
         byteArrayOutputStream.reset();
         try {
-            dataOutputStream.writeBytes(o74Var.a);
+            dataOutputStream.writeBytes(n74Var.a);
             dataOutputStream.writeByte(0);
-            dataOutputStream.writeBytes(o74Var.b);
+            dataOutputStream.writeBytes(n74Var.b);
             dataOutputStream.writeByte(0);
-            dataOutputStream.writeLong(o74Var.c);
-            dataOutputStream.writeLong(o74Var.d);
-            dataOutputStream.write(o74Var.e);
+            dataOutputStream.writeLong(n74Var.c);
+            dataOutputStream.writeLong(n74Var.d);
+            dataOutputStream.write(n74Var.e);
             dataOutputStream.flush();
             return byteArrayOutputStream.toByteArray();
         } catch (IOException e2) {
-            bqb.f(e2);
+            xpb.f(e2);
             return null;
         }
     }
 
-    @Override
-    public final void l(vga vgaVar, int i) {
-        Log.d("CAST_SESSION", "onSessionEnded " + ((xe1) vgaVar).a() + " " + i);
-        ((j37) this.b).r0(null);
-    }
-
-    @Override
-    public final void m(vga vgaVar) {
-        xe1 xe1Var = (xe1) vgaVar;
-        Log.d("CAST_SESSION", "onSessionStarting " + xe1Var.a());
-        N(xe1Var);
-    }
-
-    public final void n() {
-        l62 l62Var = (l62) this.c;
-        if (l62Var.V0 == this.b) {
-            l62Var.V0 = null;
-            l62Var.U0 = false;
+    public final void v() {
+        i62 i62Var = (i62) this.c;
+        if (i62Var.V0 == this.b) {
+            i62Var.V0 = null;
+            i62Var.U0 = false;
         }
     }
 
-    @Override
-    public final void o(float f2) {
-        switch (this.a) {
-            case 23:
-                Point point = bm.q;
-                if (point.x > point.y) {
-                    ((bm3) this.c).movePreviewFragment(f2);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void p(vga vgaVar, int i) {
-        Log.d("CAST_SESSION", "onSessionStartSuspended " + ((xe1) vgaVar).a() + " " + i);
-    }
-
-    public final uo7 q(int i, long j, boolean z) {
-        fid fidVar = (fid) this.b;
+    public final ho7 w(int i, long j, boolean z) {
+        ou9 ou9Var = (ou9) this.b;
         if (i > 0) {
             i = ((SparseIntArray) this.c).get(i, 0);
         }
@@ -751,30 +872,30 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
             return null;
         }
         long j2 = i;
-        LongSparseArray y = fidVar.y(j, 0L);
-        if (y != null) {
-            obj = y.get(j2);
+        LongSparseArray z2 = ou9Var.z(j, 0L);
+        if (z2 != null) {
+            obj = z2.get(j2);
         }
-        uo7 uo7Var = (uo7) obj;
-        if (uo7Var == null && z) {
-            uo7 uo7Var2 = new uo7();
-            fidVar.E(j, 0L, j2, uo7Var2);
-            return uo7Var2;
+        ho7 ho7Var = (ho7) obj;
+        if (ho7Var == null && z) {
+            ho7 ho7Var2 = new ho7();
+            ou9Var.G(j, 0L, j2, ho7Var2);
+            return ho7Var2;
         }
-        return uo7Var;
+        return ho7Var;
     }
 
-    public final boolean t(CharSequence charSequence, int i, int i2, c04 c04Var) {
+    public final boolean z(CharSequence charSequence, int i, int i2, a04 a04Var) {
         byte b;
-        if (c04Var.c == 0) {
-            od3 od3Var = (od3) this.c;
-            am7 b2 = c04Var.b();
+        if (a04Var.c == 0) {
+            md3 md3Var = (md3) this.c;
+            nl7 b2 = a04Var.b();
             int a = b2.a(8);
             if (a != 0) {
                 b2.b.getShort(a + b2.a);
             }
-            od3Var.getClass();
-            ThreadLocal threadLocal = od3.b;
+            md3Var.getClass();
+            ThreadLocal threadLocal = md3.b;
             if (threadLocal.get() == null) {
                 threadLocal.set(new StringBuilder());
             }
@@ -784,140 +905,26 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
                 sb.append(charSequence.charAt(i));
                 i++;
             }
-            TextPaint textPaint = od3Var.a;
+            TextPaint textPaint = md3Var.a;
             String sb2 = sb.toString();
-            int i3 = z28.a;
+            int i3 = n28.a;
             if (textPaint.hasGlyph(sb2)) {
                 b = 2;
             } else {
                 b = 1;
             }
-            c04Var.c = b;
+            a04Var.c = b;
         }
-        if (c04Var.c != 2) {
+        if (a04Var.c != 2) {
             return false;
         }
         return true;
     }
 
-    @Override
-    public final Task then(Object obj) {
-        Boolean bool = (Boolean) obj;
-        e13 e13Var = (e13) this.c;
-        if (!bool.booleanValue()) {
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", "Deleting cached crash reports...", null);
-            }
-            rg4 rg4Var = e13Var.g;
-            for (File file : rg4.g(((File) rg4Var.c).listFiles(e13.r))) {
-                file.delete();
-            }
-            rg4 rg4Var2 = e13Var.m.b.b;
-            m23.b(rg4.g(((File) rg4Var2.e).listFiles()));
-            m23.b(rg4.g(((File) rg4Var2.f).listFiles()));
-            m23.b(rg4.g(((File) rg4Var2.h).listFiles()));
-            e13Var.q.trySetResult(null);
-            return Tasks.forResult(null);
-        }
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Sending cached crash reports...", null);
-        }
-        boolean booleanValue = bool.booleanValue();
-        y83 y83Var = e13Var.b;
-        if (booleanValue) {
-            y83Var.h.trySetResult(null);
-            return ((Task) this.b).onSuccessTask((o23) e13Var.e.b, new fid(this, (byte) 24));
-        }
-        bqb.d("An invalid data collection token was used.");
-        return null;
+    private final void D() {
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 9:
-                try {
-                    al0 al0Var = (al0) this.c;
-                    if (al0Var == null) {
-                        al0Var = ((j37) this.b).M();
-                        this.c = al0Var;
-                    }
-                    return al0Var.toString();
-                } catch (nu7 unused) {
-                    return "";
-                }
-            default:
-                return super.toString();
-        }
-    }
-
-    public final boolean u() {
-        if (((ij2) ((j37) this.b).d) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public void v(AttributeSet attributeSet, int i) {
-        AbsSeekBar absSeekBar = (AbsSeekBar) this.b;
-        kv9 v = kv9.v(absSeekBar.getContext(), attributeSet, e, i);
-        Drawable p = v.p(0);
-        if (p != null) {
-            if (p instanceof AnimationDrawable) {
-                AnimationDrawable animationDrawable = (AnimationDrawable) p;
-                int numberOfFrames = animationDrawable.getNumberOfFrames();
-                AnimationDrawable animationDrawable2 = new AnimationDrawable();
-                animationDrawable2.setOneShot(animationDrawable.isOneShot());
-                for (int i2 = 0; i2 < numberOfFrames; i2++) {
-                    Drawable J = J(animationDrawable.getFrame(i2), true);
-                    J.setLevel(10000);
-                    animationDrawable2.addFrame(J, animationDrawable.getDuration(i2));
-                }
-                animationDrawable2.setLevel(10000);
-                p = animationDrawable2;
-            }
-            absSeekBar.setIndeterminateDrawable(p);
-        }
-        Drawable p2 = v.p(1);
-        if (p2 != null) {
-            absSeekBar.setProgressDrawable(J(p2, false));
-        }
-        v.y();
-    }
-
-    public final void w(h9 h9Var) {
-        t7d t7dVar = (t7d) this.b;
-        ((ActionMode.Callback) t7dVar.a).onDestroyActionMode(t7dVar.i(h9Var));
-        aq aqVar = (aq) this.c;
-        if (aqVar.F != null) {
-            aqVar.f.getDecorView().removeCallbacks(aqVar.G);
-        }
-        if (aqVar.E != null) {
-            qrc qrcVar = aqVar.H;
-            if (qrcVar != null) {
-                qrcVar.b();
-            }
-            qrc a = aqc.a(aqVar.E);
-            a.a(0.0f);
-            aqVar.H = a;
-            a.d(new qp(this, (byte) 2));
-        }
-        aqVar.y = null;
-        ViewGroup viewGroup = aqVar.K;
-        WeakHashMap weakHashMap = aqc.a;
-        qpc.c(viewGroup);
-        aqVar.w();
-    }
-
-    public final void z(long j, File file) {
-        synchronized (((c40) this.c).c) {
-            ((c40) this.c).d.put(Long.valueOf(j), file);
-        }
-    }
-
-    private final void x() {
-    }
-
-    private final void y(float f2) {
+    private final void E(float f2) {
     }
 
     public jj2(Object obj, byte b) {
@@ -947,24 +954,24 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         this.c = null;
     }
 
-    public jj2(rg4 rg4Var) {
+    public jj2(qg4 qg4Var) {
         this.a = (byte) 2;
-        this.b = rg4Var;
+        this.b = qg4Var;
         this.c = f;
     }
 
-    public jj2(o93 o93Var) {
+    public jj2(m93 m93Var) {
         this.a = (byte) 19;
         w41 w41Var = new w41((byte) 0);
-        w41Var.c = new zrf((byte) 17);
+        w41Var.c = new rrf((byte) 17);
         this.c = w41Var;
-        this.b = o93Var;
+        this.b = m93Var;
     }
 
-    public jj2(t7d t7dVar, pl2 pl2Var, od3 od3Var) {
+    public jj2(k7d k7dVar, pl2 pl2Var, md3 md3Var) {
         this.a = (byte) 25;
-        this.b = t7dVar;
-        this.c = od3Var;
+        this.b = k7dVar;
+        this.c = md3Var;
     }
 
     public jj2(Handler handler, w40 w40Var) {
@@ -978,14 +985,14 @@ public class jj2 implements cia, hl0, dl7, er2, SuccessContinuation, ye9, an5, e
         this.c = w40Var;
     }
 
-    public jj2(zf3 zf3Var) {
+    public jj2(yf3 yf3Var) {
         this.a = (byte) 21;
-        this.c = zf3Var;
+        this.c = yf3Var;
     }
 
-    public jj2(fx3 fx3Var) {
+    public jj2(dx3 dx3Var) {
         this.a = (byte) 24;
-        this.c = fx3Var;
+        this.c = dx3Var;
         this.b = new Rect();
     }
 }

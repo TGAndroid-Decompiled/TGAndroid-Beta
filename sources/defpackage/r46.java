@@ -1,20 +1,141 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class r46 extends c4 {
-    public static final Parcelable.Creator<r46> CREATOR = new mce((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class r46 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public gh6 e;
+    public final byte f;
+
+    public r46(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        int i5;
+        float f3;
+        float f4;
+        this.f = (byte) 62;
+        if (jwb.j0 == null) {
+            jwb.Q(context);
+        }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(am.M(20.0f));
+        hxb.O(radioButton, jwb.D5, jwb.E5, null);
+        boolean z = jh6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i6 = i | 16;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 20;
+        }
+        addView(radioButton, b1f.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        hxb.X(textView, jwb.j5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (jh6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z2 = jh6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i7 = i4 | 48;
+        if (z2) {
+            f = 23.0f;
+        } else {
+            f = 62.0f;
+        }
+        if (z2) {
+            f2 = 62.0f;
+        } else {
+            f2 = 23.0f;
+        }
+        addView(textView, b1f.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        hxb.X(textView2, jwb.r5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (jh6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        textView2.setGravity(i5 | 16);
+        boolean z3 = jh6.a0;
+        int i8 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 23.0f;
+        } else {
+            f3 = 62.0f;
+        }
+        if (z3) {
+            f4 = 62.0f;
+        } else {
+            f4 = 23.0f;
+        }
+        addView(textView2, b1f.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
+    }
+
+    public gh6 getCurrentLocale() {
+        return this.e;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.p(parcel, 4, this.c);
-        r7f.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            boolean z = jh6.a0;
+            byte b = this.f;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = am.M(b - 3);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (jh6.a0) {
+                i = am.M(b - 3);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, jwb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(60.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

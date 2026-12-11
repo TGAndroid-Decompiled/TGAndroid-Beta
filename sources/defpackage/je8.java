@@ -1,22 +1,56 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class je8 extends c4 {
-    public static final Parcelable.Creator<je8> CREATOR = new e37((byte) 7);
-    public final PendingIntent a;
+import android.app.Activity;
+public final class je8 implements xkc {
+    public final byte a;
+    public final String[] b;
+    public final Activity c;
+    public final xkc d;
 
-    public je8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    public je8(String[] strArr, Activity activity, xkc xkcVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = xkcVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.s(parcel, r);
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        xkc xkcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+                xkcVar.a(Boolean.valueOf(z));
+                return;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                xkcVar.a(Boolean.valueOf(z));
+                return;
+        }
     }
 }

@@ -1,35 +1,59 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class ls5 implements Runnable {
-    public final byte a;
-    public final ms5 b;
-    public final long c;
-    public final long d;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class ls5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final us5 i;
 
-    public ls5(ms5 ms5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = ms5Var;
-        this.c = j;
-        this.d = j2;
+    public ls5(us5 us5Var, String str, File file, String str2, int i) {
+        this.i = us5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.b(new ks5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ms5 ms5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = ms5Var.i.u;
-                String str = ms5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                bm.f3(new ls5(ms5Var, j, j2, (byte) 1));
-                return;
-            default:
-                ms5 ms5Var2 = this.b;
-                dv7.f(ms5Var2.h).k(144, ms5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ls5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        am.f3(new bf4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
         }
+        am.f3(new bf4(this.i, this, i, (byte) 4));
     }
 }

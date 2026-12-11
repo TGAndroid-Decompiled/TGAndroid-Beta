@@ -1,65 +1,76 @@
 package defpackage;
+public final class ea3 extends hob implements tv4 {
+    public final byte a = 1;
+    public boolean b;
+    public Object c;
 
-import android.util.Log;
-public final class ea3 extends lob implements tv4 {
-    public final byte a;
-    public Object b;
-
-    public ea3(lha lhaVar, gz2 gz2Var) {
-        super(2, gz2Var);
-        this.a = (byte) 2;
-        this.b = lhaVar;
+    public ea3(va3 va3Var, dz2 dz2Var) {
+        super(3, dz2Var);
+        this.c = va3Var;
     }
 
     @Override
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        switch (this.a) {
-            case 0:
-                ea3 ea3Var = new ea3(2, gz2Var, (byte) 0);
-                ea3Var.b = obj;
-                return ea3Var;
-            case 1:
-                ea3 ea3Var2 = new ea3(2, gz2Var, (byte) 1);
-                ea3Var2.b = obj;
-                return ea3Var2;
-            default:
-                return new ea3((lha) this.b, gz2Var);
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        whc whcVar = whc.a;
+        mhc mhcVar = mhc.a;
         switch (b) {
             case 0:
-                return ((ea3) create((t8b) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 1:
-                ((ea3) create((String) obj, (gz2) obj2)).invokeSuspend(whcVar);
-                return whcVar;
+                vp4 vp4Var = (vp4) obj;
+                Throwable th = (Throwable) obj2;
+                return new ea3((va3) this.c, (dz2) obj3).invokeSuspend(mhcVar);
             default:
-                return ((ea3) create((lha) obj, (gz2) obj2)).invokeSuspend(whcVar);
+                ((Boolean) obj2).getClass();
+                ea3 ea3Var = new ea3(3, (dz2) obj3);
+                ea3Var.c = (vf4) obj;
+                return ea3Var.invokeSuspend(mhcVar);
         }
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
+        byte b = this.a;
+        zz2 zz2Var = zz2.a;
+        switch (b) {
             case 0:
-                f7f.b(obj);
-                return Boolean.valueOf(!(((t8b) this.b) instanceof el4));
-            case 1:
-                f7f.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return whc.a;
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        w6f.b(obj);
+                    } else {
+                        xpb.d("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    w6f.b(obj);
+                    this.b = true;
+                    if (((va3) this.c).b(this) == zz2Var) {
+                        return zz2Var;
+                    }
+                }
+                return mhc.a;
             default:
-                f7f.b(obj);
-                return (lha) this.b;
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        w6f.b(obj);
+                        return obj;
+                    }
+                    xpb.d("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                w6f.b(obj);
+                vf4 vf4Var = (vf4) this.c;
+                this.b = true;
+                vf4Var.getClass();
+                Object a = vf4.a(vf4Var, this);
+                if (a == zz2Var) {
+                    return zz2Var;
+                }
+                return a;
         }
     }
 
-    public ea3(int i, gz2 gz2Var, byte b) {
-        super(i, gz2Var);
-        this.a = b;
+    public ea3(int i, dz2 dz2Var) {
+        super(i, dz2Var);
     }
 }

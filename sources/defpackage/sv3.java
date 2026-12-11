@@ -1,53 +1,38 @@
 package defpackage;
 
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class sv3 {
-    public final byte a;
-    public final Object b;
+public final class sv3 extends hf9 {
+    public final rv3[] a = new rv3[4];
+    public final ArrayList b = new ArrayList();
 
-    public sv3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        rv3[] rv3VarArr = this.a;
+        rv3 rv3Var = rv3VarArr[i];
+        if (rv3Var != null) {
+            rv3Var.c.removeCallbacks(rv3Var.d);
+            if (rv3Var.e) {
+                rv3Var.e = false;
+                qv3 qv3Var = rv3Var.b;
+                if (qv3Var != null) {
+                    qv3Var.a(rv3Var.a, false);
+                }
+            }
+            rv3Var.f = true;
+        }
+        rv3 rv3Var2 = new rv3(recyclerView, i, new qv3(this, (byte) 0));
+        rv3VarArr[i] = rv3Var2;
+        return rv3Var2;
     }
 
-    public final void a(int i, boolean z) {
-        za zaVar;
-        byte b = this.a;
-        int i2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((uv3) obj).b;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    ((sv3) obj2).a(i, z);
-                }
-                return;
-            case 1:
-                y35 y35Var = (y35) obj;
-                y35Var.h++;
-                int i4 = y35Var.j;
-                if (!z) {
-                    i2 = -1;
-                }
-                y35Var.j = i4 + i2;
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ozc ozcVar = (ozc) obj;
-                fsa fsaVar = ozcVar.w;
-                if ((i == 1 || i == 3) && (zaVar = ozcVar.a) != null) {
-                    ozcVar.s = z;
-                    zaVar.removeCallbacks(fsaVar);
-                    fsaVar.run();
-                    return;
-                }
-                return;
+    public final float b(int i) {
+        rv3 rv3Var = this.a[i];
+        if (Build.VERSION.SDK_INT >= 31 && rv3Var != null && !rv3Var.isFinished()) {
+            return rv3Var.getDistance();
         }
+        return 0.0f;
     }
 }

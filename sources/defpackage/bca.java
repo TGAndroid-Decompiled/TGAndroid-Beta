@@ -1,48 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class bca extends m28 {
-    public final zkb c;
-    public final Context d;
-    public final eca e;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import sun.misc.Unsafe;
+public class bca {
+    public static final AtomicLongFieldUpdater b;
+    public static final AtomicLongFieldUpdater c;
+    public static final AtomicIntegerFieldUpdater d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    private volatile int _availablePermits$volatile;
+    public final fc1 a;
+    private volatile long deqIdx$volatile;
+    private volatile long enqIdx$volatile;
+    private volatile Object head$volatile;
+    private volatile Object tail$volatile;
 
-    public bca(eca ecaVar, zkb zkbVar, Context context) {
-        this.e = ecaVar;
-        this.c = zkbVar;
-        this.d = context;
+    static {
+        Unsafe unsafe = ay.a;
+        f = unsafe.objectFieldOffset(bca.class.getDeclaredField("head$volatile"));
+        b = AtomicLongFieldUpdater.newUpdater(bca.class, "deqIdx$volatile");
+        g = unsafe.objectFieldOffset(bca.class.getDeclaredField("tail$volatile"));
+        c = AtomicLongFieldUpdater.newUpdater(bca.class, "enqIdx$volatile");
+        d = AtomicIntegerFieldUpdater.newUpdater(bca.class, "_availablePermits$volatile");
+        e = unsafe.objectFieldOffset(bca.class.getDeclaredField("_availablePermits$volatile"));
     }
 
-    @Override
-    public final void a(wqc wqcVar, Object obj) {
-        wqcVar.removeView((View) obj);
-        this.e.H.remove(obj);
+    public bca() {
+        dca dcaVar = new dca(0L, null, 2);
+        this.head$volatile = dcaVar;
+        this.tail$volatile = dcaVar;
+        this._availablePermits$volatile = 1;
+        this.a = new fc1(this, (byte) 2);
     }
 
-    @Override
-    public final int b() {
-        return this.e.G.size();
+    public final void a(defpackage.jp7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bca.a(jp7):void");
     }
 
-    @Override
-    public final Object e(wqc wqcVar, int i) {
-        eca ecaVar = this.e;
-        aca acaVar = new aca(this, this.c, this.d, ecaVar.I, new xx9(this, (byte) 4));
-        acaVar.setTag(Integer.valueOf(i));
-        acaVar.setShadowDrawable(ecaVar.s);
-        acaVar.setPadding(0, bm.M(16.0f), 0, 0);
-        acaVar.f(ecaVar.E, (dca) ecaVar.G.get(i));
-        acaVar.setListBottomPadding(ecaVar.d);
-        wqcVar.addView(acaVar);
-        ecaVar.H.add(acaVar);
-        return acaVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bca.b():void");
     }
 }

@@ -1,283 +1,139 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.MotionEvent;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class tr9 extends View implements oub {
-    public boolean E;
-    public o39 F;
-    public final int a;
-    public iwb b;
-    public pa7 c;
-    public TL_iv.RichMessage d;
-    public bt9 e;
+public final class tr9 extends ReplacementSpan {
+    public final rr9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
     public int f;
-    public int h;
-    public int n;
-    public int r;
-    public boolean s;
-    public pub w;
-    public int x;
-    public int y;
+    public View h;
 
-    public tr9(int i, iwb iwbVar, Context context) {
-        super(context);
-        this.x = -1;
-        this.y = -1;
-        this.E = true;
-        this.a = i;
-        this.b = iwbVar;
-        dv7.i(this);
+    public tr9(defpackage.us9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tr9.<init>(us9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    }
+
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
     @Override
-    public final void j(ArrayList arrayList) {
-        if (this.e != null) {
-            int i = this.f;
-            int i2 = this.h;
-            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
-                arrayList.add(new gt9((zub) this.e.n.get(i3), i, i2, (byte) 3));
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        rr9 rr9Var = this.a;
+        int i7 = rr9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
+        } else {
+            i6 = 0;
+        }
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            rs9[] rs9VarArr = (rs9[]) ((Spanned) charSequence).getSpans(i, i2, rs9.class);
+            int length = rs9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((rs9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
+                }
             }
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bt9 bt9Var = this.e;
-        if (bt9Var != null) {
-            bt9Var.b(this);
-            this.e.a0(0);
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bt9 bt9Var = this.e;
-        if (bt9Var != null) {
-            bt9Var.f(this);
+        canvas.save();
+        if (!rr9Var.s) {
+            i8 = am.M(1.0f);
         }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (rr9Var.c() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + rr9Var.e, rr9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        rr9Var.a(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         boolean z;
-        int i;
-        boolean z2;
-        if (this.e != null) {
-            float height = (getHeight() - this.h) - this.r;
-            if (this.e.t() > (getHeight() - this.h) - this.r) {
-                z = true;
-            } else {
-                z = false;
-            }
-            canvas.save();
-            if (z) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            }
-            canvas.translate(this.f, this.h);
-            bt9 bt9Var = this.e;
-            bt9Var.R(this.f, Math.max(0, (getWidth() - this.e.C) - this.f));
-            TextPaint textPaint = bt9Var.w;
-            if (bt9Var.D()) {
-                i = nwb.Yc;
-            } else {
-                i = nwb.Xc;
-            }
-            textPaint.linkColor = nwb.w0(i, bt9Var.D);
-            if (height > 0.0f) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            bt9Var.h(canvas, null, z2, 0.0f, height);
-            if (this.e.B()) {
-                this.e.i(canvas, null);
-            }
-            if (z) {
-                canvas.translate(-this.f, -this.h);
-                canvas.save();
-                RectF rectF = bm.P;
-                rectF.set(0.0f, getHeight() - bm.M(24.0f), getWidth(), getHeight());
-                this.e.z.r(canvas, rectF, 3, 1.0f);
-                canvas.restore();
-                canvas.restore();
-            }
-            canvas.restore();
-            pub pubVar = this.w;
-            if (pubVar != null && pubVar.w()) {
-                int i2 = this.f;
-                int i3 = this.h;
-                for (int i4 = 0; i4 < this.e.n.size(); i4++) {
-                    zub zubVar = (zub) this.e.n.get(i4);
-                    canvas.save();
-                    canvas.translate(zubVar.getX() + i2, zubVar.getY() + i3);
-                    this.w.Y(canvas, this, i4);
-                    canvas.restore();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TL_iv.RichMessage richMessage;
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = (size - this.f) - this.n;
-        int i4 = 0;
-        if (i3 > 0 && (richMessage = this.d) != null) {
-            bt9 bt9Var = this.e;
-            if (bt9Var == null || bt9Var.K(richMessage, i3)) {
-                bt9 bt9Var2 = this.e;
-                if (bt9Var2 != null) {
-                    bt9Var2.f(this);
-                }
-                bt9 bt9Var3 = new bt9(this.c, i3, (bt9) null);
-                this.e = bt9Var3;
-                bt9Var3.O = this.s;
-                bt9Var3.D = this.b;
-                bt9Var3.v = true;
-                bt9Var3.c(null, null);
-                if (isAttachedToWindow()) {
-                    this.e.b(this);
-                    this.e.a0(0);
-                }
-            }
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
         } else {
-            this.e = null;
+            z = false;
         }
-        bt9 bt9Var4 = this.e;
-        if (bt9Var4 != null) {
-            i4 = bt9Var4.t();
-        }
-        int i5 = i4 + this.h + this.r;
-        int i6 = this.y;
-        if (i6 > 0 && i5 > i6) {
-            i5 = i6;
-        }
-        int i7 = this.x;
-        if (i7 > 0 && i5 < i7) {
-            i5 = i7;
-        }
-        int mode = View.MeasureSpec.getMode(i2);
-        if (mode != Integer.MIN_VALUE) {
-            if (mode == 1073741824) {
-                i5 = View.MeasureSpec.getSize(i2);
-            }
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
         } else {
-            i5 = Math.min(i5, View.MeasureSpec.getSize(i2));
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
         }
-        setMeasuredDimension(size, i5);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        Runnable runnable;
-        if (!this.E) {
-            return super.onTouchEvent(motionEvent);
+        int M = am.M(8.0f);
+        int M2 = am.M(10.0f);
+        rr9 rr9Var = this.a;
+        if (fontMetricsInt != null && rr9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
         }
-        if (this.w != null) {
-            int action = motionEvent.getAction();
-            if (action != 0) {
-                if ((action == 1 || action == 2 || action == 3) && (runnable = this.F) != null) {
-                    removeCallbacks(runnable);
-                }
-            } else {
-                this.w.j0(this, (int) motionEvent.getX(), (int) motionEvent.getY());
-                o39 o39Var = this.F;
-                if (o39Var == null) {
-                    o39Var = new o39(this, (byte) 24);
-                    this.F = o39Var;
-                }
-                removeCallbacks(o39Var);
-                postDelayed(this.F, ViewConfiguration.getLongPressTimeout());
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
             }
         }
-        if (this.e != null) {
-            motionEvent.offsetLocation(-this.f, -this.h);
-            boolean L = this.e.L(motionEvent);
-            motionEvent.offsetLocation(this.f, this.h);
-            if (L) {
-                return true;
-            }
+        int i16 = rr9Var.e;
+        if (!rr9Var.s) {
+            i8 = am.M(1.0f) << 1;
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void set(TL_iv.RichMessage richMessage) {
-        if (this.d == richMessage) {
-            return;
-        }
-        this.d = richMessage;
-        pa7 pa7Var = this.c;
-        if (pa7Var == null) {
-            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            tL_message.out = true;
-            pa7 pa7Var2 = new pa7(this.a, tL_message, false, false);
-            this.c = pa7Var2;
-            pa7Var = pa7Var2;
-        }
-        pa7Var.k.rich_message = richMessage;
-        bt9 bt9Var = this.e;
-        if (bt9Var != null) {
-            bt9Var.f(this);
-        }
-        this.e = null;
-        requestLayout();
-        invalidate();
-    }
-
-    public void setAllowActions(boolean z) {
-        this.E = z;
-    }
-
-    public void setMaxHeight(int i) {
-        this.y = i;
-    }
-
-    public void setMinHeight(int i) {
-        this.x = i;
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        if (this.f == i && this.h == i2 && this.n == i3 && this.r == i4) {
-            return;
-        }
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        requestLayout();
-        invalidate();
-    }
-
-    public void setResourcesProvider(iwb iwbVar) {
-        this.b = iwbVar;
-        bt9 bt9Var = this.e;
-        if (bt9Var != null) {
-            bt9Var.D = iwbVar;
-        }
-    }
-
-    public void setTextSelectionHelper(pub pubVar) {
-        this.w = pubVar;
-    }
-
-    public void setTranslationLoading(boolean z) {
-        this.s = z;
-        bt9 bt9Var = this.e;
-        if (bt9Var != null) {
-            bt9Var.O = z;
-        }
-        invalidate();
+        return i16 + i8;
     }
 }

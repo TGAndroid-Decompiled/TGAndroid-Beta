@@ -1,50 +1,17 @@
 package defpackage;
+public final class lzd implements fy7 {
+    public static final lzd a = new Object();
 
-import j$.util.Objects;
-public final class lzd extends tvd {
-    public static final lzd w = new lzd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public lzd(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    static {
+        gwb.y(gwb.o(zld.class, new rkd(1)));
     }
 
     @Override
-    public final Object get(int i) {
-        pef.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

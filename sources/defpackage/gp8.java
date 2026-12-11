@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class gp8 implements View.OnAttachStateChangeListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class gp8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final ImageReceiver b;
+    public final np8 b;
 
-    public gp8(ImageReceiver imageReceiver, byte b) {
+    public gp8(np8 np8Var, byte b) {
         this.a = b;
-        this.b = imageReceiver;
+        this.b = np8Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
+        np8 np8Var = this.b;
         switch (b) {
             case 0:
-                imageReceiver.I();
+                np8Var.S.setTranslationY(0.0f);
+                return;
+            case 1:
+                np8Var.S.setTranslationY(0.0f);
                 return;
             default:
-                imageReceiver.I();
-                return;
-        }
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.K();
-                return;
-            default:
-                imageReceiver.K();
+                np8Var.S.setTranslationY(0.0f);
+                np8Var.o0();
                 return;
         }
     }

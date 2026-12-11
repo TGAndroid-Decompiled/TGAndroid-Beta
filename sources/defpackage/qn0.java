@@ -1,34 +1,72 @@
 package defpackage;
+public final class qn0 implements v26 {
+    public static final qn0 a = new Object();
+    public static final iu8 b = new iu8("kotlin.Boolean", hu8.b);
 
-import android.content.SharedPreferences;
-public final class qn0 {
-    public final String a;
-    public volatile boolean b;
-    public volatile boolean c;
-    public volatile boolean d;
-
-    public qn0(String str) {
-        this.a = str;
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (k40Var.a) {
+            k40Var.k(String.valueOf(booleanValue));
+        } else {
+            ((fl1) ((w41) k40Var.b).c).c(String.valueOf(booleanValue));
+        }
     }
 
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        synchronized (this) {
-            if (!this.b) {
-                SharedPreferences sharedPreferences = zja.a;
-                this.c = sharedPreferences.contains(this.a);
-                this.d = sharedPreferences.getBoolean(this.a, true);
-                this.b = true;
+    @Override
+    public final Object c(vtf vtfVar) {
+        boolean z;
+        boolean z2;
+        jac jacVar = (jac) vtfVar.d;
+        int t = jacVar.t();
+        String str = (String) jacVar.f;
+        if (t != str.length()) {
+            if (str.charAt(t) == '\"') {
+                t++;
+                z = true;
+            } else {
+                z = false;
             }
+            int r = jacVar.r(t);
+            if (r < str.length() && r != -1) {
+                int i = r + 1;
+                int charAt = str.charAt(r) | ' ';
+                if (charAt != 102) {
+                    if (charAt == 116) {
+                        jacVar.f(i, "rue");
+                        z2 = true;
+                    } else {
+                        jac.m(jacVar, "Expected valid boolean literal prefix, but had '" + jacVar.k() + '\'', 0, 6);
+                        throw null;
+                    }
+                } else {
+                    jacVar.f(i, "alse");
+                    z2 = false;
+                }
+                if (z) {
+                    if (jacVar.b != str.length()) {
+                        if (str.charAt(jacVar.b) == '\"') {
+                            jacVar.b++;
+                        } else {
+                            jac.m(jacVar, "Expected closing quotation mark", 0, 6);
+                            throw null;
+                        }
+                    } else {
+                        jac.m(jacVar, "EOF", 0, 6);
+                        throw null;
+                    }
+                }
+                return Boolean.valueOf(z2);
+            }
+            jac.m(jacVar, "EOF", 0, 6);
+            throw null;
         }
+        jac.m(jacVar, "EOF", 0, 6);
+        throw null;
     }
 
-    public final synchronized void b(boolean z) {
-        this.d = z;
-        this.c = true;
-        this.b = true;
-        zja.a.edit().putBoolean(this.a, z).apply();
+    @Override
+    public final gga d() {
+        return b;
     }
 }

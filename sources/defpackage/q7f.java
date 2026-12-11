@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class q7f {
-    public static final e7f a;
-    public static final e7f b;
+public final class q7f implements fy7 {
+    public static final q7f a = new Object();
 
     static {
-        e7f e7fVar = null;
-        try {
-            e7fVar = (e7f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        a = e7fVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

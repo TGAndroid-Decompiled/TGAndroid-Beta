@@ -1,31 +1,24 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class lba {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class lba extends bb9 {
+    public final mba M;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj != null && lba.class == obj.getClass()) {
-                lba lbaVar = (lba) obj;
-                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(lbaVar.c)) || Objects.equals(this.c, lbaVar.c)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.a != lbaVar.a || this.b != lbaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public lba(int i, e83 e83Var, mba mbaVar, Context context) {
+        super(1, i, e83Var, context, false, true);
+        this.M = mbaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override
+    public final void b(long j) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        ukb createOverlayStoryViewer = Q.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, ueb.a(this.M.d.r));
     }
 }

@@ -1,10 +1,6 @@
 package defpackage;
-
-import android.text.InputFilter;
-public abstract class kte {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
-
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+public final class kte extends IllegalArgumentException {
+    public kte(int i, int i2) {
+        super(j10.h(i, i2, "Unpaired surrogate at index ", " of "));
+    }
 }

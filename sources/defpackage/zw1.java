@@ -1,83 +1,98 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.animation.ValueAnimator;
+import android.view.animation.AnimationUtils;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class zw1 implements oo7, vl3 {
-    public final ChatActivityEnterView a;
-    public final pa7 b;
-    public final TL_keyboard.TL_buttonTypeRequestPeer c;
+public final class zw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a = 1;
+    public final float b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public zw1(ChatActivityEnterView chatActivityEnterView, pa7 pa7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
-        this.a = chatActivityEnterView;
-        this.b = pa7Var;
-        this.c = tL_buttonTypeRequestPeer;
+    public zw1(nv5 nv5Var, mo8 mo8Var, e21 e21Var, float f) {
+        this.c = nv5Var;
+        this.d = mo8Var;
+        this.e = e21Var;
+        this.b = f;
     }
 
     @Override
-    public final boolean G() {
-        return false;
-    }
-
-    @Override
-    public final void a(ArrayList arrayList) {
-        int i = ChatActivityEnterView.W7;
-        if (!arrayList.isEmpty()) {
-            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            xi7 s1 = xi7.s1(chatActivityEnterView.R);
-            pa7 pa7Var = this.b;
-            tL_messages_sendBotRequestedPeer.peer = s1.m1(pa7Var.k.peer_id);
-            tL_messages_sendBotRequestedPeer.flags |= 1;
-            tL_messages_sendBotRequestedPeer.msg_id = pa7Var.f1();
-            tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                tL_messages_sendBotRequestedPeer.requested_peers.add(xi7.s1(chatActivityEnterView.R).j1(((Long) obj).longValue()));
-            }
-            ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        int currentColor;
+        byte b = this.a;
+        float f2 = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                g02 g02Var = (g02) obj2;
+                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
+                int i = ChatActivityEnterView.W7;
+                int i2 = (chatActivityEnterView.M5 > 0.0f ? 1 : (chatActivityEnterView.M5 == 0.0f ? 0 : -1));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (i2 != 0) {
+                    if (chatActivityEnterView.M5 != 0.0f) {
+                        f = (float) (AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.N5);
+                    } else {
+                        f = chatActivityEnterView.T5;
+                    }
+                    floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
+                }
+                chatActivityEnterView.T5 = floatValue;
+                float interpolation = r63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float f3 = chatActivityEnterView.U5;
+                float i3 = Utilities.i((floatValue - f3) / Math.max(60.0f, chatActivityEnterView.V5 - f3), 1.0f, 0.0f);
+                g02Var.w = interpolation;
+                g02Var.x = i3;
+                g02Var.invalidate();
+                double radians = Math.toRadians(g02Var.e());
+                chatActivityEnterView.L5.S = ((float) Math.sin(radians)) * f2;
+                chatActivityEnterView.L5.T = (1.0f - ((float) Math.cos(radians))) * f2;
+                float f4 = chatActivityEnterView.W5;
+                if (floatValue >= f4) {
+                    float min = Math.min(1.0f, (floatValue - f4) / 260.0f);
+                    g02Var.y = min;
+                    g02Var.invalidate();
+                    chatActivityEnterView.t(min);
+                    if (!chatActivityEnterView.Y5) {
+                        chatActivityEnterView.Y5 = true;
+                        chatActivityEnterView.G2(true);
+                    }
+                }
+                recordCircle.invalidate();
+                return;
+            default:
+                e21 e21Var = (e21) obj;
+                ji9 ji9Var = ((nv5) obj3).a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u88 u88Var = new u88(new mo8[]{(mo8) obj2});
+                e21Var.getClass();
+                if (e21Var instanceof a21) {
+                    currentColor = -1;
+                } else {
+                    currentColor = ji9Var.getCurrentColor();
+                }
+                u88Var.c = currentColor;
+                u88Var.d = floatValue2 * f2;
+                u88Var.e = e21Var;
+                x48 painting = ji9Var.getPainting();
+                if (painting.L == null) {
+                    painting.f.f(new s37(painting, u88Var, true, true, null, (byte) 1));
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final boolean r(bm3 bm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f8c f8cVar) {
-        int i3 = ChatActivityEnterView.W7;
-        if (!arrayList.isEmpty()) {
-            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            xi7 s1 = xi7.s1(chatActivityEnterView.R);
-            pa7 pa7Var = this.b;
-            tL_messages_sendBotRequestedPeer.peer = s1.m1(pa7Var.k.peer_id);
-            tL_messages_sendBotRequestedPeer.flags |= 1;
-            tL_messages_sendBotRequestedPeer.msg_id = pa7Var.f1();
-            tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
-            HashSet hashSet = new HashSet();
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                hashSet.add(Long.valueOf(((ll7) obj).a));
-            }
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                tL_messages_sendBotRequestedPeer.requested_peers.add(xi7.s1(chatActivityEnterView.R).j1(((Long) it.next()).longValue()));
-            }
-            ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
-        }
-        bm3Var.finishFragment();
-        return true;
-    }
-
-    @Override
-    public final boolean u(bm3 bm3Var) {
-        return false;
+    public zw1(ChatActivityEnterView chatActivityEnterView, g02 g02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
+        this.c = chatActivityEnterView;
+        this.d = g02Var;
+        this.b = f;
+        this.e = recordCircle;
     }
 }

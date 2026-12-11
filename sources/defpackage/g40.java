@@ -29,9 +29,9 @@ public final class g40 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + ia9.Q0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + z99.Q0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + ia9.R0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + z99.R0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:
@@ -39,7 +39,7 @@ public final class g40 implements ThreadFactory {
             case 9:
                 return new Thread(runnable, "ExoPlayer:AudioTrackReleaseThread");
             case 10:
-                return WalletEngine2.lambda$new$0(runnable);
+                return WalletEngine2.w(runnable);
             case 11:
                 String str = WidgetEngineService.b;
                 Thread thread2 = new Thread(runnable, "widget-engine-destroy");

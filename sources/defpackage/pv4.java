@@ -1,6 +1,3 @@
 package defpackage;
-public interface pv4 {
-    Object apply(Object obj);
-
-    boolean equals(Object obj);
+public interface pv4 extends sv4 {
 }

@@ -25,7 +25,7 @@ public final class s15 implements Runnable {
                     TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
                     tL_contacts_search.q = str;
                     tL_contacts_search.limit = 50;
-                    d25Var.h2 = ConnectionsManager.getInstance(d25Var.a).sendRequest(tL_contacts_search, new zy3(d25Var, str, (byte) 8));
+                    d25Var.h2 = ConnectionsManager.getInstance(d25Var.a).sendRequest(tL_contacts_search, new xy3(d25Var, str, (byte) 8));
                     return;
                 }
                 return;

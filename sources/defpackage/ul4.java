@@ -12,7 +12,7 @@ import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar
 import com.google.firebase.sessions.FirebaseSessionsRegistrar;
 import java.io.IOException;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py4, Continuation, r85, p85, q85 {
+public final class ul4 implements OnFailureListener, ss2, fua, gua, nx4, xx4, ny4, Continuation, q85, o85, p85 {
     public final byte a;
 
     public ul4(dq dqVar) {
@@ -31,11 +31,11 @@ public final class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py
         throw new IllegalStateException(str + obj + obj2);
     }
 
-    public static void i(Object obj, String str) {
+    public static void h(Object obj, String str) {
         throw new IllegalStateException(str + obj);
     }
 
-    public static void j(String str) {
+    public static void i(String str) {
         throw new RuntimeException(str);
     }
 
@@ -55,36 +55,36 @@ public final class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py
 
     @Override
     public final void b(Object obj, float f) {
-        gp4 gp4Var = (gp4) obj;
+        ep4 ep4Var = (ep4) obj;
         switch (this.a) {
             case 9:
-                WindowManager.LayoutParams layoutParams = gp4Var.f;
-                gp4Var.E = f;
+                WindowManager.LayoutParams layoutParams = ep4Var.f;
+                ep4Var.E = f;
                 layoutParams.x = (int) f;
-                gp4Var.v();
+                ep4Var.v();
                 return;
             default:
-                WindowManager.LayoutParams layoutParams2 = gp4Var.f;
-                gp4Var.F = f;
+                WindowManager.LayoutParams layoutParams2 = ep4Var.f;
+                ep4Var.F = f;
                 layoutParams2.y = (int) f;
-                gp4Var.v();
+                ep4Var.v();
                 return;
         }
     }
 
     @Override
-    public final void c(Object obj, xx4 xx4Var, int[] iArr) {
-        mx4.d((mx4) obj, xx4Var);
+    public final void c(Object obj, vx4 vx4Var, int[] iArr) {
+        kx4.d((kx4) obj, vx4Var);
     }
 
     @Override
-    public final boolean d(hu6 hu6Var) {
+    public final boolean d(vt6 vt6Var) {
         byte b = this.a;
         return false;
     }
 
     @Override
-    public final Object e0(ao2 ao2Var) {
+    public final Object d0(ao2 ao2Var) {
         bm4 lambda$getComponents$0;
         im4 components$lambda$0;
         pm4 components$lambda$02;
@@ -109,19 +109,19 @@ public final class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py
 
     @Override
     public final float get(Object obj) {
-        gp4 gp4Var = (gp4) obj;
+        ep4 ep4Var = (ep4) obj;
         switch (this.a) {
             case 8:
-                return gp4Var.E;
+                return ep4Var.E;
             default:
-                return gp4Var.F;
+                return ep4Var.F;
         }
     }
 
     @Override
-    public final Object h(Object obj) {
+    public final Object j(Object obj) {
         Integer num = (Integer) obj;
-        xt6 xt6Var = mx4.m0;
+        lt6 lt6Var = kx4.m0;
         return 0;
     }
 
@@ -155,17 +155,17 @@ public final class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py
             String string3 = bundle.getString("error");
             if (!"RST".equals(string3)) {
                 if (string3 != null) {
-                    hu3.d(string3);
+                    fu3.d(string3);
                     return null;
                 }
                 Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-                hu3.d("SERVICE_NOT_AVAILABLE");
+                fu3.d("SERVICE_NOT_AVAILABLE");
                 return null;
             }
-            hu3.d("INSTANCE_ID_RESET");
+            fu3.d("INSTANCE_ID_RESET");
             return null;
         }
-        hu3.d("SERVICE_NOT_AVAILABLE");
+        fu3.d("SERVICE_NOT_AVAILABLE");
         return null;
     }
 
@@ -174,7 +174,7 @@ public final class ul4 implements OnFailureListener, ts2, lua, mua, px4, zx4, py
     }
 
     @Override
-    public final String mo24a(TL_wallet.walletStakingPrepared walletstakingprepared) {
+    public final String mo23a(TL_wallet.walletStakingPrepared walletstakingprepared) {
         long j = walletstakingprepared.value;
         if (j <= 0 || j > 1500000000) {
             return "WALLET_STAKING_PREPARED_MISMATCH";

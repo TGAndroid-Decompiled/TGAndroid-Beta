@@ -1,41 +1,12 @@
 package defpackage;
+public final class kkc {
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum kkc implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<kkc> CREATOR = new ind((byte) 21);
-    public final String a;
-
-    kkc(String str) {
-        this.a = str;
+    public final java.lang.String a(int r10, int r11, byte[] r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kkc.a(int, int, byte[]):java.lang.String");
     }
 
-    public static kkc a(String str) {
-        kkc[] values;
-        for (kkc kkcVar : values()) {
-            if (str.equals(kkcVar.a)) {
-                return kkcVar;
-            }
-        }
-        throw new Exception(bh4.y("User verification requirement ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kkc.b(java.lang.String, byte[], int, int):int");
     }
 }

@@ -20,7 +20,7 @@ public final class tb5 implements Runnable {
     private final void a() {
         ArrayList arrayList = (ArrayList) this.c;
         ArrayList arrayList2 = (ArrayList) this.d;
-        u7a u7aVar = (u7a) this.e;
+        o7a o7aVar = (o7a) this.e;
         ArrayList arrayList3 = new ArrayList();
         ArrayList arrayList4 = new ArrayList();
         String lowerCase = ((String) this.b).toLowerCase();
@@ -55,7 +55,7 @@ public final class tb5 implements Runnable {
             }
         }
         arrayList3.addAll(arrayList4);
-        u7aVar.a(arrayList3);
+        o7aVar.a(arrayList3);
     }
 
     @Override

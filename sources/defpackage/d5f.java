@@ -1,34 +1,17 @@
 package defpackage;
+public final class d5f implements fy7 {
+    public static final d5f a = new Object();
 
-import j$.util.Objects;
-public abstract class d5f {
-    public static boolean a(ve8 ve8Var, ve8 ve8Var2) {
-        if (ve8Var == null) {
-            if (ve8Var2 == null) {
-                return true;
-            }
-        } else if (ve8Var2 != null) {
-            String str = ve8Var.d;
-            String str2 = ve8Var2.d;
-            if (str == null && str2 == null) {
-                if (!Objects.equals(Objects.toString(ve8Var.a), Objects.toString(ve8Var2.a)) || !Objects.equals(ve8Var.c, ve8Var2.c) || !Boolean.valueOf(ve8Var.e).equals(Boolean.valueOf(ve8Var2.e)) || !Boolean.valueOf(ve8Var.f).equals(Boolean.valueOf(ve8Var2.f))) {
-                    return false;
-                }
-                return true;
-            }
-            return Objects.equals(str, str2);
-        }
-        return false;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
     }
 
-    public static int b(ve8 ve8Var) {
-        if (ve8Var == null) {
-            return 0;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        String str = ve8Var.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(ve8Var.a, ve8Var.c, Boolean.valueOf(ve8Var.e), Boolean.valueOf(ve8Var.f));
+        throw new ClassCastException();
     }
 }

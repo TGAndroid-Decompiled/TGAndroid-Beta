@@ -1,34 +1,138 @@
 package defpackage;
-
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class ig3 implements mg3 {
+public final class ig3 implements Runnable {
     public final byte a;
-    public final lg3 b;
+    public final kg3 b;
     public final Runnable c;
-    public final long d;
-    public final long e;
-    public final TimeUnit f;
+    public final a55 d;
 
-    public ig3(lg3 lg3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+    public ig3(kg3 kg3Var, Runnable runnable, a55 a55Var, byte b) {
         this.a = b;
-        this.b = lg3Var;
+        this.b = kg3Var;
         this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+        this.d = a55Var;
     }
 
     @Override
-    public final ScheduledFuture a(xu9 xu9Var) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        lg3 lg3Var = this.b;
+        final a55 a55Var = this.d;
+        final Runnable runnable = this.c;
+        kg3 kg3Var = this.b;
         switch (b) {
             case 0:
-                return lg3Var.b.scheduleAtFixedRate(new jg3(lg3Var, runnable, xu9Var, (byte) 0), this.d, this.e, this.f);
+                kg3Var.a.execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        a55 a55Var2 = a55Var;
+                        Runnable runnable2 = runnable;
+                        switch (b2) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((mg3) a55Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((mg3) a55Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                mg3 mg3Var = (mg3) a55Var2.a;
+                                try {
+                                    runnable2.run();
+                                    mg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    mg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 1:
+                kg3Var.a.execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        a55 a55Var2 = a55Var;
+                        Runnable runnable2 = runnable;
+                        switch (b2) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((mg3) a55Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((mg3) a55Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                mg3 mg3Var = (mg3) a55Var2.a;
+                                try {
+                                    runnable2.run();
+                                    mg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    mg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
             default:
-                return lg3Var.b.scheduleWithFixedDelay(new jg3(lg3Var, runnable, xu9Var, (byte) 2), this.d, this.e, this.f);
+                kg3Var.a.execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        a55 a55Var2 = a55Var;
+                        Runnable runnable2 = runnable;
+                        switch (b2) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((mg3) a55Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((mg3) a55Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                mg3 mg3Var = (mg3) a55Var2.a;
+                                try {
+                                    runnable2.run();
+                                    mg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    mg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
         }
     }
 }

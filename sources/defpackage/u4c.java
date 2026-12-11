@@ -1,37 +1,22 @@
 package defpackage;
-public enum u4c extends g5c {
+public enum u4c extends a5c {
     public u4c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("BogusDoctype", 65);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    b3c b3cVar = g5c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            q2cVar.m(this);
-                            q2cVar.c = g5c.D0;
-                            return;
-                        }
-                        q2cVar.l(this);
-                        q2cVar.j();
-                        q2cVar.c = b3cVar;
-                        return;
-                    }
-                    q2cVar.j();
-                    q2cVar.c = b3cVar;
-                    return;
-                }
-                q2cVar.m(this);
-                q2cVar.c = g5c.B0;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        v2c v2cVar = a5c.a;
+        if (d != '>') {
+            if (d != 65535) {
                 return;
             }
-            q2cVar.m(this);
-            q2cVar.c = g5c.A0;
+            k2cVar.j();
+            k2cVar.c = v2cVar;
+            return;
         }
+        k2cVar.j();
+        k2cVar.c = v2cVar;
     }
 }

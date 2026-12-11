@@ -61,7 +61,7 @@ public final class gb0 {
                         return true;
                     }
                     return false;
-                } else if (js8.c(i2, i)) {
+                } else if (zr8.c(i2, i)) {
                     return true;
                 } else {
                     return false;
@@ -108,7 +108,7 @@ public final class gb0 {
         int i5 = (i4 ^ hashCode4) * 1000003;
         int i6 = this.e;
         if (i6 != 0) {
-            i = js8.F(i6);
+            i = zr8.F(i6);
         }
         return i5 ^ i;
     }

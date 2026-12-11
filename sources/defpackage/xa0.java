@@ -2,23 +2,23 @@ package defpackage;
 public final class xa0 {
     public final Integer a;
     public final Object b;
-    public final su8 c;
+    public final ju8 c;
     public final rb0 d;
 
-    public xa0(Integer num, Object obj, su8 su8Var, rb0 rb0Var) {
+    public xa0(Integer num, Object obj, ju8 ju8Var, rb0 rb0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = su8Var;
+            this.c = ju8Var;
             this.d = rb0Var;
             return;
         }
-        c9d.i("Null payload");
+        t8d.i("Null payload");
         throw null;
     }
 
     public static xa0 a(Object obj) {
-        return new xa0(null, obj, su8.a, null);
+        return new xa0(null, obj, ju8.a, null);
     }
 
     public final boolean equals(Object obj) {

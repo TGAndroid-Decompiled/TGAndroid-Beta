@@ -1,77 +1,112 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class ka7 {
-    public long a;
-    public boolean b;
-    public boolean c;
-    public pa7 h;
-    public boolean i;
-    public boolean j;
-    public final ja7 m;
-    public boolean n;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final HashMap f = new HashMap();
-    public final wn6 g = new wn6();
-    public int k = -1;
-    public int l = 800;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class ka7 extends FrameLayout implements bwb {
+    public final ewb a;
+    public final ho b;
+    public final ho c;
 
-    public ka7() {
-        ?? obj = new Object();
-        obj.n = 1.0f;
-        this.m = obj;
+    public ka7(Context context, ewb ewbVar) {
+        super(context);
+        this.a = ewbVar;
+        ho hoVar = new ho(true, true, true);
+        this.b = hoVar;
+        r63 r63Var = r63.h;
+        hoVar.n(0.3f, 430L, r63Var);
+        hoVar.x(am.o());
+        hoVar.u(jwb.w0(jwb.A8, ewbVar));
+        hoVar.w(am.M(18.0f));
+        hoVar.q(!jh6.a0);
+        hoVar.setCallback(this);
+        Point point = am.q;
+        hoVar.N = point.x;
+        ho hoVar2 = new ho(true, true, true);
+        this.c = hoVar2;
+        hoVar2.n(0.3f, 430L, r63Var);
+        hoVar2.u(jwb.w0(jwb.B8, ewbVar));
+        hoVar2.w(am.M(14.0f));
+        hoVar2.q(!jh6.a0);
+        hoVar2.setCallback(this);
+        hoVar2.N = point.x;
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.a():void");
-    }
-
-    public final pa7 b(int i) {
-        ArrayList arrayList = this.d;
-        boolean isEmpty = arrayList.isEmpty();
-        HashMap hashMap = this.f;
-        if (!isEmpty && hashMap.isEmpty()) {
-            a();
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            pa7 pa7Var = (pa7) arrayList.get(i2);
-            ha7 ha7Var = (ha7) hashMap.get(pa7Var);
-            if (ha7Var != null && (ha7Var.l & i) == i) {
-                return pa7Var;
-            }
-        }
-        return null;
-    }
-
-    public final pa7 c() {
-        int i;
-        if (this.n) {
-            i = 10;
+    public final void a(CharSequence charSequence, boolean z) {
+        boolean z2;
+        if (z && !jh6.a0) {
+            z2 = true;
         } else {
-            i = 5;
+            z2 = false;
         }
-        return b(i);
+        this.c.t(charSequence, z2, true);
     }
 
-    public final ha7 d(pa7 pa7Var) {
-        if (pa7Var == null) {
-            return null;
-        }
-        ha7 ha7Var = (ha7) this.f.get(pa7Var);
-        if (ha7Var == null) {
-            return (ha7) this.g.f(pa7Var.f1());
-        }
-        return ha7Var;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.A8));
+        hashSet.add(Integer.valueOf(jwb.B8));
     }
 
-    public final float e(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    public final void b(CharSequence charSequence, boolean z) {
+        boolean z2;
+        if (z && !jh6.a0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return this.l / f;
+        this.b.t(charSequence, z2, true);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int M = am.M(29.0f);
+        int M2 = am.M(18.83f);
+        ho hoVar = this.c;
+        int paddingLeft = getPaddingLeft();
+        int M3 = r0 - am.M(32.0f);
+        int measuredWidth = getMeasuredWidth() - getPaddingRight();
+        int M4 = am.M(32.0f) + r0;
+        ho hoVar2 = this.b;
+        hoVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
+        hoVar2.draw(canvas);
+        hoVar.setBounds(getPaddingLeft(), r0 - am.M(32.0f), getMeasuredWidth() - getPaddingRight(), am.M(32.0f) + r0);
+        hoVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(56.0f), 1073741824));
+        setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            ho hoVar = this.b;
+            ewb ewbVar = this.a;
+            if (hoVar != null) {
+                hoVar.u(jwb.w0(jwb.A8, ewbVar));
+            }
+            ho hoVar2 = this.c;
+            if (hoVar2 != null) {
+                hoVar2.u(jwb.w0(jwb.B8, ewbVar));
+            }
+            invalidate();
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

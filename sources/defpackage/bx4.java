@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bx4 implements ValueAnimator.AnimatorUpdateListener {
+import androidx.recyclerview.widget.RecyclerView;
+public final class bx4 extends pf9 {
     public final byte a;
-    public final kn0 b;
+    public final kx4 b;
 
-    public bx4(kn0 kn0Var, byte b) {
+    public bx4(kx4 kx4Var, byte b) {
         this.a = b;
-        this.b = kn0Var;
+        this.b = kx4Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        kn0 kn0Var = this.b;
+        kx4 kx4Var = this.b;
         switch (b) {
             case 0:
-                ((mx4) kn0Var.c).invalidate();
+                kx4Var.invalidate();
                 return;
             default:
-                ((mx4) kn0Var.c).invalidate();
+                t7 t7Var = kx4Var.H;
+                if (kx4Var.n.J1 && t7Var != null && t7Var.getSearchField() != null) {
+                    am.w1(t7Var.getSearchContainer());
+                    return;
+                }
                 return;
         }
     }

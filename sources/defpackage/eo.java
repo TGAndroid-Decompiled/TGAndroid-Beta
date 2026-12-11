@@ -5,7 +5,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 public final class eo {
-    public final xm a;
+    public final wm a;
     public final StaticLayout b;
     public final float c;
     public final int d;
@@ -43,7 +43,7 @@ public final class eo {
         this.g = f4;
         this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
         if (hoVar.getCallback() instanceof View) {
-            this.a = bn.update(hoVar.p, (View) hoVar.getCallback(), this.a, staticLayout);
+            this.a = an.update(hoVar.p, (View) hoVar.getCallback(), this.a, staticLayout);
         }
     }
 
@@ -64,7 +64,7 @@ public final class eo {
                 i = -1;
             }
             this.b.draw(canvas);
-            bn.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, hoVar.b0);
+            an.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, hoVar.b0);
             if (i != -1) {
                 canvas.restoreToCount(i);
             }

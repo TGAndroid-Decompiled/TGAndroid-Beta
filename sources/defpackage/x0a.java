@@ -1,12 +1,23 @@
 package defpackage;
-public interface x0a {
-    int a();
+public abstract class x0a {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    void f();
+    public final boolean a() {
+        if (!this.a && !this.b) {
+            return false;
+        }
+        return true;
+    }
 
-    boolean j();
-
-    int n(long j);
-
-    int o(dq4 dq4Var, bc3 bc3Var, int i);
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+            return;
+        }
+        this.a = true;
+        this.b = true;
+    }
 }

@@ -1,76 +1,83 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
-import java.util.Map;
-public final class g3e extends c4 {
-    public static final Parcelable.Creator<g3e> CREATOR = new n3e((byte) 0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.maps.model.LatLngBounds;
+public final class g3e implements Parcelable.Creator {
+    public final byte a;
 
-    public g3e(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        o5f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            o5f.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
-        }
-        this.b = hashMap;
-        this.c = bArr;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        sb.append(",dataSz=".concat(valueOf.toString()));
-        HashMap hashMap = this.b;
-        int size = hashMap.size();
-        sb.append(", numAssets=" + size);
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
-        }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            String valueOf2 = String.valueOf(hashMap.get(str));
-            sb.append("\n    " + str + ": " + valueOf2);
-        }
-        sb.append("\n  ]");
-        return sb.toString();
+    public g3e(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        o5f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+    public final java.lang.Object createFromParcel(android.os.Parcel r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g3e.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new z2e[i];
+            case 1:
+                return new s3e[i];
+            case 2:
+                return new d4e[i];
+            case 3:
+                return new o4e[i];
+            case 4:
+                return new zha[i];
+            case 5:
+                return new a5e[i];
+            case 6:
+                return new dvb[i];
+            case 7:
+                return new llc[i];
+            case 8:
+                return new m5e[i];
+            case 9:
+                return new knc[i];
+            case 10:
+                return new y5e[i];
+            case 11:
+                return new j6e[i];
+            case 12:
+                return new h7e[i];
+            case 13:
+                return new h60[i];
+            case 14:
+                return new q0e[i];
+            case 15:
+                return new v0e[i];
+            case 16:
+                return new yf0[i];
+            case 17:
+                return new hce[i];
+            case 18:
+                return new le1[i];
+            case 19:
+                return new Status[i];
+            case 20:
+                return new n7e[i];
+            case 21:
+                return new a8e[i];
+            case 22:
+                return new j8e[i];
+            case 23:
+                return new u8e[i];
+            case 24:
+                return new d9e[i];
+            case 25:
+                return new m9e[i];
+            case 26:
+                return new w9e[i];
+            case 27:
+                return new fae[i];
+            case 28:
+                return new pae[i];
+            default:
+                return new LatLngBounds[i];
         }
-        r7f.b(parcel, 4, bundle);
-        r7f.c(parcel, 5, this.c);
-        r7f.s(parcel, r);
     }
 }

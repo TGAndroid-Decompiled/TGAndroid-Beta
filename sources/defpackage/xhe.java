@@ -1,11 +1,17 @@
 package defpackage;
+public final class xhe implements fy7 {
+    public static final xhe a = new Object();
 
-import java.io.Serializable;
-public final class xhe extends cie implements Serializable {
-    public final byte[] b;
+    static {
+        gwb.y(gwb.n(wkd.class, new tjd(1)));
+    }
 
-    public xhe(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class e01 implements epc {
+public final class e01 implements uoc {
     public int a;
     public boolean b;
     public Object c;
@@ -12,37 +12,37 @@ public final class e01 implements epc {
         this.d = photoViewer;
     }
 
-    public final jga a(gia giaVar) {
-        jga jgaVar;
+    public final bga a(yha yhaVar) {
+        bga bgaVar;
         synchronized (this.c) {
             int d = d();
-            jgaVar = new jga(d, giaVar);
+            bgaVar = new bga(d, yhaVar);
             if (this.b) {
-                jgaVar.o();
+                bgaVar.o();
             } else {
-                ((ot) this.d).put(Integer.valueOf(d), jgaVar);
+                ((ot) this.d).put(Integer.valueOf(d), bgaVar);
             }
         }
-        return jgaVar;
+        return bgaVar;
     }
 
     public final void b(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = fpc.g0;
+        Object obj = voc.g0;
         if (i == 2) {
             Drawable[] drawableArr = PhotoViewer.f9;
-            photoViewer.n();
+            photoViewer.m();
             boolean z = true;
             if (photoViewer.d2 == 1) {
-                photoViewer.l();
+                photoViewer.k();
                 photoViewer.c8 = -1L;
             }
-            lk8 lk8Var = photoViewer.g0;
-            if (lk8Var != null && lk8Var.y) {
-                z = lk8Var.H;
+            ck8 ck8Var = photoViewer.g0;
+            if (ck8Var != null && ck8Var.y) {
+                z = ck8Var.H;
             } else {
-                doc docVar = photoViewer.G2;
-                if (docVar == null || !docVar.c0()) {
+                tnc tncVar = photoViewer.G2;
+                if (tncVar == null || !tncVar.c0()) {
                     z = false;
                 }
             }
@@ -57,21 +57,21 @@ public final class e01 implements epc {
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        o28 o28Var = (o28) this.c;
-        if (o28Var != null) {
-            bm.r(o28Var);
-            ((o28) this.c).run();
+        w48 w48Var = (w48) this.c;
+        if (w48Var != null) {
+            am.r(w48Var);
+            ((w48) this.c).run();
         }
         Drawable[] drawableArr = PhotoViewer.f9;
-        photoViewer.n();
+        photoViewer.m();
         int i2 = photoViewer.d2;
         if (i2 == 1 && photoViewer.A2 != null) {
-            Object obj = fpc.g0;
+            Object obj = voc.g0;
             if (i == 2) {
-                photoViewer.l();
+                photoViewer.k();
                 photoViewer.c8 = photoViewer.C8;
                 if (photoViewer.d8 == this.a) {
-                    photoViewer.o();
+                    photoViewer.n();
                     return;
                 }
                 return;
@@ -95,11 +95,11 @@ public final class e01 implements epc {
 
     public final void e(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        doc docVar = photoViewer.G2;
-        if (docVar == null) {
+        tnc tncVar = photoViewer.G2;
+        if (tncVar == null) {
             return;
         }
-        if (docVar.c0()) {
+        if (tncVar.c0()) {
             photoViewer.H2 = false;
             photoViewer.G2.f0();
             photoViewer.f0.invalidate();
@@ -114,7 +114,7 @@ public final class e01 implements epc {
     public final void f(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
         this.a = (int) (photoViewer.p8 * f);
-        if (bna.o() == 2) {
+        if (uma.o() == 2) {
             photoViewer.C1(this.a);
             if (photoViewer.d2 == 1) {
                 long j = this.a;
@@ -124,10 +124,10 @@ public final class e01 implements epc {
                 }
             }
             this.c = null;
-        } else if (((o28) this.c) == null) {
-            o28 o28Var = new o28(this, (byte) 24);
-            this.c = o28Var;
-            bm.g3(o28Var, 100L);
+        } else if (((w48) this.c) == null) {
+            w48 w48Var = new w48(this, (byte) 22);
+            this.c = w48Var;
+            am.g3(w48Var, 100L);
         }
     }
 

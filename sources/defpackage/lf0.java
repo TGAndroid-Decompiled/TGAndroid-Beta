@@ -16,14 +16,14 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 public class lf0 extends View {
-    public dtb E;
+    public ysb E;
     private Path F;
     public ColorMatrixColorFilter G;
     public ImageReceiver a;
     public ImageReceiver b;
     public int c;
     public int d;
-    public qm e;
+    public pm e;
     public ColorFilter f;
     public zc0 h;
     public boolean n;
@@ -82,11 +82,11 @@ public class lf0 extends View {
             measuredWidth = getMeasuredWidth();
             measuredHeight = getMeasuredHeight();
         }
-        float M = this.E.c + bm.M(18.0f);
+        float M = this.E.c + am.M(18.0f);
         float f = (measuredWidth - M) / 2.0f;
         float f2 = measuredHeight / 2.0f;
-        RectF rectF = bm.P;
-        float M2 = bm.M(28.0f) / 2.0f;
+        RectF rectF = am.P;
+        float M2 = am.M(28.0f) / 2.0f;
         rectF.set(f, f2 - M2, M + f, f2 + M2);
         this.F.addRoundRect(rectF, M2, M2, Path.Direction.CW);
         canvas.save();
@@ -100,7 +100,7 @@ public class lf0 extends View {
             this.b.setAlpha(alpha);
             this.b.p1 = null;
         }
-        this.E.c(f + bm.M(9.0f), f2, 1.0f, -1, canvas);
+        this.E.c(f + am.M(9.0f), f2, 1.0f, -1, canvas);
         canvas.restore();
     }
 
@@ -119,14 +119,14 @@ public class lf0 extends View {
         f();
     }
 
-    public qm getAnimatedEmojiDrawable() {
+    public pm getAnimatedEmojiDrawable() {
         return this.e;
     }
 
     public zc0 getAvatarDrawable() {
         zc0 zc0Var = this.h;
         if (zc0Var == null) {
-            zc0 zc0Var2 = new zc0((iwb) null);
+            zc0 zc0Var2 = new zc0((ewb) null);
             this.h = zc0Var2;
             return zc0Var2;
         }
@@ -141,31 +141,31 @@ public class lf0 extends View {
         return this.a.X0;
     }
 
-    public final void i(int i, long j, ws5 ws5Var, ws5 ws5Var2, Object obj, String str, String str2, String str3) {
-        this.a.Z(ws5Var, str, ws5Var2, str2, null, j, str3, obj, i);
+    public final void i(int i, long j, vs5 vs5Var, vs5 vs5Var2, Object obj, String str, String str2, String str3) {
+        this.a.Z(vs5Var, str, vs5Var2, str2, null, j, str3, obj, i);
         f();
     }
 
-    public final void j(ws5 ws5Var, String str, ws5 ws5Var2, String str2, int i, Object obj) {
-        l(ws5Var, str, ws5Var2, str2, null, null, i, obj);
+    public final void j(vs5 vs5Var, String str, vs5 vs5Var2, String str2, int i, Object obj) {
+        l(vs5Var, str, vs5Var2, str2, null, null, i, obj);
     }
 
-    public final void k(ws5 ws5Var, String str, ws5 ws5Var2, String str2, Drawable drawable, Object obj) {
-        this.a.Y(ws5Var, str, ws5Var2, str2, null, null, drawable, 0L, null, obj, 1);
+    public final void k(vs5 vs5Var, String str, vs5 vs5Var2, String str2, Drawable drawable, Object obj) {
+        this.a.Y(vs5Var, str, vs5Var2, str2, null, null, drawable, 0L, null, obj, 1);
         f();
     }
 
-    public final void l(ws5 ws5Var, String str, ws5 ws5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
-        this.a.Z(ws5Var, str, ws5Var2, str2, drawable, i, str3, obj, 0);
+    public final void l(vs5 vs5Var, String str, vs5 vs5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
+        this.a.Z(vs5Var, str, vs5Var2, str2, drawable, i, str3, obj, 0);
         f();
     }
 
-    public final void n(ws5 ws5Var, String str, Drawable drawable, Object obj) {
-        l(ws5Var, str, null, null, drawable, null, 0, obj);
+    public final void n(vs5 vs5Var, String str, Drawable drawable, Object obj) {
+        l(vs5Var, str, null, null, drawable, null, 0, obj);
     }
 
-    public final void o(ws5 ws5Var, String str, String str2, Drawable drawable, Object obj) {
-        l(ws5Var, str, null, null, drawable, str2, 0, obj);
+    public final void o(vs5 vs5Var, String str, String str2, Drawable drawable, Object obj) {
+        l(vs5Var, str, null, null, drawable, str2, 0, obj);
     }
 
     @Override
@@ -178,9 +178,9 @@ public class lf0 extends View {
         if (this.s) {
             this.b.I();
         }
-        qm qmVar = this.e;
-        if (qmVar != null) {
-            qmVar.b(this);
+        pm pmVar = this.e;
+        if (pmVar != null) {
+            pmVar.b(this);
         }
     }
 
@@ -194,9 +194,9 @@ public class lf0 extends View {
         if (this.s) {
             this.b.K();
         }
-        qm qmVar = this.e;
-        if (qmVar != null) {
-            qmVar.o(this);
+        pm pmVar = this.e;
+        if (pmVar != null) {
+            pmVar.o(this);
         }
     }
 
@@ -205,15 +205,15 @@ public class lf0 extends View {
         ImageReceiver imageReceiver;
         int i;
         ColorFilter colorFilter;
-        qm qmVar = this.e;
-        if (qmVar != null) {
-            imageReceiver = qmVar.k;
+        pm pmVar = this.e;
+        if (pmVar != null) {
+            imageReceiver = pmVar.k;
         } else {
             imageReceiver = this.a;
         }
         if (imageReceiver != null) {
-            if (qmVar != null && (colorFilter = this.f) != null) {
-                qmVar.setColorFilter(colorFilter);
+            if (pmVar != null && (colorFilter = this.f) != null) {
+                pmVar.setColorFilter(colorFilter);
             }
             int i2 = this.c;
             if (i2 != -1 && (i = this.d) != -1) {
@@ -246,11 +246,11 @@ public class lf0 extends View {
     }
 
     public final void p(String str, String str2, Drawable drawable) {
-        l(ws5.g(str), str2, null, null, drawable, null, 0, null);
+        l(vs5.g(str), str2, null, null, drawable, null, 0, null);
     }
 
-    public final void q(ws5 ws5Var, String str, Drawable drawable, Object obj) {
-        l(ws5Var, str, null, null, drawable, null, 0, obj);
+    public final void q(vs5 vs5Var, String str, Drawable drawable, Object obj) {
+        l(vs5Var, str, null, null, drawable, null, 0, obj);
     }
 
     public final void r() {
@@ -261,17 +261,17 @@ public class lf0 extends View {
         this.a.o0(i, i2, true);
     }
 
-    public void setAnimatedEmojiDrawable(qm qmVar) {
-        qm qmVar2 = this.e;
-        if (qmVar2 == qmVar) {
+    public void setAnimatedEmojiDrawable(pm pmVar) {
+        pm pmVar2 = this.e;
+        if (pmVar2 == pmVar) {
             return;
         }
-        if (this.n && qmVar2 != null) {
-            qmVar2.o(this);
+        if (this.n && pmVar2 != null) {
+            pmVar2.o(this);
         }
-        this.e = qmVar;
-        if (this.n && qmVar != null) {
-            qmVar.b(this);
+        this.e = pmVar;
+        if (this.n && pmVar != null) {
+            pmVar.b(this);
         }
         invalidate();
     }
@@ -289,7 +289,7 @@ public class lf0 extends View {
             }
             return;
         }
-        bqb.d("You should call setBlurAllowed(...) only when detached!");
+        xpb.d("You should call setBlurAllowed(...) only when detached!");
     }
 
     public void setBlurredText(CharSequence charSequence) {
@@ -297,11 +297,11 @@ public class lf0 extends View {
             this.E = null;
             return;
         }
-        this.E = new dtb(charSequence, 16.5f, bm.o());
+        this.E = new ysb(charSequence, 16.5f, am.o());
         if (this.G == null) {
             ColorMatrix colorMatrix = new ColorMatrix();
             colorMatrix.setSaturation(1.2f);
-            bm.h(colorMatrix, -0.2f);
+            am.h(colorMatrix, -0.2f);
             this.G = new ColorMatrixColorFilter(colorMatrix);
         }
     }
@@ -317,7 +317,7 @@ public class lf0 extends View {
 
     public void setHasBlur(boolean z) {
         if (z && !this.s) {
-            bqb.d("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
+            xpb.d("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
             return;
         }
         this.r = z;

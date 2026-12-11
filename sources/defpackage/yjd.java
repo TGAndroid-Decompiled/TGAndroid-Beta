@@ -1,18 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class yjd {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class yjd extends h55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof xid) {
+            return (xid) queryLocalInterface;
+        }
+        return new xid(iBinder);
+    }
 
-    public yjd(m10 m10Var) {
-        this.e = m10Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

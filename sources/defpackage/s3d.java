@@ -1,59 +1,78 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class s3d extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
+public final class s3d implements View.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public s3d(int i, boolean z) {
-        this.b = z;
-        this.c = i;
+    public s3d(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                t3d t3dVar = (t3d) obj;
+                EditText editText = t3dVar.a;
+                TextView[] textViewArr = t3dVar.O;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    t3dVar.a();
+                    t3dVar.a();
+                    Runnable runnable = t3dVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                qic qicVar = (qic) obj;
+                int i2 = qicVar.b.i.q;
+                if (i2 == 2) {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    yi0.e().b(false);
+                    qicVar.updateAppUpdateViews(i, true);
+                    return;
+                } else if (i2 == 3) {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    yi0 e = yi0.e();
+                    if (e.j) {
+                        HttpGetFileTask httpGetFileTask = e.l;
+                        if (httpGetFileTask != null) {
+                            httpGetFileTask.cancel(false);
+                        }
+                        e.j = false;
+                        ru7.e().k(299, new Object[0]);
+                    }
+                    qicVar.updateAppUpdateViews(i, true);
+                    return;
+                } else {
+                    File g = a.a.g();
+                    if (g != null) {
+                        am.v2(g, "Telegram.apk", "application/vnd.android.package-archive", qicVar.d, null, false);
+                        return;
+                    }
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,41 +1,44 @@
 package defpackage;
+public final class poc {
+    public static final poc d = new poc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class poc extends gy {
-    private final Path h;
-    public final roc n;
-
-    public poc(roc rocVar, Context context) {
-        super(context);
-        this.n = rocVar;
-        this.h = new Path();
+    static {
+        String str = nkc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public poc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        roc rocVar = this.n;
-        if (rocVar.d) {
-            rectF = bm.P;
-            rectF.set(0.0f, -rocVar.N, getMeasuredWidth(), getMeasuredHeight());
-        } else {
-            rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + rocVar.N));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float M = rocVar.N - bm.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
+        if (obj instanceof poc) {
+            poc pocVar = (poc) obj;
+            if (this.a == pocVar.a && this.b == pocVar.b && this.c == pocVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    }
+
+    public poc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

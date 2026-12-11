@@ -1,27 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class i73 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final n73 b;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class i73 extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final l73 d;
 
-    public i73(n73 n73Var, byte b) {
-        this.a = b;
-        this.b = n73Var;
+    public i73(l73 l73Var) {
+        this.d = l73Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n73 n73Var = this.b;
-        switch (b) {
-            case 0:
-                n73Var.getClass();
-                n73Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                n73Var.a.invalidate();
-                return;
-        }
+    public final void getOutline(View view, Outline outline) {
+        l73 l73Var = this.d;
+        float U1 = am.U1(l73Var.e, am.M(8.0f), l73Var.j);
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
+        RectF rectF2 = l73Var.f;
+        float f = l73Var.j;
+        RectF rectF3 = this.c;
+        am.Y1(f, rectF2, rectF, rectF3);
+        Rect rect = this.a;
+        rectF3.round(rect);
+        outline.setRoundRect(rect, U1);
     }
 }

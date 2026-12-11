@@ -1,29 +1,32 @@
 package defpackage;
-public final class uu7 implements Runnable {
-    public final byte a;
-    public final dv7 b;
 
-    public uu7(dv7 dv7Var, byte b) {
-        this.a = b;
-        this.b = dv7Var;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public abstract class uu7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        dv7 dv7Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                dv7Var.c();
-                return;
-            case 1:
-                dv7Var.getClass();
-                dv7Var.i = new uu7(dv7Var, (byte) 2);
-                return;
-            default:
-                dv7Var.o();
-                return;
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
         }
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        }
+        return mediaStyle;
+    }
+
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
+    }
+
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
+    }
+
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

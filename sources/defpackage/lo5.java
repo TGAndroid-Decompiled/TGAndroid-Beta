@@ -1,9 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface lo5 {
-    void a(enb enbVar, RectF rectF);
+import android.os.IBinder;
+import android.os.Parcel;
+public final class lo5 implements no5 {
+    public IBinder a;
 
-    void f(Canvas canvas, RectF rectF);
+    public final boolean a(w73 w73Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeStrongBinder(w73Var);
+            boolean z = false;
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+            if (obtain2.readInt() != 0) {
+                z = true;
+            }
+            return z;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    public final boolean b() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeLong(0L);
+            boolean z = false;
+            this.a.transact(2, obtain, obtain2, 0);
+            obtain2.readException();
+            if (obtain2.readInt() != 0) {
+                z = true;
+            }
+            return z;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 }

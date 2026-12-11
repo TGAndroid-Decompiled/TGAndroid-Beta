@@ -1,10 +1,10 @@
 package defpackage;
 public interface cs6 {
-    public static final egf z = new egf((byte) 21);
+    void c(fn8 fn8Var);
 
-    long a();
+    fn8 j();
 
-    long i();
+    long k();
 
-    boolean next();
+    boolean l();
 }

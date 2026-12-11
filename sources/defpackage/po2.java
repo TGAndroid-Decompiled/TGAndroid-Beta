@@ -34,7 +34,7 @@ public final class po2 extends View {
         this.f = new Path();
         this.h = new float[8];
         this.n = new HashMap();
-        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
+        setPadding(am.M(14.0f), am.M(3.0f), am.M(14.0f), am.M(3.0f));
         paint.setColor(-1);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -48,7 +48,7 @@ public final class po2 extends View {
                     if (i2 < 6) {
                         f = vo2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
                     } else {
-                        f = vo2.f(op9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+                        f = vo2.f(gp9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
                     }
                     this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
                 }
@@ -104,7 +104,7 @@ public final class po2 extends View {
         float f4;
         int i;
         super.onDraw(canvas);
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
         canvas.save();
         to2 to2Var = this.r;
@@ -112,7 +112,7 @@ public final class po2 extends View {
         path.rewind();
         path2 = to2Var.k1;
         float f5 = 10.0f;
-        path2.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+        path2.addRoundRect(rectF, am.M(10.0f), am.M(10.0f), Path.Direction.CW);
         path3 = to2Var.k1;
         canvas.clipPath(path3);
         float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
@@ -129,7 +129,7 @@ public final class po2 extends View {
                     int intValue = num.intValue();
                     Paint paint = this.a;
                     paint.setColor(intValue);
-                    RectF rectF2 = bm.P;
+                    RectF rectF2 = am.P;
                     rectF2.set((i2 * width) + getPaddingLeft(), (i3 * height) + getPaddingTop(), ((i2 + 1) * width) + getPaddingLeft(), ((i3 + 1) * height) + getPaddingTop());
                     canvas.drawRect(rectF2, paint);
                 }
@@ -154,22 +154,22 @@ public final class po2 extends View {
                 Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
                 Paint paint2 = this.c;
                 if (num2 != null) {
-                    if (bm.B(num2.intValue()) > 0.721f) {
+                    if (am.B(num2.intValue()) > 0.721f) {
                         i = -15658735;
                     } else {
                         i = -1;
                     }
                     paint2.setColor(i);
                 }
-                paint2.setStrokeWidth(t63.h.getInterpolation(max) * bm.M(3.0f));
+                paint2.setStrokeWidth(r63.h.getInterpolation(max) * am.M(3.0f));
                 this.f.rewind();
-                RectF rectF3 = bm.P;
+                RectF rectF3 = am.P;
                 float f7 = width;
                 float f8 = height;
                 HashMap hashMap2 = hashMap;
                 rectF3.set((i5 * width) + getPaddingLeft(), (i6 * height) + getPaddingTop(), ((i5 + 1) * f7) + getPaddingLeft(), ((i6 + 1) * f8) + getPaddingTop());
                 if (i5 == 0 && i6 == 0) {
-                    f = bm.M(f6);
+                    f = am.M(f6);
                 } else {
                     f = 0.0f;
                 }
@@ -177,21 +177,21 @@ public final class po2 extends View {
                 fArr[1] = f;
                 fArr[0] = f;
                 if (i5 == 11 && i6 == 0) {
-                    f2 = bm.M(f6);
+                    f2 = am.M(f6);
                 } else {
                     f2 = 0.0f;
                 }
                 fArr[3] = f2;
                 fArr[2] = f2;
                 if (i5 == 11 && i6 == 9) {
-                    f3 = bm.M(f6);
+                    f3 = am.M(f6);
                 } else {
                     f3 = 0.0f;
                 }
                 fArr[5] = f3;
                 fArr[4] = f3;
                 if (i5 == 0 && i6 == 9) {
-                    f4 = bm.M(f6);
+                    f4 = am.M(f6);
                 } else {
                     f4 = 0.0f;
                 }

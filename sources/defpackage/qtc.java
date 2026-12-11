@@ -1,82 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class qtc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final bsc e;
-    public final RectF f;
+import org.telegram.messenger.voip.VoIPService;
+public final class qtc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
 
-    public qtc(Context context, bsc bscVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = bscVar;
-        bscVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, k1f.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, k1f.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    public qtc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        bsc bscVar = this.e;
-        bscVar.d(x, y);
-        Paint paint = bscVar.l;
-        if (this.d) {
-            b = paint;
-        } else {
-            b = bscVar.b();
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$endConnectionServiceCall$124();
+                return;
+            case 1:
+                voIPService.lambda$playStartRecordSound$117();
+                return;
+            case 2:
+                voIPService.lambda$playAllowTalkSound$118();
+                return;
+            case 3:
+                voIPService.lambda$getConnectionAndStartCall$103();
+                return;
+            case 4:
+                voIPService.lambda$callFailed$112();
+                return;
+            case 5:
+                voIPService.lambda$callFailed$113();
+                return;
+            case 6:
+                voIPService.lambda$callEnded$120();
+                return;
+            case 7:
+                voIPService.lambda$callEnded$121();
+                return;
+            case 8:
+                voIPService.lambda$callEnded$122();
+                return;
+            case 9:
+                voIPService.lambda$callEnded$123();
+                return;
+            case 10:
+                voIPService.lambda$onCallUpdated$19();
+                return;
+            case 11:
+                voIPService.lambda$onCallUpdated$20();
+                return;
+            case 12:
+                voIPService.lambda$setMicMute$0();
+                return;
+            case 13:
+                voIPService.lambda$onCallUpdated$21();
+                return;
+            case 14:
+                voIPService.lambda$switchToSpeaker$89();
+                return;
+            case 15:
+                voIPService.lambda$convertToConferenceCall$33();
+                return;
+            case 16:
+                voIPService.updateBroadcastVideoRequests();
+                return;
+            case 17:
+                voIPService.lambda$initiateActualEncryptedCall$81();
+                return;
+            case 18:
+                voIPService.lambda$loadResources$106();
+                return;
+            case 19:
+                voIPService.lambda$setupCaptureDevice$14();
+                return;
+            case 20:
+                voIPService.lambda$startOutgoingCall$8();
+                return;
+            case 21:
+                voIPService.lambda$onStartCommand$2();
+                return;
+            case 22:
+                voIPService.lambda$onStartCommand$3();
+                return;
+            case 23:
+                voIPService.lambda$createFirstGroupInstance$69();
+                return;
+            case 24:
+                voIPService.lambda$declineIncomingCall$101();
+                return;
+            case 25:
+                voIPService.callFailed();
+                return;
+            case 26:
+                voIPService.lambda$startGroupCheckShortpoll$68();
+                return;
+            case 27:
+                voIPService.lambda$onDestroy$96();
+                return;
+            case 28:
+                voIPService.lambda$startConnectingSound$86();
+                return;
+            default:
+                voIPService.lambda$onGroupCallUpdated$16();
+                return;
         }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = bscVar.b();
-        }
-        b2.setAlpha(255);
-        float M = bm.M(16.0f);
-        float M2 = bm.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = bscVar.b();
-        }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = bscVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (bscVar.e) {
-            int alpha2 = ((Paint) bscVar.d.a).getAlpha();
-            ((Paint) bscVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), (Paint) bscVar.d.a);
-            ((Paint) bscVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
     }
 }

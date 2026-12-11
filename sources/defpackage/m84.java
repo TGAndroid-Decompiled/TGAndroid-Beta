@@ -1,34 +1,64 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-public interface m84 {
-    Map c(byte[] bArr);
+import android.os.Bundle;
+public final class m84 extends Exception {
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final sr4 h;
+    public final int n;
+    public final b57 r;
+    public final boolean s;
 
-    l84 e();
+    static {
+        String str = nkc.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        E = "3";
+        F = "4";
+        G = "5";
+    }
 
-    void f(oo6 oo6Var);
+    public m84(int r14, java.lang.Throwable r15, int r16, java.lang.String r17, int r18, defpackage.sr4 r19, int r20, defpackage.b57 r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m84.<init>(int, java.lang.Throwable, int, java.lang.String, int, sr4, int, b57, boolean):void");
+    }
 
-    yu4 g(byte[] bArr);
+    public final m84 a(b57 b57Var) {
+        String message = getMessage();
+        String str = nkc.a;
+        return new m84(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, b57Var, this.b, this.s);
+    }
 
-    byte[] i();
+    public m84(String str, Throwable th, int i, int i2, String str2, int i3, sr4 sr4Var, int i4, b57 b57Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        boolean z2 = false;
+        g5f.f(!z || i2 == 1);
+        g5f.f((th != null || i2 == 3) ? true : z2);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = sr4Var;
+        this.n = i4;
+        this.r = b57Var;
+        this.s = z;
+    }
 
-    void k(byte[] bArr, byte[] bArr2);
-
-    void m(byte[] bArr);
-
-    byte[] o(byte[] bArr, byte[] bArr2);
-
-    void q(byte[] bArr);
-
-    void release();
-
-    k84 s(byte[] bArr, List list, int i, HashMap hashMap);
-
-    int t();
-
-    void u(byte[] bArr, jo8 jo8Var);
-
-    boolean x(String str, byte[] bArr);
+    public m84(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
+    }
 }

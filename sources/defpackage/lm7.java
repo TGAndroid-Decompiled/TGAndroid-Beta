@@ -1,16 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class lm7 extends rga {
-    public final ArrayList a;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lm7 extends c4 {
+    public static final Parcelable.Creator<lm7> CREATOR = new qed((byte) 1);
+    public final PendingIntent a;
 
-    public lm7(java.lang.String r3, java.util.ArrayList r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm7.<init>(java.lang.String, java.util.ArrayList):void");
+    public lm7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    public lm7(ArrayList arrayList, String str, lm7 lm7Var) {
-        super(str, lm7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.s(parcel, r);
     }
 }

@@ -1,8 +1,33 @@
 package defpackage;
-public final class jh0 {
-    public boolean a;
-    public Runnable b;
-    public Runnable c;
-    public Runnable d;
-    public boolean e;
+
+import android.app.Dialog;
+import android.view.View;
+public interface jh0 {
+    void a(boolean z);
+
+    void b(boolean z);
+
+    View d();
+
+    void dismiss();
+
+    int e(int i);
+
+    boolean f();
+
+    void g(int i);
+
+    boolean i();
+
+    m41 j();
+
+    void n(Runnable runnable);
+
+    void p();
+
+    boolean t();
+
+    boolean u(Dialog dialog);
+
+    boolean x();
 }

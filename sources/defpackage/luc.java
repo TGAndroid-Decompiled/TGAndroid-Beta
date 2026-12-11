@@ -1,32 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class luc implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class luc extends AnimatorListenerAdapter {
     public final byte a;
-    public final VoIPService b;
-    public final TLRPC.Updates c;
-    public final long d;
+    public final muc b;
 
-    public luc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
+    public luc(muc mucVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = updates;
-        this.d = j;
+        this.b = mucVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        long j = this.d;
-        TLRPC.Updates updates = this.c;
-        VoIPService voIPService = this.b;
+        muc mucVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$49(updates, j);
+                mucVar.b.setVisibility(8);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$41(updates, j);
+                mucVar.c.setVisibility(8);
                 return;
         }
     }

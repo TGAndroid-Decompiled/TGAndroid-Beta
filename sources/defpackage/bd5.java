@@ -32,7 +32,7 @@ public final class bd5 implements gf5 {
             bundle.putLong("chat_id", -j);
         }
         boolean z2 = true;
-        if (groupCallMessage.fromId == njc.h(xe5Var.j1.a).e()) {
+        if (groupCallMessage.fromId == djc.h(xe5Var.j1.a).e()) {
             bundle.putBoolean("my_profile", true);
         }
         ProfileActivity profileActivity = new ProfileActivity(bundle, null);

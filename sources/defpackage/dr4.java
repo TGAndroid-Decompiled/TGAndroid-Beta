@@ -1,171 +1,94 @@
 package defpackage;
 
-import android.content.ContentUris;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.Signature;
-import android.content.res.Resources;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Trace;
+import android.os.Handler;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-public abstract class dr4 {
-    public static final go6 a = new go6(2);
-    public static final l23 b = new l23((byte) 20);
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class dr4 implements qz3 {
+    public final Context a;
+    public final cr4 b;
+    public final Object c = new Object();
+    public Handler d;
+    public ThreadPoolExecutor e;
+    public ThreadPoolExecutor f;
+    public bte h;
 
-    public static pr4 a(Context context, List list) {
-        pr4 pr4Var;
-        zaf.a("FontProvider.getFontFamilyResult");
-        try {
-            ArrayList arrayList = new ArrayList();
-            int i = 0;
-            while (true) {
-                if (i < list.size()) {
-                    er4 er4Var = (er4) list.get(i);
-                    ProviderInfo b2 = b(context.getPackageManager(), er4Var, context.getResources());
-                    if (b2 == null) {
-                        pr4Var = new pr4();
-                        break;
-                    }
-                    arrayList.add(c(context, er4Var, b2.authority));
-                    i++;
-                } else {
-                    pr4Var = new pr4(arrayList);
-                    break;
-                }
+    public dr4(Context context, cr4 cr4Var) {
+        i5f.a(context, "Context cannot be null");
+        this.a = context.getApplicationContext();
+        this.b = cr4Var;
+    }
+
+    public final void a() {
+        synchronized (this.c) {
+            this.h = null;
+            Handler handler = this.d;
+            if (handler != null) {
+                handler.removeCallbacks(null);
             }
-            return pr4Var;
-        } finally {
-            Trace.endSection();
+            this.d = null;
+            ThreadPoolExecutor threadPoolExecutor = this.f;
+            if (threadPoolExecutor != null) {
+                threadPoolExecutor.shutdown();
+            }
+            this.e = null;
+            this.f = null;
         }
     }
 
-    public static ProviderInfo b(PackageManager packageManager, er4 er4Var, Resources resources) {
-        l23 l23Var = b;
-        go6 go6Var = a;
-        zaf.a("FontProvider.getProvider");
-        try {
-            List list = er4Var.d;
-            String str = er4Var.a;
-            String str2 = er4Var.b;
-            if (list == null) {
-                list = jwe.b(resources, 0);
+    public final void b() {
+        synchronized (this.c) {
+            if (this.h == null) {
+                return;
             }
-            ?? obj = new Object();
-            obj.a = str;
-            obj.b = str2;
-            obj.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) go6Var.a(obj);
-            if (providerInfo == null) {
-                providerInfo = packageManager.resolveContentProvider(str, 0);
-                if (providerInfo != null) {
-                    if (providerInfo.packageName.equals(str2)) {
-                        Signature[] signatureArr = packageManager.getPackageInfo(providerInfo.packageName, 64).signatures;
-                        ArrayList arrayList = new ArrayList();
-                        for (Signature signature : signatureArr) {
-                            arrayList.add(signature.toByteArray());
-                        }
-                        Collections.sort(arrayList, l23Var);
-                        for (int i = 0; i < list.size(); i++) {
-                            ArrayList arrayList2 = new ArrayList((Collection) list.get(i));
-                            Collections.sort(arrayList2, l23Var);
-                            if (arrayList.size() == arrayList2.size()) {
-                                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                    if (!Arrays.equals((byte[]) arrayList.get(i2), (byte[]) arrayList2.get(i2))) {
-                                        break;
-                                    }
-                                }
-                                go6Var.b(obj, providerInfo);
-                            }
-                        }
-                        Trace.endSection();
-                        return null;
-                    }
-                    throw new PackageManager.NameNotFoundException("Found content provider " + str + ", but package was not " + str2);
-                }
-                throw new PackageManager.NameNotFoundException("No package found for authority: " + str);
+            ThreadPoolExecutor threadPoolExecutor = this.e;
+            if (threadPoolExecutor == null) {
+                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new pt2("emojiCompat", (byte) 0));
+                threadPoolExecutor2.allowCoreThreadTimeOut(true);
+                this.f = threadPoolExecutor2;
+                this.e = threadPoolExecutor2;
+                threadPoolExecutor = threadPoolExecutor2;
             }
-            return providerInfo;
-        } finally {
-            Trace.endSection();
+            threadPoolExecutor.execute(new wk4(this, (byte) 9));
         }
     }
 
-    public static qr4[] c(Context context, er4 er4Var, String str) {
-        br4 so4Var;
-        int i;
-        int i2;
-        Uri withAppendedId;
-        int i3;
-        boolean z;
-        zaf.a("FontProvider.query");
+    @Override
+    public final void c(bte bteVar) {
+        synchronized (this.c) {
+            this.h = bteVar;
+        }
+        b();
+    }
+
+    public final or4 d() {
         try {
-            ArrayList arrayList = new ArrayList();
-            Uri build = new Uri.Builder().scheme("content").authority(str).build();
-            Uri build2 = new Uri.Builder().scheme("content").authority(str).appendPath("file").build();
-            if (Build.VERSION.SDK_INT < 24) {
-                so4Var = new wr3(context, build);
-            } else {
-                so4Var = new so4(context, build);
-            }
-            String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-            zaf.a("ContentQueryWrapper.query");
-            try {
-                Cursor x = so4Var.x(build, strArr, new String[]{er4Var.c});
-                Trace.endSection();
-                if (x != null && x.getCount() > 0) {
-                    int columnIndex = x.getColumnIndex("result_code");
-                    ArrayList arrayList2 = new ArrayList();
-                    int columnIndex2 = x.getColumnIndex("_id");
-                    int columnIndex3 = x.getColumnIndex("file_id");
-                    int columnIndex4 = x.getColumnIndex("font_ttc_index");
-                    int columnIndex5 = x.getColumnIndex("font_weight");
-                    int columnIndex6 = x.getColumnIndex("font_italic");
-                    while (x.moveToNext()) {
-                        if (columnIndex != -1) {
-                            i = x.getInt(columnIndex);
-                        } else {
-                            i = 0;
-                        }
-                        if (columnIndex4 != -1) {
-                            i2 = x.getInt(columnIndex4);
-                        } else {
-                            i2 = 0;
-                        }
-                        if (columnIndex3 == -1) {
-                            withAppendedId = ContentUris.withAppendedId(build, x.getLong(columnIndex2));
-                        } else {
-                            withAppendedId = ContentUris.withAppendedId(build2, x.getLong(columnIndex3));
-                        }
-                        Uri uri = withAppendedId;
-                        if (columnIndex5 != -1) {
-                            i3 = x.getInt(columnIndex5);
-                        } else {
-                            i3 = 400;
-                        }
-                        if (columnIndex6 != -1 && x.getInt(columnIndex6) == 1) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        arrayList2.add(new qr4(uri, i2, i3, z, i));
-                    }
-                    arrayList = arrayList2;
+            Context context = this.a;
+            Object[] objArr = {this.b};
+            ArrayList arrayList = new ArrayList(1);
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            arrayList.add(obj);
+            nr4 a = br4.a(context, DesugarCollections.unmodifiableList(arrayList));
+            boolean z = a.c;
+            if (!z) {
+                or4[] or4VarArr = (or4[]) a.b.get(0);
+                if (or4VarArr != null && or4VarArr.length != 0) {
+                    return or4VarArr[0];
                 }
-                if (x != null) {
-                    x.close();
-                }
-                so4Var.close();
-                return (qr4[]) arrayList.toArray(new qr4[0]);
-            } finally {
+                ul4.i("fetchFonts failed (empty result)");
+                return null;
             }
-        } finally {
+            ul4.i(ah4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
+            return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            odc.g("provider not found", e);
+            return null;
         }
     }
 }

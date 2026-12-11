@@ -1,21 +1,27 @@
 package defpackage;
-public abstract class vg9 {
-    public static final wg9 a;
 
-    static {
-        ?? r0 = 0;
-        try {
-            r0 = (wg9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+import android.os.Handler;
+import android.os.Looper;
+public class vg9 extends Handler {
+    public vg9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            default:
+                Looper.getMainLooper();
+                return;
         }
-        if (r0 == 0) {
-            r0 = new Object();
-        }
-        a = r0;
     }
 
-    public static ik2 a(Class cls) {
-        a.getClass();
-        return new ik2(cls);
+    public vg9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

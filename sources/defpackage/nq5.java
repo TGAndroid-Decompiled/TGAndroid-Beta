@@ -1,5 +1,11 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface nq5 extends IInterface {
+import android.os.IBinder;
+public final class nq5 implements oq5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

@@ -1,31 +1,43 @@
 package defpackage;
-public final class ip3 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final glc c;
 
-    public ip3(glc glcVar, String str) {
-        this.c = glcVar;
-        this.b = str;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
+public final class ip3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
+
+    public ip3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(am.O(1.25f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        glc glcVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                glcVar.a(str);
-                return;
-            default:
-                bm.f3(new rz8(glcVar, b79.c(str, bm.M(240.0f), b74.M, 0.75f, null), (byte) 19));
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + am.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - am.M(f2));
+        this.b.lineTo(am.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + am.M(f2));
+        canvas.drawPath(this.b, paint2);
     }
 
-    public ip3(String str, glc glcVar) {
-        this.b = str;
-        this.c = glcVar;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return am.M(this.c + 3.0f + 1.0f);
     }
 }

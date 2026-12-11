@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class fzd {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            jh6.j(k10.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class fzd implements fy7 {
+    public static final fzd a = new Object();
+
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        jh6.g(i3, lu2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

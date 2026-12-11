@@ -1,24 +1,17 @@
 package defpackage;
+public final class dae implements fy7 {
+    public static final dae a = new Object();
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-public final class dae extends c4 {
-    public static final Parcelable.Creator<dae> CREATOR = new n3e((byte) 26);
-    public final int a;
-    public final ParcelFileDescriptor b;
-
-    public dae(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.k(parcel, 3, this.b, i | 1);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

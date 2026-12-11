@@ -1,52 +1,59 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.LinearLayout;
-public final class rb9 extends LinearLayout {
-    public boolean a;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class rb9 implements xkc {
+    public final byte a;
+    public final ec9 b;
+
+    public rb9(ec9 ec9Var, byte b) {
+        this.a = b;
+        this.b = ec9Var;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        nb9 nb9Var = null;
-        if (!this.a) {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof vb9) {
-                    nb9Var = ((vb9) getChildAt(i4)).e;
-                    if (nb9Var.getAdapter().b() == nb9Var.getChildCount()) {
-                        int childCount = nb9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            nb9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(bm.M(1000.0f), 0), i2);
-                            if (nb9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = nb9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += bm.M(16.0f);
-                    }
+    public final void a(Object obj) {
+        float f;
+        byte b = this.a;
+        ec9 ec9Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ec9Var.d;
+                ec9Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof cc9)) {
+                    ((cc9) view).f(((vb9) arrayList.get(S)).c, true);
+                    return;
                 }
-            }
-        } else {
-            i3 = 0;
+                return;
+            default:
+                if (view instanceof cc9) {
+                    cc9 cc9Var = (cc9) view;
+                    bc9 bc9Var = cc9Var.b;
+                    cc9Var.O = false;
+                    float f2 = 1.0f;
+                    bc9Var.setAlpha(1.0f);
+                    if (ec9Var.O0) {
+                        float f3 = cc9Var.J;
+                        if (cc9Var.x) {
+                            f = 0.76f;
+                        } else {
+                            f = 1.0f;
+                        }
+                        bc9Var.setScaleX(f3 * f);
+                        float f4 = cc9Var.J;
+                        if (cc9Var.x) {
+                            f2 = 0.76f;
+                        }
+                        bc9Var.setScaleY(f4 * f2);
+                        return;
+                    }
+                    cc9Var.c();
+                    return;
+                }
+                return;
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < bm.M(240.0f)) {
-            size = bm.M(240.0f);
-        }
-        if (size > bm.M(280.0f)) {
-            size = bm.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (nb9Var != null) {
-            for (int i6 = 0; i6 < nb9Var.getChildCount(); i6++) {
-                nb9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
     }
 }

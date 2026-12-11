@@ -1,3 +1,4 @@
 package defpackage;
-public interface aw4 extends uv4 {
+public interface aw4 {
+    e41 a(m41 m41Var);
 }

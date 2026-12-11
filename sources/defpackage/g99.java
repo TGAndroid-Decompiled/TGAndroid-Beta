@@ -1,106 +1,375 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.animation.Interpolator;
+import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class g99 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+public final class g99 extends Drawable implements Animator.AnimatorListener {
+    public static final RectF c0 = new RectF();
+    public static final Rect d0 = new Rect();
+    public static final int[] e0 = new int[2];
+    public static final on f0 = new on("openFactor", (byte) 12);
+    public static final on g0 = new on("openFactor", (byte) 13);
+    public final td2 E;
+    public final ca7 F;
+    public float G;
+    public Bitmap J;
+    public BitmapShader K;
+    public Paint M;
+    public im0 Q;
+    public boolean T;
+    public boolean U;
+    public int V;
+    public int W;
+    public l31 X;
+    public float Y;
+    public float Z;
+    public final h99 a;
+    public final iz8 b;
+    public final LinearGradient f;
+    public final d99[] x;
+    public final Drawable y;
+    public final Paint c = new Paint(1);
+    public final Matrix d = new Matrix();
+    private final Path e = new Path();
+    public final RectF h = new RectF();
+    public final RectF n = new RectF();
+    public final RectF r = new RectF();
+    public final RectF s = new RectF();
+    public final RectF w = new RectF();
+    public float H = 0.0f;
+    public float I = 0.0f;
+    public final Matrix L = new Matrix();
+    public boolean N = false;
+    public boolean O = false;
+    public boolean P = false;
+    public boolean R = true;
+    public int S = -1;
+    public final ObjectAnimator a0 = ObjectAnimator.ofFloat(this, f0, 1.0f).setDuration(560L);
+    public final ObjectAnimator b0 = ObjectAnimator.ofFloat(this, g0, 1.0f).setDuration(240L);
 
-    public g99(fib fibVar, TLRPC.Chat chat, ml7 ml7Var, long j) {
-        this.a = (byte) 14;
-        this.d = fibVar;
-        this.e = chat;
-        this.b = ml7Var;
-        this.c = j;
+    public g99(h99 h99Var, td2 td2Var, ArrayList arrayList, iz8 iz8Var) {
+        this.b = iz8Var;
+        this.a = h99Var;
+        this.E = td2Var;
+        this.F = td2Var.getMessageObject();
+        this.x = new d99[Math.min(5, arrayList.size())];
+        int i = 0;
+        while (true) {
+            d99[] d99VarArr = this.x;
+            if (i < d99VarArr.length) {
+                d99VarArr[i] = new d99(this, ((Long) arrayList.get(i)).longValue());
+                i++;
+            } else {
+                this.c.setStyle(Paint.Style.FILL);
+                Drawable mutate = h99Var.getContext().getDrawable(2131232699).mutate();
+                this.y = mutate;
+                td2Var.setHideSideButtonByQuickShare(true);
+                h99Var.performHapticFeedback(3, 1);
+                int w0 = jwb.w0(jwb.G8, this.E.getResourcesProvider());
+                mutate.setColorFilter(new PorterDuffColorFilter(jwb.x0(null, jwb.Ke, false), PorterDuff.Mode.MULTIPLY));
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(100.0f), new int[]{w0, 16777215 & w0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.f = linearGradient;
+                this.c.setShader(linearGradient);
+                ObjectAnimator objectAnimator = this.a0;
+                LinearInterpolator linearInterpolator = f99.b;
+                objectAnimator.setInterpolator(linearInterpolator);
+                this.a0.addListener(this);
+                this.b0.setInterpolator(linearInterpolator);
+                this.b0.addListener(this);
+                am.m2(new vn7(this, (byte) 25), 15.0f);
+                return;
+            }
+        }
     }
 
-    private final void a() {
-        f7c f7cVar = (f7c) this.d;
-        TLObject tLObject = (TLObject) this.b;
-        p8c p8cVar = (p8c) this.e;
-        f7cVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        Object obj = null;
-        Object obj2 = null;
-        int i = 0;
-        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
-            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
-            wn6 wn6Var = new wn6();
-            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
-                wn6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
-            }
-            f7cVar.getMessagesController().k4(tL_messages_forumTopics.users, false);
-            f7cVar.getMessagesController().d4(tL_messages_forumTopics.chats, false);
-            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
-            long j = this.c;
-            f7cVar.u(j, arrayList2, wn6Var, false, 2, -1);
-            f7cVar.getMessagesStorage().E1(f7cVar.getConnectionsManager().getCurrentTime(), -j, (List) f7cVar.a.f(j), true);
-            f7cVar.getMessagesStorage().l1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
-            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
-            int size = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size) {
-                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
-                i3++;
-                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
-                TLRPC.TL_forumTopic f = f7cVar.f(j, tL_forumTopic2.id);
-                if (f != null) {
-                    tL_forumTopic2 = f;
+    public static float b(float f, float f2, float f3, float f4) {
+        return (float) Math.toDegrees((float) Math.atan2(f4 - f2, f3 - f));
+    }
+
+    public static PointF g(float f, float f2, float f3, float f4, float f5, float f6, boolean z) {
+        float f7 = f4 - f;
+        float f8 = f5 - f2;
+        float sqrt = (float) Math.sqrt(Math.pow(f8, 2.0d) + Math.pow(f7, 2.0d));
+        if (sqrt <= f3 + f6 && sqrt >= Math.abs(f3 - f6)) {
+            float f9 = f3 * f3;
+            float f10 = ((sqrt * sqrt) + (f9 - (f6 * f6))) / (2.0f * sqrt);
+            float sqrt2 = (float) Math.sqrt(f9 - (f10 * f10));
+            float d = xz6.d(f10, f7, sqrt, f);
+            float d2 = xz6.d(f10, f8, sqrt, f2);
+            float f11 = (f8 * sqrt2) / sqrt;
+            float f12 = d + f11;
+            float f13 = (sqrt2 * f7) / sqrt;
+            float f14 = d2 - f13;
+            float f15 = d - f11;
+            float f16 = d2 + f13;
+            if (f12 != f15 && f12 < f15) {
+                if (z) {
+                    return new PointF(f12, f14);
                 }
-                arrayList.add(tL_forumTopic2);
+                return new PointF(f15, f16);
+            } else if (f14 > f16) {
+                return new PointF(f12, f14);
+            } else {
+                return new PointF(f15, f16);
             }
-            int i4 = tL_messages_forumTopics.count;
-            if (!tL_messages_forumTopics.topics.isEmpty()) {
-                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) k10.g(1, tL_messages_forumTopics.topics);
-                TLRPC.Message message = (TLRPC.Message) wn6Var.f(tL_forumTopic3.top_message);
-                ?? obj3 = new Object();
-                if (tL_messages_forumTopics.order_by_create_date) {
-                    i = tL_forumTopic3.date;
-                } else if (message != null) {
-                    i = message.date;
-                }
-                obj3.a = i;
-                obj3.b = tL_forumTopic3.top_message;
-                obj3.c = tL_forumTopic3.id;
-                obj2 = obj3;
-            }
-            i = i4;
-            obj = obj2;
         }
-        p8cVar.a(arrayList, obj, Integer.valueOf(i));
+        return null;
+    }
+
+    public static float h(float f, float f2, float f3) {
+        return ah4.A(f2, f, f3, f);
+    }
+
+    public static e99 j(Interpolator interpolator, int i, int i2, int i3, boolean z) {
+        float f = i3;
+        return new e99(z, i / f, i2 / f, interpolator);
+    }
+
+    public static float k(float f) {
+        if (f <= 0.0f) {
+            return f + 180.0f;
+        }
+        return f - 180.0f;
+    }
+
+    public final void a(Path path, RectF rectF, float f, float f2, boolean z, boolean z2) {
+        float f3 = f2 - f;
+        if (z) {
+            if (f3 > 0.0f) {
+                f3 -= 360.0f;
+            }
+        } else if (f3 < 0.0f) {
+            f3 += 360.0f;
+        }
+        if (Math.abs(f3) > 270.0f && z2) {
+            this.R = false;
+        }
+        path.arcTo(rectF, f, f3);
+    }
+
+    public final void c() {
+        double sqrt;
+        boolean z;
+        float f;
+        float interpolation = 1.0f - f99.p.getInterpolation(this.H);
+        RectF rectF = this.n;
+        RectF rectF2 = this.h;
+        rectF.set(rectF2);
+        rectF.offset(0.0f, -((f99.h.getInterpolation(this.H) - f99.i.getInterpolation(this.H)) * am.M(13.0f)));
+        float h = h(rectF.height(), (am.M(2.0f) * interpolation) + am.M(d6f.a), f99.l.getInterpolation(this.H)) / 2.0f;
+        e99 e99Var = f99.m;
+        float h2 = h(rectF.width(), (am.M(10.0f) * interpolation) + i(), e99Var.getInterpolation(this.H));
+        float f2 = h * 2.0f;
+        float max = Math.max(h2, f2);
+        float interpolation2 = (e99Var.getInterpolation(this.H) * Math.min(am.M(-12.0f) + this.G, (max - Math.max(rectF.width(), f2)) / 2.0f)) + rectF2.centerX() + h;
+        float interpolation3 = ((rectF2.bottom - h) - 1.0f) - (f99.n.getInterpolation(this.H) * ((am.M(6.0f) * interpolation) + am.M(38.0f)));
+        RectF rectF3 = this.r;
+        rectF3.left = interpolation2 - max;
+        rectF3.top = interpolation3 - h;
+        rectF3.right = interpolation2;
+        rectF3.bottom = interpolation3 + h;
+        if (this.R && !this.N) {
+            float h3 = h(am.M(5.0f), am.M(3.0f), f99.o.getInterpolation(this.H));
+            float f3 = rectF3.bottom + h3;
+            double width = (rectF.width() / 2.0f) + h3;
+            double abs = Math.abs(f3 - rectF.centerY());
+            if (width <= abs) {
+                sqrt = 0.0d;
+            } else {
+                sqrt = Math.sqrt((width * width) - (abs * abs));
+            }
+            float f4 = (float) sqrt;
+            float centerX = rectF.centerX() - f4;
+            boolean z2 = true;
+            if (centerX < (rectF3.height() / 2.0f) + rectF3.left) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                PointF g = g(rectF.centerX(), rectF.centerY(), (rectF.height() / 2.0f) + h3, (rectF3.height() / 2.0f) + rectF3.left, rectF3.centerY(), (rectF3.height() / 2.0f) + h3, true);
+                if (g != null) {
+                    centerX = g.x;
+                    f3 = g.y;
+                } else {
+                    this.R = false;
+                }
+            }
+            RectF rectF4 = this.s;
+            rectF4.set(centerX - h3, f3 - h3, centerX + h3, f3 + h3);
+            float f5 = rectF3.bottom + h3;
+            float centerX2 = rectF.centerX() + f4;
+            if (centerX2 <= rectF3.right - (rectF3.height() / 2.0f)) {
+                z2 = false;
+            }
+            if (z2) {
+                PointF g2 = g(rectF.centerX(), rectF.centerY(), (rectF.height() / 2.0f) + h3, rectF3.right - (rectF3.height() / 2.0f), rectF3.centerY(), (rectF3.height() / 2.0f) + h3, false);
+                if (g2 != null) {
+                    centerX2 = g2.x;
+                    f5 = g2.y;
+                } else {
+                    this.R = false;
+                }
+            }
+            RectF rectF5 = this.w;
+            rectF5.set(centerX2 - h3, f5 - h3, centerX2 + h3, f5 + h3);
+            float abs2 = Math.abs(rectF4.centerX() - rectF5.centerX());
+            float abs3 = Math.abs(rectF4.centerY() - rectF5.centerY());
+            if (Math.sqrt((abs3 * abs3) + (abs2 * abs2)) <= (rectF5.width() + rectF4.width()) / 2.0f && this.R) {
+                this.R = false;
+            }
+            if (this.R) {
+                Path path = this.e;
+                path.reset();
+                float b = b(rectF.centerX(), rectF.centerY(), rectF5.centerX(), rectF5.centerY());
+                float b2 = b(rectF.centerX(), rectF.centerY(), rectF4.centerX(), rectF4.centerY());
+                a(path, rectF, b, b2, false, false);
+                float f6 = -90.0f;
+                if (z) {
+                    f = b(rectF4.centerX(), rectF4.centerY(), (rectF3.height() / 2.0f) + rectF3.left, rectF3.centerY());
+                } else {
+                    f = -90.0f;
+                }
+                float k = k(b2);
+                float f7 = f;
+                a(path, rectF4, k, f7, true, true);
+                if (!z) {
+                    path.lineTo((rectF3.height() / 2.0f) + rectF3.left, rectF3.bottom);
+                }
+                float f8 = rectF3.left;
+                float f9 = rectF3.bottom;
+                RectF rectF6 = c0;
+                rectF6.set(f8, rectF3.top, rectF3.height() + f8, f9);
+                a(path, rectF6, k(f7), -90.0f, false, false);
+                path.lineTo(rectF3.right - (rectF3.height() / 2.0f), rectF3.top);
+                if (z2) {
+                    f6 = b(rectF5.centerX(), rectF5.centerY(), rectF3.right - (rectF3.height() / 2.0f), rectF3.centerY());
+                }
+                rectF6.set(rectF3.right - rectF3.height(), rectF3.top, rectF3.right, rectF3.bottom);
+                a(path, rectF6, -90.0f, k(f6), false, false);
+                if (!z2) {
+                    path.lineTo(rectF5.centerX(), rectF3.bottom);
+                }
+                a(path, rectF5, f6, k(b), true, true);
+                path.close();
+            }
+        }
+    }
+
+    public final void d() {
+        this.b0.start();
+        this.P = true;
+        if (this.N && !this.U) {
+            im0 im0Var = new im0(new e68(this, (byte) 25));
+            this.Q = im0Var;
+            RectF rectF = this.r;
+            im0Var.b((int) rectF.width(), (int) (rectF.height() + am.M(30.0f)), 4.0f, am.M(10.0f));
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.run():void");
+    public final void draw(Canvas canvas) {
+        f(canvas, false, 255);
     }
 
-    public g99(Object obj, long j, TLObject tLObject, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = tLObject;
-        this.e = obj2;
+    public final void e() {
+        d99[] d99VarArr;
+        this.E.setHideSideButtonByQuickShare(false);
+        if (!this.U) {
+            this.U = true;
+            Bitmap bitmap = this.J;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+            im0 im0Var = this.Q;
+            if (im0Var != null) {
+                im0Var.a();
+            }
+            for (d99 d99Var : this.x) {
+                im0 im0Var2 = d99Var.f;
+                if (im0Var2 != null) {
+                    im0Var2.a();
+                }
+                im0 im0Var3 = d99Var.e;
+                if (im0Var3 != null) {
+                    im0Var3.a();
+                }
+            }
+        }
     }
 
-    public g99(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = j;
-        this.e = obj3;
+    public final void f(android.graphics.Canvas r32, boolean r33, int r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.f(android.graphics.Canvas, boolean, int):void");
     }
 
-    public g99(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.e = obj3;
-        this.c = j;
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    public final int i() {
+        return am.M((53 * this.x.length) + 7);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        ObjectAnimator objectAnimator = this.a0;
+        iz8 iz8Var = this.b;
+        if (animator == objectAnimator) {
+            this.E.setHideSideButtonByQuickShare(false);
+            this.N = true;
+            invalidateSelf();
+            if (this.O) {
+                iz8Var.run();
+            }
+        } else if (animator == this.b0) {
+            this.O = true;
+            invalidateSelf();
+            l31 l31Var = this.X;
+            if (l31Var != null) {
+                l31Var.a.setVisibility(0);
+            }
+            if (this.N) {
+                iz8Var.run();
+            }
+        }
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,34 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class et8 implements Runnable {
-    public final byte a;
-    public final lt8 b;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class et8 extends e9a {
+    public final yf7 f2;
+    public final u8a[] g2;
+    public final PremiumPreviewFragment h2;
 
-    public et8(lt8 lt8Var, byte b) {
-        this.a = b;
-        this.b = lt8Var;
+    public et8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, ewb ewbVar, int i2, yf7 yf7Var, u8a[] u8aVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, ewbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = yf7Var;
+        this.g2 = u8aVarArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        lt8 lt8Var = this.b;
-        switch (b) {
-            case 0:
-                Context context = lt8Var.getContext();
-                v11.u(context, "https://" + xi7.s1(lt8Var.P1).P2 + "/nft/" + lt8Var.u2.slug);
-                return;
-            case 1:
-                try {
-                    lt8Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                lt8Var.f2.c(lt8Var.B2);
-                return;
-            default:
-                lt8Var.F2[0].setVisibility(8);
-                return;
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        u8a u8aVar = this.g2[0];
+        if (u8aVar != null) {
+            this.h2.v0 = null;
+            u8aVar.dismiss();
         }
     }
 }

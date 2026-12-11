@@ -17,16 +17,16 @@ public abstract class z45 extends FrameLayout {
         this.c = new Rect();
         this.d = new Rect();
         this.e = new Paint(1);
-        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        setPadding(am.M(8.0f), am.M(8.0f), am.M(8.0f), am.M(8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, k1f.c(-1.0f, -1));
+        addView(linearLayout, b1f.c(-1.0f, -1));
     }
 
     public void setLensVisibility(float f) {
         this.b = f;
-        int M = bm.M(f * 7.0f);
+        int M = am.M(f * 7.0f);
         Rect rect = this.c;
         Rect rect2 = this.d;
         rect2.set(rect);

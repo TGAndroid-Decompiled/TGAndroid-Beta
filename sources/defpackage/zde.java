@@ -1,17 +1,28 @@
 package defpackage;
-public final class zde implements sy7 {
-    public static final zde a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)));
+import java.lang.ref.WeakReference;
+public final class zde extends WeakReference {
+    public final int a;
+
+    public zde(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == zde.class) {
+            if (this == obj) {
+                return true;
+            }
+            zde zdeVar = (zde) obj;
+            if (this.a == zdeVar.a && get() == zdeVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

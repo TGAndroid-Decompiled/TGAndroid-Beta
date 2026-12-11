@@ -1,75 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
 public final class jf8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public Switch d;
-    public boolean e;
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        Switch r0 = this.d;
-        if (r0 != null) {
-            r0.invalidate();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.e) {
-            if (kh6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(70.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = bm.M(13.0f) + this.a.getMeasuredHeight();
-        TextView textView = this.b;
-        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
-    }
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
     @Override
     public final void onMeasure(int i, int i2) {
-        TextView textView = this.a;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        TextView textView2 = this.b;
-        measureChildWithMargins(textView2, i, 0, i2, 0);
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        Switch r7 = this.d;
-        if (r7 != null) {
-            measureChildWithMargins(r7, i, 0, i2, 0);
-        }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), j07.e(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), bm.M(64.0f)) + (this.e ? 1 : 0));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, 1073741824), zr8.B(2.0f, this.d, 1073741824));
     }
 
-    public void setChecked(boolean z) {
-        Switch r1 = this.d;
-        if (r1 != null) {
-            r1.c(z, true);
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(2131232540);
+            imageView.setImageResource(2131232541);
+            textView.setText(jh6.M0(2131752568, null));
+            imageView2.setLayoutParams(b1f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(b1f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
         }
+        imageView2.setImageResource(2131232542);
+        imageView.setImageResource(2131232543);
+        textView.setText(jh6.M0(2131750431, null));
+        imageView2.setLayoutParams(b1f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(b1f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.ui.ActionBar.e;
-public final class o71 implements vd, b36, ysa, we9, ab4 {
+public final class o71 implements ud, z26, rsa, ne9, za4 {
     public final byte a;
     public final i81 b;
 
@@ -17,13 +17,13 @@ public final class o71 implements vd, b36, ysa, we9, ab4 {
     }
 
     @Override
-    public final void D(float f, int i) {
+    public final void I(float f, int i) {
         byte b = this.a;
     }
 
     @Override
     public final void a(int i) {
-        bm.Y3(this.b.b);
+        am.Y3(this.b.b);
     }
 
     @Override
@@ -43,25 +43,25 @@ public final class o71 implements vd, b36, ysa, we9, ab4 {
                 int i3 = e81Var.f;
                 if (i3 < 0) {
                     i81Var.M = !i81Var.M;
-                    i81Var.A0(true);
-                    i81Var.y0();
+                    i81Var.B0(true);
+                    i81Var.z0();
                     return;
                 }
                 boolean[] zArr = i81Var.d;
                 if (i3 < 0) {
-                    i81Var.w0(view);
+                    i81Var.x0(view);
                     return;
                 }
                 if (zArr[i3]) {
                     int i4 = 0;
                     for (int i5 = 0; i5 < 10; i5++) {
-                        if (zArr[i5] && i81Var.v0(i5) > 0) {
+                        if (zArr[i5] && i81Var.w0(i5) > 0) {
                             i4++;
                         }
                     }
                     if (i4 <= 1) {
                         gy0.APP_ERROR.a();
-                        bm.D3(-3.0f, view, null);
+                        am.D3(-3.0f, view, null);
                         return;
                     }
                 }
@@ -79,76 +79,81 @@ public final class o71 implements vd, b36, ysa, we9, ab4 {
                             i81Var.b.getClass();
                             int S = RecyclerView.S(childAt);
                             if (S >= 0 && S < arrayList.size() && ((e81) arrayList.get(S)).f < 0) {
-                                ((ri2) childAt).c(i81Var.o0(), true);
+                                ((ri2) childAt).c(i81Var.p0(), true);
                                 break;
                             }
                         }
                         i2++;
                     }
                 }
-                i81Var.y0();
+                i81Var.z0();
             } else if (e81Var.c >= 0) {
-                e36 e36Var = new e36(i81Var, view.getContext());
-                o8 N = dk.N(i81Var, e36Var, view, f, f2);
+                c36 c36Var = new c36(i81Var, view.getContext());
+                o8 N = ck.N(i81Var, c36Var, view, f, f2);
                 int i7 = ((e81) arrayList.get(i)).c;
-                e36Var.d0 = i7;
-                FrameLayout frameLayout = e36Var.i0;
-                c8 c8Var = e36Var.W;
-                ic6 ic6Var = e36Var.U;
-                d36 d36Var = e36Var.c0;
-                c8 c8Var2 = e36Var.a0;
+                c36Var.d0 = i7;
+                FrameLayout frameLayout = c36Var.i0;
+                c8 c8Var = c36Var.W;
+                hc6 hc6Var = c36Var.U;
+                b36 b36Var = c36Var.c0;
+                c8 c8Var2 = c36Var.a0;
                 if (i7 == 3) {
                     c8Var2.setVisibility(0);
                     c8Var.setVisibility(8);
                     frameLayout.setVisibility(8);
-                    d36Var.setVisibility(8);
-                    ic6Var.setVisibility(8);
+                    b36Var.setVisibility(8);
+                    hc6Var.setVisibility(8);
                 } else {
                     c8Var2.setVisibility(8);
                     c8Var.setVisibility(0);
                     frameLayout.setVisibility(0);
-                    d36Var.setVisibility(0);
-                    ic6Var.setVisibility(0);
+                    b36Var.setVisibility(0);
+                    hc6Var.setVisibility(0);
                 }
-                ArrayList d = e36Var.e0.d(i7);
-                e36Var.g0 = d;
+                ArrayList d = c36Var.e0.d(i7);
+                c36Var.g0 = d;
                 boolean isEmpty = d.isEmpty();
-                e eVar = e36Var.h0;
+                e eVar = c36Var.h0;
                 if (isEmpty) {
-                    qua quaVar = d36Var.a;
-                    rd0 rd0Var2 = d36Var.b;
-                    quaVar.l(kh6.M0(2131754468, null), false);
-                    d36Var.a.setRightPadding(bm.M(8.0f));
+                    kua kuaVar = b36Var.a;
+                    rd0 rd0Var2 = b36Var.b;
+                    kuaVar.l(jh6.M0(2131754468, null), false);
+                    b36Var.a.setRightPadding(am.M(8.0f));
                     rd0Var2.b(0, eVar.getCurrentAccount(), null);
                     rd0Var2.b(1, eVar.getCurrentAccount(), null);
                     rd0Var2.b(2, eVar.getCurrentAccount(), null);
                     rd0Var2.a(false);
                 } else {
-                    int min = Math.min(3, e36Var.g0.size());
-                    d36Var.a.setRightPadding(bm.M((Math.max(0, min - 1) * 12) + 64));
-                    d36Var.a.l(kh6.G(e36Var.g0.size(), "ExceptionShort", Integer.valueOf(e36Var.g0.size())), false);
+                    int min = Math.min(3, c36Var.g0.size());
+                    b36Var.a.setRightPadding(am.M((Math.max(0, min - 1) * 12) + 64));
+                    b36Var.a.l(jh6.G(c36Var.g0.size(), "ExceptionShort", Integer.valueOf(c36Var.g0.size())), false);
                     int i8 = 0;
                     while (true) {
-                        rd0Var = d36Var.b;
+                        rd0Var = b36Var.b;
                         if (i8 >= min) {
                             break;
                         }
-                        rd0Var.b(i8, eVar.getCurrentAccount(), eVar.getMessagesController().b2(((d71) e36Var.g0.get(i8)).a));
+                        rd0Var.b(i8, eVar.getCurrentAccount(), eVar.getMessagesController().b2(((d71) c36Var.g0.get(i8)).a));
                         i8++;
                     }
                     rd0Var.a(false);
                 }
-                e36Var.V.setVisibility(8);
-                ic6Var.setVisibility(8);
-                e36Var.g();
-                e36Var.setParentWindow(N);
-                e36Var.setCallback(new o71(i81Var, (byte) 1));
+                c36Var.V.setVisibility(8);
+                hc6Var.setVisibility(8);
+                c36Var.g();
+                c36Var.setParentWindow(N);
+                c36Var.setCallback(new o71(i81Var, (byte) 1));
             }
         }
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void p(ce ceVar, int i) {
         i81 i81Var = this.b;
         m81 m81Var = i81Var.e0;
         LongSparseArray longSparseArray = m81Var.c;
@@ -171,7 +176,7 @@ public final class o71 implements vd, b36, ysa, we9, ab4 {
             }
         }
         if (c81Var.c > 0) {
-            i81Var.f0(c81Var, null, null);
+            i81Var.g0(c81Var, null, null);
         }
         i81Var.e0.d();
         u71 u71Var = i81Var.N;
@@ -179,25 +184,20 @@ public final class o71 implements vd, b36, ysa, we9, ab4 {
             u71Var.d();
             i81Var.N.f(false);
         }
-        i81Var.A0(true);
-        i81Var.y0();
+        i81Var.B0(true);
+        i81Var.z0();
     }
 
     @Override
-    public final boolean p0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
         byte b = this.a;
         i81 i81Var = this.b;
         switch (b) {
             case 4:
-                i81Var.s0(f);
+                i81Var.t0(f);
                 return;
             default:
-                i81Var.z0();
+                i81Var.A0();
                 i81Var.fragmentView.invalidate();
                 return;
         }
@@ -210,6 +210,6 @@ public final class o71 implements vd, b36, ysa, we9, ab4 {
     }
 
     @Override
-    public final void Q(View view, float f, float f2) {
+    public final void O(View view, float f, float f2) {
     }
 }

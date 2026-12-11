@@ -1,37 +1,42 @@
 package defpackage;
-public final class z0a {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public z0a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import java.util.ArrayList;
+public final class z0a implements Runnable {
+    public final byte a;
+    public final b1a b;
+
+    public z0a(b1a b1aVar, byte b) {
+        this.a = b;
+        this.b = b1aVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        b1a b1aVar = this.b;
+        switch (b) {
+            case 0:
+                b1aVar.o = false;
+                b1aVar.l = false;
+                return;
+            case 1:
+                b1aVar.o = false;
+                return;
+            case 2:
+                b1aVar.k();
+                return;
+            case 3:
+                b1aVar.g(false);
+                return;
+            default:
+                if (!b1aVar.o) {
+                    b1aVar.o = true;
+                    ArrayList arrayList = new ArrayList(b1aVar.j);
+                    zk7 a0 = zk7.a0(b1aVar.a);
+                    a0.a.b(new ep9(b1aVar, a0, arrayList, (byte) 9));
+                    return;
+                }
+                return;
         }
-        if (obj == null || z0a.class != obj.getClass()) {
-            return false;
-        }
-        z0a z0aVar = (z0a) obj;
-        if (this.a == z0aVar.a && this.c == z0aVar.c && this.b == z0aVar.b) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

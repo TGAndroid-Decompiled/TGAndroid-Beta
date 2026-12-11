@@ -1,6 +1,8 @@
 package defpackage;
-public interface zt3 {
-    public static final mc3 t = new mc3((byte) 26);
 
-    void release();
+import android.view.View;
+public abstract class zt3 {
+    public static void a(View view, float f, float f2) {
+        view.drawableHotspotChanged(f, f2);
+    }
 }

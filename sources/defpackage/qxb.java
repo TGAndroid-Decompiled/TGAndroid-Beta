@@ -1,83 +1,34 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class qxb {
-    public final String a;
-    public final String b;
+import org.telegram.tgnet.tl.TL_stories;
+public final class qxb implements xkc {
+    public final byte a;
+    public final zyb b;
 
-    public qxb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public qxb(zyb zybVar, byte b) {
+        this.a = b;
+        this.b = zybVar;
     }
 
-    public static boolean a(qxb qxbVar, qxb qxbVar2) {
-        if (qxbVar == qxbVar2) {
-            return true;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        zyb zybVar = this.b;
+        switch (b) {
+            case 0:
+                zybVar.p1 = ((Float) obj).floatValue();
+                zybVar.z0.invalidate();
+                zybVar.Y0();
+                return;
+            case 1:
+                zybVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                zybVar.W1 = true;
+                zybVar.n1(true);
+                zybVar.V1 = false;
+                return;
+            default:
+                zybVar.Z0((fi1) obj);
+                return;
         }
-        if (qxbVar != null && qxbVar2 != null) {
-            return qxbVar.equals(qxbVar2);
-        }
-        return false;
-    }
-
-    public static qxb c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new qxb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
-        }
-        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
-            return null;
-        }
-        return new qxb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
-    }
-
-    public static qxb d(String str) {
-        return new qxb(str, null);
-    }
-
-    public final boolean b() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        String replace;
-        if (obj instanceof qxb) {
-            qxb qxbVar = (qxb) obj;
-            String str = null;
-            String str2 = this.a;
-            if (str2 == null) {
-                replace = null;
-            } else {
-                replace = str2.replace("️", "");
-            }
-            String str3 = qxbVar.a;
-            if (str3 != null) {
-                str = str3.replace("️", "");
-            }
-            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, qxbVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.replace("️", "").hashCode();
-        } else {
-            i = 0;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i ^ i2;
     }
 }

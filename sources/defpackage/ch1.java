@@ -1,150 +1,189 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class ch1 implements mm1 {
-    public final eh1 a;
+public final class ch1 extends df9 {
+    public final Context c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public final fh1 n;
 
-    public ch1(eh1 eh1Var) {
-        this.a = eh1Var;
+    public ch1(fh1 fh1Var, Context context) {
+        this.n = fh1Var;
+        this.c = context;
+        C(true);
     }
 
-    @Override
-    public final void H(long j) {
-        hh1 hh1Var = this.a.n;
-        if (j < 0) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -j);
-            if (xi7.s1(hh1.n0(hh1Var)).C(bundle, hh1Var, null, null)) {
-                hh1Var.presentFragment(new kw1(bundle), true);
+    public final void D(boolean z) {
+        this.d = 0;
+        fh1 fh1Var = this.n;
+        ArrayList arrayList = fh1Var.q0;
+        if (!arrayList.isEmpty()) {
+            if (!fh1Var.s0) {
+                int i = this.d;
+                this.d = i + 1;
+                this.e = i;
+            } else {
+                this.e = -1;
             }
-        } else if (j != njc.h(hh1.o0(hh1Var)).e()) {
-            Bundle k = j07.k(j, "user_id");
-            hh1Var.J0(k, j);
-            ProfileActivity profileActivity = new ProfileActivity(k, null);
-            profileActivity.I3(0);
-            hh1Var.presentFragment(profileActivity);
-        }
-    }
-
-    @Override
-    public final long a() {
-        return -this.a.n.f.id;
-    }
-
-    @Override
-    public final boolean b0(pm1 pm1Var, float f, float f2) {
-        hh1 hh1Var = this.a.n;
-        int i = hh1.R0;
-        return hh1Var.M0(pm1Var, 0.0f, 0.0f);
-    }
-
-    @Override
-    public final long c() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final void n(pm1 pm1Var) {
-        hh1 hh1Var = this.a.n;
-        pa7 messageObject = pm1Var.getMessageObject();
-        if (messageObject.D == 22) {
-            hj1 hj1Var = new hj1(a());
-            hj1Var.m0 = hh1Var;
-            hh1Var.presentFragment(hj1Var);
+            int i2 = this.d;
+            this.f = i2;
+            int size = arrayList.size() + i2;
+            this.d = size;
+            this.h = size;
             return;
         }
-        PhotoViewer.r0().T1(null, hh1Var, null);
-        TLRPC.PhotoSize x = hf4.x(messageObject.p0, 640, false, null, false);
-        if (x != null) {
-            PhotoViewer.r0().k1(x.location, ws5.i(x, messageObject.k.action.photo), hh1Var.D0);
-            return;
-        }
-        PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, hh1Var.D0);
+        this.e = -1;
+        this.f = -1;
+        this.h = -1;
     }
 
     @Override
-    public final e v() {
-        return this.a.n;
+    public final int b() {
+        return this.d;
     }
 
     @Override
-    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        Object obj;
-        hh1 hh1Var = this.a.n;
-        if (hh1Var.C0) {
-            return;
-        }
-        if (hh1Var.A0.containsKey(tL_chatInviteExported.link)) {
-            obj = hh1Var.A0.get(tL_chatInviteExported.link);
+    public final long c(int i) {
+        if (i >= this.f && i < this.h) {
+            ArrayList arrayList = this.n.q0;
+            return ((ca7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+        } else if (i == this.e) {
+            return 2L;
         } else {
-            obj = null;
+            return 5L;
         }
-        if (obj == null) {
-            TLRPC.TL_messages_getExportedChatInvite tL_messages_getExportedChatInvite = new TLRPC.TL_messages_getExportedChatInvite();
-            tL_messages_getExportedChatInvite.peer = hh1Var.getMessagesController().j1(-hh1Var.f.id);
-            tL_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
-            hh1Var.C0 = true;
-            final boolean[] zArr = new boolean[1];
-            de deVar = new de(3, null, hh1Var.getParentActivity());
-            deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ch1.this.a.n.C0 = false;
-                    zArr[0] = true;
-                }
-            });
-            deVar.r(300L);
-            hh1Var.getConnectionsManager().bindRequestToGuid(hh1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new jv0(this, tL_chatInviteExported, zArr, deVar, (byte) 2)), hh1.p0(hh1Var));
-        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
-            hh1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, hh1Var.B0);
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i >= this.f && i < this.h) {
+            ArrayList arrayList = this.n.q0;
+            return ((ca7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).U;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void f() {
+        D(true);
+        try {
+            super.f();
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void g(int i) {
+        D(false);
+        try {
+            super.g(i);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        D(false);
+        try {
+            super.j(i, i2);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        D(false);
+        try {
+            super.m(i, i2);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        D(false);
+        try {
+            super.p(i, i2);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void q(int i, int i2) {
+        D(false);
+        try {
+            super.q(i, i2);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void t(defpackage.zf9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch1.t(zf9, int):void");
+    }
+
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        ewb ewbVar;
+        be2 be2Var;
+        int i2;
+        View view;
+        fh1 fh1Var = this.n;
+        ArrayList arrayList = fh1Var.h;
+        Context context = this.c;
+        if (i == 0) {
+            if (arrayList.isEmpty()) {
+                i2 = ((e) fh1Var).currentAccount;
+                view = new td2(context, i2);
+            } else {
+                arrayList.remove(0);
+                view = (View) arrayList.get(0);
+            }
+            td2 td2Var = (td2) view;
+            td2Var.setDelegate(new xg1(this));
+            td2Var.setAllowAssistant(true);
+            be2Var = view;
+        } else if (i == 1) {
+            mm1 mm1Var = new mm1(context);
+            mm1Var.setDelegate(new ah1(this));
+            be2Var = mm1Var;
+        } else if (i == 2) {
+            be2Var = new zg2(context, null);
+        } else if (i == 10) {
+            ewbVar = ((e) fh1Var).resourceProvider;
+            be2 be2Var2 = new be2(context, ewbVar);
+            be2Var2.setDelegate(new xhd(this));
+            be2Var = be2Var2;
         } else {
-            lu2.u(null, 2131748648, m41.b0(hh1Var), 2131624081, 36);
+            be2Var = new yc2(context, null);
         }
+        return xz6.h(be2Var, be2Var, -1, -2);
     }
 
     @Override
-    public final void I(pm1 pm1Var) {
-    }
-
-    @Override
-    public final void W(pm1 pm1Var) {
-    }
-
-    @Override
-    public final void h(pm1 pm1Var) {
-    }
-
-    @Override
-    public final void B(pm1 pm1Var, int i) {
-    }
-
-    @Override
-    public final void j(pm1 pm1Var, String str) {
-    }
-
-    @Override
-    public final void a0(pm1 pm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void l(pm1 pm1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void p(pm1 pm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void x(pm1 pm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void y(zf9 zf9Var) {
+        View view = zf9Var.a;
+        if ((view instanceof td2) || (view instanceof mm1)) {
+            view.getViewTreeObserver().addOnPreDrawListener(new bh1(this, view, zf9Var, (byte) 0));
+        }
+        if (view instanceof td2) {
+            td2 td2Var = (td2) view;
+            td2Var.getMessageObject();
+            td2Var.setBackgroundDrawable(null);
+            td2Var.o3(true, false);
+            td2Var.setHighlighted(false);
+        }
     }
 }

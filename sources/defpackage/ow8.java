@@ -1,108 +1,115 @@
 package defpackage;
 
-import android.app.ActivityManager;
-import android.app.Application;
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
 public final class ow8 {
-    public static final ow8 a = new Object();
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public static ArrayList a(Context context) {
-        ActivityManager activityManager;
-        List<ActivityManager.RunningAppProcessInfo> list;
-        context.getClass();
-        int i = context.getApplicationInfo().uid;
-        String str = context.getApplicationInfo().processName;
-        Object systemService = context.getSystemService("activity");
-        if (systemService instanceof ActivityManager) {
-            activityManager = (ActivityManager) systemService;
-        } else {
-            activityManager = null;
-        }
-        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = j54.a;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : list) {
-            if (obj != null) {
-                arrayList.add(obj);
+    public ow8(String str) {
+        ArrayList arrayList;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString("type");
+        this.d = optString2;
+        if (!TextUtils.isEmpty(optString)) {
+            if (!TextUtils.isEmpty(optString2)) {
+                this.e = jSONObject.optString("title");
+                jSONObject.optString("name");
+                jSONObject.optString("description");
+                jSONObject.optString("packageDisplayName");
+                jSONObject.optString("iconUrl");
+                this.f = jSONObject.optString("skuDetailsToken");
+                this.g = jSONObject.optString("serializedDocid");
+                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+                if (optJSONArray != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < optJSONArray.length(); i++) {
+                        arrayList2.add(new nw8(optJSONArray.getJSONObject(i)));
+                    }
+                    this.h = arrayList2;
+                } else {
+                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
+                        arrayList = null;
+                    } else {
+                        arrayList = new ArrayList();
+                    }
+                    this.h = arrayList;
+                }
+                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+                ArrayList arrayList3 = new ArrayList();
+                if (optJSONArray2 != null) {
+                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                        arrayList3.add(new lw8(optJSONArray2.getJSONObject(i2)));
+                    }
+                    this.i = arrayList3;
+                    return;
+                } else if (optJSONObject != null) {
+                    arrayList3.add(new lw8(optJSONObject));
+                    this.i = arrayList3;
+                    return;
+                } else {
+                    this.i = null;
+                    return;
+                }
             }
+            ih6.i("Product type cannot be empty.");
+            throw null;
         }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
-                arrayList2.add(obj2);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(un2.c(arrayList2, 10));
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj3 = arrayList2.get(i2);
-            i2++;
-            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
-            ?? obj4 = new Object();
-            String str2 = runningAppProcessInfo.processName;
-            if (str2 != null) {
-                obj4.e = str2;
-                obj4.a = runningAppProcessInfo.pid;
-                obj4.b = runningAppProcessInfo.importance;
-                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
-                obj4.c = hx5.a(str2, str);
-                obj4.d = (byte) (obj4.d | 4);
-                arrayList3.add(obj4.a());
-            } else {
-                c9d.i("Null processName");
-                return null;
-            }
-        }
-        return arrayList3;
+        ih6.i("Product id cannot be empty.");
+        throw null;
     }
 
-    public final x13 b(Context context) {
-        Object obj;
-        String str;
-        context.getClass();
-        int myPid = Process.myPid();
-        ArrayList a2 = a(context);
-        int size = a2.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                obj = a2.get(i);
-                i++;
-                if (((la0) ((x13) obj)).b == myPid) {
-                    break;
-                }
-            } else {
-                obj = null;
-                break;
-            }
+    public final lw8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return (lw8) arrayList.get(0);
         }
-        x13 x13Var = (x13) obj;
-        if (x13Var == null) {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 > 33) {
-                str = Process.myProcessName();
-                str.getClass();
-            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
-                str = "";
-            }
-            ?? obj2 = new Object();
-            obj2.e = str;
-            obj2.a = myPid;
-            obj2.b = 0;
-            obj2.c = false;
-            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
-            return obj2.a();
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return x13Var;
+        if (!(obj instanceof ow8)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((ow8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        xz6.u(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

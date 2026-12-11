@@ -1,31 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bg2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final hzb b;
-    public final float c;
-    public final boolean d;
-    public final ng2 e;
+import org.telegram.tgnet.TLRPC;
+public final class bg2 implements yyb {
+    public final byte a;
+    public final b32 b;
+    public final ji1 c;
 
-    public bg2(ng2 ng2Var, hzb hzbVar, float f, boolean z) {
-        this.e = ng2Var;
-        this.b = hzbVar;
-        this.c = f;
-        this.d = z;
+    public bg2(b32 b32Var, ji1 ji1Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = ji1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ng2 ng2Var = this.e;
-        ng2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
-        }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && ng2Var.H1 > 0.5f) {
-            this.a = true;
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        ji1 ji1Var = this.c;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                b32Var.d();
+                ji1Var.a(wallPaper);
+                return;
+            default:
+                b32Var.d();
+                ji1Var.a(wallPaper);
+                return;
         }
     }
 }

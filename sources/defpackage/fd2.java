@@ -1,148 +1,120 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.Path;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.Toast;
 import java.util.ArrayList;
-public final class fd2 implements Runnable {
-    public final byte a;
-    public final vd2 b;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class fd2 {
+    public final td2 a;
+    private Path b = new Path();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public String e;
 
-    public fd2(vd2 vd2Var, byte b) {
-        this.a = b;
-        this.b = vd2Var;
+    public fd2(td2 td2Var) {
+        this.a = td2Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        vd2 vd2Var = this.b;
-        switch (b) {
-            case 0:
-                vd2Var.q2();
-                return;
-            case 1:
-                if (vd2Var.w4.a <= 0) {
-                    boolean z = vd2Var.N.p;
-                    return;
-                }
-                return;
-            case 2:
-                om2 om2Var = vd2Var.w;
-                om2Var.a(vd2Var.mc);
-                om2Var.a(vd2Var.nc);
-                vd2Var.h3();
-                pa7 pa7Var = vd2Var.S5;
-                if (pa7Var != null) {
-                    pa7Var.n0(null);
-                    pa7 pa7Var2 = vd2Var.S5;
-                    if (pa7Var2.z != null) {
-                        pa7Var2.z = null;
-                        pa7Var2.k0();
-                    }
-                    pd2 pd2Var = vd2Var.hb;
-                    if (pd2Var != null) {
-                        pd2Var.B0(vd2Var, true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                if (vd2Var.g8 && !vd2Var.h8 && vd2Var.i8) {
-                    vd2Var.h8 = true;
-                    vd2Var.Za.setState(new int[]{16842919, 16842910});
-                    return;
-                }
-                return;
-            case 4:
-                vd2Var.Za.setState(new int[0]);
-                vd2Var.invalidate();
-                return;
-            case 5:
-                vd2Var.R5 = false;
-                vd2Var.getMessageObject().N0 = true;
-                na7 na7Var = vd2Var.s3;
-                if (na7Var != null) {
-                    ArrayList arrayList = na7Var.f;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((ma7) obj).y.clear();
-                    }
-                }
-                na7 na7Var2 = vd2Var.o3;
-                if (na7Var2 != null) {
-                    ArrayList arrayList2 = na7Var2.f;
-                    int size2 = arrayList2.size();
-                    while (i < size2) {
-                        Object obj2 = arrayList2.get(i);
-                        i++;
-                        ((ma7) obj2).y.clear();
-                    }
+    public final boolean a(MotionEvent motionEvent) {
+        int i;
+        float f;
+        int M;
+        td2 td2Var = this.a;
+        ArrayList arrayList = td2Var.K5;
+        if (!arrayList.isEmpty()) {
+            int x = (int) motionEvent.getX();
+            int R1 = (int) td2Var.R1(motionEvent);
+            if (motionEvent.getAction() == 0) {
+                int widthForButtons = td2Var.getWidthForButtons();
+                if (td2Var.S5.P3()) {
+                    M = (td2Var.getMeasuredWidth() - widthForButtons) - am.M(10.0f);
+                } else if (td2Var.w2()) {
+                    M = td2Var.getCompactLeft();
                 } else {
-                    ArrayList arrayList3 = vd2Var.S5.B2;
-                    if (arrayList3 != null) {
-                        int size3 = arrayList3.size();
-                        while (i < size3) {
-                            Object obj3 = arrayList3.get(i);
-                            i++;
-                            ((ma7) obj3).y.clear();
+                    int i2 = td2Var.P6;
+                    if (td2Var.E6) {
+                        f = 1.0f;
+                    } else {
+                        f = 7.0f;
+                    }
+                    M = i2 + am.M(f);
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    fq0 fq0Var = (fq0) arrayList.get(i3);
+                    int M2 = (fq0Var.d + td2Var.g7) - am.M(2.0f);
+                    float f2 = x;
+                    float f3 = widthForButtons;
+                    float f4 = (fq0Var.c * f3) + M;
+                    if (f2 >= f4 && f2 <= (fq0Var.e * f3) + f4 && R1 >= M2 && R1 <= fq0Var.f + M2) {
+                        td2Var.P5 = i3;
+                        td2Var.t2();
+                        if (fq0Var.s == null) {
+                            pg0 Y = jwb.Y(jwb.w0(jwb.ed, td2Var.fc), 6, 6);
+                            fq0Var.s = Y;
+                            Y.setCallback(td2Var);
+                            pg0 pg0Var = fq0Var.s;
+                            int i4 = ((int) (fq0Var.c * f3)) + M;
+                            pg0Var.setBounds(i4, M2, ((int) (fq0Var.e * f3)) + i4, fq0Var.f + M2);
+                        }
+                        fq0Var.s.setHotspot(f2, R1);
+                        fq0Var.s.setState(td2Var.M2);
+                        fq0Var.c(!fq0Var.m);
+                        td2Var.postDelayed(new ae(this, td2Var.P5, (byte) 28), ViewConfiguration.getLongPressTimeout() - 1);
+                        return true;
+                    }
+                }
+            } else if (motionEvent.getAction() == 1) {
+                if (td2Var.P5 != -1) {
+                    td2Var.playSoundEffect(0);
+                    fq0 fq0Var2 = (fq0) arrayList.get(td2Var.P5);
+                    pg0 pg0Var2 = fq0Var2.s;
+                    if (pg0Var2 != null) {
+                        pg0Var2.setState(StateSet.NOTHING);
+                    }
+                    fq0Var2.c(false);
+                    if (td2Var.S5.r1) {
+                        Toast.makeText(td2Var.getContext(), jh6.M0(2131748257, null), 1).show();
+                    } else {
+                        nd2 nd2Var = td2Var.hb;
+                        if (nd2Var != null && !fq0Var2.m) {
+                            rr0 rr0Var = fq0Var2.j;
+                            if (rr0Var != null) {
+                                nd2Var.B1(td2Var, rr0Var);
+                            } else {
+                                TL_keyboard.KeyboardInlineButton keyboardInlineButton = fq0Var2.i;
+                                if (keyboardInlineButton != null) {
+                                    nd2Var.I0(td2Var, keyboardInlineButton);
+                                }
+                            }
                         }
                     }
+                    td2Var.P5 = -1;
+                    td2Var.t2();
+                    return false;
                 }
-                vd2Var.invalidate();
-                return;
-            case 6:
-                vd2Var.getMessageObject().C.N0 = true;
-                vd2Var.ic.clear();
-                vd2Var.invalidate();
-                return;
-            case 7:
-                pd2 pd2Var2 = vd2Var.hb;
-                if (pd2Var2 != null) {
-                    pd2Var2.B0(vd2Var, false);
-                    return;
+            } else if (motionEvent.getAction() == 3 && (i = td2Var.P5) != -1) {
+                fq0 fq0Var3 = (fq0) arrayList.get(i);
+                pg0 pg0Var3 = fq0Var3.s;
+                if (pg0Var3 != null) {
+                    pg0Var3.setState(StateSet.NOTHING);
                 }
-                return;
-            case 8:
-                vd2Var.Za.setState(new int[0]);
-                vd2Var.invalidate();
-                return;
-            case 9:
-                vd2Var.post(new fd2(vd2Var, (byte) 5));
-                return;
-            case 10:
-                pd2 pd2Var3 = vd2Var.hb;
-                if (pd2Var3 != null) {
-                    pd2Var3.c1(vd2Var);
-                    return;
-                }
-                return;
-            case 11:
-                vd2Var.h3();
-                return;
-            case 12:
-                int i3 = t99.v;
-                if (vd2Var != null) {
-                    vd2Var.invalidate();
-                }
-                if (vd2Var.getParent() instanceof View) {
-                    ((View) vd2Var.getParent()).invalidate();
-                    return;
-                }
-                return;
-            default:
-                int i4 = t99.v;
-                if (vd2Var != null) {
-                    vd2Var.invalidate();
-                }
-                if (vd2Var.getParent() instanceof View) {
-                    ((View) vd2Var.getParent()).invalidate();
-                    return;
-                }
-                return;
+                fq0Var3.c(false);
+                td2Var.P5 = -1;
+                td2Var.t2();
+            }
         }
+        return false;
+    }
+
+    public final void b(android.graphics.Canvas r22, java.util.ArrayList r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
+    }
+
+    public final void c(defpackage.ca7 r32, defpackage.pd r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd2.c(ca7, pd, int, boolean):void");
     }
 }

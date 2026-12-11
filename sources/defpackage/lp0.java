@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-public final class lp0 extends gp6 {
-    public final byte n;
+import org.telegram.tgnet.tl.TL_stories;
+public final class lp0 implements xkc {
+    public final byte a;
+    public final up0 b;
 
-    public lp0(Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
-        this.n = b;
+    public lp0(up0 up0Var, byte b) {
+        this.a = b;
+        this.b = up0Var;
     }
 
     @Override
-    public final int getFullHeight() {
-        switch (this.n) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        up0 up0Var = this.b;
+        switch (b) {
             case 0:
-                return bm.M(50.0f);
+                up0Var.V = (fi1) obj;
+                return;
             default:
-                return bm.M(50.0f);
+                am.f3(new d40(up0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 15));
+                return;
         }
     }
 }

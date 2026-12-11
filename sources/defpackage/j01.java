@@ -10,14 +10,14 @@ public final class j01 {
     public final Object f;
     public final Object g;
 
-    public j01(etb etbVar, int i, j01 j01Var, yg3 yg3Var, boolean z) {
+    public j01(zsb zsbVar, int i, j01 j01Var, xg3 xg3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = etbVar;
+        this.e = zsbVar;
         this.b = i;
         this.a = z;
         this.f = j01Var;
-        this.g = yg3Var;
+        this.g = xg3Var;
     }
 
     public j01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {

@@ -1,4 +1,3 @@
 package defpackage;
-public interface jve {
-    byte[] a(int i, int i2, byte[] bArr);
+public final class jve extends tcd implements t5f {
 }

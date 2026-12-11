@@ -48,9 +48,9 @@ public class VoIPPreNotificationService {
         public void destroy() {
             if (!this.destroyed) {
                 this.destroyed = true;
-                etc etcVar = etc.m1;
-                if (etcVar != null) {
-                    etcVar.onStateChanged(getCallState());
+                vsc vscVar = vsc.m1;
+                if (vscVar != null) {
+                    vscVar.onStateChanged(getCallState());
                 }
             }
         }
@@ -85,7 +85,7 @@ public class VoIPPreNotificationService {
 
         @Override
         public TLRPC.User getUser() {
-            return xi7.s1(this.currentAccount).X1(Long.valueOf(this.userId));
+            return li7.s1(this.currentAccount).X1(Long.valueOf(this.userId));
         }
 
         @Override
@@ -116,7 +116,7 @@ public class VoIPPreNotificationService {
     private static void acknowledge(Context context, int i, TL_phone.PhoneCall phoneCall, Runnable runnable) {
         if (phoneCall instanceof TL_phone.TL_phoneCallDiscarded) {
             if (o21.a) {
-                mf4.l("Call " + phoneCall.id + " was discarded before the voip pre notification started, stopping");
+                lf4.l("Call " + phoneCall.id + " was discarded before the voip pre notification started, stopping");
             }
             pendingVoIP = null;
             pendingCall = null;
@@ -124,9 +124,9 @@ public class VoIPPreNotificationService {
             if (state != null) {
                 state.destroy();
             }
-        } else if (vcf.b() && !vcf.a() && ((KeyguardManager) context.getSystemService("keyguard")).inKeyguardRestrictedInputMode()) {
+        } else if (ncf.b() && !ncf.a() && ((KeyguardManager) context.getSystemService("keyguard")).inKeyguardRestrictedInputMode()) {
             if (o21.a) {
-                mf4.d("MIUI: no permission to show when locked but the screen is locked. ¯\\_(ツ)_/¯");
+                lf4.d("MIUI: no permission to show when locked but the screen is locked. ¯\\_(ツ)_/¯");
             }
             pendingVoIP = null;
             pendingCall = null;
@@ -140,24 +140,24 @@ public class VoIPPreNotificationService {
             receivedcall.peer = tL_inputPhoneCall;
             tL_inputPhoneCall.id = phoneCall.id;
             tL_inputPhoneCall.access_hash = phoneCall.access_hash;
-            ConnectionsManager.getInstance(i).sendRequest(receivedcall, new u0b(context, runnable, (byte) 23), 2);
+            ConnectionsManager.getInstance(i).sendRequest(receivedcall, new g1b(context, runnable, (byte) 22), 2);
         }
     }
 
     public static void answer(Context context) {
-        mf4.b("VoIPPreNotification.answer()");
+        lf4.b("VoIPPreNotification.answer()");
         Intent intent = pendingVoIP;
         if (intent == null) {
-            mf4.b("VoIPPreNotification.answer(): pending intent is not found");
+            lf4.b("VoIPPreNotification.answer(): pending intent is not found");
             return;
         }
         currentState = null;
-        intent.getIntExtra("account", njc.t0);
+        intent.getIntExtra("account", djc.t0);
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().acceptIncomingCall();
         } else {
             pendingVoIP.putExtra("openFragment", true);
-            if (c5f.d("android.permission.RECORD_AUDIO") && (!isVideo() || c5f.d("android.permission.CAMERA"))) {
+            if (t4f.d("android.permission.RECORD_AUDIO") && (!isVideo() || t4f.d("android.permission.CAMERA"))) {
                 int i = Build.VERSION.SDK_INT;
                 Intent intent2 = pendingVoIP;
                 if (i >= 26) {
@@ -172,7 +172,7 @@ public class VoIPPreNotificationService {
                     return;
                 } catch (Exception e) {
                     if (o21.a) {
-                        mf4.e("Error starting permission activity", e);
+                        lf4.e("Error starting permission activity", e);
                         return;
                     }
                     return;
@@ -187,10 +187,10 @@ public class VoIPPreNotificationService {
     }
 
     public static void decline(Context context, int i) {
-        mf4.b("VoIPPreNotification.decline(" + i + ")");
+        lf4.b("VoIPPreNotification.decline(" + i + ")");
         Intent intent = pendingVoIP;
         if (intent != null && pendingCall != null) {
-            int intExtra = intent.getIntExtra("account", njc.t0);
+            int intExtra = intent.getIntExtra("account", djc.t0);
             TL_phone.discardCall discardcall = new TL_phone.discardCall();
             TLRPC.TL_inputPhoneCall tL_inputPhoneCall = new TLRPC.TL_inputPhoneCall();
             discardcall.peer = tL_inputPhoneCall;
@@ -212,16 +212,16 @@ public class VoIPPreNotificationService {
             } else {
                 discardcall.reason = new TLRPC.TL_phoneCallDiscardReasonDisconnect();
             }
-            mf4.d("discardCall " + discardcall.reason);
+            lf4.d("discardCall " + discardcall.reason);
             ConnectionsManager.getInstance(intExtra).sendRequest(discardcall, new nx0(intExtra, (byte) 9), 2);
             dismiss(context, false);
             return;
         }
-        mf4.b("VoIPPreNotification.decline(" + i + "): pending intent or call is not found");
+        lf4.b("VoIPPreNotification.decline(" + i + "): pending intent or call is not found");
     }
 
     public static void dismiss(Context context, boolean z) {
-        mf4.b("VoIPPreNotification.dismiss()");
+        lf4.b("VoIPPreNotification.dismiss()");
         pendingVoIP = null;
         pendingCall = null;
         State state = currentState;
@@ -232,9 +232,9 @@ public class VoIPPreNotificationService {
         stopRinging();
         if (!z) {
             for (int i = 0; i < 4; i++) {
-                xi7.s1(i).c4 = false;
+                li7.s1(i).c4 = false;
             }
-            bm.f3(new mta((byte) 16));
+            am.f3(new fta((byte) 16));
         }
     }
 
@@ -252,11 +252,11 @@ public class VoIPPreNotificationService {
 
     public static void lambda$acknowledge$2(TLObject tLObject, TLRPC.TL_error tL_error, Context context, Runnable runnable) {
         if (o21.a) {
-            mf4.l("(VoIPPreNotification) receivedCall response = " + tLObject);
+            lf4.l("(VoIPPreNotification) receivedCall response = " + tLObject);
         }
         if (tL_error != null) {
             if (o21.a) {
-                mf4.d("error on receivedCall: " + tL_error);
+                lf4.d("error on receivedCall: " + tL_error);
             }
             pendingVoIP = null;
             pendingCall = null;
@@ -271,32 +271,32 @@ public class VoIPPreNotificationService {
     }
 
     public static void lambda$acknowledge$3(Context context, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new x0b(context, runnable, tLObject, tL_error));
+        am.f3(new p0b(context, runnable, tLObject, tL_error));
     }
 
     public static void lambda$decline$4(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             if (o21.a) {
-                mf4.d("(VoIPPreNotification) error on phone.discardCall: " + tL_error);
+                lf4.d("(VoIPPreNotification) error on phone.discardCall: " + tL_error);
                 return;
             }
             return;
         }
         if (tLObject instanceof TLRPC.TL_updates) {
-            xi7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+            li7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
         }
         if (o21.a) {
-            mf4.b("(VoIPPreNotification) phone.discardCall " + tLObject);
+            lf4.b("(VoIPPreNotification) phone.discardCall " + tLObject);
         }
     }
 
     public static void lambda$dismiss$5() {
-        LaunchActivity launchActivity = LaunchActivity.H1;
+        LaunchActivity launchActivity = LaunchActivity.I1;
         if (launchActivity != null && launchActivity.h1 && VoIPService.getSharedInstance() == null) {
             launchActivity.h1 = false;
-            etc etcVar = etc.m1;
-            if (etcVar != null) {
-                etcVar.d();
+            vsc vscVar = vsc.m1;
+            if (vscVar != null) {
+                vscVar.d();
             }
             launchActivity.moveTaskToBack(true);
         }
@@ -313,7 +313,7 @@ public class VoIPPreNotificationService {
         try {
             ringtonePlayer.start();
         } catch (Throwable th) {
-            mf4.g(th, true);
+            lf4.g(th, true);
         }
     }
 
@@ -329,7 +329,7 @@ public class VoIPPreNotificationService {
         if (intent == null || pendingCall == null) {
             return false;
         }
-        intent.getIntExtra("account", njc.t0);
+        intent.getIntExtra("account", djc.t0);
         pendingVoIP.putExtra("openFragment", true);
         pendingVoIP.putExtra("accept", false);
         int i = Build.VERSION.SDK_INT;
@@ -345,7 +345,7 @@ public class VoIPPreNotificationService {
     }
 
     public static void show(Context context, Intent intent, TL_phone.PhoneCall phoneCall) {
-        mf4.b("VoIPPreNotification.show()");
+        lf4.b("VoIPPreNotification.show()");
         if (phoneCall != null && intent != null) {
             TL_phone.PhoneCall phoneCall2 = pendingCall;
             if (phoneCall2 != null && phoneCall2.id == phoneCall.id) {
@@ -354,15 +354,15 @@ public class VoIPPreNotificationService {
             dismiss(context, false);
             pendingVoIP = intent;
             pendingCall = phoneCall;
-            int intExtra = intent.getIntExtra("account", njc.t0);
+            int intExtra = intent.getIntExtra("account", djc.t0);
             long longExtra = intent.getLongExtra("user_id", 0L);
             boolean z = phoneCall.video;
             currentState = new State(intExtra, longExtra, phoneCall);
-            acknowledge(context, intExtra, phoneCall, new xtc(intent, phoneCall, context, intExtra, longExtra, z));
+            acknowledge(context, intExtra, phoneCall, new otc(intent, phoneCall, context, intExtra, longExtra, z));
             return;
         }
         dismiss(context, false);
-        mf4.b("VoIPPreNotification.show(): call or intent is null");
+        lf4.b("VoIPPreNotification.show(): call or intent is null");
     }
 
     public static void startRinging(android.content.Context r12, int r13, long r14) {

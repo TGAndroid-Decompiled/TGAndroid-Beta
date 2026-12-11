@@ -1,11 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public abstract class jbe {
-    public static final int a = 0;
+public final class jbe implements fy7 {
+    public static final jbe a = new Object();
 
     static {
-        Map map = Collections.EMPTY_MAP;
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

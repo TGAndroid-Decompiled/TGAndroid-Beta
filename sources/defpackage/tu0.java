@@ -105,26 +105,26 @@ public final class tu0 {
         return ru0Var;
     }
 
-    public final void f(Context context, long j, long j2, glc glcVar) {
+    public final void f(Context context, long j, long j2, xkc xkcVar) {
         qu0 qu0Var = (qu0) this.g.get(Long.valueOf(j));
         if (qu0Var != null) {
             ArrayList arrayList = qu0Var.e;
             for (int i = 0; i < arrayList.size(); i++) {
                 if (!((TL_payments.connectedBotStarRef) arrayList.get(i)).revoked && ((TL_payments.connectedBotStarRef) arrayList.get(i)).bot_id == j2) {
-                    glcVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
+                    xkcVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
                     return;
                 }
             }
         }
-        de deVar = new de(3, null, context);
+        ce ceVar = new ce(3, null, context);
         TL_payments.getConnectedStarRefBot getconnectedstarrefbot = new TL_payments.getConnectedStarRefBot();
         int i2 = this.a;
-        getconnectedstarrefbot.peer = xi7.s1(i2).j1(j);
-        getconnectedstarrefbot.bot = xi7.s1(i2).o1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new ou0(this, deVar, j2, glcVar, (byte) 0));
-        deVar.j0 = true;
-        deVar.setOnCancelListener(new pu0(this, sendRequest, (byte) 0));
-        deVar.r(200L);
+        getconnectedstarrefbot.peer = li7.s1(i2).j1(j);
+        getconnectedstarrefbot.bot = li7.s1(i2).o1(j2);
+        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new ou0(this, ceVar, j2, xkcVar, (byte) 0));
+        ceVar.j0 = true;
+        ceVar.setOnCancelListener(new pu0(this, sendRequest, (byte) 0));
+        ceVar.r(200L);
     }
 
     public final TLRPC.TL_payments_starsRevenueStats h(long j, boolean z) {
@@ -134,9 +134,9 @@ public final class tu0 {
             return tL_payments_starsRevenueStats;
         }
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-        tL_payments_getStarsRevenueStats.dark = nwb.I.o();
+        tL_payments_getStarsRevenueStats.dark = jwb.I.o();
         int i = this.a;
-        tL_payments_getStarsRevenueStats.peer = xi7.s1(i).j1(j);
+        tL_payments_getStarsRevenueStats.peer = li7.s1(i).j1(j);
         ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new ku0(this, j, (byte) 0));
         return tL_payments_starsRevenueStats;
     }
@@ -160,10 +160,10 @@ public final class tu0 {
         }
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
         tL_payments_getStarsRevenueStats.ton = true;
-        tL_payments_getStarsRevenueStats.dark = nwb.I.o();
+        tL_payments_getStarsRevenueStats.dark = jwb.I.o();
         int i2 = this.a;
-        tL_payments_getStarsRevenueStats.peer = xi7.s1(i2).j1(j);
-        TLRPC.ChatFull N0 = xi7.s1(i2).N0(-j);
+        tL_payments_getStarsRevenueStats.peer = li7.s1(i2).j1(j);
+        TLRPC.ChatFull N0 = li7.s1(i2).N0(-j);
         if (N0 != null) {
             i = N0.stats_dc;
         } else {
@@ -230,7 +230,7 @@ public final class tu0 {
             zArr[i] = true;
             TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
             int i2 = this.a;
-            tL_payments_getStarsTransactions.peer = xi7.s1(i2).j1(j);
+            tL_payments_getStarsTransactions.peer = li7.s1(i2).j1(j);
             if (i == 1) {
                 z = true;
             } else {
@@ -246,19 +246,19 @@ public final class tu0 {
             if (str == null) {
                 tL_payments_getStarsTransactions.offset = "";
             }
-            ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new ah(this, k, i, j, (byte) 1));
+            ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new zg(this, k, i, j, (byte) 1));
         }
     }
 
     public final void q(TL_update.TL_updateStarsRevenueStatus tL_updateStarsRevenueStatus) {
-        long n2 = gi3.n(tL_updateStarsRevenueStatus.peer);
+        long n2 = fi3.n(tL_updateStarsRevenueStatus.peer);
         if (n2 < 0) {
-            vk1 vk1Var = vk1.t1;
-            if (vk1Var != null && vk1Var.p0 == gi3.n(tL_updateStarsRevenueStatus.peer)) {
-                vk1 vk1Var2 = vk1.t1;
+            sk1 sk1Var = sk1.t1;
+            if (sk1Var != null && sk1Var.p0 == fi3.n(tL_updateStarsRevenueStatus.peer)) {
+                sk1 sk1Var2 = sk1.t1;
                 TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus = tL_updateStarsRevenueStatus.status;
-                vk1Var2.M(tL_starsRevenueStatus.current_balance instanceof TL_stars.TL_starsTonAmount, tL_starsRevenueStatus);
-                vk1.t1.K();
+                sk1Var2.M(tL_starsRevenueStatus.current_balance instanceof TL_stars.TL_starsTonAmount, tL_starsRevenueStatus);
+                sk1.t1.K();
                 return;
             }
             return;
@@ -266,7 +266,7 @@ public final class tu0 {
         TLRPC.TL_payments_starsRevenueStats h = h(n2, true);
         if (h != null) {
             h.status = tL_updateStarsRevenueStatus.status;
-            dv7.f(this.a).k(dv7.F3, Long.valueOf(n2));
+            ru7.f(this.a).k(ru7.F3, Long.valueOf(n2));
         }
         l(n2);
     }

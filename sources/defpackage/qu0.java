@@ -38,16 +38,16 @@ public final class qu0 {
             this.g = true;
             TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
             int i = this.a;
-            getconnectedstarrefbots.peer = xi7.s1(i).j1(this.b);
+            getconnectedstarrefbots.peer = li7.s1(i).j1(this.b);
             getconnectedstarrefbots.limit = 20;
             ArrayList arrayList = this.e;
             if (!arrayList.isEmpty()) {
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) k10.g(1, arrayList);
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) j10.g(1, arrayList);
                 getconnectedstarrefbots.flags |= 4;
                 getconnectedstarrefbots.offset_date = connectedbotstarref.date;
                 getconnectedstarrefbots.offset_link = connectedbotstarref.url;
             }
-            this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new tf(this, (byte) 6));
+            this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new sf(this, (byte) 6));
         }
     }
 }

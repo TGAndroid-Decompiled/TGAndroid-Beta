@@ -1,17 +1,9 @@
 package defpackage;
-public final class b0e implements sy7 {
-    public static final b0e a = new Object();
 
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+public abstract class b0e {
+    public static Drawable a(Context context, int i) {
+        return jl9.d().g(context, i);
     }
 }

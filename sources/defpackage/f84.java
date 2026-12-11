@@ -1,19 +1,30 @@
 package defpackage;
-public final class f84 {
-    public final long a;
-    public final long b;
 
-    public f84(long j, long j2) {
-        if (j2 == 0) {
-            this.a = 0L;
-            this.b = 1L;
-            return;
+import java.io.InputStream;
+public final class f84 extends b84 {
+    public f84(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            ih6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
         }
-        this.a = j;
-        this.b = j2;
     }
 
-    public final String toString() {
-        return this.a + "/" + this.b;
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
+        }
+        a((int) j);
+    }
+
+    public f84(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

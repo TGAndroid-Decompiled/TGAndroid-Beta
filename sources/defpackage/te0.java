@@ -31,27 +31,27 @@ public final class te0 implements Parcelable {
             this.d = new int[size];
             int i = 0;
             for (int i2 = 0; i2 < size; i2++) {
-                ku4 ku4Var = (ku4) se0Var.a.get(i2);
+                iu4 iu4Var = (iu4) se0Var.a.get(i2);
                 int i3 = i + 1;
-                this.a[i] = ku4Var.a;
+                this.a[i] = iu4Var.a;
                 ArrayList arrayList = this.b;
-                qs4 qs4Var = ku4Var.b;
-                if (qs4Var != null) {
-                    str = qs4Var.e;
+                os4 os4Var = iu4Var.b;
+                if (os4Var != null) {
+                    str = os4Var.e;
                 } else {
                     str = null;
                 }
                 arrayList.add(str);
                 int[] iArr = this.a;
-                iArr[i3] = ku4Var.c ? 1 : 0;
-                iArr[i + 2] = ku4Var.d;
-                iArr[i + 3] = ku4Var.e;
+                iArr[i3] = iu4Var.c ? 1 : 0;
+                iArr[i + 2] = iu4Var.d;
+                iArr[i + 3] = iu4Var.e;
                 int i4 = i + 5;
-                iArr[i + 4] = ku4Var.f;
+                iArr[i + 4] = iu4Var.f;
                 i += 6;
-                iArr[i4] = ku4Var.g;
-                this.c[i2] = ku4Var.h.ordinal();
-                this.d[i2] = ku4Var.i.ordinal();
+                iArr[i4] = iu4Var.g;
+                this.c[i2] = iu4Var.h.ordinal();
+                this.d[i2] = iu4Var.i.ordinal();
             }
             this.e = se0Var.f;
             this.f = se0Var.h;
@@ -65,7 +65,7 @@ public final class te0 implements Parcelable {
             this.E = se0Var.o;
             return;
         }
-        bqb.d("Not on back stack");
+        xpb.d("Not on back stack");
         throw null;
     }
 

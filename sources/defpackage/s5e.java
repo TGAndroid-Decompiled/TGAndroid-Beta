@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class s5e {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
-        }
-        throw new NullPointerException("null key in entry: null=" + obj2);
+public final class s5e implements fy7 {
+    public static final s5e a = new Object();
+
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        throw new ClassCastException();
     }
 }

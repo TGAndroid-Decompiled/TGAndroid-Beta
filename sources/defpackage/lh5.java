@@ -8,40 +8,40 @@ public final class lh5 {
     public float b;
     public float c;
     public boolean e;
-    public final pl0 f;
-    public final pl0 g;
+    public final ql0 f;
+    public final ql0 g;
     public boolean h;
     public byte i;
     public float d = 0.0f;
     public float j = 0.0f;
 
     public lh5(int i, int i2) {
-        pl0 pl0Var = new pl0(6);
-        this.f = pl0Var;
-        pl0 pl0Var2 = new pl0(8);
-        this.g = pl0Var2;
+        ql0 ql0Var = new ql0(6);
+        this.f = ql0Var;
+        ql0 ql0Var2 = new ql0(8);
+        this.g = ql0Var2;
         float f = i;
-        pl0Var.a = f;
+        ql0Var.a = f;
         float f2 = i2;
-        pl0Var.b = f2;
-        pl0Var2.a = f;
-        pl0Var2.b = f2;
-        pl0Var.b();
-        pl0Var2.b();
-        int i3 = nwb.fh;
-        pl0Var.d.setColor(vo2.o(nwb.x0(null, i3, false), 38));
-        pl0Var2.d.setColor(vo2.o(nwb.x0(null, i3, false), 38));
+        ql0Var.b = f2;
+        ql0Var2.a = f;
+        ql0Var2.b = f2;
+        ql0Var.b();
+        ql0Var2.b();
+        int i3 = jwb.fh;
+        ql0Var.d.setColor(vo2.o(jwb.x0(null, i3, false), 38));
+        ql0Var2.d.setColor(vo2.o(jwb.x0(null, i3, false), 38));
     }
 
     public final void a(Canvas canvas, float f, float f2, View view) {
         int i;
-        pl0 pl0Var = this.f;
-        Paint paint = pl0Var.d;
-        if (be6.e(512)) {
+        ql0 ql0Var = this.f;
+        Paint paint = ql0Var.d;
+        if (ae6.e(512)) {
             float f3 = (this.a * 0.4f) + 0.8f;
             if (this.e || this.d != 0.0f) {
                 canvas.save();
-                float interpolation = t63.f.getInterpolation(this.d) * f3;
+                float interpolation = r63.f.getInterpolation(this.d) * f3;
                 canvas.scale(interpolation, interpolation, f, f2);
                 if (!this.h) {
                     byte b = this.i;
@@ -61,20 +61,20 @@ public final class lh5 {
                             this.j = 0.0f;
                         }
                     }
-                    int x0 = nwb.x0(null, nwb.fh, false);
+                    int x0 = jwb.x0(null, jwb.fh, false);
                     if (this.i == 2) {
-                        i = nwb.hh;
+                        i = jwb.hh;
                     } else {
-                        i = nwb.eh;
+                        i = jwb.eh;
                     }
-                    paint.setColor(vo2.o(vo2.f(this.j, x0, nwb.x0(null, i, false)), 38));
+                    paint.setColor(vo2.o(vo2.f(this.j, x0, jwb.x0(null, i, false)), 38));
                 }
-                pl0Var.e(this.a, 1.0f);
-                pl0Var.a(f, f2, canvas, paint);
+                ql0Var.e(this.a, 1.0f);
+                ql0Var.a(f, f2, canvas, paint);
                 float f7 = this.a;
-                pl0 pl0Var2 = this.g;
-                pl0Var2.e(f7, 1.0f);
-                pl0Var2.a(f, f2, canvas, paint);
+                ql0 ql0Var2 = this.g;
+                ql0Var2.e(f7, 1.0f);
+                ql0Var2.a(f, f2, canvas, paint);
                 canvas.restore();
             }
             if (this.d != 0.0f) {
@@ -84,8 +84,8 @@ public final class lh5 {
     }
 
     public final float b() {
-        float interpolation = t63.g.getInterpolation(this.d);
-        return bh4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
+        float interpolation = r63.g.getInterpolation(this.d);
+        return ah4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
     }
 
     public final void c(double d) {

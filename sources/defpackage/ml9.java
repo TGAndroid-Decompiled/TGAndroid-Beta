@@ -1,42 +1,23 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class ml9 {
-    private volatile AtomicReferenceArray<Object> array;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.util.SparseArray;
+import java.util.WeakHashMap;
+public abstract class ml9 {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final WeakHashMap b = new WeakHashMap(0);
+    public static final Object c = new Object();
 
-    public ml9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
-    }
-
-    public final int a() {
-        return this.array.length();
-    }
-
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    public static void a(ll9 ll9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
+        synchronized (c) {
+            WeakHashMap weakHashMap = b;
+            SparseArray sparseArray = (SparseArray) weakHashMap.get(ll9Var);
+            if (sparseArray == null) {
+                sparseArray = new SparseArray();
+                weakHashMap.put(ll9Var, sparseArray);
+            }
+            sparseArray.append(i, new kl9(colorStateList, ll9Var.a.getConfiguration(), theme));
         }
-        return null;
-    }
-
-    public final void c(int i, yz2 yz2Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, yz2Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, yz2Var);
-        this.array = atomicReferenceArray2;
     }
 }

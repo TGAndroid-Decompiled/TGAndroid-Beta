@@ -24,13 +24,13 @@ public final class yb0 {
                 if (str3 != null) {
                     return;
                 }
-                c9d.i("Null modelClass");
+                t8d.i("Null modelClass");
                 throw null;
             }
-            c9d.i("Null manufacturer");
+            t8d.i("Null manufacturer");
             throw null;
         }
-        c9d.i("Null model");
+        t8d.i("Null model");
         throw null;
     }
 
@@ -91,6 +91,6 @@ public final class yb0 {
         sb.append(", manufacturer=");
         sb.append(Build.MANUFACTURER);
         sb.append(", modelClass=");
-        return k10.k(sb, Build.PRODUCT, "}");
+        return j10.k(sb, Build.PRODUCT, "}");
     }
 }

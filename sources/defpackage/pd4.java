@@ -1,45 +1,39 @@
 package defpackage;
 public final class pd4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final od4 j;
 
-    public pd4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+    public pd4(long j, int i, long j2, float f, float f2, float f3, float f4, od4 od4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = od4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof pd4) && obj.toString().equals(toString())) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        String l;
+    public final String a() {
+        Object valueOf;
         StringBuilder sb = new StringBuilder();
-        String str = "-";
-        Long l2 = this.a;
-        if (l2 == null) {
-            l = "-";
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        if (j != 0) {
+            valueOf = xz6.n(j, "g");
         } else {
-            l = l2.toString();
+            valueOf = Integer.valueOf(this.e);
         }
-        sb.append(l);
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str2 = this.c;
-        if (str2 != null) {
-            str = str2;
-        }
-        sb.append(str);
+        sb.append(valueOf);
         return sb.toString();
     }
 }

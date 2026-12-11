@@ -1,34 +1,147 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class nu5 extends ut5 {
-    @Override
-    public final vt5 a(Object obj) {
-        f(obj);
-        return this;
-    }
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Set;
+import java.util.SortedSet;
+public abstract class nu5 extends vt5 implements Set, j$.util.Set {
+    public static final int c = 0;
+    public transient bu5 b;
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
-    }
-
-    public final ou5 g() {
-        int i = this.b;
-        if (i != 0) {
-            Object[] objArr = this.a;
-            if (i != 1) {
-                ou5 p = ou5.p(i, objArr);
-                this.b = p.size();
-                this.c = true;
-                return p;
+    public static int o(int i) {
+        int max = Math.max(i, 2);
+        boolean z = true;
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1) << 1;
+            while (highestOneBit * 0.7d < max) {
+                highestOneBit <<= 1;
             }
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            int i2 = ou5.c;
-            return new ava(obj);
+            return highestOneBit;
         }
-        int i3 = ou5.c;
-        return th9.s;
+        if (max >= 1073741824) {
+            z = false;
+        }
+        g5f.e("collection too large", z);
+        return 1073741824;
+    }
+
+    public static nu5 p(int i, Object... objArr) {
+        if (i != 0) {
+            if (i != 1) {
+                int o = o(i);
+                Object[] objArr2 = new Object[o];
+                int i2 = o - 1;
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < i; i5++) {
+                    Object obj = objArr[i5];
+                    if (obj != null) {
+                        int hashCode = obj.hashCode();
+                        int a = fxe.a(hashCode);
+                        while (true) {
+                            int i6 = a & i2;
+                            Object obj2 = objArr2[i6];
+                            if (obj2 == null) {
+                                objArr[i4] = obj;
+                                objArr2[i6] = obj;
+                                i3 += hashCode;
+                                i4++;
+                                break;
+                            } else if (obj2.equals(obj)) {
+                                break;
+                            } else {
+                                a++;
+                            }
+                        }
+                    } else {
+                        t8d.i(gp9.k(i5, "at index "));
+                        return null;
+                    }
+                }
+                Arrays.fill(objArr, i4, i, (Object) null);
+                if (i4 == 1) {
+                    Object obj3 = objArr[0];
+                    Objects.requireNonNull(obj3);
+                    return new uua(obj3);
+                } else if (o(i4) < o / 2) {
+                    return p(i4, objArr);
+                } else {
+                    int length = objArr.length;
+                    if (i4 < (length >> 1) + (length >> 2)) {
+                        objArr = Arrays.copyOf(objArr, i4);
+                    }
+                    return new kh9(i3, i2, i4, objArr, objArr2);
+                }
+            }
+            Object obj4 = objArr[0];
+            Objects.requireNonNull(obj4);
+            return new uua(obj4);
+        }
+        return kh9.s;
+    }
+
+    public static nu5 q(Collection collection) {
+        if ((collection instanceof nu5) && !(collection instanceof SortedSet)) {
+            nu5 nu5Var = (nu5) collection;
+            if (!nu5Var.m()) {
+                return nu5Var;
+            }
+        }
+        Object[] array = collection.toArray();
+        return p(array.length, array);
+    }
+
+    public static nu5 s(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
+        boolean z;
+        if (objArr.length <= 2147483641) {
+            z = true;
+        } else {
+            z = false;
+        }
+        g5f.e("the total number of elements must fit in an int", z);
+        int length = objArr.length + 6;
+        Object[] objArr2 = new Object[length];
+        objArr2[0] = obj;
+        objArr2[1] = obj2;
+        objArr2[2] = obj3;
+        objArr2[3] = obj4;
+        objArr2[4] = obj5;
+        objArr2[5] = obj6;
+        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
+        return p(length, objArr2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof nu5) && (this instanceof kh9) && (((nu5) obj) instanceof kh9) && ((kh9) this).e != obj.hashCode()) {
+            return false;
+        }
+        return v7f.a(this, obj);
+    }
+
+    @Override
+    public bu5 h() {
+        bu5 bu5Var = this.b;
+        if (bu5Var == null) {
+            bu5 r = r();
+            this.b = r;
+            return r;
+        }
+        return bu5Var;
+    }
+
+    @Override
+    public int hashCode() {
+        return v7f.c(this);
+    }
+
+    public bu5 r() {
+        Object[] array = toArray(vt5.a);
+        zt5 zt5Var = bu5.b;
+        return bu5.o(array.length, array);
     }
 }

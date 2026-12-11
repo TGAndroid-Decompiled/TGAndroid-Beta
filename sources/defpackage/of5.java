@@ -12,9 +12,9 @@ public final class of5 extends kf5 {
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
+    public final zf9 x(ViewGroup viewGroup, int i) {
         jf5 jf5Var = new jf5(viewGroup.getContext());
-        jf5Var.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+        jf5Var.setPadding(am.M(22.0f), 0, am.M(22.0f), 0);
         if5 if5Var = new if5(jf5Var);
         rf5 rf5Var = this.h;
         View view = rf5Var.X0;

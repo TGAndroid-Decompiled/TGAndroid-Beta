@@ -1,46 +1,32 @@
 package defpackage;
 
-import java.util.Calendar;
-public final class xn0 implements xx7 {
+import android.text.SpannableStringBuilder;
+public final class xn0 implements Runnable {
     public final byte a;
-    public final long b;
-    public final Calendar c;
-    public final int d;
+    public final SpannableStringBuilder b;
 
-    public xn0(long j, Calendar calendar, int i, byte b) {
+    public xn0(SpannableStringBuilder spannableStringBuilder, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = calendar;
-        this.d = i;
+        this.b = spannableStringBuilder;
     }
 
     @Override
-    public final String d(int i) {
+    public final void run() {
         byte b = this.a;
-        int i2 = this.d;
-        Calendar calendar = this.c;
-        long j = this.b;
+        SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                if (i == 0) {
-                    return kh6.M0(2131748266, "MessageScheduleToday");
+                m41 Y = m41.Y();
+                if (Y != null) {
+                    Y.Q(2131624029, 30, spannableStringBuilder).j();
+                    return;
                 }
-                long j2 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j2);
-                if (calendar.get(1) == i2) {
-                    return kh6.D0().v0().format(j2);
-                }
-                return kh6.D0().x0().format(j2);
+                return;
             default:
-                if (i == 0) {
-                    return kh6.M0(2131748266, null);
-                }
-                long j3 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j3);
-                if (calendar.get(1) == i2) {
-                    return kh6.D0().z0().format(j3) + " " + kh6.D0().v0().format(j3);
-                }
-                return kh6.D0().x0().format(j3);
+                e41 I = b08.h().I(2131623990, jh6.M0(2131749503, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
+                return;
         }
     }
 }

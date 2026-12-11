@@ -1,53 +1,38 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class wf2 implements Runnable {
+import org.telegram.tgnet.tl.TL_stories;
+public final class wf2 implements xkc {
     public final byte a;
-    public final ng2 b;
+    public final mg2 b;
 
-    public wf2(ng2 ng2Var, byte b) {
+    public wf2(mg2 mg2Var, byte b) {
         this.a = b;
-        this.b = ng2Var;
+        this.b = mg2Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        ng2 ng2Var = this.b;
+        mg2 mg2Var = this.b;
         switch (b) {
             case 0:
-                ng2Var.m1.f();
-                return;
-            case 1:
-                ng2Var.z0(true);
-                return;
-            case 2:
-                kw1 kw1Var = ng2Var.q1;
-                e e0 = hab.e0(kw1Var.getMessagesController().M0(Long.valueOf(-kw1Var.a())), true);
-                ?? obj = new Object();
-                obj.a = true;
-                e0.setResourceProvider(kw1Var.getResourceProvider());
-                obj.c = new vc((byte) 23);
-                obj.d = new wf2(ng2Var, (byte) 3);
-                obj.b = new wf2(ng2Var, (byte) 4);
-                obj.e = true;
-                ng2Var.M1 = e0;
-                kw1Var.showAsSheet(e0, obj);
-                return;
-            case 3:
-                ng2Var.D0();
-                return;
-            case 4:
-                ng2Var.M1 = null;
-                return;
-            case 5:
-                ng2Var.D0();
-                return;
-            case 6:
-                ng2Var.M1 = null;
+                mg2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
+                mg2Var.T1 = true;
+                mg2Var.P0(true);
+                mg2Var.S1 = false;
                 return;
             default:
-                ng2Var.J1.c(ng2Var.v1);
+                fi1 fi1Var = (fi1) obj;
+                if (mg2Var.getContext() != null) {
+                    hw1 hw1Var = mg2Var.q1;
+                    da6 da6Var = new da6(22, mg2Var.a, mg2Var.H0, mg2Var.getContext(), hw1Var);
+                    da6Var.m1(fi1Var);
+                    da6Var.l1(mg2Var.U1, true);
+                    da6Var.n1(mg2Var.q1.a());
+                    da6Var.H2 = new vf2(mg2Var, (byte) 2);
+                    da6Var.show();
+                    return;
+                }
                 return;
         }
     }

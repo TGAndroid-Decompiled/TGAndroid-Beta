@@ -1,48 +1,59 @@
 package defpackage;
 
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
-public abstract class llc {
-    public static final ExecutorService a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class llc extends c4 {
+    public static final Parcelable.Creator<llc> CREATOR = new g3e((byte) 7);
+    public final String a;
+    public final String b;
 
-    static {
-        gf3 gf3Var = new gf3(new AtomicLong(1L), (byte) 1);
-        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), gf3Var, discardPolicy));
-        Runtime.getRuntime().addShutdownHook(new Thread(new a84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
-        a = unconfigurableExecutorService;
+    public llc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static void a(Task task) {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        task.continueWith(a, new j1c(countDownLatch, (byte) 9));
-        Looper mainLooper = Looper.getMainLooper();
-        Looper myLooper = Looper.myLooper();
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        if (mainLooper == myLooper) {
-            countDownLatch.await(3000L, timeUnit);
-        } else {
-            countDownLatch.await(4000L, timeUnit);
-        }
-        if (task.isSuccessful()) {
-            task.getResult();
-        } else if (!task.isCanceled()) {
-            if (task.isComplete()) {
-                zma.k(task.getException());
-                return;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
             }
-            throw new TimeoutException();
-        } else {
-            throw new CancellationException("Task is already canceled");
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
         }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof llc)) {
+            return false;
+        }
+        llc llcVar = (llc) obj;
+        if (af1.d(this.a, llcVar.a) && af1.d(this.b, llcVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.s(parcel, r);
     }
 }

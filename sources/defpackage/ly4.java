@@ -1,199 +1,70 @@
 package defpackage;
+public final class ly4 {
+    public static final ly4 h = new ly4(4201, 4096, 1);
+    public static final ly4 i = new ly4(1033, 1024, 1);
+    public static final ly4 j = new ly4(67, 64, 1);
+    public static final ly4 k = new ly4(19, 16, 1);
+    public static final ly4 l = new ly4(285, 256, 0);
+    public static final ly4 m = new ly4(301, 256, 1);
+    public final int[] a;
+    public final int[] b;
+    public final my4 c;
+    public final my4 d;
+    public final short e;
+    public final short f;
+    public final boolean g;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-public abstract class ly4 extends p3 {
-    private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
-    private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
-    static final int UNINITIALIZED_HASH_CODE = 0;
-    static final int UNINITIALIZED_SERIALIZED_SIZE = Integer.MAX_VALUE;
-    private static Map<Object, ly4> defaultInstanceMap = new ConcurrentHashMap();
-    private int memoizedSerializedSize;
-    protected iic unknownFields;
-
-    public ly4() {
-        this.memoizedHashCode = 0;
-        this.memoizedSerializedSize = -1;
-        this.unknownFields = iic.f;
-    }
-
-    public static ly4 d(Class cls) {
-        ly4 ly4Var = defaultInstanceMap.get(cls);
-        if (ly4Var == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                ly4Var = defaultInstanceMap.get(cls);
-            } catch (ClassNotFoundException e) {
-                hu3.e("Class initialization cannot fail.", e);
-                return null;
+    public ly4(int i2, int i3, int i4) {
+        this.f = i2;
+        this.e = i3;
+        this.g = i4;
+        this.a = new int[i3];
+        this.b = new int[i3];
+        int i5 = 1;
+        for (int i6 = 0; i6 < i3; i6++) {
+            this.a[i6] = i5;
+            i5 <<= 1;
+            if (i5 >= i3) {
+                i5 = (i5 ^ i2) & (i3 - 1);
             }
         }
-        if (ly4Var == null) {
-            try {
-                ly4 ly4Var2 = (ly4) ((ly4) tic.a.allocateInstance(cls)).c(6);
-                if (ly4Var2 != null) {
-                    defaultInstanceMap.put(cls, ly4Var2);
-                    return ly4Var2;
-                }
-                bqb.b();
-                return null;
-            } catch (InstantiationException e2) {
-                zma.k(e2);
-                return null;
+        for (int i7 = 0; i7 < i3 - 1; i7++) {
+            this.b[this.a[i7]] = i7;
+        }
+        this.c = new my4(this, new int[]{0});
+        this.d = new my4(this, new int[]{1});
+    }
+
+    public final my4 a(int i2, int i3) {
+        if (i2 >= 0) {
+            if (i3 == 0) {
+                return this.c;
             }
+            int[] iArr = new int[i2 + 1];
+            iArr[0] = i3;
+            return new my4(this, iArr);
         }
-        return ly4Var;
+        dc8.i();
+        return null;
     }
 
-    public static Object e(Method method, ly4 ly4Var, Object... objArr) {
-        try {
-            return method.invoke(ly4Var, objArr);
-        } catch (IllegalAccessException e) {
-            ffc.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (!(cause instanceof RuntimeException)) {
-                if (!(cause instanceof Error)) {
-                    ffc.g("Unexpected exception thrown by generated accessor method.", cause);
-                    return null;
-                }
-                throw ((Error) cause);
-            }
-            throw ((RuntimeException) cause);
+    public final int b(int i2) {
+        if (i2 != 0) {
+            int i3 = this.b[i2];
+            return this.a[(this.e - i3) - 1];
         }
+        throw new ArithmeticException();
     }
 
-    public static final boolean f(ly4 ly4Var, boolean z) {
-        byte byteValue = ((Byte) ly4Var.c(1)).byteValue();
-        if (byteValue == 1) {
-            return true;
+    public final int c(int i2, int i3) {
+        if (i2 != 0 && i3 != 0) {
+            int[] iArr = this.b;
+            return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
         }
-        if (byteValue == 0) {
-            return false;
-        }
-        z49 z49Var = z49.c;
-        z49Var.getClass();
-        boolean d = z49Var.a(ly4Var.getClass()).d(ly4Var);
-        if (z) {
-            ly4Var.c(2);
-        }
-        return d;
-    }
-
-    public static void j(Class cls, ly4 ly4Var) {
-        ly4Var.h();
-        defaultInstanceMap.put(cls, ly4Var);
-    }
-
-    @Override
-    public final int a(c2a c2aVar) {
-        int h;
-        int h2;
-        if (g()) {
-            if (c2aVar == null) {
-                z49 z49Var = z49.c;
-                z49Var.getClass();
-                h2 = z49Var.a(getClass()).h(this);
-            } else {
-                h2 = c2aVar.h(this);
-            }
-            if (h2 >= 0) {
-                return h2;
-            }
-            bqb.d(op9.k(h2, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.memoizedSerializedSize;
-        if ((i & Integer.MAX_VALUE) != Integer.MAX_VALUE) {
-            return i & Integer.MAX_VALUE;
-        }
-        if (c2aVar == null) {
-            z49 z49Var2 = z49.c;
-            z49Var2.getClass();
-            h = z49Var2.a(getClass()).h(this);
-        } else {
-            h = c2aVar.h(this);
-        }
-        k(h);
-        return h;
-    }
-
-    @Override
-    public final void b(xm2 xm2Var) {
-        z49 z49Var = z49.c;
-        z49Var.getClass();
-        c2a a = z49Var.a(getClass());
-        xu9 xu9Var = xm2Var.a;
-        if (xu9Var == null) {
-            xu9Var = new xu9(xm2Var);
-        }
-        a.g(this, xu9Var);
-    }
-
-    public abstract Object c(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        z49 z49Var = z49.c;
-        z49Var.getClass();
-        return z49Var.a(getClass()).e(this, (ly4) obj);
-    }
-
-    public final boolean g() {
-        if ((this.memoizedSerializedSize & Integer.MIN_VALUE) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h() {
-        this.memoizedSerializedSize &= Integer.MAX_VALUE;
-    }
-
-    public final int hashCode() {
-        if (g()) {
-            z49 z49Var = z49.c;
-            z49Var.getClass();
-            return z49Var.a(getClass()).f(this);
-        }
-        int i = this.memoizedHashCode;
-        if (i == 0) {
-            z49 z49Var2 = z49.c;
-            z49Var2.getClass();
-            int f = z49Var2.a(getClass()).f(this);
-            this.memoizedHashCode = f;
-            return f;
-        }
-        return i;
-    }
-
-    public final ly4 i() {
-        return (ly4) c(4);
-    }
-
-    public final void k(int i) {
-        if (i >= 0) {
-            this.memoizedSerializedSize = (this.memoizedSerializedSize & Integer.MIN_VALUE) | (i & Integer.MAX_VALUE);
-        } else {
-            bqb.d(op9.k(i, "serialized size must be non-negative, was "));
-        }
+        return 0;
     }
 
     public final String toString() {
-        String obj = super.toString();
-        char[] cArr = ca7.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        ca7.c(this, sb, 0);
-        return sb.toString();
+        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

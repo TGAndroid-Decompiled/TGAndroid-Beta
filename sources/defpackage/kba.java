@@ -1,37 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-public final class kba extends a4a {
-    public wx9 f;
-    public final xba h;
+import android.view.View;
+public final class kba extends View {
+    public final byte a;
+    public final mba b;
 
-    public kba(xba xbaVar, Context context, g83 g83Var) {
-        super(context, 13.0f, g83Var);
-        this.h = xbaVar;
+    public kba(mba mbaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = mbaVar;
     }
 
     @Override
-    public final void a(String str) {
-        wx9 wx9Var = this.f;
-        if (wx9Var != null) {
-            bm.r(wx9Var);
-        }
-        this.f = new wx9(this, str, (byte) 16);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        wx9 wx9Var2 = this.f;
-        if (!isEmpty) {
-            bm.g3(wx9Var2, 300L);
-        } else {
-            wx9Var2.run();
-        }
-        if (this.f != null) {
-            xba xbaVar = this.h;
-            if (!xbaVar.R) {
-                xbaVar.R = true;
-                xbaVar.x.E();
-                xbaVar.y.g1(0, -xbaVar.r.getPaddingTop());
-            }
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        mba mbaVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(mbaVar.d.e), 1073741824));
+                return;
+            default:
+                qba qbaVar = mbaVar.d;
+                int i3 = qbaVar.y.J;
+                if (i3 >= qbaVar.r.getPaddingTop() && !qbaVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                return;
         }
     }
 }

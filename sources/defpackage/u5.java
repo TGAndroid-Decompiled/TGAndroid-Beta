@@ -21,7 +21,7 @@ public final class u5 extends s6 {
         if (aVar.M0 && this.a && aVar.x != 0) {
             rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
-            aVar.L0.l(canvas, 0.0f, rect, paint);
+            aVar.L0.j(canvas, 0.0f, rect, paint);
         }
         super.dispatchDraw(canvas);
     }

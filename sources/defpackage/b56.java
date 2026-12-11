@@ -1,29 +1,24 @@
 package defpackage;
 
+import android.view.View;
 import org.telegram.ui.LanguageSelectActivity;
-public final class b56 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
+public final class b56 extends he3 {
+    public final LanguageSelectActivity F;
 
-    public b56(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
+    public b56(LanguageSelectActivity languageSelectActivity) {
+        this.F = languageSelectActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.l0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.h0();
-                return;
+    public final void P(zf9 zf9Var) {
+        View view;
+        LanguageSelectActivity languageSelectActivity = this.F;
+        languageSelectActivity.b.invalidate();
+        ye9 ye9Var = languageSelectActivity.b;
+        int i = ye9Var.D1;
+        if (i != -1 && (view = ye9Var.E1) != null) {
+            ye9Var.s1(i, view);
+            ye9Var.invalidate();
         }
     }
 }

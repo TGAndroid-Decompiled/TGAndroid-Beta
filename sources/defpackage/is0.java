@@ -1,116 +1,95 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class is0 extends gb5 {
-    public final byte Q;
-    public final KeyEvent.Callback R;
+public final class is0 extends jf9 {
+    public final byte a;
+    public final ps0 b;
 
-    public is0(fdb fdbVar) {
-        super(5);
-        this.Q = (byte) 4;
-        this.R = fdbVar;
+    public is0(ps0 ps0Var, byte b) {
+        this.a = b;
+        this.b = ps0Var;
     }
 
     @Override
-    public final boolean X0() {
-        switch (this.Q) {
-            case 4:
-                if (((fdb) this.R).M1 != null && kh6.a0) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.X0();
-        }
-    }
-
-    @Override
-    public final void a0(mj2 mj2Var, fg9 fg9Var) {
-        switch (this.Q) {
-            case 3:
-                super.a0(mj2Var, fg9Var);
-                mx4 mx4Var = (mx4) this.R;
-                if (mx4Var.V) {
-                    mx4Var.V = false;
-                    mx4Var.a();
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        byte b = this.a;
+        boolean z5 = true;
+        ps0 ps0Var = this.b;
+        switch (b) {
+            case 0:
+                if (view instanceof hra) {
+                    hra hraVar = (hra) view;
+                    ps0Var.f.getClass();
+                    int S = RecyclerView.S(hraVar);
+                    int i = ps0Var.h.J;
+                    if (S < i) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    hraVar.b0 = z;
+                    int i2 = S % i;
+                    if (i2 == 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    hraVar.W = z2;
+                    if (i2 != i - 1) {
+                        z5 = false;
+                    }
+                    hraVar.a0 = z5;
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
                     return;
                 }
+                rect.left = 0;
+                rect.top = 0;
+                rect.bottom = 0;
+                rect.right = 0;
                 return;
             default:
-                super.a0(mj2Var, fg9Var);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        switch (this.Q) {
-            case 2:
-                if (!((ChatAttachAlertPhotoLayout) this.R).b1 && super.e()) {
-                    return true;
+                if (view instanceof hra) {
+                    hra hraVar2 = (hra) view;
+                    ps0Var.r.getClass();
+                    int S2 = RecyclerView.S(hraVar2);
+                    int i3 = ps0Var.s.J;
+                    if (S2 < i3) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    hraVar2.b0 = z3;
+                    int i4 = S2 % i3;
+                    if (i4 == 0) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    hraVar2.W = z4;
+                    if (i4 != i3 - 1) {
+                        z5 = false;
+                    }
+                    hraVar2.a0 = z5;
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    return;
                 }
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override
-    public final int n0(int i, mj2 mj2Var, fg9 fg9Var) {
-        switch (this.Q) {
-            case 0:
-                if (((os0) this.R).b) {
-                    i = 0;
-                }
-                return super.n0(i, mj2Var, fg9Var);
-            default:
-                return super.n0(i, mj2Var, fg9Var);
-        }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, fg9 fg9Var, int i) {
-        switch (this.Q) {
-            case 1:
-                b42 b42Var = new b42(this, recyclerView.getContext());
-                b42Var.a = i;
-                v0(b42Var);
-                return;
-            case 2:
-                i72 i72Var = new i72(this, recyclerView.getContext());
-                i72Var.a = i;
-                v0(i72Var);
-                return;
-            default:
-                super.u0(recyclerView, fg9Var, i);
+                rect.left = 0;
+                rect.top = 0;
+                rect.bottom = 0;
+                rect.right = 0;
                 return;
         }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-            case 2:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    public is0(FrameLayout frameLayout, byte b) {
-        super(3);
-        this.Q = b;
-        this.R = frameLayout;
-    }
-
-    public is0(t22 t22Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = t22Var;
     }
 }

@@ -1,96 +1,106 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
 import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
-import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
+import java.util.LinkedHashMap;
 import java.util.concurrent.Executor;
-public final class u43 implements fv4 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class u43 extends w43 {
+    public final Context e;
+    public n43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final w33 i;
 
-    public u43(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public u43(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new w33(this, new Handler(Looper.getMainLooper()), (byte) 1);
     }
 
-    @Override
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        whc whcVar = whc.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                CancellationSignal cancellationSignal = (CancellationSignal) obj3;
-                w43 w43Var = (w43) obj2;
-                Context context = w43Var.e;
-                ri0 ri0Var = (ri0) obj;
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!m53.a(cancellationSignal)) {
-                    Intent intent = new Intent(context, HiddenActivity.class);
-                    y43.a(w43Var.i, intent, "BEGIN_SIGN_IN");
-                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", ri0Var.a);
-                    try {
-                        context.startActivity(intent);
-                    } catch (Exception unused) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!m53.a(cancellationSignal)) {
-                            w43Var.f().execute(new ab2(w43Var, (byte) 24));
-                        }
-                    }
-                }
-                return whcVar;
-            case 1:
-                CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
-                d53 d53Var = (d53) obj2;
-                Context context2 = d53Var.e;
-                PendingIntent pendingIntent = (PendingIntent) obj;
-                pendingIntent.getClass();
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!m53.a(cancellationSignal2)) {
-                    Intent intent2 = new Intent(context2, HiddenActivity.class);
-                    y43.a(d53Var.i, intent2, "CREATE_PUBLIC_KEY_CREDENTIAL");
-                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
-                    try {
-                        context2.startActivity(intent2);
-                    } catch (Exception unused2) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!m53.a(cancellationSignal2)) {
-                            Executor executor = d53Var.g;
-                            if (executor != null) {
-                                executor.execute(new b53(d53Var, (byte) 0));
-                            } else {
-                                hx5.e("executor");
-                                throw null;
-                            }
-                        }
-                    }
-                }
-                return whcVar;
-            case 2:
-                j53 j53Var = (j53) obj2;
-                Context context3 = j53Var.e;
-                je8 je8Var = (je8) obj;
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!m53.a((CancellationSignal) obj3)) {
-                    Intent intent3 = new Intent(context3, IdentityCredentialApiHiddenActivity.class);
-                    intent3.setFlags(65536);
-                    intent3.putExtra("RESULT_RECEIVER", y43.c(j53Var.i));
-                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", je8Var.a);
-                    intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
-                    context3.startActivity(intent3);
-                }
-                return whcVar;
-            default:
-                Throwable th = (Throwable) obj;
-                ((yj5) obj3).c.removeCallbacks((qzd) obj2);
-                return whcVar;
+    public final defpackage.bz4 d(defpackage.xsa r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u43.d(xsa):bz4");
+    }
+
+    public final n43 e() {
+        n43 n43Var = this.f;
+        if (n43Var != null) {
+            return n43Var;
         }
+        fx5.e("callback");
+        throw null;
+    }
+
+    public final Executor f() {
+        Executor executor = this.g;
+        if (executor != null) {
+            return executor;
+        }
+        fx5.e("executor");
+        throw null;
+    }
+
+    public final void g(az4 az4Var, CancellationSignal cancellationSignal, Executor executor, n43 n43Var) {
+        boolean z;
+        az4Var.getClass();
+        n43Var.getClass();
+        executor.getClass();
+        this.h = cancellationSignal;
+        this.f = n43Var;
+        this.g = executor;
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (k53.a(cancellationSignal)) {
+            return;
+        }
+        Context context = this.e;
+        context.getClass();
+        qi0 qi0Var = new qi0(false);
+        ni0 ni0Var = new ni0(false, null, null, true, null, null, false);
+        pi0 pi0Var = new pi0(false, null, null);
+        oi0 oi0Var = new oi0(null, false);
+        PackageManager packageManager = context.getPackageManager();
+        packageManager.getClass();
+        long j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
+        pi0 pi0Var2 = pi0Var;
+        oi0 oi0Var2 = oi0Var;
+        boolean z2 = false;
+        for (p43 p43Var : az4Var.a) {
+            if ((p43Var instanceof fz4) && !z2) {
+                if (j >= 231815000) {
+                    LinkedHashMap linkedHashMap = v59.a;
+                    oi0Var2 = new oi0(((fz4) p43Var).e, true);
+                } else {
+                    LinkedHashMap linkedHashMap2 = v59.a;
+                    JSONObject jSONObject = new JSONObject(((fz4) p43Var).e);
+                    String optString = jSONObject.optString("rpId", "");
+                    optString.getClass();
+                    if (optString.length() != 0) {
+                        pi0Var2 = new pi0(true, b6f.a(jSONObject), optString);
+                    } else {
+                        throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
+                    }
+                }
+                z2 = true;
+            }
+        }
+        if (j > 241217000) {
+            z = az4Var.b;
+        } else {
+            z = false;
+        }
+        fhd a = qye.a(context);
+        new ni0(false, null, null, true, null, null, false);
+        ri0 ri0Var = new ri0(qi0Var, ni0Var, a.l, false, 0, pi0Var2, oi0Var2, z);
+        esb b = fsb.b();
+        b.c = new hb4[]{new hb4("auth_api_credentials_begin_sign_in", 8L)};
+        b.a = new r6d(a, ri0Var);
+        b.b = false;
+        b.d = (char) 1553;
+        a.e(0, b.a()).addOnSuccessListener(new lv2(new s43(cancellationSignal, this, (byte) 0), (byte) 8)).addOnFailureListener(new l92(this, cancellationSignal, (byte) 13));
     }
 }

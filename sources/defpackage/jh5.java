@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class jh5 extends qua {
+public final class jh5 extends kua {
     public float O0;
     public final int P0;
     public final mh5 Q0;
@@ -21,9 +21,9 @@ public final class jh5 extends qua {
     public final void setAlpha(float f) {
         this.O0 = f;
         mh5 mh5Var = this.Q0;
-        qua[] quaVarArr = mh5Var.d;
+        kua[] kuaVarArr = mh5Var.d;
         if (this.P0 == 4) {
-            float fullAlpha = quaVarArr[4].getFullAlpha();
+            float fullAlpha = kuaVarArr[4].getFullAlpha();
             if (mh5Var.c()) {
                 float f2 = mh5Var.f0;
                 if (f2 > 0.0f) {
@@ -39,7 +39,7 @@ public final class jh5 extends qua {
                 return;
             }
         }
-        super.setAlpha((1.0f - quaVarArr[4].getFullAlpha()) * f);
+        super.setAlpha((1.0f - kuaVarArr[4].getFullAlpha()) * f);
     }
 
     @Override
@@ -47,10 +47,10 @@ public final class jh5 extends qua {
         super.setFullAlpha(f);
         int i = 0;
         while (true) {
-            qua[] quaVarArr = this.Q0.d;
-            if (i < quaVarArr.length) {
-                qua quaVar = quaVarArr[i];
-                quaVar.setAlpha(quaVar.getAlpha());
+            kua[] kuaVarArr = this.Q0.d;
+            if (i < kuaVarArr.length) {
+                kua kuaVar = kuaVarArr[i];
+                kuaVar.setAlpha(kuaVar.getAlpha());
                 i++;
             } else {
                 return;

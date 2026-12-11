@@ -3,25 +3,25 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class y15 extends rgc {
+public final class y15 extends fgc {
     public static final int b = 0;
 
     static {
-        rgc.h(new rgc());
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        cba cbaVar = (cba) view;
-        cbaVar.setUser((TLRPC.User) sgcVar.H);
-        cbaVar.c(sgcVar.e, false);
-        cbaVar.setDivider(z);
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        vaa vaaVar = (vaa) view;
+        vaaVar.setUser((TLRPC.User) ggcVar.H);
+        vaaVar.c(ggcVar.e, false);
+        vaaVar.setDivider(z);
     }
 
     @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        cba cbaVar = new cba(context, false, true, iwbVar, false);
-        cbaVar.setCellBackgroundVisible(false);
-        return cbaVar;
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        vaa vaaVar = new vaa(context, false, true, ewbVar, false);
+        vaaVar.setCellBackgroundVisible(false);
+        return vaaVar;
     }
 }

@@ -1,6 +1,21 @@
 package defpackage;
+
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class rxe {
-    public static boolean a(defpackage.md3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxe.a(md3, boolean):boolean");
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

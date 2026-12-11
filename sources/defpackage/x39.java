@@ -1,30 +1,14 @@
 package defpackage;
+public final class x39 extends es4 {
+    public final c49 b;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-public final class x39 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TL_wallet.card c;
-
-    public x39(e eVar, TL_wallet.card cardVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+    public x39(c49 c49Var, q6a q6aVar) {
+        super(q6aVar);
+        this.b = c49Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new a3d(eVar.getCurrentAccount(), cardVar.address));
-                return;
-            default:
-                eVar.presentFragment(new a3d(eVar.getCurrentAccount(), cardVar.address));
-                return;
-        }
+    public final long h() {
+        return this.b.U;
     }
 }

@@ -1,55 +1,87 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
-public final class amb extends AsyncTask {
-    public final String a;
-    public final ke1 b;
-    public final tm4 c;
-    public final dk9 d;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+import java.util.HashSet;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+public final class amb extends SSLSocketFactory {
+    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
+    public final boolean b;
+    public final boolean c;
 
-    public amb(dk9 dk9Var, String str, ke1 ke1Var, tm4 tm4Var) {
-        this.d = dk9Var;
-        this.a = str;
-        this.b = ke1Var;
-        this.c = tm4Var;
-    }
-
-    @Override
-    public final Object doInBackground(Object[] objArr) {
-        Void[] voidArr = (Void[]) objArr;
-        dk9 dk9Var = this.d;
+    public amb() {
+        String[] strArr;
         try {
-            kv9 c = dmb.c(x8f.a(this.b), new dk9(this.a, (byte) 0));
-            Object obj = dk9Var.b;
-            return new bmb(c, null);
-        } catch (emb e) {
-            Object obj2 = dk9Var.b;
-            return new bmb(null, e);
+            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
+        } catch (NoSuchAlgorithmException unused) {
+            strArr = new String[0];
         }
+        boolean z = false;
+        boolean z2 = false;
+        for (String str : strArr) {
+            if (str.equals("TLSv1.1")) {
+                z = true;
+            } else if (str.equals("TLSv1.2")) {
+                z2 = true;
+            }
+        }
+        this.b = z;
+        this.c = z2;
+    }
+
+    public final Socket a(Socket socket) {
+        if (!(socket instanceof SSLSocket)) {
+            return socket;
+        }
+        SSLSocket sSLSocket = (SSLSocket) socket;
+        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
+        if (this.b) {
+            hashSet.add("TLSv1.1");
+        }
+        if (this.c) {
+            hashSet.add("TLSv1.2");
+        }
+        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
+        return sSLSocket;
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        bmb bmbVar = (bmb) obj;
-        Object obj2 = this.d.b;
-        kv9 kv9Var = bmbVar.a;
-        tm4 tm4Var = this.c;
-        if (kv9Var != null) {
-            p pVar = (p) tm4Var.b;
-            if (pVar.R0) {
-                return;
-            }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) kv9Var.c, (String) kv9Var.b);
-            bm.f3(new o28(tm4Var, (byte) 11));
-            return;
-        }
-        emb embVar = bmbVar.b;
-        if (embVar != null) {
-            tm4Var.Z(embVar);
-        } else {
-            tm4Var.Z(new RuntimeException("Somehow got neither a token response or an error response"));
-        }
+    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
+        return a(this.a.createSocket(socket, str, i, z));
+    }
+
+    @Override
+    public final String[] getDefaultCipherSuites() {
+        return this.a.getDefaultCipherSuites();
+    }
+
+    @Override
+    public final String[] getSupportedCipherSuites() {
+        return this.a.getSupportedCipherSuites();
+    }
+
+    @Override
+    public final Socket createSocket(String str, int i) {
+        return a(this.a.createSocket(str, i));
+    }
+
+    @Override
+    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
+        return a(this.a.createSocket(str, i, inetAddress, i2));
+    }
+
+    @Override
+    public final Socket createSocket(InetAddress inetAddress, int i) {
+        return a(this.a.createSocket(inetAddress, i));
+    }
+
+    @Override
+    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
+        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
     }
 }

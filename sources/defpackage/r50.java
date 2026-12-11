@@ -8,7 +8,7 @@ public final class r50 {
 
     public r50(s50 s50Var) {
         this.c = s50Var;
-        Handler q = wkc.q(null);
+        Handler q = nkc.q(null);
         this.a = q;
         q50 q50Var = new q50(this);
         this.b = q50Var;

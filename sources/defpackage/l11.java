@@ -27,7 +27,7 @@ public final class l11 implements VideoSink {
                 }
                 return;
             case 1:
-                Iterator it = ((qz9) obj).a.iterator();
+                Iterator it = ((hz9) obj).a.iterator();
                 while (it.hasNext()) {
                     ((VideoSink) it.next()).onFrame(videoFrame);
                 }

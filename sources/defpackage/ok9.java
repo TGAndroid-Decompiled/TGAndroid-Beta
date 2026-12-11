@@ -1,13 +1,12 @@
 package defpackage;
-
-import android.view.View;
-public final class ok9 extends c8 {
+public final class ok9 extends pm {
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = bm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    public final int getIntrinsicHeight() {
+        return am.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return am.M(24.0f);
     }
 }

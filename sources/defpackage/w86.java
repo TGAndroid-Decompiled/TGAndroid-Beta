@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.app.Activity;
-import android.os.Bundle;
-public final class w86 extends d54 {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        int i = wj9.b;
-        uj9.b(activity);
-    }
+public interface w86 extends y86 {
+    void b(z86 z86Var, p86 p86Var);
 }

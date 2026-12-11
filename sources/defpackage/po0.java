@@ -1,27 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class po0 implements RequestDelegate {
+public final class po0 implements Runnable {
     public final byte a;
-    public final glc b;
-    public final glc c;
+    public final TLRPC.Chat b;
+    public final int c;
+    public final ArrayList d;
+    public final xkc e;
 
-    public po0(glc glcVar, glc glcVar2, byte b) {
+    public po0(TLRPC.Chat chat, int i, ArrayList arrayList, xkc xkcVar, byte b) {
         this.a = b;
-        this.b = glcVar;
-        this.c = glcVar2;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = xkcVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        xkc xkcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
             case 0:
-                bm.f3(new wx6(tL_error, this.b, this.c));
+                if (chat == null) {
+                    xo0.o(i, arrayList);
+                }
+                xkcVar.a(arrayList);
                 return;
             default:
-                bm.f3(new nf7(tL_error, this.b, tLObject, this.c, (byte) 9));
+                if (chat == null) {
+                    xo0.o(i, arrayList);
+                }
+                xkcVar.a(arrayList);
                 return;
         }
     }

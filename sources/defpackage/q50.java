@@ -10,14 +10,14 @@ public final class q50 extends AudioTrack$StreamEventCallback {
     }
 
     public final void onDataRequest(AudioTrack audioTrack, int i) {
-        this.a.c.i.e(-1, new g10((byte) 4));
+        this.a.c.i.e(-1, new f10((byte) 4));
     }
 
     public final void onPresentationEnded(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new g10((byte) 5));
+        this.a.c.i.e(-1, new f10((byte) 5));
     }
 
     public final void onTearDown(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new g10((byte) 4));
+        this.a.c.i.e(-1, new f10((byte) 4));
     }
 }

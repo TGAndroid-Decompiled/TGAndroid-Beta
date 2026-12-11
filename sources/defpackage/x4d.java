@@ -1,6 +1,16 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public interface x4d {
-    void G(Canvas canvas, l4d l4dVar);
+import java.io.File;
+public final class x4d {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
+
+    public x4d(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
+    }
 }

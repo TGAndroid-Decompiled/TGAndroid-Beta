@@ -1,13 +1,14 @@
 package defpackage;
-public final class pua extends cnb {
-    public final og3 c;
-
-    public pua(og3 og3Var) {
-        this.c = og3Var;
+public final class pua extends hob implements rv4 {
+    @Override
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        return new hob(2, dz2Var);
     }
 
     @Override
-    public final void release() {
-        this.c.o(this);
+    public final Object invoke(Object obj, Object obj2) {
+        mhc mhcVar = mhc.a;
+        ((pua) create((vp4) obj, (dz2) obj2)).invokeSuspend(mhcVar);
+        return mhcVar;
     }
 }

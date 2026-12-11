@@ -1,28 +1,12 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
-public final class pjb extends ImageSpan {
-    public final Drawable a;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class pjb extends kn2 {
+    public final bkb y0;
 
-    public pjb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    public pjb(bkb bkbVar, Activity activity, cn0 cn0Var, FrameLayout frameLayout, e83 e83Var) {
+        super(activity, cn0Var, frameLayout, e83Var);
+        this.y0 = bkbVar;
     }
 }

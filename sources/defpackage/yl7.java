@@ -1,31 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
-public final class yl7 {
-    public final dq4 a;
-    public final j37 b;
-    public final HashMap c;
+import java.util.ArrayList;
+public final class yl7 extends jga {
+    public final ArrayList a;
 
-    public yl7(Context context, j37 j37Var) {
-        dq4 dq4Var = new dq4(context);
-        this.c = new HashMap();
-        this.a = dq4Var;
-        this.b = j37Var;
+    public yl7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    public final synchronized qdc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (qdc) this.c.get(str);
-        }
-        CctBackendFactory j = this.a.j(str);
-        if (j == null) {
-            return null;
-        }
-        j37 j37Var = this.b;
-        qdc create = j.create(new wa0((Context) j37Var.b, (nl2) j37Var.c, (nl2) j37Var.d, str));
-        this.c.put(str, create);
-        return create;
+    public yl7(ArrayList arrayList, String str, yl7 yl7Var) {
+        super(str, yl7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

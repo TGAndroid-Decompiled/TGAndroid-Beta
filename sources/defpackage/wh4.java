@@ -1,55 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class wh4 implements vd, xe9 {
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class wh4 implements Comparator {
     public final byte a;
-    public final zi4 b;
+    public final LongSparseIntArray b;
 
-    public wh4(zi4 zi4Var, byte b) {
+    public wh4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.b = zi4Var;
+        this.b = longSparseIntArray;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        zi4 zi4Var = this.b;
-        qi4 qi4Var = (qi4) zi4Var.Q.get(i);
-        if (qi4Var != null && (view instanceof kjc)) {
-            kjc kjcVar = (kjc) view;
-            zi4Var.B0(qi4Var, kjcVar.getName(), kjcVar.getCurrentObject(), qi4Var.g);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void m(de deVar, int i) {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        zi4 zi4Var = this.b;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                zi4Var.w0();
-                return;
-            case 1:
-            default:
-                zi4Var.finishFragment();
-                return;
-            case 2:
-                de deVar2 = null;
-                if (zi4Var.getParentActivity() != null) {
-                    de deVar3 = new de(3, null, zi4Var.getParentActivity());
-                    deVar3.j0 = false;
-                    deVar3.show();
-                    deVar2 = deVar3;
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i > i2) {
+                    return 1;
                 }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = zi4Var.r.a;
-                zi4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new zy3(zi4Var, deVar2, (byte) 2));
-                return;
-            case 3:
-                zi4Var.w0();
-                return;
+                if (i >= i2) {
+                    return 0;
+                }
+                return -1;
+            case 1:
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 > i4) {
+                    return 1;
+                }
+                if (i3 >= i4) {
+                    return 0;
+                }
+                return -1;
+            default:
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 < i6) {
+                    return 1;
+                }
+                if (i5 <= i6) {
+                    return 0;
+                }
+                return -1;
         }
     }
 }

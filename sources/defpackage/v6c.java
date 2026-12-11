@@ -1,25 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class v6c implements Runnable {
-    public final byte a;
-    public final f7c b;
-    public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
-
-    public v6c(f7c f7cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = f7cVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
-    }
-
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class v6c implements RequestDelegate {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6c.run():void");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

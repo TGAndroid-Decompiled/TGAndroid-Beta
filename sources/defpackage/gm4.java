@@ -18,13 +18,13 @@ public final class gm4 implements OnSuccessListener {
         FirebaseMessaging firebaseMessaging = this.b;
         switch (b) {
             case 0:
-                c9c c9cVar = (c9c) obj;
-                if (firebaseMessaging.f.y() && c9cVar.g.a() != null) {
-                    synchronized (c9cVar) {
-                        z = c9cVar.f;
+                v8c v8cVar = (v8c) obj;
+                if (firebaseMessaging.f.z() && v8cVar.g.a() != null) {
+                    synchronized (v8cVar) {
+                        z = v8cVar.f;
                     }
                     if (!z) {
-                        c9cVar.e(0L);
+                        v8cVar.e(0L);
                         return;
                     }
                     return;
@@ -33,7 +33,7 @@ public final class gm4 implements OnSuccessListener {
             default:
                 ul2 ul2Var = (ul2) obj;
                 if (ul2Var != null) {
-                    c3f.b(ul2Var.a);
+                    t2f.b(ul2Var.a);
                     firebaseMessaging.e();
                     return;
                 }

@@ -52,7 +52,7 @@ public final class lt implements Iterator {
             this.c = true;
             return f;
         }
-        pb5.o();
+        pb5.n();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class lt implements Iterator {
             this.c = false;
             return;
         }
-        bqb.d("Call next() before removing an element.");
+        xpb.d("Call next() before removing an element.");
     }
 
     public lt(qt qtVar) {

@@ -1,20 +1,9 @@
 package defpackage;
-public final class vz9 extends hz2 {
-    public uga a;
-    public xp7 b;
-    public Object c;
-    public final uga d;
-    public int e;
-
-    public vz9(uga ugaVar, hz2 hz2Var) {
-        super(hz2Var);
-        this.d = ugaVar;
-    }
+public final class vz9 extends dw4 implements tv4 {
+    public static final vz9 a = new dw4(3, vp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.Z(this);
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((vp4) obj).c(obj2, (dz2) obj3);
     }
 }

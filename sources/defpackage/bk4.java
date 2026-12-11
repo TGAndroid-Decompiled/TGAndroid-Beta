@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.HashSet;
-public final class bk4 extends View implements fwb {
+public final class bk4 extends View implements bwb {
     public final ho a;
-    public qm0 b;
+    public rm0 b;
     public String c;
 
     public bk4(Activity activity) {
@@ -16,8 +16,8 @@ public final class bk4 extends View implements fwb {
         this.a = hoVar;
         hoVar.u(-1);
         hoVar.b = 17;
-        hoVar.x(bm.o());
-        hoVar.w(bm.M(14.0f));
+        hoVar.x(am.o());
+        hoVar.w(am.M(14.0f));
         hoVar.setCallback(this);
     }
 
@@ -25,12 +25,12 @@ public final class bk4 extends View implements fwb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         ho hoVar = this.a;
-        int O = (int) (bm.O(30.0f) + hoVar.c());
+        int O = (int) (am.O(30.0f) + hoVar.c());
         int width = (getWidth() - O) / 2;
         int i = O + width;
-        qm0 qm0Var = this.b;
-        if (qm0Var != null) {
-            qm0Var.setBounds(width, 0, i, getHeight());
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.setBounds(width, 0, i, getHeight());
             this.b.draw(canvas);
         }
         hoVar.draw(canvas);
@@ -44,9 +44,9 @@ public final class bk4 extends View implements fwb {
 
     @Override
     public final void updateColors() {
-        qm0 qm0Var = this.b;
-        if (qm0Var != null) {
-            qm0Var.updateColors();
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.updateColors();
             invalidate();
         }
     }

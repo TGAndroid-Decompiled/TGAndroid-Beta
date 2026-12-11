@@ -13,7 +13,7 @@ public final class o61 extends ah0 {
         super(false);
         n61 n61Var = new n61(bArr);
         this.a = n61Var;
-        p5f.f(bArr.length > 0);
+        g5f.f(bArr.length > 0);
     }
 
     @Override
@@ -32,14 +32,14 @@ public final class o61 extends ah0 {
     }
 
     @Override
-    public final long open(w93 w93Var) {
-        transferInitializing(w93Var);
-        Uri uri = w93Var.a;
-        long j = w93Var.f;
+    public final long open(u93 u93Var) {
+        transferInitializing(u93Var);
+        Uri uri = u93Var.a;
+        long j = u93Var.f;
         this.b = uri;
         byte[] bArr = this.a.a;
         this.c = bArr;
-        long j2 = w93Var.e;
+        long j2 = u93Var.e;
         if (j2 <= bArr.length) {
             int i = (int) j2;
             this.d = i;
@@ -50,13 +50,13 @@ public final class o61 extends ah0 {
                 this.e = (int) Math.min(length, j);
             }
             this.f = true;
-            transferStarted(w93Var);
+            transferStarted(u93Var);
             if (i2 != 0) {
                 return j;
             }
             return this.e;
         }
-        throw new t93(2008);
+        throw new r93(2008);
     }
 
     @Override

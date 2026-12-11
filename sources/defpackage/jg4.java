@@ -1,44 +1,88 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class jg4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final pa7 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Map;
+public final class jg4 extends p46 implements dv4 {
+    public static final jg4 c = new jg4(1, (byte) 0);
+    public static final jg4 d = new jg4(1, (byte) 1);
+    public static final jg4 e = new jg4(1, (byte) 2);
+    public final byte b;
 
-    public jg4(int i, pa7 pa7Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = pa7Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? hf4.s(null, document) : str;
-        a();
+    public jg4(int i, byte b) {
+        super(i);
+        this.b = b;
     }
 
-    public final void a() {
-        boolean z;
-        boolean z2 = false;
-        String str = this.c;
-        if (str != null) {
-            z = nq1.u(str);
-        } else {
-            z = false;
+    @Override
+    public final Object invoke(Object obj) {
+        String valueOf;
+        byte[] bArr;
+        int i;
+        switch (this.b) {
+            case 0:
+                File file = (File) obj;
+                file.getClass();
+                String absolutePath = file.getCanonicalFile().getAbsolutePath();
+                absolutePath.getClass();
+                return new qua(absolutePath);
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                entry.getClass();
+                Object value = entry.getValue();
+                if (value instanceof byte[]) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((CharSequence) "[");
+                    int i2 = 0;
+                    for (byte b : (byte[]) value) {
+                        i2++;
+                        if (i2 > 1) {
+                            sb.append((CharSequence) ", ");
+                        }
+                        sb.append((CharSequence) String.valueOf((int) b));
+                    }
+                    sb.append((CharSequence) "]");
+                    valueOf = sb.toString();
+                } else {
+                    valueOf = String.valueOf(entry.getValue());
+                }
+                return xz6.o(((qr8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
+            default:
+                ArrayList arrayList = ((udd) obj).a;
+                ArrayList arrayList2 = new ArrayList(un2.c(arrayList, 10));
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    qdd qddVar = (qdd) obj2;
+                    int i4 = qddVar.c;
+                    if (i4 != 0) {
+                        if (i4 != 1) {
+                            i = 2;
+                            if (i4 != 2) {
+                                i = 3;
+                                if (i4 != 3) {
+                                    i = 4;
+                                    if (i4 != 4) {
+                                        t8d.g(qddVar.c, "Unknown capability status: ");
+                                        return null;
+                                    }
+                                } else {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                        } else {
+                            i = 1;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    arrayList2.add(new dmc(qddVar.a, i, qddVar.b));
+                }
+                return arrayList2;
         }
-        int i = this.a;
-        if (!z) {
-            hf4.H(i);
-            z = hf4.K(this.b).exists();
-        }
-        this.f = z;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && hf4.H(i).U(str2)) {
-            z2 = true;
-        }
-        this.g = z2;
     }
 }

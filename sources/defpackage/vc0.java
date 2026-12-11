@@ -13,7 +13,16 @@ import org.telegram.tgnet.TLRPC;
 public abstract class vc0 extends FrameLayout {
     public float E;
     public float F;
-    public final wc0 G;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public rc0 O;
+    public final wc0 P;
     public long a;
     public TLRPC.Document b;
     public final uc0 c;
@@ -23,26 +32,27 @@ public abstract class vc0 extends FrameLayout {
     public rc0 h;
     public boolean n;
     public final PorterDuffColorFilter r;
-    public final gn s;
+    public final fn s;
     public boolean w;
     public float x;
     public float y;
 
     public vc0(wc0 wc0Var, Activity activity) {
         super(activity);
-        this.G = wc0Var;
+        this.P = wc0Var;
         this.d = new r65();
         this.e = new r65();
         this.f = 1.0f;
         this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-        this.s = new gn(200L, this, t63.g);
+        this.s = new fn(200L, this, r63.g);
         this.x = -1.0f;
+        this.I = Float.NaN;
         uc0 uc0Var = new uc0((byte) 0, activity, this);
         this.c = uc0Var;
         uc0Var.getImageReceiver().N(1);
         uc0Var.getImageReceiver().S0 = true;
         setClipChildren(false);
-        addView(uc0Var, k1f.e(70, 70, 17));
+        addView(uc0Var, b1f.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
@@ -51,8 +61,8 @@ public abstract class vc0 extends FrameLayout {
             canvas.drawCircle(f, f2, f4, paint);
             return;
         }
-        float U1 = bm.U1(f3, 0.0f, f5);
-        RectF rectF = bm.P;
+        float U1 = am.U1(f3, 0.0f, f5);
+        RectF rectF = am.P;
         rectF.set(f - f4, f2 - f4, f + f4, f2 + f4);
         canvas.drawRoundRect(rectF, U1, U1, paint);
     }
@@ -62,11 +72,11 @@ public abstract class vc0 extends FrameLayout {
         if (rc0Var2 != null) {
             this.e.d(rc0Var2.c, rc0Var2.d, rc0Var2.e, rc0Var2.f);
             this.f = 0.0f;
-            this.G.n = true;
+            this.P.n = true;
         }
         this.h = rc0Var;
         this.n = z;
-        dv7.e().k(dv7.w4, new Object[0]);
+        ru7.e().k(ru7.w4, new Object[0]);
         invalidate();
     }
 
@@ -80,11 +90,11 @@ public abstract class vc0 extends FrameLayout {
         int M2;
         this.E = getMeasuredWidth() / 2.0f;
         this.F = getMeasuredHeight() / 2.0f;
-        wc0 wc0Var = this.G;
-        if (wc0Var.V) {
+        wc0 wc0Var = this.P;
+        if (wc0Var.T) {
             M = getMeasuredWidth() * 0.3f;
         } else {
-            M = bm.M(50.0f);
+            M = am.M(50.0f);
         }
         float f2 = M;
         if (this.w) {
@@ -92,16 +102,16 @@ public abstract class vc0 extends FrameLayout {
         } else {
             f = 0.0f;
         }
-        gn gnVar = this.s;
-        gnVar.e(false, f);
+        fn fnVar = this.s;
+        fnVar.e(false, f);
         float f3 = this.x;
         if (f3 >= 0.0f) {
-            gnVar.e(true, f3);
+            fnVar.e(true, f3);
         }
-        float U1 = bm.U1(f2, getMeasuredWidth() / 2.0f, gnVar.c);
+        float U1 = am.U1(f2, getMeasuredWidth() / 2.0f, fnVar.c);
         this.y = U1;
-        this.y = bm.U1(U1, bm.M(21.0f), wc0Var.O);
-        this.E = bm.U1(this.E, (getMeasuredWidth() - bm.M(12.0f)) - bm.M(21.0f), wc0Var.O);
+        this.y = am.U1(U1, am.M(21.0f), wc0Var.N);
+        this.E = am.U1(this.E, (getMeasuredWidth() - am.M(12.0f)) - am.M(21.0f), wc0Var.N);
         canvas.save();
         canvas.clipRect(0.0f, (-i) / 2.0f, getMeasuredWidth(), (((wc0Var.d - wc0Var.c) / 2.0f) * wc0Var.F) + getMeasuredHeight());
         rc0 rc0Var = this.h;
@@ -150,23 +160,23 @@ public abstract class vc0 extends FrameLayout {
             vc0Var = this;
             canvas2 = canvas;
         }
-        if (wc0Var.V) {
+        if (wc0Var.T) {
             M2 = (int) (f2 * 2.0f * 0.7f);
         } else {
-            M2 = bm.M(70.0f);
+            M2 = am.M(70.0f);
         }
-        float U12 = bm.U1(bm.X1(gnVar.c, M2, (int) (vc0Var.getMeasuredWidth() * 0.7f)), (int) (bm.M(42.0f) * 0.7f), wc0Var.O) / 2.0f;
+        float U12 = am.U1(am.X1(fnVar.c, M2, (int) (vc0Var.getMeasuredWidth() * 0.7f)), (int) (am.M(42.0f) * 0.7f), wc0Var.N) / 2.0f;
         uc0 uc0Var = vc0Var.c;
-        qm qmVar = uc0Var.e;
-        if (qmVar != null) {
-            hm hmVar = qmVar.k;
-            if (hmVar != null) {
-                hmVar.q0((int) (2.0f * U12 * 0.13f));
+        pm pmVar = uc0Var.e;
+        if (pmVar != null) {
+            gm gmVar = pmVar.k;
+            if (gmVar != null) {
+                gmVar.q0((int) (2.0f * U12 * 0.13f));
             }
-            qm qmVar2 = uc0Var.e;
+            pm pmVar2 = uc0Var.e;
             float f15 = vc0Var.E;
             float f16 = vc0Var.F;
-            qmVar2.setBounds((int) (f15 - U12), (int) (f16 - U12), (int) (f15 + U12), (int) (f16 + U12));
+            pmVar2.setBounds((int) (f15 - U12), (int) (f16 - U12), (int) (f15 + U12), (int) (f16 + U12));
             uc0Var.e.setColorFilter(vc0Var.r);
             uc0Var.e.draw(canvas2);
             return;
@@ -183,9 +193,9 @@ public abstract class vc0 extends FrameLayout {
     public long getDuration() {
         uc0 uc0Var = this.c;
         ImageReceiver imageReceiver = uc0Var.getImageReceiver();
-        qm qmVar = uc0Var.e;
-        if (qmVar != null) {
-            imageReceiver = qmVar.k;
+        pm pmVar = uc0Var.e;
+        if (pmVar != null) {
+            imageReceiver = pmVar.k;
         }
         if (imageReceiver != null && imageReceiver.y() != null) {
             return imageReceiver.y().n();
@@ -196,11 +206,11 @@ public abstract class vc0 extends FrameLayout {
     public ImageReceiver getImageReceiver() {
         uc0 uc0Var = this.c;
         ImageReceiver imageReceiver = uc0Var.getImageReceiver();
-        qm qmVar = uc0Var.e;
-        if (qmVar != null) {
-            hm hmVar = qmVar.k;
-            qmVar.setColorFilter(this.r);
-            return hmVar;
+        pm pmVar = uc0Var.e;
+        if (pmVar != null) {
+            gm gmVar = pmVar.k;
+            pmVar.setColorFilter(this.r);
+            return gmVar;
         }
         return imageReceiver;
     }
@@ -208,33 +218,33 @@ public abstract class vc0 extends FrameLayout {
     @Override
     public void invalidate() {
         super.invalidate();
-        this.G.fragmentView.invalidate();
+        this.P.fragmentView.invalidate();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        if (this.G.V) {
+        if (this.P.T) {
             super.onMeasure(i, i2);
         } else {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(140.0f), 1073741824));
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(140.0f), 1073741824));
         }
     }
 
     public void setExpanded(boolean z) {
-        hm hmVar;
+        gm gmVar;
         if (this.w == z) {
             return;
         }
         this.w = z;
         if (z) {
             uc0 uc0Var = this.c;
-            qm qmVar = uc0Var.e;
-            if (qmVar != null && (hmVar = qmVar.k) != null) {
-                hmVar.w0(false);
+            pm pmVar = uc0Var.e;
+            if (pmVar != null && (gmVar = pmVar.k) != null) {
+                gmVar.w0(false);
             }
             uc0Var.a.w0(false);
         }
-        dv7.e().k(dv7.w4, new Object[0]);
+        ru7.e().k(ru7.w4, new Object[0]);
         invalidate();
     }
 }

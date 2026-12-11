@@ -1,67 +1,49 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class fu2 extends du2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+import java.util.function.IntSupplier;
+public final class fu2 extends zt2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public fu2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
+    public final void u() {
+        this.h = 25;
     }
 
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
-                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-                if (max != this.f) {
-                    this.f = max;
-                    editor.putFloat(e(), max);
-                    return true;
-                }
-                return false;
+    public final gu2 v(nu2 nu2Var) {
+        boolean z;
+        ey9 ey9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            ey9Var = intSupplier;
+        } else {
+            int i = this.d;
+            if (i >= this.f && i <= this.g) {
+                z = true;
+            } else {
+                z = false;
             }
-            return false;
+            r(z, Integer.valueOf(i));
+            ey9Var = new ey9(this.d);
         }
-        return false;
+        gu2 gu2Var = new gu2(s(), ey9Var, this.f, this.g, this.h, this.a);
+        q(nu2Var, gu2Var);
+        return gu2Var;
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            float f = this.f;
-            float f2 = this.d;
-            if (f != f2) {
-                this.f = f2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i <= i2) {
+            this.f = i;
+            this.g = i2;
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            mf4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+        ih6.i(j10.h(i, i2, "range ", ".."));
     }
 }

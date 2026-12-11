@@ -1,22 +1,60 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public final class z34 implements Runnable {
-    public final a44 a;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface z34 {
+    boolean A();
 
-    public z34(a44 a44Var) {
-        this.a = a44Var;
-    }
+    long a();
 
-    @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        i04 i04Var = new i04(this, str, (byte) 5);
-        if (dy3.d(str)) {
-            ebb.H3.c(njc.t0, str, new xx1(linkedHashSet, i04Var, (byte) 18));
-        } else {
-            i04Var.run();
-        }
-    }
+    boolean b();
+
+    boolean c();
+
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    void e(Object obj, Object obj2);
+
+    int f();
+
+    void g(kec kecVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, y97 y97Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

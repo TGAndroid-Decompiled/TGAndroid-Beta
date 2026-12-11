@@ -1,18 +1,18 @@
 package defpackage;
-public final class b90 implements sy7 {
+public final class b90 implements fy7 {
     public static final b90 a = new Object();
-    public static final ce4 b = ce4.c("processName");
-    public static final ce4 c = ce4.c("pid");
-    public static final ce4 d = ce4.c("importance");
-    public static final ce4 e = ce4.c("defaultProcess");
+    public static final be4 b = be4.c("processName");
+    public static final be4 c = be4.c("pid");
+    public static final be4 d = be4.c("importance");
+    public static final be4 e = be4.c("defaultProcess");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        nw8 nw8Var = (nw8) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, nw8Var.a);
-        ty7Var.e(c, nw8Var.b);
-        ty7Var.e(d, nw8Var.c);
-        ty7Var.d(e, nw8Var.d);
+        ew8 ew8Var = (ew8) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, ew8Var.a);
+        gy7Var.e(c, ew8Var.b);
+        gy7Var.e(d, ew8Var.c);
+        gy7Var.d(e, ew8Var.d);
     }
 }

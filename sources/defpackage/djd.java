@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-public final class djd implements IInterface {
-    public final IBinder a;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class djd extends c4 {
+    public static final Parcelable.Creator<djd> CREATOR = new jid((byte) 11);
+    public final long a;
 
-    public djd(IBinder iBinder) {
-        this.a = iBinder;
+    public djd(long j) {
+        this.a = j;
     }
 
-    public final void a(k1e k1eVar, iz4 iz4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(k1eVar);
-            obtain.writeInt(1);
-            ydf.a(iz4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof djd) || this.a != ((djd) obj).a) {
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        i7f.s(parcel, r);
     }
 }

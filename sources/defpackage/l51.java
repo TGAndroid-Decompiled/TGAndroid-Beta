@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 public final class l51 extends FrameLayout {
     public int a;
     public final Rect b;
-    public final gn c;
+    public final fn c;
     public final p51 d;
 
     public l51(p51 p51Var, Context context) {
@@ -16,7 +16,7 @@ public final class l51 extends FrameLayout {
         this.d = p51Var;
         this.a = -1;
         this.b = new Rect();
-        this.c = new gn(220L, this, t63.h);
+        this.c = new fn(220L, this, r63.h);
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class l51 extends FrameLayout {
         p51 p51Var = this.d;
         p51Var.n.measure(i, i2);
         invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, bm.M(36.0f) + p51Var.n.getMeasuredHeight()), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, am.M(36.0f) + p51Var.n.getMeasuredHeight()), 1073741824));
         if (this.a < 0) {
             this.a = getMeasuredHeight();
         }

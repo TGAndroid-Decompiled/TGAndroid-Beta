@@ -1,41 +1,29 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class igc {
-    public static final jbf a;
-    public static final go6 b;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+public final class igc extends URLSpan {
+    public final bvb a;
 
-    static {
-        zaf.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new jbf();
-        } else if (i >= 28) {
-            a = new lgc();
-        } else if (i >= 26) {
-            a = new lgc();
-        } else {
-            if (i >= 24) {
-                if (kgc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new jbf();
-                }
-            }
-            a = new jbf();
+    public igc(String str, bvb bvbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = bvbVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        bvb bvbVar = this.a;
+        if (bvbVar != null) {
+            bvbVar.a(textPaint);
         }
-        b = new go6(16);
-        Trace.endSection();
-    }
-
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.lr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.hr r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.igc.a(android.content.Context, lr4, android.content.res.Resources, int, java.lang.String, int, int, hr):android.graphics.Typeface");
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+        textPaint.setUnderlineText(true);
     }
 }

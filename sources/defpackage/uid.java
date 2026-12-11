@@ -1,137 +1,130 @@
 package defpackage;
 
+import android.os.Binder;
+import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.util.Log;
 import com.google.android.gms.common.data.DataHolder;
-public abstract class uid extends zcd implements IInterface {
-    public uid() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+import org.telegram.messenger.WearAuthListenerService;
+public final class uid extends scd {
+    public volatile int b;
+    public final WearAuthListenerService c;
+
+    public uid(WearAuthListenerService wearAuthListenerService) {
+        super("com.google.android.gms.wearable.internal.IWearableListener", (byte) 12);
+        this.c = wearAuthListenerService;
+        this.b = -1;
     }
 
-    public void T(zqe zqeVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
+    public final boolean T(Runnable runnable, String str, Object obj) {
+        if (Log.isLoggable("WearableLS", 3)) {
+            Log.d("WearableLS", String.format("%s: %s %s", str, this.c.a.toString(), obj));
+        }
+        int callingUid = Binder.getCallingUid();
+        if (callingUid != this.b) {
+            if (gze.a(this.c).b() && fbf.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
+                this.b = callingUid;
+            } else if (fbf.a(this.c, callingUid)) {
+                this.b = callingUid;
+            } else {
+                Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
+                return false;
+            }
+        }
+        synchronized (this.c.f) {
+            WearAuthListenerService wearAuthListenerService = this.c;
+            if (wearAuthListenerService.h) {
+                return false;
+            }
+            wearAuthListenerService.b.post(runnable);
+            return true;
+        }
     }
 
     @Override
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                h8e h8eVar = (h8e) xud.a(parcel, h8e.CREATOR);
-                throw kwb.m(parcel);
-            case 3:
-                roe roeVar = (roe) xud.a(parcel, roe.CREATOR);
-                throw kwb.m(parcel);
-            case 4:
-                k9e k9eVar = (k9e) xud.a(parcel, k9e.CREATOR);
-                throw kwb.m(parcel);
-            case 5:
-                DataHolder dataHolder = (DataHolder) xud.a(parcel, DataHolder.CREATOR);
-                throw kwb.m(parcel);
-            case 6:
-                z3e z3eVar = (z3e) xud.a(parcel, z3e.CREATOR);
-                throw kwb.m(parcel);
-            case 7:
-                xud.b(parcel);
-                T((zqe) xud.a(parcel, zqe.CREATOR));
-                break;
-            case 8:
-                dae daeVar = (dae) xud.a(parcel, dae.CREATOR);
-                throw kwb.m(parcel);
-            case 9:
-                mae maeVar = (mae) xud.a(parcel, mae.CREATOR);
-                throw kwb.m(parcel);
-            case 10:
-                b9e b9eVar = (b9e) xud.a(parcel, b9e.CREATOR);
-                throw kwb.m(parcel);
-            case 11:
-                Status status = (Status) xud.a(parcel, Status.CREATOR);
-                xud.b(parcel);
-                U();
-                break;
-            case 12:
-                rre rreVar = (rre) xud.a(parcel, rre.CREATOR);
-                throw kwb.m(parcel);
-            case 13:
-                q8e q8eVar = (q8e) xud.a(parcel, q8e.CREATOR);
-                throw kwb.m(parcel);
-            case 14:
-                hne hneVar = (hne) xud.a(parcel, hne.CREATOR);
-                throw kwb.m(parcel);
-            case 15:
-                yvd yvdVar = (yvd) xud.a(parcel, yvd.CREATOR);
-                throw kwb.m(parcel);
-            case 16:
-                yvd yvdVar2 = (yvd) xud.a(parcel, yvd.CREATOR);
-                throw kwb.m(parcel);
-            case 17:
-                h5e h5eVar = (h5e) xud.a(parcel, h5e.CREATOR);
-                throw kwb.m(parcel);
-            case 18:
-                t5e t5eVar = (t5e) xud.a(parcel, t5e.CREATOR);
-                throw kwb.m(parcel);
-            case 19:
-                otd otdVar = (otd) xud.a(parcel, otd.CREATOR);
-                throw kwb.m(parcel);
-            case 20:
-                ytd ytdVar = (ytd) xud.a(parcel, ytd.CREATOR);
-                throw kwb.m(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                v4e v4eVar = (v4e) xud.a(parcel, v4e.CREATOR);
-                throw kwb.m(parcel);
-            case 23:
-                k4e k4eVar = (k4e) xud.a(parcel, k4e.CREATOR);
-                throw kwb.m(parcel);
-            case 26:
-                pce pceVar = (pce) xud.a(parcel, pce.CREATOR);
-                throw kwb.m(parcel);
-            case 27:
-                ppe ppeVar = (ppe) xud.a(parcel, ppe.CREATOR);
-                throw kwb.m(parcel);
-            case 28:
-                f6e f6eVar = (f6e) xud.a(parcel, f6e.CREATOR);
-                throw kwb.m(parcel);
-            case 29:
-                o7e o7eVar = (o7e) xud.a(parcel, o7e.CREATOR);
-                throw kwb.m(parcel);
-            case 30:
-                q6e q6eVar = (q6e) xud.a(parcel, q6e.CREATOR);
-                throw kwb.m(parcel);
-            case 34:
-                nqe nqeVar = (nqe) xud.a(parcel, nqe.CREATOR);
-                throw kwb.m(parcel);
-            case 35:
-                t9e t9eVar = (t9e) xud.a(parcel, t9e.CREATOR);
-                throw kwb.m(parcel);
-            case 36:
-                foe foeVar = (foe) xud.a(parcel, foe.CREATOR);
-                throw kwb.m(parcel);
-            case 37:
-                u7e u7eVar = (u7e) xud.a(parcel, u7e.CREATOR);
-                throw kwb.m(parcel);
-            case 38:
-                owd owdVar = (owd) xud.a(parcel, owd.CREATOR);
-                throw kwb.m(parcel);
-            case 39:
-                wae waeVar = (wae) xud.a(parcel, wae.CREATOR);
-                throw kwb.m(parcel);
-            case 40:
-                cnf cnfVar = (cnf) xud.a(parcel, cnf.CREATOR);
-                throw kwb.m(parcel);
+        tcd tcdVar;
+        if (i != 13) {
+            if (i != 14) {
+                switch (i) {
+                    case 1:
+                        DataHolder dataHolder = (DataHolder) rud.a(parcel, DataHolder.CREATOR);
+                        rud.b(parcel);
+                        Runnable r1eVar = new r1e(this, dataHolder);
+                        try {
+                            String valueOf = String.valueOf(dataHolder);
+                            int i2 = dataHolder.n;
+                            StringBuilder sb = new StringBuilder();
+                            sb.append(valueOf);
+                            sb.append(", rows=");
+                            sb.append(i2);
+                            return !T(r1eVar, "onDataItemChanged", sb.toString()) ? true : true;
+                        } finally {
+                            dataHolder.close();
+                        }
+                    case 2:
+                        Object obj = (wie) rud.a(parcel, wie.CREATOR);
+                        rud.b(parcel);
+                        T(new gw4(this, obj, false, (byte) 23), "onMessageReceived", obj);
+                        return true;
+                    case 3:
+                        Object obj2 = (nme) rud.a(parcel, nme.CREATOR);
+                        rud.b(parcel);
+                        T(new ow(this, obj2, (byte) 17), "onPeerConnected", obj2);
+                        return true;
+                    case 4:
+                        Object obj3 = (nme) rud.a(parcel, nme.CREATOR);
+                        rud.b(parcel);
+                        T(new ow(this, obj3, (byte) 18), "onPeerDisconnected", obj3);
+                        return true;
+                    case 5:
+                        Object createTypedArrayList = parcel.createTypedArrayList(nme.CREATOR);
+                        rud.b(parcel);
+                        T(new ow(this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
+                        return true;
+                    case 6:
+                        Object obj4 = (z9f) rud.a(parcel, z9f.CREATOR);
+                        rud.b(parcel);
+                        T(new ow(this, obj4, (byte) 21), "onNotificationReceived", obj4);
+                        return true;
+                    case 7:
+                        Object obj5 = (lqd) rud.a(parcel, lqd.CREATOR);
+                        rud.b(parcel);
+                        T(new gw4(this, obj5, false, (byte) 25), "onChannelEvent", obj5);
+                        return true;
+                    case 8:
+                        Object obj6 = (gmd) rud.a(parcel, gmd.CREATOR);
+                        rud.b(parcel);
+                        T(new ow(this, obj6, (byte) 20), "onConnectedCapabilityChanged", obj6);
+                        return true;
+                    case 9:
+                        Object obj7 = (gve) rud.a(parcel, gve.CREATOR);
+                        rud.b(parcel);
+                        T(new ow(this, obj7, (byte) 22), "onEntityUpdate", obj7);
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+            hwd hwdVar = (hwd) rud.a(parcel, hwd.CREATOR);
+            rud.b(parcel);
+            return true;
         }
-        parcel2.writeNoException();
+        wie wieVar = (wie) rud.a(parcel, wie.CREATOR);
+        IBinder readStrongBinder = parcel.readStrongBinder();
+        if (readStrongBinder == null) {
+            tcdVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IRpcResponseCallback");
+            if (queryLocalInterface instanceof hbe) {
+                tcdVar = (hbe) queryLocalInterface;
+            } else {
+                tcdVar = new tcd(readStrongBinder, "com.google.android.gms.wearable.internal.IRpcResponseCallback", (byte) 9);
+            }
+        }
+        rud.b(parcel);
+        T(new jzd(this, wieVar, tcdVar, (byte) 20), "onRequestReceived", wieVar);
         return true;
     }
 }

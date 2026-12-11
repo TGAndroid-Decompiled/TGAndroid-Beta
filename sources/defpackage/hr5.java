@@ -1,4 +1,12 @@
 package defpackage;
-public interface hr5 {
-    boolean a(int i, int i2, int i3, int i4, int i5);
+public final class hr5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
+
+    public hr5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

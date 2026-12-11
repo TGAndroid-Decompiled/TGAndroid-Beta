@@ -1,16 +1,35 @@
 package defpackage;
-public abstract class or0 {
-    public int a() {
-        return 1;
+
+import java.util.ArrayList;
+public final class or0 {
+    public final ArrayList a = new ArrayList();
+    public int b;
+
+    public final void a() {
+        this.a.add(new pr0[]{new rr0(4, 2131753052, 0)});
     }
 
-    public long b() {
-        return 0L;
+    public final void b(pd pdVar) {
+        if (pdVar != null) {
+            pr0[][] pr0VarArr = (pr0[][]) pdVar.c;
+            int length = pr0VarArr.length;
+            for (int i = 0; i < length; i++) {
+                int length2 = pr0VarArr[i].length;
+                pr0[] pr0VarArr2 = new pr0[length2];
+                for (int i2 = 0; i2 < length2; i2++) {
+                    pr0VarArr2[i2] = pr0VarArr[i][i2];
+                }
+                ArrayList arrayList = this.a;
+                arrayList.add(pr0VarArr2);
+                if ((pdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                    this.b |= 1 << (arrayList.size() - 1);
+                }
+            }
+        }
     }
 
-    public int c() {
-        return 0;
+    public final pd c() {
+        ArrayList arrayList = this.a;
+        return new pd((pr0[][]) arrayList.toArray(new pr0[arrayList.size()]), this.b, (byte) 2);
     }
-
-    public abstract String d();
 }

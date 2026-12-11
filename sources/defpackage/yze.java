@@ -1,44 +1,33 @@
 package defpackage;
-public abstract class yze {
-    public static final void a(pac pacVar, String str) {
-        pacVar.l(pacVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
+public final class yze extends rfe {
+    private static final yze zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        ?? rfeVar = new rfe();
+        zzb = rfeVar;
+        rfe.k(yze.class, rfeVar);
     }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        String str;
-        int length;
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            String str2 = ".....";
-            if (i == -1) {
-                if (charSequence.length() - 60 > 0) {
-                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new tde(zzb);
                 }
-            } else {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                if (i2 > 0) {
-                    str = ".....";
-                } else {
-                    str = "";
-                }
-                if (i3 >= charSequence.length()) {
-                    str2 = "";
-                }
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length2 = charSequence.length();
-                if (i3 > length2) {
-                    i3 = length2;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
+                return new rfe();
             }
+            return new ioe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", n4e.g});
         }
-        return charSequence;
+        return (byte) 1;
     }
 }

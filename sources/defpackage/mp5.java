@@ -1,6 +1,10 @@
 package defpackage;
+public final class mp5 {
+    public final double a;
+    public final double b;
 
-import android.view.MotionEvent;
-public interface mp5 {
-    boolean a(MotionEvent motionEvent, d65 d65Var);
+    public mp5(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
 }

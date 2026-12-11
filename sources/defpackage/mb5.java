@@ -8,7 +8,7 @@ import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class mb5 implements xe9, gz7, NativeInstance.AudioLevelsCallback, m8, o7 {
+public final class mb5 implements oe9, ty7, NativeInstance.AudioLevelsCallback, m8, o7 {
     public final byte a;
     public final xe5 b;
 
@@ -18,41 +18,11 @@ public final class mb5 implements xe9, gz7, NativeInstance.AudioLevelsCallback, 
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        byte b = this.a;
-        xe5 xe5Var = this.b;
-        switch (b) {
-            case 0:
-                if (xe5Var.v1(view)) {
-                    try {
-                        xe5Var.F1.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                }
-                return false;
-            default:
-                if (view instanceof ef5) {
-                    return xe5Var.v1(view);
-                }
-                if (!(view instanceof mh5)) {
-                    return false;
-                }
-                xe5Var.z1();
-                la9 la9Var = ((mh5) view).f;
-                if (!la9Var.isEnabled()) {
-                    return false;
-                }
-                la9Var.callOnClick();
-                return true;
-        }
-    }
-
-    @Override
-    public final sbd f0(View view, sbd sbdVar) {
+    public final kbd F0(View view, kbd kbdVar) {
         int keyboardHeight;
-        pbd pbdVar = sbdVar.a;
-        yv5 f = pbdVar.f(647);
-        yv5 f2 = pbdVar.f(8);
+        hbd hbdVar = kbdVar.a;
+        xv5 f = hbdVar.f(647);
+        xv5 f2 = hbdVar.f(8);
         xe5 xe5Var = this.b;
         dd5 dd5Var = xe5Var.w1;
         if (!dd5Var.N && !dd5Var.e) {
@@ -76,26 +46,56 @@ public final class mb5 implements xe9, gz7, NativeInstance.AudioLevelsCallback, 
             dd5Var.k();
         }
         if (max > 0) {
-            nc9 nc9Var = xe5Var.z1;
-            if (nc9Var == null) {
+            ec9 ec9Var = xe5Var.z1;
+            if (ec9Var == null) {
                 e Q = LaunchActivity.Q();
-                nc9Var = null;
+                ec9Var = null;
                 if (Q != null) {
-                    nc9 nc9Var2 = new nc9(1, xe5Var.a, xe5Var.H0, xe5Var.getContext(), Q);
-                    xe5Var.z1 = nc9Var2;
-                    nc9Var2.setDelegate(new de5(xe5Var));
-                    xe5Var.b.addView(xe5Var.z1, k1f.e(-2, 52, 81));
+                    ec9 ec9Var2 = new ec9(1, xe5Var.a, xe5Var.H0, xe5Var.getContext(), Q);
+                    xe5Var.z1 = ec9Var2;
+                    ec9Var2.setDelegate(new de5(xe5Var));
+                    xe5Var.b.addView(xe5Var.z1, b1f.e(-2, 52, 81));
                     xe5Var.z1.m(null, null, false);
                     xe5Var.v1.bringToFront();
                     xe5Var.u1.bringToFront();
-                    nc9Var = xe5Var.z1;
+                    ec9Var = xe5Var.z1;
                 }
             }
-            xe5Var.z1 = nc9Var;
+            xe5Var.z1 = ec9Var;
         }
         dd5Var.M(f2.d, false);
-        xe5Var.s3.j(sbdVar);
-        return sbd.b;
+        xe5Var.s3.j(kbdVar);
+        return kbd.b;
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        byte b = this.a;
+        xe5 xe5Var = this.b;
+        switch (b) {
+            case 0:
+                if (xe5Var.v1(view)) {
+                    try {
+                        xe5Var.F1.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                }
+                return false;
+            default:
+                if (view instanceof ef5) {
+                    return xe5Var.v1(view);
+                }
+                if (!(view instanceof mh5)) {
+                    return false;
+                }
+                xe5Var.z1();
+                ca9 ca9Var = ((mh5) view).f;
+                if (!ca9Var.isEnabled()) {
+                    return false;
+                }
+                ca9Var.callOnClick();
+                return true;
+        }
     }
 
     @Override
@@ -108,14 +108,14 @@ public final class mb5 implements xe9, gz7, NativeInstance.AudioLevelsCallback, 
     }
 
     @Override
-    public final void k(int i) {
+    public final void j(int i) {
         this.b.D1.getActionBarMenuOnItemClick().b(i);
     }
 
     @Override
     public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
         ArrayList arrayList;
-        ig9 L;
+        zf9 L;
         xe5 xe5Var = this.b;
         pc5 pc5Var = xe5Var.a4;
         tc5 tc5Var = xe5Var.P3;
@@ -141,7 +141,7 @@ public final class mb5 implements xe9, gz7, NativeInstance.AudioLevelsCallback, 
                 } else {
                     for (int i2 = 0; i2 < pc5Var.getChildCount(); i2++) {
                         cf5 cf5Var = (cf5) pc5Var.getChildAt(i2);
-                        if (pa7.C1(cf5Var.getParticipant().peer) == pa7.C1(groupCallParticipant.peer)) {
+                        if (ca7.C1(cf5Var.getParticipant().peer) == ca7.C1(groupCallParticipant.peer)) {
                             cf5Var.setAmplitude(fArr[i] * 15.0f);
                         }
                     }

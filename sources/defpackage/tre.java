@@ -1,18 +1,17 @@
 package defpackage;
+public final class tre implements fy7 {
+    public static final tre a = new Object();
 
-import android.os.Build;
-public abstract class tre {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && (i == 26 || i == 27)) {
-            return true;
-        }
-        if (i2 >= 33 && i == 30) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

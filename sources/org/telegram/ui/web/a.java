@@ -10,45 +10,45 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements glc {
-    public final d1c a;
+public final class a implements xkc {
+    public final y0c a;
     public final boolean[] b;
-    public final e1c c;
-    public final z6d d;
-    public final glc e;
+    public final z0c c;
+    public final p6d d;
+    public final xkc e;
 
-    public a(d1c d1cVar, boolean[] zArr, e1c e1cVar, z6d z6dVar, glc glcVar) {
-        this.a = d1cVar;
+    public a(y0c y0cVar, boolean[] zArr, z0c z0cVar, p6d p6dVar, xkc xkcVar) {
+        this.a = y0cVar;
         this.b = zArr;
-        this.c = e1cVar;
-        this.d = z6dVar;
-        this.e = glcVar;
+        this.c = z0cVar;
+        this.d = p6dVar;
+        this.e = xkcVar;
     }
 
     @Override
     public final void a(Object obj) {
-        d1c d1cVar = this.a;
+        y0c y0cVar = this.a;
         boolean[] zArr = this.b;
-        e1c e1cVar = this.c;
-        z6d z6dVar = this.d;
-        glc glcVar = this.e;
+        z0c z0cVar = this.c;
+        p6d p6dVar = this.d;
+        xkc xkcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        e1c.a(d1cVar);
+        z0c.a(y0cVar);
         if (zArr[0]) {
             return;
         }
-        d1c d = e1c.d(e1cVar, "readHTML");
-        String str = z6dVar.a;
-        final qv0 qv0Var = new qv0(d, zArr, e1cVar, z6dVar, glcVar, (byte) 9);
+        y0c d = z0c.d(z0cVar, "readHTML");
+        String str = p6dVar.a;
+        final qv0 qv0Var = new qv0(d, zArr, z0cVar, p6dVar, xkcVar, (byte) 9);
         if (inputStream == null) {
             qv0Var.a(null);
             return;
         }
-        Context context = LaunchActivity.H1;
+        Context context = LaunchActivity.I1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity X = bm.X(context);
+        Activity X = am.X(context);
         if (X == null) {
             qv0Var.a(null);
             return;
@@ -58,8 +58,8 @@ public final class a implements glc {
             qv0Var.a(null);
             return;
         }
-        final mz8 mz8Var = new mz8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(mz8Var);
+        final dz8 dz8Var = new dz8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(dz8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements glc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new t6d(z6dVar, inputStream));
+        webView.setWebViewClient(new j6d(p6dVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        mz8Var.addView(webView, k1f.c(-1.0f, -1));
+        dz8Var.addView(webView, b1f.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                bm.f3(new q4b(zArr2, webView, mz8Var, str2, qv0Var));
+                am.f3(new y4b(zArr2, webView, dz8Var, str2, qv0Var, (byte) 12));
             }
         }, "Instant");
         webView.loadUrl(str);

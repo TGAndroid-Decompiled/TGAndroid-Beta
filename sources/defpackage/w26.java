@@ -1,3 +1,3 @@
 package defpackage;
-public interface w26 extends t26 {
+public interface w26 extends q26 {
 }

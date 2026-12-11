@@ -1,16 +1,16 @@
 package defpackage;
-public final class r9d {
-    public final int a;
-    public final long b;
-    public final long c;
-    public long d;
-    public int f;
-    public int e = 30;
-    public final e2d g = new e2d(this, (byte) 12);
 
-    public r9d(long j, int i, long j2) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+public final class r9d {
+    public Canvas a;
+    public int b;
+    public Object c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public final Matrix g = new Matrix();
+    public float h;
+    public ao2 i;
 }

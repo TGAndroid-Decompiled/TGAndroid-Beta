@@ -76,16 +76,16 @@ public abstract class e51 {
                 try {
                     return g(Class.forName(string2), "valueOf", c51Var).invoke(null, string);
                 } catch (ClassNotFoundException e) {
-                    throw new d51(bh4.y("Enum class [", string2, "] not found"), c51Var, e);
+                    throw new d51(ah4.y("Enum class [", string2, "] not found"), c51Var, e);
                 } catch (IllegalArgumentException e2) {
-                    throw new d51(k10.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), c51Var, e2);
+                    throw new d51(j10.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), c51Var, e2);
                 } catch (ReflectiveOperationException e3) {
-                    throw new d51(bh4.y("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
+                    throw new d51(ah4.y("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
                 }
             }
-            throw new d51(bh4.y("Missing enum className [", string2, "]"), c51Var);
+            throw new d51(ah4.y("Missing enum className [", string2, "]"), c51Var);
         }
-        throw new d51(bh4.y("Missing enum name [", string, "]"), c51Var);
+        throw new d51(ah4.y("Missing enum name [", string, "]"), c51Var);
     }
 
     public static Object c(Bundle bundle, c51 c51Var) {
@@ -260,7 +260,7 @@ public abstract class e51 {
                     c51Var2.close();
                     return obj;
                 case 10:
-                    obj = ve8.a(bundle);
+                    obj = me8.a(bundle);
                     c51Var2.close();
                     return obj;
                 default:
@@ -380,7 +380,7 @@ public abstract class e51 {
                 i++;
                 Field field = (Field) obj2;
                 field.setAccessible(true);
-                String i2 = k10.i(field.getDeclaringClass().getName(), field.getName());
+                String i2 = j10.i(field.getDeclaringClass().getName(), field.getName());
                 try {
                     Object obj3 = field.get(obj);
                     if (obj3 != null) {
@@ -481,8 +481,8 @@ public abstract class e51 {
                             bundle.putInt("tag_class_type", 8);
                             bundle.putString("tag_value", ((Class) obj).getName());
                         } else if (!obj.getClass().isArray()) {
-                            if (obj instanceof ve8) {
-                                n = ((ve8) obj).b();
+                            if (obj instanceof me8) {
+                                n = ((me8) obj).b();
                                 n.putInt("tag_class_type", 10);
                             } else {
                                 n = m(obj, c51Var2);

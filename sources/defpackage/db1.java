@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
-public abstract class db1 implements t26, Serializable {
+public abstract class db1 implements r26, Serializable {
     public static final Object NO_RECEIVER = cb1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient t26 reflected;
+    private transient r26 reflected;
     private final String signature;
 
     public db1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -31,18 +31,18 @@ public abstract class db1 implements t26, Serializable {
         return getReflected().callBy(map);
     }
 
-    public t26 compute() {
-        t26 t26Var = this.reflected;
-        if (t26Var == null) {
-            t26 computeReflected = computeReflected();
+    public r26 compute() {
+        r26 r26Var = this.reflected;
+        if (r26Var == null) {
+            r26 computeReflected = computeReflected();
             this.reflected = computeReflected;
             return computeReflected;
         }
-        return t26Var;
+        return r26Var;
     }
 
-    public t26 computeReflected() {
-        vg9.a.getClass();
+    public r26 computeReflected() {
+        mg9.a.getClass();
         return this;
     }
 
@@ -59,16 +59,16 @@ public abstract class db1 implements t26, Serializable {
         return this.name;
     }
 
-    public u26 getOwner() {
+    public s26 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (this.isTopLevel) {
-            vg9.a.getClass();
-            return new g28(cls);
+            mg9.a.getClass();
+            return new v18(cls);
         }
-        return vg9.a(cls);
+        return mg9.a(cls);
     }
 
     @Override
@@ -76,10 +76,10 @@ public abstract class db1 implements t26, Serializable {
         return getReflected().getParameters();
     }
 
-    public abstract t26 getReflected();
+    public abstract r26 getReflected();
 
     @Override
-    public y26 getReturnType() {
+    public w26 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -94,7 +94,7 @@ public abstract class db1 implements t26, Serializable {
     }
 
     @Override
-    public z26 getVisibility() {
+    public x26 getVisibility() {
         return getReflected().getVisibility();
     }
 

@@ -1,28 +1,26 @@
 package defpackage;
-public final class ql7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final ol7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
 
-    public ql7(long j, String str, String str2, ol7 ol7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = ol7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+import android.util.SparseArray;
+public final class ql7 {
+    public final SparseArray a;
+    public a04 b;
+
+    public ql7(int i) {
+        this.a = new SparseArray(i);
+    }
+
+    public final void a(a04 a04Var, int i, int i2) {
+        int a = a04Var.a(i);
+        SparseArray sparseArray = this.a;
+        ql7 ql7Var = (ql7) sparseArray.get(a);
+        if (ql7Var == null) {
+            ql7Var = new ql7(1);
+            sparseArray.put(a04Var.a(i), ql7Var);
+        }
+        if (i2 > i) {
+            ql7Var.a(a04Var, i + 1, i2);
+        } else {
+            ql7Var.b = a04Var;
+        }
     }
 }

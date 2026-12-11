@@ -1,16 +1,13 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class bpf {
-    public static final int a;
+public final class bpf {
+    public final Throwable a;
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
+        new bpf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
+    }
+
+    public bpf(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

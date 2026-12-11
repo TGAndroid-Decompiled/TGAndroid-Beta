@@ -1,263 +1,207 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.TextureView;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import java.nio.ByteBuffer;
+import java.security.SecureRandom;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 public final class eg7 implements Runnable {
     public final byte a;
     public final Object b;
-    public final long c;
+    public final Object c;
     public final Object d;
     public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public eg7(x85 x85Var, h85 h85Var, glc glcVar, long j) {
-        this.a = (byte) 10;
-        this.b = x85Var;
-        this.e = h85Var;
-        this.d = glcVar;
-        this.c = j;
+    public eg7(s78 s78Var, TLObject tLObject, String str, TLRPC.TL_secureRequiredType tL_secureRequiredType, t78 t78Var, TLRPC.TL_error tL_error, it4 it4Var) {
+        this.a = (byte) 16;
+        this.b = s78Var;
+        this.f = tLObject;
+        this.h = str;
+        this.c = tL_secureRequiredType;
+        this.e = t78Var;
+        this.d = tL_error;
+        this.n = it4Var;
     }
 
     private final void a() {
-        xi7 xi7Var = (xi7) this.b;
-        TLObject tLObject = (TLObject) this.d;
-        n76 n76Var = (n76) this.e;
-        long j = this.c;
-        if (tLObject != null) {
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            xi7Var.k4(groupcall.users, false);
-            xi7Var.d4(groupcall.chats, false);
-            ue2 ue2Var = new ue2();
-            ue2Var.v(xi7Var.getAccountInstance(), j, groupcall);
-            xi7Var.f1.k(groupcall.call.id, ue2Var);
-            xi7Var.g1.k(j, ue2Var);
-            xi7Var.getNotificationCenter().k(dv7.x2, Long.valueOf(j), Long.valueOf(groupcall.call.id), Boolean.FALSE);
-            if (n76Var != null) {
-                n76Var.run();
-            }
-        }
-        xi7Var.o1.remove(Long.valueOf(j));
-    }
-
-    private final void b() {
-        xi7 xi7Var = (xi7) this.b;
-        String str = (String) this.d;
-        Runnable runnable = (Runnable) this.e;
-        TLRPC.Chat M0 = xi7Var.M0(Long.valueOf(this.c));
-        if (M0.usernames != null) {
-            for (int i = 0; i < M0.usernames.size(); i++) {
-                TLRPC.TL_username tL_username = M0.usernames.get(i);
-                if (tL_username != null && tL_username.editable) {
-                    tL_username.username = str;
-                    break;
-                }
-            }
-        }
-        ArrayList<TLRPC.TL_username> arrayList = M0.usernames;
-        if (arrayList != null && arrayList.size() < 1) {
-            M0.username = str;
-        } else {
-            if (M0.usernames == null) {
-                M0.usernames = new ArrayList<>();
-            }
-            TLRPC.TL_username tL_username2 = new TLRPC.TL_username();
-            tL_username2.username = str;
-            tL_username2.active = true;
-            tL_username2.editable = true;
-            M0.usernames.add(0, tL_username2);
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(M0);
-        xi7Var.getMessagesStorage().o1(null, arrayList2, true, true);
-        xi7Var.getNotificationCenter().k(2, 8192);
-        runnable.run();
-    }
-
-    private final void c() {
-        xi7 xi7Var = (xi7) this.b;
-        ArrayList arrayList = (ArrayList) this.d;
-        ArrayList arrayList2 = (ArrayList) this.e;
-        SparseArray sparseArray = xi7Var.X;
-        wn6 wn6Var = xi7Var.J1;
-        long j = this.c;
-        ArrayList arrayList3 = (ArrayList) wn6Var.f(j);
-        if (arrayList3 != null) {
-            arrayList3.removeAll(arrayList);
-            if (arrayList3.isEmpty()) {
-                wn6Var.l(j);
-            }
-        }
-        ArrayList arrayList4 = (ArrayList) xi7Var.U.f(j);
-        if (arrayList4 != null) {
-            for (int i = 0; i < arrayList4.size(); i++) {
-                pa7 pa7Var = (pa7) arrayList4.get(i);
-                int i2 = 0;
-                while (true) {
-                    if (i2 < arrayList2.size()) {
-                        pa7 pa7Var2 = (pa7) arrayList2.get(i2);
-                        if (pa7Var.f1() == pa7Var2.f1()) {
-                            arrayList4.set(i, pa7Var2);
-                            if (pa7Var2.k.peer_id.channel_id == 0) {
-                                pa7 pa7Var3 = (pa7) sparseArray.get(pa7Var2.f1());
-                                sparseArray.remove(pa7Var2.f1());
-                                if (pa7Var3 != null) {
-                                    sparseArray.put(pa7Var3.f1(), pa7Var3);
-                                }
-                            }
-                            xi7Var.getNotificationCenter().k(dv7.r, new Object[0]);
+        boolean z;
+        SecureRandom secureRandom;
+        int i;
+        boolean z2;
+        int i2;
+        TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile;
+        l5a l5aVar = (l5a) this.b;
+        TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) this.f;
+        TLRPC.DecryptedMessage decryptedMessage = (TLRPC.DecryptedMessage) this.h;
+        TLRPC.Message message = (TLRPC.Message) this.c;
+        TLRPC.InputEncryptedFile inputEncryptedFile = (TLRPC.InputEncryptedFile) this.d;
+        ca7 ca7Var = (ca7) this.e;
+        String str = (String) this.n;
+        try {
+            TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer = new TLRPC.TL_decryptedMessageLayer();
+            int i3 = encryptedChat.layer;
+            Typeface typeface = am.a;
+            tL_decryptedMessageLayer.layer = Math.min(Math.max(46, i3 & 65535), Math.max(46, am.Y0(encryptedChat.layer)));
+            tL_decryptedMessageLayer.message = decryptedMessage;
+            byte[] bArr = new byte[15];
+            tL_decryptedMessageLayer.random_bytes = bArr;
+            SecureRandom secureRandom2 = Utilities.b;
+            secureRandom2.nextBytes(bArr);
+            int i4 = encryptedChat.seq_in;
+            if (i4 == 0) {
+                try {
+                    if (encryptedChat.seq_out == 0) {
+                        if (encryptedChat.admin_id == l5aVar.getUserConfig().e()) {
+                            encryptedChat.seq_out = 1;
+                            i4 = -2;
+                            encryptedChat.seq_in = -2;
                         } else {
-                            i2++;
+                            i4 = -1;
+                            encryptedChat.seq_in = -1;
                         }
                     }
-                }
-            }
-        }
-        xi7Var.getNotificationCenter().k(dv7.o0, Long.valueOf(j), arrayList2);
-    }
-
-    private final void d() {
-        long j = this.c;
-        ((ml7) this.b).getMessagesController().J((TLRPC.TL_dialog) this.d, (TLRPC.InputPeer) this.e, j);
-    }
-
-    private final void e() {
-        long j;
-        boolean z;
-        ml7 ml7Var = (ml7) this.b;
-        TLRPC.TL_messageReactions tL_messageReactions = (TLRPC.TL_messageReactions) this.d;
-        TLRPC.TL_messageReactions tL_messageReactions2 = (TLRPC.TL_messageReactions) this.e;
-        wn6 wn6Var = new wn6();
-        wn6 wn6Var2 = new wn6();
-        if (tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
-            for (int i = 0; i < tL_messageReactions.results.size(); i++) {
-                bd9 d = bd9.d(tL_messageReactions.results.get(i).reaction);
-                wn6Var.k(d.h, d);
-            }
-        }
-        if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
-            for (int i2 = 0; i2 < tL_messageReactions2.results.size(); i2++) {
-                bd9 d2 = bd9.d(tL_messageReactions2.results.get(i2).reaction);
-                wn6Var2.k(d2.h, d2);
-            }
-        }
-        int i3 = 0;
-        boolean z2 = false;
-        while (true) {
-            int m = wn6Var.m();
-            j = this.c;
-            if (i3 >= m) {
-                break;
-            }
-            long j2 = wn6Var.j(i3);
-            bd9 bd9Var = (bd9) wn6Var.n(i3);
-            if (!wn6Var2.d(j2)) {
-                if (!ml7Var.getMessagesController().H5(j, bd9Var, false) && !z2) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-            }
-            i3++;
-        }
-        for (int i4 = 0; i4 < wn6Var2.m(); i4++) {
-            long j3 = wn6Var2.j(i4);
-            bd9 bd9Var2 = (bd9) wn6Var2.n(i4);
-            if (!wn6Var.d(j3)) {
-                if (!ml7Var.getMessagesController().H5(j, bd9Var2, true) && !z2) {
-                    z = false;
-                } else {
+                } catch (Exception e) {
+                    e = e;
                     z = true;
+                    lf4.g(e, z);
+                    return;
                 }
-                z2 = z;
             }
-        }
-        if (z2) {
-            if (j != 0) {
-                ml7Var.getMessagesController().F5(0L);
-            }
-            ml7Var.getMessagesController().F5(j);
-        }
-    }
-
-    private final void f() {
-        ((TLRPC.User[]) this.d)[0] = ((ml7) this.b).i0(this.c);
-        ((CountDownLatch) this.e).countDown();
-    }
-
-    private final void g() {
-        ml7 ml7Var = (ml7) this.b;
-        ml7Var.getFileLoader().h((ArrayList) this.d);
-        ml7Var.getMessagesController().t3((ArrayList) this.e, this.c);
-    }
-
-    private final void h() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eg7.h():void");
-    }
-
-    private final void i() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eg7.i():void");
-    }
-
-    private final void j() {
-        ((TLRPC.Chat[]) this.d)[0] = ((ml7) this.b).P(this.c);
-        ((CountDownLatch) this.e).countDown();
-    }
-
-    private final void k() {
-        ml7 ml7Var = (ml7) this.b;
-        long j = this.c;
-        ArrayList arrayList = (ArrayList) this.d;
-        CountDownLatch countDownLatch = (CountDownLatch) this.e;
-        try {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ml7Var.V(String.valueOf(j), arrayList3, arrayList2);
-                if (!arrayList3.isEmpty() && !arrayList2.isEmpty()) {
-                    ArrayList arrayList4 = new ArrayList();
-                    ml7Var.m0(arrayList2, arrayList4, false);
-                    if (!arrayList4.isEmpty()) {
-                        arrayList.add((TLObject) arrayList3.get(0));
-                        arrayList.add((TLObject) arrayList4.get(0));
+            int i5 = message.seq_in;
+            if (i5 == 0 && message.seq_out == 0) {
+                if (i4 <= 0) {
+                    i4 += 2;
+                }
+                tL_decryptedMessageLayer.in_seq_no = i4;
+                int i6 = encryptedChat.seq_out;
+                tL_decryptedMessageLayer.out_seq_no = i6;
+                encryptedChat.seq_out = i6 + 2;
+                int i7 = encryptedChat.key_create_date;
+                if (i7 == 0) {
+                    i7 = l5aVar.getConnectionsManager().getCurrentTime();
+                    encryptedChat.key_create_date = i7;
+                }
+                short s = (short) (encryptedChat.key_use_count_out + 1);
+                encryptedChat.key_use_count_out = s;
+                if (s < 100) {
+                    if (i7 >= l5aVar.getConnectionsManager().getCurrentTime() - 604800) {
+                        secureRandom = secureRandom2;
+                        zk7 messagesStorage = l5aVar.getMessagesStorage();
+                        messagesStorage.a.b(new jx6((Object) messagesStorage, (Object) encryptedChat, false, (byte) 4));
+                        message.seq_in = tL_decryptedMessageLayer.in_seq_no;
+                        message.seq_out = tL_decryptedMessageLayer.out_seq_no;
+                        zk7 messagesStorage2 = l5aVar.getMessagesStorage();
+                        messagesStorage2.a.b(new hn2(messagesStorage2, message.id, message.seq_in, message.seq_out, (byte) 1));
                     }
                 }
-            } catch (Exception e) {
-                ml7Var.p(e, true);
+                secureRandom = secureRandom2;
+                if (encryptedChat.exchange_id == 0 && encryptedChat.future_key_fingerprint == 0) {
+                    l5aVar.o(encryptedChat);
+                }
+                zk7 messagesStorage3 = l5aVar.getMessagesStorage();
+                messagesStorage3.a.b(new jx6((Object) messagesStorage3, (Object) encryptedChat, false, (byte) 4));
+                message.seq_in = tL_decryptedMessageLayer.in_seq_no;
+                message.seq_out = tL_decryptedMessageLayer.out_seq_no;
+                zk7 messagesStorage22 = l5aVar.getMessagesStorage();
+                messagesStorage22.a.b(new hn2(messagesStorage22, message.id, message.seq_in, message.seq_out, (byte) 1));
+            } else {
+                secureRandom = secureRandom2;
+                tL_decryptedMessageLayer.in_seq_no = i5;
+                tL_decryptedMessageLayer.out_seq_no = message.seq_out;
             }
-        } finally {
-            countDownLatch.countDown();
-        }
-    }
-
-    private final void l() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eg7.l():void");
-    }
-
-    private final void m() {
-        PhotoViewer photoViewer = (PhotoViewer) this.b;
-        String str = (String) this.d;
-        hu6 hu6Var = (hu6) this.e;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        long j = this.c;
-        ddc ddcVar = new ddc(photoViewer, str, hu6Var, j);
-        if (photoViewer.E2) {
-            Bitmap createBitmap = Bitmap.createBitmap(photoViewer.D2.getWidth(), photoViewer.D2.getHeight(), Bitmap.Config.ARGB_8888);
-            bm.A0(photoViewer.D2, createBitmap, new y38(ddcVar, createBitmap, (byte) 23));
-            return;
-        }
-        TextureView textureView = photoViewer.C2;
-        Bitmap bitmap = textureView.getBitmap(textureView.getWidth(), photoViewer.C2.getHeight());
-        if (bitmap == null) {
-            ddcVar.a(qfa.r(hu6Var.I, j, null, true));
-        } else {
-            ddcVar.a(bitmap);
+            if (o21.a) {
+                lf4.b(decryptedMessage + " send message with in_seq = " + tL_decryptedMessageLayer.in_seq_no + " out_seq = " + tL_decryptedMessageLayer.out_seq_no);
+            }
+            int objectSize = tL_decryptedMessageLayer.getObjectSize();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(objectSize + 4);
+            nativeByteBuffer.writeInt32(objectSize);
+            tL_decryptedMessageLayer.serializeToStream(nativeByteBuffer);
+            int length = nativeByteBuffer.length();
+            if (length % 16 != 0) {
+                i = 16 - (length % 16);
+            } else {
+                i = 0;
+            }
+            int nextInt = i + ((secureRandom.nextInt(3) + 2) << 4);
+            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(length + nextInt);
+            nativeByteBuffer.position(0);
+            nativeByteBuffer2.writeBytes(nativeByteBuffer);
+            if (nextInt != 0) {
+                byte[] bArr2 = new byte[nextInt];
+                secureRandom.nextBytes(bArr2);
+                nativeByteBuffer2.writeBytes(bArr2);
+            }
+            byte[] bArr3 = new byte[16];
+            if (encryptedChat.admin_id != l5aVar.getUserConfig().e()) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            byte[] bArr4 = encryptedChat.auth_key;
+            if (z2) {
+                i2 = 8;
+            } else {
+                i2 = 0;
+            }
+            ByteBuffer byteBuffer = nativeByteBuffer2.buffer;
+            System.arraycopy(Utilities.p(bArr4, 88 + i2, byteBuffer, 0, byteBuffer.limit()), 8, bArr3, 0, 16);
+            nativeByteBuffer.reuse();
+            it4 z3 = it4.z(2, z2, encryptedChat.auth_key, bArr3);
+            Utilities.c(nativeByteBuffer2.buffer, (byte[]) z3.b, (byte[]) z3.c, true, false, 0, nativeByteBuffer2.limit());
+            NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(24 + nativeByteBuffer2.length());
+            nativeByteBuffer2.position(0);
+            nativeByteBuffer3.writeInt64(encryptedChat.key_fingerprint);
+            nativeByteBuffer3.writeBytes(bArr3);
+            nativeByteBuffer3.writeBytes(nativeByteBuffer2);
+            nativeByteBuffer2.reuse();
+            nativeByteBuffer3.position(0);
+            if (inputEncryptedFile == null) {
+                if (decryptedMessage instanceof TLRPC.TL_decryptedMessageService) {
+                    TLRPC.TL_messages_sendEncryptedService tL_messages_sendEncryptedService = new TLRPC.TL_messages_sendEncryptedService();
+                    tL_messages_sendEncryptedService.data = nativeByteBuffer3;
+                    tL_messages_sendEncryptedService.random_id = decryptedMessage.random_id;
+                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat = new TLRPC.TL_inputEncryptedChat();
+                    tL_messages_sendEncryptedService.peer = tL_inputEncryptedChat;
+                    tL_inputEncryptedChat.chat_id = encryptedChat.id;
+                    tL_inputEncryptedChat.access_hash = encryptedChat.access_hash;
+                    tL_messages_sendEncryptedFile = tL_messages_sendEncryptedService;
+                } else {
+                    TLRPC.TL_messages_sendEncrypted tL_messages_sendEncrypted = new TLRPC.TL_messages_sendEncrypted();
+                    tL_messages_sendEncrypted.silent = message.silent;
+                    tL_messages_sendEncrypted.data = nativeByteBuffer3;
+                    tL_messages_sendEncrypted.random_id = decryptedMessage.random_id;
+                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat2 = new TLRPC.TL_inputEncryptedChat();
+                    tL_messages_sendEncrypted.peer = tL_inputEncryptedChat2;
+                    tL_inputEncryptedChat2.chat_id = encryptedChat.id;
+                    tL_inputEncryptedChat2.access_hash = encryptedChat.access_hash;
+                    tL_messages_sendEncryptedFile = tL_messages_sendEncrypted;
+                }
+            } else {
+                TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile2 = new TLRPC.TL_messages_sendEncryptedFile();
+                tL_messages_sendEncryptedFile2.silent = message.silent;
+                tL_messages_sendEncryptedFile2.data = nativeByteBuffer3;
+                tL_messages_sendEncryptedFile2.random_id = decryptedMessage.random_id;
+                TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat3 = new TLRPC.TL_inputEncryptedChat();
+                tL_messages_sendEncryptedFile2.peer = tL_inputEncryptedChat3;
+                tL_inputEncryptedChat3.chat_id = encryptedChat.id;
+                tL_inputEncryptedChat3.access_hash = encryptedChat.access_hash;
+                tL_messages_sendEncryptedFile2.file = inputEncryptedFile;
+                tL_messages_sendEncryptedFile = tL_messages_sendEncryptedFile2;
+            }
+            l5aVar.getConnectionsManager().sendRequest(tL_messages_sendEncryptedFile, new ro0(l5aVar, decryptedMessage, encryptedChat, message, ca7Var, str), 64);
+        } catch (Exception e2) {
+            e = e2;
+            z = true;
         }
     }
 
@@ -266,35 +210,69 @@ public final class eg7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.eg7.run():void");
     }
 
-    public eg7(Object obj, long j, Object obj2, Object obj3, byte b) {
+    public eg7(nu7 nu7Var, TLRPC.TL_error tL_error, TLObject tLObject, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = j;
-        this.d = obj2;
+        this.b = nu7Var;
+        this.d = tL_error;
+        this.f = tLObject;
+        this.h = obj;
+        this.c = obj2;
         this.e = obj3;
+        this.n = obj4;
     }
 
-    public eg7(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
-        this.e = obj3;
+    public eg7(rv1 rv1Var, ce ceVar, TLObject tLObject, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, ca7 ca7Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 7;
+        this.b = rv1Var;
+        this.c = ceVar;
+        this.f = tLObject;
+        this.h = hashSet;
+        this.e = tL_inputGroupCallInviteMessage;
+        this.n = ca7Var;
+        this.d = tL_error;
     }
 
-    public eg7(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.c = j;
+    public eg7(o5b o5bVar, TLObject tLObject, ca7 ca7Var, TLRPC.InputInvoice inputInvoice, xkc xkcVar, m41 m41Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 20;
+        this.b = o5bVar;
+        this.f = tLObject;
+        this.h = ca7Var;
+        this.c = inputInvoice;
+        this.e = xkcVar;
+        this.n = m41Var;
+        this.d = tL_error;
     }
 
-    public eg7(TLObject tLObject, xi7 xi7Var, long j, ry5 ry5Var) {
+    public eg7(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.f = obj2;
+        this.h = obj3;
+        this.c = obj4;
+        this.d = obj5;
+        this.e = obj6;
+        this.n = obj7;
+    }
+
+    public eg7(TLRPC.TL_error tL_error, xkc xkcVar, TLObject tLObject, li7 li7Var, TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode, e eVar, xkc xkcVar2, byte b) {
+        this.a = b;
+        this.d = tL_error;
+        this.f = xkcVar;
+        this.h = tLObject;
+        this.b = li7Var;
+        this.c = tL_inputInvoicePremiumGiftCode;
+        this.e = eVar;
+        this.n = xkcVar2;
+    }
+
+    public eg7(LaunchActivity launchActivity, ce ceVar, TLRPC.TL_error tL_error, String str, Bundle bundle, TLObject tLObject, TL_account.sendConfirmPhoneCode sendconfirmphonecode) {
         this.a = (byte) 12;
-        this.d = tLObject;
-        this.b = xi7Var;
-        this.c = j;
-        this.e = ry5Var;
+        this.b = launchActivity;
+        this.c = ceVar;
+        this.d = tL_error;
+        this.f = str;
+        this.h = bundle;
+        this.e = tLObject;
+        this.n = sendconfirmphonecode;
     }
 }

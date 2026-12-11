@@ -1,11 +1,19 @@
 package defpackage;
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class spa extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
-    }
+import org.telegram.tgnet.TLRPC;
+public interface spa {
+    void K();
+
+    void W();
+
+    boolean Y();
+
+    ye9 d();
+
+    TLRPC.Chat f();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean v();
 }

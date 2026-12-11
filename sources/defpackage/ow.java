@@ -1,162 +1,178 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Trace;
+import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class ow extends View implements oub, ax {
-    public final ko5 a;
-    public final ay b;
-    public yw c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockSubtitle f;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
+public final class ow implements Runnable {
+    public static final ow b = new ow((byte) 14);
+    public final byte a;
 
-    public ow(Activity activity, ko5 ko5Var, ay ayVar) {
-        super(activity);
-        this.a = ko5Var;
-        this.b = ayVar;
+    public ow(q79 q79Var, int i) {
+        this.a = (byte) 1;
     }
 
     @Override
-    public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
+    public final void run() {
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ArrayList arrayList = er3.j;
+                if (arrayList != null && !arrayList.isEmpty()) {
+                    ArrayList arrayList2 = er3.j;
+                    er3.j = null;
+                    if (er3.k == null) {
+                        int max = Math.max(1, Runtime.getRuntime().availableProcessors());
+                        ?? obj = new Object();
+                        obj.a = new ArrayList(10);
+                        obj.b = new SparseIntArray();
+                        obj.c = new ArrayList(10);
+                        obj.i = new p1(obj, (byte) 26);
+                        obj.d = max;
+                        obj.f = Utilities.b.nextInt();
+                        er3.k = obj;
+                    }
+                    Utilities.e.b(new mf(arrayList2, (byte) 4));
+                    return;
+                }
+                er3.j = null;
+                return;
+            case 7:
+                try {
+                    int i = t9c.a;
+                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
+                    if (rz3.j == null) {
+                        z = false;
+                    }
+                    if (z) {
+                        rz3.a().c();
+                    }
+                    Trace.endSection();
+                    return;
+                } catch (Throwable th) {
+                    int i2 = t9c.a;
+                    Trace.endSection();
+                    throw th;
+                }
+            case 8:
+                return;
+            case 9:
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                return;
+            case 10:
+                Utilities.b.nextInt();
+                r65[] r65VarArr = cfb.a;
+                ru7.f(djc.t0).k(2, 0);
+                am.g3(cfb.o, 1000L);
+                LaunchActivity.Q().getFragmentView();
+                return;
+            case 11:
+                jwb.j = false;
+                jwb.l(false);
+                return;
+            case 12:
+                jwb.k = false;
+                jwb.l(true);
+                return;
+            case 13:
+                mtc mtcVar = mtc.U;
+                if (mtcVar != null) {
+                    ltc ltcVar = mtcVar.b;
+                    int i3 = ltc.h;
+                    am.r(ltcVar.f.O);
+                    return;
+                }
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            default:
+                return;
         }
-        int i = ywVar.s;
-        return js8.h(this.a, 18.0f, ywVar.m() + i);
     }
 
-    @Override
-    public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return js8.C(this.a, 18.0f, ywVar.n() + i);
+    public ow(w73 w73Var, String str, Bundle bundle, byte b2) {
+        this.a = b2;
     }
 
-    @Override
-    public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return js8.C(this.a, 18.0f, ywVar.o() + i);
+    public ow(Binder binder, Object obj, byte b2) {
+        this.a = b2;
     }
 
-    public int getMinWidth() {
-        return js8.a(this);
+    public ow(Object obj, byte b2) {
+        this.a = b2;
     }
 
-    @Override
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
+    public ow(byte b2) {
+        this.a = b2;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
+    public ow(w73 w73Var, int i, Bundle bundle) {
+        this.a = (byte) 2;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
+    private final void a() {
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f != null && this.c != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(this.a, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
+    private final void b() {
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, ywVar)));
+    private final void c() {
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ow owVar;
-        int i3;
-        Layout.Alignment alignment;
-        int size = View.MeasureSpec.getSize(i);
-        ko5 ko5Var = this.a;
-        ko5Var.getClass();
-        this.d = bm.M(18.0f);
-        ko5Var.getClass();
-        this.e = bm.M(8.0f);
-        TL_iv.pageBlockSubtitle pageblocksubtitle = this.f;
-        if (pageblocksubtitle != null) {
-            TL_iv.RichText richText = pageblocksubtitle.text;
-            ko5 ko5Var2 = this.a;
-            int h = js8.h(ko5Var2, 36.0f, size);
-            TL_iv.pageBlockSubtitle pageblocksubtitle2 = this.f;
-            ay ayVar = this.b;
-            if (ayVar != null && ayVar.H) {
-                alignment = z8b.a();
-            } else {
-                alignment = Layout.Alignment.ALIGN_NORMAL;
-            }
-            owVar = this;
-            yw n = o.n(ko5Var2, owVar, null, richText, h, 0, pageblocksubtitle2, alignment, 0, this.b);
-            owVar.c = n;
-            if (n != null) {
-                ko5Var.getClass();
-                i3 = owVar.c.d.getHeight() + bm.M(16.0f);
-                yw ywVar = owVar.c;
-                ywVar.s = owVar.d;
-                ywVar.w = owVar.e;
-            } else {
-                i3 = 0;
-            }
-        } else {
-            owVar = this;
-            i3 = 1;
-        }
-        owVar.setMeasuredDimension(size, i3);
+    private final void d() {
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
+    private final void e() {
     }
 
-    public void setBlock(TL_iv.pageBlockSubtitle pageblocksubtitle) {
-        this.f = pageblocksubtitle;
-        requestLayout();
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k() {
+    }
+
+    private final void l() {
+    }
+
+    private final void m() {
+    }
+
+    private final void n() {
+    }
+
+    private final void o() {
+    }
+
+    private final void p() {
     }
 }

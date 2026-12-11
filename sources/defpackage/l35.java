@@ -12,13 +12,13 @@ public final class l35 implements q45, z35 {
     }
 
     @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
         this.b.c(canvas, this.a, f, f2, f3, f4);
     }
 
     @Override
     public final int a() {
-        boolean c = bh4.c(this.a);
+        boolean c = ah4.c(this.a);
         m35 m35Var = this.b;
         if (c) {
             return m35Var.s;
@@ -33,7 +33,7 @@ public final class l35 implements q45, z35 {
 
     @Override
     public final int e() {
-        boolean c = bh4.c(this.a);
+        boolean c = ah4.c(this.a);
         m35 m35Var = this.b;
         if (c) {
             return m35Var.n;
@@ -43,7 +43,7 @@ public final class l35 implements q45, z35 {
 
     @Override
     public final int f() {
-        boolean c = bh4.c(this.a);
+        boolean c = ah4.c(this.a);
         m35 m35Var = this.b;
         if (c) {
             return m35Var.r;

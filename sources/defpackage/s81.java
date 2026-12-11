@@ -12,7 +12,7 @@ public abstract class s81 extends r81 {
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
+    public final boolean D(zf9 zf9Var) {
         return !(this instanceof b91);
     }
 
@@ -42,9 +42,9 @@ public abstract class s81 extends r81 {
             }
             if (arrayList != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
-                    ?? naVar = new na(2, true);
-                    naVar.d = (l81) arrayList.get(i);
-                    arrayList3.add(naVar);
+                    ?? maVar = new ma(2, true);
+                    maVar.d = (l81) arrayList.get(i);
+                    arrayList3.add(maVar);
                 }
             }
         }

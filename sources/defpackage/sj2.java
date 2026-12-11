@@ -3,7 +3,7 @@ package defpackage;
 import java.math.RoundingMode;
 public final class sj2 {
     public final ce0 a;
-    public final jac b;
+    public final dac b;
     public final int c;
     public final int d;
     public final long e;
@@ -18,7 +18,7 @@ public final class sj2 {
     public long[] n;
     public int[] o;
 
-    public sj2(int i, ce0 ce0Var, jac jacVar, boolean z) {
+    public sj2(int i, ce0 ce0Var, dac dacVar, boolean z) {
         int i2;
         int i3;
         int i4 = ce0Var.d;
@@ -29,7 +29,7 @@ public final class sj2 {
         if (a != 1 && a != 2) {
             z2 = false;
         }
-        p5f.f(z2);
+        g5f.f(z2);
         if (a == 2) {
             i2 = 1667497984;
         } else {
@@ -38,9 +38,9 @@ public final class sj2 {
         int i5 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
         this.c = i2 | i5;
         long j = ce0Var.c;
-        String str = wkc.a;
-        this.e = wkc.b0(i4, ce0Var.b * 1000000, j, RoundingMode.DOWN);
-        this.b = jacVar;
+        String str = nkc.a;
+        this.e = nkc.b0(i4, ce0Var.b * 1000000, j, RoundingMode.DOWN);
+        this.b = dacVar;
         if (a == 2) {
             i3 = i5 | 1650720768;
         } else {
@@ -53,26 +53,26 @@ public final class sj2 {
         this.g = i4;
     }
 
-    public final y6a a(int i) {
-        return new y6a((this.e / this.g) * this.o[i], this.n[i]);
+    public final s6a a(int i) {
+        return new s6a((this.e / this.g) * this.o[i], this.n[i]);
     }
 
-    public final v6a b(long j) {
+    public final p6a b(long j) {
         if (this.l == 0) {
-            y6a y6aVar = new y6a(0L, this.m);
-            return new v6a(y6aVar, y6aVar);
+            s6a s6aVar = new s6a(0L, this.m);
+            return new p6a(s6aVar, s6aVar);
         }
         int i = (int) (j / (this.e / this.g));
-        int e = wkc.e(this.o, i, true, true);
+        int e = nkc.e(this.o, i, true, true);
         if (this.o[e] == i) {
-            y6a a = a(e);
-            return new v6a(a, a);
+            s6a a = a(e);
+            return new p6a(a, a);
         }
-        y6a a2 = a(e);
+        s6a a2 = a(e);
         int i2 = e + 1;
         if (i2 < this.n.length) {
-            return new v6a(a2, a(i2));
+            return new p6a(a2, a(i2));
         }
-        return new v6a(a2, a2);
+        return new p6a(a2, a2);
     }
 }

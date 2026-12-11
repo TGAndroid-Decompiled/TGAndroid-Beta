@@ -1,48 +1,75 @@
 package defpackage;
-public final class dd6 extends y1 {
-    public final cd6 a = new vo6();
-    public final int b;
-    public boolean c;
 
-    public dd6(int i) {
-        this.b = i;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+public final class dd6 extends BaseAdapter {
+    public int a = -1;
+    public final ed6 b;
+
+    public dd6(ed6 ed6Var) {
+        this.b = ed6Var;
+        a();
     }
 
-    @Override
-    public final boolean b(ql0 ql0Var) {
-        if (this.c) {
-            ql0 ql0Var2 = (ql0) ((vo6) this.a.b);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final ql0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final qm2 h(xr3 xr3Var) {
-        boolean z = false;
-        if (xr3Var.h) {
-            if (((vo6) this.a.c) != null) {
-                ql0 e = xr3Var.h().e();
-                this.c = ((e instanceof v58) || (e instanceof cd6)) ? true : true;
-                return qm2.a(xr3Var.e);
+    public final void a() {
+        m77 m77Var = this.b.c;
+        q77 q77Var = m77Var.v;
+        if (q77Var != null) {
+            m77Var.i();
+            ArrayList arrayList = m77Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((q77) arrayList.get(i)) == q77Var) {
+                    this.a = i;
+                    return;
+                }
             }
-            return null;
         }
-        int i = xr3Var.g;
-        int i2 = this.b;
-        if (i >= i2) {
-            return new qm2(-1, xr3Var.c + i2, false);
+        this.a = -1;
+    }
+
+    @Override
+    public final q77 getItem(int i) {
+        m77 m77Var = this.b.c;
+        m77Var.i();
+        ArrayList arrayList = m77Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
         }
-        return null;
+        return (q77) arrayList.get(i);
+    }
+
+    @Override
+    public final int getCount() {
+        m77 m77Var = this.b.c;
+        m77Var.i();
+        int size = m77Var.j.size();
+        if (this.a < 0) {
+            return size;
+        }
+        return size - 1;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(2131492880, viewGroup, false);
+        }
+        ((i87) view).a(getItem(i));
+        return view;
+    }
+
+    @Override
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

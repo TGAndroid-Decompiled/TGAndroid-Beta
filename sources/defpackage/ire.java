@@ -1,6 +1,6 @@
 package defpackage;
-public abstract class ire {
-    public static defpackage.gr4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ire.a(android.content.Context):gr4");
+public final class ire extends RuntimeException {
+    public ire() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

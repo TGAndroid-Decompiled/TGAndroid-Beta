@@ -1,14 +1,17 @@
 package defpackage;
+public final class cye implements fy7 {
+    public static final cye a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class cye {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

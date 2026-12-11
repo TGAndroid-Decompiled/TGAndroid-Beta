@@ -7,8 +7,8 @@ import org.telegram.ui.LaunchActivity;
 public final class tc5 extends zg5 {
     public final xe5 R0;
 
-    public tc5(xe5 xe5Var, LaunchActivity launchActivity, ge5 ge5Var, pc5 pc5Var, ArrayList arrayList, ue2 ue2Var, xe5 xe5Var2) {
-        super(launchActivity, ge5Var, pc5Var, arrayList, ue2Var, xe5Var2);
+    public tc5(xe5 xe5Var, LaunchActivity launchActivity, ge5 ge5Var, pc5 pc5Var, ArrayList arrayList, te2 te2Var, xe5 xe5Var2) {
+        super(launchActivity, ge5Var, pc5Var, arrayList, te2Var, xe5Var2);
         this.R0 = xe5Var;
     }
 
@@ -96,7 +96,7 @@ public final class tc5 extends zg5 {
         } else {
             f = tc5Var.c;
         }
-        xe5Var.F0 = bm.T0(Math.max(f2, f), 1.0f, nwb.x0(null, nwb.Yg, false), nwb.x0(null, nwb.Vg, false));
+        xe5Var.F0 = am.T0(Math.max(f2, f), 1.0f, jwb.x0(null, jwb.Yg, false), jwb.x0(null, jwb.Vg, false));
         xe5Var.b.invalidate();
         xe5Var.p1(xe5Var.J3);
     }

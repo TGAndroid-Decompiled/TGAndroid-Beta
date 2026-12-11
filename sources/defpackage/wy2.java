@@ -1,91 +1,47 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public interface wy2 {
-    boolean A();
+import java.util.concurrent.CopyOnWriteArraySet;
+public final class wy2 implements gde {
+    public final byte a;
+    public Object b;
+    public volatile Object c;
 
-    boolean B(TLRPC.Document document);
+    public wy2() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
+    }
 
-    void D(TLRPC.Document document);
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                Object obj = (gde) this.c;
+                if (obj == pl2.f) {
+                    obj = ah4.y("<supplier that returned ", String.valueOf(this.b), ">");
+                }
+                return ah4.y("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
+        }
+    }
 
-    String E(boolean z);
+    @Override
+    public final Object zza() {
+        gde gdeVar = (gde) this.c;
+        pl2 pl2Var = pl2.f;
+        if (gdeVar != pl2Var) {
+            synchronized (this) {
+                if (((gde) this.c) != pl2Var) {
+                    Object zza = ((gde) this.c).zza();
+                    this.b = zza;
+                    this.c = pl2Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
 
-    void G(TLRPC.Document document);
-
-    boolean H();
-
-    wz5 I(ViewGroup viewGroup);
-
-    void J(jfa jfaVar);
-
-    void K(Object obj, Object obj2);
-
-    boolean M();
-
-    void N();
-
-    void O();
-
-    void P(TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    boolean R(TLRPC.Document document);
-
-    void S(String str);
-
-    Boolean T(TLRPC.Document document);
-
-    boolean U();
-
-    long a();
-
-    boolean b();
-
-    boolean c();
-
-    TLRPC.TL_messageMediaPoll d();
-
-    boolean e(TLRPC.Document document);
-
-    boolean f();
-
-    TLRPC.PollAnswer g();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(int i);
-
-    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    void l(String str);
-
-    void m(TLRPC.Document document);
-
-    boolean n();
-
-    void o(TLRPC.Document document);
-
-    void p();
-
-    void q();
-
-    void r(TLRPC.Document document);
-
-    void s(TLRPC.StickerSet stickerSet, String str);
-
-    boolean t();
-
-    void u(Object obj, Object obj2, boolean z, int i, int i2);
-
-    void v(String str);
-
-    void w(CharSequence charSequence, String str, xx1 xx1Var);
-
-    pa7 x();
-
-    boolean y();
-
-    void z(TLRPC.Document document);
+    public wy2(byte b) {
+        this.a = b;
+    }
 }

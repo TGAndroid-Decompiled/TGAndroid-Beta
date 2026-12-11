@@ -1,15 +1,15 @@
 package defpackage;
-public final class np2 implements gl7 {
+public final class np2 implements tk7 {
     public final byte a;
-    public final de b;
+    public final ce b;
     public final long c;
     public final boolean d;
-    public final zu7 e;
+    public final nu7 e;
 
-    public np2(zu7 zu7Var, de deVar, long j, boolean z, byte b) {
+    public np2(nu7 nu7Var, ce ceVar, long j, boolean z, byte b) {
         this.a = b;
-        this.e = zu7Var;
-        this.b = deVar;
+        this.e = nu7Var;
+        this.b = ceVar;
         this.c = j;
         this.d = z;
     }
@@ -19,24 +19,24 @@ public final class np2 implements gl7 {
         byte b = this.a;
         boolean z = this.d;
         long j2 = this.c;
-        de deVar = this.b;
-        zu7 zu7Var = this.e;
+        ce ceVar = this.b;
+        nu7 nu7Var = this.e;
         switch (b) {
             case 0:
-                qp2 qp2Var = (qp2) zu7Var;
-                deVar.dismiss();
+                pp2 pp2Var = (pp2) nu7Var;
+                ceVar.dismiss();
                 if (j != 0) {
-                    qp2Var.b = -j;
-                    qp2Var.c = qp2Var.getMessagesController().M0(Long.valueOf(j));
-                    qp2Var.a0(j2, z);
+                    pp2Var.b = -j;
+                    pp2Var.c = pp2Var.getMessagesController().M0(Long.valueOf(j));
+                    pp2Var.b0(j2, z);
                     return;
                 }
                 return;
             default:
-                xq2 xq2Var = (xq2) zu7Var;
-                deVar.dismiss();
+                wq2 wq2Var = (wq2) nu7Var;
+                ceVar.dismiss();
                 if (j != 0) {
-                    xq2Var.A0(xi7.s1(xq2Var.a).M0(Long.valueOf(j)), j2, z);
+                    wq2Var.A0(li7.s1(wq2Var.a).M0(Long.valueOf(j)), j2, z);
                     return;
                 }
                 return;

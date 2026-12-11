@@ -1,127 +1,39 @@
 package defpackage;
+public final class n3b {
+    public ai7 a;
+    public ewb b;
+    public int c;
+    public int d;
+    public float e;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class n3b {
-    public boolean B;
-    public Matrix[] C;
-    public float[][] D;
-    public int[] E;
-    public float[] F;
-    public boolean G;
-    public boolean M;
-    public iwb O;
-    public long Q;
-    public long R;
-    public boolean g;
-    public boolean h;
-    public hlc l;
-    public boolean m;
-    public final short p;
-    public boolean q;
-    public int z;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public Bitmap[] d = new Bitmap[3];
-    public boolean[] e = new boolean[3];
-    public boolean[] f = new boolean[3];
-    public final Paint i = new Paint();
-    public float j = 0.0f;
-    public float k = 0.0f;
-    public final ArrayList n = new ArrayList();
-    public float o = 1.0f;
-    public byte r = 14;
-    public byte s = 12;
-    public byte t = 10;
-    public float u = 0.85f;
-    public float v = 0.85f;
-    public float w = 0.9f;
-    public short x = 2000;
-    public short y = 1000;
-    public final float A = 1000.0f / bm.r;
-    public boolean H = false;
-    public boolean I = true;
-    public boolean J = false;
-    public boolean K = false;
-    public boolean L = true;
-    public int N = -1;
-    public int P = nwb.Jk;
-    public int S = 0;
-
-    public n3b(int i) {
-        this.p = i;
-        this.B = i < 50;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n3b.a():void");
-    }
-
-    public int b() {
-        int i = this.N;
-        int i2 = this.P;
-        iwb iwbVar = this.O;
-        if (i == 100) {
-            return vo2.o(nwb.w0(i2, iwbVar), 200);
+    public final void a(ai7 ai7Var) {
+        int a;
+        int i;
+        this.a = ai7Var;
+        if (ai7Var == null) {
+            this.c = jwb.w0(jwb.A8, this.b);
+            this.d = jwb.w0(jwb.s8, this.b);
+            this.c = vo2.f(this.e, this.c, 603979776);
+            this.d = vo2.f(this.e, this.d, -1);
+            return;
         }
-        return nwb.w0(i2, iwbVar);
-    }
-
-    public final void c() {
-        a();
-        boolean z = this.G;
-        short s = this.p;
-        if (z) {
-            int length = this.d.length;
-            this.C = new Matrix[length];
-            this.D = new float[length];
-            this.E = new int[length];
-            this.F = new float[length];
-            for (int i = 0; i < length; i++) {
-                this.C[i] = new Matrix();
-                this.D[i] = new float[s << 1];
-            }
+        int c = ai7Var.c(jwb.I.o());
+        int d = ai7Var.d(jwb.I.o());
+        ewb ewbVar = this.b;
+        int f = vo2.f(0.75f, d, c);
+        if (am.B(f) > 0.721f) {
+            a = jwb.w0(jwb.v6, ewbVar);
+        } else {
+            a = jwb.a(0.08f, -0.08f, f);
         }
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < s; i2++) {
-                arrayList.add(new m3b(this));
-            }
+        this.c = a;
+        if (am.B(a) > 0.721f) {
+            i = -16777216;
+        } else {
+            i = -1;
         }
-    }
-
-    public final void d(Canvas canvas) {
-        e(canvas, 1.0f);
-    }
-
-    public final void e(android.graphics.Canvas r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n3b.e(android.graphics.Canvas, float):void");
-    }
-
-    public final void f() {
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((m3b) arrayList.get(i)).b(currentTimeMillis);
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void g() {
-        int w0 = nwb.w0(this.P, this.O);
-        if (this.z != w0) {
-            this.z = w0;
-            a();
-        }
+        this.d = i;
+        this.c = vo2.f(this.e, this.c, 603979776);
+        this.d = vo2.f(this.e, this.d, -1);
     }
 }

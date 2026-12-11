@@ -1,21 +1,33 @@
 package defpackage;
+public final class ceb implements Runnable {
+    public final byte a;
+    public final feb b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ceb implements RequestDelegate {
-    public final long a;
-    public final glc b;
-    public final reb c;
-
-    public ceb(reb rebVar, long j, glc glcVar) {
-        this.c = rebVar;
-        this.a = j;
-        this.b = glcVar;
+    public ceb(feb febVar, byte b) {
+        this.a = b;
+        this.b = febVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new g99(this, tLObject, this.a, this.b, (byte) 12));
+    public final void run() {
+        byte b = this.a;
+        feb febVar = this.b;
+        switch (b) {
+            case 0:
+                febVar.u = false;
+                febVar.w = true;
+                ru7.f(febVar.c).k(332, febVar, Boolean.FALSE);
+                return;
+            case 1:
+                febVar.z = false;
+                return;
+            case 2:
+                febVar.k.clear();
+                febVar.d(true);
+                return;
+            default:
+                ru7.f(febVar.c).k(332, febVar);
+                return;
+        }
     }
 }

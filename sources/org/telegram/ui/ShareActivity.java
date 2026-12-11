@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public nma a;
+    public gma a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        bm.v(this, getResources().getConfiguration());
-        bm.u3(getWindow());
+        am.v(this, getResources().getConfiguration());
+        am.u3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                pa7 pa7Var = new pa7(njc.t0, TLdeserialize, false, true);
-                pa7Var.k.with_my_score = true;
+                ca7 ca7Var = new ca7(djc.t0, TLdeserialize, false, true);
+                ca7Var.k.with_my_score = true;
                 try {
-                    nma B0 = nma.B0(this, pa7Var, null, false, string2);
+                    gma B0 = gma.B0(this, ca7Var, null, false, string2);
                     this.a = B0;
                     B0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new di8(this, (byte) 8));
+                    this.a.setOnDismissListener(new uh8(this, (byte) 8));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            nma nmaVar = this.a;
-            if (nmaVar != null && nmaVar.isShowing()) {
+            gma gmaVar = this.a;
+            if (gmaVar != null && gmaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 }

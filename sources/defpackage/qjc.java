@@ -1,39 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
-public final class qjc extends lw3 {
-    public final byte F;
-    public final UserInfoActivity G;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class qjc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public qjc(UserInfoActivity userInfoActivity, Context context, String str, int i, iwb iwbVar) {
-        super(context, str, true, false, i, iwbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    public qjc(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
-        switch (b) {
-            case 0:
-                userInfoActivity.f0(true);
-                return;
-            case 1:
-                userInfoActivity.f0(true);
-                return;
-            default:
-                userInfoActivity.f0(true);
-                userInfoActivity.j0();
-                return;
+    public final o1c a(String str, String str2, xkc xkcVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            pjc pjcVar = (pjc) lruCache.get(str);
+            if (pjcVar != null) {
+                long j = pjcVar.a;
+                if (System.currentTimeMillis() - pjcVar.b < 3600000) {
+                    xkcVar.a(Long.valueOf(j));
+                    lf4.b("resolve username from cache " + str + " " + j);
+                    return null;
+                }
+                lruCache.remove(str);
+            }
         }
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(xkcVar);
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(xkcVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = am.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new o1c(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new g1b(this, str, (byte) 20)), (byte) 2);
     }
 
-    public qjc(UserInfoActivity userInfoActivity, Context context, String str, iwb iwbVar, byte b) {
-        super(context, str, false, false, -1, iwbVar);
-        this.F = b;
-        this.G = userInfoActivity;
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
+            String str2 = user.username;
+            LruCache lruCache = this.b;
+            lruCache.remove(str2);
+            String str3 = user2.username;
+            if (str3 != null) {
+                lruCache.put(str3, new pjc(user2.id));
+            }
+        }
     }
 }

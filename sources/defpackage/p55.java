@@ -6,7 +6,7 @@ import java.util.WeakHashMap;
 public abstract class p55 {
     public static final Set a = Collections.newSetFromMap(new WeakHashMap());
 
-    public boolean a(shd shdVar) {
+    public boolean a(khd khdVar) {
         throw new UnsupportedOperationException();
     }
 

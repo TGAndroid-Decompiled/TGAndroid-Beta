@@ -11,8 +11,8 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
-public final class qh5 extends hj1 {
-    public aj1 A0;
+public final class qh5 extends fj1 {
+    public yi1 A0;
     public float B0;
     public boolean C0;
 
@@ -21,110 +21,127 @@ public final class qh5 extends hj1 {
         this.d = true;
     }
 
-    public static a m1(qh5 qh5Var) {
-        return qh5Var.actionBar;
-    }
-
     public static a n1(qh5 qh5Var) {
         return qh5Var.actionBar;
     }
 
+    public static a o1(qh5 qh5Var) {
+        return qh5Var.actionBar;
+    }
+
     @Override
-    public final void B0() {
-        cv cvVar = new cv(this, getParentActivity(), this.resourceProvider, (byte) 24);
-        this.N = cvVar;
-        cvVar.setOnScrollListener(new qq2(this, (byte) 18));
+    public final void A0() {
+        z0();
+        ye9 ye9Var = this.N;
+        if (ye9Var != null) {
+            ye9Var.setBackgroundColor(getThemedColor(jwb.a7));
+        }
+        FrameLayout frameLayout = this.P;
+        if (frameLayout != null && (frameLayout.getBackground() instanceof zo2)) {
+            Drawable drawable = ((zo2) this.P.getBackground()).a;
+            if (drawable instanceof ColorDrawable) {
+                ((ColorDrawable) drawable).setColor(jwb.w0(jwb.d6, this.resourceProvider));
+                this.P.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void C0() {
+        bv bvVar = new bv(this, getParentActivity(), this.resourceProvider, (byte) 24);
+        this.N = bvVar;
+        bvVar.setOnScrollListener(new pq2(this, (byte) 18));
         this.N.setSections(true);
     }
 
     @Override
-    public final int D0() {
-        return getMessagesController().n4.j2.f();
-    }
-
-    @Override
     public final int E0() {
-        return 2131749179;
+        return getMessagesController().n4.i2.f();
     }
 
     @Override
     public final int F0() {
-        return 2131749181;
+        return 2131749171;
     }
 
     @Override
-    public final int I0() {
-        return 2131749177;
+    public final int G0() {
+        return 2131749173;
     }
 
     @Override
     public final int J0() {
-        return getMessagesController().n4.n2.f();
+        return 2131749169;
     }
 
     @Override
     public final int K0() {
-        return 2131749178;
-    }
-
-    @Override
-    public final int L0() {
-        return getMessagesController().n4.o2.f();
-    }
-
-    @Override
-    public final int M0() {
-        return 4;
-    }
-
-    @Override
-    public final int N0() {
-        return getMessagesController().n4.p2.f();
-    }
-
-    @Override
-    public final int O0() {
-        return 2131749142;
-    }
-
-    @Override
-    public final int P0() {
-        return 2131749136;
-    }
-
-    @Override
-    public final int Q0() {
-        return 2131749137;
-    }
-
-    @Override
-    public final int R0() {
-        return 2131749122;
-    }
-
-    @Override
-    public final int S0() {
         return getMessagesController().n4.m2.f();
     }
 
     @Override
+    public final int L0() {
+        return 2131749170;
+    }
+
+    @Override
+    public final int M0() {
+        return getMessagesController().n4.n2.f();
+    }
+
+    @Override
+    public final int N0() {
+        return 4;
+    }
+
+    @Override
+    public final int O0() {
+        return getMessagesController().n4.o2.f();
+    }
+
+    @Override
+    public final int P0() {
+        return 2131749134;
+    }
+
+    @Override
+    public final int Q0() {
+        return 2131749128;
+    }
+
+    @Override
+    public final int R0() {
+        return 2131749129;
+    }
+
+    @Override
+    public final int S0() {
+        return 2131749114;
+    }
+
+    @Override
     public final int T0() {
-        return 2131749123;
+        return getMessagesController().n4.l2.f();
     }
 
     @Override
-    public final boolean V0() {
-        return we2.c0(getMessagesController().M0(Long.valueOf(-this.a)));
+    public final int U0() {
+        return 2131749115;
     }
 
     @Override
-    public final void a1(final int i) {
+    public final boolean W0() {
+        return ve2.c0(getMessagesController().M0(Long.valueOf(-this.a)));
+    }
+
+    @Override
+    public final void b1(final int i) {
         if (this.c != null && !this.C0) {
             this.C0 = true;
-            xi7.s1(this.currentAccount).G0().b(this.a, this.c, new glc() {
+            li7.s1(this.currentAccount).G0().b(this.a, this.c, new xkc() {
                 @Override
                 public final void a(Object obj) {
-                    qh5.this.o1(i, (hi1) obj);
+                    qh5.this.p1(i, (fi1) obj);
                 }
             });
         }
@@ -133,7 +150,7 @@ public final class qh5 extends hj1 {
     @Override
     public final View createView(Context context) {
         View createView = super.createView(context);
-        g1(false);
+        h1(false);
         this.actionBar.setAddToContainer(false);
         this.actionBar.setTitle("");
         ((ViewGroup) createView).addView(this.actionBar);
@@ -144,48 +161,48 @@ public final class qh5 extends hj1 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         super.didReceivedNotification(i, i2, objArr);
-        if (i == dv7.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
-            i1();
+        if (i == ru7.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
+            j1();
         }
     }
 
     @Override
-    public final void e1(boolean z) {
+    public final void f1(boolean z) {
         int i;
-        super.e1(z);
-        aj1 aj1Var = this.A0;
-        if (aj1Var != null) {
-            TextView textView = aj1Var.d;
+        super.f1(z);
+        yi1 yi1Var = this.A0;
+        if (yi1Var != null) {
+            TextView textView = yi1Var.d;
             TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.c;
             if (tL_premium_boostsStatus != null) {
                 i = tL_premium_boostsStatus.boosts;
             } else {
                 i = 0;
             }
-            textView.setText(bm.V2(kh6.G(i, "BoostingGroupBoostCount", new Object[0])));
+            textView.setText(am.V2(jh6.G(i, "BoostingGroupBoostCount", new Object[0])));
         }
     }
 
     @Override
-    public final void g1(boolean z) {
-        super.g1(z);
+    public final void h1(boolean z) {
+        super.h1(z);
         this.actionBar.setBackgroundColor(0);
-        zo2 zo2Var = new zo2(new ColorDrawable(nwb.w0(nwb.d6, this.resourceProvider)), nwb.X0(getParentActivity(), 2131231236, nwb.b7), 0, 0);
+        zo2 zo2Var = new zo2(new ColorDrawable(jwb.w0(jwb.d6, this.resourceProvider)), jwb.X0(getParentActivity(), 2131231236, jwb.b7), 0, 0);
         zo2Var.x = true;
         this.P.setBackground(zo2Var);
-        this.N.setBackgroundColor(getThemedColor(nwb.a7));
-        aj1 aj1Var = this.A0;
-        if (aj1Var != null && !z) {
-            aj1Var.a.b(this.currentAccount, this.s, false);
+        this.N.setBackgroundColor(getThemedColor(jwb.a7));
+        yi1 yi1Var = this.A0;
+        if (yi1Var != null && !z) {
+            yi1Var.a.b(this.currentAccount, this.s, false);
             this.A0.b.b(this.s, false);
             this.A0.updateColors();
         }
     }
 
     @Override
-    public final void j1() {
-        ui1 ui1Var;
-        ui1 ui1Var2;
+    public final void k1() {
+        si1 si1Var;
+        si1 si1Var2;
         this.a0 = 0;
         boolean z = true;
         this.b0 = true;
@@ -195,8 +212,8 @@ public final class qh5 extends hj1 {
         if (this.x == 0 && this.s < 0) {
             int i = this.f0;
             this.f0 = -1;
-            if (i >= 0 && (ui1Var2 = this.O) != null) {
-                ui1Var2.s(i);
+            if (i >= 0 && (si1Var2 = this.O) != null) {
+                si1Var2.r(i);
                 this.O.g(this.d0);
             }
         } else {
@@ -205,8 +222,8 @@ public final class qh5 extends hj1 {
             }
             this.S = 5;
             this.f0 = 4;
-            if (!z && (ui1Var = this.O) != null) {
-                ui1Var.i(4);
+            if (!z && (si1Var = this.O) != null) {
+                si1Var.i(4);
                 this.O.g(this.d0);
                 this.N.z0(0);
             }
@@ -236,53 +253,36 @@ public final class qh5 extends hj1 {
         this.Z = i4 + 3;
     }
 
-    public final void o1(int i, hi1 hi1Var) {
-        if (hi1Var != null && getParentActivity() != null) {
-            ph5 ph5Var = new ph5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
-            ph5Var.m1(hi1Var);
-            ph5Var.l1(this.c, true);
-            ph5Var.n1(this.a);
-            ph5Var.show();
-            return;
-        }
-        this.C0 = false;
-    }
-
     @Override
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        aj1 aj1Var = this.A0;
-        if (aj1Var != null) {
-            aj1Var.a();
+        yi1 yi1Var = this.A0;
+        if (yi1Var != null) {
+            yi1Var.a();
         }
     }
 
     @Override
     public final boolean onFragmentCreate() {
-        dv7.f(this.currentAccount).b(this, dv7.V);
+        ru7.f(this.currentAccount).b(this, ru7.V);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        dv7.f(this.currentAccount).n(this, dv7.V);
+        ru7.f(this.currentAccount).n(this, ru7.V);
     }
 
-    @Override
-    public final void z0() {
-        y0();
-        hf9 hf9Var = this.N;
-        if (hf9Var != null) {
-            hf9Var.setBackgroundColor(getThemedColor(nwb.a7));
+    public final void p1(int i, fi1 fi1Var) {
+        if (fi1Var != null && getParentActivity() != null) {
+            ph5 ph5Var = new ph5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
+            ph5Var.m1(fi1Var);
+            ph5Var.l1(this.c, true);
+            ph5Var.n1(this.a);
+            ph5Var.show();
+            return;
         }
-        FrameLayout frameLayout = this.P;
-        if (frameLayout != null && (frameLayout.getBackground() instanceof zo2)) {
-            Drawable drawable = ((zo2) this.P.getBackground()).a;
-            if (drawable instanceof ColorDrawable) {
-                ((ColorDrawable) drawable).setColor(nwb.w0(nwb.d6, this.resourceProvider));
-                this.P.invalidate();
-            }
-        }
+        this.C0 = false;
     }
 }

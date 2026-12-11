@@ -1,12 +1,3 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-public final class k96 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public float c;
-    public boolean d;
-    public float e;
-    public ValueAnimator f;
+public interface k96 {
 }

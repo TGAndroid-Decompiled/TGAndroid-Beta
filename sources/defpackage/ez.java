@@ -1,747 +1,500 @@
 package defpackage;
 
+import android.app.Notification;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.AudioDescriptor;
+import android.media.MediaDrm;
+import android.media.MediaFormat;
+import android.media.metrics.LogSessionId;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.telephony.TelephonyManager;
+import android.view.RoundedCorner;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ContactsActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-public final class ez implements a31 {
-    public final byte a;
-    public final Object b;
+import android.view.WindowInsets;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
+import java.io.ByteArrayInputStream;
+import java.util.List;
+import java.util.TreeSet;
+import java.util.concurrent.Executor;
+import org.telegram.utils.twidget.y;
+public abstract class ez {
+    public static float a = -1.0f;
+    public static RenderEffect b;
 
-    public ez(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final boolean a() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return true;
-            case 6:
-                return false;
+    public static void A(dq dqVar, zn8 zn8Var) {
+        LogSessionId logSessionId;
+        LogSessionId a2 = zn8Var.a();
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        if (!a2.equals(logSessionId)) {
+            ((MediaFormat) dqVar.b).setString("log-session-id", a2.getStringId());
         }
     }
 
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
+    public static void B(w27 w27Var, ComponentName componentName) {
+        try {
+            MediaSession mediaSession = ((m27) w27Var.b).a;
+            mediaSession.getClass();
+            mediaSession.setMediaButtonBroadcastReceiver(componentName);
+        } catch (IllegalArgumentException e) {
+            if (Build.MANUFACTURER.equals("motorola")) {
+                hod.d("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
                 return;
-            case 4:
-                ta1 ta1Var = (ta1) obj;
-                ta1Var.R = Math.max(0.0f, (f - ta1Var.S) - ta1Var.Q);
-                ta1Var.b0();
-                return;
-            case 5:
-            case 6:
-                return;
-            case 7:
-                ContactsActivity contactsActivity = (ContactsActivity) obj;
-                contactsActivity.k0 = Math.max(0.0f, (f - contactsActivity.l0) - contactsActivity.j0);
-                contactsActivity.d0();
-                return;
-            case 8:
-                return;
-            case 9:
-                bm3 bm3Var = (bm3) obj;
-                UndoView undoView = bm3Var.z0[0];
-                if (undoView == null || undoView.getVisibility() != 0) {
-                    bm3Var.w1 = Math.max(0.0f, (f - bm3Var.m4) - bm3Var.p4);
-                    bm3Var.u5();
-                    return;
-                }
-                return;
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return;
+            }
+            throw e;
         }
     }
 
-    @Override
-    public final void c(e41 e41Var) {
-        ee8 ee8Var;
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-                return;
-            case 14:
-                if (e41Var.a == 2 && (ee8Var = ((od8) this.b).y.q1) != null) {
-                    zkb zkbVar = ((qkb) ee8Var).d;
-                    zkbVar.Y0 = false;
-                    zkbVar.U();
-                    return;
+    public static ColorFilter C(int i) {
+        BlendMode blendMode;
+        em1.l();
+        blendMode = BlendMode.SRC_IN;
+        return new BlendModeColorFilter(i, blendMode);
+    }
+
+    public static void a(y yVar, iwa iwaVar, x8d x8dVar, int i, ao2 ao2Var, RectF rectF, float[] fArr, s9d s9dVar, float f) {
+        RectF rectF2;
+        RenderEffect k = k(ao2Var, f, Shader.TileMode.CLAMP);
+        Matrix matrix = new Matrix();
+        if (k != null && ((Matrix) iwaVar.f).invert(matrix) && !rectF.isEmpty()) {
+            if (yVar.q(iwaVar, new RectF(rectF), y.k(ao2Var, new RectF(rectF)))) {
+                int floor = (int) Math.floor(rectF2.left * f);
+                int floor2 = (int) Math.floor(rectF2.top * f);
+                int ceil = (int) Math.ceil(rectF2.right * f);
+                int ceil2 = (int) Math.ceil(rectF2.bottom * f);
+                if (yVar.p((ceil2 - floor2) * (ceil - floor))) {
+                    yVar.w++;
+                    RenderNode renderNode = new RenderNode("widget-backdrop");
+                    renderNode.setPosition(floor, floor2, ceil, ceil2);
+                    RecordingCanvas beginRecording = renderNode.beginRecording();
+                    beginRecording.translate(-floor, -floor2);
+                    beginRecording.scale(f, f);
+                    beginRecording.concat(matrix);
+                    yVar.f(beginRecording, x8dVar, i, s9dVar, f, false);
+                    renderNode.endRecording();
+                    renderNode.setRenderEffect(k);
+                    Canvas canvas = (Canvas) iwaVar.d;
+                    canvas.save();
+                    Path a2 = y.a(yVar);
+                    a2.rewind();
+                    if (fArr == null) {
+                        a2.addRect(rectF, Path.Direction.CW);
+                    } else {
+                        a2.addRoundRect(rectF, fArr, Path.Direction.CW);
+                    }
+                    canvas.clipPath(a2);
+                    canvas.drawColor(0, PorterDuff.Mode.CLEAR);
+                    float f2 = 1.0f / f;
+                    canvas.scale(f2, f2);
+                    canvas.drawRenderNode(renderNode);
+                    canvas.restore();
                 }
-                return;
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return;
+            }
         }
     }
 
-    @Override
-    public final boolean d() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-                return true;
-            case 17:
-                if (((ProfileActivity) this.b).y5 == null) {
-                    return true;
-                }
-                return false;
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return true;
+    public static Canvas b(y yVar, r9d r9dVar, RectF rectF, ao2 ao2Var, float f) {
+        Shader.TileMode tileMode;
+        tileMode = Shader.TileMode.DECAL;
+        RenderEffect k = k(ao2Var, f, tileMode);
+        if (k != null) {
+            int floor = ((int) Math.floor(rectF.left * f)) - 1;
+            int floor2 = ((int) Math.floor(rectF.top * f)) - 1;
+            int ceil = ((int) Math.ceil(rectF.right * f)) + 1;
+            int ceil2 = ((int) Math.ceil(rectF.bottom * f)) + 1;
+            if (!yVar.p((ceil2 - floor2) * (ceil - floor))) {
+                return null;
+            }
+            RenderNode renderNode = new RenderNode("widget-filter");
+            r9dVar.d = floor;
+            r9dVar.e = floor2;
+            renderNode.setPosition(floor, floor2, ceil, ceil2);
+            renderNode.setRenderEffect(k);
+            r9dVar.c = renderNode;
+            RecordingCanvas beginRecording = renderNode.beginRecording();
+            beginRecording.translate(-r9dVar.d, -r9dVar.e);
+            beginRecording.scale(f, f);
+            return beginRecording;
+        }
+        return null;
+    }
+
+    public static Canvas c(int i, int i2, Object obj) {
+        RenderNode e = ao0.e(obj);
+        e.setPosition(0, 0, i, i2);
+        return e.beginRecording();
+    }
+
+    public static int d(WindowInsets windowInsets) {
+        RoundedCorner roundedCorner = windowInsets.getRoundedCorner(3);
+        if (roundedCorner == null) {
+            return 0;
+        }
+        return roundedCorner.getRadius();
+    }
+
+    public static int e(WindowInsets windowInsets) {
+        RoundedCorner roundedCorner = windowInsets.getRoundedCorner(2);
+        if (roundedCorner == null) {
+            return 0;
+        }
+        return roundedCorner.getRadius();
+    }
+
+    public static void f(Canvas canvas, Path path) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            canvas.clipOutPath(path);
+        } else {
+            canvas.clipPath(path, Region.Op.DIFFERENCE);
         }
     }
 
-    @Override
-    public final int e(int i) {
-        int i2;
-        int i3;
-        dl8 dl8Var;
-        int M;
-        float f;
-        int[] iArr;
-        int[] iArr2;
-        byte b = this.a;
-        int i4 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 0;
-            case 1:
-                return ((e30) obj).e.t1.getHeight();
-            case 2:
-                zw0 zw0Var = (zw0) obj;
-                if (!(zw0Var.getParent() instanceof z32)) {
-                    return 0;
+    public static RenderEffect g() {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        colorMatrix.setSaturation(1.125f);
+        return RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
+    }
+
+    public static Bitmap h(int i, int i2, byte[] bArr) {
+        BitmapFactory.Options options;
+        int i3 = 0;
+        if (i2 != -1) {
+            options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(bArr, 0, i, options);
+            options.inJustDecodeBounds = false;
+            options.inSampleSize = 1;
+            for (int max = Math.max(options.outWidth, options.outHeight); max > i2; max /= 2) {
+                options.inSampleSize <<= 1;
+            }
+        } else {
+            options = null;
+        }
+        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, i, options);
+        if (options != null) {
+            options.inSampleSize = 1;
+        }
+        if (decodeByteArray != null) {
+            ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
+            try {
+                g84 g84Var = new g84(byteArrayInputStream);
+                byteArrayInputStream.close();
+                switch (g84Var.c()) {
+                    case 3:
+                    case 4:
+                        i3 = 180;
+                        break;
+                    case 5:
+                    case 8:
+                        i3 = 270;
+                        break;
+                    case 6:
+                    case 7:
+                        i3 = 90;
+                        break;
                 }
-                z32 z32Var = (z32) zw0Var.getParent();
-                return (int) ((z32Var.getSwipeOffsetY() + z32Var.getOffsetY()) - z32Var.getTopActionBarOffsetY());
-            case 3:
-                return 0;
-            case 4:
-                ta1 ta1Var = (ta1) obj;
-                i2 = ta1Var.S;
-                i3 = ta1Var.Q;
-                break;
-            case 5:
-                return ((hj1) obj).P.getMeasuredHeight();
-            case 6:
-                kw1 kw1Var = (kw1) obj;
-                zy zyVar = kw1Var.w;
-                if (i == 1) {
-                    return 0;
+                if (i3 != 0) {
+                    Matrix matrix = new Matrix();
+                    matrix.postRotate(i3);
+                    return Bitmap.createBitmap(decodeByteArray, 0, 0, decodeByteArray.getWidth(), decodeByteArray.getHeight(), matrix, false);
                 }
-                if (i == 1313167187 && kw1Var.d1 != null) {
-                    return Math.round(zyVar.d() + bm.M(59.0f));
+                return decodeByteArray;
+            } catch (Throwable th) {
+                try {
+                    byteArrayInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
-                return Math.round(kw1Var.U.getInputBubbleHeight() + bm.M(16.0f) + kw1Var.t7(t9c.c) + zyVar.d());
-            case 7:
-                ContactsActivity contactsActivity = (ContactsActivity) obj;
-                i2 = contactsActivity.l0;
-                i3 = contactsActivity.j0;
-                break;
-            case 8:
-                return (int) ((n73) ((pu) obj).c).v;
-            case 9:
-                bm3 bm3Var = (bm3) obj;
-                if (bm3Var.a3 != 0) {
-                    return bm.M(60.0f) + bm3Var.m4;
-                }
-                return bm3Var.E2();
-            case 10:
-                return 0;
-            case 11:
-                i3 = ((cp6) obj).P;
-                i2 = bm.M(64.0f);
-                break;
-            case 12:
-                i3 = as6.Z((as6) obj).d;
-                i2 = bm.M(72.0f);
-                break;
-            case 13:
-                zs7 zs7Var = (zs7) obj;
-                int i5 = zs7Var.H;
-                if (zs7Var.K0() != 0) {
-                    i4 = 60;
-                }
-                return bm.M(i4 + 72) + i5;
-            case 14:
-                if (((od8) obj).y.X1) {
-                    return 0;
-                }
-                return bm.M(64.0f);
-            case 15:
-                PhotoViewer photoViewer = ((zk8) obj).e0;
-                if (photoViewer.Q4) {
-                    kj8 kj8Var = photoViewer.V1;
-                    if (kj8Var != null) {
-                        i4 = kj8Var.M.l;
-                        if (kj8Var.getVisibility() == 0 && ((dl8Var = photoViewer.d) == null || !dl8Var.z())) {
-                            i4 = op9.w(12.0f, photoViewer.V1.getEditTextHeight(), i4);
+                throw th;
+            }
+        }
+        throw r58.a("Could not decode image data", new IllegalStateException());
+    }
+
+    public static void i(Context context, cy2 cy2Var) {
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            telephonyManager.getClass();
+            wq7 wq7Var = new wq7(cy2Var);
+            telephonyManager.registerTelephonyCallback((Executor) cy2Var.b, wq7Var);
+            telephonyManager.unregisterTelephonyCallback(wq7Var);
+        } catch (RuntimeException unused) {
+            cy2Var.i(5);
+        }
+    }
+
+    public static void j(Canvas canvas, Object obj) {
+        canvas.drawRenderNode(ao0.e(obj));
+    }
+
+    public static RenderEffect k(ao2 ao2Var, float f, Shader.TileMode tileMode) {
+        float f2;
+        float f3;
+        BlendMode blendMode;
+        Shader.TileMode tileMode2;
+        RenderEffect renderEffect = null;
+        int i = 0;
+        while (true) {
+            int[] iArr = (int[]) ao2Var.b;
+            if (i < iArr.length) {
+                float f4 = ((float[]) ao2Var.f)[i];
+                int i2 = iArr[i];
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 == 9) {
+                            if (renderEffect == null) {
+                                renderEffect = RenderEffect.createOffsetEffect(0.0f, 0.0f);
+                            }
+                            RenderEffect createOffsetEffect = RenderEffect.createOffsetEffect(((float[]) ao2Var.d)[i] * f, ((float[]) ao2Var.e)[i] * f, RenderEffect.createColorFilterEffect(new PorterDuffColorFilter(((int[]) ao2Var.c)[i], PorterDuff.Mode.SRC_IN), renderEffect));
+                            float f5 = (f4 / 2.0f) * f;
+                            if (f5 > 0.5f) {
+                                f3 = (f5 - 0.5f) / 0.57735f;
+                            } else {
+                                f3 = 0.0f;
+                            }
+                            if (f3 > 0.0f) {
+                                tileMode2 = Shader.TileMode.DECAL;
+                                createOffsetEffect = RenderEffect.createBlurEffect(f3, f3, createOffsetEffect, tileMode2);
+                            }
+                            blendMode = BlendMode.SRC_OVER;
+                            renderEffect = RenderEffect.createBlendModeEffect(createOffsetEffect, renderEffect, blendMode);
                         }
+                    } else if (renderEffect == null) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setScale(f4, f4, f4, 1.0f);
+                        renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
+                    } else {
+                        ColorMatrix colorMatrix2 = new ColorMatrix();
+                        colorMatrix2.setScale(f4, f4, f4, 1.0f);
+                        renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix2), renderEffect);
                     }
-                    rp0 rp0Var = photoViewer.Q0;
-                    if (rp0Var != null && rp0Var.getVisibility() == 0) {
-                        kj8 kj8Var2 = photoViewer.V1;
-                        if (kj8Var2 == null || !kj8Var2.M.c()) {
-                            return i4 + photoViewer.Q0.getHeight();
-                        }
-                        return i4;
-                    }
-                    return i4;
-                }
-                b6 b6Var = photoViewer.j0;
-                if (b6Var != null && b6Var.getVisibility() == 0) {
-                    i4 = (int) ((photoViewer.j0.getAlpha() * photoViewer.j0.getHeight()) + 0.0f);
-                }
-                jj5 jj5Var = photoViewer.m1;
-                if (jj5Var != null && jj5Var.c()) {
-                    if (bm.R1() || photoViewer.f0.getMeasuredHeight() > photoViewer.f0.getMeasuredWidth()) {
-                        return (int) ((photoViewer.m1.getAlpha() * photoViewer.m1.getHeight()) + i4);
-                    }
-                    return i4;
-                }
-                return i4;
-            case 16:
-                return ((PremiumPreviewFragment) obj).p0.d;
-            case 17:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                if (profileActivity.y5 == null) {
-                    M = profileActivity.i7 + profileActivity.h7;
                 } else {
-                    M = ((int) (((bm.M(52.0f) - profileActivity.y5.getTranslationY()) - (((1.0f - profileActivity.z5[1].getAlpha()) * bm.M(72.0f)) * profileActivity.O.d0(9, false))) - (((1.0f - profileActivity.z5[0].getAlpha()) * bm.M(72.0f)) * profileActivity.O.d0(8, true)))) + profileActivity.i7 + profileActivity.h7;
+                    float f6 = f4 * f;
+                    if (f6 > 0.5f) {
+                        f2 = (f6 - 0.5f) / 0.57735f;
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    if (f2 > 0.0f) {
+                        if (renderEffect == null) {
+                            renderEffect = RenderEffect.createBlurEffect(f2, f2, tileMode);
+                        } else {
+                            renderEffect = RenderEffect.createBlurEffect(f2, f2, renderEffect, tileMode);
+                        }
+                    }
                 }
-                by8 by8Var = profileActivity.O;
-                if (by8Var != null && by8Var.b0 != null) {
-                    f = by8Var.d0(14, false);
+                i++;
+            } else {
+                return renderEffect;
+            }
+        }
+    }
+
+    public static void l(r9d r9dVar, float f) {
+        RenderNode e = ao0.e(r9dVar.c);
+        e.endRecording();
+        r9dVar.a.save();
+        float f2 = 1.0f / f;
+        r9dVar.a.scale(f2, f2);
+        r9dVar.a.drawRenderNode(e);
+        r9dVar.a.restore();
+    }
+
+    public static void m(Object obj) {
+        ao0.e(obj).endRecording();
+    }
+
+    public static bu5 n(List list) {
+        if (Build.VERSION.SDK_INT >= 31 && list != null) {
+            TreeSet treeSet = new TreeSet(Comparator$EL.reversed(Comparator$CC.comparing(new g10((byte) 0))));
+            for (Object obj : list) {
+                AudioDescriptor a2 = f10.a(obj);
+                if (a2.getStandard() == 1) {
+                    byte[] descriptor = a2.getDescriptor();
+                    if (descriptor.length != 3) {
+                        hod.f("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
+                    } else {
+                        byte b2 = descriptor[0];
+                        int i = (b2 & 7) + 1;
+                        if (((b2 >> 3) & 15) == 1) {
+                            treeSet.add(Integer.valueOf(nkc.t(i)));
+                        }
+                    }
+                }
+            }
+            return bu5.q(treeSet);
+        }
+        zt5 zt5Var = bu5.b;
+        return dh9.e;
+    }
+
+    public static RenderEffect o() {
+        RenderEffect renderEffect = b;
+        if (renderEffect == null) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            colorMatrix.setSaturation(3.0f);
+            RenderEffect createColorFilterEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
+            b = createColorFilterEffect;
+            return createColorFilterEffect;
+        }
+        return renderEffect;
+    }
+
+    public static boolean p(Object obj) {
+        if (obj != null && ao0.e(obj).hasDisplayList()) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean q() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return true;
+        }
+        return false;
+    }
+
+    public static Bitmap r(Bitmap bitmap) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return bitmap.asShared();
+        }
+        return bitmap;
+    }
+
+    public static boolean s(MediaDrm mediaDrm, String str, int i) {
+        return mediaDrm.requiresSecureDecoder(str, i);
+    }
+
+    public static float t(View view) {
+        float f;
+        int identifier;
+        WindowInsets windowInsets;
+        float f2;
+        if (Build.VERSION.SDK_INT >= 31) {
+            if (view != null) {
+                windowInsets = view.getRootWindowInsets();
+            } else {
+                windowInsets = null;
+            }
+            if (windowInsets == null) {
+                f2 = -1.0f;
+            } else {
+                RoundedCorner roundedCorner = windowInsets.getRoundedCorner(0);
+                if (roundedCorner != null) {
+                    f2 = roundedCorner.getRadius();
+                } else {
+                    f2 = 0.0f;
+                }
+            }
+            if (f2 >= 0.0f) {
+                return f2;
+            }
+        }
+        float f3 = a;
+        if (f3 < 0.0f) {
+            try {
+                Resources system = Resources.getSystem();
+                int identifier2 = system.getIdentifier("rounded_corner_radius_top", "dimen", "android");
+                if (identifier2 != 0) {
+                    f = system.getDimensionPixelSize(identifier2);
                 } else {
                     f = 0.0f;
                 }
-                if (f > 0.0f) {
-                    goa goaVar = profileActivity.O.b0;
-                    View view = profileActivity.fragmentView;
-                    FrameLayout frameLayout = goaVar.r;
-                    if (view != null && frameLayout != null && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
-                        view.getLocationInWindow(new int[2]);
-                        frameLayout.getLocationInWindow(new int[2]);
-                        i4 = Math.max(0, (int) (frameLayout.getAlpha() * ((view.getHeight() + iArr[1]) - iArr2[1])));
-                    }
-                    return bm.X1(Math.min(1.0f, f), M, Math.max(M, i4));
+                if (f <= 0.0f && (identifier = system.getIdentifier("rounded_corner_radius", "dimen", "android")) != 0) {
+                    f = system.getDimensionPixelSize(identifier);
                 }
-                return M;
-            case 18:
-                return ((xba) obj).r.getPaddingBottom();
-            case 19:
-                return 0;
-            case 20:
-                FrameLayout frameLayout2 = ((fdb) obj).r1;
-                if (frameLayout2 == null) {
-                    return 0;
-                }
-                return frameLayout2.getHeight();
-            case 21:
-                i3 = ((gkb) obj).d1.getEditTextHeight();
-                i2 = bm.M(12.0f);
+            } catch (Exception unused) {
+                f = 0.0f;
+            }
+            float max = Math.max(0.0f, f);
+            a = max;
+            return max;
+        }
+        return f3;
+    }
+
+    public static void u(Object obj, float f) {
+        ao0.e(obj).setAlpha(f);
+    }
+
+    public static void v(Notification.Action.Builder builder) {
+        builder.setAuthenticationRequired(false);
+    }
+
+    public static void w(int i, Paint paint) {
+        BlendMode blendMode;
+        switch (i) {
+            case 1:
+                blendMode = BlendMode.PLUS;
+                break;
+            case 2:
+                blendMode = BlendMode.SCREEN;
+                break;
+            case 3:
+                blendMode = BlendMode.COLOR_DODGE;
+                break;
+            case 4:
+                blendMode = BlendMode.OVERLAY;
+                break;
+            case 5:
+                blendMode = BlendMode.SOFT_LIGHT;
+                break;
+            case 6:
+                blendMode = BlendMode.COLOR_BURN;
                 break;
             default:
-                f8c f8cVar = (f8c) obj;
-                mz8 mz8Var = f8cVar.p0;
-                if (mz8Var == null || mz8Var.getVisibility() != 0) {
-                    return 0;
-                }
-                return f8cVar.p0.getMeasuredHeight();
-        }
-        return i2 + i3;
-    }
-
-    @Override
-    public final boolean f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return false;
-            case 3:
-                if (((zz) this.b) != null) {
-                    return true;
-                }
-                return false;
-            case 14:
-                if (i == 1 || i == 2 || i == 3) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final void g(e41 e41Var) {
-        wm0 c;
-        ee8 ee8Var;
-        byte b = this.a;
-        float f = 16.0f;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                return;
-            case 6:
-                i31 i31Var = e41Var.e;
-                kw1 kw1Var = (kw1) obj;
-                qm0 c2 = kw1Var.L.c(i31Var, null, true);
-                boolean z = e41Var.l;
-                iw1 iw1Var = kw1Var.Da;
-                if (z) {
-                    c = new wm0(iw1Var);
-                    c.e = new zn0((byte) 25);
-                    c.d(536870911, 536870911);
-                    c.c(536870911, 536870911);
-                    float O = bm.O(0.66f);
-                    float O2 = bm.O(0.66f);
-                    c.f = O;
-                    c.h = O2;
-                    c.b(536870912, 536870912);
-                    c.n = bm.M(6.0f);
-                    c.r = bm.M(2.0f);
-                } else {
-                    c = v2e.c(iw1Var);
-                }
-                c2.q(c);
-                if (e41Var.l) {
-                    f = 24.0f;
-                }
-                c2.s(bm.M(f));
-                i31Var.setCustomBackground(c2);
-                return;
-            case 7:
-            case 8:
-                return;
-            case 9:
-                UndoView[] undoViewArr = ((bm3) obj).z0;
-                UndoView undoView = undoViewArr[0];
-                if (undoView != null && undoView.getVisibility() == 0) {
-                    undoViewArr[0].d(2, true);
-                    return;
-                }
-                return;
-            case 10:
-                i31 i31Var2 = e41Var.e;
-                j15 j15Var = (j15) obj;
-                qm0 c3 = j15Var.k1.c(i31Var2, null, true);
-                c3.q(v2e.c(j15Var.H0));
-                c3.s(bm.M(16.0f));
-                i31Var2.setCustomBackground(c3);
-                return;
-            case 11:
-            case 12:
-            case 13:
-                return;
-            case 14:
-                if (e41Var.a == 2 && (ee8Var = ((od8) obj).y.q1) != null) {
-                    zkb zkbVar = ((qkb) ee8Var).d;
-                    zkbVar.Y0 = true;
-                    zkbVar.U();
-                    return;
-                }
-                return;
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        a aVar;
-        int max;
-        int max2;
-        a aVar2;
-        a aVar3;
-        a aVar4;
-        int i2;
-        int i3;
-        int i4;
-        a aVar5;
-        PhotoViewer photoViewer;
-        byte b = this.a;
-        Object obj = this.b;
-        int i5 = 0;
-        switch (b) {
-            case 0:
-                return ((fz) obj).w.T.c;
-            case 1:
-            case 2:
-                return 0;
-            case 3:
-                if (((zz) obj) != null) {
-                    return 0;
-                }
-                return bm.m;
-            case 4:
-            case 5:
-                return 0;
-            case 6:
-                int currentActionBarHeight = a.getCurrentActionBarHeight() + bm.m;
-                kw1 kw1Var = (kw1) obj;
-                aVar = ((e) kw1Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) kw1Var).actionBar;
-                    int measuredHeight = aVar2.getMeasuredHeight();
-                    aVar3 = ((e) kw1Var).actionBar;
-                    i5 = aVar3.getTop() + measuredHeight;
-                }
-                max = Math.max(currentActionBarHeight, i5);
-                max2 = (int) Math.max(0.0f, kw1Var.S9);
+                blendMode = null;
                 break;
-            case 7:
-            case 8:
-                return 0;
-            case 9:
-                bm3 bm3Var = (bm3) obj;
-                aVar4 = ((e) bm3Var).actionBar;
-                if (aVar4 != null) {
-                    aVar5 = ((e) bm3Var).actionBar;
-                    i2 = aVar5.getMeasuredHeight();
-                } else {
-                    i2 = 0;
-                }
-                pl3 pl3Var = bm3Var.A0;
-                if (pl3Var != null && pl3Var.getVisibility() == 0) {
-                    i3 = bm3Var.A0.getMeasuredHeight();
-                } else {
-                    i3 = 0;
-                }
-                int i6 = i2 + i3;
-                em3 em3Var = bm3Var.L1;
-                if (em3Var != null) {
-                    i4 = em3Var.getHeight();
-                } else {
-                    i4 = 0;
-                }
-                int i7 = i6 + i4;
-                qk3 qk3Var = bm3Var.F0;
-                if (qk3Var != null && bm3Var.H0) {
-                    i5 = (int) ((1.0f - qk3Var.getCollapsedProgress()) * bm.M(81.0f));
-                }
-                return bm.M(48.0f) + i7 + i5;
-            case 10:
-                return bm.m;
-            case 11:
-            case 12:
-            case 13:
-                return 0;
-            case 14:
-                return bm.M(58.0f);
-            case 15:
-                return a.getCurrentActionBarHeight() + bm.m + ((int) (((zk8) obj).e0.W1.getAlpha() * photoViewer.W1.getEditTextHeight()));
-            case 16:
-                return 0;
-            case 17:
-                max2 = bm.m;
-                max = a.getCurrentActionBarHeight();
-                break;
-            case 18:
-                return 0;
-            case 19:
-                return (int) (((o05) obj).b + bm.M(58.0f));
-            case 20:
-            case 21:
-            default:
-                return 0;
         }
-        return max + max2;
+        paint.setBlendMode(blendMode);
     }
 
-    private final void A(float f) {
+    public static void x(Object obj, float f) {
+        RenderEffect renderEffect;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        RenderNode renderNode = (RenderNode) obj;
+        if (f > 0.0f) {
+            renderEffect = RenderEffect.createBlurEffect(f, f, tileMode);
+        } else {
+            renderEffect = null;
+        }
+        renderNode.setRenderEffect(renderEffect);
     }
 
-    private final void B(float f) {
+    public static void y(Object obj, float f, float[] fArr) {
+        ao0.e(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
     }
 
-    private final void C(e41 e41Var) {
-    }
-
-    private final void D(e41 e41Var) {
-    }
-
-    private final void E(e41 e41Var) {
-    }
-
-    private final void F(e41 e41Var) {
-    }
-
-    private final void G(e41 e41Var) {
-    }
-
-    private final void H(e41 e41Var) {
-    }
-
-    private final void I(e41 e41Var) {
-    }
-
-    private final void J(e41 e41Var) {
-    }
-
-    private final void K(e41 e41Var) {
-    }
-
-    private final void L(e41 e41Var) {
-    }
-
-    private final void M(e41 e41Var) {
-    }
-
-    private final void N(e41 e41Var) {
-    }
-
-    private final void O(e41 e41Var) {
-    }
-
-    private final void P(e41 e41Var) {
-    }
-
-    private final void Q(e41 e41Var) {
-    }
-
-    private final void R(e41 e41Var) {
-    }
-
-    private final void S(e41 e41Var) {
-    }
-
-    private final void T(e41 e41Var) {
-    }
-
-    private final void U(e41 e41Var) {
-    }
-
-    private final void V(e41 e41Var) {
-    }
-
-    private final void W(e41 e41Var) {
-    }
-
-    private final void X(e41 e41Var) {
-    }
-
-    private final void Y(e41 e41Var) {
-    }
-
-    private final void Z(e41 e41Var) {
-    }
-
-    private final void a0(e41 e41Var) {
-    }
-
-    private final void b0(e41 e41Var) {
-    }
-
-    private final void c0(e41 e41Var) {
-    }
-
-    private final void d0(e41 e41Var) {
-    }
-
-    private final void e0(e41 e41Var) {
-    }
-
-    private final void f0(e41 e41Var) {
-    }
-
-    private final void g0(e41 e41Var) {
-    }
-
-    private final void h0(e41 e41Var) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void i0(e41 e41Var) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void j0(e41 e41Var) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void k0(e41 e41Var) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void l0(e41 e41Var) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void m0(e41 e41Var) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void n0(e41 e41Var) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void o0(e41 e41Var) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void p0(e41 e41Var) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void q0(e41 e41Var) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
+    public static void z(MediaDrm mediaDrm, byte[] bArr, zn8 zn8Var) {
+        LogSessionId logSessionId;
+        LogSessionId a2 = zn8Var.a();
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        if (!a2.equals(logSessionId)) {
+            MediaDrm.PlaybackComponent playbackComponent = mediaDrm.getPlaybackComponent(bArr);
+            playbackComponent.getClass();
+            playbackComponent.setLogSessionId(a2);
+        }
     }
 }

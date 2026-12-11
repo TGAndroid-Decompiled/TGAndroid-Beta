@@ -1,14 +1,10 @@
 package defpackage;
-public final class ec2 implements ji5 {
-    public final mc2 a;
 
-    public ec2(mc2 mc2Var) {
-        this.a = mc2Var;
-    }
-
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ec2 extends FrameLayout {
     @Override
-    public final void a(ki5 ki5Var, long j) {
-        mc2 mc2Var = this.a;
-        mc2Var.d0(mc2Var.getMessagesController().M0(Long.valueOf(j)), ki5Var);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

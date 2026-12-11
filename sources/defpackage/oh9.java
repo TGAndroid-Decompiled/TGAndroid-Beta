@@ -1,54 +1,50 @@
 package defpackage;
 
-import java.util.Map;
-public final class oh9 extends ou5 {
-    public final transient gu5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-
-    public oh9(gu5 gu5Var, Object[] objArr, int i, int i2) {
-        this.d = gu5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
+public abstract class oh9 {
+    public void a() {
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
-        }
-        return false;
+    public void c() {
     }
 
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    public void d() {
     }
 
-    @Override
-    public final boolean m() {
-        return true;
+    public void e() {
     }
 
-    @Override
-    public final lic iterator() {
-        return h().listIterator(0);
+    public void f() {
     }
 
-    @Override
-    public final cu5 r() {
-        return new nh9(this);
+    public void g() {
     }
 
-    @Override
-    public final int size() {
-        return this.h;
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(lz6[] lz6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

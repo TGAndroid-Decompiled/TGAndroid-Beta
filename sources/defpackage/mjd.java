@@ -1,10 +1,9 @@
 package defpackage;
 public final class mjd {
-    public final byte a;
-    public final long b = System.currentTimeMillis();
-    public long c;
+    public static final dk6 b = new dk6("DiscoveryManager", null);
+    public final hmd a;
 
-    public mjd(m10 m10Var) {
-        this.a = m10Var.a;
+    public mjd(hmd hmdVar) {
+        this.a = hmdVar;
     }
 }

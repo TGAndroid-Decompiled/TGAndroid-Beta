@@ -1,69 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class db extends Drawable {
-    public final byte a;
-    public final dtb b;
-    public final fb c;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+public final class db extends fgc {
+    public static final int b = 0;
 
-    public db(fb fbVar, String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = fbVar;
-                this.b = new dtb(str, 14.0f, bm.o());
-                return;
-            default:
-                this.c = fbVar;
-                this.b = new dtb(str, 14.0f, bm.o());
-                return;
+    static {
+        fgc.h(new fgc());
+    }
+
+    @Override
+    public final void b(android.view.View r27, defpackage.ggc r28, boolean r29, defpackage.rhc r30, defpackage.whc r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.db.b(android.view.View, ggc, boolean, rhc, whc):void");
+    }
+
+    @Override
+    public final boolean c(ggc ggcVar, ggc ggcVar2) {
+        if (ggcVar.I == ggcVar2.I && TextUtils.equals(ggcVar.n, ggcVar2.n)) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        fb fbVar = this.c;
-        dtb dtbVar = this.b;
-        switch (b) {
-            case 0:
-                int i = fbVar.s;
-                this.b.c(getBounds().centerX() - (dtbVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
-                return;
-            default:
-                int i2 = fbVar.s;
-                this.b.c(getBounds().centerX() - (dtbVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
-                return;
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new eb(context, ewbVar);
+    }
+
+    @Override
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        if (ggcVar.I == ggcVar2.I && TextUtils.isEmpty(ggcVar.n) == TextUtils.isEmpty(ggcVar2.n)) {
+            return true;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+        return false;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class nd1 implements agb, td1 {
+public final class nd1 implements vfb, td1 {
     public final byte a;
     public final pd1 b;
 
@@ -11,6 +11,6 @@ public final class nd1 implements agb, td1 {
     @Override
     public final long get() {
         byte b = this.a;
-        return this.b.A();
+        return this.b.D();
     }
 }

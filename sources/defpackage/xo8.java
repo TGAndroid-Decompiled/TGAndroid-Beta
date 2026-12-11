@@ -1,104 +1,29 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class xo8 extends mp8 implements ab4 {
-    public final nn0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class xo8 extends qo8 {
+    public final TLRPC.MessageMedia b;
 
-    public xo8(Context context, iwb iwbVar) {
-        super(iwbVar);
-        this.d = new nn0(0, this, t63.h, 320L, false);
-        this.e = new int[]{16842910, 16842919};
-        this.f = k10.e(context, 2131232514);
-        this.h = new TextPaint(nwb.P2);
-        int w0 = nwb.w0(nwb.i6, iwbVar);
-        if (this.b != w0) {
-            nwb.H1(this.a, w0, false);
-            this.b = w0;
-        }
-        b();
-        c();
-    }
-
-    @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
-    }
-
-    public final void b() {
-        Drawable drawable = this.f;
-        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void c() {
-        TextPaint textPaint = this.h;
-        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        mt3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = bm.M(22.33f) + rect.left;
-        bm.M(27.0f);
-        mt3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - bm.M(56.0f);
-        if (this.n != null && this.r == width) {
+    public xo8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.q0(am.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
             return;
         }
-        this.r = width;
-        this.n = new StaticLayout(kh6.M0(2131746850, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        int min = Math.min(2, (int) Math.ceil(am.p));
+        int i = g6d.i;
+        imageReceiver.a0(vs5.p(g6d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
     @Override
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
-        b();
-        c();
-        invalidateSelf();
-    }
-
-    @Override
-    public final void D(float f, int i) {
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

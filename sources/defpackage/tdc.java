@@ -1,41 +1,72 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class tdc {
-    public final bc0 a;
-    public final String b;
-    public final z54 c;
-    public final kbc d;
-    public final udc e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class tdc extends pf9 {
+    public final byte a = 1;
+    public int b;
+    public final Object c;
 
-    public tdc(bc0 bc0Var, String str, z54 z54Var, kbc kbcVar, udc udcVar) {
-        this.a = bc0Var;
-        this.b = str;
-        this.c = z54Var;
-        this.d = kbcVar;
-        this.e = udcVar;
+    public tdc(ko0 ko0Var, int i) {
+        this.c = ko0Var;
+        this.b = i;
     }
 
-    public final void a(xa0 xa0Var, vdc vdcVar) {
-        kbc kbcVar = this.d;
-        if (kbcVar != null) {
-            udc udcVar = this.e;
-            bf3 bf3Var = udcVar.c;
-            bc0 b = this.a.b(xa0Var.c);
-            ?? obj = new Object();
-            obj.h = new HashMap();
-            obj.f = Long.valueOf(udcVar.a.d());
-            obj.g = Long.valueOf(udcVar.b.d());
-            obj.a = this.b;
-            obj.e = new v54(this.c, (byte[]) kbcVar.apply(xa0Var.b));
-            obj.c = xa0Var.a;
-            rb0 rb0Var = xa0Var.d;
-            if (rb0Var != null) {
-                obj.d = rb0Var.a;
-            }
-            bf3Var.b.execute(new np1(bf3Var, b, vdcVar, obj.b(), (byte) 12));
-            return;
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        y1d y1dVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    return;
+                }
+                return;
+            default:
+                if (i == 1 && (y1dVar = ((hzc) ((ko0) this.c).c).o0) != null) {
+                    y1dVar.a();
+                    return;
+                }
+                return;
         }
-        c9d.i("Null transformer");
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                wdc wdcVar = (wdc) obj;
+                kec kecVar = wdcVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > am.M(96.0f)) {
+                    View findFocus = kecVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = kecVar;
+                    }
+                    am.w1(findFocus);
+                }
+                if (i2 != 0 && kecVar.c()) {
+                    wdcVar.k1 = kecVar.getContentTopOffset();
+                    wdcVar.b.invalidate();
+                    return;
+                }
+                return;
+            default:
+                int i3 = this.b;
+                hzc hzcVar = (hzc) ((ko0) obj).c;
+                if (i3 == 0) {
+                    hzcVar.J0();
+                    return;
+                } else {
+                    recyclerView.post(new nxc(hzcVar, (byte) 9));
+                    return;
+                }
+        }
+    }
+
+    public tdc(wdc wdcVar) {
+        this.c = wdcVar;
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ce5 extends fse {
+public final class ce5 extends xre {
     public final xe5 a;
 
     public ce5(xe5 xe5Var) {
@@ -97,11 +97,11 @@ public final class ce5 extends fse {
                 }
             } else if (i2 != i15) {
                 if (i2 >= se5Var.H && i2 < se5Var.I && i >= (i7 = xe5Var.b5) && i < xe5Var.c5) {
-                    return ((ve2) xe5Var.u2.get(i - i7)).equals((ve2) xe5Var.f2.get(i2 - se5Var.H));
+                    return ((ue2) xe5Var.u2.get(i - i7)).equals((ue2) xe5Var.f2.get(i2 - se5Var.H));
                 }
                 if (i2 >= se5Var.d && i2 < se5Var.e && i >= (i6 = xe5Var.T4) && i < xe5Var.U4) {
                     TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) xe5Var.t2.get(i - i6);
-                    if (pa7.C1(groupCallParticipant.peer) == pa7.C1(((TLRPC.GroupCallParticipant) xe5Var.P2.g.get(i2 - se5Var.d)).peer)) {
+                    if (ca7.C1(groupCallParticipant.peer) == ca7.C1(((TLRPC.GroupCallParticipant) xe5Var.P2.g.get(i2 - se5Var.d)).peer)) {
                         if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
                             return false;
                         }

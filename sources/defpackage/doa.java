@@ -1,67 +1,49 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class doa implements Runnable {
-    public final byte a;
-    public final de[] b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.graphics.Rect;
+public final class doa extends g39 {
+    public final era y;
 
-    public doa(de[] deVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = deVarArr;
-        this.c = i;
-        this.d = i2;
+    public doa(era eraVar, Context context, beb bebVar, coa coaVar, ewb ewbVar) {
+        super(context, bebVar, coaVar, ewbVar);
+        this.y = eraVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        de[] deVarArr = this.b;
-        switch (b) {
-            case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    return;
+    public final void c() {
+        hoa hoaVar;
+        Rect rect = this.w;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+        invalidate();
+        era eraVar = this.y;
+        ypa[] ypaVarArr = eraVar.n0;
+        if (ypaVarArr != null) {
+            for (ypa ypaVar : ypaVarArr) {
+                if (ypaVar != null && (hoaVar = ypaVar.h) != null) {
+                    int paddingTop = hoaVar.getPaddingTop();
+                    hoa hoaVar2 = ypaVar.h;
+                    int paddingLeft = hoaVar2.getPaddingLeft();
+                    int V = eraVar.V(ypaVar.F);
+                    int paddingRight = ypaVar.h.getPaddingRight();
+                    hoa hoaVar3 = ypaVar.h;
+                    int U = eraVar.U(eraVar.w0());
+                    hoaVar3.j3 = U;
+                    hoaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                    int paddingTop2 = paddingTop - ypaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        am.K(ypaVar.h, new gna(ypaVar, paddingTop2, (byte) 2));
+                    }
                 }
-                return;
-            default:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    return;
+                if (ypaVar != null && ypaVar.s != null) {
+                    eraVar.N1(ypaVar);
                 }
-                return;
+            }
+        }
+        dm3 dm3Var = eraVar.S0;
+        if (dm3Var != null) {
+            dm3Var.setTranslationY(eraVar.Q1);
         }
     }
 }

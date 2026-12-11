@@ -1,17 +1,11 @@
 package defpackage;
-public final class nue implements sy7 {
-    public static final nue a = new Object();
+public final class nue {
+    public static final u9 a;
 
     static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = cwd.r;
+        Object[] objArr = kzd.F;
+        new o0e("FIDO");
+        a = new u9(Boolean.FALSE);
     }
 }

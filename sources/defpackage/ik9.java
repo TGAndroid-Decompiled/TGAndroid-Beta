@@ -1,26 +1,21 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ik9 implements t1b, elc {
-    public final jl9 a;
+public final class ik9 extends fgc {
+    public static final int b = 0;
 
-    public ik9(jl9 jl9Var) {
-        this.a = jl9Var;
+    static {
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.i0(tL_starGiftUnique, j, z);
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ((jk9) view).set(ggcVar.m);
     }
 
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.k0((sgc) obj);
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new jk9(context, ewbVar);
     }
 }

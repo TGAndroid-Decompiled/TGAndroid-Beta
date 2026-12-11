@@ -1,40 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class hi6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
+import org.telegram.tgnet.TLRPC;
+public final class hi6 implements spa {
+    public final pi6 a;
 
-    public hi6(pi6 pi6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(2131231658).mutate();
-        zc0 zc0Var = new zc0((iwb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        zc0Var.q(pi6Var.getUserConfig().f());
-        imageReceiver.U(pi6Var.getUserConfig().f(), zc0Var, null);
+    public hi6(pi6 pi6Var) {
+        this.a = pi6Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(62.0f);
-        int M2 = bm.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = bm.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.q0(M3);
-        imageReceiver.i0(bm.M(6.0f), bm.M(6.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver.h(canvas, null);
+    public final void W() {
+        int Y;
+        boolean z;
+        pi6 pi6Var = this.a;
+        ii6 ii6Var = pi6Var.R0;
+        if (ii6Var == null) {
+            Y = 0;
+        } else {
+            Y = ii6Var.Y(8);
+        }
+        pi6Var.S0.setText(jh6.G(Y, "LocationStories", new Object[0]));
+        fi6 fi6Var = pi6Var.Q;
+        if (Y > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (fi6Var.a0 != z) {
+            fi6Var.a0 = z;
+            fi6Var.f();
+            pi6Var.R.A0(0, am.M(200.0f), null);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(85.0f), 1073741824));
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override
+    public final ye9 d() {
+        return this.a.R;
+    }
+
+    @Override
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean v() {
+        return true;
+    }
+
+    @Override
+    public final void K() {
     }
 }

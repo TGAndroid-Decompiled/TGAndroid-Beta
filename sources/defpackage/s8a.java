@@ -1,36 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class s8a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final u8a b;
+import android.content.Context;
+public final class s8a extends abb {
+    public final v7a I3;
 
-    public s8a(u8a u8aVar, byte b) {
-        this.a = b;
-        this.b = u8aVar;
+    public s8a(v7a v7aVar, Context context, int i, ewb ewbVar) {
+        super(i, ewbVar, context);
+        this.I3 = v7aVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u8a u8aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                u8aVar.J = null;
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                u8aVar.J = null;
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                u8aVar.O = 0.0f;
-                u8aVar.J = null;
-                u8aVar.N = false;
-                u8aVar.d(true, false);
-                return;
+    public final boolean I1() {
+        if (!ae6.e(16388) && this.I3.G.a0 != 4) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final void O1(int i) {
+        super.O1(i);
+        this.I3.d(false);
     }
 }

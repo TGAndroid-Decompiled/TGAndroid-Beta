@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class wa0 extends i43 {
+public final class wa0 extends g43 {
     public final Context a;
     public final nl2 b;
     public final nl2 c;
@@ -18,17 +18,17 @@ public final class wa0 extends i43 {
                         this.d = str;
                         return;
                     } else {
-                        c9d.i("Null backendName");
+                        t8d.i("Null backendName");
                         throw null;
                     }
                 }
-                c9d.i("Null monotonicClock");
+                t8d.i("Null monotonicClock");
                 throw null;
             }
-            c9d.i("Null wallClock");
+            t8d.i("Null wallClock");
             throw null;
         }
-        c9d.i("Null applicationContext");
+        t8d.i("Null applicationContext");
         throw null;
     }
 
@@ -36,8 +36,8 @@ public final class wa0 extends i43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i43) {
-            wa0 wa0Var = (wa0) ((i43) obj);
+        if (obj instanceof g43) {
+            wa0 wa0Var = (wa0) ((g43) obj);
             if (this.a.equals(wa0Var.a) && this.b.equals(wa0Var.b) && this.c.equals(wa0Var.c) && this.d.equals(wa0Var.d)) {
                 return true;
             }
@@ -57,6 +57,6 @@ public final class wa0 extends i43 {
         sb.append(", monotonicClock=");
         sb.append(this.c);
         sb.append(", backendName=");
-        return k10.k(sb, this.d, "}");
+        return j10.k(sb, this.d, "}");
     }
 }

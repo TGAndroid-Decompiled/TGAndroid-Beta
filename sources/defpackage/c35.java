@@ -21,93 +21,108 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
-public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1, OnSuccessListener, OnFailureListener, xe9, gz7, we9 {
+public final class c35 implements ud, Continuation, f3a, oi2, m93, sv5, fhc, td1, OnSuccessListener, OnFailureListener, oe9, ty7, ne9 {
     public final byte a;
     public final Object b;
 
-    public c35(a65 a65Var, t32 t32Var) {
+    public c35(a65 a65Var, p32 p32Var) {
         this.a = (byte) 5;
         this.b = a65Var;
     }
 
     @Override
-    public final boolean D1(int i) {
+    public final boolean A1(int i) {
         byte b = this.a;
         return true;
     }
 
     @Override
-    public final wn6 E0() {
+    public final vn6 D0() {
         byte b = this.a;
         return null;
     }
 
     @Override
-    public final void Y1(ArrayList arrayList) {
-        byte b = this.a;
+    public final kbd F0(View view, kbd kbdVar) {
+        t76 t76Var = (t76) this.b;
+        xv5 I0 = am.I0(kbdVar, false);
+        if (!t76Var.a.equals(I0)) {
+            t76Var.a = I0;
+            t76Var.requestLayout();
+        }
+        int childCount = t76Var.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            qpc.b(t76Var.getChildAt(i), kbdVar);
+        }
+        return kbdVar;
     }
 
     @Override
-    public final wn6 Z0() {
+    public final vn6 W0() {
         byte b = this.a;
         return null;
+    }
+
+    @Override
+    public final void X1(ArrayList arrayList) {
+        byte b = this.a;
     }
 
     @Override
     public final void a() {
-        sl5 sl5Var = (sl5) this.b;
-        float progress = 1.0f - (sl5Var.w.getProgress() * 0.143f);
-        lf0 lf0Var = sl5Var.a;
+        rl5 rl5Var = (rl5) this.b;
+        float progress = 1.0f - (rl5Var.w.getProgress() * 0.143f);
+        lf0 lf0Var = rl5Var.a;
         lf0Var.setScaleX(progress);
         lf0Var.setScaleY(progress);
-        sl5Var.invalidate();
+        rl5Var.invalidate();
     }
 
     @Override
     public final void c(float f, float f2, int i, View view) {
         int i2;
-        int Z;
+        int a0;
         boolean[] zArr;
-        je6 je6Var = (je6) this.b;
-        ArrayList arrayList = je6Var.s;
+        ie6 ie6Var = (ie6) this.b;
+        ArrayList arrayList = ie6Var.s;
         if (view != null && i >= 0 && i < arrayList.size()) {
-            de6 de6Var = (de6) arrayList.get(i);
-            int i3 = de6Var.a;
-            int i4 = de6Var.e;
+            ce6 ce6Var = (ce6) arrayList.get(i);
+            int i3 = ce6Var.a;
+            int i4 = ce6Var.e;
             if (i3 != 3 && i3 != 4) {
-                if (i3 == 5 && de6Var.f) {
-                    SharedPreferences e1 = xi7.e1();
+                if (i3 == 5 && ce6Var.f) {
+                    SharedPreferences e1 = li7.e1();
                     boolean z = e1.getBoolean("view_animations", true);
                     SharedPreferences.Editor edit = e1.edit();
                     boolean z2 = !z;
                     edit.putBoolean("view_animations", z2);
-                    bna.x1 = Boolean.valueOf(z2);
+                    uma.x1 = Boolean.valueOf(z2);
                     edit.commit();
-                    ((gtb) view).setChecked(z2);
+                    ((btb) view).setChecked(z2);
                 }
             } else {
                 boolean z3 = false;
-                if (be6.f()) {
-                    je6Var.e = m41.b0(je6Var).M(new li0(0.1f, nwb.x0(null, nwb.Y5, false)), kh6.M0(2131748604, null)).j();
+                if (ae6.f()) {
+                    ie6Var.e = m41.b0(ie6Var).M(new mi0(0.1f, jwb.x0(null, jwb.Y5, false)), jh6.M0(2131748596, null)).j();
                     return;
-                } else if (de6Var.a == 3 && Integer.bitCount(i4) > 1 && (!kh6.a0 ? f < view.getMeasuredWidth() - bm.M(75.0f) : f > bm.M(75.0f)) && (Z = je6Var.Z(i4)) != -1) {
-                    je6Var.n[Z] = !zArr[Z];
-                    je6Var.d0();
-                    je6Var.c0();
+                } else if (ce6Var.a == 3 && Integer.bitCount(i4) > 1 && (!jh6.a0 ? f < view.getMeasuredWidth() - am.M(75.0f) : f > am.M(75.0f)) && (a0 = ie6Var.a0(i4)) != -1) {
+                    ie6Var.n[a0] = !zArr[a0];
+                    ie6Var.e0();
+                    ie6Var.d0();
                     return;
                 } else {
-                    if ((be6.d(true) & i4) > 0) {
+                    if ((ae6.d(true) & i4) > 0) {
                         z3 = true;
                     }
-                    int d = be6.d(true);
+                    int d = ae6.d(true);
                     if (!z3) {
                         i2 = d | i4;
                     } else {
                         i2 = d & (~i4);
                     }
-                    be6.i = i2;
-                    be6.k();
-                    je6Var.d0();
+                    ae6.i = i2;
+                    ae6.k();
+                    ie6Var.e0();
                 }
             }
             y35.f();
@@ -115,24 +130,24 @@ public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1
     }
 
     @Override
-    public final q93 createDataSource() {
-        return ((o93) ((xu9) this.b).b).createDataSource();
+    public final o93 createDataSource() {
+        return ((m93) ((a55) this.b).a).createDataSource();
     }
 
     @Override
     public final boolean d(int i, View view) {
-        return ((LanguageSelectActivity) this.b).k0(i, view);
+        return ((LanguageSelectActivity) this.b).l0(i, view);
     }
 
     @Override
-    public final boolean e(wr3 wr3Var, int i, Bundle bundle) {
-        ey2 ey2Var;
+    public final boolean e(dd3 dd3Var, int i, Bundle bundle) {
+        by2 by2Var;
         gq gqVar = (gq) this.b;
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 25 && (i & 1) != 0) {
             try {
-                ((vv5) wr3Var.b).g();
-                Parcelable parcelable = (Parcelable) ((vv5) wr3Var.b).l();
+                ((uv5) dd3Var.b).g();
+                Parcelable parcelable = (Parcelable) ((uv5) dd3Var.b).l();
                 if (bundle == null) {
                     bundle = new Bundle();
                 } else {
@@ -144,51 +159,36 @@ public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1
                 return false;
             }
         }
-        vv5 vv5Var = (vv5) wr3Var.b;
-        ClipData clipData = new ClipData(vv5Var.getDescription(), new ClipData.Item(vv5Var.e()));
+        uv5 uv5Var = (uv5) dd3Var.b;
+        ClipData clipData = new ClipData(uv5Var.getDescription(), new ClipData.Item(uv5Var.e()));
         if (i2 >= 31) {
-            ey2Var = new dy2(clipData, 2);
+            by2Var = new ay2(clipData, 2);
         } else {
-            fy2 fy2Var = new fy2();
-            fy2Var.b = clipData;
-            fy2Var.c = (byte) 2;
-            ey2Var = fy2Var;
+            cy2 cy2Var = new cy2();
+            cy2Var.b = clipData;
+            cy2Var.c = (byte) 2;
+            by2Var = cy2Var;
         }
-        ey2Var.c(vv5Var.h());
-        ey2Var.setExtras(bundle);
-        if (aqc.j(gqVar, ey2Var.build()) != null) {
+        by2Var.c(uv5Var.h());
+        by2Var.setExtras(bundle);
+        if (qpc.j(gqVar, by2Var.build()) != null) {
             return false;
         }
         return true;
     }
 
     @Override
-    public final sbd f0(View view, sbd sbdVar) {
-        w76 w76Var = (w76) this.b;
-        yv5 I0 = bm.I0(sbdVar, false);
-        if (!w76Var.a.equals(I0)) {
-            w76Var.a = I0;
-            w76Var.requestLayout();
-        }
-        int childCount = w76Var.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            aqc.b(w76Var.getChildAt(i), sbdVar);
-        }
-        return sbdVar;
-    }
-
-    @Override
     public final long get() {
-        return ((ek8) ((cv4) this.b).a).getCaptionsVideoPosition();
+        return ((vj8) ((av4) this.b).a).getCaptionsVideoPosition();
     }
 
     @Override
-    public final void h() {
+    public final void j() {
         float f;
-        ek8 ek8Var = (ek8) this.b;
-        TextView textView = ek8Var.Y0;
-        boolean a = ek8Var.f0.a();
-        ImageView imageView = ek8Var.W0;
+        vj8 vj8Var = (vj8) this.b;
+        TextView textView = vj8Var.Y0;
+        boolean a = vj8Var.f0.a();
+        ImageView imageView = vj8Var.W0;
         imageView.animate().cancel();
         ViewPropertyAnimator animate = imageView.animate();
         float f2 = 0.6f;
@@ -209,7 +209,48 @@ public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final void o(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 9:
+                ci5 ci5Var = (ci5) obj;
+                ei5 ei5Var = ci5Var.J;
+                ei5Var.v0(ci5Var.I);
+                if (ci5Var.h == null && !ci5Var.f.e() && ci5Var.b() == 0) {
+                    ei5Var.s.e(false, true);
+                }
+                ci5Var.f();
+                return;
+            default:
+                uy5 uy5Var = (uy5) obj;
+                yy5 yy5Var = uy5Var.n;
+                yy5Var.E0(uy5Var.f - 1);
+                if (uy5Var.h == null && !uy5Var.e.e() && uy5Var.b() <= 2) {
+                    yy5Var.p1.e(false, true);
+                }
+                uy5Var.f();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        ((s46) this.b).r(exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ((t46) this.b).a((String) obj);
+    }
+
+    @Override
+    public final void p(ce ceVar, int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -217,96 +258,55 @@ public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1
                 ((e35) obj).z0();
                 return;
             case 10:
-                ((pi5) obj).Z(true);
+                ((oi5) obj).a0(true);
                 return;
             case 15:
-                az5 az5Var = (az5) obj;
-                wn6 wn6Var = az5Var.V1;
+                yy5 yy5Var = (yy5) obj;
+                vn6 vn6Var = yy5Var.V1;
                 ArrayList arrayList = new ArrayList();
-                for (int i2 = 0; i2 < wn6Var.m(); i2++) {
-                    arrayList.add(xi7.s1(az5Var.a).X1(Long.valueOf(wn6Var.j(i2))));
+                for (int i2 = 0; i2 < vn6Var.m(); i2++) {
+                    arrayList.add(li7.s1(yy5Var.a).X1(Long.valueOf(vn6Var.j(i2))));
                 }
-                yh5 yh5Var = az5Var.b2;
+                yh5 yh5Var = yy5Var.b2;
                 if (yh5Var != null) {
                     yh5Var.h(0, arrayList);
                 }
-                az5Var.dismiss();
+                yy5Var.dismiss();
                 return;
             case 18:
-                ((th8) obj).run();
+                ((kh8) obj).run();
                 return;
             case 20:
-                ((f46) obj).a.J1.p();
+                ((d46) obj).a.J1.p();
                 return;
             case 24:
-                String str = LaunchActivity.C1;
-                bm.g((StringBuilder) obj);
+                String str = LaunchActivity.D1;
+                am.g((StringBuilder) obj);
                 return;
             case 27:
-                al6 al6Var = (al6) obj;
+                zk6 zk6Var = (zk6) obj;
                 Bundle bundle = new Bundle();
-                bundle.putString("phone", al6Var.J);
-                bundle.putString("ephone", al6Var.K);
-                bundle.putString("phoneFormated", al6Var.M);
+                bundle.putString("phone", zk6Var.J);
+                bundle.putString("ephone", zk6Var.K);
+                bundle.putString("phoneFormated", zk6Var.M);
                 TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = new TLRPC.TL_auth_resetLoginEmail();
-                tL_auth_resetLoginEmail.phone_number = al6Var.M;
-                tL_auth_resetLoginEmail.phone_code_hash = al6Var.N;
-                al6Var.a0.getConnectionsManager().sendRequest(tL_auth_resetLoginEmail, new sk6(al6Var, bundle, tL_auth_resetLoginEmail, (byte) 1), 10);
+                tL_auth_resetLoginEmail.phone_number = zk6Var.M;
+                tL_auth_resetLoginEmail.phone_code_hash = zk6Var.N;
+                zk6Var.a0.getConnectionsManager().sendRequest(tL_auth_resetLoginEmail, new rk6(zk6Var, bundle, tL_auth_resetLoginEmail, (byte) 1), 10);
                 return;
             case 28:
-                il6 il6Var = (il6) obj;
-                il6Var.E.P1(il6Var.s, il6Var.w, il6Var.x);
+                hl6 hl6Var = (hl6) obj;
+                hl6Var.E.Q1(hl6Var.s, hl6Var.w, hl6Var.x);
                 return;
             default:
-                bm6 bm6Var = (bm6) obj;
-                nn6 nn6Var = bm6Var.H;
-                nn6Var.B1(0, true);
+                am6 am6Var = (am6) obj;
+                nn6 nn6Var = am6Var.H;
+                nn6Var.C1(0, true);
                 TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
                 deleteaccount.reason = "Forgot password";
-                ConnectionsManager.getInstance(nn6.A0(nn6Var)).sendRequest(deleteaccount, new z65(bm6Var, (byte) 7), 10);
+                ConnectionsManager.getInstance(nn6.B0(nn6Var)).sendRequest(deleteaccount, new z65(am6Var, (byte) 7), 10);
                 return;
         }
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        ((v46) this.b).l(exc);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        ((w46) this.b).a((String) obj);
-    }
-
-    @Override
-    public final void p(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 9:
-                ci5 ci5Var = (ci5) obj;
-                ei5 ei5Var = ci5Var.J;
-                ei5Var.u0(ci5Var.I);
-                if (ci5Var.h == null && !ci5Var.f.e() && ci5Var.b() == 0) {
-                    ei5Var.s.e(false, true);
-                }
-                ci5Var.f();
-                return;
-            default:
-                wy5 wy5Var = (wy5) obj;
-                az5 az5Var = wy5Var.n;
-                az5Var.E0(wy5Var.f - 1);
-                if (wy5Var.h == null && !wy5Var.e.e() && wy5Var.b() <= 2) {
-                    az5Var.p1.e(false, true);
-                }
-                wy5Var.f();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean p0(View view) {
-        return false;
     }
 
     @Override
@@ -316,8 +316,8 @@ public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1
         ao2Var.getClass();
         if (!task.isSuccessful() && (exception = task.getException()) != null && !TextUtils.isEmpty(exception.getMessage()) && exception.getMessage().contains("FID_ALREADY_USED:")) {
             Log.w("FirebaseMessaging", "FID_ALREADY_USED Detected. Retrying with FID cache clearing!");
-            ((am4) ((bm4) ao2Var.d)).c.p().delete();
-            return ao2Var.F();
+            ((am4) ((bm4) ao2Var.d)).c.q().delete();
+            return ao2Var.E();
         }
         return task;
     }
@@ -334,6 +334,6 @@ public final class c35 implements vd, Continuation, o3a, oi2, o93, tv5, qhc, td1
     }
 
     @Override
-    public final void Q(View view, float f, float f2) {
+    public final void O(View view, float f, float f2) {
     }
 }

@@ -1,57 +1,214 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class wia implements vb1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
+public class wia extends AbstractCollection implements Set {
+    public final Set a;
+    public final gr8 b;
 
-    public wia(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public wia(Set set, gr8 gr8Var) {
+        this.a = set;
+        this.b = gr8Var;
     }
 
     @Override
-    public final void C(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.p0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
+    public final boolean add(Object obj) {
+        g5f.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        for (Object obj : collection) {
+            g5f.f(this.b.apply(obj));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        gr8 gr8Var = this.b;
+        if (z && (set instanceof List)) {
+            List list = (List) set;
+            gr8Var.getClass();
+            int i = 0;
+            for (int i2 = 0; i2 < list.size(); i2++) {
+                Object obj = list.get(i2);
+                if (!gr8Var.apply(obj)) {
+                    if (i2 > i) {
+                        try {
+                            list.set(i, obj);
+                        } catch (IllegalArgumentException unused) {
+                            eze.c(list, gr8Var, i, i2);
+                            return;
+                        } catch (UnsupportedOperationException unused2) {
+                            eze.c(list, gr8Var, i, i2);
+                            return;
+                        }
+                    }
+                    i++;
+                }
             }
-            sessionsActivity.r0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            bm.f3(new via(this, (byte) 0));
+            list.subList(i, list.size()).clear();
+            return;
+        }
+        Iterator it = set.iterator();
+        gr8Var.getClass();
+        while (it.hasNext()) {
+            if (gr8Var.apply(it.next())) {
+                it.remove();
+            }
         }
     }
 
     @Override
-    public final boolean L(String str, ob1 ob1Var) {
-        this.a = null;
-        this.b = null;
-        bm.g3(new zt9(this, str, ob1Var, (byte) 19), 750L);
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (!z) {
+            return false;
+        }
+        return this.b.apply(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
+        }
         return true;
     }
 
     @Override
-    public final String c0() {
-        return null;
+    public final boolean equals(Object obj) {
+        return v7f.a(this, obj);
     }
 
     @Override
-    public final void onDismiss() {
+    public final int hashCode() {
+        return v7f.c(this);
     }
 
     @Override
-    public final void w0(eo7 eo7Var) {
+    public final boolean isEmpty() {
+        Iterator it = this.a.iterator();
+        gr8 gr8Var = this.b;
+        g5f.l(gr8Var, "predicate");
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            if (it.hasNext()) {
+                if (gr8Var.apply(it.next())) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        if (i != -1) {
+            z = true;
+        }
+        return !z;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        gr8 gr8Var = this.b;
+        gr8Var.getClass();
+        return new b06(it, gr8Var);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (contains(obj) && this.a.remove(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.apply(obj)) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            b06 b06Var = (b06) it;
+            if (b06Var.hasNext()) {
+                arrayList.add(b06Var.next());
+            } else {
+                return arrayList.toArray();
+            }
+        }
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            b06 b06Var = (b06) it;
+            if (b06Var.hasNext()) {
+                arrayList.add(b06Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

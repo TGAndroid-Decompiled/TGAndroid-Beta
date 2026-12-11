@@ -1,18 +1,31 @@
 package defpackage;
 
-import android.os.Looper;
-public interface au3 {
-    public static final zrf u = new zrf((byte) 18);
+import android.view.View;
+import android.widget.AbsListView;
+import android.widget.AdapterView;
+import java.lang.reflect.Method;
+public abstract class au3 {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final boolean d;
 
-    void a();
-
-    ut3 c(xt3 xt3Var, ur4 ur4Var);
-
-    zt3 e(xt3 xt3Var, ur4 ur4Var);
-
-    void h(Looper looper, jo8 jo8Var);
-
-    void release();
-
-    int x(ur4 ur4Var);
+    static {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Float.TYPE;
+            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
+            a = declaredMethod;
+            declaredMethod.setAccessible(true);
+            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
+            b = declaredMethod2;
+            declaredMethod2.setAccessible(true);
+            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
+            c = declaredMethod3;
+            declaredMethod3.setAccessible(true);
+            d = true;
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        }
+    }
 }

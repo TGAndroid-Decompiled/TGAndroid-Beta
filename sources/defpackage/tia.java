@@ -1,30 +1,18 @@
 package defpackage;
+public final class tia extends ez2 {
+    public Object a;
+    public final uia b;
+    public int c;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class tia extends UndoView {
-    public final SessionsActivity k0;
-
-    public tia(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public tia(uia uiaVar, ez2 ez2Var) {
+        super(ez2Var);
+        this.b = uiaVar;
     }
 
     @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new qr7(this, tL_authorization, (byte) 22));
-        }
-        super.d(i, z);
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

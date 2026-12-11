@@ -1,11 +1,27 @@
 package defpackage;
+public final class tt3 implements Runnable {
+    public final byte a;
+    public final vt3 b;
+    public final wt3 c;
 
-import java.io.IOException;
-public final class tt3 extends IOException {
-    public final int a;
+    public tt3(vt3 vt3Var, wt3 wt3Var, byte b) {
+        this.a = b;
+        this.b = vt3Var;
+        this.c = wt3Var;
+    }
 
-    public tt3(int i, Throwable th) {
-        super(th);
-        this.a = i;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wt3 wt3Var = this.c;
+        vt3 vt3Var = this.b;
+        switch (b) {
+            case 0:
+                wt3Var.I(vt3Var.a, vt3Var.b);
+                return;
+            default:
+                wt3Var.y(vt3Var.a, vt3Var.b);
+                return;
+        }
     }
 }

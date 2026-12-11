@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class cic implements elc, flc {
-    public final dic a;
-
+import android.text.PrecomputedText;
+public final class cic extends hm7 {
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.b0((sgc) obj, (View) obj2);
-    }
-
-    @Override
-    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(sgcVar, view));
+    public final boolean c(CharSequence charSequence) {
+        if (!(charSequence instanceof PrecomputedText)) {
+            return false;
+        }
+        return true;
     }
 }

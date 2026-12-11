@@ -1,12 +1,15 @@
 package defpackage;
+public final class vmb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-import java.util.List;
-public interface vmb {
-    int g(long j);
+    public vmb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
+    }
 
-    long i(int i);
-
-    List m(long j);
-
-    int q();
+    @Override
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((vmb) obj).a);
+    }
 }

@@ -3,16 +3,16 @@ package defpackage;
 import java.io.IOException;
 import java.io.InputStream;
 public final class kj2 extends InputStream {
-    public final q93 a;
+    public final o93 a;
     public final byte[] b = new byte[1];
     public long c;
 
-    public kj2(q93 q93Var, w93 w93Var) {
-        this.a = q93Var;
+    public kj2(o93 o93Var, u93 u93Var) {
+        this.a = o93Var;
         try {
-            this.c = q93Var.open(w93Var);
+            this.c = o93Var.open(u93Var);
         } catch (IOException e) {
-            bqb.f(e);
+            xpb.f(e);
             throw null;
         }
     }
@@ -29,9 +29,9 @@ public final class kj2 extends InputStream {
 
     @Override
     public final int read() {
-        q93 q93Var = this.a;
+        o93 o93Var = this.a;
         byte[] bArr = this.b;
-        int read = q93Var.read(bArr, 0, 1);
+        int read = o93Var.read(bArr, 0, 1);
         this.c--;
         if (read == -1) {
             return -1;

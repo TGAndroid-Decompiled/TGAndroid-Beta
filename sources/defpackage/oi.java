@@ -1,21 +1,9 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class oi extends FrameLayout {
-    public final ri2[] a;
-
-    public oi(Activity activity, ri2[] ri2VarArr) {
-        super(activity);
-        this.a = ri2VarArr;
-    }
-
+import android.widget.TextView;
+public final class oi extends TextView {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ri2[] ri2VarArr = this.a;
-        if (ri2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), ri2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

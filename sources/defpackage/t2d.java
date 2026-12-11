@@ -1,96 +1,36 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class t2d implements TextView.OnEditorActionListener {
+import org.telegram.tgnet.TLRPC;
+public final class t2d implements xkc {
     public final byte a;
-    public final Object b;
+    public final x2d b;
 
-    public t2d(Object obj, byte b) {
+    public t2d(x2d x2dVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = x2dVar;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        boolean z;
+    public final void a(Object obj) {
+        n7 n7Var;
         byte b = this.a;
-        Object obj = this.b;
+        x2d x2dVar = this.b;
         switch (b) {
             case 0:
-                a3d a3dVar = (a3d) obj;
-                if (i == 6) {
-                    l61 l61Var = a3dVar.e0;
-                    if (l61Var.e0) {
-                        l61Var.performClick();
-                        return true;
-                    }
-                }
-                return false;
-            case 1:
-                q3d q3dVar = (q3d) obj;
-                if (i != 6) {
-                    return false;
-                }
-                q3dVar.n0();
-                return true;
+                x2dVar.g0((String) obj);
+                return;
             default:
-                d4d d4dVar = (d4d) obj;
-                EditText editText = d4dVar.a;
-                if (keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && d4dVar.b()) {
-                    d4dVar.setError(false);
-                    d4dVar.a();
-                    Runnable runnable = d4dVar.r;
-                    if (runnable == null) {
-                        return true;
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!x2dVar.isFinished && (n7Var = x2dVar.O) != null) {
+                    if (user == null) {
+                        am.f3(new u2d(x2dVar, (byte) 1));
+                        return;
                     }
-                    editText.post(runnable);
-                    return true;
+                    am.w1(n7Var);
+                    x2dVar.n0(null, user);
+                    return;
                 }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
-                            }
-                        }
-                    }
-                }
-                if (str != null) {
-                    editText.setText(str);
-                    editText.setSelection(str.length());
-                    d4dVar.setError(false);
-                    d4dVar.a();
-                    Runnable runnable2 = d4dVar.r;
-                    if (runnable2 == null) {
-                        return true;
-                    }
-                    editText.post(runnable2);
-                    return true;
-                }
-                d4dVar.setError(true);
-                return true;
+                return;
         }
     }
 }

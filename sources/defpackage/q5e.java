@@ -1,17 +1,14 @@
 package defpackage;
-public final class q5e implements sy7 {
-    public static final q5e a = new Object();
 
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public abstract class q5e {
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
         }
-        throw new ClassCastException();
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

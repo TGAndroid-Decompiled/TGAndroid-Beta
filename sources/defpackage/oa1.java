@@ -11,15 +11,15 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class oa1 extends rgc {
+public final class oa1 extends fgc {
     public static final int b = 0;
 
     static {
-        rgc.h(new rgc());
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
         int i;
         String str;
         byte b2;
@@ -29,12 +29,12 @@ public final class oa1 extends rgc {
         boolean z3;
         ?? r12;
         int i3;
-        qa1 qa1Var = (qa1) sgcVar.H;
+        qa1 qa1Var = (qa1) ggcVar.H;
         pa1 pa1Var = (pa1) view;
-        View.OnClickListener onClickListener = sgcVar.E;
+        View.OnClickListener onClickListener = ggcVar.E;
         int i4 = pa1Var.a;
         rd0 rd0Var = pa1Var.b;
-        m39 m39Var = pa1Var.d;
+        b39 b39Var = pa1Var.d;
         ImageView imageView = pa1Var.c;
         boolean z4 = qa1Var.e;
         ArrayList arrayList = qa1Var.c;
@@ -46,21 +46,21 @@ public final class oa1 extends rgc {
         }
         imageView.setImageResource(i);
         TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
-        if (kh6.a0) {
+        if (jh6.a0) {
             str = "\u202b";
         } else {
             str = "";
         }
         if (arrayList.size() == 1) {
-            StringBuilder l = k10.l(str, "  ");
+            StringBuilder l = j10.l(str, "  ");
             b2 = 1;
-            l.append(kh6.t(message.date));
+            l.append(jh6.t(message.date));
             spannableString = new SpannableString(l.toString());
             z2 = false;
         } else {
             b2 = 1;
             z2 = false;
-            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), kh6.t(message.date)));
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), jh6.t(message.date)));
         }
         byte b3 = qa1Var.d;
         Object obj = null;
@@ -71,13 +71,13 @@ public final class oa1 extends rgc {
                         Drawable mutate = pa1Var.getContext().getResources().getDrawable(2131231943).mutate();
                         boolean z5 = z2;
                         mutate.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                        mutate.setColorFilter(new PorterDuffColorFilter(nwb.x0(null, nwb.r7, z5), PorterDuff.Mode.MULTIPLY));
+                        mutate.setColorFilter(new PorterDuffColorFilter(jwb.x0(null, jwb.r7, z5), PorterDuff.Mode.MULTIPLY));
                         spannableString.setSpan(new ImageSpan(mutate, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
                     }
                 } else {
                     Drawable mutate2 = pa1Var.getContext().getResources().getDrawable(2131231941).mutate();
                     mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                    mutate2.setColorFilter(new PorterDuffColorFilter(nwb.x0(null, nwb.r7, false), PorterDuff.Mode.MULTIPLY));
+                    mutate2.setColorFilter(new PorterDuffColorFilter(jwb.x0(null, jwb.r7, false), PorterDuff.Mode.MULTIPLY));
                     spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
                 }
             } else {
@@ -85,7 +85,7 @@ public final class oa1 extends rgc {
                     Drawable mutate3 = pa1Var.getContext().getResources().getDrawable(2131231941).mutate();
                     i3 = 0;
                     mutate3.setBounds(0, 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
-                    lxb.x(m39Var, mutate3, nwb.A6, null, PorterDuff.Mode.MULTIPLY);
+                    hxb.x(b39Var, mutate3, jwb.A6, null, PorterDuff.Mode.MULTIPLY);
                     pa1Var.h = mutate3;
                 } else {
                     i3 = 0;
@@ -99,7 +99,7 @@ public final class oa1 extends rgc {
                 i2 = 0;
                 mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
                 obj = null;
-                lxb.x(m39Var, mutate4, nwb.A6, null, PorterDuff.Mode.MULTIPLY);
+                hxb.x(b39Var, mutate4, jwb.A6, null, PorterDuff.Mode.MULTIPLY);
                 pa1Var.f = mutate4;
             } else {
                 i2 = 0;
@@ -113,26 +113,26 @@ public final class oa1 extends rgc {
                 if (i5 > 0) {
                     sb.append(", ");
                 }
-                sb.append(gi3.t((TLObject) arrayList2.get(i5)));
+                sb.append(fi3.t((TLObject) arrayList2.get(i5)));
             }
             if (arrayList2.size() > 3) {
                 sb.append(" ");
                 r12 = 0;
-                sb.append(kh6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+                sb.append(jh6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
             } else {
                 r12 = 0;
             }
             ArrayList arrayList3 = new ArrayList(arrayList2);
-            arrayList3.add(njc.h(i4).f());
-            m39Var.setAllowEmojiStatus(r12);
-            m39 m39Var2 = pa1Var.d;
+            arrayList3.add(djc.h(i4).f());
+            b39Var.setAllowEmojiStatus(r12);
+            b39 b39Var2 = pa1Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(r12);
             }
-            m39Var2.x(obj, null, sb.toString(), spannableString, false, false);
+            b39Var2.x(obj, null, sb.toString(), spannableString, false, false);
             rd0Var.setVisibility(r12);
-            m39Var.n.f();
-            m39Var.e = true;
+            b39Var.n.f();
+            b39Var.e = true;
             int min = Math.min(3, arrayList3.size());
             for (int i6 = 0; i6 < min; i6++) {
                 rd0Var.b(i6, i4, (TLObject) arrayList3.get(i6));
@@ -142,18 +142,18 @@ public final class oa1 extends rgc {
         } else {
             SpannableString spannableString2 = spannableString;
             z3 = false;
-            m39Var.setAllowEmojiStatus(true);
-            m39 m39Var3 = pa1Var.d;
+            b39Var.setAllowEmojiStatus(true);
+            b39 b39Var3 = pa1Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(0);
             }
-            m39Var3.x(obj, null, null, spannableString2, false, false);
+            b39Var3.x(obj, null, null, spannableString2, false, false);
             rd0Var.setVisibility(8);
-            m39Var.e = false;
+            b39Var.e = false;
         }
         imageView.setTag(qa1Var);
         imageView.setOnClickListener(onClickListener);
-        boolean z6 = sgcVar.e;
+        boolean z6 = ggcVar.e;
         mi2 mi2Var = pa1Var.e;
         if (mi2Var == null) {
             return;
@@ -162,7 +162,7 @@ public final class oa1 extends rgc {
     }
 
     @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
         return new pa1(context, i);
     }
 }

@@ -28,23 +28,23 @@ public final class ai5 implements Runnable {
                 ci5 ci5Var = this.b;
                 String str2 = this.c;
                 ci5Var.getClass();
-                bm.f3(new ai5(ci5Var, str2, (byte) 1));
+                am.f3(new ai5(ci5Var, str2, (byte) 1));
                 return;
             case 1:
                 ci5 ci5Var2 = this.b;
                 String str3 = this.c;
-                p3a p3aVar = ci5Var2.f;
+                g3a g3aVar = ci5Var2.f;
                 ei5 ei5Var = ci5Var2.J;
                 if (!ei5Var.P && !ei5Var.Q) {
                     z = false;
                 } else {
                     z = true;
                 }
-                p3aVar.g(str3, true, z, true, false, 0L, false, 0, 0);
-                dr3 dr3Var = Utilities.g;
+                g3aVar.g(str3, true, z, true, false, 0L, false, 0, 0);
+                cr3 cr3Var = Utilities.g;
                 ai5 ai5Var = new ai5(ci5Var2, str3, (byte) 2);
                 ci5Var2.h = ai5Var;
-                dr3Var.b(ai5Var);
+                cr3Var.b(ai5Var);
                 return;
             default:
                 ci5 ci5Var3 = this.b;
@@ -52,10 +52,10 @@ public final class ai5 implements Runnable {
                 ArrayList arrayList = ci5Var3.r;
                 String lowerCase = str4.trim().toLowerCase();
                 if (lowerCase.isEmpty()) {
-                    bm.f3(new ii4(ci5Var3, new ArrayList(), new ArrayList(), (byte) 22));
+                    am.f3(new qi4(ci5Var3, new ArrayList(), new ArrayList(), (byte) 21));
                     return;
                 }
-                String S0 = kh6.D0().S0(lowerCase, true, false);
+                String S0 = jh6.D0().S0(lowerCase, true, false);
                 S0 = (lowerCase.equals(S0) || S0.isEmpty()) ? null : null;
                 if (S0 != null) {
                     i = 1;
@@ -76,18 +76,18 @@ public final class ai5 implements Runnable {
                     boolean z2 = tLObject instanceof TLRPC.User;
                     if (z2) {
                         TLRPC.User user = (TLRPC.User) tLObject;
-                        str = sx2.m(r3, user.first_name, user.last_name).toLowerCase();
-                        K = bkc.p(user);
+                        str = px2.m(r3, user.first_name, user.last_name).toLowerCase();
+                        K = rjc.p(user);
                     } else if (tLObject instanceof TLRPC.Chat) {
                         TLRPC.Chat chat = (TLRPC.Chat) tLObject;
                         String str5 = chat.title;
-                        K = we2.K(chat, r3);
+                        K = ve2.K(chat, r3);
                         str = str5;
                     } else {
                         i3++;
                         r3 = 0;
                     }
-                    String S02 = kh6.D0().S0(str, true, r3);
+                    String S02 = jh6.D0().S0(str, true, r3);
                     if (str.equals(S02)) {
                         S02 = null;
                     }
@@ -96,7 +96,7 @@ public final class ai5 implements Runnable {
                     while (true) {
                         if (i4 < i2) {
                             String str6 = strArr[i4];
-                            if (!str.startsWith(str6) && !op9.t(" ", str6, str) && (S02 == null || (!S02.startsWith(str6) && !op9.t(" ", str6, S02)))) {
+                            if (!str.startsWith(str6) && !gp9.t(" ", str6, str) && (S02 == null || (!S02.startsWith(str6) && !gp9.t(" ", str6, S02)))) {
                                 if (K != null && K.startsWith(str6)) {
                                     c = 2;
                                 } else {
@@ -109,12 +109,12 @@ public final class ai5 implements Runnable {
                                 if (c == 1) {
                                     if (z2) {
                                         TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(bm.s0(user2.first_name, user2.last_name, str6));
+                                        arrayList3.add(am.s0(user2.first_name, user2.last_name, str6));
                                     } else if (tLObject instanceof TLRPC.Chat) {
-                                        arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str6));
+                                        arrayList3.add(am.s0(((TLRPC.Chat) tLObject).title, null, str6));
                                     }
                                 } else {
-                                    arrayList3.add(bm.s0(k10.i("@", K), null, "@" + str6));
+                                    arrayList3.add(am.s0(j10.i("@", K), null, "@" + str6));
                                 }
                                 arrayList2.add(tLObject);
                             } else {
@@ -126,7 +126,7 @@ public final class ai5 implements Runnable {
                     i3++;
                     r3 = 0;
                 }
-                bm.f3(new ii4(ci5Var3, arrayList2, arrayList3, (byte) 22));
+                am.f3(new qi4(ci5Var3, arrayList2, arrayList3, (byte) 21));
                 return;
         }
     }

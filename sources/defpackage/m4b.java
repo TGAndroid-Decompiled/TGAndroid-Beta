@@ -1,29 +1,40 @@
 package defpackage;
-public final class m4b implements Runnable {
-    public final byte a;
-    public final pg2 b;
 
-    public m4b(pg2 pg2Var, byte b) {
+import android.content.DialogInterface;
+public final class m4b implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final qkc b;
+    public final boolean[] c;
+
+    public m4b(byte b, qkc qkcVar, boolean[] zArr) {
         this.a = b;
-        this.b = pg2Var;
+        this.b = qkcVar;
+        this.c = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        pg2 pg2Var = this.b;
+        boolean[] zArr = this.c;
+        qkc qkcVar = this.b;
         switch (b) {
             case 0:
-                pg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                if (!zArr[0]) {
+                    qkcVar.a(0L, Boolean.FALSE);
+                    return;
+                }
                 return;
             case 1:
-                pg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 2:
-                pg2Var.a(Boolean.FALSE, null);
+                if (!zArr[0]) {
+                    qkcVar.a(Boolean.FALSE, null);
+                    return;
+                }
                 return;
             default:
-                bm.f3(new m4b(pg2Var, (byte) 2));
+                if (!zArr[0]) {
+                    qkcVar.a(Boolean.FALSE, null);
+                    return;
+                }
                 return;
         }
     }

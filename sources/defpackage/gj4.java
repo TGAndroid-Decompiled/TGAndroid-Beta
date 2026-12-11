@@ -66,18 +66,18 @@ public final class gj4 {
     public boolean d;
     public int d0;
     public ByteBuffer d1;
-    public ej4 e;
+    public dj4 e;
     public int e0;
     public ByteBuffer e1;
     public float f;
     public int f0;
-    public fj4 f1;
-    public ej4 g;
+    public ej4 f1;
+    public dj4 g;
     public int g0;
     public final boolean g1;
     public boolean h;
     public int h0;
-    public ogb h1;
+    public jgb h1;
     public int i;
     public int i0;
     public int j;
@@ -90,7 +90,7 @@ public final class gj4 {
     public int m0;
     public int n;
     public int n0;
-    public ee1 o;
+    public fj4 o;
     public int o0;
     public int p;
     public int p0;
@@ -127,9 +127,9 @@ public final class gj4 {
     public final int[] V0 = new int[1];
     public boolean i1 = true;
 
-    public gj4(boolean z, ogb ogbVar) {
+    public gj4(boolean z, jgb jgbVar) {
         this.g1 = z;
-        this.h1 = ogbVar;
+        this.h1 = jgbVar;
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
         allocateDirect.order(ByteOrder.nativeOrder());
         FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
@@ -158,8 +158,8 @@ public final class gj4 {
         GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
         if (iArr[0] == 0) {
             if (o21.a) {
-                mf4.d(GLES20.glGetShaderInfoLog(glCreateShader));
-                mf4.d("shader code:\n " + str);
+                lf4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+                lf4.d("shader code:\n " + str);
             }
             GLES20.glDeleteShader(glCreateShader);
             return 0;
@@ -246,9 +246,9 @@ public final class gj4 {
                     this.K0 = GLES20.glGetUniformLocation(this.H0, "inputHeight");
                     this.I0 = GLES20.glGetUniformLocation(this.H0, "sharpen");
                 }
-                ej4 ej4Var = new ej4(8.0f, 3.0f, false);
-                this.g = ej4Var;
-                if (ej4Var.a() && j()) {
+                dj4 dj4Var = new dj4(8.0f, 3.0f, false);
+                this.g = dj4Var;
+                if (dj4Var.a() && j()) {
                     int h5 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
                     int h6 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform lowp float excludeSize;uniform lowp vec2 excludePoint;uniform lowp float excludeBlurSize;uniform highp float angle;uniform highp float aspectRatio;void main() {lowp vec4 sharpImageColor = texture2D(sTexture, vTextureCoord);lowp vec4 blurredImageColor = texture2D(inputImageTexture2, vTextureCoord);highp vec2 texCoordToUse = vec2(vTextureCoord.x, (vTextureCoord.y * aspectRatio + 0.5 - 0.5 * aspectRatio));highp float distanceFromCenter = abs((texCoordToUse.x - excludePoint.x) * aspectRatio * cos(angle) + (texCoordToUse.y - excludePoint.y) * sin(angle));gl_FragColor = mix(sharpImageColor, blurredImageColor, smoothstep(excludeSize - excludeBlurSize, excludeSize, distanceFromCenter));}");
                     if (h5 != 0 && h6 != 0) {
@@ -368,9 +368,9 @@ public final class gj4 {
                                             this.F = GLES20.glGetAttribLocation(this.D, "inputTexCoord");
                                             this.G = GLES20.glGetUniformLocation(this.D, "sTexture");
                                         }
-                                        ?? obj = new Object();
+                                        fj4 fj4Var = new fj4((byte) 0, false);
                                         int[] iArr4 = new int[1];
-                                        obj.a = iArr4;
+                                        fj4Var.b = iArr4;
                                         ArrayList arrayList = new ArrayList();
                                         arrayList.add(new PointF(0.0f, 0.0f));
                                         arrayList.add(new PointF(0.5f, 0.5f));
@@ -379,8 +379,8 @@ public final class gj4 {
                                         arrayList2.add(new PointF(0.0f, 0.0f));
                                         arrayList2.add(new PointF(0.47f, 0.57f));
                                         arrayList2.add(new PointF(1.0f, 1.0f));
-                                        float[] a = ee1.a(arrayList2);
-                                        float[] a2 = ee1.a(arrayList);
+                                        float[] T = fj4.T(arrayList2);
+                                        float[] T2 = fj4.T(arrayList);
                                         GLES20.glGenTextures(1, iArr4, 0);
                                         GLES20.glBindTexture(3553, iArr4[0]);
                                         GLES20.glTexParameteri(3553, 10241, 9729);
@@ -389,21 +389,21 @@ public final class gj4 {
                                         GLES20.glTexParameteri(3553, 10243, 33071);
                                         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(1024);
                                         allocateDirect.order(ByteOrder.LITTLE_ENDIAN);
-                                        if (a2.length >= 256 && a2.length >= 256 && a2.length >= 256 && a.length >= 256) {
+                                        if (T2.length >= 256 && T2.length >= 256 && T2.length >= 256 && T.length >= 256) {
                                             for (int i15 = 0; i15 < 256; i15++) {
                                                 float f = i15;
-                                                int min = (int) Math.min(Math.max(a2[i15] + f, 0.0f), 255.0f);
-                                                int min2 = (int) Math.min(Math.max(a2[i15] + f, 0.0f), 255.0f);
-                                                int min3 = (int) Math.min(Math.max(f + a2[i15], 0.0f), 255.0f);
-                                                allocateDirect.put((byte) Math.min(Math.max(min3 + a[min3], 0.0f), 255.0f));
-                                                allocateDirect.put((byte) Math.min(Math.max(min2 + a[min2], 0.0f), 255.0f));
-                                                allocateDirect.put((byte) Math.min(Math.max(min + a[min], 0.0f), 255.0f));
+                                                int min = (int) Math.min(Math.max(T2[i15] + f, 0.0f), 255.0f);
+                                                int min2 = (int) Math.min(Math.max(T2[i15] + f, 0.0f), 255.0f);
+                                                int min3 = (int) Math.min(Math.max(f + T2[i15], 0.0f), 255.0f);
+                                                allocateDirect.put((byte) Math.min(Math.max(min3 + T[min3], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) Math.min(Math.max(min2 + T[min2], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) Math.min(Math.max(min + T[min], 0.0f), 255.0f));
                                                 allocateDirect.put((byte) -1);
                                             }
                                             allocateDirect.position(0);
                                             GLES20.glTexImage2D(3553, 0, 6408, 256, 1, 0, 6408, 5121, allocateDirect);
                                         }
-                                        this.o = obj;
+                                        this.o = fj4Var;
                                         return true;
                                     }
                                 }
@@ -418,14 +418,14 @@ public final class gj4 {
 
     public final boolean b() {
         int i;
-        fj4 fj4Var;
-        fj4 fj4Var2 = this.f1;
-        if (fj4Var2 != null) {
-            i = fj4Var2.getBlurType();
+        ej4 ej4Var;
+        ej4 ej4Var2 = this.f1;
+        if (ej4Var2 != null) {
+            i = ej4Var2.getBlurType();
         } else {
             i = 0;
         }
-        if (this.g1 || (fj4Var = this.f1) == null || fj4Var.g() || i == 0) {
+        if (this.g1 || (ej4Var = this.f1) == null || ej4Var.g() || i == 0) {
             return false;
         }
         boolean z = this.a;
@@ -511,9 +511,9 @@ public final class gj4 {
         GLES20.glActiveTexture(33984);
         GLES20.glBindTexture(3553, iArr2[z ? 1 : 0]);
         GLES20.glUniform1i(this.W, 0);
-        fj4 fj4Var = this.f1;
+        ej4 ej4Var = this.f1;
         float f = 1.0f;
-        if (fj4Var != null && !fj4Var.g()) {
+        if (ej4Var != null && !ej4Var.g()) {
             GLES20.glUniform1f(this.X, this.f1.getShadowsValue());
             GLES20.glUniform1f(this.Y, this.f1.getHighlightsValue());
             GLES20.glUniform1f(this.Z, this.f1.getExposureValue());
@@ -529,13 +529,13 @@ public final class gj4 {
             GLES20.glUniform1f(this.l0, this.f1.getTintHighlightsIntensityValue());
             GLES20.glUniform3f(this.m0, ((tintShadowsColor >> 16) & 255) / 255.0f, ((tintShadowsColor >> 8) & 255) / 255.0f, (tintShadowsColor & 255) / 255.0f);
             GLES20.glUniform1f(this.k0, this.f1.getTintShadowsIntensityValue());
-            boolean s = this.f1.s();
+            boolean j = this.f1.j();
             int i2 = this.i0;
-            if (s) {
+            if (j) {
                 f = 0.0f;
             }
             GLES20.glUniform1f(i2, f);
-            if (s) {
+            if (j) {
                 ByteBuffer d = this.f1.d();
                 GLES20.glActiveTexture(33985);
                 GLES20.glBindTexture(3553, this.V0[0]);
@@ -656,8 +656,8 @@ public final class gj4 {
         GLES20.glActiveTexture(33985);
         GLES20.glBindTexture(3553, iArr2[1]);
         GLES20.glUniform1i(this.S, 1);
-        fj4 fj4Var = this.f1;
-        if (fj4Var != null && !fj4Var.g()) {
+        ej4 ej4Var = this.f1;
+        if (ej4Var != null && !ej4Var.g()) {
             GLES20.glUniform1f(this.R, this.f1.getEnhanceValue());
         } else {
             GLES20.glUniform1f(this.R, 0.0f);
@@ -680,8 +680,8 @@ public final class gj4 {
         GLES20.glActiveTexture(33984);
         GLES20.glBindTexture(3553, iArr[1]);
         GLES20.glUniform1i(this.N0, 0);
-        fj4 fj4Var = this.f1;
-        if (fj4Var != null && !fj4Var.g()) {
+        ej4 ej4Var = this.f1;
+        if (ej4Var != null && !ej4Var.g()) {
             GLES20.glUniform1f(this.I0, this.f1.getSharpenValue());
         } else {
             GLES20.glUniform1f(this.I0, 0.0f);
@@ -698,8 +698,8 @@ public final class gj4 {
     public final void f() {
         int i;
         int i2;
-        fj4 fj4Var = this.f1;
-        if (fj4Var != null && !fj4Var.g() && this.f1.getSoftenSkinValue() > 0.0f && (i = this.X0) > 0 && this.Y0 > 0) {
+        ej4 ej4Var = this.f1;
+        if (ej4Var != null && !ej4Var.g() && this.f1.getSoftenSkinValue() > 0.0f && (i = this.X0) > 0 && this.Y0 > 0) {
             boolean z = this.b;
             int[] iArr = this.T0;
             boolean z2 = this.g1;
@@ -707,15 +707,15 @@ public final class gj4 {
             if (z || z2) {
                 float f = i * 0.006f;
                 if (this.e == null || Math.abs(this.f - f) > 1.0E-4d) {
-                    ej4 ej4Var = this.e;
-                    if (ej4Var != null && (i2 = ej4Var.c) != 0) {
+                    dj4 dj4Var = this.e;
+                    if (dj4Var != null && (i2 = dj4Var.c) != 0) {
                         GLES20.glDeleteProgram(i2);
-                        ej4Var.c = 0;
+                        dj4Var.c = 0;
                     }
                     this.f = f;
-                    ej4 ej4Var2 = new ej4(f, 2.0f, true);
-                    this.e = ej4Var2;
-                    ej4Var2.a();
+                    dj4 dj4Var2 = new dj4(f, 2.0f, true);
+                    this.e = dj4Var2;
+                    dj4Var2.a();
                 }
                 if (!this.d) {
                     GLES20.glBindTexture(3553, iArr2[3]);
@@ -824,7 +824,7 @@ public final class gj4 {
             GLES20.glActiveTexture(33985);
             GLES20.glBindTexture(3553, iArr2[3]);
             GLES20.glActiveTexture(33986);
-            GLES20.glBindTexture(3553, this.o.a[0]);
+            GLES20.glBindTexture(3553, ((int[]) this.o.b)[0]);
             GLES20.glDrawArrays(5, 0, 4);
         } else if (this.h) {
             this.W0 = false;
@@ -863,7 +863,7 @@ public final class gj4 {
         if (bitmap != null && !bitmap.isRecycled()) {
             int[] iArr4 = this.T0;
             GLES20.glGenTextures(1, iArr4, 0);
-            float a1 = bm.a1(true);
+            float a1 = am.a1(true);
             boolean z = this.i1;
             if ((z && (this.X0 > a1 || this.Y0 > a1)) || i % 360 != 0) {
                 if (z && (this.X0 > a1 || this.Y0 > a1)) {
@@ -933,9 +933,9 @@ public final class gj4 {
         String str4;
         int h5;
         int h6;
-        ogb ogbVar = this.h1;
-        if (ogbVar != null) {
-            i = ogbVar.a();
+        jgb jgbVar = this.h1;
+        if (jgbVar != null) {
+            i = jgbVar.a();
         } else {
             i = 0;
         }
@@ -943,11 +943,11 @@ public final class gj4 {
         int i6 = 1;
         String str5 = "";
         if (i == 1) {
-            str = bm.y2(null, 2131624047);
+            str = am.y2(null, 2131624047);
         } else if (i != 2) {
             str = "";
         } else {
-            str = bm.y2(null, 2131624048);
+            str = am.y2(null, 2131624048);
         }
         String str6 = "sampler2D";
         boolean z = this.g1;

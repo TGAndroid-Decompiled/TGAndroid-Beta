@@ -1,4 +1,5 @@
 package defpackage;
-public interface d03 {
-    d03 getCallerFrame();
+
+import java.io.IOException;
+public final class d03 extends IOException {
 }

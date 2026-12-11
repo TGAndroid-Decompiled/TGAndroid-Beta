@@ -1,22 +1,27 @@
 package defpackage;
-public enum ma9 implements ek {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
+public final class ma9 implements Runnable {
+    public final byte a;
+    public final sp0 b;
+    public final ca9 c;
 
-    ma9(int i) {
-        this.a = i;
+    public ma9(sp0 sp0Var, ca9 ca9Var, byte b) {
+        this.a = b;
+        this.b = sp0Var;
+        this.c = ca9Var;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        byte b = this.a;
+        ca9 ca9Var = this.c;
+        sp0 sp0Var = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new ma9(sp0Var, ca9Var, (byte) 1));
+                return;
+            default:
+                sp0Var.removeView(ca9Var);
+                return;
+        }
     }
 }

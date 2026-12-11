@@ -1,38 +1,40 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class oh4 implements vd {
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class oh4 implements TextView.OnEditorActionListener {
     public final byte a;
-    public final EditTextBoldCursor b;
+    public final AlertDialog$Builder b;
 
-    public oh4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public oh4(AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = alertDialog$Builder;
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.b;
         switch (b) {
             case 0:
-                bm.w1(editTextBoldCursor);
-                return;
+                am.w1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
             case 1:
-                bm.w1(editTextBoldCursor);
-                return;
+                am.w1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
             case 2:
-                bm.w1(editTextBoldCursor);
-                return;
-            case 3:
-                bm.w1(editTextBoldCursor);
-                return;
-            case 4:
-                bm.w1(editTextBoldCursor);
-                return;
+                am.w1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
             default:
-                bm.w1(editTextBoldCursor);
-                return;
+                if (i != 5) {
+                    return false;
+                }
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return true;
         }
     }
 }

@@ -1,57 +1,57 @@
 package defpackage;
-public final class ye5 implements ab4 {
-    public final bb4 a;
-    public final bb4 b;
-    public final nn0 c;
-    public final nn0 d;
-    public final bvc e;
-    public final k75 f;
+public final class ye5 implements za4 {
+    public final ab4 a;
+    public final ab4 b;
+    public final on0 c;
+    public final on0 d;
+    public final suc e;
+    public final cb5 f;
     public boolean h;
 
-    public ye5(bvc bvcVar, k75 k75Var) {
-        t63 t63Var = t63.h;
-        this.a = new bb4(1, this, t63Var, 350L);
-        this.b = new bb4(2, this, t63Var, 350L);
-        this.c = new nn0(0, this, t63Var, 350L, true);
-        this.d = new nn0(3, this, t63Var, 350L, true);
+    public ye5(suc sucVar, cb5 cb5Var) {
+        r63 r63Var = r63.h;
+        this.a = new ab4(1, this, r63Var, 350L);
+        this.b = new ab4(2, this, r63Var, 350L);
+        this.c = new on0(0, this, r63Var, 350L, true);
+        this.d = new on0(3, this, r63Var, 350L, true);
         this.h = true;
-        this.e = bvcVar;
-        this.f = k75Var;
+        this.e = sucVar;
+        this.f = cb5Var;
     }
 
     @Override
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
         int i2;
-        bvc bvcVar = this.e;
+        suc sucVar = this.e;
         if (i == 1) {
-            bvcVar.setTranslationX(this.a.f);
+            sucVar.setTranslationX(this.a.f);
         }
         if (i == 2) {
-            bvcVar.setTranslationY(this.b.f);
+            sucVar.setTranslationY(this.b.f);
         }
-        nn0 nn0Var = this.d;
-        nn0 nn0Var2 = this.c;
+        on0 on0Var = this.d;
+        on0 on0Var2 = this.c;
         if (i == 0) {
-            bvcVar.setAlpha(bm.U1(0.5f, 1.0f, nn0Var.e) * nn0Var2.e);
-            bvcVar.setScaleX(bm.U1(0.3f, 1.0f, f));
-            bvcVar.setScaleY(bm.U1(0.3f, 1.0f, f));
+            sucVar.setAlpha(am.U1(0.5f, 1.0f, on0Var.e) * on0Var2.e);
+            sucVar.setScaleX(am.U1(0.3f, 1.0f, f));
+            sucVar.setScaleY(am.U1(0.3f, 1.0f, f));
             if (f > 0.0f) {
                 i2 = 0;
             } else {
                 i2 = 8;
             }
-            bvcVar.setVisibility(i2);
+            sucVar.setVisibility(i2);
         }
         if (i == 3) {
-            bvcVar.setAlpha(bm.U1(0.5f, 1.0f, nn0Var.e) * nn0Var2.e);
+            sucVar.setAlpha(am.U1(0.5f, 1.0f, on0Var.e) * on0Var2.e);
         }
-        k75 k75Var = this.f;
-        if (k75Var != null) {
-            k75Var.run();
+        cb5 cb5Var = this.f;
+        if (cb5Var != null) {
+            cb5Var.run();
         }
     }
 
     @Override
-    public final void D(float f, int i) {
+    public final void I(float f, int i) {
     }
 }

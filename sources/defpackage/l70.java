@@ -1,26 +1,26 @@
 package defpackage;
-public final class l70 implements sy7 {
+public final class l70 implements fy7 {
     public static final l70 a = new Object();
-    public static final ce4 b = ce4.c("baseAddress");
-    public static final ce4 c = ce4.c("size");
-    public static final ce4 d = ce4.c("name");
-    public static final ce4 e = ce4.c("uuid");
+    public static final be4 b = be4.c("baseAddress");
+    public static final be4 c = be4.c("size");
+    public static final be4 d = be4.c("name");
+    public static final be4 e = be4.c("uuid");
 
     @Override
     public final void a(Object obj, Object obj2) {
         byte[] bArr;
-        r13 r13Var = (r13) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.g(b, ((fa0) r13Var).a);
-        fa0 fa0Var = (fa0) r13Var;
-        ty7Var.g(c, fa0Var.b);
-        ty7Var.a(d, fa0Var.c);
+        p13 p13Var = (p13) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.g(b, ((fa0) p13Var).a);
+        fa0 fa0Var = (fa0) p13Var;
+        gy7Var.g(c, fa0Var.b);
+        gy7Var.a(d, fa0Var.c);
         String str = fa0Var.d;
         if (str != null) {
-            bArr = str.getBytes(i23.a);
+            bArr = str.getBytes(g23.a);
         } else {
             bArr = null;
         }
-        ty7Var.a(e, bArr);
+        gy7Var.a(e, bArr);
     }
 }

@@ -1,50 +1,75 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class p02 extends HashMap {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public class p02 extends ca9 {
+    public final fn E;
+    public final m02 F;
+    public n02 r;
+    public o02 s;
+    public final byte w;
+    public boolean x;
+    public Drawable y;
 
-    public p02(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public p02(Context context, int i) {
+        super(context);
+        this.E = new fn(this, 0L, 320L, r63.h);
+        this.F = new m02(this, (byte) 0);
+        this.w = i;
+    }
+
+    public n02 getCurrentState() {
+        return this.r;
+    }
+
+    public final void j(defpackage.n02 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p02.j(n02, boolean):void");
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                byte b = ((s02) this.b).w;
-                ia9 ia9Var = (ia9) super.get(obj);
-                if (ia9Var == null) {
-                    r02 r02Var = (r02) obj;
-                    ia9 ia9Var2 = new ia9(r02Var.c, bm.M(b), bm.M(b));
-                    put(r02Var, ia9Var2);
-                    return ia9Var2;
-                }
-                return ia9Var;
-            default:
-                return super.get(obj);
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.E.d(this.x);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        if (d < 1.0f) {
+            if (d > 0.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+                canvas2.save();
+            }
+            float A = ah4.A(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(A, A, width, height);
+            super.onDraw(canvas);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (d > 0.0f) {
+            Drawable drawable = this.y;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131232126).mutate();
+                this.y = drawable;
+            }
+            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
+            int i = (int) width;
+            int i2 = (int) height;
+            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
+            this.y.setColorFilter(getColorFilter());
+            this.y.setAlpha((int) (255.0f * d));
+            canvas2.save();
+            float f = (d * 0.6f) + 0.4f;
+            canvas2.scale(f, f, width, height);
+            this.y.draw(canvas2);
+            canvas2.restore();
         }
     }
 
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        String lowerCase;
-        switch (this.a) {
-            case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                HashMap hashMap = ((nq7) this.b).f;
-                if (str == null) {
-                    lowerCase = str;
-                } else {
-                    lowerCase = str.toLowerCase();
-                }
-                hashMap.put(lowerCase, str2);
-                return (String) super.put(str, str2);
-            default:
-                return super.put(obj, obj2);
-        }
+    public p02(Context context) {
+        this(context, 32);
     }
 }

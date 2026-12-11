@@ -1,43 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class on9 extends View implements fwb {
-    public final iwb a;
-    public final Paint b;
-    public vl0 c;
+import android.text.Editable;
+public interface on9 {
+    void A();
 
-    public on9(Context context, iwb iwbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = iwbVar;
-        updateColors();
-    }
+    void G(CharSequence charSequence);
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.ul));
-    }
+    void I(Editable editable);
 
-    public vl0 getRow() {
-        return this.c;
-    }
+    void M(pn9 pn9Var);
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, bm.M(6.0f), getMeasuredWidth(), bm.M(6.0f) + 1, this.b);
-    }
+    boolean O(boolean z);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(6.0f) + 1);
-    }
+    void d(pn9 pn9Var);
 
-    @Override
-    public final void updateColors() {
-        this.b.setColor(nwb.w0(nwb.ul, this.a));
-    }
+    boolean h();
+
+    void k(int i, int i2);
+
+    void n(pn9 pn9Var, int i, int i2);
+
+    boolean x(pn9 pn9Var);
+
+    boolean z(pn9 pn9Var);
 }

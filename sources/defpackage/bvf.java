@@ -1,123 +1,54 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
-public abstract class bvf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final sic c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+public final class bvf extends c4 {
+    public static final Parcelable.Creator<bvf> CREATOR = new ktf((byte) 14);
+    public final ive a;
+    public final long b;
+    public final int c;
+    public final String d;
+    public final kje e;
+    public final boolean f;
+    public final int h;
+    public final int n;
+    public final String r;
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bvf.<clinit>():void");
+    public bvf(ive iveVar, long j, int i, String str, kje kjeVar, boolean z, int i2, int i3, String str2) {
+        this.a = iveVar;
+        this.b = j;
+        this.c = i;
+        this.d = str;
+        this.e = kjeVar;
+        this.f = z;
+        this.h = i2;
+        this.n = i3;
+        this.r = str2;
     }
 
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
+    public final String toString() {
+        Locale locale = Locale.US;
+        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
     }
 
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = irf.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field == null) {
-            try {
-                field2 = Buffer.class.getDeclaredField("address");
-            } catch (Throwable unused2) {
-                field2 = null;
-            }
-            if (field2 == null || field2.getType() != Long.TYPE) {
-                return null;
-            }
-            return field2;
-        }
-        return field;
-    }
-
-    public static void c(Object obj, long j, byte b2) {
-        sic sicVar = c;
-        long j2 = (-4) & j;
-        int i = sicVar.a.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        sicVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        sic sicVar = c;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        sicVar.a.putInt(obj, j2, (sicVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static boolean j(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean k(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean l(Class cls) {
-        int i = irf.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.q(parcel, 2, 8);
+        parcel.writeLong(this.b);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        i7f.l(parcel, 4, this.d);
+        i7f.k(parcel, 5, this.e, i);
+        i7f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        i7f.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        i7f.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        i7f.l(parcel, 9, this.r);
+        i7f.s(parcel, r);
     }
 }

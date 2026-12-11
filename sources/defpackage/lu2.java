@@ -1,213 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteDatabase;
-public abstract class lu2 {
-    public static float A(float f, float f2, float f3, float f4) {
-        return f4 - ((f + f2) / f3);
+import java.util.Set;
+public final class lu2 extends zt2 {
+    public Object d;
+
+    public final mu2 u(nu2 nu2Var) {
+        mu2 mu2Var = new mu2(s(), (Set) this.d, this.a);
+        q(nu2Var, mu2Var);
+        return mu2Var;
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
+    public final ou2 v(nu2 nu2Var) {
+        ou2 ou2Var = new ou2(this.a, s(), (String) this.d);
+        q(nu2Var, ou2Var);
+        return ou2Var;
     }
 
-    public static void C(ut3 ut3Var, ut3 ut3Var2) {
-        if (ut3Var != ut3Var2) {
-            if (ut3Var2 != null) {
-                ut3Var2.d(null);
-            }
-            if (ut3Var != null) {
-                ut3Var.c(null);
-            }
-        }
-    }
-
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
-            case 1:
-                if (((i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if ((i2 & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (i3 % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                    return true;
-                }
-                return false;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
-                    return true;
-                }
-                return false;
-            default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    public static mu2 b() {
-        ?? au2Var = new au2();
-        au2Var.d = Collections.EMPTY_SET;
-        return au2Var;
-    }
-
-    public static su2 c() {
-        return new au2();
-    }
-
-    public static mu2 d() {
-        return new au2();
-    }
-
-    public static mu2 e() {
-        ?? au2Var = new au2();
-        au2Var.d = Collections.EMPTY_SET;
-        return au2Var;
-    }
-
-    public static byte f(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
-                    }
-                    throw null;
-                }
-            }
-        }
-        return b;
-    }
-
-    public static float g(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static float h(float f, float f2, float f3, float f4, float f5) {
-        return Math.max(f5, Math.min(f4, (f - f2) / f3));
-    }
-
-    public static int i(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int j(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle k(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static LinearLayout l(Activity activity, int i) {
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String m(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String n(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder o(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void p() {
-    }
-
-    public static void q(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(kh6.M0(i2, str));
-    }
-
-    public static void r(mm3 mm3Var, int i, ArrayList arrayList) {
-        arrayList.add(new km3(mm3Var, i));
-    }
-
-    public static void s(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(bm.o());
-    }
-
-    public static void t(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        ffc.d();
-    }
-
-    public static void u(String str, int i, m41 m41Var, int i2, int i3) {
-        m41Var.Q(i2, i3, kh6.M0(i, str)).j();
-    }
-
-    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void w(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void x(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+    public final pu2 w(nu2 nu2Var) {
+        pu2 pu2Var = new pu2(s(), (Set) this.d, this.a);
+        q(nu2Var, pu2Var);
+        return pu2Var;
     }
 }

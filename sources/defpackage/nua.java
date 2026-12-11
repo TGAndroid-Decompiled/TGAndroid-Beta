@@ -1,21 +1,20 @@
 package defpackage;
-public final class nua extends do4 {
-    public final lua a;
-    public final mua b;
-    public float c = 1.0f;
+public final class nua extends ez2 {
+    public Object a;
+    public kp7 b;
+    public Object c;
+    public final qua d;
+    public int e;
 
-    public nua(lua luaVar, mua muaVar) {
-        this.a = luaVar;
-        this.b = muaVar;
+    public nua(qua quaVar, dz2 dz2Var) {
+        super(dz2Var);
+        this.d = quaVar;
     }
 
     @Override
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        this.b.b(obj, f / this.c);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

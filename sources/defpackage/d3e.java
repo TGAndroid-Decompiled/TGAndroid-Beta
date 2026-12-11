@@ -1,17 +1,12 @@
 package defpackage;
-public final class d3e implements sy7 {
-    public static final d3e a = new Object();
+public final class d3e {
+    public final r2e a;
+    public final Integer b;
+    public final g3f c;
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public d3e(r0e r0eVar) {
+        this.a = (r2e) r0eVar.b;
+        this.b = (Integer) r0eVar.c;
+        this.c = (g3f) r0eVar.d;
     }
 }

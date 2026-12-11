@@ -1,16 +1,37 @@
 package defpackage;
 
-import java.io.IOException;
-public interface r57 {
-    void O(int i, n57 n57Var, eg6 eg6Var, cz6 cz6Var, int i2);
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class r57 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final VideoTrack c;
 
-    void j(int i, n57 n57Var, cz6 cz6Var);
+    public r57(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = videoTrack;
+    }
 
-    void k(int i, n57 n57Var, cz6 cz6Var);
-
-    void s(int i, n57 n57Var, eg6 eg6Var, cz6 cz6Var);
-
-    void u(int i, n57 n57Var, eg6 eg6Var, cz6 cz6Var);
-
-    void w(int i, n57 n57Var, eg6 eg6Var, cz6 cz6Var, IOException iOException, boolean z);
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$9;
+        Boolean lambda$addPreservedTrack$5;
+        Boolean lambda$addTrack$3;
+        byte b = this.a;
+        VideoTrack videoTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
+                return lambda$removeTrack$9;
+            case 1:
+                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
+                return lambda$addPreservedTrack$5;
+            default:
+                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
+                return lambda$addTrack$3;
+        }
+    }
 }

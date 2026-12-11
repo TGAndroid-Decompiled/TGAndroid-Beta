@@ -1,40 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-public final class eec extends a4a {
-    public final pec f;
+import org.telegram.tgnet.TLRPC;
+public final class eec implements xcb {
+    public final kec a;
 
-    public eec(pec pecVar, Context context, iwb iwbVar) {
-        super(context, 14.0f, iwbVar);
-        this.f = pecVar;
+    public eec(kec kecVar) {
+        this.a = kecVar;
     }
 
     @Override
-    public final void a(String str) {
-        mdb mdbVar = this.f.w;
-        ldb ldbVar = mdbVar.T;
-        int i = mdbVar.c;
-        if (mdbVar.O != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(mdbVar.O, true);
-            mdbVar.O = 0;
-        }
-        if (mdbVar.P != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(mdbVar.P, true);
-            mdbVar.P = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            mdbVar.S = null;
-            mdbVar.G.clear();
-            mdbVar.J.clear();
-            mdbVar.F.clear();
-            mdbVar.e.b(false);
-            mdbVar.f();
-        } else {
-            mdbVar.S = str.toLowerCase();
-        }
-        bm.r(ldbVar);
-        bm.g3(ldbVar, 300L);
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, y97 y97Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

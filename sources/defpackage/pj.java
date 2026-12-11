@@ -1,65 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class pj extends wgc {
-    public final byte e;
-    public Object f;
+import android.content.Context;
+public final class pj extends ox7 {
+    public final int[] z0;
 
-    public pj(Object obj, byte b) {
-        super("@stickers", (fvb) null);
-        this.e = b;
-        this.f = obj;
+    public pj(Context context, ewb ewbVar, int[] iArr) {
+        super(context, ewbVar);
+        this.z0 = iArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 1:
-                aj5 aj5Var = ((yi5) this.f).d;
-                i = ((e) aj5Var).currentAccount;
-                xi7.s1(i).I3("stickers", aj5Var, 1, null);
-                return;
-            case 2:
-                ((h88) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                xi7.s1(StickersActivity.b0(stickersActivity)).I3("stickers", stickersActivity, 3, null);
-                return;
-            case 4:
-                fdb fdbVar = (fdb) this.f;
-                xi7.s1(fdbVar.a).I3(getURL(), fdbVar.B1, 1, null);
-                fdbVar.dismiss();
-                return;
-            default:
-                bm.g(getURL());
-                m41.b0((w51) this.f).k(false).j();
-                return;
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        if (i2 == 0) {
+            return jh6.M0(2131748034, null);
         }
-    }
-
-    public pj(Object obj, String str, byte b) {
-        super(str, (fvb) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    public pj(String str, fvb fvbVar) {
-        super(str, fvbVar);
-        this.e = (byte) 5;
-    }
-
-    public pj(String str, e eVar) {
-        super(str, (fvb) null);
-        this.e = (byte) 0;
-        this.f = eVar;
+        if (i2 < 60) {
+            return jh6.G(i2, "Minutes", new Object[0]);
+        }
+        if (i2 < 1440) {
+            return jh6.G(i2 / 60, "Hours", new Object[0]);
+        }
+        if (i2 < 10080) {
+            return jh6.G(i2 / 1440, "Days", new Object[0]);
+        }
+        if (i2 < 44640) {
+            return jh6.G(i2 / 10080, "Weeks", new Object[0]);
+        }
+        if (i2 < 525600) {
+            return jh6.G(i2 / 44640, "Months", new Object[0]);
+        }
+        return jh6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

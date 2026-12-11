@@ -1,57 +1,31 @@
 package defpackage;
-public final class ck0 implements vy7 {
+public final class ck0 implements Runnable {
     public final byte a;
-    public final kk0 b;
+    public final lk0 b;
 
-    public ck0(kk0 kk0Var, byte b) {
+    public ck0(lk0 lk0Var, byte b) {
         this.a = b;
-        this.b = kk0Var;
+        this.b = lk0Var;
     }
 
     @Override
-    public final void B(Object obj) {
+    public final void run() {
         byte b = this.a;
-        String str = null;
-        kk0 kk0Var = this.b;
+        lk0 lk0Var = this.b;
         switch (b) {
             case 0:
-                pk0 pk0Var = (pk0) obj;
-                if (pk0Var != null) {
-                    kk0Var.W(pk0Var);
-                    vk0 vk0Var = kk0Var.m0;
-                    qp7 qp7Var = vk0Var.p;
-                    if (qp7Var == null) {
-                        qp7Var = new qp7();
-                        vk0Var.p = qp7Var;
-                    }
-                    vk0.f(qp7Var, null);
-                    return;
+                wk0 wk0Var = lk0Var.m0;
+                c2e c2eVar = wk0Var.c;
+                c2e c2eVar2 = c2eVar;
+                if (c2eVar == null) {
+                    ?? obj = new Object();
+                    wk0Var.c = obj;
+                    c2eVar2 = obj;
                 }
+                c2eVar2.b();
                 return;
             default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (kk0Var.R()) {
-                        kk0Var.T();
-                    } else {
-                        vk0 vk0Var2 = kk0Var.m0;
-                        String str2 = vk0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            rk0 rk0Var = vk0Var2.d;
-                            if (rk0Var != null && (str = rk0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = kk0Var.q(2131689578);
-                        }
-                        kk0Var.U(13, str);
-                        kk0Var.O(2);
-                    }
-                    kk0Var.m0.e(false);
-                    return;
-                }
+                lk0Var.m0.u = false;
                 return;
         }
     }

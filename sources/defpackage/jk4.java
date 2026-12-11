@@ -2,13 +2,13 @@ package defpackage;
 
 import android.view.View;
 public interface jk4 {
+    void H(ca7 ca7Var);
+
+    boolean U();
+
     boolean e(ck4 ck4Var);
 
     void j();
 
-    void n(pa7 pa7Var, View view, int i);
-
-    void r(pa7 pa7Var);
-
-    boolean x();
+    void r(ca7 ca7Var, View view, int i);
 }

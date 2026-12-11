@@ -1,75 +1,28 @@
 package defpackage;
 
-import android.content.IntentFilter;
-import android.os.Bundle;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class w07 {
-    public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class w07 extends zf9 {
+    public p17 A;
+    public final b17 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public w07(String str, String str2) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        if (str != null) {
-            bundle.putString("id", str);
-            if (str2 != null) {
-                bundle.putString("name", str2);
-                return;
-            } else {
-                c9d.i("name must not be null");
-                throw null;
-            }
-        }
-        c9d.i("id must not be null");
-        throw null;
-    }
-
-    public final void a(ArrayList arrayList) {
-        if (arrayList != null) {
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    IntentFilter intentFilter = (IntentFilter) obj;
-                    if (intentFilter != null) {
-                        ArrayList arrayList2 = this.c;
-                        if (!arrayList2.contains(intentFilter)) {
-                            arrayList2.add(intentFilter);
-                        }
-                    }
-                }
-                return;
-            }
-            return;
-        }
-        jh6.j("filters must not be null");
-    }
-
-    public final x07 b() {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
-        Bundle bundle = this.a;
-        bundle.putParcelableArrayList("controlFilters", arrayList);
-        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
-        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
-        return new x07(bundle);
-    }
-
-    public w07(x07 x07Var) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        this.a = new Bundle(x07Var.a);
-        this.b = x07Var.c();
-        this.c = x07Var.b();
-        this.d = x07Var.a();
+    public w07(b17 b17Var, View view) {
+        super(view);
+        this.B = b17Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296522);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296524);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296523);
+        d17 d17Var = b17Var.x;
+        this.z = p2f.c(d17Var.E);
+        p2f.i(d17Var.E, progressBar);
     }
 }

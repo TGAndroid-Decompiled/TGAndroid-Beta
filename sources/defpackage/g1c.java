@@ -1,11 +1,14 @@
 package defpackage;
-public final class g1c {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
+
+import android.content.Context;
+import android.content.ContextWrapper;
+public abstract class g1c extends ContextWrapper {
+    public static final Object a = null;
+
+    public static void a(Context context) {
+        if (!(context.getResources() instanceof h1c)) {
+            context.getResources();
+            int i = amc.a;
+        }
+    }
 }

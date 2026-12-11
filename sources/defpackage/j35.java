@@ -1,7 +1,7 @@
 package defpackage;
 public final class j35 extends Exception {
-    public j35(String str, mh9 mh9Var) {
+    public j35(String str, dh9 dh9Var) {
         super(str);
-        cu5.q(mh9Var);
+        bu5.q(dh9Var);
     }
 }

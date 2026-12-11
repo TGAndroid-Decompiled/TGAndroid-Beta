@@ -1,54 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-public final class edb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dq b;
-    public final int c;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
+public final class edb implements TextWatcher {
+    public final NumberTextView a;
+    public final ddb b;
 
-    public edb(dq dqVar, int i, byte b) {
-        this.a = b;
-        this.b = dqVar;
-        this.c = i;
+    public edb(NumberTextView numberTextView, ddb ddbVar) {
+        this.a = numberTextView;
+        this.b = ddbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        dq dqVar = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                ((ArrayList) dqVar.d).set(i, f);
-                return;
-            case 1:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                ((ArrayList) dqVar.e).set(i, f2);
-                return;
-            case 2:
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                ((ArrayList) dqVar.f).set(i, f3);
-                return;
-            case 3:
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                ((ArrayList) dqVar.d).set(i, f4);
-                return;
-            case 4:
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                ((ArrayList) dqVar.e).set(i, f5);
-                return;
-            default:
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                ((ArrayList) dqVar.f).set(i, f6);
-                return;
-        }
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

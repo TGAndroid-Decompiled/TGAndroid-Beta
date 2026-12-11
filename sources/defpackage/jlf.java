@@ -1,12 +1,35 @@
 package defpackage;
-public final class jlf {
-    public final String a;
-    public long b;
-    public int c;
-    public long d;
-    public long e;
+public final class jlf extends isf {
+    private static final jlf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private skf zzg;
 
-    public jlf(String str) {
-        this.a = str;
+    static {
+        ?? isfVar = new isf();
+        zzb = isfVar;
+        isf.e(jlf.class, isfVar);
+    }
+
+    @Override
+    public final Object h(int i, isf isfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hsf(zzb);
+                }
+                return new isf();
+            }
+            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

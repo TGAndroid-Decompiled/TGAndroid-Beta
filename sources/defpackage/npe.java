@@ -1,17 +1,30 @@
 package defpackage;
-public final class npe implements sy7 {
-    public static final npe a = new Object();
+public enum npe implements o1f {
+    UNRECOGNIZED(0),
+    CODE_128(1),
+    CODE_39(2),
+    CODE_93(3),
+    CODABAR(4),
+    DATA_MATRIX(5),
+    EAN_13(6),
+    EAN_8(7),
+    ITF(8),
+    QR_CODE(9),
+    UPC_A(10),
+    UPC_E(11),
+    PDF417(12),
+    AZTEC(13),
+    DATABAR(14),
+    TEZ_CODE(16);
+    
+    public final byte a;
 
-    static {
-        kwb.y(kwb.q(hyd.class, new zwd(1)));
+    npe(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + npe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

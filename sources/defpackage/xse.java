@@ -1,17 +1,20 @@
 package defpackage;
-public final class xse implements sy7 {
-    public static final xse a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+import android.os.Build;
+import android.widget.EdgeEffect;
+public abstract class xse {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return pv3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return pv3.c(edgeEffect, f, f2);
         }
-        throw new ClassCastException();
+        ov3.a(edgeEffect, f, f2);
+        return f;
     }
 }

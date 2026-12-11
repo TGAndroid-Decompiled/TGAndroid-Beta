@@ -1,172 +1,75 @@
 package defpackage;
+public final class ztf implements guf {
+    public final wqf a;
+    public final quf b;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-public abstract class ztf {
-    public static final char[] a;
-
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public ztf(quf qufVar, bsf bsfVar, wqf wqfVar) {
+        this.b = qufVar;
+        this.a = wqfVar;
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            b(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                sb.append(ckf.a(new srf(((String) obj).getBytes(zsf.a))));
-                sb.append('\"');
-            } else if (obj instanceof srf) {
-                sb.append(": \"");
-                sb.append(ckf.a((srf) obj));
-                sb.append('\"');
-            } else if (obj instanceof qsf) {
-                sb.append(" {");
-                c((qsf) obj, sb, i + 2);
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                int i3 = i + 2;
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                a(sb, i3, "key", entry2.getKey());
-                a(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+    @Override
+    public final void a(Object obj) {
+        this.b.getClass();
+        puf pufVar = ((isf) obj).zzc;
+        if (pufVar.d) {
+            pufVar.d = false;
         }
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    @Override
+    public final boolean b(isf isfVar, isf isfVar2) {
+        this.b.getClass();
+        if (!isfVar.zzc.equals(isfVar2.zzc)) {
+            return false;
         }
+        return true;
     }
 
-    public static void c(qsf qsfVar, StringBuilder sb, int i) {
-        int i2;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = qsfVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
+    @Override
+    public final void c(Object obj, Object obj2) {
+        huf.o(this.b, obj, obj2);
+    }
+
+    @Override
+    public final int d(isf isfVar) {
+        this.b.getClass();
+        puf pufVar = isfVar.zzc;
+        int i = pufVar.c;
+        if (i == -1) {
+            pufVar.c = 0;
+            return 0;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                a(sb, i, substring.substring(0, substring.length() - 4), qsf.c(method2, qsfVar, new Object[0]));
-            } else if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), qsf.c(method, qsfVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object c = qsf.c(method4, qsfVar, new Object[0]);
-                    if (method5 == null) {
-                        if (c instanceof Boolean) {
-                            if (!((Boolean) c).booleanValue()) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Integer) {
-                            if (((Integer) c).intValue() == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Float) {
-                            if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Double) {
-                            if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else {
-                            if (c instanceof String) {
-                                equals = c.equals("");
-                            } else if (c instanceof srf) {
-                                equals = c.equals(srf.c);
-                            } else if (c instanceof erf) {
-                                if (c == ((qsf) ((qsf) ((erf) c)).h(6, null))) {
-                                }
-                                a(sb, i, substring, c);
-                            } else {
-                                if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
-                                }
-                                a(sb, i, substring, c);
-                            }
-                            if (equals) {
-                            }
-                            a(sb, i, substring, c);
-                        }
-                    } else {
-                        if (!((Boolean) qsf.c(method5, qsfVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    }
-                }
-            }
-            i2 = 3;
+        return i;
+    }
+
+    @Override
+    public final int e(isf isfVar) {
+        this.b.getClass();
+        isfVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override
+    public final boolean f(Object obj) {
+        ku2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final void g(Object obj, r6d r6dVar) {
+        ku2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final isf zzc() {
+        wqf wqfVar = this.a;
+        if (wqfVar instanceof isf) {
+            return (isf) ((isf) wqfVar).h(4, null);
         }
+        return ((hsf) ((isf) wqfVar).h(5, null)).b();
     }
 }

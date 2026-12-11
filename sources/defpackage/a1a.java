@@ -1,52 +1,76 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.List;
-public final class a1a extends h2 {
-    public static final so4 f;
-    public static final so4 h;
-    public static final so4 n;
-    public List e;
+import org.telegram.tgnet.TLRPC;
+public final class a1a {
+    public long a;
+    public boolean b;
+    public int c;
+    public ca7 d;
+    public int e;
+    public long f;
+    public long g;
+    public long h;
+    public boolean i;
+    public int j;
+    public int k;
 
-    static {
-        cb4 cb4Var = new cb4(a1a.class, "SampleToChunkBox.java");
-        f = cb4Var.e(cb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = cb4Var.e(cb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        cb4Var.e(cb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    public static a1a a(int i, TLRPC.Message message) {
+        ?? obj = new Object();
+        obj.a = ca7.R1(djc.h(i).e(), message);
+        obj.b = false;
+        obj.c = message.id;
+        obj.d = new ca7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        return obj;
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = s4e.a(lze.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new z0a(lze.g(byteBuffer), lze.g(byteBuffer), lze.g(byteBuffer)));
+    public static a1a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
+        TLRPC.Message message;
+        ?? obj = new Object();
+        obj.a = fi3.n(saveddialog.peer);
+        obj.b = saveddialog.pinned;
+        obj.c = saveddialog.top_message;
+        obj.f = saveddialog.unread_count;
+        obj.g = saveddialog.read_inbox_max_id;
+        obj.h = saveddialog.read_outbox_max_id;
+        int i2 = 0;
+        while (true) {
+            if (i2 < arrayList.size()) {
+                message = (TLRPC.Message) arrayList.get(i2);
+                if (obj.c == message.id) {
+                    break;
+                }
+                i2++;
+            } else {
+                message = null;
+                break;
+            }
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (z0a z0aVar : this.e) {
-            byteBuffer.putInt((int) z0aVar.a);
-            byteBuffer.putInt((int) z0aVar.b);
-            byteBuffer.putInt((int) z0aVar.c);
+        TLRPC.Message message2 = message;
+        if (message2 != null) {
+            obj.d = new ca7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
         }
+        return obj;
     }
 
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
+    public final int c() {
+        TLRPC.Message message;
+        ca7 ca7Var = this.d;
+        if (ca7Var != null && (message = ca7Var.k) != null) {
+            if ((message.flags & 32768) != 0) {
+                return message.edit_date;
+            }
+            return message.date;
+        }
+        return this.j;
     }
 
-    public final String toString() {
-        uga b = cb4.b(n, this, this);
-        gk9.a().getClass();
-        gk9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
+    public final boolean d() {
+        TLRPC.Message message;
+        ca7 ca7Var = this.d;
+        if (ca7Var != null && (message = ca7Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
-public final class vke extends dld {
-    public static final vke n = new vke(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class vke implements fy7 {
+    public static final vke a = new Object();
 
-    public vke(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vke.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

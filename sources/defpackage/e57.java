@@ -1,4 +1,7 @@
 package defpackage;
-public interface e57 {
-    void f(po8 po8Var, p27 p27Var);
+
+import android.os.Handler;
+public final class e57 {
+    public Handler a;
+    public f57 b;
 }

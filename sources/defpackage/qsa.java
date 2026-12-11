@@ -1,22 +1,22 @@
 package defpackage;
+public final class qsa {
+    public static final qsa a;
+    public static final qsa b;
+    public static final qsa[] c;
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.ArrayList;
-public final class qsa implements Runnable {
-    public final byte a;
-    public final ArrayList b;
-    public final ol9 c;
-    public final ShortcutInfoCompatSaverImpl d;
-
-    public qsa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, ol9 ol9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = ol9Var;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("RECORDING", 1);
+        b = r1;
+        c = new qsa[]{r0, r1};
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qsa.run():void");
+    public static qsa valueOf(String str) {
+        return (qsa) Enum.valueOf(qsa.class, str);
+    }
+
+    public static qsa[] values() {
+        return (qsa[]) c.clone();
     }
 }

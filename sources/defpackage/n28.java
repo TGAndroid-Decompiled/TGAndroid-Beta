@@ -1,4 +1,4 @@
 package defpackage;
-public interface n28 {
-    void setOffset(float f);
+public abstract class n28 {
+    public static final int a = 0;
 }

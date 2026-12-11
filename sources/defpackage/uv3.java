@@ -1,38 +1,120 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class uv3 extends qf9 {
-    public final tv3[] a = new tv3[4];
-    public final ArrayList b = new ArrayList();
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public class uv3 extends View {
+    public final ysb a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public rm0 f;
 
-    @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        tv3[] tv3VarArr = this.a;
-        tv3 tv3Var = tv3VarArr[i];
-        if (tv3Var != null) {
-            tv3Var.c.removeCallbacks(tv3Var.d);
-            if (tv3Var.e) {
-                tv3Var.e = false;
-                sv3 sv3Var = tv3Var.b;
-                if (sv3Var != null) {
-                    sv3Var.a(tv3Var.a, false);
-                }
-            }
-            tv3Var.f = true;
-        }
-        tv3 tv3Var2 = new tv3(recyclerView, i, new sv3(this, (byte) 0));
-        tv3VarArr[i] = tv3Var2;
-        return tv3Var2;
+    public uv3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(am.M(22.66f));
+        this.a = new ysb(str, 14.0f, am.o());
+        Drawable e = j10.e(context, 2131230875);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    public final float b(int i) {
-        tv3 tv3Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && tv3Var != null && !tv3Var.isFinished()) {
-            return tv3Var.getDistance();
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = gf4.x(photo.sizes, am.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = gf4.x(photo.sizes, am.M(24.0f), false, x, false);
+        this.c.Z(vs5.i(x, photo), "24_24", vs5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
+            return false;
         }
-        return 0.0f;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int M;
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        if (B) {
+            f = 30.33f;
+        } else {
+            f = 11.33f;
+        }
+        int M2 = am.M(19.0f) + ((int) Math.ceil(this.a.c)) + am.M(f);
+        int M3 = am.M(24.0f);
+        int width = (getWidth() - M2) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M3 / 2);
+        int i2 = M2 + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M3 + i);
+        rect.inset(-am.M(4.0f), -am.M(4.0f));
+        rm0 rm0Var = this.f;
+        if (rm0Var != null) {
+            rm0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (B) {
+            float f2 = height;
+            float M4 = (am.M(22.66f) / 2.0f) + f2;
+            RectF rectF = this.e;
+            rectF.set(am.M(0.66f) + width, f2 - (am.M(22.66f) / 2.0f), am.M(23.32f) + width, M4);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + M, height, 1.0f, -1, canvas);
+        Drawable drawable = this.b;
+        drawable.setBounds(i2 - am.M(17.0f), height - am.M(6.0f), i2 - am.M(5.0f), am.M(6.0f) + height);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(rm0 rm0Var) {
+        rm0Var.r(am.M(4.0f));
+        rm0Var.s(am.M(11.0f));
+        this.f = rm0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.b(new fg3(this, str, (byte) 23));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

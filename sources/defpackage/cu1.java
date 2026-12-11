@@ -1,31 +1,45 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-public final class cu1 extends dvb {
-    public final kw1 L;
+import java.util.ArrayList;
+public final class cu1 extends nk8 {
+    public final ArrayList a;
+    public final boolean[] b;
+    public final hw1 c;
 
-    public cu1(kw1 kw1Var, iwb iwbVar, Activity activity) {
-        super(activity, iwbVar);
-        this.L = kw1Var;
-    }
-
-    public final void d() {
-        int i = -(bm.M(16.0f) + getMeasuredHeight());
-        kw1 kw1Var = this.L;
-        int top = kw1Var.a0.getTop() - kw1Var.m1.getMeasuredHeight();
-        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
+    public cu1(hw1 hw1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = hw1Var;
+        this.a = arrayList;
+        this.b = zArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
+    public final void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2) {
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (!this.b[size]) {
+                arrayList.remove(size);
+            }
+        }
+        this.c.Db(i2, arrayList, z, z2);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final ys5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int D(int i, wmc wmcVar) {
+        return i;
     }
 }

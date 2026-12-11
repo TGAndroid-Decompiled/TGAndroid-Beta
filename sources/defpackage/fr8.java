@@ -1,3 +1,5 @@
 package defpackage;
-public interface fr8 {
+
+import android.text.Spannable;
+public abstract class fr8 implements Spannable {
 }

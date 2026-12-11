@@ -22,7 +22,7 @@ public final class tp implements OnBackInvokedCallback {
                 ((aq) obj).r();
                 return;
             case 1:
-                ((dv4) obj).invoke();
+                ((bv4) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -32,29 +32,29 @@ public final class tp implements OnBackInvokedCallback {
                     ((LaunchActivity) activity).onBackPressed();
                     return;
                 } else if (photoViewer.V0()) {
-                    photoViewer.B(true, false);
+                    photoViewer.A(true, false);
                     return;
                 } else {
                     return;
                 }
             case 3:
-                ((gkb) obj).L();
+                ((bkb) obj).L();
                 return;
             case 4:
-                zkb zkbVar = (zkb) obj;
-                LaunchActivity launchActivity = LaunchActivity.H1;
+                ukb ukbVar = (ukb) obj;
+                LaunchActivity launchActivity = LaunchActivity.I1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    zkbVar.p();
+                    ukbVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((psc) obj).run();
+                ((gsc) obj).run();
                 return;
         }
     }

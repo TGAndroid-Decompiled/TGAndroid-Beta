@@ -1,57 +1,65 @@
 package defpackage;
 
-import java.util.Timer;
-import java.util.TimerTask;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-public final class p03 extends TimerTask {
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class p03 implements View.OnClickListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final v03 b;
 
-    public p03(Object obj, Object obj2, byte b) {
+    public p03(v03 v03Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = v03Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        v03 v03Var = this.b;
+        switch (b) {
             case 0:
-                try {
-                    ((Timer) ((d52) this.c).h).cancel();
-                    ((d52) this.c).h = null;
-                } catch (Exception e) {
-                    mf4.g(e, true);
+                xhd xhdVar = v03Var.b2;
+                if (xhdVar != null) {
+                    ArrayList arrayList = new ArrayList(v03Var.a2.keySet());
+                    v82 v82Var = (v82) xhdVar.a;
+                    ArrayList arrayList2 = v82Var.b1;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    int i = v82Var.X0;
+                    if (i >= 0) {
+                        v82Var.K.g(i);
+                    }
                 }
-                Utilities.g.b(new ix2((d52) this.c, (String) this.b, (byte) 3));
+                v03Var.dismiss();
                 return;
             case 1:
-                tx5 tx5Var = (tx5) this.c;
-                try {
-                    tx5Var.f.cancel();
-                    tx5Var.f = null;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
+                xhd xhdVar2 = v03Var.b2;
+                if (xhdVar2 != null) {
+                    ArrayList arrayList3 = new ArrayList(v03Var.a2.keySet());
+                    v82 v82Var2 = (v82) xhdVar2.a;
+                    ArrayList arrayList4 = v82Var2.b1;
+                    arrayList4.clear();
+                    arrayList4.addAll(arrayList3);
+                    int i2 = v82Var2.X0;
+                    if (i2 >= 0) {
+                        v82Var2.K.g(i2);
+                    }
                 }
-                bm.f3(new sx5(this, (String) this.b, (byte) 0));
+                v03Var.dismiss();
                 return;
             case 2:
-                synchronized (((MediaController) this.c).x1) {
-                    bm.f3(new qn6(this, (pa7) this.b, (byte) 8));
-                }
+                HashMap hashMap = v03Var.a2;
+                hashMap.clear();
+                v03Var.Y1.b();
+                v03Var.U1.O(true);
+                v03Var.V1.c(hashMap.size(), true);
+                return;
+            case 3:
+                v03Var.W0(view);
                 return;
             default:
-                i3a i3aVar = (i3a) this.c;
-                try {
-                    i3aVar.n.cancel();
-                    i3aVar.n = null;
-                } catch (Exception e3) {
-                    mf4.g(e3, true);
-                }
-                i3aVar.getClass();
-                bm.f3(new wx9(i3aVar, (String) this.b, (byte) 5));
+                int i3 = v03.i2;
+                v03Var.W0(view);
                 return;
         }
     }

@@ -1,34 +1,12 @@
 package defpackage;
-public final class yw5 {
-    public final int a;
-    public final int b;
+public interface yw5 {
+    Object a(ua3 ua3Var);
 
-    public yw5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    Object b(dz2 dz2Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yw5.class == obj.getClass()) {
-            yw5 yw5Var = (yw5) obj;
-            if (this.a == yw5Var.a && this.b == yw5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
+    Object c(dv4 dv4Var, dz2 dz2Var);
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
+    up4 d();
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return op9.l(sb, this.b, ")");
-    }
+    Object e(rv4 rv4Var, dz2 dz2Var);
 }

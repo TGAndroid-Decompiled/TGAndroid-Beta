@@ -1,15 +1,14 @@
 package defpackage;
-public final class wk7 implements Runnable {
-    public final byte a;
-    public final ml7 b;
 
-    public wk7(ml7 ml7Var, byte b) {
-        this.a = b;
-        this.b = ml7Var;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class wk7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk7.run():void");
+    public wk7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = ca7.R1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

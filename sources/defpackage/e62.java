@@ -1,29 +1,69 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class e62 implements bk {
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class e62 extends pf9 {
     public final byte a;
-    public final l62 b;
-    public final TLRPC.TL_messageMediaVenue c;
+    public final i62 b;
 
-    public e62(l62 l62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+    public e62(i62 i62Var, byte b) {
         this.a = b;
-        this.b = l62Var;
-        this.c = tL_messageMediaVenue;
+        this.b = i62Var;
     }
 
     @Override
-    public final void A(int i, int i2, boolean z) {
+    public final void a(RecyclerView recyclerView, int i) {
+        ie9 ie9Var;
         byte b = this.a;
-        l62 l62Var = this.b;
+        i62 i62Var = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                l62Var.F0.b(this.c, l62Var.G0, z, i, 0L);
-                l62Var.d.W(true);
+                bv bvVar = i62Var.g0;
+                b32 b32Var = i62Var.d;
+                if (i == 0) {
+                    z = false;
+                }
+                i62Var.c0 = z;
+                if (!z && i62Var.a0 != null) {
+                    i62Var.a0 = null;
+                }
+                if (i == 0) {
+                    int q0 = b32Var.q0();
+                    int i2 = b32Var.s;
+                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (ie9Var = (ie9) bvVar.L(0)) != null) {
+                        View view = ie9Var.a;
+                        if (view.getTop() > 0) {
+                            bvVar.A0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                l62Var.F0.b(this.c, l62Var.G0, z, i, 0L);
-                l62Var.d.W(true);
+                if (i == 1 && i62Var.u0 && i62Var.v0) {
+                    b32 b32Var2 = i62Var.d;
+                    b32Var2.j(b32Var2.getCurrentFocus());
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                i62 i62Var = this.b;
+                i62Var.w0();
+                if (i62Var.a0 != null) {
+                    i62Var.b0 += i2;
+                }
+                i62Var.d.q1(i62Var, i2);
+                return;
+            default:
                 return;
         }
     }

@@ -1,48 +1,29 @@
 package defpackage;
-public enum h4c extends g5c {
+public enum h4c extends a5c {
     public h4c() {
-        super("CommentEnd", 48);
+        super("AfterDoctypeName", 53);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        g2c g2cVar = q2cVar.n;
-        char d = ul1Var.d();
-        f4c f4cVar = g5c.k0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    b3c b3cVar = g5c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            q2cVar.m(this);
-                            StringBuilder sb = g2cVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            q2cVar.c = f4cVar;
-                            return;
-                        }
-                        q2cVar.l(this);
-                        q2cVar.i();
-                        q2cVar.c = b3cVar;
-                        return;
-                    }
-                    q2cVar.i();
-                    q2cVar.c = b3cVar;
-                    return;
-                }
-                q2cVar.m(this);
-                g2cVar.e.append('-');
-                return;
-            }
-            q2cVar.m(this);
-            q2cVar.c = g5c.n0;
-            return;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        boolean j = rl1Var.j();
+        v2c v2cVar = a5c.a;
+        if (j) {
+            k2cVar.l(this);
+            k2cVar.j();
+            k2cVar.c = v2cVar;
+        } else if (rl1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            rl1Var.a();
+        } else if (rl1Var.m('>')) {
+            k2cVar.j();
+            k2cVar.a(v2cVar);
+        } else if (rl1Var.l("PUBLIC")) {
+            k2cVar.c = a5c.s0;
+        } else if (rl1Var.l("SYSTEM")) {
+            k2cVar.c = a5c.y0;
+        } else {
+            k2cVar.m(this);
+            k2cVar.a(a5c.D0);
         }
-        q2cVar.m(this);
-        StringBuilder sb2 = g2cVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        q2cVar.c = f4cVar;
     }
 }

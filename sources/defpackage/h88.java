@@ -1,17 +1,22 @@
 package defpackage;
-public final class h88 extends d6 {
-    public final w88 a;
 
-    public h88(w88 w88Var) {
-        this.a = w88Var;
+import java.util.TimerTask;
+public final class h88 extends TimerTask {
+    public final i88 a;
+
+    public h88(i88 i88Var) {
+        this.a = i88Var;
     }
 
     @Override
-    public final void b(int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h88.b(int):void");
-    }
-
-    public final boolean c(defpackage.o28 r34, defpackage.kt4 r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h88.c(o28, kt4):boolean");
+    public final void run() {
+        i88 i88Var = this.a;
+        if (i88Var.w == null) {
+            return;
+        }
+        double currentTimeMillis = System.currentTimeMillis();
+        i88Var.E = (int) (i88Var.E - (currentTimeMillis - i88Var.G));
+        i88Var.G = currentTimeMillis;
+        am.f3(new w48(this, (byte) 7));
     }
 }

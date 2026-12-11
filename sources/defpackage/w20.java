@@ -1,30 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class w20 extends la9 {
-    public final q30 E;
-    public float r;
-    public float s;
-    public boolean w;
-    public final p1 x;
-    public final float y;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.PhotoViewer;
+public final class w20 extends ue1 {
+    public final byte b;
+    public final nu7 c;
 
-    public w20(q30 q30Var, Activity activity, float f) {
-        super(activity);
-        this.E = q30Var;
-        this.y = f;
-        this.x = new p1(this, (byte) 4);
+    public w20(nu7 nu7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+        super(contextThemeWrapper);
+        this.b = b;
+        this.c = nu7Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w20.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void c(boolean z) {
+        boolean z2;
+        int i;
+        byte b = this.b;
+        nu7 nu7Var = this.c;
+        switch (b) {
+            case 0:
+                p30 p30Var = (p30) nu7Var;
+                p30Var.updateColors();
+                cj2 cj2Var = p30Var.D1;
+                if (cj2Var != null) {
+                    cj2Var.a(fp.w());
+                    return;
+                }
+                return;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) nu7Var;
+                c8 c8Var = photoViewer.G0;
+                if (c8Var != null) {
+                    c8Var.g(z);
+                    c8 c8Var2 = photoViewer.G0;
+                    if (z) {
+                        i = 259241196;
+                    } else {
+                        i = 268435455;
+                    }
+                    c8Var2.setSelectorColor(i);
+                }
+                tnc tncVar = photoViewer.G2;
+                if (tncVar != null) {
+                    if (!fp.w() && !photoViewer.r) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    tncVar.s0(z2);
+                }
+                cj2 cj2Var2 = photoViewer.x0;
+                if (cj2Var2 != null) {
+                    cj2Var2.a(fp.w());
+                    return;
+                }
+                return;
+        }
     }
 }

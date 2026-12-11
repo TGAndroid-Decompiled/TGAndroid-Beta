@@ -1,62 +1,59 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class wo4 implements Runnable {
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class wo4 extends FrameLayout {
     public final byte a;
-    public final gp4 b;
+    public final ep4 b;
 
-    public wo4(gp4 gp4Var, byte b) {
+    public wo4(ep4 ep4Var, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.b = gp4Var;
+        this.b = ep4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        gp4 gp4Var = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                ImageView imageView = gp4Var.n;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    gp4Var.n.setImageDrawable(null);
+                super.dispatchDraw(canvas);
+                ep4 ep4Var = this.b;
+                t6a t6aVar = ep4Var.J;
+                if (t6aVar != null && t6aVar.a()) {
+                    ep4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    ep4Var.J.draw(canvas);
                     return;
                 }
-                return;
-            case 1:
-                ImageView imageView2 = gp4Var.n;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    gp4Var.n.setImageDrawable(null);
-                    return;
-                }
-                return;
-            case 2:
-                if (gp4Var.b() && gp4Var.c()) {
-                    float f = gp4Var.S[0];
-                    if (f >= gp4Var.A * 0.5f) {
-                        z = true;
-                    }
-                    if (gp4Var.b.J(z, f, gp4Var.J) && !gp4Var.x) {
-                        gp4Var.x = true;
-                        gp4Var.q(true);
-                        if (!gp4Var.z) {
-                            gp4Var.z = true;
-                            bm.g3(gp4Var.V, 1500L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                bm.f3(new wo4(gp4Var, (byte) 0));
                 return;
             default:
-                gp4Var.getClass();
-                bm.f3(new wo4(gp4Var, (byte) 1));
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wo4.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                ep4 ep4Var = this.b;
+                zmc zmcVar = ep4Var.I;
+                if (zmcVar.j) {
+                    zmcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    zmcVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                ep4Var.b.E0(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
                 return;
         }
     }

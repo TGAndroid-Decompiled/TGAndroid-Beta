@@ -1,19 +1,58 @@
 package defpackage;
-public final class yv9 {
-    public long a = Long.MIN_VALUE;
-    public long b = Long.MIN_VALUE;
-    public long c = Long.MIN_VALUE;
-    public long d;
 
-    public yv9(long j) {
-        this.d = j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class yv9 extends FrameLayout {
+    public final Paint a;
+    public final by8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
+
+    public yv9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        by8 by8Var = new by8(this, (byte) 1);
+        this.b = by8Var;
+        this.c = new RectF();
+        this.d = (am.M(3.0f) * 0.5f) + am.M(5.0f);
+        a(paint, 0.2f);
+        a(by8Var, 1.0f);
+        setWillNotDraw(false);
     }
 
-    public final long a() {
-        long j = this.c;
-        if (j == Long.MIN_VALUE) {
-            return 0L;
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(am.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, getWidth() - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
         }
-        return Math.max(1L, this.d) + j;
+        this.e = max;
+        invalidate();
     }
 }

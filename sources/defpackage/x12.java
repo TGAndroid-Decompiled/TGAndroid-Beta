@@ -2,85 +2,62 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-public final class x12 extends View {
-    public final byte a;
-    public final f32 b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class x12 extends FrameLayout {
+    private final Path a;
+    public final wo3 b;
+    public int c;
+    public final b32 d;
 
-    public x12(f32 f32Var, Context context, byte b) {
+    public x12(b32 b32Var, Context context) {
         super(context);
-        this.a = b;
-        this.b = f32Var;
+        this.d = b32Var;
+        this.a = new Path();
+        this.b = new wo3((byte) 8);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.draw(canvas);
-                f32 f32Var = this.b;
-                e45 e45Var = f32Var.c1;
-                if (e45Var != null) {
-                    canvas.save();
-                    canvas.translate(-getLeft(), -getTop());
-                    f32Var.b4.a(canvas, f32Var.f3);
-                    canvas.translate(getLeft(), getTop());
-                    e45Var.draw(canvas);
-                    f32Var.d1.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.draw(canvas);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        b32 b32Var = this.d;
+        rm0 rm0Var = b32Var.K1;
+        if (rm0Var != null) {
+            rm0Var.setBounds(0, (int) b32Var.Z2, getMeasuredWidth(), getMeasuredHeight());
+            rm0Var.draw(canvas);
         }
+        float M = am.M(20.0f);
+        int M2 = am.M(7.0f);
+        int M3 = am.M(7.0f);
+        RectF rectF = am.P;
+        float f = M2;
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, 255, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), am.M(6.0f) + M2);
+        wo3 wo3Var = this.b;
+        wo3Var.r(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - am.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        wo3Var.r(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.hasOverlappingRendering();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                f32 f32Var = this.b;
-                String format = String.format("%d", Integer.valueOf(Math.max(1, f32Var.H1.getSelectedItemsCount())));
-                TextPaint textPaint = f32Var.S1;
-                int ceil = (int) Math.ceil(textPaint.measureText(format));
-                int max = Math.max(bm.M(16.0f) + ceil, bm.M(24.0f));
-                int measuredWidth = getMeasuredWidth() / 2;
-                int i = nwb.C5;
-                iwb iwbVar = f32Var.a;
-                int w0 = nwb.w0(i, iwbVar);
-                textPaint.setColor(vo2.o(w0, (int) (((f32Var.e2 * 0.42d) + 0.58d) * Color.alpha(w0))));
-                Paint paint = f32Var.U1;
-                paint.setColor(nwb.w0(nwb.h5, iwbVar));
-                RectF rectF = f32Var.T1;
-                int i2 = max / 2;
-                int i3 = measuredWidth - i2;
-                int i4 = i2 + measuredWidth;
-                rectF.set(i3, 0.0f, i4, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), paint);
-                paint.setColor(nwb.w0(nwb.W9, iwbVar));
-                rectF.set(bm.M(2.0f) + i3, bm.M(2.0f), i4 - bm.M(2.0f), getMeasuredHeight() - bm.M(2.0f));
-                canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (ceil / 2), bm.M(16.2f), textPaint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        ImageView imageView = this.d.C0;
+        int top = i5 - imageView.getTop();
+        super.onLayout(z, i, i2, i3, i4);
+        this.c = getHeight();
+        if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
+            imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
+            imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(r63.h).start();
         }
     }
 }

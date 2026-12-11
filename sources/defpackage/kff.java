@@ -1,23 +1,57 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
 public abstract class kff {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = zyd.b;
+    public static String a(uqd uqdVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(uqdVar.size());
+        for (int i = 0; i < uqdVar.size(); i++) {
+            int j = uqdVar.j(i);
+            if (j != 34) {
+                if (j != 39) {
+                    if (j != 92) {
+                        switch (j) {
+                            case 7:
+                                str = "\\a";
+                                break;
+                            case 8:
+                                str = "\\b";
+                                break;
+                            case 9:
+                                str = "\\t";
+                                break;
+                            case 10:
+                                str = "\\n";
+                                break;
+                            case 11:
+                                str = "\\v";
+                                break;
+                            case 12:
+                                str = "\\f";
+                                break;
+                            case 13:
+                                str = "\\r";
+                                break;
+                            default:
+                                if (j < 32 || j > 126) {
+                                    sb.append('\\');
+                                    sb.append((char) (((j >>> 6) & 3) + 48));
+                                    sb.append((char) (((j >>> 3) & 7) + 48));
+                                    j = (j & 7) + 48;
+                                }
+                                sb.append((char) j);
+                                continue;
+                                break;
+                        }
+                    } else {
+                        str = "\\\\";
+                    }
+                } else {
+                    str = "\\'";
+                }
+            } else {
+                str = "\\\"";
             }
-        } else if (collection instanceof sxd) {
-            obj = ((sxd) collection).s;
-        } else {
-            return false;
+            sb.append(str);
         }
-        return comparator.equals(obj);
+        return sb.toString();
     }
 }

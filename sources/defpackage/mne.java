@@ -1,99 +1,44 @@
 package defpackage;
-public final class mne implements woe {
-    public final o5e a;
-    public final wjd b;
+public final class mne extends doe {
+    public final int d;
+    public final int e;
 
-    public mne(wjd wjdVar, o5e o5eVar) {
-        fqd fqdVar = xbe.a;
-        this.b = wjdVar;
-        this.a = o5eVar;
+    public mne(byte[] bArr, int i, int i2) {
+        super(bArr);
+        doe.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void a(Object obj, byte[] bArr, int i, int i2, mr6 mr6Var) {
-        yfe yfeVar = (yfe) obj;
-        if (yfeVar.zzc == dse.f) {
-            yfeVar.zzc = dse.b();
-        }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void b(Object obj, ehd ehdVar) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final boolean c(yfe yfeVar, yfe yfeVar2) {
-        if (!yfeVar.zzc.equals(yfeVar2.zzc)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int d(yfe yfeVar) {
-        return yfeVar.zzc.hashCode();
-    }
-
-    @Override
-    public final boolean e(Object obj) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final int f(yfe yfeVar) {
-        dse dseVar = yfeVar.zzc;
-        int i = dseVar.d;
-        if (i == -1) {
-            int i2 = 0;
-            for (int i3 = 0; i3 < dseVar.a; i3++) {
-                int b = y9e.b(dseVar.b[i3] >>> 3) + y9e.b(16);
-                int b2 = y9e.b(24);
-                int j = ((v8e) dseVar.c[i3]).j();
-                i2 += (y9e.b(8) << 1) + b + kwb.g(j, j, b2);
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(gp9.k(i, "Index < 0: "));
             }
-            dseVar.d = i2;
-            return i2;
+            throw new ArrayIndexOutOfBoundsException(j10.h(i, i2, "Index > length: ", ", "));
         }
-        return i;
+        return this.b[this.d + i];
     }
 
     @Override
-    public final yfe zze() {
-        o5e o5eVar = this.a;
-        if (o5eVar instanceof yfe) {
-            return (yfe) ((yfe) o5eVar).d(4);
-        }
-        aee aeeVar = (aee) ((yfe) o5eVar).d(5);
-        boolean m = aeeVar.b.m();
-        yfe yfeVar = aeeVar.b;
-        if (!m) {
-            return yfeVar;
-        }
-        yfeVar.getClass();
-        eoe.c.a(yfeVar.getClass()).zzf(yfeVar);
-        yfeVar.j();
-        return aeeVar.b;
+    public final byte i(int i) {
+        return this.b[this.d + i];
     }
 
     @Override
-    public final void zzf(Object obj) {
-        this.b.getClass();
-        dse dseVar = ((yfe) obj).zzc;
-        if (dseVar.e) {
-            dseVar.e = false;
-        }
-        fqd fqdVar = xbe.a;
-        obj.getClass();
-        throw new ClassCastException();
+    public final int j() {
+        return this.d;
     }
 
     @Override
-    public final void zzg(Object obj, Object obj2) {
-        kpe.o(obj, obj2);
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

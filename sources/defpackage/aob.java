@@ -1,41 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class aob implements znb, Serializable {
-    public final transient Object a = new Object();
-    public final znb b;
-    public volatile transient boolean c;
-    public transient Object d;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
+public final class aob implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final byte a = 0;
+    public Object b;
+    public Object c;
 
-    public aob(znb znbVar) {
-        this.b = znbVar;
+    public aob(u77 u77Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = u77Var;
+        this.b = onMenuItemClickListener;
     }
 
     @Override
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    xpb.f(e);
                 }
-            }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((u77) this.c).f(menuItem));
         }
-        return this.d;
     }
 
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public aob() {
     }
 }

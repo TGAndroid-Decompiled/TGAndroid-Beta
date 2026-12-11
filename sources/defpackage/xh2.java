@@ -1,58 +1,67 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class xh2 implements ip6, o3a {
-    public final zh2 a;
+public final class xh2 implements Runnable {
+    public final byte a;
+    public final yh2 b;
+    public final String c;
 
-    public xh2(zh2 zh2Var) {
-        this.a = zh2Var;
+    public xh2(yh2 yh2Var, String str, byte b) {
+        this.a = b;
+        this.b = yh2Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean D1(int i) {
-        return true;
-    }
-
-    @Override
-    public final wn6 E0() {
-        return null;
-    }
-
-    @Override
-    public final wn6 Z0() {
-        return null;
-    }
-
-    @Override
-    public final boolean c(jp6 jp6Var, boolean z) {
-        int intValue = ((Integer) jp6Var.getTag()).intValue();
-        zh2 zh2Var = this.a;
-        TLObject E = zh2Var.E(intValue);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            return zh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, jp6Var);
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        lp1 lp1Var;
+        boolean z;
+        long j;
+        switch (this.a) {
+            case 0:
+                yh2 yh2Var = this.b;
+                yh2Var.getClass();
+                am.f3(new xh2(yh2Var, this.c, (byte) 1));
+                return;
+            default:
+                yh2 yh2Var2 = this.b;
+                yh2Var2.n = null;
+                zh2 zh2Var = yh2Var2.E;
+                TLRPC.Chat chat = zh2Var.n;
+                int i = zh2Var.e1;
+                if (!ve2.T(chat) && zh2Var.r != null) {
+                    arrayList = new ArrayList(zh2Var.r.participants.participants);
+                } else {
+                    arrayList = null;
+                }
+                if (i == 1) {
+                    arrayList2 = new ArrayList(zh2Var.getContactsController().f0);
+                } else {
+                    arrayList2 = null;
+                }
+                String str = this.c;
+                if (arrayList == null && arrayList2 == null) {
+                    yh2Var2.s = false;
+                    lp1Var = null;
+                } else {
+                    lp1Var = new lp1(yh2Var2, str, arrayList, arrayList2, (byte) 11);
+                }
+                g3a g3aVar = yh2Var2.h;
+                if (i != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (ve2.T(zh2Var.n)) {
+                    j = zh2Var.N;
+                } else {
+                    j = 0;
+                }
+                g3aVar.h(str, z, false, true, false, false, j, false, zh2Var.O, 1, 0L, lp1Var);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void p(int i) {
-        zh2 zh2Var = this.a;
-        ai2 ai2Var = zh2Var.E;
-        if (!zh2Var.h.e()) {
-            int i2 = zh2Var.r;
-            zh2Var.f();
-            if (zh2Var.r > i2) {
-                ai2Var.C0(i2);
-            }
-            if (!zh2Var.s && zh2Var.r == 0 && i != 0) {
-                ai2Var.b.e(false, true);
-            }
-        }
-    }
-
-    @Override
-    public final void Y1(ArrayList arrayList) {
     }
 }

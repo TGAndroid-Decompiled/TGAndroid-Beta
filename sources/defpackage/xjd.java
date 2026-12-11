@@ -1,32 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class xjd extends c4 {
-    public static final Parcelable.Creator<xjd> CREATOR = new rid((byte) 14);
-    public final boolean a;
+import java.util.ListIterator;
+public final class xjd extends bic implements ListIterator {
+    public final int b;
+    public int c;
+    public final qkd d;
 
-    public xjd(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xjd) || this.a != ((xjd) obj).a) {
-            return false;
+    public xjd(qkd qkdVar, int i) {
+        super((byte) 5);
+        int size = qkdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = qkdVar;
+            return;
         }
-        return true;
+        fu3.g(cif.c(i, size, "index"));
+        throw null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        r7f.s(parcel, r);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

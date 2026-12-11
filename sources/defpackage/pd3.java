@@ -1,29 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
 import java.util.concurrent.Executor;
-public final class pd3 implements ts2 {
-    public final byte a;
-    public final r89 b;
+public final class pd3 implements dl5, el5 {
+    public final z76 a;
+    public final Context b;
+    public final v49 c;
+    public final Set d;
+    public final Executor e;
 
-    public pd3(r89 r89Var, byte b) {
-        this.a = b;
-        this.b = r89Var;
+    public pd3(Context context, String str, Set set, v49 v49Var, Executor executor) {
+        this.a = new z76(new vs2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = v49Var;
+        this.b = context;
     }
 
-    @Override
-    public final Object e0(ao2 ao2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        r89 r89Var = this.b;
-        switch (b) {
-            case 0:
-                return new rd3((Context) ao2Var.a(Context.class), ((sl4) ao2Var.a(sl4.class)).d(), ao2Var.H(dl5.class), ao2Var.c(wf3.class), (Executor) ao2Var.f(r89Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(r89Var, ao2Var);
-                return lambda$getComponents$0;
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        gl5 gl5Var = (gl5) this.a.get();
+        if (gl5Var.g(currentTimeMillis)) {
+            gl5Var.e();
+            return 3;
         }
+        return 1;
+    }
+
+    public final Task b() {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ui0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            return Tasks.forResult("");
+        }
+        return Tasks.call(this.e, new od3(this, (byte) 0));
+    }
+
+    public final void c() {
+        boolean z;
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ui0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            Tasks.forResult(null);
+            return;
+        }
+        Tasks.call(this.e, new od3(this, (byte) 1));
     }
 }

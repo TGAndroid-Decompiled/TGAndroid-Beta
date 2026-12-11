@@ -192,7 +192,7 @@ public final class ht implements Collection {
         switch (this.a) {
             case 0:
                 objArr.getClass();
-                return ub3.c(this, objArr);
+                return sb3.c(this, objArr);
             default:
                 ot otVar = (ot) this.b;
                 int i = otVar.c;

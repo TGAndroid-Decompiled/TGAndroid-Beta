@@ -1,74 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class og7 implements RequestDelegate {
-    public final byte a = 2;
-    public final int b;
-    public final boolean c;
-    public final zu7 d;
-    public final Object e;
-    public final Object f;
+public final class og7 implements Runnable {
+    public final byte a;
+    public final li7 b;
+    public final TLRPC.Dialog c;
 
-    public og7(xi7 xi7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
-        this.d = xi7Var;
-        this.b = i;
-        this.e = chat;
-        this.f = user;
-        this.c = z;
+    public og7(li7 li7Var, TLRPC.Dialog dialog, byte b) {
+        this.a = b;
+        this.b = li7Var;
+        this.c = dialog;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        zu7 zu7Var = this.d;
+        TLRPC.Dialog dialog = this.c;
+        li7 li7Var = this.b;
         switch (b) {
             case 0:
-                xi7 xi7Var = (xi7) zu7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                xi7Var.getClass();
-                if (tL_error == null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Integer.valueOf(this.b));
-                    ml7 messagesStorage = xi7Var.getMessagesStorage();
-                    if (chat != null) {
-                        j = -chat.id;
-                    } else {
-                        j = user.id;
+                if (o21.a) {
+                    lf4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (li7Var.getMediaDataController().T(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) li7Var.T.f(dialog.id);
+                    if (dialog2 == null) {
+                        if (o21.a) {
+                            lf4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        zk7 messagesStorage = li7Var.getMessagesStorage();
+                        messagesStorage.a.b(new jv6(messagesStorage, dialog.id, new og7(li7Var, dialog, (byte) 2), (byte) 19));
+                        return;
                     }
-                    messagesStorage.f2(j, arrayList, !this.c, -1, 0, false, null);
-                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    if (o21.a) {
+                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                        sb.append(dialog.id);
+                        sb.append(" current dialog top message ");
+                        j10.q(dialog2.top_message, sb);
+                    }
+                    if (dialog2.top_message == 0) {
+                        li7Var.V(3, dialog.id, false);
+                        return;
+                    }
                     return;
                 }
                 return;
             case 1:
-                bm.f3(new v75((zs7) zu7Var, tLObject, (vs7) obj2, this.b, (String) obj, this.c));
+                li7Var.W0.e(dialog.id);
                 return;
             default:
-                bm.f3(new v75((eh8) zu7Var, (String) obj2, this.b, tLObject, this.c, (TLRPC.User) obj));
+                li7Var.V(3, dialog.id, false);
                 return;
         }
-    }
-
-    public og7(zs7 zs7Var, vs7 vs7Var, int i, String str, boolean z) {
-        this.d = zs7Var;
-        this.e = vs7Var;
-        this.b = i;
-        this.f = str;
-        this.c = z;
-    }
-
-    public og7(eh8 eh8Var, String str, int i, boolean z, TLRPC.User user) {
-        this.d = eh8Var;
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.f = user;
     }
 }

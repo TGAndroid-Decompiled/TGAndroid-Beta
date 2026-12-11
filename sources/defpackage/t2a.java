@@ -1,22 +1,29 @@
 package defpackage;
+
+import j$.util.Objects;
 public final class t2a {
-    public static final t2a a;
     public static final t2a b;
-    public static final t2a[] c;
+    public final nu5 a;
 
     static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new t2a[]{r0, r1};
+        fu8 fu8Var = new fu8((byte) 11);
+        fu8Var.b = nu5.p(2, 1, 5);
+        b = new t2a(fu8Var);
     }
 
-    public static t2a valueOf(String str) {
-        return (t2a) Enum.valueOf(t2a.class, str);
+    public t2a(fu8 fu8Var) {
+        this.a = (nu5) fu8Var.b;
     }
 
-    public static t2a[] values() {
-        return (t2a[]) c.clone();
+    public final boolean equals(Object obj) {
+        if ((obj instanceof t2a) && this.a.equals(((t2a) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

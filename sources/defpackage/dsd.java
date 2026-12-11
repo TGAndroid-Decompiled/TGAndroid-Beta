@@ -1,37 +1,19 @@
 package defpackage;
+public final class dsd extends vkd {
+    public final transient Object[] e;
 
-import java.util.Iterator;
-public final class dsd extends uod {
-    public final transient jsd h;
-    public final transient gsd n;
-
-    public dsd(jsd jsdVar, gsd gsdVar) {
-        super((byte) 0);
-        this.h = jsdVar;
-        this.n = gsdVar;
+    public dsd(Object[] objArr) {
+        super((byte) 1);
+        this.e = objArr;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dsd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        this.h.getClass();
         return 1;
     }
 }

@@ -1,22 +1,31 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pu5 extends c4 {
-    public static final Parcelable.Creator<pu5> CREATOR = new p41((byte) 22);
-    public final Bundle a;
-
-    public pu5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class pu5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public ca9 c;
+    public LinearLayout d;
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = r7f.r(parcel, 20293);
-        r7f.b(parcel, 1, this.a);
-        r7f.s(parcel, r);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(80.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        hxb.q(textView);
+        textView.setTextColor(i);
     }
 }

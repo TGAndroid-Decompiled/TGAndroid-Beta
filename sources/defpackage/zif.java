@@ -1,24 +1,36 @@
 package defpackage;
-public final class zif implements q18 {
-    public final byte a;
-    public final ib4[] b;
 
-    public zif(ib4[] ib4VarArr, byte b) {
-        this.a = b;
-        this.b = ib4VarArr;
+import sun.misc.Unsafe;
+public abstract class zif {
+    public static lcf a;
+
+    public static synchronized ohf a(vgf vgfVar) {
+        ohf ohfVar;
+        synchronized (zif.class) {
+            lcf lcfVar = a;
+            if (lcfVar == null) {
+                lcfVar = new lcf((byte) 2);
+                a = lcfVar;
+            }
+            ohfVar = (ohf) lcfVar.c(vgfVar);
+        }
+        return ohfVar;
     }
 
-    @Override
-    public final ib4[] a() {
-        byte b = this.a;
-        ib4[] ib4VarArr = this.b;
-        switch (b) {
-            case 0:
-                ib4[] ib4VarArr2 = r18.a;
-                return ib4VarArr;
-            default:
-                ib4[] ib4VarArr3 = r18.a;
-                return ib4VarArr;
+    public static boolean b(Unsafe unsafe, ipf ipfVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(ipfVar, j, obj, obj2)) {
+            if (unsafe.getObject(ipfVar, j) != obj && unsafe.getObject(ipfVar, j) != obj) {
+                return false;
+            }
         }
+        return true;
+    }
+
+    public static synchronized ohf c() {
+        ohf a2;
+        synchronized (zif.class) {
+            a2 = a(new Object());
+        }
+        return a2;
     }
 }

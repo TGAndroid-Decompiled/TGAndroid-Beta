@@ -13,7 +13,7 @@ public final class vf5 implements RendererCommon.RendererEvents {
     public final void onFirstFrameRendered() {
         ArrayList arrayList = this.a.m0;
         for (int i = 0; i < arrayList.size(); i++) {
-            bm.r((Runnable) arrayList.get(i));
+            am.r((Runnable) arrayList.get(i));
             ((Runnable) arrayList.get(i)).run();
         }
         arrayList.clear();

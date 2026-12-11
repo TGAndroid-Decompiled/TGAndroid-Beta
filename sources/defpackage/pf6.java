@@ -1,50 +1,50 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pf6 implements RequestDelegate {
+public final class pf6 implements Runnable {
     public final byte a;
-    public final sf6 b;
+    public final rf6 b;
 
-    public pf6(sf6 sf6Var, byte b) {
+    public pf6(rf6 rf6Var, byte b) {
         this.a = b;
-        this.b = sf6Var;
+        this.b = rf6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        sf6 sf6Var = this.b;
+        rf6 rf6Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    xi7.s1(sf6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                rf6Var.u();
+                ru7.f(rf6Var.e).k(178, Long.valueOf(rf6Var.s.id));
+                rf6Var.E(true);
                 return;
             case 1:
-                bm.f3(new ry5(this.b, tLObject, tL_error, false, (byte) 14));
+                rf6Var.A();
                 return;
             case 2:
-                int i = sf6Var.e;
-                if (tLObject instanceof TLRPC.Updates) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    xi7.s1(i).k4(updates.users, false);
-                    xi7.s1(i).d4(updates.chats, false);
-                    xi7.s1(i).Z3(updates, false);
-                    return;
-                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                    bm.f3(new qf6(sf6Var, (byte) 7));
-                    return;
-                } else {
+                rf6Var.B();
+                return;
+            case 3:
+                ru7.f(rf6Var.e).k(178, Long.valueOf(rf6Var.j()));
+                return;
+            case 4:
+            case 7:
+                rf6Var.G();
+                return;
+            case 5:
+                rf6Var.B();
+                return;
+            case 6:
+                if (!rf6Var.w) {
+                    rf6Var.x();
                     return;
                 }
+                return;
+            case 8:
+                rf6Var.A();
+                return;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    xi7.s1(sf6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                rf6Var.f();
                 return;
         }
     }

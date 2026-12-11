@@ -1,13 +1,69 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public abstract class f69 {
-    public static final LinkedHashMap a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public final class f69 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    static {
-        m58[] m58VarArr = {new m58(a74.UNKNOWN_ERR, new i1((byte) 26)), new m58(a74.ABORT_ERR, new i1((byte) 0)), new m58(a74.ATTESTATION_NOT_PRIVATE_ERR, new i1((byte) 16)), new m58(a74.CONSTRAINT_ERR, new i1((byte) 1)), new m58(a74.DATA_ERR, new i1((byte) 3)), new m58(a74.INVALID_STATE_ERR, new i1((byte) 10)), new m58(a74.ENCODING_ERR, new i1((byte) 4)), new m58(a74.NETWORK_ERR, new i1((byte) 12)), new m58(a74.NOT_ALLOWED_ERR, new i1((byte) 14)), new m58(a74.NOT_SUPPORTED_ERR, new i1((byte) 17)), new m58(a74.SECURITY_ERR, new i1((byte) 22)), new m58(a74.TIMEOUT_ERR, new i1((byte) 24))};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(sq6.b(12));
-        sq6.d(linkedHashMap, m58VarArr);
-        a = linkedHashMap;
+    public f69() {
+        a();
+    }
+
+    public final void a() {
+        int M = am.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, am.O(4.98f));
+        this.a.lineTo(am.O(4.95f), am.O(9.0f));
+        this.a.lineTo(M - am.O(4.95f), am.O(9.0f));
+        this.a.lineTo(f, am.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(am.O(1.0f));
+        this.c = am.p;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.c != am.p) {
+            a();
+        }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(am.O(7.56f), am.O(8.0f), am.M(18.0f) - am.O(7.56f), am.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return am.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return am.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

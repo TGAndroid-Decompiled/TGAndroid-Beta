@@ -1,31 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class gy8 implements RequestDelegate {
-    public final byte a;
-    public final iy8 b;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class gy8 extends ProfileStoriesView {
+    public final Context u0;
+    public final ProfileActivity v0;
 
-    public gy8(iy8 iy8Var, byte b) {
-        this.a = b;
-        this.b = iy8Var;
+    public gy8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, u76 u76Var, dy8 dy8Var, ewb ewbVar, Context context2) {
+        super(context, i, j, z, u76Var, dy8Var, ewbVar);
+        this.v0 = profileActivity;
+        this.u0 = context2;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        iy8 iy8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                iy8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new gy8(iy8Var, (byte) 1));
+    public final void e(w64 w64Var) {
+        TL_stories.PeerStories peerStories;
+        TL_stories.PeerStories peerStories2;
+        ProfileActivity profileActivity = this.v0;
+        long a = profileActivity.a();
+        meb O1 = profileActivity.getMessagesController().O1();
+        boolean J = O1.J(a);
+        Context context = this.u0;
+        if (!J && !O1.L(a) && !O1.P(a)) {
+            TLRPC.UserFull userFull = profileActivity.w2;
+            if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, w64Var);
                 return;
-            default:
-                iy8Var.c.getMessagesController().a3(true);
+            }
+            TLRPC.ChatFull chatFull = profileActivity.v2;
+            if (chatFull != null && (peerStories = chatFull.stories) != null && !peerStories.stories.isEmpty()) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, w64Var);
                 return;
+            } else {
+                profileActivity.a2();
+                return;
+            }
         }
+        profileActivity.getOrCreateStoryViewer().H(context, a, w64Var);
     }
 }

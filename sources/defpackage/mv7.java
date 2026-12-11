@@ -1,34 +1,99 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public abstract class mv7 {
-    public static Notification.BubbleMetadata a(ov7 ov7Var) {
-        PendingIntent pendingIntent;
-        boolean z;
-        if (ov7Var == null || (pendingIntent = ov7Var.a) == null) {
-            return null;
+import android.content.res.ColorStateList;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
+import java.util.ArrayList;
+import java.util.Locale;
+public final class mv7 extends nv7 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final me8 g;
+    public String h;
+    public Boolean i;
+
+    public mv7() {
+        ?? obj = new Object();
+        obj.a = "";
+        obj.b = null;
+        obj.c = null;
+        obj.d = null;
+        obj.e = false;
+        obj.f = false;
+        this.g = obj;
+    }
+
+    @Override
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        me8 me8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", me8Var.a);
+        bundle.putBundle("android.messagingStyleUser", me8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = ov7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(yye.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
-        boolean z2 = true;
-        if ((ov7Var.d & 1) != 0) {
-            z = true;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", lv7.a(arrayList));
+        }
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", lv7.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
+        }
+    }
+
+    @Override
+    public final void b(defpackage.z41 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mv7.b(z41):void");
+    }
+
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    }
+
+    public final SpannableStringBuilder d(lv7 lv7Var) {
+        cj0 cj0Var;
+        String str = cj0.b;
+        if (TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1) {
+            cj0Var = cj0.e;
         } else {
-            z = false;
+            cj0Var = cj0.d;
         }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((ov7Var.d & 2) == 0) {
-            z2 = false;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = lv7Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
+            }
         }
-        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
-        int i = ov7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
+        SpannableStringBuilder c = cj0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = lv7Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
         }
-        return suppressNotification.build();
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) cj0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public mv7(me8 me8Var) {
+        if (!TextUtils.isEmpty(me8Var.a)) {
+            this.g = me8Var;
+        } else {
+            ih6.i("User's name must not be empty.");
+            throw null;
+        }
     }
 }

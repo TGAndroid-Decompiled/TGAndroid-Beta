@@ -1,48 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-public final class ez3 extends ebb {
-    public final boolean I3;
-    public final fz3 J3;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public abstract class ez3 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final e61 g;
+    public final fn h;
 
-    public ez3(fz3 fz3Var, Context context, int i, iwb iwbVar, boolean z) {
-        super(i, iwbVar, context);
-        this.J3 = fz3Var;
-        this.I3 = z;
+    public ez3(iz3 iz3Var) {
+        this.g = new e61(iz3Var);
+        this.h = new fn(350L, iz3Var, r63.h);
     }
 
-    @Override
-    public final bbb[] L1(bbb[] bbbVarArr) {
-        if (bbbVarArr != null && this.I3) {
-            int i = 0;
-            while (true) {
-                if (i < bbbVarArr.length) {
-                    bbb bbbVar = bbbVarArr[i];
-                    if (bbbVar != null && bbbVar.b) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i >= 0) {
-                int length = bbbVarArr.length;
-                bbb[] bbbVarArr2 = new bbb[length];
-                bbbVarArr2[0] = bbbVarArr[i];
-                for (int i2 = 1; i2 < length; i2++) {
-                    bbbVarArr2[i2] = bbbVarArr[i2 <= i ? i2 - 1 : i2];
-                }
-                return bbbVarArr2;
-            }
-        }
-        return bbbVarArr;
-    }
+    public abstract void a(Canvas canvas, float f, float f2);
 
-    @Override
-    public final void O1(int i) {
-        super.O1(i);
-        this.J3.d(false);
+    public void b(boolean z) {
     }
 }

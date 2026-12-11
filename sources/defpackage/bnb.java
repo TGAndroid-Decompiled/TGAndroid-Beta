@@ -1,8 +1,10 @@
 package defpackage;
-public class bnb extends bc3 {
-    public long r;
+public interface bnb {
+    rmb i(int i, int i2, byte[] bArr);
 
-    public bnb() {
-        super(1, 0);
-    }
+    void r(byte[] bArr, int i, int i2, anb anbVar, sv2 sv2Var);
+
+    void reset();
+
+    int s();
 }

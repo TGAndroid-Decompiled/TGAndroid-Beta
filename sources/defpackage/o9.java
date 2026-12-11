@@ -38,7 +38,7 @@ public final class o9 implements Runnable {
                                 Application application = activity.getApplication();
                                 q9 q9Var = new q9(activity);
                                 application.registerActivityLifecycleCallbacks(q9Var);
-                                handler.post(new qzd(q9Var, obj2, (byte) 1));
+                                handler.post(new jzd(q9Var, obj2, (byte) 1));
                                 if (i != 26 && i != 27) {
                                     z = false;
                                 } else {
@@ -50,7 +50,7 @@ public final class o9 implements Runnable {
                                 } else {
                                     activity.recreate();
                                 }
-                                handler.post(new iw4(application, q9Var, (byte) 2));
+                                handler.post(new gw4(application, q9Var, (byte) 2));
                                 return;
                             }
                         } catch (Throwable unused) {
@@ -62,7 +62,7 @@ public final class o9 implements Runnable {
                 return;
             case 1:
                 int i2 = ChatActivityEnterView.W7;
-                bm.N3(activity);
+                am.N3(activity);
                 return;
             case 2:
                 v11.u(activity, "https://promote.telegram.org/guidelines");
@@ -74,7 +74,7 @@ public final class o9 implements Runnable {
                 v11.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             default:
-                v11.u(activity, kh6.M0(2131744556, null));
+                v11.u(activity, jh6.M0(2131744542, null));
                 return;
         }
     }

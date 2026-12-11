@@ -1,50 +1,17 @@
 package defpackage;
+public final class vme implements fy7 {
+    public static final vme a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vme extends c4 {
-    public static final Parcelable.Creator<vme> CREATOR = new mce((byte) 13);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final boolean d;
-
-    public vme(int i, String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vme)) {
-            return false;
-        }
-        return ((vme) obj).a.equals(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder l = kwb.l("Node{", this.b, ", id=", this.a, ", hops=");
-        l.append(this.c);
-        l.append(", isNearby=");
-        l.append(this.d);
-        l.append("}");
-        return l.toString();
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        r7f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,30 +1,17 @@
 package defpackage;
+public final class o5e implements fy7 {
+    public static final o5e a = new Object();
 
-import java.io.IOException;
-public abstract class o5e {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            yfe yfeVar = (yfe) this;
-            int e = yfeVar.e();
-            byte[] bArr = new byte[e];
-            y9e y9eVar = new y9e(e, bArr);
-            woe a = eoe.c.a(yfeVar.getClass());
-            ehd ehdVar = y9eVar.a;
-            if (ehdVar == null) {
-                ehdVar = new ehd(y9eVar);
-            }
-            a.b(yfeVar, ehdVar);
-            if (e - y9eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            ffc.g(bh4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public abstract int b(woe woeVar);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

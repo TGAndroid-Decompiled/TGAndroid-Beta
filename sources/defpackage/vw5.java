@@ -1,61 +1,17 @@
 package defpackage;
+public final class vw5 {
+    public volatile boolean a;
+    public volatile int b;
 
-import java.util.Iterator;
-public final class vw5 implements Iterable {
-    public static final vw5 d = new vw5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
-
-    public vw5(int i, int i2, int i3) {
-        if (i3 != 0) {
-            if (i3 != Integer.MIN_VALUE) {
-                this.a = i;
-                this.b = e6f.a(i, i2, i3);
-                this.c = i3;
-                return;
-            }
-            jh6.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        jh6.j("Step must be non-zero.");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vw5) {
-            if (!isEmpty() || !((vw5) obj).isEmpty()) {
-                vw5 vw5Var = (vw5) obj;
-                if (this.a == vw5Var.a && this.b == vw5Var.b) {
-                    return true;
+    public final int a() {
+        if (!this.a) {
+            synchronized (this) {
+                if (!this.a) {
+                    this.b = sja.a.getInt("round_video_video_bitrate", 1200000);
+                    this.a = true;
                 }
-                return false;
             }
-            return true;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        if (this.a > this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new uw5(this.a, this.b, this.c);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+        return this.b;
     }
 }

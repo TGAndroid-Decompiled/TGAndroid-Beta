@@ -3,7 +3,7 @@ package defpackage;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 public abstract class ug5 extends vy0 {
-    public wqc h1;
+    public mqc h1;
     public sg5 i1;
     public LinearLayout j1;
     public TextView[] k1;

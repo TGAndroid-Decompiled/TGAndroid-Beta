@@ -10,11 +10,11 @@ public final class kp2 extends View {
     public final Paint b;
     public final Paint c;
     public final RectF d;
-    public final iwb e;
+    public final ewb e;
 
-    public kp2(Context context, iwb iwbVar) {
+    public kp2(Context context, ewb ewbVar) {
         super(context);
-        this.e = iwbVar;
+        this.e = ewbVar;
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
@@ -23,27 +23,27 @@ public final class kp2 extends View {
         this.c = paint3;
         this.d = new RectF();
         paint2.setColor(-1);
-        paint.setColor(nwb.w0(nwb.d6, iwbVar));
-        paint3.setColor(nwb.w0(nwb.lk, iwbVar));
+        paint.setColor(jwb.w0(jwb.d6, ewbVar));
+        paint3.setColor(jwb.w0(jwb.lk, ewbVar));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int i = nwb.d6;
-        iwb iwbVar = this.e;
-        int w0 = nwb.w0(i, iwbVar);
+        int i = jwb.d6;
+        ewb ewbVar = this.e;
+        int w0 = jwb.w0(i, ewbVar);
         Paint paint = this.a;
         paint.setColor(w0);
-        int w02 = nwb.w0(nwb.lk, iwbVar);
+        int w02 = jwb.w0(jwb.lk, ewbVar);
         Paint paint2 = this.c;
         paint2.setColor(w02);
         RectF rectF = this.d;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
         canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(bm.M(1.33f), bm.M(1.33f));
+        rectF.inset(am.M(1.33f), am.M(1.33f));
         canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(bm.O(4.67f), bm.O(9.066f));
+        rectF.inset(am.O(4.67f), am.O(9.066f));
         canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

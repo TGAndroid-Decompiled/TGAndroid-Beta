@@ -1,82 +1,59 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
-public final class aqb implements Vector.TLDeserializer {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class aqb extends k3b {
+    public Paint[] r;
+    public final byte s;
+    public final boolean w;
 
-    public aqb(byte b) {
-        this.a = b;
+    public aqb(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TL_stars.SavedStarGift.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TL_stars.TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TL_stars.StarsSubscription.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TL_stars.StarsTransaction.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TL_stars.TL_AuctionBidLevel.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.TL_recentStory.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
+    public final void a() {
+        j3b j3bVar = new j3b(this.s);
+        this.a = j3bVar;
+        j3bVar.N = 106;
+        int i = 0;
+        j3bVar.L = false;
+        j3bVar.G = false;
+        j3bVar.J = true;
+        j3bVar.H = true;
+        j3bVar.I = false;
+        j3bVar.m = true;
+        j3bVar.h = true;
+        if (this.w) {
+            j3bVar.k = am.M(24.0f);
         }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i < paintArr.length) {
+                paintArr[i] = new Paint(1);
+                this.r[i].setColorFilter(new PorterDuffColorFilter(vo2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+                i++;
+            } else {
+                j3b j3bVar2 = this.a;
+                j3bVar2.l = new d32(this, (byte) 11);
+                j3bVar2.r = (byte) 17;
+                j3bVar2.s = (byte) 18;
+                j3bVar2.t = (byte) 19;
+                j3bVar2.P = jwb.G6;
+                j3bVar2.c();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

@@ -1,154 +1,179 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ProfileActivity;
-public final class z30 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class z30 extends xe9 {
+    public final byte c;
+    public final Context d;
 
-    public z30(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public z30(Context context, byte b) {
+        this.c = b;
+        this.d = context;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        m40 m40Var;
-        String str;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean D(zf9 zf9Var) {
+        switch (this.c) {
             case 0:
-                ix9 ix9Var = (ix9) obj;
-                ix9Var.getClass();
-                u64 u64Var = xqd.b;
-                if (i == 0) {
-                    m40Var = m40.a;
-                } else {
-                    m40Var = m40.b;
+                if (zf9Var.b() != 1) {
+                    return false;
                 }
-                u64Var.b(m40Var);
-                ((a40) ix9Var.c).g(2);
-                return;
-            case 1:
-                bm3 bm3Var = (bm3) obj;
-                if (i == 0) {
-                    ml7 messagesStorage = bm3Var.getMessagesStorage();
-                    messagesStorage.a.b(new cj7(messagesStorage, 1, (byte) 3));
-                    return;
-                } else if (i != 1 || bm3Var.f0 == null) {
-                    return;
-                } else {
-                    while (true) {
-                        am3[] am3VarArr = bm3Var.f0;
-                        if (i2 < am3VarArr.length) {
-                            am3 am3Var = am3VarArr[i2];
-                            if (am3Var.s == 0 && am3Var.getVisibility() == 0) {
-                                yh3 m3 = bm3.m3(bm3Var.f0[i2]);
-                                xl3 xl3Var = bm3Var.f0[i2].a;
-                                int i3 = xl3.D3;
-                                xl3Var.J1(true, m3);
-                            }
-                            i2++;
-                        } else {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                mn6 mn6Var = (mn6) obj;
-                if (i == 0) {
-                    o21.a = !o21.a;
-                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
-                    m41 b0 = m41.b0(mn6Var.h0);
-                    if (o21.a) {
-                        str = "Logs enabled.";
-                    } else {
-                        str = "Logs disabled.";
-                    }
-                    b0.Q(2131623982, 36, str).j();
-                    if (o21.a) {
-                        js8.q(a.s, new StringBuilder("app start time = "));
-                        try {
-                            mf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                            return;
-                        } catch (Exception e) {
-                            mf4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                ProfileActivity.w3(mn6Var.h0.getParentActivity(), false);
-                return;
-            case 3:
-                w88 w88Var = (w88) obj;
-                if (i == 0) {
-                    w88Var.x = "male";
-                    w88Var.Z[4].setText(kh6.M0(2131747174, null));
-                    return;
-                } else if (i == 1) {
-                    w88Var.x = "female";
-                    w88Var.Z[4].setText(kh6.M0(2131747235, null));
-                    return;
-                } else {
-                    return;
-                }
-            case 4:
-                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
-                return;
+                return true;
             default:
-                ao2 ao2Var = (ao2) obj;
-                y4d y4dVar = (y4d) ao2Var.e;
-                Activity activity = (Activity) ao2Var.c;
-                try {
+                int b = zf9Var.b();
+                if (b != 1 && b != 2 && b != 3 && b != 4 && b != 7) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return 3;
+            default:
+                return 6;
+        }
+    }
+
+    @Override
+    public final int d(int i) {
+        switch (this.c) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                if (i == 1) {
+                    return 1;
+                }
+                return 2;
+            default:
+                if (i != 0 && i != 6) {
+                    if (i == 7) {
+                        return 1;
+                    }
+                    if (i != 5 && i != 8) {
+                        return 2;
+                    }
+                    return 3;
+                }
+                return 0;
+        }
+    }
+
+    @Override
+    public final void t(zf9 zf9Var, int i) {
+        int i2;
+        String M0;
+        String M02;
+        String M03;
+        switch (this.c) {
+            case 0:
+                int i3 = zf9Var.f;
+                View view = zf9Var.a;
+                if (i3 == 0) {
+                    ((yk5) view).setText(jh6.M0(2131753909, null));
+                    return;
+                } else if (i3 == 1) {
+                    avb avbVar = (avb) view;
+                    String M04 = jh6.M0(2131753907, null);
+                    if (((m40) qqd.a.a()) == m40.b) {
+                        i2 = 2131753905;
+                    } else {
+                        i2 = 2131753906;
+                    }
+                    avbVar.c(M04, jh6.M0(i2, null), false, false);
+                    return;
+                } else {
+                    ((rtb) view).setText(jh6.M0(2131753908, null));
+                    return;
+                }
+            default:
+                int i4 = zf9Var.f;
+                View view2 = zf9Var.a;
+                if (i4 == 0) {
+                    yk5 yk5Var = (yk5) view2;
                     if (i == 0) {
-                        try {
-                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = bm.r0(null, false);
-                            if (r0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(r0));
-                                }
-                                ao2Var.b = r0.getAbsolutePath();
-                            }
-                            activity.startActivityForResult(intent, 10);
-                            return;
-                        } catch (Exception e2) {
-                            mf4.g(e2, true);
-                            return;
-                        }
-                    } else if (i == 1) {
-                        ao2Var.C();
+                        M03 = jh6.M0(2131745643, null);
+                    } else {
+                        M03 = jh6.M0(2131745647, null);
+                    }
+                    yk5Var.setText(M03);
+                    return;
+                } else if (i4 == 1) {
+                    ((ftb) view2).f(jh6.M0(2131745646, null), qqd.f.a(), false);
+                    return;
+                } else if (i4 == 2) {
+                    avb avbVar2 = (avb) view2;
+                    if (i == 1) {
+                        avbVar2.c(jh6.M0(2131745641, null), gp9.l(new StringBuilder(), ((uw9) qqd.b.a()).a, "p"), false, true);
                         return;
                     } else if (i == 2) {
-                        y4dVar.a();
+                        String M05 = jh6.M0(2131745651, null);
+                        qw9 qw9Var = (qw9) qqd.c.a();
+                        if (qw9Var == qw9.a) {
+                            M02 = jh6.M0(2131745650, null);
+                        } else if (qw9Var == qw9.b) {
+                            M02 = jh6.M0(2131745648, null);
+                        } else {
+                            M02 = jh6.M0(2131745649, null);
+                        }
+                        avbVar2.c(M05, M02, false, true);
                         return;
                     } else if (i == 3) {
-                        y4dVar.b(null, null, false);
+                        avbVar2.c(jh6.M0(2131745644, null), gp9.l(new StringBuilder(), ((rw9) qqd.d.a()).a, " FPS"), false, true);
                         return;
                     } else {
+                        avbVar2.c(jh6.M0(2131745652, null), zw9.a0(qqd.e.a()), false, false);
                         return;
                     }
-                } catch (Exception e3) {
-                    mf4.g(e3, true);
+                } else {
+                    rtb rtbVar = (rtb) view2;
+                    if (i == 5) {
+                        M0 = jh6.M0(2131745642, null);
+                    } else {
+                        M0 = jh6.M0(2131745645, null);
+                    }
+                    rtbVar.setText(M0);
                     return;
                 }
+        }
+    }
+
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        View rtbVar;
+        View rtbVar2;
+        switch (this.c) {
+            case 0:
+                Context context = this.d;
+                if (i == 0) {
+                    rtbVar = new yk5(context);
+                } else if (i == 1) {
+                    rtbVar = new avb(context);
+                } else {
+                    rtbVar = new rtb(context);
+                }
+                rtbVar.setLayoutParams(new lf9(-1, -2));
+                return new zf9(rtbVar);
+            default:
+                Context context2 = this.d;
+                if (i == 0) {
+                    rtbVar2 = new yk5(context2);
+                } else if (i == 1) {
+                    rtbVar2 = new ftb(context2);
+                } else if (i == 2) {
+                    avb avbVar = new avb(context2);
+                    avbVar.setCanDisable(true);
+                    rtbVar2 = avbVar;
+                } else {
+                    rtbVar2 = new rtb(context2);
+                }
+                rtbVar2.setLayoutParams(new lf9(-1, -2));
+                return new zf9(rtbVar2);
         }
     }
 }

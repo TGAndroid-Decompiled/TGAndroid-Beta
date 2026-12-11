@@ -1,4 +1,8 @@
 package defpackage;
-public final class zud {
-    public int a;
+public abstract class zud {
+    public static final int a = 0;
+
+    static {
+        zud.class.getClassLoader();
+    }
 }

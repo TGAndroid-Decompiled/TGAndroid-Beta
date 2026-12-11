@@ -1,60 +1,46 @@
 package defpackage;
-public final class lif extends qsf {
-    private static final lif zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class lif extends tkf {
+    public final transient int h;
+    public final transient int n;
+    public final tkf r;
 
-    static {
-        ?? qsfVar = new qsf();
-        zzb = qsfVar;
-        qsf.e(lif.class, qsfVar);
-    }
-
-    public static jif l() {
-        return (jif) zzb.j();
-    }
-
-    public static void m(lif lifVar, int i) {
-        lifVar.zzd |= 2;
-        lifVar.zzf = i;
-    }
-
-    public static void n(lif lifVar, int i) {
-        lifVar.zzd |= 4;
-        lifVar.zzg = i;
-    }
-
-    public static void o(lif lifVar, int i) {
-        lifVar.zzd |= 8;
-        lifVar.zzh = i;
-    }
-
-    public static void p(lif lifVar, int i) {
-        lifVar.zze = i - 1;
-        lifVar.zzd |= 1;
+    public lif(tkf tkfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = tkfVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new psf(zzb);
-                }
-                return new qsf();
-            }
-            return new nuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", dl5.x, "zzf", "zzg", "zzh"});
-        }
-        return (byte) 1;
+    public final Object get(int i) {
+        mff.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final tkf subList(int i, int i2) {
+        mff.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

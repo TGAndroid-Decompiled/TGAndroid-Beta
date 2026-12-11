@@ -1,45 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class t68 extends AnimatorListenerAdapter {
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PasskeysActivity;
+public final class t68 implements qkc {
     public final byte a;
-    public final u68 b;
+    public final PasskeysActivity b;
 
-    public t68(u68 u68Var, byte b) {
+    public t68(PasskeysActivity passkeysActivity, byte b) {
         this.a = b;
-        this.b = u68Var;
+        this.b = passkeysActivity;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        u68 u68Var = this.b;
+        PasskeysActivity passkeysActivity = this.b;
         switch (b) {
             case 0:
-                b78 b78Var = u68Var.d;
-                if (!b78Var.Q) {
-                    b78Var.b0 = 1.0f;
-                    b78Var.h(1.0f);
-                    return;
+                ArrayList arrayList = (ArrayList) obj;
+                rhc rhcVar = (rhc) obj2;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = jh6.M0(2131747287, null);
+                ggc ggcVar = new ggc(2);
+                ggcVar.m = M0;
+                ggcVar.k = 2131624117;
+                arrayList.add(ggcVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    fb7 fb7Var = new fb7(passkeysActivity, (byte) 10);
+                    int i2 = u68.b;
+                    ggc L = ggc.L(u68.class);
+                    L.H = (TL_account.Passkey) arrayList2.get(i);
+                    L.E = fb7Var;
+                    arrayList.add(L);
                 }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().n4.H.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    ggc c = ggc.c(-1, 2131231853, jh6.M0(2131747308, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(ggc.D(am.G2(am.Q2(jh6.M0(2131747293, null), -1, 0, new w48(passkeysActivity, (byte) 3), null), true)));
                 return;
             default:
-                b78 b78Var2 = u68Var.d;
-                if (!b78Var2.Q) {
-                    ui5 ui5Var = u68Var.c;
-                    if (ui5Var != null) {
-                        ui5Var.run();
-                    }
-                    if (bna.q == 1 && b78Var2.y.getVisibility() != 0 && (editTextBoldCursor = b78Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        bm.H3(b78Var2.r);
-                        return;
-                    }
-                    return;
-                }
+                passkeysActivity.c0((TL_account.Passkey) obj, (String) obj2);
                 return;
         }
     }

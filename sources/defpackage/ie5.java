@@ -2,11 +2,11 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ie5 implements lt5 {
+public final class ie5 implements kt5 {
     public float a;
     public TLRPC.FileLocation b;
     public TLRPC.FileLocation c;
-    public ws5 d;
+    public vs5 d;
     public final long e;
     public final xe5 f;
 
@@ -23,7 +23,7 @@ public final class ie5 implements lt5 {
 
     @Override
     public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        bm.f3(new jj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
+        am.f3(new kj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
     }
 
     public final void a(float f) {
@@ -38,9 +38,9 @@ public final class ie5 implements lt5 {
                         ih5 ih5Var = mh5Var.y;
                         ih5Var.setProgress(f);
                         if (f < 1.0f) {
-                            bm.W3(ih5Var, true, 1.0f, true, true);
+                            am.W3(ih5Var, true, 1.0f, true, true);
                         } else {
-                            bm.W3(ih5Var, false, 1.0f, true, true);
+                            am.W3(ih5Var, false, 1.0f, true, true);
                         }
                     }
                 }
@@ -54,7 +54,7 @@ public final class ie5 implements lt5 {
     }
 
     @Override
-    public final el8 getCloseIntoObject() {
+    public final vk8 getCloseIntoObject() {
         return null;
     }
 

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ng0 extends qua {
+public final class ng0 extends kua {
     public final byte O0;
 
     public ng0(Context context, byte b) {
@@ -13,11 +13,11 @@ public final class ng0 extends qua {
     public final boolean k(CharSequence charSequence) {
         switch (this.O0) {
             case 0:
-                return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 4:
-                return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 5:
-                return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             default:
                 return super.k(charSequence);
         }
@@ -27,9 +27,9 @@ public final class ng0 extends qua {
     public final boolean l(CharSequence charSequence, boolean z) {
         switch (this.O0) {
             case 1:
-                return super.l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return super.l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 2:
-                return super.l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+                return super.l(ay3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
             default:
                 return super.l(charSequence, z);
         }

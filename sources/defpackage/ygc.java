@@ -1,41 +1,81 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class ygc extends URLSpan {
-    public final fvb a;
-    public boolean b;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.tl.TL_update;
+public final class ygc extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final String f;
+    public final zgc i;
 
-    public ygc(String str, fvb fvbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = fvbVar;
+    public ygc(zgc zgcVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = zgcVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+        } else if (readInt32 == 2058772877) {
+            this.c = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+        } else {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+        }
+    }
+
+    public final long a() {
+        zgc zgcVar = this.i;
+        return (li7.s1(zgcVar.a).n4.s3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(zgcVar.a).getCurrentTime()) - this.d;
     }
 
     @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
         }
-        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        fvb fvbVar = this.a;
-        if (fvbVar != null) {
-            fvbVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
-        }
+    public ygc(zgc zgcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        this.i = zgcVar;
+        this.b = tL_updateNewAuthorization.hash;
+        this.d = tL_updateNewAuthorization.date;
+        this.e = tL_updateNewAuthorization.device;
+        this.f = tL_updateNewAuthorization.location;
+    }
+
+    public ygc(zgc zgcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        this.i = zgcVar;
+        this.a = true;
+        long j = tL_updateNewBotConnection.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = tL_updateNewBotConnection.date;
+        this.e = tL_updateNewBotConnection.device;
+        this.f = tL_updateNewBotConnection.location;
     }
 }

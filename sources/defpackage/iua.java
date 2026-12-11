@@ -1,111 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class iua extends View {
-    public final ImageReceiver a;
-    public final zc0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import java.util.ArrayList;
+public abstract class iua extends if9 {
+    public boolean m;
+    public boolean n;
 
-    public iua(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new zc0((iwb) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.q0(bm.M(28.0f));
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
-            duration.setInterpolator(t63.f);
-            duration.addUpdateListener(new y8a(this, (byte) 12));
-            duration.addListener(new h39(this, (byte) 24));
-            duration.start();
-            this.f = duration;
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        invalidate();
+    public iua() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
     @Override
-    public final boolean isSelected() {
-        if (this.d == 1.0f) {
-            return true;
+    public boolean a(zf9 zf9Var, k89 k89Var, k89 k89Var2) {
+        int i;
+        int i2;
+        if (k89Var != null && ((i = k89Var.b) != (i2 = k89Var2.b) || k89Var.c != k89Var2.c || this.n)) {
+            return r(zf9Var, k89Var, i, k89Var.c, i2, k89Var2.c);
         }
-        return false;
+        p(zf9Var);
+        return true;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
+    public abstract void p(zf9 zf9Var);
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
+    public abstract boolean q(zf9 zf9Var, zf9 zf9Var2, k89 k89Var, int i, int i2, int i3, int i4);
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int x0 = nwb.x0(null, nwb.m5, false);
-        Paint paint = this.c;
-        paint.setColor(x0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = bm.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (!this.e) {
-            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-            float f2 = 2.0f * strokeWidth2;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.i0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
-            imageReceiver.h(canvas, null);
+    public abstract boolean r(zf9 zf9Var, k89 k89Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(zf9 zf9Var, k89 k89Var);
+
+    public boolean t(zf9 zf9Var) {
+        if (this.m && !zf9Var.h()) {
+            return false;
         }
+        return true;
     }
 
-    public void setAvatar(TLObject tLObject) {
-        zc0 zc0Var = this.b;
-        zc0Var.k(tLObject);
-        this.a.U(tLObject, zc0Var, null);
+    public final void u(zf9 zf9Var) {
+        w(zf9Var);
+        d(zf9Var);
     }
 
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
+    public final void v(zf9 zf9Var) {
+        x(zf9Var);
+        d(zf9Var);
+    }
+
+    public abstract void y();
+
+    public void w(zf9 zf9Var) {
+    }
+
+    public void x(zf9 zf9Var) {
     }
 }

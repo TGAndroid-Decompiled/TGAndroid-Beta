@@ -17,7 +17,7 @@ public final class j5 {
             this.b = "Unity";
             String string = context.getResources().getString(e);
             this.c = string;
-            String i = k10.i("Unity Editor version is: ", string);
+            String i = j10.i("Unity Editor version is: ", string);
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                 Log.v("FirebaseCrashlytics", i, null);
                 return;

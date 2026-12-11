@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.regex.Pattern;
-public final class t04 extends wgc {
-    public final u04 e;
+import org.telegram.ui.ActionBar.e;
+public final class t04 implements Runnable {
+    public final byte a;
+    public final u04 b;
 
-    public t04(u04 u04Var, String str) {
-        super(str, (fvb) null);
-        this.e = u04Var;
+    public t04(u04 u04Var, byte b) {
+        this.a = b;
+        this.b = u04Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        u04 u04Var = this.e;
-        y04 y04Var = u04Var.y;
-        Pattern pattern = y04.L1;
-        xi7 s1 = xi7.s1(y04Var.a);
-        String url = getURL();
-        y04 y04Var2 = u04Var.y;
-        s1.I3(url, y04Var2.i1, 1, null);
-        y04Var2.B0();
-        y04Var2.dismiss();
+    public final void run() {
+        byte b = this.a;
+        u04 u04Var = this.b;
+        switch (b) {
+            case 0:
+                u04Var.f.dismiss();
+                return;
+            default:
+                w04 w04Var = u04Var.f;
+                w04Var.dismiss();
+                e eVar = w04Var.i1;
+                if (eVar != null && eVar.getParentActivity() != null) {
+                    gwb.x(null, 2131754428, m41.b0(eVar), null);
+                    return;
+                }
+                return;
+        }
     }
 }

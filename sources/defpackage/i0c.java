@@ -1,49 +1,124 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class i0c extends h2 {
-    public static final so4 f;
-    public static final so4 h;
-    public List e;
+import android.net.Uri;
+import j$.util.Objects;
+public final class i0c {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final Object p = new Object();
+    public static final my6 q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public Object a = p;
+    public my6 b = q;
+    public Object c;
+    public long d;
+    public long e;
+    public long f;
+    public boolean g;
+    public boolean h;
+    public gy6 i;
+    public boolean j;
+    public long k;
+    public long l;
+    public int m;
+    public int n;
+    public long o;
 
     static {
-        cb4 cb4Var = new cb4(i0c.class, "TimeToSampleBox.java");
-        cb4Var.e(cb4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
-        f = cb4Var.e(cb4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
-        h = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
+        zx6 zx6Var = new zx6();
+        zx6Var.a = "androidx.media3.common.Timeline";
+        zx6Var.b = Uri.EMPTY;
+        q = zx6Var.a();
+        r = "1";
+        s = "2";
+        t = "3";
+        u = "4";
+        v = "5";
+        w = "6";
+        x = "7";
+        y = "8";
+        z = "9";
+        A = "a";
+        B = "b";
+        C = "c";
+        D = "d";
+        E = "e";
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = s4e.a(lze.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new h0c(lze.g(byteBuffer), lze.g(byteBuffer)));
+    public final boolean a() {
+        if (this.i != null) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (h0c h0cVar : this.e) {
-            byteBuffer.putInt((int) h0cVar.a);
-            byteBuffer.putInt((int) h0cVar.b);
+    public final void b(Object obj, my6 my6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, gy6 gy6Var, long j4, long j5, int i, int i2, long j6) {
+        this.a = obj;
+        if (my6Var == null) {
+            my6Var = q;
         }
+        this.b = my6Var;
+        this.c = obj2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = z2;
+        this.h = z3;
+        this.i = gy6Var;
+        this.k = j4;
+        this.l = j5;
+        this.m = i;
+        this.n = i2;
+        this.o = j6;
+        this.j = false;
     }
 
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && i0c.class.equals(obj.getClass())) {
+                i0c i0cVar = (i0c) obj;
+                if (Objects.equals(this.a, i0cVar.a) && Objects.equals(this.b, i0cVar.b) && Objects.equals(this.c, i0cVar.c) && Objects.equals(this.i, i0cVar.i) && this.d == i0cVar.d && this.e == i0cVar.e && this.f == i0cVar.f && this.g == i0cVar.g && this.h == i0cVar.h && this.j == i0cVar.j && this.k == i0cVar.k && this.l == i0cVar.l && this.m == i0cVar.m && this.n == i0cVar.n && this.o == i0cVar.o) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public final String toString() {
-        uga b = cb4.b(h, this, this);
-        gk9.a().getClass();
-        gk9.b(b);
-        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.b.hashCode() + ((this.a.hashCode() + 217) * 31)) * 31;
+        Object obj = this.c;
+        int i = 0;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        int i2 = (hashCode2 + hashCode) * 31;
+        gy6 gy6Var = this.i;
+        if (gy6Var != null) {
+            i = gy6Var.hashCode();
+        }
+        long j = this.d;
+        long j2 = this.e;
+        long j3 = this.f;
+        long j4 = this.k;
+        long j5 = this.l;
+        long j6 = this.o;
+        return ((((((((((((((((((((((i2 + i) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31) + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31) + ((int) (j6 ^ (j6 >>> 32)));
     }
 }

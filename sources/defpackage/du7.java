@@ -1,49 +1,26 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class du7 {
-    public static final du7[] g = new du7[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public cu7 f;
-    public final bv4 b = new bv4(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class du7 extends c4 {
+    public static final Parcelable.Creator<du7> CREATOR = new ktf((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    public du7(int i) {
-        this.a = i;
+    public du7(String str, int i, String str2) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
     }
 
-    public static du7 b(int i) {
-        du7[] du7VarArr = g;
-        if (du7VarArr[i] == null) {
-            du7VarArr[i] = new du7(i);
-        }
-        return du7VarArr[i];
-    }
-
-    public final File a() {
-        return new File(a.h(), op9.l(new StringBuilder("news_translations_"), this.a, ".dat"));
-    }
-
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        if (runnable != null) {
-            this.e.add(runnable);
-        }
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        Utilities.e.b(new cu7(this, (byte) 1));
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 2, this.a);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        i7f.l(parcel, 4, this.c);
+        i7f.s(parcel, r);
     }
 }

@@ -11,14 +11,14 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class ig5 extends LinearLayout implements VoIPService.StateListener, zu7 {
+public final class ig5 extends LinearLayout implements VoIPService.StateListener, nu7 {
     public boolean E;
     public float F;
     public float G;
     public TextView a;
     public TextView b;
-    public bvc c;
-    public bvc d;
+    public suc c;
+    public suc d;
     public lf0 e;
     public RectF f;
     public Paint h;
@@ -43,31 +43,31 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
         boolean z3;
         float f;
         int i;
-        bvc bvcVar = this.d;
-        bvc bvcVar2 = this.c;
-        if (bvcVar2 != null && bvcVar != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+        suc sucVar = this.d;
+        suc sucVar2 = this.c;
+        if (sucVar2 != null && sucVar != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
             boolean isBluetoothOn = sharedInstance.isBluetoothOn();
             if (!isBluetoothOn && sharedInstance.isSpeakerphoneOn()) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            bvcVar2.b(z2, z);
+            sucVar2.b(z2, z);
             if (isBluetoothOn) {
                 z3 = z;
-                bvcVar2.c(2131230919, -1, 0, 0.1f, true, kh6.M0(2131743088, null), false, z3);
+                sucVar2.c(2131230919, -1, 0, 0.1f, true, jh6.M0(2131743074, null), false, z3);
             } else {
                 z3 = z;
                 if (z2) {
-                    bvcVar2.c(2131230927, -1, 0, 0.3f, true, kh6.M0(2131742824, null), false, z3);
+                    sucVar2.c(2131230927, -1, 0, 0.3f, true, jh6.M0(2131742810, null), false, z3);
                 } else if (sharedInstance.isHeadsetPlugged()) {
-                    bvcVar2.c(2131230922, -1, 0, 0.1f, true, kh6.M0(2131743086, null), false, z3);
+                    sucVar2.c(2131230922, -1, 0, 0.1f, true, jh6.M0(2131743072, null), false, z3);
                 } else {
-                    bvcVar2.c(2131230927, -1, 0, 0.1f, true, kh6.M0(2131742824, null), false, z3);
+                    sucVar2.c(2131230927, -1, 0, 0.1f, true, jh6.M0(2131742810, null), false, z3);
                 }
             }
             if (sharedInstance.mutedByAdmin()) {
-                bvcVar.c(2131230928, -1, vo2.o(-1, 76), 0.1f, true, kh6.M0(2131742876, null), true, z3);
+                sucVar.c(2131230928, -1, vo2.o(-1, 76), 0.1f, true, jh6.M0(2131742862, null), true, z3);
             } else {
                 if (sharedInstance.isMicMute()) {
                     f = 0.3f;
@@ -76,11 +76,11 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
                 }
                 int o = vo2.o(-1, (int) (f * 255.0f));
                 if (sharedInstance.isMicMute()) {
-                    i = 2131742815;
+                    i = 2131742801;
                 } else {
-                    i = 2131742878;
+                    i = 2131742864;
                 }
-                bvcVar.c(2131230928, -1, o, 0.1f, true, kh6.M0(i, null), sharedInstance.isMicMute(), z3);
+                sucVar.c(2131230928, -1, o, 0.1f, true, jh6.M0(i, null), sharedInstance.isMicMute(), z3);
             }
             invalidate();
         }
@@ -93,7 +93,7 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
         if (sharedInstance != null && sharedInstance.groupCall != null) {
             int callState = sharedInstance.getCallState();
             if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
-                textView.setText(kh6.M0(2131742977, "VoipGroupConnecting"));
+                textView.setText(jh6.M0(2131742963, "VoipGroupConnecting"));
                 return;
             }
             TLRPC.GroupCall groupCall = sharedInstance.groupCall.b;
@@ -102,14 +102,14 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
             } else {
                 str = "Participants";
             }
-            textView.setText(kh6.G(groupCall.participants_count, str, new Object[0]));
+            textView.setText(jh6.G(groupCall.participants_count, str, new Object[0]));
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         boolean mutedByAdmin;
-        if (i == dv7.x2) {
+        if (i == ru7.x2) {
             c();
             if (VoIPService.getSharedInstance() != null && (mutedByAdmin = VoIPService.getSharedInstance().mutedByAdmin()) != this.E) {
                 this.E = mutedByAdmin;
@@ -123,44 +123,44 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
         long j;
         String str;
         float f;
-        ue2 ue2Var;
+        te2 te2Var;
         int i = this.y;
         super.onAttachedToWindow();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && sharedInstance.groupCall != null) {
-            zc0 zc0Var = new zc0((iwb) null);
+            zc0 zc0Var = new zc0((ewb) null);
             TLRPC.Chat chat = sharedInstance.getChat();
-            int[] iArr = nwb.p8;
+            int[] iArr = jwb.p8;
             long j2 = 0;
             if (chat != null) {
                 j = chat.id;
             } else {
                 j = 0;
             }
-            int x0 = nwb.x0(null, iArr[zc0.d(j)], false);
-            int[] iArr2 = nwb.q8;
+            int x0 = jwb.x0(null, iArr[zc0.d(j)], false);
+            int[] iArr2 = jwb.q8;
             if (chat != null) {
                 j2 = chat.id;
             }
-            zc0Var.h(x0, nwb.x0(null, iArr2[zc0.d(j2)], false));
+            zc0Var.h(x0, jwb.x0(null, iArr2[zc0.d(j2)], false));
             zc0Var.p(chat);
             if (chat != null) {
-                this.e.n(ws5.e(chat.photo.photo_small), "50_50", zc0Var, null);
+                this.e.n(vs5.e(chat.photo.photo_small), "50_50", zc0Var, null);
             }
-            if (sharedInstance.isConference() && (ue2Var = sharedInstance.groupCall) != null) {
-                if (ue2Var.e.size() == 1) {
-                    str = kh6.M0(2131751781, null);
+            if (sharedInstance.isConference() && (te2Var = sharedInstance.groupCall) != null) {
+                if (te2Var.e.size() == 1) {
+                    str = jh6.M0(2131751782, null);
                 } else {
                     StringBuilder sb = new StringBuilder();
                     for (int i2 = 0; i2 < Math.min(3, sharedInstance.groupCall.e.size()); i2++) {
                         if (i2 > 0) {
                             sb.append(", ");
                         }
-                        sb.append(gi3.s(gi3.n(((TLRPC.GroupCallParticipant) sharedInstance.groupCall.e.get(i2)).peer)));
+                        sb.append(fi3.s(fi3.n(((TLRPC.GroupCallParticipant) sharedInstance.groupCall.e.get(i2)).peer)));
                     }
                     if (sharedInstance.groupCall.e.size() > 3) {
                         sb.append(" ");
-                        sb.append(kh6.G(sharedInstance.groupCall.e.size() - 3, "AndOther", new Object[0]));
+                        sb.append(jh6.G(sharedInstance.groupCall.e.size() - 3, "AndOther", new Object[0]));
                     }
                     str = sb.toString();
                 }
@@ -189,7 +189,7 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
             this.G = f;
             this.F = (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isMicMute() || this.E) ? 1.0f : 1.0f;
         }
-        dv7.f(i).b(this, dv7.x2);
+        ru7.f(i).b(this, ru7.x2);
         b(false);
     }
 
@@ -205,7 +205,7 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
         if (sharedInstance != null) {
             sharedInstance.unregisterStateListener(this);
         }
-        dv7.f(this.y).n(this, dv7.x2);
+        ru7.f(this.y).n(this, ru7.x2);
     }
 
     @Override
@@ -262,25 +262,25 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
             invalidate();
         }
         if (this.x) {
-            int f7 = vo2.f(1.0f - this.F, nwb.x0(null, nwb.Rh, false), nwb.x0(null, nwb.Th, false));
-            int f8 = vo2.f(1.0f - this.F, nwb.x0(null, nwb.Sh, false), nwb.x0(null, nwb.Uh, false));
-            int f9 = vo2.f(this.G, f7, nwb.x0(null, nwb.Vh, false));
-            int f10 = vo2.f(this.G, f8, nwb.x0(null, nwb.Wh, false));
+            int f7 = vo2.f(1.0f - this.F, jwb.x0(null, jwb.Rh, false), jwb.x0(null, jwb.Th, false));
+            int f8 = vo2.f(1.0f - this.F, jwb.x0(null, jwb.Sh, false), jwb.x0(null, jwb.Uh, false));
+            int f9 = vo2.f(this.G, f7, jwb.x0(null, jwb.Vh, false));
+            int f10 = vo2.f(this.G, f8, jwb.x0(null, jwb.Wh, false));
             this.x = false;
             byte b = this.r;
             if (b == 0) {
-                this.n = new LinearGradient(-bm.M(60.0f), this.w - getTranslationY(), getMeasuredWidth(), getMeasuredHeight() / 2.0f, new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
+                this.n = new LinearGradient(-am.M(60.0f), this.w - getTranslationY(), getMeasuredWidth(), getMeasuredHeight() / 2.0f, new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
             } else if (b == 1) {
-                this.n = new LinearGradient(0.0f, getMeasuredHeight() / 2.0f, bm.M(60.0f) + getMeasuredWidth(), this.w - getTranslationY(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
+                this.n = new LinearGradient(0.0f, getMeasuredHeight() / 2.0f, am.M(60.0f) + getMeasuredWidth(), this.w - getTranslationY(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
             } else if (b == 2) {
-                this.n = new LinearGradient(this.s - getTranslationX(), -bm.M(60.0f), getMeasuredWidth() / 2.0f, getMeasuredHeight(), new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
+                this.n = new LinearGradient(this.s - getTranslationX(), -am.M(60.0f), getMeasuredWidth() / 2.0f, getMeasuredHeight(), new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
             } else {
-                this.n = new LinearGradient(getMeasuredWidth() / 2.0f, 0.0f, this.s - getTranslationX(), bm.M(60.0f) + getMeasuredHeight(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
+                this.n = new LinearGradient(getMeasuredWidth() / 2.0f, 0.0f, this.s - getTranslationX(), am.M(60.0f) + getMeasuredHeight(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
             }
         }
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         paint.setShader(this.n);
-        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
+        canvas.drawRoundRect(rectF, am.M(10.0f), am.M(10.0f), paint);
         byte b2 = this.r;
         if (b2 == 0) {
             measuredHeight = this.w - getTranslationY();
@@ -303,31 +303,31 @@ public final class ig5 extends LinearLayout implements VoIPService.StateListener
         canvas.save();
         byte b3 = this.r;
         if (b3 == 0) {
-            canvas.clipRect(translationX - bm.M(15.0f), measuredHeight - bm.M(15.0f), translationX, bm.M(15.0f) + measuredHeight);
-            canvas.translate(bm.M(3.0f), 0.0f);
+            canvas.clipRect(translationX - am.M(15.0f), measuredHeight - am.M(15.0f), translationX, am.M(15.0f) + measuredHeight);
+            canvas.translate(am.M(3.0f), 0.0f);
             canvas.rotate(45.0f, translationX, measuredHeight);
         } else if (b3 == 1) {
-            canvas.clipRect(translationX, measuredHeight - bm.M(15.0f), bm.M(15.0f) + translationX, bm.M(15.0f) + measuredHeight);
-            canvas.translate(-bm.M(3.0f), 0.0f);
+            canvas.clipRect(translationX, measuredHeight - am.M(15.0f), am.M(15.0f) + translationX, am.M(15.0f) + measuredHeight);
+            canvas.translate(-am.M(3.0f), 0.0f);
             canvas.rotate(45.0f, translationX, measuredHeight);
         } else if (b3 == 2) {
-            canvas.clipRect(translationX - bm.M(15.0f), measuredHeight - bm.M(15.0f), bm.M(15.0f) + translationX, measuredHeight);
+            canvas.clipRect(translationX - am.M(15.0f), measuredHeight - am.M(15.0f), am.M(15.0f) + translationX, measuredHeight);
             canvas.rotate(45.0f, translationX, measuredHeight);
-            canvas.translate(0.0f, bm.M(3.0f));
+            canvas.translate(0.0f, am.M(3.0f));
         } else {
-            canvas.clipRect(translationX - bm.M(15.0f), measuredHeight, bm.M(15.0f) + translationX, bm.M(15.0f) + measuredHeight);
+            canvas.clipRect(translationX - am.M(15.0f), measuredHeight, am.M(15.0f) + translationX, am.M(15.0f) + measuredHeight);
             canvas.rotate(45.0f, translationX, measuredHeight);
-            canvas.translate(0.0f, -bm.M(3.0f));
+            canvas.translate(0.0f, -am.M(3.0f));
         }
-        rectF.set(translationX - bm.M(10.0f), measuredHeight - bm.M(10.0f), translationX + bm.M(10.0f), measuredHeight + bm.M(10.0f));
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+        rectF.set(translationX - am.M(10.0f), measuredHeight - am.M(10.0f), translationX + am.M(10.0f), measuredHeight + am.M(10.0f));
+        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
         canvas.restore();
         super.onDraw(canvas);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), 1073741824), i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(230.0f), 1073741824), i2);
     }
 
     @Override

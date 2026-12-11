@@ -60,12 +60,16 @@ public class VideoFileRenderer implements VideoSink {
             });
             return;
         }
-        jh6.j("Does not support uneven width or height");
+        ih6.i("Does not support uneven width or height");
         throw null;
     }
 
     public static void a(VideoFileRenderer videoFileRenderer, VideoFrame videoFrame) {
         videoFileRenderer.lambda$onFrame$0(videoFrame);
+    }
+
+    public static void b(VideoFileRenderer videoFileRenderer) {
+        videoFileRenderer.lambda$release$3();
     }
 
     public static void c(VideoFileRenderer videoFileRenderer, CountDownLatch countDownLatch) {
@@ -89,7 +93,7 @@ public class VideoFileRenderer implements VideoSink {
             Logging.d("VideoFileRenderer", "Video written to disk as " + this.outputFileName + ". The number of frames is " + this.frameCount + " and the dimensions of the frames are " + this.outputFileWidth + "x" + this.outputFileHeight + ".");
             this.fileThread.quit();
         } catch (IOException e) {
-            ffc.g("Error closing output file", e);
+            odc.g("Error closing output file", e);
         }
     }
 
@@ -101,7 +105,7 @@ public class VideoFileRenderer implements VideoSink {
             this.videoOutFile.write(this.outputFrameBuffer.array(), this.outputFrameBuffer.arrayOffset(), this.outputFrameSize);
             this.frameCount++;
         } catch (IOException e) {
-            ffc.g("Error writing video to disk", e);
+            odc.g("Error writing video to disk", e);
         }
     }
 
@@ -134,20 +138,20 @@ public class VideoFileRenderer implements VideoSink {
         videoFrame.release();
         VideoFrame.I420Buffer i420 = cropAndScale.toI420();
         cropAndScale.release();
-        this.fileThreadHandler.post(new izb(this, i420, videoFrame, (byte) 15));
+        this.fileThreadHandler.post(new ezb(this, i420, videoFrame, (byte) 16));
     }
 
     @Override
     public void onFrame(VideoFrame videoFrame) {
         videoFrame.retain();
-        this.renderThreadHandler.post(new rjc(this, videoFrame, (byte) 8));
+        this.renderThreadHandler.post(new hjc(this, videoFrame, (byte) 8));
     }
 
     public void release() {
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.renderThreadHandler.post(new rjc(this, countDownLatch, (byte) 9));
+        this.renderThreadHandler.post(new hjc(this, countDownLatch, (byte) 9));
         ThreadUtils.awaitUninterruptibly(countDownLatch);
-        this.fileThreadHandler.post(new inc(this, (byte) 0));
+        this.fileThreadHandler.post(new hub(this, (byte) 28));
         try {
             this.fileThread.join();
         } catch (InterruptedException e) {

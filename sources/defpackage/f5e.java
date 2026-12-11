@@ -1,17 +1,18 @@
 package defpackage;
+
+import java.io.Closeable;
 public abstract class f5e {
-    public static final boolean a(char c, char c2, boolean z) {
-        if (c == c2) {
-            return true;
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                mte.a(th, th2);
+            }
         }
-        if (!z) {
-            return false;
-        }
-        char upperCase = Character.toUpperCase(c);
-        char upperCase2 = Character.toUpperCase(c2);
-        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
-            return true;
-        }
-        return false;
     }
 }

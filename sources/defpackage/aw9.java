@@ -1,24 +1,41 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class aw9 extends zd0 {
-    public final int d;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class aw9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final cw9 a;
 
-    public aw9(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                return;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                return;
-        }
+    public aw9(cw9 cw9Var) {
+        this.a = cw9Var;
     }
 
-    public aw9() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", fw9.G);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    @Override
+    public final void onCameraInit() {
+        cw9 cw9Var = this.a;
+        bw9 bw9Var = cw9Var.a;
+        if (cw9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(bw9Var.getCameraSessionObject(), cw9Var.b, false, new aw9(cw9Var), new zv9(cw9Var, (byte) 1), bw9Var, true);
+    }
+
+    @Override
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        cw9 cw9Var = this.a;
+        cw9Var.d = currentTimeMillis;
+        am.r(cw9Var.h);
+        if (!cw9Var.y) {
+            if (j > 1000) {
+                cw9Var.a.destroy(true, null);
+                zp0 zp0Var = cw9Var.n;
+                if (zp0Var != null) {
+                    zp0Var.a(cw9Var.b, str, Long.valueOf(j));
+                    return;
+                }
+                return;
+            }
+            cw9Var.a(false);
+        }
     }
 }

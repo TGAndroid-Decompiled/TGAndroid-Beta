@@ -1,121 +1,81 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class avf extends sic {
-    public final byte b;
+import android.text.TextUtils;
+import com.google.android.gms.cast.CastDevice;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class avf {
+    public static final dk6 n = new dk6("SessionFlowSummary", null);
+    public static final String o = "21.4.0";
+    public static long p = System.currentTimeMillis();
+    public final wy2 a;
+    public final List b;
+    public final List c;
+    public final List d;
+    public final Map e;
+    public final uje f;
+    public final String g;
+    public final long h;
+    public final long i;
+    public we1 j;
+    public String k;
+    public String l;
+    public String m;
 
-    public avf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public avf(uje ujeVar, String str) {
+        wcf wcfVar = wcf.F;
+        wy2 wy2Var = new wy2((byte) 2);
+        wy2Var.c = wcfVar;
+        this.a = wy2Var;
+        this.b = DesugarCollections.synchronizedList(new ArrayList());
+        this.c = DesugarCollections.synchronizedList(new ArrayList());
+        this.d = DesugarCollections.synchronizedList(new ArrayList());
+        this.e = DesugarCollections.synchronizedMap(new HashMap());
+        this.f = ujeVar;
+        this.g = str;
+        this.h = System.currentTimeMillis();
+        long j = p;
+        p = 1 + j;
+        this.i = j;
     }
 
-    @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final void a(we1 we1Var) {
+        if (we1Var == null) {
+            b(2);
+            return;
+        }
+        f5f.e("Must be called from the main thread.");
+        CastDevice castDevice = we1Var.k;
+        if (castDevice == null) {
+            b(3);
+            return;
+        }
+        this.j = we1Var;
+        String str = this.l;
+        String str2 = castDevice.x;
+        if (str == null) {
+            this.l = str2;
+            this.m = castDevice.e;
+            we1Var.e();
+        } else if (!TextUtils.equals(str, str2)) {
+            b(5);
         }
     }
 
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    public final void b(int i) {
+        Integer valueOf = Integer.valueOf(i - 1);
+        Map map = this.e;
+        qjd qjdVar = (qjd) map.get(valueOf);
+        if (qjdVar == null) {
+            qjd qjdVar2 = new qjd(new l10(i));
+            qjdVar2.c = this.h;
+            map.put(valueOf, qjdVar2);
+            return;
         }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (bvf.g) {
-                    bvf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    bvf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (bvf.g) {
-                    bvf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    bvf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (bvf.g) {
-                    bvf.c(obj, j, b);
-                    return;
-                } else {
-                    bvf.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (bvf.g) {
-                    bvf.c(obj, j, b);
-                    return;
-                } else {
-                    bvf.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (bvf.g) {
-                    return bvf.j(obj, j);
-                }
-                return bvf.k(obj, j);
-            default:
-                if (bvf.g) {
-                    return bvf.j(obj, j);
-                }
-                return bvf.k(obj, j);
-        }
+        qjdVar.d.incrementAndGet();
+        qjdVar.b = System.currentTimeMillis();
     }
 }

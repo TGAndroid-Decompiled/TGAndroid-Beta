@@ -1,35 +1,28 @@
 package defpackage;
-public final class wa3 extends lob implements tv4 {
-    public qg9 a;
-    public byte b;
-    public Object c;
-    public final qg9 d;
-    public final xa3 e;
-    public final Object f;
-    public final boolean h;
+public final class wa3 {
+    public static final i23 b = new Object();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final lw2 e = new lw2((byte) 16);
+    public final oj9 a;
 
-    public wa3(qg9 qg9Var, xa3 xa3Var, Object obj, boolean z, gz2 gz2Var) {
-        super(2, gz2Var);
-        this.d = qg9Var;
-        this.e = xa3Var;
-        this.f = obj;
-        this.h = z;
+    public wa3(oj9 oj9Var) {
+        this.a = oj9Var;
     }
 
-    @Override
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        wa3 wa3Var = new wa3(this.d, this.e, this.f, this.h, gz2Var);
-        wa3Var.c = obj;
-        return wa3Var;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((wa3) create((ah4) obj, (gz2) obj2)).invokeSuspend(whc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wa3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length >= 0 && length <= 1) {
+            StringBuilder sb = new StringBuilder(str2.length() + str.length());
+            for (int i = 0; i < str.length(); i++) {
+                sb.append(str.charAt(i));
+                if (str2.length() > i) {
+                    sb.append(str2.charAt(i));
+                }
+            }
+            return sb.toString();
+        }
+        ih6.i("Invalid input received");
+        return null;
     }
 }

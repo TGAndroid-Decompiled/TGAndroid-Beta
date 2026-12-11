@@ -1,8 +1,21 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public abstract class bhd extends v86 implements DialogInterface.OnCancelListener {
-    public abstract void a(bv2 bv2Var, int i);
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
+public final class bhd implements ce8 {
+    public final BasePendingResult a;
+    public final qec b;
 
-    public abstract void b();
+    public bhd(qec qecVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(qecVar);
+        this.b = qecVar;
+    }
+
+    @Override
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
+    }
 }

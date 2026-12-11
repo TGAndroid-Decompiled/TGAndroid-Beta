@@ -1,5 +1,5 @@
 package defpackage;
-public final class ra0 extends b23 {
+public final class ra0 extends z13 {
     public final String a;
     public final String b;
 
@@ -12,8 +12,8 @@ public final class ra0 extends b23 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof b23) {
-            ra0 ra0Var = (ra0) ((b23) obj);
+        if (obj instanceof z13) {
+            ra0 ra0Var = (ra0) ((z13) obj);
             if (this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b)) {
                 return true;
             }
@@ -29,6 +29,6 @@ public final class ra0 extends b23 {
         StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
         sb.append(this.a);
         sb.append(", variantId=");
-        return k10.k(sb, this.b, "}");
+        return j10.k(sb, this.b, "}");
     }
 }

@@ -1,37 +1,121 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-public abstract class suf {
-    public static final ek6 a = new ek6("MediaSessionUtils", null);
+import sun.misc.Unsafe;
+public final class suf extends iic {
+    public final byte b;
 
-    public static ArrayList a(a7e a7eVar) {
-        try {
-            Parcel T = a7eVar.T(a7eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(pu7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", a7e.class.getSimpleName()};
-            ek6 ek6Var = a;
-            Log.e(ek6Var.a, ek6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    public suf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
     }
 
-    public static int[] b(a7e a7eVar) {
-        try {
-            Parcel T = a7eVar.T(a7eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", a7e.class.getSimpleName()};
-            ek6 ek6Var = a;
-            Log.e(ek6Var.a, ek6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (tuf.g) {
+                    tuf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    tuf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (tuf.g) {
+                    tuf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    tuf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (tuf.g) {
+                    tuf.c(obj, j, b);
+                    return;
+                } else {
+                    tuf.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (tuf.g) {
+                    tuf.c(obj, j, b);
+                    return;
+                } else {
+                    tuf.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (tuf.g) {
+                    return tuf.j(obj, j);
+                }
+                return tuf.k(obj, j);
+            default:
+                if (tuf.g) {
+                    return tuf.j(obj, j);
+                }
+                return tuf.k(obj, j);
         }
     }
 }

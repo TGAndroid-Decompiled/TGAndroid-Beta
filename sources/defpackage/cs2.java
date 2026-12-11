@@ -1,69 +1,16 @@
 package defpackage;
+public final class cs2 implements ss2 {
+    public final byte a;
+    public final Object b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class cs2 extends c4 {
-    public static final Parcelable.Creator<cs2> CREATOR = new eud((byte) 6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-
-    public cs2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof cs2)) {
-            return false;
-        }
-        cs2 cs2Var = (cs2) obj;
-        if (this.a != cs2Var.a || this.b != cs2Var.b || this.c != cs2Var.c || this.d != cs2Var.d) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
+    public cs2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        r7f.s(parcel, r);
+    public final Object d0(ao2 ao2Var) {
+        byte b = this.a;
+        return this.b;
     }
 }

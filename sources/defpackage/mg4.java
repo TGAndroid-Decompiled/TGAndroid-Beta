@@ -1,16 +1,21 @@
 package defpackage;
+public final class mg4 extends ez2 {
+    public og4 a;
+    public vf4 b;
+    public boolean c;
+    public Object d;
+    public final og4 e;
+    public int f;
 
-import java.util.LinkedHashSet;
-public final class mg4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final sga a;
-    public final fv4 b;
-    public final dv4 c;
+    public mg4(og4 og4Var, ez2 ez2Var) {
+        super(ez2Var);
+        this.e = og4Var;
+    }
 
-    public mg4(sga sgaVar, fv4 fv4Var, dv4 dv4Var) {
-        this.a = sgaVar;
-        this.b = fv4Var;
-        this.c = dv4Var;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

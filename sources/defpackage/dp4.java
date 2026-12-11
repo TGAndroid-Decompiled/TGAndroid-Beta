@@ -2,48 +2,77 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
+import android.graphics.Paint;
 import android.view.View;
-public final class dp4 extends View {
-    public final RectF a;
-    public final ok4 b;
-    public long c;
-    public final gp4 d;
+import android.view.ViewGroup;
+public final class dp4 extends ViewGroup {
+    public final ep4 a;
 
-    public dp4(gp4 gp4Var, Activity activity) {
+    public dp4(ep4 ep4Var, Activity activity) {
         super(activity);
-        this.d = gp4Var;
-        this.a = new RectF();
-        this.b = new ok4(this, (byte) 7);
+        this.a = ep4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        gp4 gp4Var = this.d;
-        km8 km8Var = gp4Var.b;
-        long duration = km8Var.getDuration();
-        if (duration > 0 && nwb.k2 != null) {
-            float a = r2f.a(((float) km8Var.k()) / ((float) duration), 0.0f, 1.0f);
-            float O = bm.O(1.5f);
-            RectF rectF = this.a;
-            rectF.set(O, O, getWidth() - O, getHeight() - O);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, nwb.k2);
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int i2;
+        ep4 ep4Var = this.a;
+        boolean z = ep4Var.d;
+        if (z && jwb.k3 != null) {
+            if (z) {
+                i = am.M(3.0f);
+            } else {
+                i = 0;
+            }
+            jwb.k3.setAlpha(255);
+            jwb.k3.setBounds(i - am.M(2.0f), i - am.M(1.0f), am.M(2.0f) + (ep4Var.A - i), am.M(2.0f) + (ep4Var.B - i));
+            jwb.k3.draw(canvas);
+            Paint paint = jwb.S1;
+            if (paint != null) {
+                paint.setColor(jwb.x0(null, jwb.ra, false));
+                canvas.drawCircle(ep4Var.A / 2.0f, ep4Var.B / 2.0f, ((i2 - (i << 1)) / 2.0f) - am.M(0.5f), jwb.S1);
+            }
         }
-        ok4 ok4Var = this.b;
-        removeCallbacks(ok4Var);
-        if (gp4Var.N) {
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        ep4 ep4Var = this.a;
+        if (ep4Var.d) {
+            super.draw(canvas);
             return;
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            gp4Var.u();
-        }
-        if (km8Var.g()) {
-            postInvalidateOnAnimation();
+        canvas.save();
+        canvas.scale(ep4Var.A / ep4Var.k.getWidth(), ep4Var.B / ep4Var.k.getHeight());
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        ep4 ep4Var = this.a;
+        if (ep4Var.d) {
+            i5 = am.M(3.0f);
         } else {
-            postDelayed(ok4Var, 250L);
+            i5 = 0;
         }
+        ep4Var.k.layout(i5, i5, ep4Var.A - i5, ep4Var.B - i5);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        ep4 ep4Var = this.a;
+        if (ep4Var.d) {
+            i3 = am.M(3.0f);
+        } else {
+            i3 = 0;
+        }
+        int i4 = i3 << 1;
+        ep4Var.k.measure(View.MeasureSpec.makeMeasureSpec(ep4Var.A - i4, 1073741824), View.MeasureSpec.makeMeasureSpec(ep4Var.B - i4, 1073741824));
     }
 }

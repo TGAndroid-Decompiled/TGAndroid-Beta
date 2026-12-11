@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.os.Build;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class de5 implements mc9 {
+public final class de5 implements dc9 {
     private final Path a = new Path();
     public final Paint b;
     public final xe5 c;
@@ -20,15 +20,15 @@ public final class de5 implements mc9 {
     }
 
     @Override
-    public final void m(View view, bd9 bd9Var, boolean z, boolean z2) {
+    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
         TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = bd9Var.f;
+        String str = sc9Var.f;
         if (str == null) {
             str = "👍";
         }
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         tL_textWithEntities.text = str;
-        long j = bd9Var.g;
+        long j = sc9Var.g;
         if (j != 0) {
             tL_messageEntityCustomEmoji.document_id = j;
             tL_messageEntityCustomEmoji.offset = 0;
@@ -43,7 +43,7 @@ public final class de5 implements mc9 {
         } else {
             dd5Var.l();
         }
-        n73 reactionsWindow = xe5Var.z1.getReactionsWindow();
+        l73 reactionsWindow = xe5Var.z1.getReactionsWindow();
         if (reactionsWindow != null && !reactionsWindow.r) {
             xe5Var.z1.getReactionsWindow().e();
             xe5Var.z1.k();
@@ -91,11 +91,11 @@ public final class de5 implements mc9 {
     }
 
     @Override
-    public final boolean t() {
+    public final boolean y() {
         return true;
     }
 
     @Override
-    public final void s() {
+    public final void t() {
     }
 }

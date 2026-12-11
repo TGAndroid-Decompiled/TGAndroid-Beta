@@ -1,134 +1,212 @@
 package defpackage;
 
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class as9 extends ReplacementSpan {
-    public final yr9 a;
-    public final TL_iv.textButton b;
-    public final RectF c = new RectF();
-    public float d;
-    public boolean e;
-    public int f;
-    public View h;
+public final class as9 extends qr9 {
+    public static Paint g0;
+    public final TL_iv.pageBlockMap Z;
+    public final ImageReceiver a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public boolean e0;
+    public Drawable f0;
 
-    public as9(defpackage.bt9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as9.<init>(bt9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    public as9(us9 us9Var, Rect rect, int i, TL_iv.pageBlockMap pageblockmap) {
+        super(us9Var, rect, i);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a0 = imageReceiver;
+        this.Z = pageblockmap;
+        imageReceiver.A1 = true;
+        int i2 = pageblockmap.w;
+        i2 = i2 <= 0 ? 100 : i2;
+        int i3 = pageblockmap.h;
+        int i4 = i3 > 0 ? i3 : 100;
+        int i5 = this.c;
+        int max = (int) ((i5 / Math.max(1, i2)) * i4);
+        Point point = am.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i5 = (int) ((max2 / Math.max(1, i4)) * i2);
+            max = max2;
+        }
+        this.b0 = i5;
+        this.c0 = max;
+        float f = i5;
+        float f2 = max;
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        us9 us9Var2 = this.a;
+        if (pageblockmap.geo == null) {
+            return;
+        }
+        int i6 = us9Var2.a;
+        int i7 = li7.s1(i6).h3;
+        this.d0 = i7;
+        float f3 = am.p;
+        int i8 = (int) (f / f3);
+        int i9 = (int) (f2 / f3);
+        int i10 = pageblockmap.zoom;
+        int i11 = i10 <= 0 ? 15 : i10;
+        TLRPC.GeoPoint geoPoint = pageblockmap.geo;
+        if (i7 == 2) {
+            imageReceiver.d0(vs5.p(g6d.b(geoPoint, i8, i9, i11, Math.min(2, (int) Math.ceil(f3)))), null, null, null, us9Var2.b, 0);
+        } else {
+            imageReceiver.e0(am.f0(i6, geoPoint.lat, geoPoint._long, i8, i9, true, i11, -1), null, null, null, 0L);
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        yr9 yr9Var = this.a;
-        int i7 = yr9Var.a.s;
-        int i8 = 0;
-        if (i7 > 0 && this.f > 0) {
-            i6 = 1;
-        } else {
-            i6 = 0;
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.c0 + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        return L();
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return rect.left + this.b0 + rect.right;
+    }
+
+    @Override
+    public final void U() {
+        View view = this.Y;
+        ImageReceiver imageReceiver = this.a0;
+        imageReceiver.p0(view);
+        imageReceiver.I();
+    }
+
+    @Override
+    public final void W() {
+        this.a0.K();
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        View view;
+        Paint paint = g0;
+        if (paint == null) {
+            paint = new Paint(1);
+            g0 = paint;
         }
-        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
-            ys9[] ys9VarArr = (ys9[]) ((Spanned) charSequence).getSpans(i, i2, ys9.class);
-            int length = ys9VarArr.length;
-            int i9 = 0;
-            while (true) {
-                if (i9 >= length) {
-                    break;
-                } else if ((ys9VarArr[i9].b & 15) == 14) {
-                    i6 = 1;
-                    break;
-                } else {
-                    i9++;
-                }
+        int i2 = jwb.gf;
+        us9 us9Var = this.a;
+        paint.setColor(jwb.w0(i2, us9Var.D));
+        boolean S = S();
+        boolean C = us9Var.C();
+        int i3 = 0;
+        if (!S && !C) {
+            i = us9Var.S;
+        } else {
+            i = 0;
+        }
+        if (!S && !C) {
+            i3 = us9Var.T;
+        }
+        ImageReceiver imageReceiver = this.a0;
+        int i4 = this.c0;
+        int i5 = this.b0;
+        if (C) {
+            RectF rectF = am.P;
+            rectF.set(0.0f, 0.0f, i5, i4);
+            canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), g0);
+            imageReceiver.q0(am.M(12.0f));
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawRect(-i, 0.0f, i5 + i3, i4, g0);
+        }
+        Drawable drawable = jwb.S4[us9Var.D() ? 1 : 0];
+        if (drawable != null) {
+            int intrinsicWidth = drawable.getIntrinsicWidth();
+            int intrinsicHeight = drawable.getIntrinsicHeight();
+            int i6 = (i5 - intrinsicWidth) / 2;
+            int i7 = (i4 - intrinsicHeight) / 2;
+            drawable.setBounds(i6, i7, intrinsicWidth + i6, intrinsicHeight + i7);
+            drawable.draw(canvas2);
+        }
+        imageReceiver.i0(-i, 0.0f, i + i5 + i3, i4);
+        imageReceiver.h(canvas2, null);
+        if (this.d0 == 2 && imageReceiver.E()) {
+            Drawable drawable2 = this.f0;
+            if (drawable2 == null && (view = this.Y) != null) {
+                drawable2 = view.getContext().getDrawable(2131231653).mutate();
+                this.f0 = drawable2;
+            }
+            if (drawable2 != null) {
+                int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
+                int intrinsicHeight2 = (int) (this.f0.getIntrinsicHeight() * 0.8f);
+                int i8 = (i5 - intrinsicWidth2) / 2;
+                int i9 = (i4 / 2) - intrinsicHeight2;
+                this.f0.setAlpha((int) (imageReceiver.i1 * 255.0f));
+                this.f0.setBounds(i8, i9, intrinsicWidth2 + i8, intrinsicHeight2 + i9);
+                this.f0.draw(canvas2);
             }
         }
-        if (i6 != 0) {
-            f2 = (i3 + i5) / 2.0f;
-        } else {
-            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
-        }
-        canvas.save();
-        if (!yr9Var.s) {
-            i8 = bm.M(1.0f);
-        }
-        int round = Math.round(f + i8);
-        int ceil = (int) Math.ceil((f2 - (yr9Var.d() / 2.0f)) + (i6 ^ 1));
-        float f3 = round;
-        float f4 = ceil;
-        this.c.set(f3, f4, round + yr9Var.e, yr9Var.d() + ceil);
-        canvas.translate(f3, f4);
-        yr9Var.b(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+    public final boolean Z(MotionEvent motionEvent) {
         boolean z;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8 = 0;
-        if (this.e && fontMetricsInt != null) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        Rect rect = this.b;
+        float f = x - rect.left;
+        float y = motionEvent.getY() - rect.top;
+        if (f >= 0.0f && f <= this.b0 && y >= 0.0f && y <= this.c0) {
             z = true;
         } else {
             z = false;
         }
-        if (z) {
-            i3 = fontMetricsInt.top;
-            i4 = fontMetricsInt.ascent;
-            i5 = fontMetricsInt.descent;
-            i6 = fontMetricsInt.bottom;
-            i7 = fontMetricsInt.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
-        }
-        int M = bm.M(8.0f);
-        int M2 = bm.M(10.0f);
-        yr9 yr9Var = this.a;
-        if (fontMetricsInt != null && yr9Var.s) {
-            float f = this.d;
-            int i9 = (int) (((-M2) - M) * f);
-            fontMetricsInt.top = i9;
-            int i10 = (int) ((M2 - M) * f);
-            fontMetricsInt.bottom = i10;
-            fontMetricsInt.ascent = i9;
-            fontMetricsInt.descent = i10;
-            fontMetricsInt.leading = 0;
-        }
-        if (z) {
-            fontMetricsInt.top = i3;
-            fontMetricsInt.ascent = i4;
-            fontMetricsInt.descent = i5;
-            fontMetricsInt.bottom = i6;
-            fontMetricsInt.leading = i7;
-            int i11 = this.f;
-            int i12 = i5 - i4;
-            if (i11 > i12) {
-                int i13 = i11 - i12;
-                int i14 = (i13 + 1) / 2;
-                int i15 = i4 - i14;
-                fontMetricsInt.ascent = i15;
-                fontMetricsInt.descent = i5 + (i13 - i14);
-                fontMetricsInt.top = Math.min(i3, i15);
-                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+        if (actionMasked == 0) {
+            if (z) {
+                this.e0 = true;
+                return true;
             }
+        } else if (actionMasked == 1) {
+            if (this.e0) {
+                this.e0 = false;
+                if (z) {
+                    TL_iv.pageBlockMap pageblockmap = this.Z;
+                    if (pageblockmap.geo != null && (view = this.Y) != null) {
+                        view.playSoundEffect(0);
+                        try {
+                            TLRPC.GeoPoint geoPoint = pageblockmap.geo;
+                            double d = geoPoint.lat;
+                            double d2 = geoPoint._long;
+                            this.Y.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+                            return true;
+                        } catch (Exception e) {
+                            lf4.g(e, true);
+                            return true;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (actionMasked == 3) {
+                this.e0 = false;
+            }
+            return this.e0;
         }
-        int i16 = yr9Var.e;
-        if (!yr9Var.s) {
-            i8 = bm.M(1.0f) << 1;
-        }
-        return i16 + i8;
+        return false;
     }
 }

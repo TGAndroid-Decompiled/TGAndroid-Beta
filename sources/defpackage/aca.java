@@ -1,11 +1,10 @@
 package defpackage;
+public final class aca extends dw4 implements rv4 {
+    public static final aca a = new dw4(2, cca.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-import android.content.Context;
-public final class aca extends xba {
-    public final bca d0;
-
-    public aca(bca bcaVar, zkb zkbVar, Context context, lba lbaVar, xx9 xx9Var) {
-        super(zkbVar, context, lbaVar, xx9Var);
-        this.d0 = bcaVar;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        int i = cca.a;
+        return new dca(((Number) obj).longValue(), (dca) obj2, 0);
     }
 }

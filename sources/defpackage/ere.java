@@ -1,15 +1,31 @@
 package defpackage;
-
-import java.util.Calendar;
-import java.util.Locale;
 public abstract class ere {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (edf.G == null) {
-                edf.G = new edf((byte) 15);
+    public static final Object a(long j, dz2 dz2Var) {
+        if (j > 0) {
+            gc1 gc1Var = new gc1(1, zye.a(dz2Var));
+            gc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(gc1Var.e).b(j, gc1Var);
             }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", lu2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+            Object q = gc1Var.q();
+            if (q == zz2.a) {
+                return q;
+            }
         }
-        return i;
+        return mhc.a;
+    }
+
+    public static final eg3 b(qz2 qz2Var) {
+        eg3 eg3Var;
+        oz2 oz2Var = qz2Var.get(pl2.b);
+        if (oz2Var instanceof eg3) {
+            eg3Var = (eg3) oz2Var;
+        } else {
+            eg3Var = null;
+        }
+        if (eg3Var == null) {
+            return jd3.a;
+        }
+        return eg3Var;
     }
 }

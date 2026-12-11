@@ -1,82 +1,78 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class st2 {
-    public static final long a;
-    public static final long b;
-    public static final int c = 0;
-    private volatile Object _next$volatile;
-    private volatile Object _prev$volatile;
+import android.os.SystemClock;
+public final class st2 {
+    public final epb a;
+    public boolean b;
 
-    static {
-        Unsafe unsafe = cy.a;
-        a = unsafe.objectFieldOffset(st2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(st2.class.getDeclaredField("_prev$volatile"));
+    public st2() {
+        this(epb.a);
     }
 
-    public st2(e7a e7aVar) {
-        this._prev$volatile = e7aVar;
-    }
-
-    public final void b() {
-        cy.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final st2 c() {
-        Object objectVolatile = cy.a.getObjectVolatile(this, a);
-        if (objectVolatile == dg3.a) {
-            return null;
+    public final synchronized void a() {
+        while (!this.b) {
+            this.a.getClass();
+            wait();
         }
-        return (st2) objectVolatile;
     }
 
-    public abstract boolean d();
-
-    public final void e() {
-        st2 st2Var;
-        st2 st2Var2;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = cy.a;
-            long j = b;
-            st2 st2Var3 = (st2) unsafe2.getObjectVolatile(this, j);
-            while (st2Var3 != null && st2Var3.d()) {
-                st2Var3 = (st2) cy.a.getObjectVolatile(st2Var3, j);
-            }
-            st2 c2 = c();
-            c2.getClass();
-            do {
-                st2Var = c2;
-                if (!st2Var.d()) {
-                    break;
-                }
-                c2 = st2Var.c();
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = cy.a.getObjectVolatile(st2Var, j);
-                if (((st2) objectVolatile) == null) {
-                    st2Var2 = null;
-                } else {
-                    st2Var2 = st2Var3;
-                }
-                do {
-                    unsafe = cy.a;
-                    if (unsafe.compareAndSwapObject(st2Var, b, objectVolatile, st2Var2)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(st2Var, j) == objectVolatile);
-            }
-            if (st2Var3 != null) {
-                unsafe.putObjectVolatile(st2Var3, a, st2Var);
-            }
-            if (!st2Var.d() || st2Var.c() == null) {
-                if (st2Var3 == null || !st2Var3.d()) {
-                    return;
-                }
+    public final synchronized void b() {
+        boolean z = false;
+        while (!this.b) {
+            try {
+                this.a.getClass();
+                wait();
+            } catch (InterruptedException unused) {
+                z = true;
             }
         }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final synchronized boolean c(long j) {
+        if (j <= 0) {
+            return this.b;
+        }
+        this.a.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = j + elapsedRealtime;
+        if (j2 < elapsedRealtime) {
+            b();
+        } else {
+            boolean z = false;
+            while (!this.b && elapsedRealtime < j2) {
+                try {
+                    this.a.getClass();
+                    wait(j2 - elapsedRealtime);
+                } catch (InterruptedException unused) {
+                    z = true;
+                }
+                this.a.getClass();
+                elapsedRealtime = SystemClock.elapsedRealtime();
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        return this.b;
+    }
+
+    public final synchronized void d() {
+        this.b = false;
+    }
+
+    public final synchronized boolean e() {
+        if (this.b) {
+            return false;
+        }
+        this.b = true;
+        notifyAll();
+        return true;
+    }
+
+    public st2(epb epbVar) {
+        this.a = epbVar;
     }
 }

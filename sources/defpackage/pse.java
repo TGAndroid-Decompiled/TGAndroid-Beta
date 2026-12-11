@@ -1,55 +1,17 @@
 package defpackage;
+public final class pse implements fy7 {
+    public static final pse a = new Object();
 
-import java.util.Arrays;
-public final class pse extends nte {
-    public final long a;
-
-    public pse(long j) {
-        this.a = j;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        nte nteVar = (nte) obj;
-        if (zza() != nteVar.zza()) {
-            return zza() - nteVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        int i = (Math.abs(this.a) > Math.abs(((pse) nteVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((pse) nteVar).a) ? 0 : -1));
-        if (i < 0) {
-            return -1;
-        }
-        if (i > 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && pse.class == obj.getClass() && this.a == ((pse) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        byte b;
-        if (this.a >= 0) {
-            b = 0;
-        } else {
-            b = 32;
-        }
-        return nte.c(b);
+        throw new ClassCastException();
     }
 }

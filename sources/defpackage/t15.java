@@ -5,7 +5,7 @@ import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-public final class t15 implements glc {
+public final class t15 implements xkc {
     public final byte a;
     public final d25 b;
 
@@ -34,7 +34,7 @@ public final class t15 implements glc {
                 TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                 updatebirthday.flags |= 1;
                 updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = xi7.s1(d25Var.a).Y1(njc.h(d25Var.a).e());
+                TLRPC.UserFull Y1 = li7.s1(d25Var.a).Y1(djc.h(d25Var.a).e());
                 if (Y1 != null) {
                     tL_birthday = Y1.birthday;
                     Y1.flags2 |= 32;
@@ -42,10 +42,10 @@ public final class t15 implements glc {
                 } else {
                     tL_birthday = null;
                 }
-                ConnectionsManager.getInstance(d25Var.a).sendRequest(updatebirthday, new no0(d25Var, Y1, tL_birthday, (byte) 27), 1024);
-                xi7.s1(d25Var.a).j2();
-                xi7.s1(d25Var.a).w4(0L, "BIRTHDAY_SETUP");
-                dv7.f(d25Var.a).k(110, new Object[0]);
+                ConnectionsManager.getInstance(d25Var.a).sendRequest(updatebirthday, new oo0(d25Var, Y1, tL_birthday, (byte) 27), 1024);
+                li7.s1(d25Var.a).j2();
+                li7.s1(d25Var.a).w4(0L, "BIRTHDAY_SETUP");
+                ru7.f(d25Var.a).k(110, new Object[0]);
                 d25Var.e2.O(true);
                 return;
         }

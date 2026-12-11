@@ -1,7 +1,17 @@
 package defpackage;
-public final class h1e extends rm7 implements qmb {
+public final class h1e implements fy7 {
+    public static final h1e a = new Object();
+
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+    }
+
     @Override
-    public final ib4[] a() {
-        return new ib4[]{r18.c};
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,29 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-public final class kj extends by7 {
-    public final int[] z0;
+import android.graphics.Point;
+import android.widget.LinearLayout;
+public final class kj extends LinearLayout {
+    public final byte a;
+    public boolean b;
+    public final ox7 c;
 
-    public kj(Context context, iwb iwbVar, int[] iArr) {
-        super(context, iwbVar);
-        this.z0 = iArr;
+    public kj(Context context, ox7 ox7Var, byte b) {
+        super(context);
+        this.a = b;
+        this.c = ox7Var;
+        this.b = false;
     }
 
     @Override
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        if (i2 == 0) {
-            return kh6.M0(2131753834, null);
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        int i3 = 5;
+        ox7 ox7Var = this.c;
+        switch (b) {
+            case 0:
+                jj jjVar = (jj) ox7Var;
+                this.b = true;
+                Point point = am.q;
+                if (point.x > point.y) {
+                    i3 = 3;
+                }
+                jjVar.setItemCount(i3);
+                jjVar.getLayoutParams().height = am.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            default:
+                pj pjVar = (pj) ox7Var;
+                this.b = true;
+                Point point2 = am.q;
+                if (point2.x > point2.y) {
+                    i3 = 3;
+                }
+                pjVar.setItemCount(i3);
+                pjVar.getLayoutParams().height = am.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
         }
-        if (i2 < 10080) {
-            return kh6.G(i2 / 1440, "Days", new Object[0]);
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
         }
-        if (i2 < 44640) {
-            return kh6.G(i2 / 1440, "Weeks", new Object[0]);
-        }
-        if (i2 < 525600) {
-            return kh6.G(i2 / 10080, "Months", new Object[0]);
-        }
-        return kh6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
     }
 }

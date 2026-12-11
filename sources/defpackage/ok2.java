@@ -13,9 +13,9 @@ public final class ok2 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        r7f.s(parcel, r);
+        i7f.s(parcel, r);
     }
 }

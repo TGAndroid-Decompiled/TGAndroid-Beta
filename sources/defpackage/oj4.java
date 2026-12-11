@@ -9,9 +9,9 @@ public final class oj4 extends AnimatorListenerAdapter {
     public final int c;
     public final View d;
 
-    public oj4(m8b m8bVar, float f, int i) {
+    public oj4(h8b h8bVar, float f, int i) {
         this.a = (byte) 1;
-        this.d = m8bVar;
+        this.d = h8bVar;
         this.b = f;
         this.c = i;
     }
@@ -36,15 +36,15 @@ public final class oj4 extends AnimatorListenerAdapter {
                 pj4Var.invalidate();
                 return;
             case 1:
-                m8b m8bVar = (m8b) view;
-                m8bVar.d0 = f2;
-                if (m8bVar.getValue() != i) {
-                    m8bVar.e(m8bVar.getValue());
+                h8b h8bVar = (h8b) view;
+                h8bVar.d0 = f2;
+                if (h8bVar.getValue() != i) {
+                    h8bVar.e(h8bVar.getValue());
                 }
-                m8bVar.invalidate();
+                h8bVar.invalidate();
                 return;
             default:
-                ((k6d) view).c(i, f2, false);
+                ((a6d) view).c(i, f2, false);
                 return;
         }
     }

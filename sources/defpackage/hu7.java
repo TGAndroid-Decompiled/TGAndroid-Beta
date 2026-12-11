@@ -1,591 +1,199 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.DrawFilter;
-import android.graphics.Matrix;
-import android.graphics.NinePatch;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Picture;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.RenderNode;
-import android.graphics.fonts.Font;
-import android.graphics.text.MeasuredText;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
 import android.os.Build;
-public final class hu7 extends Canvas {
-    public Canvas a;
+import android.os.Bundle;
+import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import org.telegram.messenger.NotificationBadge$AdwHomeBadger;
+import org.telegram.messenger.NotificationBadge$ApexHomeBadger;
+import org.telegram.messenger.NotificationBadge$AsusHomeBadger;
+import org.telegram.messenger.NotificationBadge$DefaultBadger;
+import org.telegram.messenger.NotificationBadge$HuaweiHomeBadger;
+import org.telegram.messenger.NotificationBadge$NewHtcHomeBadger;
+import org.telegram.messenger.NotificationBadge$NovaHomeBadger;
+import org.telegram.messenger.NotificationBadge$OPPOHomeBader;
+import org.telegram.messenger.NotificationBadge$SamsungHomeBadger;
+import org.telegram.messenger.NotificationBadge$SonyHomeBadger;
+import org.telegram.messenger.NotificationBadge$VivoHomeBadger;
+import org.telegram.messenger.NotificationBadge$XiaomiHomeBadger;
+import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
+import org.telegram.messenger.a;
+public abstract class hu7 {
+    public static final LinkedList a;
+    public static boolean b;
+    public static fu7 c;
+    public static ComponentName d;
 
-    @Override
-    public final boolean clipOutPath(Path path) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutPath(path);
+    static {
+        LinkedList linkedList = new LinkedList();
+        a = linkedList;
+        linkedList.add(NotificationBadge$AdwHomeBadger.class);
+        linkedList.add(NotificationBadge$ApexHomeBadger.class);
+        linkedList.add(NotificationBadge$NewHtcHomeBadger.class);
+        linkedList.add(NotificationBadge$NovaHomeBadger.class);
+        linkedList.add(NotificationBadge$SonyHomeBadger.class);
+        linkedList.add(NotificationBadge$XiaomiHomeBadger.class);
+        linkedList.add(NotificationBadge$AsusHomeBadger.class);
+        linkedList.add(NotificationBadge$HuaweiHomeBadger.class);
+        linkedList.add(NotificationBadge$OPPOHomeBader.class);
+        linkedList.add(NotificationBadge$SamsungHomeBadger.class);
+        linkedList.add(NotificationBadge$ZukHomeBadger.class);
+        linkedList.add(NotificationBadge$VivoHomeBadger.class);
+    }
+
+    public static boolean a(Intent intent) {
+        List<ResolveInfo> queryBroadcastReceivers = a.b.getPackageManager().queryBroadcastReceivers(intent, 0);
+        if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
+            return false;
         }
-        return false;
+        return true;
     }
 
-    @Override
-    public final boolean clipOutRect(float f, float f2, float f3, float f4) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(f, f2, f3, f4);
+    public static void b() {
+        fu7 fu7Var;
+        fu7 fu7Var2;
+        Context context = a.b;
+        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        if (launchIntentForPackage != null) {
+            d = launchIntentForPackage.getComponent();
+            Intent intent = new Intent("android.intent.action.MAIN");
+            intent.addCategory("android.intent.category.HOME");
+            ResolveInfo resolveActivity = context.getPackageManager().resolveActivity(intent, 65536);
+            if (resolveActivity != null) {
+                String str = resolveActivity.activityInfo.packageName;
+                Iterator it = a.iterator();
+                while (true) {
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    try {
+                        fu7Var2 = (fu7) ((Class) it.next()).newInstance();
+                    } catch (Exception unused) {
+                        fu7Var2 = null;
+                    }
+                    if (fu7Var2 != null && fu7Var2.b().contains(str)) {
+                        c = fu7Var2;
+                        break;
+                    }
+                }
+                if (c != null) {
+                    return;
+                }
+            }
+            List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 65536);
+            if (queryIntentActivities != null) {
+                for (int i = 0; i < queryIntentActivities.size(); i++) {
+                    String str2 = queryIntentActivities.get(i).activityInfo.packageName;
+                    Iterator it2 = a.iterator();
+                    while (true) {
+                        if (!it2.hasNext()) {
+                            break;
+                        }
+                        try {
+                            fu7Var = (fu7) ((Class) it2.next()).newInstance();
+                        } catch (Exception unused2) {
+                            fu7Var = null;
+                        }
+                        if (fu7Var != null && fu7Var.b().contains(str2)) {
+                            c = fu7Var;
+                            break;
+                        }
+                    }
+                    if (c != null) {
+                        break;
+                    }
+                }
+            }
+            if (c == null) {
+                String str3 = Build.MANUFACTURER;
+                if (str3.equalsIgnoreCase("Xiaomi")) {
+                    c = new fu7() {
+                        @Override
+                        public final void a(int i2) {
+                            Integer valueOf;
+                            Object obj = "";
+                            try {
+                                Object newInstance = Class.forName("android.app.MiuiNotification").newInstance();
+                                Field declaredField = newInstance.getClass().getDeclaredField("messageCount");
+                                declaredField.setAccessible(true);
+                                if (i2 == 0) {
+                                    valueOf = "";
+                                } else {
+                                    valueOf = Integer.valueOf(i2);
+                                }
+                                declaredField.set(newInstance, String.valueOf(valueOf));
+                            } catch (Throwable unused3) {
+                                Intent intent2 = new Intent("android.intent.action.APPLICATION_MESSAGE_UPDATE");
+                                intent2.putExtra("android.intent.extra.update_application_component_name", hu7.d.getPackageName() + "/" + hu7.d.getClassName());
+                                if (i2 != 0) {
+                                    obj = Integer.valueOf(i2);
+                                }
+                                intent2.putExtra("android.intent.extra.update_application_message_text", String.valueOf(obj));
+                                if (hu7.a(intent2)) {
+                                    am.f3(new ic7(intent2, (byte) 3));
+                                }
+                            }
+                        }
+
+                        @Override
+                        public final List b() {
+                            return Arrays.asList("com.miui.miuilite", "com.miui.home", "com.miui.miuihome", "com.miui.miuihome2", "com.miui.mihome", "com.miui.mihome2");
+                        }
+                    };
+                } else if (str3.equalsIgnoreCase("ZUK")) {
+                    c = new NotificationBadge$ZukHomeBadger();
+                } else if (str3.equalsIgnoreCase("OPPO")) {
+                    c = new fu7() {
+                        public int a = -1;
+
+                        @Override
+                        public final void a(int i2) {
+                            if (this.a != i2) {
+                                this.a = i2;
+                                try {
+                                    Bundle bundle = new Bundle();
+                                    bundle.putInt("app_badge_count", i2);
+                                    a.b.getContentResolver().call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", (String) null, bundle);
+                                } catch (Throwable unused3) {
+                                }
+                            }
+                        }
+
+                        @Override
+                        public final List b() {
+                            return Collections.singletonList("com.oppo.launcher");
+                        }
+                    };
+                } else if (str3.equalsIgnoreCase("VIVO")) {
+                    c = new fu7() {
+                        @Override
+                        public final void a(int i2) {
+                            Intent intent2 = new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
+                            intent2.setPackage("com.vivo.launcher");
+                            intent2.putExtra("packageName", a.b.getPackageName());
+                            intent2.putExtra("className", hu7.d.getClassName());
+                            intent2.putExtra("notificationNum", i2);
+                            a.b.sendBroadcast(intent2);
+                        }
+
+                        @Override
+                        public final List b() {
+                            return Arrays.asList("com.vivo.launcher");
+                        }
+                    };
+                } else {
+                    c = new NotificationBadge$DefaultBadger();
+                }
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final boolean clipPath(Path path) {
-        return this.a.clipPath(path);
-    }
-
-    @Override
-    public final boolean clipRect(float f, float f2, float f3, float f4) {
-        return false;
-    }
-
-    @Override
-    public final void concat(Matrix matrix) {
-        this.a.concat(matrix);
-    }
-
-    @Override
-    public final void disableZ() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.disableZ();
-        }
-    }
-
-    @Override
-    public final void drawARGB(int i, int i2, int i3, int i4) {
-        this.a.drawARGB(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void drawArc(RectF rectF, float f, float f2, boolean z, Paint paint) {
-        this.a.drawArc(rectF, f, f2, z, paint);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, Matrix matrix, Paint paint) {
-        this.a.drawBitmap(bitmap, matrix, paint);
-    }
-
-    @Override
-    public final void drawBitmapMesh(Bitmap bitmap, int i, int i2, float[] fArr, int i3, int[] iArr, int i4, Paint paint) {
-        this.a.drawBitmapMesh(bitmap, i, i2, fArr, i3, iArr, i4, paint);
-    }
-
-    @Override
-    public final void drawCircle(float f, float f2, float f3, Paint paint) {
-        this.a.drawCircle(f, f2, f3, paint);
-    }
-
-    @Override
-    public final void drawColor(long j, BlendMode blendMode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(j, blendMode);
-        }
-    }
-
-    @Override
-    public final void drawDoubleRoundRect(RectF rectF, float[] fArr, RectF rectF2, float[] fArr2, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawDoubleRoundRect(rectF, fArr, rectF2, fArr2, paint);
-        }
-    }
-
-    @Override
-    public final void drawGlyphs(int[] iArr, int i, float[] fArr, int i2, int i3, Font font, Paint paint) {
-        this.a.drawGlyphs(iArr, i, fArr, i2, i3, font, paint);
-    }
-
-    @Override
-    public final void drawLine(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawLine(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final void drawLines(float[] fArr, int i, int i2, Paint paint) {
-        this.a.drawLines(fArr, i, i2, paint);
-    }
-
-    @Override
-    public final void drawOval(RectF rectF, Paint paint) {
-        this.a.drawOval(rectF, paint);
-    }
-
-    @Override
-    public final void drawPaint(Paint paint) {
-        this.a.drawPaint(paint);
-    }
-
-    @Override
-    public final void drawPatch(NinePatch ninePatch, RectF rectF, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            this.a.drawPatch(ninePatch, rectF, paint);
-        }
-    }
-
-    @Override
-    public final void drawPath(Path path, Paint paint) {
-        this.a.drawPath(path, paint);
-    }
-
-    @Override
-    public final void drawPicture(Picture picture, RectF rectF) {
-        this.a.drawPicture(picture, rectF);
-    }
-
-    @Override
-    public final void drawPoint(float f, float f2, Paint paint) {
-        this.a.drawPoint(f, f2, paint);
-    }
-
-    @Override
-    public final void drawPoints(float[] fArr, int i, int i2, Paint paint) {
-        this.a.drawPoints(fArr, i, i2, paint);
-    }
-
-    @Override
-    public final void drawPosText(String str, float[] fArr, Paint paint) {
-        this.a.drawPosText(str, fArr, paint);
-    }
-
-    @Override
-    public final void drawRGB(int i, int i2, int i3) {
-        this.a.drawRGB(i, i2, i3);
-    }
-
-    @Override
-    public final void drawRect(Rect rect, Paint paint) {
-        this.a.drawRect(rect, paint);
-    }
-
-    @Override
-    public final void drawRenderNode(RenderNode renderNode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawRenderNode(renderNode);
-        }
-    }
-
-    @Override
-    public final void drawRoundRect(RectF rectF, float f, float f2, Paint paint) {
-        this.a.drawRoundRect(rectF, f, f2, paint);
-    }
-
-    @Override
-    public final void drawText(String str, float f, float f2, Paint paint) {
-        this.a.drawText(str, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextOnPath(char[] cArr, int i, int i2, Path path, float f, float f2, Paint paint) {
-        this.a.drawTextOnPath(cArr, i, i2, path, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextRun(char[] cArr, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(cArr, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override
-    public final void drawVertices(Canvas.VertexMode vertexMode, int i, float[] fArr, int i2, float[] fArr2, int i3, int[] iArr, int i4, short[] sArr, int i5, int i6, Paint paint) {
-        this.a.drawVertices(vertexMode, i, fArr, i2, fArr2, i3, iArr, i4, sArr, i5, i6, paint);
-    }
-
-    @Override
-    public final void enableZ() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.enableZ();
-        }
-    }
-
-    @Override
-    public final boolean getClipBounds(Rect rect) {
-        return this.a.getClipBounds(rect);
-    }
-
-    @Override
-    public final int getDensity() {
-        return this.a.getDensity();
-    }
-
-    @Override
-    public final DrawFilter getDrawFilter() {
-        return this.a.getDrawFilter();
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getHeight();
-    }
-
-    @Override
-    public final void getMatrix(Matrix matrix) {
-        this.a.getMatrix(matrix);
-    }
-
-    @Override
-    public final int getMaximumBitmapHeight() {
-        return this.a.getMaximumBitmapHeight();
-    }
-
-    @Override
-    public final int getMaximumBitmapWidth() {
-        return this.a.getMaximumBitmapWidth();
-    }
-
-    @Override
-    public final int getSaveCount() {
-        return this.a.getSaveCount();
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.a.getWidth();
-    }
-
-    @Override
-    public final boolean isOpaque() {
-        return this.a.isOpaque();
-    }
-
-    @Override
-    public final boolean quickReject(float f, float f2, float f3, float f4) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(f, f2, f3, f4);
-        }
-        return false;
-    }
-
-    @Override
-    public final void restore() {
-        this.a.restore();
-    }
-
-    @Override
-    public final void restoreToCount(int i) {
-        this.a.restoreToCount(i);
-    }
-
-    @Override
-    public final void rotate(float f) {
-        this.a.rotate(f);
-    }
-
-    @Override
-    public final int save() {
-        return this.a.save();
-    }
-
-    @Override
-    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint) {
-        return this.a.saveLayer(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final int saveLayerAlpha(RectF rectF, int i, int i2) {
-        return this.a.saveLayerAlpha(rectF, i, i2);
-    }
-
-    @Override
-    public final void scale(float f, float f2) {
-        this.a.scale(f, f2);
-    }
-
-    @Override
-    public final void setBitmap(Bitmap bitmap) {
-        this.a.setBitmap(bitmap);
-    }
-
-    @Override
-    public final void setDensity(int i) {
-        this.a.setDensity(i);
-    }
-
-    @Override
-    public final void setDrawFilter(DrawFilter drawFilter) {
-        this.a.setDrawFilter(drawFilter);
-    }
-
-    @Override
-    public final void setMatrix(Matrix matrix) {
-        this.a.setMatrix(matrix);
-    }
-
-    @Override
-    public final void skew(float f, float f2) {
-        this.a.skew(f, f2);
-    }
-
-    @Override
-    public final void translate(float f, float f2) {
-        this.a.translate(f, f2);
-    }
-
-    @Override
-    public final boolean clipRect(RectF rectF) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(Rect rect) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(int i, int i2, int i3, int i4) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(Rect rect, Region.Op op) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(RectF rectF, Region.Op op) {
-        return false;
-    }
-
-    @Override
-    public final void drawArc(float f, float f2, float f3, float f4, float f5, float f6, boolean z, Paint paint) {
-        this.a.drawArc(f, f2, f3, f4, f5, f6, z, paint);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, Rect rect, Rect rect2, Paint paint) {
-        this.a.drawBitmap(bitmap, rect, rect2, paint);
-    }
-
-    @Override
-    public final void drawLines(float[] fArr, Paint paint) {
-        this.a.drawLines(fArr, paint);
-    }
-
-    @Override
-    public final void drawOval(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawOval(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final void drawPicture(Picture picture) {
-        this.a.drawPicture(picture);
-    }
-
-    @Override
-    public final void drawPoints(float[] fArr, Paint paint) {
-        this.a.drawPoints(fArr, paint);
-    }
-
-    @Override
-    public final void drawPosText(char[] cArr, int i, int i2, float[] fArr, Paint paint) {
-        this.a.drawPosText(cArr, i, i2, fArr, paint);
-    }
-
-    @Override
-    public final void drawRect(RectF rectF, Paint paint) {
-        this.a.drawRect(rectF, paint);
-    }
-
-    @Override
-    public final void drawRoundRect(float f, float f2, float f3, float f4, float f5, float f6, Paint paint) {
-        this.a.drawRoundRect(f, f2, f3, f4, f5, f6, paint);
-    }
-
-    @Override
-    public final void drawText(String str, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(str, i, i2, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextOnPath(String str, Path path, float f, float f2, Paint paint) {
-        this.a.drawTextOnPath(str, path, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextRun(MeasuredText measuredText, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(measuredText, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override
-    public final boolean clipPath(Path path, Region.Op op) {
-        return this.a.clipPath(path, op);
-    }
-
-    @Override
-    public final boolean clipRect(float f, float f2, float f3, float f4, Region.Op op) {
-        return false;
-    }
-
-    @Override
-    public final void drawBitmap(int[] iArr, int i, int i2, float f, float f2, int i3, int i4, boolean z, Paint paint) {
-        this.a.drawBitmap(iArr, i, i2, f, f2, i3, i4, z, paint);
-    }
-
-    @Override
-    public final void drawPicture(Picture picture, Rect rect) {
-        this.a.drawPicture(picture, rect);
-    }
-
-    @Override
-    public final void drawRect(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawRect(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final void drawText(char[] cArr, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(cArr, i, i2, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextRun(CharSequence charSequence, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(charSequence, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override
-    public final int saveLayer(RectF rectF, Paint paint) {
-        return this.a.saveLayer(rectF, paint);
-    }
-
-    @Override
-    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i) {
-        return this.a.saveLayerAlpha(f, f2, f3, f4, i);
-    }
-
-    @Override
-    public final void drawBitmap(int[] iArr, int i, int i2, int i3, int i4, int i5, int i6, boolean z, Paint paint) {
-        this.a.drawBitmap(iArr, i, i2, i3, i4, i5, i6, z, paint);
-    }
-
-    @Override
-    public final void drawText(CharSequence charSequence, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(charSequence, i, i2, f, f2, paint);
-    }
-
-    @Override
-    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint, int i) {
-        return this.a.saveLayer(f, f2, f3, f4, paint, i);
-    }
-
-    @Override
-    public final int saveLayerAlpha(RectF rectF, int i) {
-        return this.a.saveLayerAlpha(rectF, i);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, Rect rect, RectF rectF, Paint paint) {
-        this.a.drawBitmap(bitmap, rect, rectF, paint);
-    }
-
-    @Override
-    public final int saveLayer(RectF rectF, Paint paint, int i) {
-        return this.a.saveLayer(rectF, paint, i);
-    }
-
-    @Override
-    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i, int i2) {
-        return this.a.saveLayerAlpha(f, f2, f3, f4, i, i2);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, float f, float f2, Paint paint) {
-        this.a.drawBitmap(bitmap, f, f2, paint);
-    }
-
-    @Override
-    public final void drawColor(int i, BlendMode blendMode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(i, blendMode);
-        }
-    }
-
-    @Override
-    public final void drawDoubleRoundRect(RectF rectF, float f, float f2, RectF rectF2, float f3, float f4, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawDoubleRoundRect(rectF, f, f2, rectF2, f3, f4, paint);
-        }
-    }
-
-    @Override
-    public final void drawPatch(NinePatch ninePatch, Rect rect, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            this.a.drawPatch(ninePatch, rect, paint);
-        }
-    }
-
-    @Override
-    public final void drawColor(int i) {
-        this.a.drawColor(i);
-    }
-
-    @Override
-    public final boolean clipOutRect(int i, int i2, int i3, int i4) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(i, i2, i3, i4);
-        }
-        return false;
-    }
-
-    @Override
-    public final void drawColor(int i, PorterDuff.Mode mode) {
-        this.a.drawColor(i, mode);
-    }
-
-    @Override
-    public final boolean quickReject(RectF rectF) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(rectF);
-        }
-        return false;
-    }
-
-    @Override
-    public final void drawColor(long j) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(j);
-        }
-    }
-
-    @Override
-    public final boolean clipOutRect(RectF rectF) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(rectF);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean quickReject(Path path) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(path);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean clipOutRect(Rect rect) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(rect);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean quickReject(RectF rectF, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(rectF, edgeType);
-    }
-
-    @Override
-    public final boolean quickReject(Path path, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(path, edgeType);
-    }
-
-    @Override
-    public final boolean quickReject(float f, float f2, float f3, float f4, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(f, f2, f3, f4, edgeType);
     }
 }

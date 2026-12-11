@@ -1,15 +1,21 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public interface r77 {
-    void G(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+import android.view.ActionProvider;
+public final class r77 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public fj4 b;
 
-    void G0(int i, int i2, CharSequence charSequence, boolean z);
+    public r77(u77 u77Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
+    }
 
-    void M0(String str);
-
-    Paint.FontMetricsInt g0();
-
-    void u0(TLRPC.TL_document tL_document, String str, Object obj);
+    @Override
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        fj4 fj4Var = this.b;
+        if (fj4Var != null) {
+            m77 m77Var = ((q77) fj4Var.b).n;
+            m77Var.h = true;
+            m77Var.p(true);
+        }
+    }
 }

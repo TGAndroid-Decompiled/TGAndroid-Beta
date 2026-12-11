@@ -1,3 +1,3 @@
 package defpackage;
-public final class nn5 {
+public abstract class nn5 {
 }

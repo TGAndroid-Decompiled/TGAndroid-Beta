@@ -1,17 +1,17 @@
 package defpackage;
-public final class p7f implements sy7 {
-    public static final p7f a = new Object();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
+public abstract class p7f {
+    public static final y6a a(Object obj) {
+        if (obj != cg3.a) {
+            return (y6a) obj;
+        }
+        xpb.d("Does not contain segment");
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public static final boolean b(Object obj) {
+        if (obj == cg3.a) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

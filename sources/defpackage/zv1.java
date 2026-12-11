@@ -1,291 +1,45 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class zv1 {
-    public pa7 a;
-    public int b;
-    public int c;
-    public byte[] e;
-    public boolean f;
-    public boolean h;
-    public String i;
-    public ArrayList j;
-    public TLRPC.TodoItem k;
-    public TLRPC.PollAnswer l;
-    public boolean m;
-    public ArrayList n;
-    public int o;
-    public boolean g = false;
-    public int d = -1;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
+public final class zv1 implements Runnable {
+    public final byte a;
+    public final fw1 b;
 
-    public zv1(int i, int i2, pa7 pa7Var) {
-        TLRPC.Message message;
-        this.a = pa7Var;
-        this.b = i;
-        this.c = i2;
-        boolean z = false;
-        if (pa7Var != null && (message = pa7Var.k) != null && message.rich_message != null) {
-            z = true;
-        }
-        this.m = z;
-        f();
+    public zv1(fw1 fw1Var, byte b) {
+        this.a = b;
+        this.b = fw1Var;
     }
 
-    public static zv1 b(int i, int i2, pa7 pa7Var) {
-        if (pa7Var == null) {
-            return null;
-        }
-        pa7.B0(pa7Var.k);
-        return new zv1(i, i2, pa7Var);
-    }
-
-    public static zv1 c(pa7 pa7Var) {
-        TLRPC.Message message = pa7Var.k;
-        if (message != null) {
-            if (message.message != null || (message != null && message.rich_message != null)) {
-                return b(0, Math.min(xi7.s1(pa7Var.K1).n4.Y1.f(), d(pa7Var)), pa7Var);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static int d(pa7 pa7Var) {
-        CharSequence charSequence;
-        TLRPC.Message message = pa7Var.k;
-        if (message != null) {
-            if (message != null && message.rich_message != null) {
-                bt9 bt9Var = pa7Var.y2;
-                if (bt9Var != null && (charSequence = bt9Var.q) != null) {
-                    return charSequence.length();
-                }
-                return 0;
-            }
-            String str = message.message;
-            if (str == null) {
-                return 0;
-            }
-            return str.length();
-        }
-        return 0;
-    }
-
-    public final void a(pa7 pa7Var) {
-        String str;
-        int i;
-        int i2;
-        TL_iv.RichMessage richMessage;
-        ft9 ft9Var;
-        int[] iArr;
-        boolean z = this.m;
-        TLRPC.Message message = pa7Var.k;
-        if (z) {
-            if (message != null && (richMessage = message.rich_message) != null) {
-                this.a = pa7Var;
-                String str2 = this.i;
-                if (str2 != null && !TextUtils.isEmpty(str2)) {
-                    ArrayList e = ft9.e(richMessage);
-                    StringBuilder sb = new StringBuilder();
-                    int i3 = 0;
-                    while (true) {
-                        ft9Var = null;
-                        if (i3 >= e.size()) {
-                            break;
-                        }
-                        if (i3 > 0) {
-                            sb.append('\n');
-                        }
-                        ft9.b((TL_iv.RichText) e.get(i3), sb, null);
-                        i3++;
-                    }
-                    if (sb.indexOf(str2) >= 0) {
-                        if (ft9.c(pa7Var)) {
-                            iArr = ft9.f(pa7Var, this.i, this.o);
-                        } else {
-                            iArr = null;
-                        }
-                        if (iArr != null) {
-                            ft9Var = ft9.k(iArr[0], iArr[1], pa7Var);
-                        }
-                        if (ft9Var != null) {
-                            this.b = iArr[0];
-                            this.c = iArr[1];
-                            e(ft9Var.b, ft9Var.a);
-                        } else {
-                            this.b = -1;
-                            this.c = -1;
-                        }
-                        this.f = false;
-                        return;
-                    }
-                }
-                this.b = 0;
-                this.c = Math.min(xi7.s1(pa7Var.K1).n4.Y1.f(), d(pa7Var));
-                this.f = true;
+    @Override
+    public final void run() {
+        iq5 iq5Var;
+        iq5 iq5Var2;
+        byte b = this.a;
+        fw1 fw1Var = this.b;
+        switch (b) {
+            case 0:
+                fw1Var.e = new SparseIntArray();
+                hw1 hw1Var = fw1Var.G;
+                b97 b97Var = (b97) hw1Var.getThemedDrawable("drawableMsgOut");
+                fw1Var.t = b97Var;
+                iq5Var = ((e) hw1Var).parentLayout;
+                b97Var.J = iq5Var.getMessageDrawableOutStart();
+                b97 b97Var2 = (b97) hw1Var.getThemedDrawable("drawableMsgOutMedia");
+                fw1Var.u = b97Var2;
+                iq5Var2 = ((e) hw1Var).parentLayout;
+                b97Var2.J = iq5Var2.getMessageDrawableOutMediaStart();
+                fw1Var.t.K = 0.0f;
+                fw1Var.u.K = 0.0f;
+                hw1Var.fd();
+                fw1Var.u(0.0f);
                 return;
-            }
-            mf4.d("ReplyQuote.checkEdit: rich message is null");
-            this.f = false;
-        } else if (message != null && (str = message.message) != null) {
-            int i4 = this.c;
-            if (i4 >= this.b && i4 <= str.length() && this.b <= pa7Var.k.message.length() && (i = this.b) >= 0 && (i2 = this.c) >= 0) {
-                if (TextUtils.equals(this.i, pa7Var.k.message.substring(i, i2))) {
-                    this.a = pa7Var;
-                    f();
-                    this.f = false;
-                    return;
-                }
-                int indexOf = pa7Var.k.message.indexOf(this.i);
-                if (indexOf >= 0) {
-                    this.a = pa7Var;
-                    this.c = (this.c - this.b) + indexOf;
-                    this.b = indexOf;
-                    f();
-                    this.f = false;
-                    return;
-                }
-                this.a = pa7Var;
-                this.b = 0;
-                this.c = pa7Var.k.message.length();
-                f();
-                this.f = true;
+            default:
+                fw1Var.t.J = null;
+                fw1Var.u.J = null;
+                fw1Var.e = null;
+                fw1Var.u(1.0f);
                 return;
-            }
-            mf4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + pa7Var.k.message.length() + ")");
-            this.f = false;
-        } else {
-            mf4.d("ReplyQuote.checkEdit: message is null");
-            this.f = false;
         }
-    }
-
-    public final void e(int i, ArrayList arrayList) {
-        this.n = arrayList;
-        this.o = i;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList();
-            this.j = arrayList2;
-            this.i = ft9.h(arrayList, arrayList2);
-            return;
-        }
-        this.n = null;
-        this.i = null;
-        this.j = null;
-    }
-
-    public final void f() {
-        TLRPC.Message message;
-        String str;
-        int i;
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji;
-        int i2;
-        if (this.m) {
-            int i3 = this.b;
-            if (i3 >= 0 && (i2 = this.c) >= 0) {
-                ft9 k = ft9.k(i3, i2, this.a);
-                if (k == null) {
-                    mf4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
-                    e(0, null);
-                    return;
-                }
-                e(k.b, k.a);
-                return;
-            }
-            return;
-        }
-        pa7 pa7Var = this.a;
-        if (pa7Var != null && (message = pa7Var.k) != null && (str = message.message) != null) {
-            if (this.g) {
-                TLRPC.TodoItem Z = pa7.Z(this.d, pa7Var);
-                if (Z == null) {
-                    mf4.d("ReplyQuote: todo task is not found");
-                    return;
-                } else {
-                    this.k = Z;
-                    return;
-                }
-            } else if (this.h) {
-                TLRPC.PollAnswer X = pa7.X(pa7Var, this.e);
-                if (X == null) {
-                    mf4.d("ReplyQuote: poll item is not found");
-                    return;
-                } else {
-                    this.l = X;
-                    return;
-                }
-            } else {
-                int i4 = this.c;
-                if (i4 >= this.b && i4 <= str.length() && this.b <= this.a.k.message.length() && (i = this.b) >= 0 && this.c >= 0) {
-                    String str2 = this.a.k.message;
-                    int max = Math.max(0, i);
-                    while (max < this.c && Character.isWhitespace(str2.charAt(max))) {
-                        max++;
-                    }
-                    int min = Math.min(this.c, str2.length());
-                    while (min > max && Character.isWhitespace(str2.charAt(min - 1))) {
-                        min--;
-                    }
-                    if (max == min) {
-                        mf4.d("ReplyQuote: message is full of whitespace");
-                        return;
-                    }
-                    this.i = this.a.k.message.substring(max, min);
-                    ArrayList arrayList = this.j;
-                    if (arrayList != null) {
-                        arrayList.clear();
-                    }
-                    ArrayList<TLRPC.MessageEntity> arrayList2 = this.a.k.entities;
-                    if (arrayList2 != null && !arrayList2.isEmpty()) {
-                        for (int i5 = 0; i5 < this.a.k.entities.size(); i5++) {
-                            TLRPC.MessageEntity messageEntity = this.a.k.entities.get(i5);
-                            int i6 = messageEntity.offset;
-                            int i7 = messageEntity.length + i6;
-                            Typeface typeface = bm.a;
-                            if (Math.max(max, min) >= Math.min(i6, i7) && Math.max(i6, i7) >= Math.min(max, min)) {
-                                if (messageEntity instanceof TLRPC.TL_messageEntityBold) {
-                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityBold();
-                                } else if (messageEntity instanceof TLRPC.TL_messageEntityItalic) {
-                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityItalic();
-                                } else if (messageEntity instanceof TLRPC.TL_messageEntityUnderline) {
-                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityUnderline();
-                                } else if (messageEntity instanceof TLRPC.TL_messageEntityStrike) {
-                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityStrike();
-                                } else if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
-                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntitySpoiler();
-                                } else if (messageEntity instanceof TLRPC.TL_messageEntityCustomEmoji) {
-                                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = new TLRPC.TL_messageEntityCustomEmoji();
-                                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji3 = (TLRPC.TL_messageEntityCustomEmoji) messageEntity;
-                                    tL_messageEntityCustomEmoji2.document_id = tL_messageEntityCustomEmoji3.document_id;
-                                    tL_messageEntityCustomEmoji2.document = tL_messageEntityCustomEmoji3.document;
-                                    tL_messageEntityCustomEmoji = tL_messageEntityCustomEmoji2;
-                                }
-                                int i8 = messageEntity.offset;
-                                int i9 = i8 - max;
-                                int i10 = (i8 + messageEntity.length) - max;
-                                if ((i9 >= 0 || i10 >= 0) && (i9 <= min || i10 <= min)) {
-                                    tL_messageEntityCustomEmoji.offset = Math.max(0, i9);
-                                    tL_messageEntityCustomEmoji.length = Math.min(i10, min - max) - tL_messageEntityCustomEmoji.offset;
-                                    ArrayList arrayList3 = this.j;
-                                    if (arrayList3 == null) {
-                                        arrayList3 = new ArrayList();
-                                        this.j = arrayList3;
-                                    }
-                                    arrayList3.add(tL_messageEntityCustomEmoji);
-                                }
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                mf4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
-                return;
-            }
-        }
-        mf4.d("ReplyQuote: message is null");
     }
 }

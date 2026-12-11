@@ -1,22 +1,54 @@
 package defpackage;
+public final class an7 implements il7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-import android.os.Build;
-import java.lang.reflect.Method;
-public final class an7 {
-    public Method a;
-    public Method b;
-    public Method c;
-
-    public an7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public an7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
+    @Override
+    public final sr4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+        if (obj != null && an7.class == obj.getClass()) {
+            an7 an7Var = (an7) obj;
+            if (this.a == an7Var.a && this.b == an7Var.b && this.c == an7Var.c && this.d == an7Var.d && this.e == an7Var.e) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = z1f.b(this.b);
+        int b2 = z1f.b(this.c);
+        int b3 = z1f.b(this.d);
+        return z1f.b(this.e) + ((b3 + ((b2 + ((b + ((z1f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    }
+
+    @Override
+    public final void b(sy6 sy6Var) {
     }
 }

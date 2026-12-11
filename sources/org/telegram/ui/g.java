@@ -28,17 +28,17 @@ public final class g extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            px pxVar = oVar.L;
-            if (pxVar != null) {
-                pxVar.z();
+            ox oxVar = oVar.L;
+            if (oxVar != null) {
+                oxVar.z();
             }
             for (int size = arrayList.size() - 1; size > this.a; size--) {
                 arrayList2.add(arrayList.remove(size));
             }
             oVar.Q0.Q(oVar.v0[0].b);
-            pub pubVar = oVar.Q0;
-            pubVar.z0 = oVar.v0[0].d;
-            pubVar.e(true);
+            lub lubVar = oVar.Q0;
+            lubVar.z0 = oVar.v0[0].d;
+            lubVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
@@ -48,11 +48,11 @@ public final class g extends AnimatorListenerAdapter {
             while (i < size2) {
                 Object obj = arrayList2.get(i);
                 i++;
-                if (obj instanceof ww) {
-                    ((ww) obj).a();
+                if (obj instanceof vw) {
+                    ((vw) obj).a();
                 }
                 if (obj instanceof TLRPC.WebPage) {
-                    z6d.o((TLRPC.WebPage) obj);
+                    p6d.o((TLRPC.WebPage) obj);
                 }
             }
         } else {

@@ -1,11 +1,74 @@
 package defpackage;
-public final class cva {
-    public float a;
-    public float b;
-    public boolean c;
 
-    public cva(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
+public abstract class cva extends bva {
+    public Activity T;
+    public final Rect U;
+    public int V;
+    public boolean W;
+
+    public cva(Context context, Activity activity) {
+        super(context, null);
+        this.U = new Rect();
+        setActivity(activity);
+    }
+
+    @Override
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.U;
+        getWindowVisibleDisplayFrame(rect);
+        int i = 0;
+        if (this.W) {
+            int height = rootView.getHeight();
+            if (rect.top != 0) {
+                i = am.m;
+            }
+            return ((height - i) - am.r1(rootView)) - (rect.bottom - rect.top);
+        }
+        int height2 = (this.T.getWindow().getDecorView().getHeight() - am.r1(rootView)) - rootView.getBottom();
+        if (height2 <= Math.max(am.M(10.0f), am.m)) {
+            return 0;
+        }
+        return height2;
+    }
+
+    @Override
+    public void K() {
+        boolean z;
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.V = J();
+        Point point = am.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        post(new cb8((byte) 13, this, z));
+    }
+
+    @Override
+    public int getKeyboardHeight() {
+        return this.V;
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setActivity(Activity activity) {
+        this.T = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.W = z;
     }
 }

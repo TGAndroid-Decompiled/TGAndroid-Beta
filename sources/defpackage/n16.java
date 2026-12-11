@@ -1,19 +1,6 @@
 package defpackage;
 
-import android.content.Context;
-public final class n16 extends hf9 {
-    public final r16 g3;
-
-    public n16(r16 r16Var, Context context) {
-        super(context, null);
-        this.g3 = r16Var;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.g3.p1) {
-            return;
-        }
-        super.requestLayout();
-    }
+import org.telegram.tgnet.TLRPC;
+public interface n16 {
+    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
 }

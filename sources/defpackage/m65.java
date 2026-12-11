@@ -1,9 +1,9 @@
 package defpackage;
-public final class m65 extends bt8 {
+public final class m65 extends rs8 {
     public final byte r;
 
-    public m65(int i, int i2, int i3, int i4, iwb iwbVar, byte b) {
-        super(i, i2, i3, i4, iwbVar);
+    public m65(int i, int i2, int i3, int i4, ewb ewbVar, byte b) {
+        super(i, i2, i3, i4, ewbVar);
         this.r = b;
     }
 
@@ -11,9 +11,9 @@ public final class m65 extends bt8 {
     public final int c(int i) {
         switch (this.r) {
             case 0:
-                return nwb.E0(i);
+                return jwb.E0(i);
             default:
-                return nwb.E0(i);
+                return jwb.E0(i);
         }
     }
 }

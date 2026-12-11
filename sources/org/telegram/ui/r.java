@@ -37,13 +37,13 @@ public final class r extends AnimatorListenerAdapter {
         }
         photoViewer.G.setVisibility(0);
         if (photoViewer.j2) {
-            vk8 vk8Var = photoViewer.R1;
-            if (vk8Var.getTag() != null) {
+            lk8 lk8Var = photoViewer.R1;
+            if (lk8Var.getTag() != null) {
                 i = 0;
             } else {
                 i = 4;
             }
-            vk8Var.setVisibility(i);
+            lk8Var.setVisibility(i);
         }
         if (!photoViewer.e2 && !photoViewer.f2) {
             int i2 = photoViewer.d2;

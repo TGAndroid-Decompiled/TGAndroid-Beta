@@ -1,38 +1,31 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class fr3 {
-    public static ArrayList j;
-    public static fr3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final pw m = new pw((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public p1 i;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class fr3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final wy2 a;
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = o21.a;
-            mf4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) bh4.l(1, arrayList);
-            } else {
-                j = new ArrayList(100);
+    public fr3(wy2 wy2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = wy2Var;
+    }
+
+    @Override
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                lf4.g(e, true);
             }
-            bm.f3(m);
         }
-        j.add(runnable);
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

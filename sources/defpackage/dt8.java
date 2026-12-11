@@ -1,212 +1,314 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public class dt8 extends ImageView {
-    public static final int M = 0;
-    public Paint E;
-    public ImageReceiver F;
-    public qm G;
-    public float H;
-    public boolean I;
-    public boolean J;
-    public qf1 K;
-    public Integer L;
-    public final byte a;
-    public final float[] b;
-    public final n3b c;
-    public final iwb d;
-    public boolean e;
-    public final float f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public LinearGradient w;
-    Path x;
-    public Paint y;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class dt8 extends FrameLayout {
+    public boolean a;
+    public boolean b;
+    public final Paint c;
+    public final PremiumPreviewFragment d;
 
-    public dt8(int i, iwb iwbVar, Context context) {
+    public dt8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
         super(context);
-        int i2;
-        this.b = new float[3];
-        this.f = 1.0f;
-        this.h = false;
-        this.n = -1;
-        this.w = null;
-        this.x = new Path();
-        this.y = new Paint(1);
-        this.H = 1.0f;
-        this.a = i;
-        this.d = iwbVar;
-        if (i == 0) {
-            i2 = 2131232318;
-        } else {
-            i2 = 2131232255;
-        }
-        setImageResource(i2);
-        if (i == 0) {
-            n3b n3bVar = new n3b(5);
-            this.c = n3bVar;
-            n3bVar.g();
-            n3bVar.L = false;
-            n3bVar.s = (byte) 4;
-            n3bVar.t = (byte) 4;
-            n3bVar.r = (byte) 2;
-            n3bVar.o = 0.1f;
-            n3bVar.c();
-        } else if (i == 2) {
-            this.f = 0.8f;
-            this.y.setColor(nwb.x0(null, nwb.a7, false));
-        } else if (i == 3) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232063);
-        } else if (i == 4) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232211);
-        }
+        this.d = premiumPreviewFragment;
+        this.c = new Paint(1);
     }
 
-    public final void a() {
-        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
-            int i = this.n;
-            float[] fArr = this.b;
-            Color.colorToHSV(i, fArr);
-            fArr[1] = fArr[1] * 1.0f;
-            if (fArr[2] > 0.7f) {
-                fArr[2] = 0.7f;
-            }
-            int HSVToColor = Color.HSVToColor(fArr);
-            int i2 = nwb.d6;
-            iwb iwbVar = this.d;
-            int f = vo2.f(0.5f, HSVToColor, nwb.w0(i2, iwbVar));
-            int f2 = vo2.f(0.4f, HSVToColor, nwb.w0(i2, iwbVar));
-            if (this.w == null || this.r != f2 || this.s != f) {
-                if (this.J) {
-                    Paint paint = this.y;
-                    this.E = paint;
-                    paint.setAlpha(255);
-                    this.H = 0.0f;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        View view;
+        int bottom;
+        a aVar;
+        a aVar2;
+        a aVar3;
+        float f;
+        a aVar4;
+        float f2;
+        k3b k3bVar;
+        float f3;
+        ?? r11;
+        Canvas canvas2;
+        iq5 iq5Var;
+        iq5 iq5Var2;
+        a aVar5;
+        a aVar6;
+        a aVar7;
+        PremiumPreviewFragment premiumPreviewFragment = this.d;
+        boolean z = premiumPreviewFragment.i0;
+        rs8 rs8Var = premiumPreviewFragment.n0;
+        if (Build.VERSION.SDK_INT >= 31 && premiumPreviewFragment.x0 != null) {
+            premiumPreviewFragment.o0();
+        }
+        if (!premiumPreviewFragment.a0) {
+            boolean z2 = premiumPreviewFragment.b0;
+            float f4 = premiumPreviewFragment.c0;
+            if (z2) {
+                float f5 = f4 + 0.016f;
+                premiumPreviewFragment.c0 = f5;
+                if (f5 > 3.0f) {
+                    premiumPreviewFragment.b0 = false;
                 }
-                this.y = new Paint(1);
-                this.r = f2;
-                this.s = f;
-                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
-                this.w = linearGradient;
-                this.y.setShader(linearGradient);
-                invalidate();
+            } else {
+                float f6 = f4 - 0.016f;
+                premiumPreviewFragment.c0 = f6;
+                if (f6 < 1.0f) {
+                    premiumPreviewFragment.b0 = true;
+                }
             }
         }
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.F;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        if (this.a != 0) {
-            a();
+        if (premiumPreviewFragment.a.getLayoutManager() != null) {
+            view = premiumPreviewFragment.a.getLayoutManager().m(0);
+        } else {
+            view = null;
+        }
+        if (view == null) {
+            bottom = 0;
+        } else {
+            bottom = view.getBottom();
+        }
+        premiumPreviewFragment.d0 = bottom;
+        aVar = ((e) premiumPreviewFragment).actionBar;
+        float f7 = 16.0f;
+        int M = am.M(16.0f) + aVar.getBottom();
+        float f8 = 1.0f - ((premiumPreviewFragment.d0 - M) / (premiumPreviewFragment.Z - M));
+        premiumPreviewFragment.g0 = f8;
+        premiumPreviewFragment.g0 = Utilities.i(f8, 1.0f, 0.0f);
+        aVar2 = ((e) premiumPreviewFragment).actionBar;
+        int M2 = am.M(16.0f) + aVar2.getBottom();
+        int i = premiumPreviewFragment.d0;
+        if (i < M2) {
+            premiumPreviewFragment.d0 = M2;
+            i = M2;
+        }
+        float f9 = premiumPreviewFragment.r0;
+        premiumPreviewFragment.r0 = 0.0f;
+        if (i < am.M(30.0f) + M2) {
+            premiumPreviewFragment.r0 = ((am.M(30.0f) + M2) - premiumPreviewFragment.d0) / am.M(30.0f);
+        }
+        if (premiumPreviewFragment.X) {
+            premiumPreviewFragment.r0 = 1.0f;
+            premiumPreviewFragment.g0 = 1.0f;
+        }
+        if (f9 != premiumPreviewFragment.r0) {
+            premiumPreviewFragment.a.invalidate();
+        }
+        int i2 = premiumPreviewFragment.d0;
+        aVar3 = ((e) premiumPreviewFragment).actionBar;
+        int measuredHeight = i2 - ((premiumPreviewFragment.V.getMeasuredHeight() + aVar3.getMeasuredHeight()) - premiumPreviewFragment.Y);
+        if (premiumPreviewFragment.V.e.getVisibility() == 0) {
+            f = 24.0f;
+        } else {
+            f = 16.0f;
+        }
+        int M3 = am.M(f) + measuredHeight;
+        aVar4 = ((e) premiumPreviewFragment).actionBar;
+        float max = Math.max((((((aVar4.getMeasuredHeight() - premiumPreviewFragment.Y) - premiumPreviewFragment.V.a.getMeasuredHeight()) / 2.0f) + premiumPreviewFragment.Y) - premiumPreviewFragment.V.getTop()) - premiumPreviewFragment.V.a.getTop(), am.M(24.0f) + M3);
+        float M4 = ((-max) / 4.0f) + am.M(16.0f);
+        premiumPreviewFragment.V.setTranslationY(max);
+        pb4 pb4Var = premiumPreviewFragment.V.d;
+        if (premiumPreviewFragment.h0) {
+            f7 = 9.0f;
+        }
+        pb4Var.setTranslationY(M4 + am.M(f7));
+        float f10 = premiumPreviewFragment.g0;
+        float A = ah4.A(1.0f, f10, 0.4f, 0.6f);
+        if (f10 > 0.5f) {
+            f2 = (f10 - 0.5f) / 0.5f;
+        } else {
+            f2 = 0.0f;
+        }
+        float f11 = 1.0f - f2;
+        premiumPreviewFragment.V.d.setScaleX(A);
+        premiumPreviewFragment.V.d.setScaleY(A);
+        premiumPreviewFragment.V.d.setAlpha(f11);
+        premiumPreviewFragment.V.b.setAlpha(f11);
+        premiumPreviewFragment.V.e.setAlpha(f11);
+        premiumPreviewFragment.W.setAlpha(1.0f - premiumPreviewFragment.g0);
+        premiumPreviewFragment.W.setTranslationY(premiumPreviewFragment.V.c.getY() + premiumPreviewFragment.V.getY() + ((-(k3bVar.getMeasuredHeight() - premiumPreviewFragment.V.d.getMeasuredWidth())) / 2.0f));
+        float M5 = am.M(72.0f) - premiumPreviewFragment.V.a.getLeft();
+        float f12 = premiumPreviewFragment.g0;
+        if (f12 > 0.3f) {
+            f3 = (f12 - 0.3f) / 0.7f;
+        } else {
+            f3 = 0.0f;
+        }
+        premiumPreviewFragment.V.a.setTranslationX((1.0f - r63.h.getInterpolation(1.0f - f3)) * M5);
+        jt8 jt8Var = premiumPreviewFragment.V;
+        jt8Var.d.b.s = (((getMeasuredWidth() * 0.1f) * premiumPreviewFragment.c0) + (premiumPreviewFragment.V.c.getX() + jt8Var.getX())) / getMeasuredWidth();
+        jt8 jt8Var2 = premiumPreviewFragment.V;
+        jt8Var2.d.b.t = (premiumPreviewFragment.V.c.getY() + jt8Var2.getY()) / getMeasuredHeight();
+        if (!premiumPreviewFragment.a0) {
+            invalidate();
+            premiumPreviewFragment.L.invalidate();
+            premiumPreviewFragment.K.invalidate();
+        }
+        rs8Var.d(0, (-getMeasuredWidth()) * 0.1f * premiumPreviewFragment.c0, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
+        if (z) {
+            int i3 = jwb.a7;
+            int themedColor = premiumPreviewFragment.getThemedColor(i3);
+            Paint paint = this.c;
+            paint.setColor(themedColor);
+            boolean z3 = false;
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+            if (premiumPreviewFragment.r0 > 0.0f) {
+                aVar6 = ((e) premiumPreviewFragment).actionBar;
+                if (aVar6 != null) {
+                    paint.setColor(vo2.f(premiumPreviewFragment.r0, premiumPreviewFragment.getThemedColor(i3), premiumPreviewFragment.getThemedColor(jwb.d6)));
+                    float measuredWidth = getMeasuredWidth();
+                    aVar7 = ((e) premiumPreviewFragment).actionBar;
+                    float height = aVar7.getHeight();
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, measuredWidth, height, paint);
+                    r11 = z3;
+                }
+            }
+            canvas2 = canvas;
+            r11 = z3;
+        } else {
+            r11 = 0;
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), rs8Var.f);
+        }
+        super.dispatchDraw(canvas);
+        if (premiumPreviewFragment.K.getVisibility() != 0) {
+            premiumPreviewFragment.w0.b(premiumPreviewFragment.p0.d, r11);
+            premiumPreviewFragment.w0.setBounds(r11, getHeight() - premiumPreviewFragment.p0.d, getWidth(), getHeight());
+            premiumPreviewFragment.w0.draw(canvas2);
+        }
+        iq5Var = ((e) premiumPreviewFragment).parentLayout;
+        if (iq5Var != null && z) {
+            iq5Var2 = ((e) premiumPreviewFragment).parentLayout;
+            int i4 = (int) (premiumPreviewFragment.r0 * 255.0f);
+            aVar5 = ((e) premiumPreviewFragment).actionBar;
+            ((ActionBarLayout) iq5Var2).n(canvas2, i4, aVar5.getBottom());
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        Paint paint = this.y;
-        if (paint != null && this.a != 2) {
-            paint.setShader(null);
-            this.y = null;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int measuredWidth;
+        int measuredHeight;
+        PremiumPreviewFragment premiumPreviewFragment = this.d;
+        float x = premiumPreviewFragment.V.c.getX() + premiumPreviewFragment.V.getX();
+        float y = premiumPreviewFragment.V.c.getY() + premiumPreviewFragment.V.getY();
+        RectF rectF = am.P;
+        pb4 pb4Var = premiumPreviewFragment.V.d;
+        if (pb4Var == null) {
+            measuredWidth = 0;
+        } else {
+            measuredWidth = pb4Var.getMeasuredWidth();
         }
-        this.w = null;
-        this.J = false;
+        float f = measuredWidth + x;
+        pb4 pb4Var2 = premiumPreviewFragment.V.d;
+        if (pb4Var2 == null) {
+            measuredHeight = 0;
+        } else {
+            measuredHeight = pb4Var2.getMeasuredHeight();
+        }
+        rectF.set(x, y, f, measuredHeight + y);
+        if ((rectF.contains(motionEvent.getX(), motionEvent.getY()) || this.a) && !premiumPreviewFragment.a.J1) {
+            motionEvent.offsetLocation(-x, -y);
+            if (motionEvent.getAction() != 0 && motionEvent.getAction() != 2) {
+                if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    this.a = false;
+                }
+            } else {
+                this.a = true;
+            }
+            premiumPreviewFragment.V.d.dispatchTouchEvent(motionEvent);
+            return true;
+        }
+        float x2 = premiumPreviewFragment.V.e.getX() + premiumPreviewFragment.V.getX();
+        float y2 = premiumPreviewFragment.V.e.getY() + premiumPreviewFragment.V.getY();
+        rectF.set(x2, y2, premiumPreviewFragment.V.e.getWidth() + x2, premiumPreviewFragment.V.e.getHeight() + y2);
+        if (premiumPreviewFragment.r0 < 1.0f && ((rectF.contains(motionEvent.getX(), motionEvent.getY()) || this.b) && !premiumPreviewFragment.a.J1)) {
+            motionEvent.offsetLocation(-x2, -y2);
+            if (motionEvent.getAction() == 0) {
+                this.b = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.b = false;
+            }
+            premiumPreviewFragment.V.e.dispatchTouchEvent(motionEvent);
+            if (this.b) {
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dt8.onDraw(android.graphics.Canvas):void");
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.d;
+        pb4 pb4Var = premiumPreviewFragment.V.d;
+        pb4Var.b.u = pb4Var.getMeasuredWidth() / getMeasuredWidth();
+        pb4 pb4Var2 = premiumPreviewFragment.V.d;
+        pb4Var2.b.v = pb4Var2.getMeasuredHeight() / getMeasuredHeight();
+        jt8 jt8Var = premiumPreviewFragment.V;
+        jt8Var.d.b.s = (premiumPreviewFragment.V.d.getX() + jt8Var.getX()) / getMeasuredWidth();
+        jt8 jt8Var2 = premiumPreviewFragment.V;
+        jt8Var2.d.b.t = (premiumPreviewFragment.V.d.getY() + jt8Var2.getY()) / getMeasuredHeight();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        boolean z;
+        int i3 = 0;
+        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        PremiumPreviewFragment premiumPreviewFragment = this.d;
+        premiumPreviewFragment.X = z;
+        premiumPreviewFragment.Y = am.m;
+        premiumPreviewFragment.V.measure(i, 0);
+        premiumPreviewFragment.W.getLayoutParams().height = premiumPreviewFragment.V.getMeasuredHeight();
+        FrameLayout frameLayout = premiumPreviewFragment.K;
+        if (frameLayout != null && frameLayout.getVisibility() != 8) {
+            i3 = am.M(68.0f);
+        }
+        dh4 dh4Var = premiumPreviewFragment.Q;
+        dh4Var.M = (premiumPreviewFragment.Y + i3) - am.M(16.0f);
+        dh4Var.o1();
+        premiumPreviewFragment.Q.S = i3;
         super.onMeasure(i, i2);
-        if (this.a == 0) {
-            this.x.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            Path.Direction direction = Path.Direction.CW;
-            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
-            rectF.set((getMeasuredWidth() / 2.0f) + bm.M(2.5f), bm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.O(0.2f), getMeasuredHeight());
-            this.x.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), direction);
-            this.x.close();
-            n3b n3bVar = this.c;
-            n3bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            n3bVar.a.inset(bm.M(6.0f), bm.M(6.0f));
-            return;
-        }
-        a();
-    }
-
-    public void setAnimatedEmojiDrawable(qm qmVar) {
-        this.G = qmVar;
-        if (qmVar != null) {
-            this.I = true;
-            invalidate();
+        if (((getMeasuredWidth() + getMeasuredHeight()) << 16) != 0) {
+            premiumPreviewFragment.y0();
         }
     }
 
-    public void setBlendWithColor(Integer num) {
-        this.L = num;
-    }
-
-    public void setColor(int i) {
-        this.h = true;
-        Integer num = this.L;
-        if (num != null) {
-            i = nwb.v(i, num.intValue());
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.d;
+        ArrayList arrayList = premiumPreviewFragment.c;
+        ArrayList arrayList2 = premiumPreviewFragment.b;
+        int i5 = 0;
+        for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+            premiumPreviewFragment.M.a((kt8) arrayList2.get(i6), false);
+            premiumPreviewFragment.M.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+            ((kt8) arrayList2.get(i6)).e = i5;
+            i5 += premiumPreviewFragment.M.getMeasuredHeight();
         }
-        if (this.n != i) {
-            this.n = i;
-            byte b = this.a;
-            if (b != 0 && b != 2) {
-                a();
-            } else {
-                Paint paint = this.y;
-                if (paint != null) {
-                    paint.setColor(i);
-                }
-            }
-            invalidate();
+        for (int i7 = 0; i7 < arrayList.size(); i7++) {
+            premiumPreviewFragment.M.a((kt8) arrayList.get(i7), false);
+            premiumPreviewFragment.M.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+            ((kt8) arrayList.get(i7)).e = i5;
+            i5 += premiumPreviewFragment.M.getMeasuredHeight();
         }
-    }
-
-    public void setImageReceiver(ImageReceiver imageReceiver) {
-        this.F = imageReceiver;
-        if (imageReceiver != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        int i;
-        if (this.a != 0) {
-            if (z) {
-                i = 2131232255;
-            } else {
-                i = 2131232259;
-            }
-            setImageResource(i);
-        }
+        premiumPreviewFragment.O = i5;
     }
 }

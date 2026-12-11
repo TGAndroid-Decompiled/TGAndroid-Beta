@@ -22,7 +22,7 @@ public final class an6 extends AnimatorListenerAdapter {
         bn6 bn6Var = this.b;
         switch (b) {
             case 0:
-                if (bm.D1()) {
+                if (am.D1()) {
                     bn6Var.h.requestFocus();
                     return;
                 }
@@ -47,7 +47,7 @@ public final class an6 extends AnimatorListenerAdapter {
                 Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(nwb.x0(null, nwb.d6, false));
+                canvas.drawColor(jwb.x0(null, jwb.d6, false));
                 bn6Var.b.draw(canvas);
                 Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
                 bn6Var.d.setBackground(new BitmapDrawable(bn6Var.getContext().getResources(), createBitmap));

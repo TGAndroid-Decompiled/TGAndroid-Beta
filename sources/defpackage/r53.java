@@ -1,38 +1,66 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-public final class r53 extends k63 {
-    public final byte Q;
-    public final FrameLayout R;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
+public final class r53 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final s53 s;
 
-    public r53(FrameLayout frameLayout, Context context, byte b) {
+    public r53(s53 s53Var, Context context) {
         super(context);
-        this.Q = b;
-        this.R = frameLayout;
+        this.s = s53Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
+    }
+
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = am.m;
+        } else {
+            f = 0.0f;
+        }
+        return ((getHeight() - f) - this.s.f.E) - am.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - am.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r53.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r53.b(android.graphics.Canvas, boolean):void");
     }
 
     @Override
-    public final int getCurrentHeight() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return u53.a((u53) frameLayout);
-            default:
-                return z53.a((z53) frameLayout);
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
         }
-    }
-
-    @Override
-    public final int getCurrentWidth() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return u53.b((u53) frameLayout);
-            default:
-                return z53.b((z53) frameLayout);
-        }
+        b(canvas, false);
     }
 }

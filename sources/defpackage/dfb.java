@@ -1,26 +1,38 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class dfb extends ImageReceiver {
-    public final Runnable[] K1;
-    public final xw0 L1;
+import android.content.Context;
+import android.view.View;
+public final class dfb extends zd8 {
+    public final efb F3;
 
-    public dfb(Runnable[] runnableArr, xw0 xw0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = xw0Var;
+    public dfb(efb efbVar, Context context, ukb ukbVar, xd8 xd8Var, e83 e83Var) {
+        super(context, ukbVar, xd8Var, e83Var);
+        this.F3 = efbVar;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            bm.r(runnable);
-            ((xdb) this.L1.d).run();
+    public final void invalidate() {
+        if (eo5.c) {
+            eo5.b.add(this);
+        } else {
+            super.invalidate();
         }
-        bm.f3(new n7b(this, (byte) 11));
-        return h0;
+    }
+
+    @Override
+    public final boolean w0() {
+        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.F3.f.getCurrentItem()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (eo5.c) {
+            eo5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

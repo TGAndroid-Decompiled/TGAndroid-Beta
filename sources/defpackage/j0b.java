@@ -1,27 +1,36 @@
 package defpackage;
-public final class j0b implements vd {
-    public final byte a;
-    public final h3b b;
 
-    public j0b(h3b h3bVar, byte b) {
-        this.a = b;
-        this.b = h3bVar;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class j0b implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public j0b(d3b d3bVar, Runnable runnable, u11 u11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.a = (byte) 3;
+        this.b = runnable;
+        this.c = u11Var;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void m(de deVar, int i) {
-        byte b = this.a;
-        h3b h3bVar = this.b;
-        switch (b) {
-            case 0:
-                h3bVar.S1();
-                return;
-            case 1:
-                ozc.O0(h3bVar.a, h3bVar.H0, h3bVar.getContext());
-                return;
-            default:
-                h3bVar.S1();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j0b.run():void");
+    }
+
+    public j0b(d3b d3bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str) {
+        this.a = (byte) 6;
+        this.b = d3bVar;
+        this.d = tL_starGiftUnique;
+        this.c = str;
+    }
+
+    public j0b(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

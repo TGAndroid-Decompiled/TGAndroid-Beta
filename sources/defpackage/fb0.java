@@ -11,7 +11,7 @@ public final class fb0 {
             this.c = str3;
             return;
         }
-        c9d.i("Null crashlyticsInstallId");
+        t8d.i("Null crashlyticsInstallId");
         throw null;
     }
 
@@ -60,6 +60,6 @@ public final class fb0 {
         sb.append(", firebaseInstallationId=");
         sb.append(this.b);
         sb.append(", firebaseAuthenticationToken=");
-        return k10.k(sb, this.c, "}");
+        return j10.k(sb, this.c, "}");
     }
 }

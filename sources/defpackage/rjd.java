@@ -1,29 +1,79 @@
 package defpackage;
-public final class rjd extends jr2 {
-    public final byte f;
-    public final lr2 h;
 
-    public rjd(lr2 lr2Var, byte b) {
-        super(lr2Var, (byte) 0);
-        this.f = b;
-        this.h = lr2Var;
+import java.util.ListIterator;
+public final class rjd extends bic implements ListIterator {
+    public final int b;
+    public int c;
+    public final hkd d;
+
+    public rjd(hkd hkdVar, int i) {
+        super((byte) 6);
+        int size = hkdVar.size();
+        kjf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = hkdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        lr2 lr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = lr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new ild(lr2Var, i);
-            default:
-                Object[] objArr2 = lr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

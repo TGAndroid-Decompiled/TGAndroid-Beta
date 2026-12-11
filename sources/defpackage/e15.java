@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class e15 extends hva {
+public final class e15 extends bva {
     public final j15 T;
 
     public e15(j15 j15Var, Context context) {
@@ -36,7 +36,7 @@ public final class e15 extends hva {
             if (q45Var instanceof r45) {
                 ((r45) q45Var).c(getWidth(), getHeight());
             }
-            j15Var.j1.J(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+            j15Var.j1.P(0.0f, 0.0f, getWidth(), getHeight(), canvas);
             return false;
         }
         return super.drawChild(canvas, view, j);

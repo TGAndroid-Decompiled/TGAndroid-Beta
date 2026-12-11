@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class mu4 implements ck5, s1a, kqc {
-    public abstract void a();
+public final class mu4 {
+    public final long a;
+    public final boolean b;
+    public final int c;
+
+    public mu4(int i, long j, boolean z) {
+        this.a = j;
+        this.b = z;
+        this.c = i;
+    }
 }

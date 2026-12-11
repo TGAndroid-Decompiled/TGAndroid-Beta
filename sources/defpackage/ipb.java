@@ -1,11 +1,9 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public final class ipb {
-    public static final ipb a = new Object();
-
-    public final kpb a(Looper looper, Handler.Callback callback) {
-        return new kpb(new Handler(looper, callback));
+import android.content.Context;
+import android.media.MediaRouter2;
+public abstract class ipb {
+    public static MediaRouter2 a(Context context) {
+        return MediaRouter2.getInstance(context);
     }
 }

@@ -1,38 +1,15 @@
 package defpackage;
+public final class v09 implements Runnable {
+    public final byte a;
+    public final w09 b;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class v09 implements bt5 {
-    public final Runnable[] a;
-
-    public v09(Runnable[] runnableArr) {
-        this.a = runnableArr;
+    public v09(w09 w09Var, byte b) {
+        this.a = b;
+        this.b = w09Var;
     }
 
     @Override
-    public final void a0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.B()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                ia9 y = imageReceiver.y();
-                if (y == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (y.u()) {
-                    y.B0 = new mk8(runnableArr, (byte) 27);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void K(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void z0(int i, Drawable drawable) {
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v09.run():void");
     }
 }

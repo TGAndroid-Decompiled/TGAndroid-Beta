@@ -1,40 +1,83 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-public final class qhd implements Runnable {
-    public static final ui0 c = new ui0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final pab b;
+import java.util.ListIterator;
+public final class qhd extends bic implements ListIterator {
+    public final int b;
+    public int c;
+    public final thd d;
 
-    public qhd(String str) {
-        o5f.f(str);
-        this.a = str;
-        this.b = new pab(null, (byte) 0);
+    public qhd(thd thdVar, int i) {
+        super((byte) 2);
+        int size = thdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = thdVar;
+            return;
+        }
+        fu3.g(ycf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void run() {
-        ui0 ui0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(ui0Var.b, ui0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            ui0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(ui0Var.b, ui0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(ui0Var.b, ui0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        this.b.a(status);
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -8,9 +8,9 @@ import android.view.ActionMode;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.CheckedTextView;
-public final class mp extends CheckedTextView implements o1c {
+public final class mp extends CheckedTextView implements i1c {
     public final np a;
-    public final cy4 b;
+    public final ay4 b;
     public final or c;
     public hq d;
 
@@ -35,9 +35,9 @@ public final class mp extends CheckedTextView implements o1c {
         if (orVar != null) {
             orVar.b();
         }
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            cy4Var.b();
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            ay4Var.b();
         }
         np npVar = this.a;
         if (npVar != null) {
@@ -47,21 +47,21 @@ public final class mp extends CheckedTextView implements o1c {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return r9f.d(super.getCustomSelectionActionModeCallback());
+        return i9f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            return cy4Var.f();
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            return ay4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            return cy4Var.g();
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            return ay4Var.g();
         }
         return null;
     }
@@ -93,7 +93,7 @@ public final class mp extends CheckedTextView implements o1c {
     @Override
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        h0e.a(editorInfo, onCreateInputConnection, this);
+        a0e.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -106,18 +106,18 @@ public final class mp extends CheckedTextView implements o1c {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            cy4Var.i();
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            ay4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            cy4Var.j(i);
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            ay4Var.j(i);
         }
     }
 
@@ -155,7 +155,7 @@ public final class mp extends CheckedTextView implements o1c {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(r9f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(i9f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -163,16 +163,16 @@ public final class mp extends CheckedTextView implements o1c {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            cy4Var.p(colorStateList);
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            ay4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        cy4 cy4Var = this.b;
-        if (cy4Var != null) {
-            cy4Var.q(mode);
+        ay4 ay4Var = this.b;
+        if (ay4Var != null) {
+            ay4Var.q(mode);
         }
     }
 
@@ -219,6 +219,6 @@ public final class mp extends CheckedTextView implements o1c {
 
     @Override
     public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(i0e.a(getContext(), i));
+        setCheckMarkDrawable(b0e.a(getContext(), i));
     }
 }

@@ -1,26 +1,32 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class kc8 implements NativeLifecycleLock.NativePointerCallable {
+import android.animation.ValueAnimator;
+public final class kc8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final MediaStreamTrack.MediaType b;
+    public final zd8 b;
 
-    public kc8(MediaStreamTrack.MediaType mediaType, byte b) {
+    public kc8(zd8 zd8Var, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = zd8Var;
     }
 
     @Override
-    public final Object call(long j) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
+        zd8 zd8Var = this.b;
         switch (b) {
             case 0:
-                return PeerConnectionFactory.f(mediaType, j);
+                zd8Var.h2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zd8Var.invalidate();
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zd8Var.T2 = floatValue;
+                zd8Var.R2.setTransitionProgress(floatValue);
+                return;
             default:
-                return PeerConnectionFactory.b(mediaType, j);
+                zd8Var.x0(valueAnimator);
+                return;
         }
     }
 }

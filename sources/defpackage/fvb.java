@@ -1,81 +1,54 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import org.telegram.tgnet.TLRPC;
+import android.content.ClipData;
+import android.content.Context;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spanned;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 public final class fvb {
-    public int a;
-    public int b;
-    public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
-
-    public fvb(fvb fvbVar) {
-        this.a = fvbVar.a;
-        this.b = fvbVar.b;
-        this.c = fvbVar.c;
-        this.d = fvbVar.d;
-        this.e = fvbVar.e;
-    }
-
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
+    public static fy2 a(View view, fy2 fy2Var) {
+        CharSequence coerceToStyledText;
+        if (Log.isLoggable("ReceiveContent", 3)) {
+            Log.d("ReceiveContent", "onReceive: " + fy2Var);
         }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
-        } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
+        ey2 ey2Var = fy2Var.a;
+        if (ey2Var.f() == 2) {
+            return fy2Var;
         }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & 8192) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = nwb.x0(null, nwb.R9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & 8192) != 0) {
-            textPaint.setColor(nwb.x0(null, nwb.q7, false));
-        } else if ((i2 & 4096) != 0) {
-            textPaint.setColor(nwb.x0(null, nwb.Di, false));
-        }
-    }
-
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            if ((i & 2) != 0) {
-                return bm.q1("fonts/mw_bolditalic.ttf");
-            }
-            return bm.q1("fonts/mw_bold.ttf");
-        } else if ((i & 4) == 0 && (i & 2048) == 0) {
-            int i2 = i & 1;
-            int i3 = i & 2;
-            if (i2 != 0) {
-                if (i3 != 0) {
-                    return bm.q1("fonts/rmediumitalic.ttf");
+        ClipData b = ey2Var.b();
+        int a = ey2Var.a();
+        TextView textView = (TextView) view;
+        Editable editable = (Editable) textView.getText();
+        Context context = textView.getContext();
+        boolean z = false;
+        for (int i = 0; i < b.getItemCount(); i++) {
+            ClipData.Item itemAt = b.getItemAt(i);
+            if ((a & 1) != 0) {
+                coerceToStyledText = itemAt.coerceToText(context);
+                if (coerceToStyledText instanceof Spanned) {
+                    coerceToStyledText = coerceToStyledText.toString();
                 }
-                return bm.o();
-            } else if (i3 != 0) {
-                return bm.q1("fonts/ritalic.ttf");
             } else {
-                return null;
+                coerceToStyledText = itemAt.coerceToStyledText(context);
             }
-        } else {
-            return Typeface.MONOSPACE;
+            if (coerceToStyledText != null) {
+                if (!z) {
+                    int selectionStart = Selection.getSelectionStart(editable);
+                    int selectionEnd = Selection.getSelectionEnd(editable);
+                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
+                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
+                    Selection.setSelection(editable, max2);
+                    editable.replace(max, max2, coerceToStyledText);
+                    z = true;
+                } else {
+                    editable.insert(Selection.getSelectionEnd(editable), "\n");
+                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
+                }
+            }
         }
-    }
-
-    public final void c(fvb fvbVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= fvbVar.a;
-        if (this.d == null && (messageEntity = fvbVar.d) != null) {
-            this.d = messageEntity;
-        }
+        return null;
     }
 }

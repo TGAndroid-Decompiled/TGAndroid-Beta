@@ -11,9 +11,9 @@ public final class k80 implements Runnable {
     public final int e;
     public final Object f;
 
-    public k80(int i, int i2, long j, ml7 ml7Var, ArrayList arrayList) {
+    public k80(int i, int i2, long j, zk7 zk7Var, ArrayList arrayList) {
         this.a = (byte) 5;
-        this.b = ml7Var;
+        this.b = zk7Var;
         this.d = j;
         this.f = arrayList;
         this.c = i;
@@ -34,27 +34,27 @@ public final class k80 implements Runnable {
         this.e = i2;
     }
 
-    public k80(me6 me6Var, int i, float[] fArr, int i2, long j) {
+    public k80(le6 le6Var, int i, float[] fArr, int i2, long j) {
         this.a = (byte) 2;
-        this.b = me6Var;
+        this.b = le6Var;
         this.c = i;
         this.f = fArr;
         this.e = i2;
         this.d = j;
     }
 
-    public k80(dy6 dy6Var, ArrayList arrayList, int i, int i2, long j) {
+    public k80(rx6 rx6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = dy6Var;
+        this.b = rx6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;
         this.d = j;
     }
 
-    public k80(ml7 ml7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+    public k80(zk7 zk7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
         this.a = (byte) 4;
-        this.b = ml7Var;
+        this.b = zk7Var;
         this.c = i;
         this.f = tL_forumTopic;
         this.d = j;

@@ -1,68 +1,80 @@
 package defpackage;
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-public final class a48 implements Runnable {
-    public final byte a;
-    public final y48 b;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+public final class a48 extends kz3 {
+    public final m48 A1;
+    public final int z1;
 
-    public a48(y48 y48Var, byte b) {
-        this.a = b;
-        this.b = y48Var;
+    public a48(m48 m48Var, Context context, gq5 gq5Var, int i) {
+        super(gq5Var, context, false, false);
+        this.A1 = m48Var;
+        this.z1 = i;
     }
 
     @Override
-    public final void run() {
-        int d;
-        byte b = this.a;
-        y48 y48Var = this.b;
-        switch (b) {
-            case 0:
-                b58 b58Var = y48Var.D0;
-                if (b58Var != null) {
-                    b58Var.invalidate();
-                    return;
+    public final boolean A0(Runnable runnable) {
+        bkb bkbVar = ((fjb) this.A1).e2;
+        Activity activity = bkbVar.b;
+        if (activity != null) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
+                    bkbVar.z2 = (t23) runnable;
+                    return false;
                 }
-                return;
-            case 1:
-                new ys8((e) new zv0(y48Var, (byte) 8), 14, true).show();
-                return;
-            case 2:
-                b58 b58Var2 = y48Var.D0;
-                if (b58Var2 != null) {
-                    b58Var2.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                y48Var.s0(false);
-                return;
-            default:
-                boolean z = ue8.e(y48Var.f1).k;
-                int i = 0;
-                while (true) {
-                    List list = d21.c;
-                    if (i < list.size()) {
-                        d21 d21Var = (d21) list.get(i);
-                        if (z) {
-                            d = d21Var.l();
-                        } else {
-                            d = d21Var.d();
-                        }
-                        String m = d21Var.m();
-                        yb5 yb5Var = new yb5(y48Var, d21Var, d, (byte) 23);
-                        w48 w48Var = new w48(y48Var, y48Var.getContext());
-                        w48Var.setIcon(d);
-                        w48Var.setText(m);
-                        w48Var.setSelected(false);
-                        w48Var.setOnClickListener(new sc7(yb5Var, (byte) 5));
-                        w48Var.setOnLongClickListener(new xt(y48Var, (byte) 6));
-                        y48Var.i1.a(w48Var, k1f.o(-1, 48));
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
+                return true;
+            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
+                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
+                bkbVar.z2 = (t23) runnable;
+                return false;
+            } else {
+                return true;
+            }
         }
+        return true;
+    }
+
+    @Override
+    public final void g0() {
+        this.A1.L0(this.z1);
+    }
+
+    @Override
+    public final boolean y0(Integer num) {
+        g48 g48Var = this.A1.r0;
+        if (num.intValue() == 3) {
+            int i = 0;
+            for (int i2 = 0; i2 < g48Var.getChildCount(); i2++) {
+                if (g48Var.getChildAt(i2) instanceof qb9) {
+                    i++;
+                }
+            }
+            int f = li7.s1(this.a).n4.H1.f();
+            my0 my0Var = this.c;
+            if (i >= f && !djc.h(this.a).p()) {
+                String G = jh6.G(li7.s1(this.a).n4.I1.f(), "StoryPremiumWidgets2", new Object[0]);
+                try {
+                    my0Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                new m41(my0Var, this.H0).I(2131624214, jh6.M0(2131748929, null), am.Q2(G, jwb.Xc, 0, new fy3(this, (byte) 0), this.H0)).k(true);
+                return false;
+            } else if (i >= li7.s1(this.a).n4.I1.f()) {
+                try {
+                    my0Var.performHapticFeedback(3);
+                } catch (Exception unused2) {
+                }
+                new m41(my0Var, this.H0).I(2131623982, jh6.M0(2131748705, "LimitReached"), jh6.G(li7.s1(this.a).n4.I1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean z0(java.lang.Integer r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a48.z0(java.lang.Integer):boolean");
     }
 }

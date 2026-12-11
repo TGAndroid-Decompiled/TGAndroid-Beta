@@ -1,21 +1,116 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.TextDirectionHeuristic;
+import android.text.TextDirectionHeuristics;
+import android.text.TextPaint;
+import android.text.method.PasswordTransformationMethod;
+import android.view.ActionMode;
+import android.widget.TextView;
 public abstract class i9f {
-    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.setResult(obj);
-        } else {
-            taskCompletionSource.setException(d0e.a(status));
+    public static er8 a(rr rrVar) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            return new er8(fp.r(rrVar));
         }
+        TextPaint textPaint = new TextPaint(rrVar.getPaint());
+        TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
+        int breakStrategy = rrVar.getBreakStrategy();
+        int hyphenationFrequency = rrVar.getHyphenationFrequency();
+        if (rrVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
+            textDirectionHeuristic = TextDirectionHeuristics.LTR;
+        } else {
+            boolean z = true;
+            if (i >= 28 && (rrVar.getInputType() & 15) == 3) {
+                byte directionality = Character.getDirectionality(fp.h(ui0.i(rrVar.getTextLocale()))[0].codePointAt(0));
+                textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
+            } else {
+                if (rrVar.getLayoutDirection() != 1) {
+                    z = false;
+                }
+                switch (rrVar.getTextDirection()) {
+                    case 2:
+                        textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
+                        break;
+                    case 3:
+                        textDirectionHeuristic = TextDirectionHeuristics.LTR;
+                        break;
+                    case 4:
+                        textDirectionHeuristic = TextDirectionHeuristics.RTL;
+                        break;
+                    case 5:
+                        textDirectionHeuristic = TextDirectionHeuristics.LOCALE;
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+                        break;
+                    default:
+                        if (z) {
+                            textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+                            break;
+                        }
+                        break;
+                }
+            }
+        }
+        return new er8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
     }
 
-    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.trySetResult(obj);
-        } else {
-            taskCompletionSource.trySetException(d0e.a(status));
+    public static void b(TextView textView, int i) {
+        int i2;
+        if (i >= 0) {
+            if (Build.VERSION.SDK_INT >= 28) {
+                fp.y(textView, i);
+                return;
+            }
+            Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
+            if (textView.getIncludeFontPadding()) {
+                i2 = fontMetricsInt.top;
+            } else {
+                i2 = fontMetricsInt.ascent;
+            }
+            if (i > Math.abs(i2)) {
+                textView.setPadding(textView.getPaddingLeft(), i + i2, textView.getPaddingRight(), textView.getPaddingBottom());
+                return;
+            }
+            return;
         }
+        dc8.i();
+    }
+
+    public static void c(TextView textView, int i) {
+        int i2;
+        if (i >= 0) {
+            Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
+            if (textView.getIncludeFontPadding()) {
+                i2 = fontMetricsInt.bottom;
+            } else {
+                i2 = fontMetricsInt.descent;
+            }
+            if (i > Math.abs(i2)) {
+                textView.setPadding(textView.getPaddingLeft(), textView.getPaddingTop(), textView.getPaddingRight(), i - i2);
+                return;
+            }
+            return;
+        }
+        dc8.i();
+    }
+
+    public static ActionMode.Callback d(ActionMode.Callback callback) {
+        if ((callback instanceof evb) && Build.VERSION.SDK_INT >= 26) {
+            return ((evb) callback).a;
+        }
+        return callback;
+    }
+
+    public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26 && i <= 27 && !(callback instanceof evb) && callback != null) {
+            return new evb(callback, textView);
+        }
+        return callback;
     }
 }

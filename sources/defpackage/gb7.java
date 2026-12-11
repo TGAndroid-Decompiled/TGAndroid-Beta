@@ -1,35 +1,28 @@
 package defpackage;
-public final class gb7 implements Runnable {
-    public final byte a;
-    public final hb7 b;
 
-    public gb7(hb7 hb7Var, byte b) {
-        this.a = b;
-        this.b = hb7Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class gb7 extends kua {
+    public final Paint O0;
+    public final ewb P0;
+
+    public gb7(Context context, ewb ewbVar) {
+        super(context);
+        this.P0 = ewbVar;
+        this.O0 = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hb7 hb7Var = this.b;
-        switch (b) {
-            case 0:
-                if (hb7Var.W != -1) {
-                    dv7.f(hb7Var.Y.d0.x).j(hb7Var.W);
-                    hb7Var.W = -1;
-                    return;
-                }
-                return;
-            case 1:
-                hb7Var.Y.i();
-                return;
-            default:
-                if (hb7Var.W != -1) {
-                    dv7.f(hb7Var.Y.d0.x).j(hb7Var.W);
-                    hb7Var.W = -1;
-                    return;
-                }
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int w0 = jwb.w0(jwb.K5, this.P0);
+        Paint paint = this.O0;
+        paint.setColor(w0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - am.M(8.0f), height, paint);
+        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + am.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

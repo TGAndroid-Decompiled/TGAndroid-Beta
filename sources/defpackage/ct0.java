@@ -25,70 +25,67 @@ public final class ct0 implements Runnable {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((bt0) obj).c();
-                return;
-            case 1:
                 ((dt0) obj).a();
                 return;
-            case 2:
+            case 1:
                 ((et0) obj).a();
                 return;
-            case 3:
+            case 2:
                 iu0 iu0Var = (iu0) obj;
                 if (iu0Var.isAttachedToWindow() && !iu0Var.c.canScrollVertically(1)) {
                     iu0Var.a();
                     return;
                 }
                 return;
+            case 3:
+                ((hw3) obj).requestFocus();
+                return;
             case 4:
-                ((jw3) obj).requestFocus();
+                v11.u(((qw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
                 return;
             case 5:
-                v11.u(((rw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
-            case 6:
                 ((ey0) obj).invalidate();
                 return;
-            case 7:
+            case 6:
                 ((po) obj).e();
                 return;
-            case 8:
+            case 7:
                 vy0 vy0Var = (vy0) ((co) obj).c;
                 DialogInterface.OnDismissListener onDismissListener = vy0Var.G0;
                 if (onDismissListener != null) {
                     onDismissListener.onDismiss(vy0Var);
                 }
                 try {
-                    vy0Var.F();
+                    vy0Var.E();
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
+                    return;
+                }
+            case 8:
+                try {
+                    ((oy0) obj).b.E();
+                    return;
+                } catch (Exception e2) {
+                    lf4.g(e2, true);
                     return;
                 }
             case 9:
-                try {
-                    ((oy0) obj).b.F();
-                    return;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    return;
-                }
-            case 10:
                 mz0 mz0Var = (mz0) obj;
-                if (mz0Var.mo22d() != null) {
-                    mz0Var.mo22d().setDrawingFromOverlay(true);
+                if (mz0Var.mo21d() != null) {
+                    mz0Var.mo21d().setDrawingFromOverlay(true);
                     return;
                 }
                 return;
-            case 11:
+            case 10:
                 ((pz0) obj).f();
                 return;
-            case 12:
+            case 11:
                 p11 p11Var = (p11) obj;
                 p11Var.d.C();
                 p11Var.a.quitSafely();
                 return;
-            case 13:
+            case 12:
                 e41 e41Var = ((v21) obj).b;
                 i31 i31Var = e41Var.e;
                 i31Var.transitionRunningEnter = false;
@@ -98,49 +95,49 @@ public final class ct0 implements Runnable {
                     return;
                 }
                 return;
-            case 14:
-                bm.g(((TL_account.TL_businessChatLink) obj).link);
+            case 13:
+                am.g(((TL_account.TL_businessChatLink) obj).link);
                 m41.b0(LaunchActivity.Q()).k(false).j();
                 return;
-            case 15:
+            case 14:
                 m71 m71Var = (m71) obj;
                 m71Var.d.clear();
                 m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
-                m71Var.Z();
+                m71Var.a0();
                 m71Var.finishFragment();
                 return;
-            case 16:
-                ka2 ka2Var = (ka2) obj;
-                ArrayList f1 = bm.f1();
+            case 15:
+                ia2 ia2Var = (ia2) obj;
+                ArrayList f1 = am.f1();
                 File file = (File) f1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(bna.d0)) {
+                if (!TextUtils.isEmpty(uma.d0)) {
                     int size = f1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) f1.get(i);
-                        if (file2.getAbsolutePath().startsWith(bna.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(uma.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
                 }
                 try {
                     StatFs statFs = new StatFs(file.getPath());
-                    bm.f3(new hr0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ka2Var));
+                    am.f3(new ir0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ia2Var));
                     return;
                 } catch (Exception e3) {
-                    mf4.g(e3, true);
+                    lf4.g(e3, true);
                     return;
                 }
-            case 17:
+            case 16:
                 ((z71) obj).dismiss();
                 return;
-            case 18:
-                ((ta1) ((t8) obj).b).l0(true);
+            case 17:
+                ((ta1) ((t8) obj).b).m0(true);
                 return;
-            case 19:
+            case 18:
                 ((CameraController) obj).lambda$initCamera$1();
                 return;
-            case 20:
+            case 19:
                 wb1 wb1Var = (wb1) ((p1) obj).b;
                 try {
                     CameraView cameraView = wb1Var.d;
@@ -149,72 +146,75 @@ public final class ct0 implements Runnable {
                 }
                 CameraView cameraView2 = wb1Var.d;
                 if (cameraView2 != null) {
-                    wb1Var.h0(cameraView2.getTextureView().getBitmap());
+                    wb1Var.i0(cameraView2.getTextureView().getBitmap());
                     return;
                 }
                 return;
-            case 21:
+            case 20:
                 nc1 nc1Var = (nc1) obj;
-                if (be6.e(512)) {
+                if (ae6.e(512)) {
                     nc1Var.invalidateSelf();
                     return;
                 }
                 return;
-            case 22:
+            case 21:
                 ((vc1) obj).c.a0 = false;
                 return;
-            case 23:
+            case 22:
                 ((zc1) obj).invalidateSelf();
                 return;
-            case 24:
+            case 23:
                 Runnable runnable = ((qd1) obj).d;
                 if (runnable != null) {
                     runnable.run();
                     return;
                 }
                 return;
-            case 25:
+            case 24:
                 rd1 rd1Var = (rd1) obj;
                 rd1Var.h = null;
                 rd1Var.g = null;
                 ((Runnable) rd1Var.f).run();
                 return;
+            case 25:
+                eg1 eg1Var = (eg1) obj;
+                String str = eg1Var.r;
+                if (str == null || str.length() > 0) {
+                    eg1Var.n = true;
+                    if (eg1Var.w.size() > 0) {
+                        z = false;
+                    }
+                    eg1Var.e0(z);
+                    eg1Var.n = false;
+                    return;
+                }
+                return;
             case 26:
-                tf1 tf1Var = (tf1) obj;
-                sf1 sf1Var = tf1Var.a;
-                if (sf1Var != null) {
-                    sf1Var.requestFocus();
-                    bm.H3(tf1Var.a);
+                wg1 wg1Var = (wg1) obj;
+                if (wg1Var.W != -1) {
+                    wg1Var.Y.getNotificationCenter().j(wg1Var.W);
+                    wg1Var.W = -1;
+                }
+                if (o21.a) {
+                    lf4.b("admin logs chatItemAnimator enable notifications");
                     return;
                 }
                 return;
             case 27:
-                gg1 gg1Var = (gg1) obj;
-                String str = gg1Var.r;
-                if (str == null || str.length() > 0) {
-                    gg1Var.n = true;
-                    if (gg1Var.w.size() > 0) {
-                        z = false;
-                    }
-                    gg1Var.d0(z);
-                    gg1Var.n = false;
-                    return;
-                }
+                fh1 fh1Var = ((eh1) obj).f;
+                fh1Var.getNotificationCenter().j(fh1Var.L0);
                 return;
             case 28:
-                yg1 yg1Var = (yg1) obj;
-                if (yg1Var.W != -1) {
-                    yg1Var.Y.getNotificationCenter().j(yg1Var.W);
-                    yg1Var.W = -1;
-                }
-                if (o21.a) {
-                    mf4.b("admin logs chatItemAnimator enable notifications");
+                d10 d10Var = (d10) obj;
+                Runnable runnable2 = (Runnable) d10Var.w;
+                d10Var.w = null;
+                if (runnable2 != null) {
+                    runnable2.run();
                     return;
                 }
                 return;
             default:
-                hh1 hh1Var = ((gh1) obj).f;
-                hh1Var.getNotificationCenter().j(hh1Var.L0);
+                ((qd) obj).a(Boolean.FALSE);
                 return;
         }
     }

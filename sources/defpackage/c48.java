@@ -1,27 +1,13 @@
 package defpackage;
-public final class c48 implements Runnable {
-    public final byte a;
-    public final y48 b;
-    public final nx9 c;
 
-    public c48(y48 y48Var, nx9 nx9Var, byte b) {
-        this.a = b;
-        this.b = y48Var;
-        this.c = nx9Var;
-    }
+import android.content.Context;
+import android.graphics.PointF;
+import java.util.ArrayList;
+public final class c48 extends m97 {
+    public final m48 O0;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        nx9 nx9Var = this.c;
-        y48 y48Var = this.b;
-        switch (b) {
-            case 0:
-                y48Var.x0(nx9Var, true);
-                return;
-            default:
-                y48Var.v0(nx9Var);
-                return;
-        }
+    public c48(m48 m48Var, Context context, PointF pointF, ArrayList arrayList, cn0 cn0Var, boolean z, v10 v10Var) {
+        super(context, pointF, arrayList, cn0Var, z, v10Var);
+        this.O0 = m48Var;
     }
 }

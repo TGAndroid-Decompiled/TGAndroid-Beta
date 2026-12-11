@@ -1,51 +1,93 @@
 package defpackage;
-public final class hn1 implements Runnable {
-    public final byte a;
-    public final kw1 b;
-    public final int c;
 
-    public hn1(kw1 kw1Var, int i, byte b) {
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class hn1 implements Predicate {
+    public final byte a;
+    public final Object b;
+
+    public hn1(Object obj, byte b) {
         this.a = b;
-        this.b = kw1Var;
-        this.c = i;
+        this.b = obj;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void run() {
+    public final boolean test(Object obj) {
+        boolean z;
         byte b = this.a;
-        int i = this.c;
-        kw1 kw1Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                kw1Var.a9(i);
-                return;
+                return ((hw1) obj2).o8((TLRPC.MessageEntity) obj);
             case 1:
-                kw1Var.b9(i);
-                return;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+                TLRPC.Peer peer = ((ca7) obj).k.from_id;
+                if (inputPeer == null) {
+                    if (peer != null) {
+                        return false;
+                    }
+                } else if (peer == null) {
+                    return false;
+                } else {
+                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
+                        if (inputPeer.chat_id != peer.chat_id) {
+                            return false;
+                        }
+                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
+                        if (inputPeer.channel_id != peer.channel_id) {
+                            return false;
+                        }
+                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
+                        return false;
+                    }
+                }
+                return true;
             case 2:
-                kw1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 3:
-                this.b.k(this.c, 0, false, 0, true, 0);
-                return;
-            case 4:
-                kw1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 5:
-                kw1Var.C8(i);
-                return;
-            case 6:
-                kw1Var.B8(i);
-                return;
-            case 7:
-                kw1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 8:
-                kw1Var.G9(i);
-                return;
+                TLObject tLObject = (TLObject) obj2;
+                ca7 ca7Var = (ca7) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    if (ca7Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                        return false;
+                    }
+                } else if (!(tLObject instanceof TLRPC.Chat) || ca7Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                    return false;
+                }
+                return true;
             default:
-                kw1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
+                a35 a35Var = (a35) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    z = a35Var.R1.disallow_unique_stargifts;
+                } else {
+                    boolean z2 = starGift.limited;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = a35Var.R1;
+                    if (z2) {
+                        if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
+                }
+                return !z;
         }
     }
 }

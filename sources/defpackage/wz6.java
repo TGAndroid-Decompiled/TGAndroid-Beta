@@ -1,151 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class wz6 extends c4 {
-    public static final Parcelable.Creator<wz6> CREATOR = new eud((byte) 14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public vz6 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.os.Bundle;
+public class wz6 extends ci3 {
+    public boolean B0 = false;
+    public cq C0;
+    public j17 D0;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
-            }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
-            }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
-            }
-            vz6 vz6Var = this.e;
-            if (vz6Var != null) {
-                jSONObject.put("containerMetadata", vz6Var.b());
-            }
-            String b = t2f.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((xz6) obj).c());
-                }
-                jSONObject.put("items", jSONArray);
-            }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = bf1.a;
-                jSONObject.put("startTime", j / 1000.0d);
-            }
-            jSONObject.put("shuffle", this.s);
-        } catch (JSONException unused) {
+    public wz6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof wz6) {
-                wz6 wz6Var = (wz6) obj;
-                if (TextUtils.equals(this.a, wz6Var.a) && TextUtils.equals(this.b, wz6Var.b) && this.c == wz6Var.c && TextUtils.equals(this.d, wz6Var.d) && m4f.a(this.e, wz6Var.e) && this.f == wz6Var.f && m4f.a(this.h, wz6Var.h) && this.n == wz6Var.n && this.r == wz6Var.r && this.s == wz6Var.s) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        r7f.l(parcel, 5, this.d);
-        r7f.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        r7f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        if (arrayList == null) {
-            unmodifiableList = null;
+    public final Dialog P() {
+        if (this.B0) {
+            s07 s07Var = new s07(n());
+            this.C0 = s07Var;
+            Q();
+            s07Var.f(this.D0);
         } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+            vz6 vz6Var = new vz6(n());
+            this.C0 = vz6Var;
+            Q();
+            vz6Var.h(this.D0);
         }
-        r7f.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        r7f.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        r7f.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        r7f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        r7f.s(parcel, r);
+        return this.C0;
+    }
+
+    public final void Q() {
+        j17 j17Var = this.D0;
+        if (j17Var == null) {
+            Bundle bundle = this.f;
+            if (bundle != null) {
+                j17Var = j17.b(bundle.getBundle("selector"));
+                this.D0 = j17Var;
+            }
+            if (j17Var == null) {
+                this.D0 = j17.c;
+            }
+        }
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        int a;
+        this.V = true;
+        cq cqVar = this.C0;
+        if (cqVar == null) {
+            return;
+        }
+        int i = -2;
+        if (this.B0) {
+            s07 s07Var = (s07) cqVar;
+            Context context = s07Var.n;
+            if (!context.getResources().getBoolean(2131034115)) {
+                a = -1;
+            } else {
+                a = o2f.a(context);
+            }
+            if (!context.getResources().getBoolean(2131034115)) {
+                i = -1;
+            }
+            s07Var.getWindow().setLayout(a, i);
+            return;
+        }
+        vz6 vz6Var = (vz6) cqVar;
+        vz6Var.getWindow().setLayout(o2f.a(vz6Var.getContext()), -2);
     }
 }

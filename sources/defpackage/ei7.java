@@ -1,15 +1,21 @@
 package defpackage;
-public final class ei7 implements Runnable {
-    public final byte a;
-    public final gi7 b;
 
-    public ei7(gi7 gi7Var, byte b) {
-        this.a = b;
-        this.b = gi7Var;
-    }
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class ei7 {
+    public final int a;
+    public final HashSet b = new HashSet();
+    public boolean c;
+    public boolean d;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ei7.run():void");
+    public ei7(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.c = true;
+            TL_account.getSavedMusicIds getsavedmusicids = new TL_account.getSavedMusicIds();
+            getsavedmusicids.hash = 0L;
+            ConnectionsManager.getInstance(i).sendRequest(getsavedmusicids, new z65(this, (byte) 14));
+        }
     }
 }

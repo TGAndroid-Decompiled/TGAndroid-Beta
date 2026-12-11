@@ -1,926 +1,2225 @@
 package defpackage;
 
 import android.content.Context;
-import android.media.AudioDeviceInfo;
-import android.media.AudioTrack;
-import android.media.PlaybackParams;
-import android.os.Build;
 import android.os.Handler;
-import android.os.Looper;
 import android.os.SystemClock;
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-public final class sc3 implements f50 {
-    public long A;
-    public long B;
-    public long C;
-    public int D;
-    public int E;
-    public long F;
-    public boolean G;
-    public boolean H;
-    public long I;
-    public long J;
-    public float K;
-    public ByteBuffer L;
-    public int M;
-    public ByteBuffer N;
-    public boolean O;
-    public boolean P;
-    public boolean Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public boolean U;
-    public dc0 V;
-    public AudioDeviceInfo W;
-    public int X;
-    public boolean Y;
-    public long Z;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
+public final class sc3 implements bbc {
+    public static final dh9 p = bu5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final dh9 q = bu5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final dh9 r = bu5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final dh9 s = bu5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final dh9 t = bu5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final dh9 u = bu5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+    public static sc3 v;
     public final Context a;
-    public boolean a0;
-    public final j37 b;
-    public boolean b0;
-    public final vj1 c;
-    public long c0;
-    public final qec d;
-    public long d0;
-    public final q1c e;
-    public Handler e0;
-    public final q1c f;
-    public final mh9 g;
-    public final ArrayDeque h;
-    public byte i;
-    public qc3 j;
-    public final c01 k;
-    public final c01 l;
-    public jo8 m;
-    public c50 n;
-    public mj2 o;
-    public mj2 p;
-    public s30 q;
-    public b20 r;
-    public pc3 s;
-    public s50 t;
-    public y00 u;
-    public rc3 v;
-    public rc3 w;
-    public pn8 x;
-    public boolean y;
-    public long z;
+    public final fu5 b;
+    public final ou9 c;
+    public final epb d;
+    public final boolean e;
+    public final lva f;
+    public int g;
+    public long h;
+    public long i;
+    public long j;
+    public long k;
+    public volatile long l;
+    public long m;
+    public int n;
+    public String o;
 
-    public sc3(k40 k40Var) {
+    public sc3(Context context, HashMap hashMap) {
         Context applicationContext;
-        int deviceId;
-        Context context = (Context) k40Var.b;
+        boolean z;
+        epb epbVar = epb.a;
         if (context == null) {
             applicationContext = null;
         } else {
             applicationContext = context.getApplicationContext();
         }
         this.a = applicationContext;
-        this.u = y00.i;
-        this.b = (j37) k40Var.d;
-        this.i = (byte) 0;
-        this.r = (u50) k40Var.f;
-        ?? mg0Var = new mg0();
-        this.c = mg0Var;
-        ?? mg0Var2 = new mg0();
-        mg0Var2.m = wkc.b;
-        this.d = mg0Var2;
-        this.e = new q1c((byte) 1);
-        this.f = new q1c((byte) 0);
-        this.g = cu5.v(mg0Var2, mg0Var);
-        this.K = 1.0f;
-        this.T = 0;
-        this.V = new Object();
-        pn8 pn8Var = pn8.d;
-        this.w = new rc3(pn8Var, 0L, 0L);
-        this.x = pn8Var;
-        this.y = false;
-        this.h = new ArrayDeque();
-        this.k = new c01(this);
-        this.l = new c01(this);
-        int i = -1;
-        if (Build.VERSION.SDK_INT >= 34 && context != null && (deviceId = context.getDeviceId()) != 0 && deviceId != -1) {
-            i = deviceId;
-        }
-        this.X = i;
-    }
-
-    public static int k(int r10, java.nio.ByteBuffer r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.k(int, java.nio.ByteBuffer):int");
-    }
-
-    public final void A(dc0 dc0Var) {
-        if (this.V.equals(dc0Var)) {
+        this.b = fu5.b(hashMap);
+        this.c = new ou9((byte) 10);
+        this.f = new lva();
+        this.d = epbVar;
+        this.e = true;
+        if (context != null) {
+            cy2 g = cy2.g(context);
+            int h = g.h();
+            this.n = h;
+            this.l = c(h);
+            rc3 rc3Var = new rc3(this);
+            Executor a = ze0.a();
+            CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) g.e;
+            Iterator it = copyOnWriteArrayList.iterator();
+            while (it.hasNext()) {
+                xq7 xq7Var = (xq7) it.next();
+                if (xq7Var.a.get() == null) {
+                    copyOnWriteArrayList.remove(xq7Var);
+                }
+            }
+            xq7 xq7Var2 = new xq7(g, rc3Var, a);
+            synchronized (g.f) {
+                ((CopyOnWriteArrayList) g.e).add(xq7Var2);
+                z = g.d;
+            }
+            if (z) {
+                xq7Var2.b.execute(new qa7(xq7Var2, (byte) 10));
+                return;
+            }
             return;
         }
-        dc0Var.getClass();
-        if (this.t != null) {
-            this.V.getClass();
-        }
-        this.V = dc0Var;
+        this.n = 0;
+        this.l = 1000000L;
     }
 
-    public final void B(java.nio.ByteBuffer r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.B(java.nio.ByteBuffer):void");
-    }
-
-    public final void C(pn8 pn8Var) {
-        if (E()) {
-            this.x = pn8Var;
-            x();
-            return;
-        }
-        pn8 pn8Var2 = new pn8(wkc.h(pn8Var.a, 0.1f, 8.0f), wkc.h(pn8Var.b, 0.1f, 8.0f));
-        this.x = pn8Var2;
-        rc3 rc3Var = new rc3(pn8Var2, -9223372036854775807L, -9223372036854775807L);
-        if (p()) {
-            this.v = rc3Var;
-        } else {
-            this.w = rc3Var;
-        }
-    }
-
-    public final void D(long j) {
-        long j2;
-        mj2 mj2Var = this.p;
-        this.q = (s30) mj2Var.f;
-        if (j == -9223372036854775807L) {
-            j2 = 0;
-        } else {
-            j2 = j - this.J;
-            if (((o0c) mj2Var.g) != o0c.a && mj2Var.h != null) {
-                l0c l0cVar = new l0c();
-                mj2 mj2Var2 = this.p;
-                ((o0c) mj2Var2.g).g(mj2Var2.h, l0cVar);
-                j2 += l0cVar.e;
-            }
-        }
-        s30 s30Var = this.q;
-        u30 u30Var = new u30();
-        mj2 mj2Var3 = this.p;
-        u30Var.b = (o0c) mj2Var3.g;
-        u30Var.c = mj2Var3.h;
-        u30Var.a = j2;
-        v30 a = u30Var.a();
-        mh9 mh9Var = s30Var.a;
-        ArrayList arrayList = s30Var.b;
-        arrayList.clear();
-        s30Var.d = false;
-        for (int i = 0; i < mh9Var.d; i++) {
-            x30 x30Var = (x30) mh9Var.get(i);
-            x30Var.c(a);
-            if (x30Var.isActive()) {
-                ?? obj = new Object();
-                long j3 = a.a;
-                obj.a = j3;
-                obj.b = a.b;
-                obj.c = a.c;
-                obj.a = x30Var.g(j3);
-                a = obj.a();
-                arrayList.add(x30Var);
-            }
-        }
-        s30Var.c = new ByteBuffer[arrayList.size()];
-        for (int i2 = 0; i2 <= s30Var.a(); i2++) {
-            s30Var.c[i2] = ((x30) arrayList.get(i2)).b();
-        }
-    }
-
-    public final boolean E() {
-        mj2 mj2Var = this.p;
-        if (mj2Var != null && ((a20) mj2Var.e).j) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void a(long j) {
-        pn8 pn8Var;
-        boolean z;
-        boolean z2;
-        boolean E = E();
-        boolean z3 = false;
-        j37 j37Var = this.b;
-        if (!E) {
-            if (!this.Y && this.p.d()) {
-                int i = ((ur4) this.p.c).Q;
-                pn8Var = this.x;
-                qwa qwaVar = (qwa) j37Var.d;
-                float f = pn8Var.a;
-                if (f > 0.0f) {
-                    z = true;
+    public static synchronized sc3 d(Context context) {
+        sc3 sc3Var;
+        Context applicationContext;
+        synchronized (sc3.class) {
+            sc3Var = v;
+            if (sc3Var == null) {
+                if (context == null) {
+                    applicationContext = null;
                 } else {
-                    z = false;
+                    applicationContext = context.getApplicationContext();
                 }
-                p5f.f(z);
-                if (qwaVar.b != f) {
-                    qwaVar.b = f;
-                    qwaVar.h = true;
-                }
-                float f2 = pn8Var.b;
-                if (f2 > 0.0f) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                p5f.f(z2);
-                if (qwaVar.c != f2) {
-                    qwaVar.c = f2;
-                    qwaVar.h = true;
-                }
-            } else {
-                pn8Var = pn8.d;
+                HashMap hashMap = new HashMap(8);
+                hashMap.put(0, 1000000L);
+                hashMap.put(2, -9223372036854775807L);
+                hashMap.put(3, -9223372036854775807L);
+                hashMap.put(4, -9223372036854775807L);
+                hashMap.put(5, -9223372036854775807L);
+                hashMap.put(10, -9223372036854775807L);
+                hashMap.put(9, -9223372036854775807L);
+                hashMap.put(7, -9223372036854775807L);
+                sc3Var = new sc3(applicationContext, hashMap);
+                v = sc3Var;
             }
-            this.x = pn8Var;
-        } else {
-            pn8Var = pn8.d;
         }
-        pn8 pn8Var2 = pn8Var;
-        if (!this.Y && this.p.d()) {
-            int i2 = ((ur4) this.p.c).Q;
-            z3 = this.y;
-            ((kta) j37Var.c).j = z3;
-        }
-        this.y = z3;
-        this.h.add(new rc3(pn8Var2, Math.max(0L, j), wkc.Z(((a20) this.p.e).b, l())));
-        D(j);
-        c50 c50Var = this.n;
-        if (c50Var != null) {
-            c50Var.h(this.y);
-        }
+        return sc3Var;
     }
 
-    public final s50 b(a20 a20Var) {
-        try {
-            return ((u50) this.r).a(a20Var);
-        } catch (y10 e) {
-            b50 b50Var = new b50(a20Var.b, a20Var.c, a20Var.a, a20Var.f, (ur4) this.p.c, a20Var.e, e);
-            c50 c50Var = this.n;
-            if (c50Var != null) {
-                c50Var.n0(b50Var);
+    public final void a(Handler handler, lc3 lc3Var) {
+        lc3Var.getClass();
+        ou9 ou9Var = this.c;
+        ou9Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) ou9Var.b;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            rf0 rf0Var = (rf0) it.next();
+            if (rf0Var.b == lc3Var) {
+                rf0Var.c = true;
+                copyOnWriteArrayList.remove(rf0Var);
             }
-            throw b50Var;
         }
+        copyOnWriteArrayList.add(new rf0(handler, lc3Var));
     }
 
-    public final void c(z40 z40Var) {
-        int i;
-        s30 s30Var;
-        ur4 ur4Var;
-        int i2;
-        Object obj;
-        if (this.s == null && this.a != null) {
-            pc3 pc3Var = new pc3(this);
-            this.s = pc3Var;
-            u50 u50Var = (u50) this.r;
-            u50Var.f();
-            xd6 xd6Var = u50Var.e;
-            if (xd6Var == null) {
-                xd6Var = new xd6(Thread.currentThread());
-                u50Var.e = xd6Var;
+    public final synchronized long b() {
+        return this.l;
+    }
+
+    public final long c(int i) {
+        long longValue;
+        Integer valueOf = Integer.valueOf(i);
+        fu5 fu5Var = this.b;
+        Long l = (Long) fu5Var.get(valueOf);
+        int i2 = 0;
+        if (l == null) {
+            l = (Long) fu5Var.get(0);
+        } else if (l.longValue() == -9223372036854775807L) {
+            String str = this.o;
+            if (str == null) {
+                str = "";
             }
-            xd6Var.a(pc3Var);
-        }
-        ur4 ur4Var2 = z40Var.a;
-        String str = ur4Var2.t;
-        int i3 = ur4Var2.N;
-        int i4 = ur4Var2.Q;
-        int i5 = -1;
-        if ("audio/raw".equals(str)) {
-            p5f.f(wkc.N(i4));
-            int u = wkc.u(i4) * i3;
-            ?? ut5Var = new ut5(4);
-            ut5Var.d(this.g);
-            ut5Var.c(this.e);
-            x30[] x30VarArr = (x30[]) this.b.b;
-            int length = x30VarArr.length;
-            e4f.a(length, x30VarArr);
-            ut5Var.e(length);
-            System.arraycopy(x30VarArr, 0, ut5Var.a, ut5Var.b, length);
-            ut5Var.b += length;
-            s30 s30Var2 = new s30(ut5Var.f());
-            if (s30Var2.equals(this.q)) {
-                s30Var2 = this.q;
-            }
-            int i6 = ur4Var2.R;
-            int i7 = ur4Var2.S;
-            qec qecVar = this.d;
-            qecVar.i = i6;
-            qecVar.j = i7;
-            this.c.i = z40Var.b;
-            t30 t30Var = new t30(ur4Var2.P, i3, i4);
-            try {
-                mh9 mh9Var = s30Var2.a;
-                if (!t30Var.equals(t30.e)) {
-                    for (int i8 = 0; i8 < mh9Var.d; i8++) {
-                        x30 x30Var = (x30) mh9Var.get(i8);
-                        t30 e = x30Var.e(t30Var);
-                        if (x30Var.isActive()) {
-                            p5f.p(!e.equals(t30.e));
-                            t30Var = e;
-                        }
+            char c = 65535;
+            switch (str.hashCode()) {
+                case 2083:
+                    if (str.equals("AD")) {
+                        c = 0;
+                        break;
                     }
-                    int i9 = t30Var.b;
-                    int i10 = t30Var.c;
-                    tr4 a = ur4Var2.a();
-                    a.P = i10;
-                    a.O = t30Var.a;
-                    a.M = i9;
-                    if (i9 == i3) {
-                        i5 = ur4Var2.O;
-                    }
-                    a.N = i5;
-                    ur4 ur4Var3 = new ur4(a);
-                    i = u;
-                    s30Var = s30Var2;
-                    i2 = wkc.u(i10) * i9;
-                    ur4Var = ur4Var3;
-                } else {
-                    throw new w30(t30Var);
-                }
-            } catch (w30 e2) {
-                throw new a50(e2, ur4Var2);
-            }
-        } else {
-            au5 au5Var = cu5.b;
-            i = -1;
-            s30Var = new s30(mh9.e);
-            ur4Var = ur4Var2;
-            i2 = -1;
-        }
-        w10 i11 = i(ur4Var);
-        ur4 ur4Var4 = (ur4) i11.a;
-        try {
-            a20 c = ((u50) this.r).c(i11);
-            boolean z = c.e;
-            if (c.a != 0) {
-                if (c.c != 0) {
-                    this.a0 = false;
-                    o0c o0cVar = z40Var.c;
-                    n57 n57Var = z40Var.d;
-                    if (n57Var != null) {
-                        obj = n57Var.a;
-                    } else {
-                        obj = null;
-                    }
-                    mj2 mj2Var = new mj2(ur4Var2, ur4Var, i, i2, c, s30Var, o0cVar, obj);
-                    if (p()) {
-                        this.o = mj2Var;
-                        return;
-                    } else {
-                        this.p = mj2Var;
-                        return;
-                    }
-                }
-                throw new a50("Invalid output channel config (isOffload=" + z + ")", ur4Var4);
-            }
-            throw new a50("Invalid output encoding (isOffload=" + z + ")", ur4Var4);
-        } catch (v10 e3) {
-            throw new a50(e3, ur4Var2);
-        }
-    }
-
-    public final void d(long r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.d(long):void");
-    }
-
-    public final boolean e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.e():boolean");
-    }
-
-    public final void f() {
-        n50 n50Var;
-        if (p()) {
-            this.z = 0L;
-            this.A = 0L;
-            this.B = 0L;
-            this.C = 0L;
-            this.b0 = false;
-            this.D = 0;
-            this.E = 0;
-            this.F = 0L;
-            this.w = new rc3(this.x, 0L, 0L);
-            this.I = 0L;
-            this.v = null;
-            this.h.clear();
-            this.L = null;
-            this.M = 0;
-            this.N = null;
-            this.P = false;
-            this.O = false;
-            this.Q = false;
-            this.d.o = 0L;
-            D(-9223372036854775807L);
-            this.j = null;
-            mj2 mj2Var = this.o;
-            if (mj2Var != null) {
-                this.p = mj2Var;
-                this.o = null;
-            }
-            s50 s50Var = this.t;
-            if (s50Var.e.d.getPlayState() == 3) {
-                s50Var.a.pause();
-            }
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 29 && s50Var.c()) {
-                r50 r50Var = s50Var.h;
-                r50Var.getClass();
-                r50Var.a();
-            }
-            if (i >= 24 && (n50Var = s50Var.d) != null) {
-                n50Var.b();
-                s50Var.d = null;
-            }
-            AudioTrack audioTrack = s50Var.a;
-            xd6 xd6Var = s50Var.i;
-            Handler q = wkc.q(null);
-            synchronized (s50.s) {
-                ScheduledExecutorService scheduledExecutorService = s50.t;
-                if (scheduledExecutorService == null) {
-                    scheduledExecutorService = Executors.newSingleThreadScheduledExecutor(new g40((byte) 9));
-                    s50.t = scheduledExecutorService;
-                }
-                s50.u++;
-                scheduledExecutorService.schedule(new wx6(audioTrack, q, xd6Var, (byte) 14), 20L, TimeUnit.MILLISECONDS);
-            }
-            this.t = null;
-        }
-        c01 c01Var = this.l;
-        c01Var.c = null;
-        c01Var.a = -9223372036854775807L;
-        c01Var.b = -9223372036854775807L;
-        c01 c01Var2 = this.k;
-        c01Var2.c = null;
-        c01Var2.a = -9223372036854775807L;
-        c01Var2.b = -9223372036854775807L;
-        this.c0 = 0L;
-        this.d0 = 0L;
-        Handler handler = this.e0;
-        if (handler != null) {
-            handler.removeCallbacksAndMessages(null);
-        }
-    }
-
-    public final long g() {
-        boolean z;
-        if (!p()) {
-            return -9223372036854775807L;
-        }
-        if (this.p.d()) {
-            return wkc.Z(((a20) this.p.e).b, this.t.a.getBufferSizeInFrames());
-        }
-        long bufferSizeInFrames = this.t.a.getBufferSizeInFrames();
-        int b = due.b(((a20) this.p.e).a);
-        if (b != -2147483647) {
-            z = true;
-        } else {
-            z = false;
-        }
-        p5f.p(z);
-        return wkc.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
-    }
-
-    public final long h() {
-        ArrayDeque arrayDeque;
-        long j;
-        pwa pwaVar;
-        if (p() && !this.H) {
-            long min = Math.min(this.t.a(), wkc.Z(((a20) this.p.e).b, l()));
-            while (true) {
-                arrayDeque = this.h;
-                if (arrayDeque.isEmpty() || min < ((rc3) arrayDeque.getFirst()).c) {
                     break;
-                }
-                this.w = (rc3) arrayDeque.remove();
+                case 2084:
+                    if (str.equals("AE")) {
+                        c = 1;
+                        break;
+                    }
+                    break;
+                case 2085:
+                    if (str.equals("AF")) {
+                        c = 2;
+                        break;
+                    }
+                    break;
+                case 2086:
+                    if (str.equals("AG")) {
+                        c = 3;
+                        break;
+                    }
+                    break;
+                case 2088:
+                    if (str.equals("AI")) {
+                        c = 4;
+                        break;
+                    }
+                    break;
+                case 2091:
+                    if (str.equals("AL")) {
+                        c = 5;
+                        break;
+                    }
+                    break;
+                case 2092:
+                    if (str.equals("AM")) {
+                        c = 6;
+                        break;
+                    }
+                    break;
+                case 2094:
+                    if (str.equals("AO")) {
+                        c = 7;
+                        break;
+                    }
+                    break;
+                case 2096:
+                    if (str.equals("AQ")) {
+                        c = '\b';
+                        break;
+                    }
+                    break;
+                case 2097:
+                    if (str.equals("AR")) {
+                        c = '\t';
+                        break;
+                    }
+                    break;
+                case 2098:
+                    if (str.equals("AS")) {
+                        c = '\n';
+                        break;
+                    }
+                    break;
+                case 2099:
+                    if (str.equals("AT")) {
+                        c = 11;
+                        break;
+                    }
+                    break;
+                case 2100:
+                    if (str.equals("AU")) {
+                        c = '\f';
+                        break;
+                    }
+                    break;
+                case 2102:
+                    if (str.equals("AW")) {
+                        c = '\r';
+                        break;
+                    }
+                    break;
+                case 2103:
+                    if (str.equals("AX")) {
+                        c = 14;
+                        break;
+                    }
+                    break;
+                case 2105:
+                    if (str.equals("AZ")) {
+                        c = 15;
+                        break;
+                    }
+                    break;
+                case 2111:
+                    if (str.equals("BA")) {
+                        c = 16;
+                        break;
+                    }
+                    break;
+                case 2112:
+                    if (str.equals("BB")) {
+                        c = 17;
+                        break;
+                    }
+                    break;
+                case 2114:
+                    if (str.equals("BD")) {
+                        c = 18;
+                        break;
+                    }
+                    break;
+                case 2115:
+                    if (str.equals("BE")) {
+                        c = 19;
+                        break;
+                    }
+                    break;
+                case 2116:
+                    if (str.equals("BF")) {
+                        c = 20;
+                        break;
+                    }
+                    break;
+                case 2117:
+                    if (str.equals("BG")) {
+                        c = 21;
+                        break;
+                    }
+                    break;
+                case 2118:
+                    if (str.equals("BH")) {
+                        c = 22;
+                        break;
+                    }
+                    break;
+                case 2119:
+                    if (str.equals("BI")) {
+                        c = 23;
+                        break;
+                    }
+                    break;
+                case 2120:
+                    if (str.equals("BJ")) {
+                        c = 24;
+                        break;
+                    }
+                    break;
+                case 2122:
+                    if (str.equals("BL")) {
+                        c = 25;
+                        break;
+                    }
+                    break;
+                case 2123:
+                    if (str.equals("BM")) {
+                        c = 26;
+                        break;
+                    }
+                    break;
+                case 2124:
+                    if (str.equals("BN")) {
+                        c = 27;
+                        break;
+                    }
+                    break;
+                case 2125:
+                    if (str.equals("BO")) {
+                        c = 28;
+                        break;
+                    }
+                    break;
+                case 2127:
+                    if (str.equals("BQ")) {
+                        c = 29;
+                        break;
+                    }
+                    break;
+                case 2128:
+                    if (str.equals("BR")) {
+                        c = 30;
+                        break;
+                    }
+                    break;
+                case 2129:
+                    if (str.equals("BS")) {
+                        c = 31;
+                        break;
+                    }
+                    break;
+                case 2130:
+                    if (str.equals("BT")) {
+                        c = ' ';
+                        break;
+                    }
+                    break;
+                case 2133:
+                    if (str.equals("BW")) {
+                        c = '!';
+                        break;
+                    }
+                    break;
+                case 2135:
+                    if (str.equals("BY")) {
+                        c = '\"';
+                        break;
+                    }
+                    break;
+                case 2136:
+                    if (str.equals("BZ")) {
+                        c = '#';
+                        break;
+                    }
+                    break;
+                case 2142:
+                    if (str.equals("CA")) {
+                        c = '$';
+                        break;
+                    }
+                    break;
+                case 2145:
+                    if (str.equals("CD")) {
+                        c = '%';
+                        break;
+                    }
+                    break;
+                case 2147:
+                    if (str.equals("CF")) {
+                        c = '&';
+                        break;
+                    }
+                    break;
+                case 2148:
+                    if (str.equals("CG")) {
+                        c = '\'';
+                        break;
+                    }
+                    break;
+                case 2149:
+                    if (str.equals("CH")) {
+                        c = '(';
+                        break;
+                    }
+                    break;
+                case 2150:
+                    if (str.equals("CI")) {
+                        c = ')';
+                        break;
+                    }
+                    break;
+                case 2152:
+                    if (str.equals("CK")) {
+                        c = '*';
+                        break;
+                    }
+                    break;
+                case 2153:
+                    if (str.equals("CL")) {
+                        c = '+';
+                        break;
+                    }
+                    break;
+                case 2154:
+                    if (str.equals("CM")) {
+                        c = ',';
+                        break;
+                    }
+                    break;
+                case 2155:
+                    if (str.equals("CN")) {
+                        c = '-';
+                        break;
+                    }
+                    break;
+                case 2156:
+                    if (str.equals("CO")) {
+                        c = '.';
+                        break;
+                    }
+                    break;
+                case 2159:
+                    if (str.equals("CR")) {
+                        c = '/';
+                        break;
+                    }
+                    break;
+                case 2162:
+                    if (str.equals("CU")) {
+                        c = '0';
+                        break;
+                    }
+                    break;
+                case 2163:
+                    if (str.equals("CV")) {
+                        c = '1';
+                        break;
+                    }
+                    break;
+                case 2164:
+                    if (str.equals("CW")) {
+                        c = '2';
+                        break;
+                    }
+                    break;
+                case 2165:
+                    if (str.equals("CX")) {
+                        c = '3';
+                        break;
+                    }
+                    break;
+                case 2166:
+                    if (str.equals("CY")) {
+                        c = '4';
+                        break;
+                    }
+                    break;
+                case 2167:
+                    if (str.equals("CZ")) {
+                        c = '5';
+                        break;
+                    }
+                    break;
+                case 2177:
+                    if (str.equals("DE")) {
+                        c = '6';
+                        break;
+                    }
+                    break;
+                case 2182:
+                    if (str.equals("DJ")) {
+                        c = '7';
+                        break;
+                    }
+                    break;
+                case 2183:
+                    if (str.equals("DK")) {
+                        c = '8';
+                        break;
+                    }
+                    break;
+                case 2185:
+                    if (str.equals("DM")) {
+                        c = '9';
+                        break;
+                    }
+                    break;
+                case 2187:
+                    if (str.equals("DO")) {
+                        c = ':';
+                        break;
+                    }
+                    break;
+                case 2198:
+                    if (str.equals("DZ")) {
+                        c = ';';
+                        break;
+                    }
+                    break;
+                case 2206:
+                    if (str.equals("EC")) {
+                        c = '<';
+                        break;
+                    }
+                    break;
+                case 2208:
+                    if (str.equals("EE")) {
+                        c = '=';
+                        break;
+                    }
+                    break;
+                case 2210:
+                    if (str.equals("EG")) {
+                        c = '>';
+                        break;
+                    }
+                    break;
+                case 2221:
+                    if (str.equals("ER")) {
+                        c = '?';
+                        break;
+                    }
+                    break;
+                case 2222:
+                    if (str.equals("ES")) {
+                        c = '@';
+                        break;
+                    }
+                    break;
+                case 2223:
+                    if (str.equals("ET")) {
+                        c = 'A';
+                        break;
+                    }
+                    break;
+                case 2243:
+                    if (str.equals("FI")) {
+                        c = 'B';
+                        break;
+                    }
+                    break;
+                case 2244:
+                    if (str.equals("FJ")) {
+                        c = 'C';
+                        break;
+                    }
+                    break;
+                case 2245:
+                    if (str.equals("FK")) {
+                        c = 'D';
+                        break;
+                    }
+                    break;
+                case 2247:
+                    if (str.equals("FM")) {
+                        c = 'E';
+                        break;
+                    }
+                    break;
+                case 2249:
+                    if (str.equals("FO")) {
+                        c = 'F';
+                        break;
+                    }
+                    break;
+                case 2252:
+                    if (str.equals("FR")) {
+                        c = 'G';
+                        break;
+                    }
+                    break;
+                case 2266:
+                    if (str.equals("GA")) {
+                        c = 'H';
+                        break;
+                    }
+                    break;
+                case 2267:
+                    if (str.equals("GB")) {
+                        c = 'I';
+                        break;
+                    }
+                    break;
+                case 2269:
+                    if (str.equals("GD")) {
+                        c = 'J';
+                        break;
+                    }
+                    break;
+                case 2270:
+                    if (str.equals("GE")) {
+                        c = 'K';
+                        break;
+                    }
+                    break;
+                case 2271:
+                    if (str.equals("GF")) {
+                        c = 'L';
+                        break;
+                    }
+                    break;
+                case 2272:
+                    if (str.equals("GG")) {
+                        c = 'M';
+                        break;
+                    }
+                    break;
+                case 2273:
+                    if (str.equals("GH")) {
+                        c = 'N';
+                        break;
+                    }
+                    break;
+                case 2274:
+                    if (str.equals("GI")) {
+                        c = 'O';
+                        break;
+                    }
+                    break;
+                case 2277:
+                    if (str.equals("GL")) {
+                        c = 'P';
+                        break;
+                    }
+                    break;
+                case 2278:
+                    if (str.equals("GM")) {
+                        c = 'Q';
+                        break;
+                    }
+                    break;
+                case 2279:
+                    if (str.equals("GN")) {
+                        c = 'R';
+                        break;
+                    }
+                    break;
+                case 2281:
+                    if (str.equals("GP")) {
+                        c = 'S';
+                        break;
+                    }
+                    break;
+                case 2282:
+                    if (str.equals("GQ")) {
+                        c = 'T';
+                        break;
+                    }
+                    break;
+                case 2283:
+                    if (str.equals("GR")) {
+                        c = 'U';
+                        break;
+                    }
+                    break;
+                case 2285:
+                    if (str.equals("GT")) {
+                        c = 'V';
+                        break;
+                    }
+                    break;
+                case 2286:
+                    if (str.equals("GU")) {
+                        c = 'W';
+                        break;
+                    }
+                    break;
+                case 2288:
+                    if (str.equals("GW")) {
+                        c = 'X';
+                        break;
+                    }
+                    break;
+                case 2290:
+                    if (str.equals("GY")) {
+                        c = 'Y';
+                        break;
+                    }
+                    break;
+                case 2307:
+                    if (str.equals("HK")) {
+                        c = 'Z';
+                        break;
+                    }
+                    break;
+                case 2314:
+                    if (str.equals("HR")) {
+                        c = '[';
+                        break;
+                    }
+                    break;
+                case 2316:
+                    if (str.equals("HT")) {
+                        c = '\\';
+                        break;
+                    }
+                    break;
+                case 2317:
+                    if (str.equals("HU")) {
+                        c = ']';
+                        break;
+                    }
+                    break;
+                case 2331:
+                    if (str.equals("ID")) {
+                        c = '^';
+                        break;
+                    }
+                    break;
+                case 2332:
+                    if (str.equals("IE")) {
+                        c = '_';
+                        break;
+                    }
+                    break;
+                case 2339:
+                    if (str.equals("IL")) {
+                        c = '`';
+                        break;
+                    }
+                    break;
+                case 2340:
+                    if (str.equals("IM")) {
+                        c = 'a';
+                        break;
+                    }
+                    break;
+                case 2341:
+                    if (str.equals("IN")) {
+                        c = 'b';
+                        break;
+                    }
+                    break;
+                case 2342:
+                    if (str.equals("IO")) {
+                        c = 'c';
+                        break;
+                    }
+                    break;
+                case 2344:
+                    if (str.equals("IQ")) {
+                        c = 'd';
+                        break;
+                    }
+                    break;
+                case 2345:
+                    if (str.equals("IR")) {
+                        c = 'e';
+                        break;
+                    }
+                    break;
+                case 2346:
+                    if (str.equals("IS")) {
+                        c = 'f';
+                        break;
+                    }
+                    break;
+                case 2347:
+                    if (str.equals("IT")) {
+                        c = 'g';
+                        break;
+                    }
+                    break;
+                case 2363:
+                    if (str.equals("JE")) {
+                        c = 'h';
+                        break;
+                    }
+                    break;
+                case 2371:
+                    if (str.equals("JM")) {
+                        c = 'i';
+                        break;
+                    }
+                    break;
+                case 2373:
+                    if (str.equals("JO")) {
+                        c = 'j';
+                        break;
+                    }
+                    break;
+                case 2374:
+                    if (str.equals("JP")) {
+                        c = 'k';
+                        break;
+                    }
+                    break;
+                case 2394:
+                    if (str.equals("KE")) {
+                        c = 'l';
+                        break;
+                    }
+                    break;
+                case 2396:
+                    if (str.equals("KG")) {
+                        c = 'm';
+                        break;
+                    }
+                    break;
+                case 2397:
+                    if (str.equals("KH")) {
+                        c = 'n';
+                        break;
+                    }
+                    break;
+                case 2398:
+                    if (str.equals("KI")) {
+                        c = 'o';
+                        break;
+                    }
+                    break;
+                case 2402:
+                    if (str.equals("KM")) {
+                        c = 'p';
+                        break;
+                    }
+                    break;
+                case 2403:
+                    if (str.equals("KN")) {
+                        c = 'q';
+                        break;
+                    }
+                    break;
+                case 2407:
+                    if (str.equals("KR")) {
+                        c = 'r';
+                        break;
+                    }
+                    break;
+                case 2412:
+                    if (str.equals("KW")) {
+                        c = 's';
+                        break;
+                    }
+                    break;
+                case 2414:
+                    if (str.equals("KY")) {
+                        c = 't';
+                        break;
+                    }
+                    break;
+                case 2415:
+                    if (str.equals("KZ")) {
+                        c = 'u';
+                        break;
+                    }
+                    break;
+                case 2421:
+                    if (str.equals("LA")) {
+                        c = 'v';
+                        break;
+                    }
+                    break;
+                case 2422:
+                    if (str.equals("LB")) {
+                        c = 'w';
+                        break;
+                    }
+                    break;
+                case 2423:
+                    if (str.equals("LC")) {
+                        c = 'x';
+                        break;
+                    }
+                    break;
+                case 2429:
+                    if (str.equals("LI")) {
+                        c = 'y';
+                        break;
+                    }
+                    break;
+                case 2431:
+                    if (str.equals("LK")) {
+                        c = 'z';
+                        break;
+                    }
+                    break;
+                case 2438:
+                    if (str.equals("LR")) {
+                        c = '{';
+                        break;
+                    }
+                    break;
+                case 2439:
+                    if (str.equals("LS")) {
+                        c = '|';
+                        break;
+                    }
+                    break;
+                case 2440:
+                    if (str.equals("LT")) {
+                        c = '}';
+                        break;
+                    }
+                    break;
+                case 2441:
+                    if (str.equals("LU")) {
+                        c = '~';
+                        break;
+                    }
+                    break;
+                case 2442:
+                    if (str.equals("LV")) {
+                        c = 127;
+                        break;
+                    }
+                    break;
+                case 2445:
+                    if (str.equals("LY")) {
+                        c = 128;
+                        break;
+                    }
+                    break;
+                case 2452:
+                    if (str.equals("MA")) {
+                        c = 129;
+                        break;
+                    }
+                    break;
+                case 2454:
+                    if (str.equals("MC")) {
+                        c = 130;
+                        break;
+                    }
+                    break;
+                case 2455:
+                    if (str.equals("MD")) {
+                        c = 131;
+                        break;
+                    }
+                    break;
+                case 2456:
+                    if (str.equals("ME")) {
+                        c = 132;
+                        break;
+                    }
+                    break;
+                case 2457:
+                    if (str.equals("MF")) {
+                        c = 133;
+                        break;
+                    }
+                    break;
+                case 2458:
+                    if (str.equals("MG")) {
+                        c = 134;
+                        break;
+                    }
+                    break;
+                case 2459:
+                    if (str.equals("MH")) {
+                        c = 135;
+                        break;
+                    }
+                    break;
+                case 2462:
+                    if (str.equals("MK")) {
+                        c = 136;
+                        break;
+                    }
+                    break;
+                case 2463:
+                    if (str.equals("ML")) {
+                        c = 137;
+                        break;
+                    }
+                    break;
+                case 2464:
+                    if (str.equals("MM")) {
+                        c = 138;
+                        break;
+                    }
+                    break;
+                case 2465:
+                    if (str.equals("MN")) {
+                        c = 139;
+                        break;
+                    }
+                    break;
+                case 2466:
+                    if (str.equals("MO")) {
+                        c = 140;
+                        break;
+                    }
+                    break;
+                case 2467:
+                    if (str.equals("MP")) {
+                        c = 141;
+                        break;
+                    }
+                    break;
+                case 2468:
+                    if (str.equals("MQ")) {
+                        c = 142;
+                        break;
+                    }
+                    break;
+                case 2469:
+                    if (str.equals("MR")) {
+                        c = 143;
+                        break;
+                    }
+                    break;
+                case 2470:
+                    if (str.equals("MS")) {
+                        c = 144;
+                        break;
+                    }
+                    break;
+                case 2471:
+                    if (str.equals("MT")) {
+                        c = 145;
+                        break;
+                    }
+                    break;
+                case 2472:
+                    if (str.equals("MU")) {
+                        c = 146;
+                        break;
+                    }
+                    break;
+                case 2473:
+                    if (str.equals("MV")) {
+                        c = 147;
+                        break;
+                    }
+                    break;
+                case 2474:
+                    if (str.equals("MW")) {
+                        c = 148;
+                        break;
+                    }
+                    break;
+                case 2475:
+                    if (str.equals("MX")) {
+                        c = 149;
+                        break;
+                    }
+                    break;
+                case 2476:
+                    if (str.equals("MY")) {
+                        c = 150;
+                        break;
+                    }
+                    break;
+                case 2477:
+                    if (str.equals("MZ")) {
+                        c = 151;
+                        break;
+                    }
+                    break;
+                case 2483:
+                    if (str.equals("NA")) {
+                        c = 152;
+                        break;
+                    }
+                    break;
+                case 2485:
+                    if (str.equals("NC")) {
+                        c = 153;
+                        break;
+                    }
+                    break;
+                case 2487:
+                    if (str.equals("NE")) {
+                        c = 154;
+                        break;
+                    }
+                    break;
+                case 2488:
+                    if (str.equals("NF")) {
+                        c = 155;
+                        break;
+                    }
+                    break;
+                case 2489:
+                    if (str.equals("NG")) {
+                        c = 156;
+                        break;
+                    }
+                    break;
+                case 2491:
+                    if (str.equals("NI")) {
+                        c = 157;
+                        break;
+                    }
+                    break;
+                case 2494:
+                    if (str.equals("NL")) {
+                        c = 158;
+                        break;
+                    }
+                    break;
+                case 2497:
+                    if (str.equals("NO")) {
+                        c = 159;
+                        break;
+                    }
+                    break;
+                case 2498:
+                    if (str.equals("NP")) {
+                        c = 160;
+                        break;
+                    }
+                    break;
+                case 2500:
+                    if (str.equals("NR")) {
+                        c = 161;
+                        break;
+                    }
+                    break;
+                case 2503:
+                    if (str.equals("NU")) {
+                        c = 162;
+                        break;
+                    }
+                    break;
+                case 2508:
+                    if (str.equals("NZ")) {
+                        c = 163;
+                        break;
+                    }
+                    break;
+                case 2526:
+                    if (str.equals("OM")) {
+                        c = 164;
+                        break;
+                    }
+                    break;
+                case 2545:
+                    if (str.equals("PA")) {
+                        c = 165;
+                        break;
+                    }
+                    break;
+                case 2549:
+                    if (str.equals("PE")) {
+                        c = 166;
+                        break;
+                    }
+                    break;
+                case 2550:
+                    if (str.equals("PF")) {
+                        c = 167;
+                        break;
+                    }
+                    break;
+                case 2551:
+                    if (str.equals("PG")) {
+                        c = 168;
+                        break;
+                    }
+                    break;
+                case 2552:
+                    if (str.equals("PH")) {
+                        c = 169;
+                        break;
+                    }
+                    break;
+                case 2555:
+                    if (str.equals("PK")) {
+                        c = 170;
+                        break;
+                    }
+                    break;
+                case 2556:
+                    if (str.equals("PL")) {
+                        c = 171;
+                        break;
+                    }
+                    break;
+                case 2557:
+                    if (str.equals("PM")) {
+                        c = 172;
+                        break;
+                    }
+                    break;
+                case 2562:
+                    if (str.equals("PR")) {
+                        c = 173;
+                        break;
+                    }
+                    break;
+                case 2563:
+                    if (str.equals("PS")) {
+                        c = 174;
+                        break;
+                    }
+                    break;
+                case 2564:
+                    if (str.equals("PT")) {
+                        c = 175;
+                        break;
+                    }
+                    break;
+                case 2567:
+                    if (str.equals("PW")) {
+                        c = 176;
+                        break;
+                    }
+                    break;
+                case 2569:
+                    if (str.equals("PY")) {
+                        c = 177;
+                        break;
+                    }
+                    break;
+                case 2576:
+                    if (str.equals("QA")) {
+                        c = 178;
+                        break;
+                    }
+                    break;
+                case 2611:
+                    if (str.equals("RE")) {
+                        c = 179;
+                        break;
+                    }
+                    break;
+                case 2621:
+                    if (str.equals("RO")) {
+                        c = 180;
+                        break;
+                    }
+                    break;
+                case 2625:
+                    if (str.equals("RS")) {
+                        c = 181;
+                        break;
+                    }
+                    break;
+                case 2627:
+                    if (str.equals("RU")) {
+                        c = 182;
+                        break;
+                    }
+                    break;
+                case 2629:
+                    if (str.equals("RW")) {
+                        c = 183;
+                        break;
+                    }
+                    break;
+                case 2638:
+                    if (str.equals("SA")) {
+                        c = 184;
+                        break;
+                    }
+                    break;
+                case 2639:
+                    if (str.equals("SB")) {
+                        c = 185;
+                        break;
+                    }
+                    break;
+                case 2640:
+                    if (str.equals("SC")) {
+                        c = 186;
+                        break;
+                    }
+                    break;
+                case 2641:
+                    if (str.equals("SD")) {
+                        c = 187;
+                        break;
+                    }
+                    break;
+                case 2642:
+                    if (str.equals("SE")) {
+                        c = 188;
+                        break;
+                    }
+                    break;
+                case 2644:
+                    if (str.equals("SG")) {
+                        c = 189;
+                        break;
+                    }
+                    break;
+                case 2645:
+                    if (str.equals("SH")) {
+                        c = 190;
+                        break;
+                    }
+                    break;
+                case 2646:
+                    if (str.equals("SI")) {
+                        c = 191;
+                        break;
+                    }
+                    break;
+                case 2647:
+                    if (str.equals("SJ")) {
+                        c = 192;
+                        break;
+                    }
+                    break;
+                case 2648:
+                    if (str.equals("SK")) {
+                        c = 193;
+                        break;
+                    }
+                    break;
+                case 2649:
+                    if (str.equals("SL")) {
+                        c = 194;
+                        break;
+                    }
+                    break;
+                case 2650:
+                    if (str.equals("SM")) {
+                        c = 195;
+                        break;
+                    }
+                    break;
+                case 2651:
+                    if (str.equals("SN")) {
+                        c = 196;
+                        break;
+                    }
+                    break;
+                case 2652:
+                    if (str.equals("SO")) {
+                        c = 197;
+                        break;
+                    }
+                    break;
+                case 2655:
+                    if (str.equals("SR")) {
+                        c = 198;
+                        break;
+                    }
+                    break;
+                case 2656:
+                    if (str.equals("SS")) {
+                        c = 199;
+                        break;
+                    }
+                    break;
+                case 2657:
+                    if (str.equals("ST")) {
+                        c = 200;
+                        break;
+                    }
+                    break;
+                case 2659:
+                    if (str.equals("SV")) {
+                        c = 201;
+                        break;
+                    }
+                    break;
+                case 2661:
+                    if (str.equals("SX")) {
+                        c = 202;
+                        break;
+                    }
+                    break;
+                case 2662:
+                    if (str.equals("SY")) {
+                        c = 203;
+                        break;
+                    }
+                    break;
+                case 2663:
+                    if (str.equals("SZ")) {
+                        c = 204;
+                        break;
+                    }
+                    break;
+                case 2671:
+                    if (str.equals("TC")) {
+                        c = 205;
+                        break;
+                    }
+                    break;
+                case 2672:
+                    if (str.equals("TD")) {
+                        c = 206;
+                        break;
+                    }
+                    break;
+                case 2675:
+                    if (str.equals("TG")) {
+                        c = 207;
+                        break;
+                    }
+                    break;
+                case 2676:
+                    if (str.equals("TH")) {
+                        c = 208;
+                        break;
+                    }
+                    break;
+                case 2678:
+                    if (str.equals("TJ")) {
+                        c = 209;
+                        break;
+                    }
+                    break;
+                case 2680:
+                    if (str.equals("TL")) {
+                        c = 210;
+                        break;
+                    }
+                    break;
+                case 2681:
+                    if (str.equals("TM")) {
+                        c = 211;
+                        break;
+                    }
+                    break;
+                case 2682:
+                    if (str.equals("TN")) {
+                        c = 212;
+                        break;
+                    }
+                    break;
+                case 2683:
+                    if (str.equals("TO")) {
+                        c = 213;
+                        break;
+                    }
+                    break;
+                case 2686:
+                    if (str.equals("TR")) {
+                        c = 214;
+                        break;
+                    }
+                    break;
+                case 2688:
+                    if (str.equals("TT")) {
+                        c = 215;
+                        break;
+                    }
+                    break;
+                case 2690:
+                    if (str.equals("TV")) {
+                        c = 216;
+                        break;
+                    }
+                    break;
+                case 2691:
+                    if (str.equals("TW")) {
+                        c = 217;
+                        break;
+                    }
+                    break;
+                case 2694:
+                    if (str.equals("TZ")) {
+                        c = 218;
+                        break;
+                    }
+                    break;
+                case 2700:
+                    if (str.equals("UA")) {
+                        c = 219;
+                        break;
+                    }
+                    break;
+                case 2706:
+                    if (str.equals("UG")) {
+                        c = 220;
+                        break;
+                    }
+                    break;
+                case 2718:
+                    if (str.equals("US")) {
+                        c = 221;
+                        break;
+                    }
+                    break;
+                case 2724:
+                    if (str.equals("UY")) {
+                        c = 222;
+                        break;
+                    }
+                    break;
+                case 2725:
+                    if (str.equals("UZ")) {
+                        c = 223;
+                        break;
+                    }
+                    break;
+                case 2731:
+                    if (str.equals("VA")) {
+                        c = 224;
+                        break;
+                    }
+                    break;
+                case 2733:
+                    if (str.equals("VC")) {
+                        c = 225;
+                        break;
+                    }
+                    break;
+                case 2735:
+                    if (str.equals("VE")) {
+                        c = 226;
+                        break;
+                    }
+                    break;
+                case 2737:
+                    if (str.equals("VG")) {
+                        c = 227;
+                        break;
+                    }
+                    break;
+                case 2739:
+                    if (str.equals("VI")) {
+                        c = 228;
+                        break;
+                    }
+                    break;
+                case 2744:
+                    if (str.equals("VN")) {
+                        c = 229;
+                        break;
+                    }
+                    break;
+                case 2751:
+                    if (str.equals("VU")) {
+                        c = 230;
+                        break;
+                    }
+                    break;
+                case 2767:
+                    if (str.equals("WF")) {
+                        c = 231;
+                        break;
+                    }
+                    break;
+                case 2780:
+                    if (str.equals("WS")) {
+                        c = 232;
+                        break;
+                    }
+                    break;
+                case 2803:
+                    if (str.equals("XK")) {
+                        c = 233;
+                        break;
+                    }
+                    break;
+                case 2828:
+                    if (str.equals("YE")) {
+                        c = 234;
+                        break;
+                    }
+                    break;
+                case 2843:
+                    if (str.equals("YT")) {
+                        c = 235;
+                        break;
+                    }
+                    break;
+                case 2855:
+                    if (str.equals("ZA")) {
+                        c = 236;
+                        break;
+                    }
+                    break;
+                case 2867:
+                    if (str.equals("ZM")) {
+                        c = 237;
+                        break;
+                    }
+                    break;
+                case 2877:
+                    if (str.equals("ZW")) {
+                        c = 238;
+                        break;
+                    }
+                    break;
             }
-            rc3 rc3Var = this.w;
-            long j2 = min - rc3Var.c;
-            long D = wkc.D(j2, rc3Var.a.a);
-            boolean isEmpty = arrayDeque.isEmpty();
-            j37 j37Var = this.b;
-            if (isEmpty) {
-                qwa qwaVar = (qwa) j37Var.d;
-                if (qwaVar.isActive()) {
-                    if (qwaVar.m >= 1024) {
-                        long j3 = qwaVar.l;
-                        qwaVar.i.getClass();
-                        long o = j3 - (pwaVar.i.o() * (pwaVar.j * pwaVar.b));
-                        int i = qwaVar.g.a;
-                        int i2 = qwaVar.f.a;
-                        long j4 = qwaVar.m;
-                        if (i == i2) {
-                            j2 = wkc.b0(j2, o, j4, RoundingMode.DOWN);
-                        } else {
-                            j2 = wkc.b0(j2, o * i, j4 * i2, RoundingMode.DOWN);
-                        }
+            switch (c) {
+                case 0:
+                case 4:
+                case 17:
+                case 29:
+                case '2':
+                case '9':
+                case 'q':
+                case 't':
+                case 202:
+                case 225:
+                    i2 = 73745;
+                    break;
+                case 1:
+                    i2 = 50849;
+                    break;
+                case 2:
+                case 204:
+                    i2 = 76004;
+                    break;
+                case 3:
+                case ')':
+                    i2 = 76002;
+                    break;
+                case 5:
+                    i2 = 74825;
+                    break;
+                case 6:
+                case 165:
+                    i2 = 75418;
+                    break;
+                case 7:
+                    i2 = 75555;
+                    break;
+                case '\b':
+                case '?':
+                case 162:
+                case 186:
+                case 190:
+                    i2 = 74900;
+                    break;
+                case '\t':
+                    i2 = 70802;
+                    break;
+                case '\n':
+                    i2 = 75474;
+                    break;
+                case 11:
+                case '=':
+                case ']':
+                case 'f':
+                case 127:
+                case 145:
+                case 188:
+                    i2 = 65536;
+                    break;
+                case '\f':
+                    i2 = 12888;
+                    break;
+                case '\r':
+                    i2 = 75986;
+                    break;
+                case 14:
+                case '3':
+                case 'y':
+                case 144:
+                case 172:
+                case 195:
+                case 224:
+                    i2 = 74896;
+                    break;
+                case 15:
+                case '7':
+                case 128:
+                case 194:
+                    i2 = 75476;
+                    break;
+                case 16:
+                case 'j':
+                case 214:
+                    i2 = 74313;
+                    break;
+                case 18:
+                    i2 = 83146;
+                    break;
+                case 19:
+                    i2 = 69696;
+                    break;
+                case 20:
+                case 187:
+                case 203:
+                case 206:
+                    i2 = 76060;
+                    break;
+                case 21:
+                case 175:
+                case 191:
+                    i2 = 69632;
+                    break;
+                case 22:
+                    i2 = 83545;
+                    break;
+                case 23:
+                case 'T':
+                case '\\':
+                case 154:
+                case 226:
+                case 234:
+                    i2 = 76068;
+                    break;
+                case 24:
+                    i2 = 75428;
+                    break;
+                case 25:
+                case 141:
+                case 177:
+                    i2 = 74897;
+                    break;
+                case 26:
+                    i2 = 73744;
+                    break;
+                case 27:
+                    i2 = 73747;
+                    break;
+                case 28:
+                    i2 = 76049;
+                    break;
+                case 30:
+                    i2 = 139849;
+                    break;
+                case 31:
+                    i2 = 74323;
+                    break;
+                case ' ':
+                    i2 = 78987;
+                    break;
+                case '!':
+                    i2 = 73811;
+                    break;
+                case '\"':
+                    i2 = 75473;
+                    break;
+                case '#':
+                case '*':
+                    i2 = 74386;
+                    break;
+                case '$':
+                case 219:
+                    i2 = 111696;
+                    break;
+                case '%':
+                case 137:
+                    i2 = 74907;
+                    break;
+                case '&':
+                    i2 = 75028;
+                    break;
+                case '\'':
+                case '>':
+                case 134:
+                    i2 = 75491;
+                    break;
+                case '(':
+                    i2 = 65544;
+                    break;
+                case '+':
+                case 208:
+                    i2 = 74888;
+                    break;
+                case ',':
+                case 143:
+                    i2 = 75996;
+                    break;
+                case '-':
+                    i2 = 45634;
+                    break;
+                case '.':
+                    i2 = 74970;
+                    break;
+                case '/':
+                case 157:
+                    i2 = 76066;
+                    break;
+                case '0':
+                case 'o':
+                case 161:
+                case 210:
+                    i2 = 76052;
+                    break;
+                case '1':
+                    i2 = 74266;
+                    break;
+                case '4':
+                    i2 = 65601;
+                    break;
+                case '5':
+                    i2 = 69760;
+                    break;
+                case '6':
+                    i2 = 42248;
+                    break;
+                case '8':
+                    i2 = 65664;
+                    break;
+                case ':':
+                case '{':
+                    i2 = 76067;
+                    break;
+                case ';':
+                case 209:
+                    i2 = 76059;
+                    break;
+                case '<':
+                    i2 = 74393;
+                    break;
+                case '@':
+                    i2 = 4096;
+                    break;
+                case 'A':
+                    i2 = 84252;
+                    break;
+                case 'B':
+                    i2 = 66048;
+                    break;
+                case 'C':
+                    i2 = 75411;
+                    break;
+                case 'D':
+                case 155:
+                case 192:
+                    i2 = 74899;
+                    break;
+                case 'E':
+                    i2 = 74004;
+                    break;
+                case 'F':
+                    i2 = 73872;
+                    break;
+                case 'G':
+                    i2 = 66121;
+                    break;
+                case 'H':
+                    i2 = 73763;
+                    break;
+                case 'I':
+                    i2 = 74953;
+                    break;
+                case 'J':
+                    i2 = 73746;
+                    break;
+                case 'K':
+                    i2 = 74761;
+                    break;
+                case 'L':
+                    i2 = 75475;
+                    break;
+                case 'M':
+                    i2 = 74320;
+                    break;
+                case 'N':
+                    i2 = 74971;
+                    break;
+                case 'O':
+                case 'a':
+                case 'h':
+                    i2 = 74256;
+                    break;
+                case 'P':
+                case 130:
+                    i2 = 73873;
+                    break;
+                case 'Q':
+                case 199:
+                    i2 = 75932;
+                    break;
+                case 'R':
+                    i2 = 75043;
+                    break;
+                case 'S':
+                    i2 = 75338;
+                    break;
+                case 'U':
+                    i2 = 69633;
+                    break;
+                case 'V':
+                    i2 = 74378;
+                    break;
+                case 'W':
+                    i2 = 79634;
+                    break;
+                case 'X':
+                    i2 = 74852;
+                    break;
+                case 'Y':
+                    i2 = 75339;
+                    break;
+                case 'Z':
+                    i2 = 4616;
+                    break;
+                case '[':
+                case 's':
+                    i2 = 65537;
+                    break;
+                case '^':
+                    i2 = 141003;
+                    break;
+                case '_':
+                    i2 = 70217;
+                    break;
+                case '`':
+                    i2 = 83601;
+                    break;
+                case 'b':
+                    i2 = 107721;
+                    break;
+                case 'c':
+                    i2 = 73875;
+                    break;
+                case 'd':
+                    i2 = 74963;
+                    break;
+                case 'e':
+                    i2 = 116436;
+                    break;
+                case 'g':
+                    i2 = 70728;
+                    break;
+                case 'i':
+                    i2 = 74466;
+                    break;
+                case 'k':
+                    i2 = 83608;
+                    break;
+                case 'l':
+                    i2 = 70227;
+                    break;
+                case 'm':
+                    i2 = 74826;
+                    break;
+                case 'n':
+                    i2 = 75009;
+                    break;
+                case 'p':
+                case 230:
+                    i2 = 74972;
+                    break;
+                case 'r':
+                    i2 = 149648;
+                    break;
+                case 'u':
+                    i2 = 78986;
+                    break;
+                case 'v':
+                    i2 = 75345;
+                    break;
+                case 'w':
+                    i2 = 74827;
+                    break;
+                case 'x':
+                    i2 = 74322;
+                    break;
+                case 'z':
+                case 138:
+                    i2 = 83667;
+                    break;
+                case '|':
+                case 168:
+                    i2 = 75484;
+                    break;
+                case '}':
+                    i2 = 66056;
+                    break;
+                case '~':
+                    i2 = 103620;
+                    break;
+                case 129:
+                    i2 = 74331;
+                    break;
+                case 131:
+                    i2 = 73729;
+                    break;
+                case 132:
+                    i2 = 78338;
+                    break;
+                case 133:
+                    i2 = 75409;
+                    break;
+                case 135:
+                case 211:
+                case 216:
+                case 231:
+                    i2 = 75924;
+                    break;
+                case 136:
+                    i2 = 78337;
+                    break;
+                case 139:
+                    i2 = 74882;
+                    break;
+                case 140:
+                    i2 = 47376;
+                    break;
+                case 142:
+                    i2 = 75402;
+                    break;
+                case 146:
+                    i2 = 74763;
+                    break;
+                case 147:
+                    i2 = 83539;
+                    break;
+                case 148:
+                    i2 = 74387;
+                    break;
+                case 149:
+                    i2 = 80162;
+                    break;
+                case 150:
+                    i2 = 4865;
+                    break;
+                case 151:
+                case 232:
+                    i2 = 74891;
+                    break;
+                case 152:
+                    i2 = 74979;
+                    break;
+                case 153:
+                case 235:
+                    i2 = 75994;
+                    break;
+                case 156:
+                    i2 = 74403;
+                    break;
+                case 158:
+                    i2 = 132874;
+                    break;
+                case 159:
+                    i2 = 65728;
+                    break;
+                case 160:
+                    i2 = 75538;
+                    break;
+                case 163:
+                    i2 = 83008;
+                    break;
+                case 164:
+                    i2 = 83034;
+                    break;
+                case 166:
+                    i2 = 80145;
+                    break;
+                case 167:
+                    i2 = 74450;
+                    break;
+                case 169:
+                    i2 = 42634;
+                    break;
+                case 170:
+                    i2 = 75483;
+                    break;
+                case 171:
+                    i2 = 148609;
+                    break;
+                case 173:
+                    i2 = 8834;
+                    break;
+                case 174:
+                    i2 = 75363;
+                    break;
+                case 176:
+                    i2 = 74514;
+                    break;
+                case 178:
+                    i2 = 84257;
+                    break;
+                case 179:
+                    i2 = 71320;
+                    break;
+                case 180:
+                    i2 = 78400;
+                    break;
+                case 181:
+                    i2 = 74241;
+                    break;
+                case 182:
+                    i2 = 111105;
+                    break;
+                case 183:
+                    i2 = 73883;
+                    break;
+                case 184:
+                    i2 = 9291;
+                    break;
+                case 185:
+                case 238:
+                    i2 = 75540;
+                    break;
+                case 189:
+                    i2 = 38618;
+                    break;
+                case 193:
+                    i2 = 74312;
+                    break;
+                case 196:
+                    i2 = 74980;
+                    break;
+                case 197:
+                    i2 = 84178;
+                    break;
+                case 198:
+                    i2 = 74530;
+                    break;
+                case 200:
+                    i2 = 74834;
+                    break;
+                case 201:
+                    i2 = 74394;
+                    break;
+                case 205:
+                    i2 = 74835;
+                    break;
+                case 207:
+                    i2 = 73827;
+                    break;
+                case 212:
+                    i2 = 74315;
+                    break;
+                case 213:
+                    i2 = 75539;
+                    break;
+                case 215:
+                    i2 = 73826;
+                    break;
+                case 217:
+                    break;
+                case 218:
+                    i2 = 78499;
+                    break;
+                case 220:
+                    i2 = 83611;
+                    break;
+                case 221:
+                    i2 = 45842;
+                    break;
+                case 222:
+                    i2 = 70730;
+                    break;
+                case 223:
+                    i2 = 80081;
+                    break;
+                case 227:
+                    i2 = 139858;
+                    break;
+                case 228:
+                    i2 = 74832;
+                    break;
+                case 229:
+                    i2 = 74816;
+                    break;
+                case 233:
+                    i2 = 74321;
+                    break;
+                case 236:
+                    i2 = 70306;
+                    break;
+                case 237:
+                    i2 = 75556;
+                    break;
+                default:
+                    i2 = 74898;
+                    break;
+            }
+            if (i != 2) {
+                if (i == 3) {
+                    longValue = ((Long) q.get((i2 >> 3) & 7)).longValue();
+                } else if (i == 4) {
+                    longValue = ((Long) r.get((i2 >> 6) & 7)).longValue();
+                } else if (i == 5) {
+                    longValue = ((Long) s.get((i2 >> 9) & 7)).longValue();
+                } else if (i != 7) {
+                    if (i == 9) {
+                        longValue = ((Long) u.get((i2 >> 15) & 7)).longValue();
+                    } else if (i != 10) {
+                        longValue = 1000000;
                     } else {
-                        j2 = (long) (qwaVar.b * j2);
+                        longValue = ((Long) t.get((i2 >> 12) & 7)).longValue();
                     }
                 }
-                rc3 rc3Var2 = this.w;
-                j = rc3Var2.b + j2;
-                rc3Var2.d = j2 - D;
-            } else {
-                rc3 rc3Var3 = this.w;
-                j = rc3Var3.b + D + rc3Var3.d;
+                l = Long.valueOf(longValue);
             }
-            long j5 = ((kta) j37Var.c).l;
-            long Z = wkc.Z(((a20) this.p.e).b, j5) + j;
-            long j6 = this.c0;
-            if (j5 > j6) {
-                long Z2 = wkc.Z(((a20) this.p.e).b, j5 - j6);
-                this.c0 = j5;
-                this.d0 += Z2;
-                Handler handler = this.e0;
-                if (handler == null) {
-                    handler = new Handler(Looper.myLooper());
-                    this.e0 = handler;
-                }
-                handler.removeCallbacksAndMessages(null);
-                this.e0.postDelayed(new ab2(this, (byte) 29), 100L);
-            }
-            return Z;
+            longValue = ((Long) p.get(i2 & 7)).longValue();
+            l = Long.valueOf(longValue);
         }
-        return Long.MIN_VALUE;
+        if (l == null) {
+            l = 1000000L;
+        }
+        return l.longValue();
     }
 
-    public final w10 i(ur4 ur4Var) {
-        ?? obj = new Object();
-        obj.a = ur4Var;
-        obj.b = y00.i;
-        boolean z = false;
-        obj.e = 0;
-        obj.f = -1;
-        obj.b = this.u;
-        if (this.i != 0) {
-            z = true;
-        }
-        obj.d = z;
-        obj.c = this.W;
-        obj.e = this.T;
-        obj.g = this.Y;
-        obj.f = this.X;
-        ?? obj2 = new Object();
-        obj2.a = (ur4) obj.a;
-        obj2.b = (y00) obj.b;
-        obj2.c = (AudioDeviceInfo) obj.c;
-        obj2.d = obj.d;
-        obj2.e = obj.e;
-        obj2.f = obj.f;
-        obj2.g = obj.g;
-        return obj2;
-    }
-
-    public final int j(ur4 ur4Var) {
-        boolean z;
-        if (wkc.N(ur4Var.Q) && ur4Var.Q != 2) {
-            tr4 a = ur4Var.a();
-            a.P = 2;
-            ur4Var = new ur4(a);
-            z = true;
-        } else {
-            z = false;
-        }
-        byte b = ((u50) this.r).b(i(ur4Var)).d;
-        if (b != 1) {
-            if (b != 2) {
-                return 0;
-            }
-            if (!z) {
-                return 2;
-            }
-        }
-        return 1;
-    }
-
-    public final long l() {
-        if (this.p.d()) {
-            long j = this.B;
-            long j2 = this.p.b;
-            return ((j + j2) - 1) / j2;
-        }
-        return this.C;
-    }
-
-    public final boolean m(long r19, int r21, java.nio.ByteBuffer r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.m(long, int, java.nio.ByteBuffer):boolean");
-    }
-
-    public final boolean n() {
-        if (p()) {
-            if (Build.VERSION.SDK_INT < 29 || !this.t.c() || !this.Q) {
-                long l = l();
-                long a = this.t.a();
-                s50 s50Var = this.t;
-                s50Var.getClass();
-                if (l > wkc.b0(a, s50Var.a.getSampleRate(), 1000000L, RoundingMode.UP)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean o() {
-        int b;
-        s50 s50Var;
-        boolean z;
-        c01 c01Var = this.k;
-        boolean z2 = false;
-        if (((Exception) c01Var.c) != null) {
-            ((u50) ((sc3) c01Var.d).r).getClass();
-            synchronized (s50.s) {
-                if (s50.u > 0) {
-                    z = true;
+    public final void e(long j, int i, long j2) {
+        long j3;
+        int i2;
+        long j4;
+        if (i != 0 || j != 0 || j2 != this.m) {
+            this.m = j2;
+            Iterator it = ((CopyOnWriteArrayList) this.c.b).iterator();
+            while (it.hasNext()) {
+                rf0 rf0Var = (rf0) it.next();
+                if (!rf0Var.c) {
+                    j3 = j;
+                    i2 = i;
+                    j4 = j2;
+                    rf0Var.a.post(new t40(rf0Var, i2, j3, j4, (byte) 1));
                 } else {
-                    z = false;
+                    j3 = j;
+                    i2 = i;
+                    j4 = j2;
                 }
-            }
-            if (z || SystemClock.elapsedRealtime() < c01Var.b) {
-                return false;
-            }
-        }
-        try {
-            s50Var = b((a20) this.p.e);
-        } catch (b50 e) {
-            a20 a20Var = (a20) this.p.e;
-            int i = a20Var.f;
-            boolean N = wkc.N(a20Var.a);
-            mj2 mj2Var = this.p;
-            if (N) {
-                b = ((a20) mj2Var.e).b * mj2Var.b;
-            } else {
-                int i2 = ((ur4) mj2Var.c).k;
-                if (i2 != -1) {
-                    b = i2 / 8;
-                } else {
-                    b = due.b(((a20) mj2Var.e).a);
-                    if (b == -2147483647) {
-                        b = 1000000;
-                    }
-                }
-            }
-            a20 a20Var2 = (a20) this.p.e;
-            int max = Math.max(b, AudioTrack.getMinBufferSize(a20Var2.b, a20Var2.c, a20Var2.a));
-            int i3 = this.p.b;
-            if (i3 == -1) {
-                i3 = 1;
-            }
-            while (i > max) {
-                i = Math.max(max, i / 2);
-                int i4 = i % i3;
-                if (i4 != 0) {
-                    i = (i3 - i4) + i;
-                }
-                z10 a = ((a20) this.p.e).a();
-                a.f = i;
-                a20 a20Var3 = new a20(a);
-                try {
-                    s50 b2 = b(a20Var3);
-                    this.p = this.p.c(a20Var3);
-                    s50Var = b2;
-                } catch (b50 e2) {
-                    e.addSuppressed(e2);
-                }
-            }
-            if (((a20) this.p.e).e) {
-                this.a0 = true;
-            }
-            throw e;
-        }
-        this.t = s50Var;
-        qc3 qc3Var = new qc3(this, (a20) this.p.e);
-        this.j = qc3Var;
-        s50Var.i.a(qc3Var);
-        if (this.t.c()) {
-            mj2 mj2Var2 = this.p;
-            if (((a20) mj2Var2.e).k) {
-                s50 s50Var2 = this.t;
-                ur4 ur4Var = (ur4) mj2Var2.c;
-                s50Var2.d(ur4Var.R, ur4Var.S);
-            }
-        }
-        jo8 jo8Var = this.m;
-        if (jo8Var != null) {
-            this.t.f(jo8Var);
-        }
-        if (p()) {
-            this.t.a.setVolume(this.K);
-        }
-        this.V.getClass();
-        AudioDeviceInfo audioDeviceInfo = this.W;
-        if (audioDeviceInfo != null) {
-            this.t.a.setPreferredDevice(audioDeviceInfo);
-        }
-        this.H = true;
-        int audioSessionId = this.t.a.getAudioSessionId();
-        if (audioSessionId != this.T) {
-            z2 = true;
-        }
-        this.T = audioSessionId;
-        c50 c50Var = this.n;
-        if (c50Var != null) {
-            Object obj = this.p.e;
-            c50Var.R(new dl5((byte) 14));
-            if (z2) {
-                this.U = true;
-                mj2 mj2Var3 = this.p;
-                z10 a2 = ((a20) mj2Var3.e).a();
-                a2.h = this.T;
-                this.p = mj2Var3.c(new a20(a2));
-                mj2 mj2Var4 = this.o;
-                if (mj2Var4 != null) {
-                    z10 a3 = ((a20) mj2Var4.e).a();
-                    a3.h = this.T;
-                    this.o = mj2Var4.c(new a20(a3));
-                }
-                this.n.d(this.T);
-            }
-        }
-        return true;
-    }
-
-    public final boolean p() {
-        if (this.t != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void q() {
-        this.R = false;
-        if (p()) {
-            s50 s50Var = this.t;
-            v50 v50Var = s50Var.e;
-            v50Var.e();
-            if (v50Var.u == -9223372036854775807L) {
-                v50Var.h.a(0);
-            }
-            v50Var.w = v50Var.a();
-            if (!s50Var.j || s50Var.c()) {
-                s50Var.a.pause();
+                i = i2;
+                j = j3;
+                j2 = j4;
             }
         }
     }
 
-    public final void r() {
-        this.R = true;
-        if (p()) {
-            s50 s50Var = this.t;
-            v50 v50Var = s50Var.e;
-            if (v50Var.u != -9223372036854775807L) {
-                v50Var.b.getClass();
-                v50Var.u = wkc.T(SystemClock.elapsedRealtime());
+    public final synchronized void f(long j, long j2) {
+        this.d.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.j += (int) (elapsedRealtime - this.h);
+        this.k += j;
+        if (j2 > 0 && j > 0) {
+            this.f.a((((float) j) * 8000.0f) / ((float) j2), (int) Math.sqrt(j));
+            if (this.j >= 2000 || this.k >= 524288) {
+                this.l = this.f.b();
             }
-            v50Var.j = wkc.Z(v50Var.e, v50Var.a());
-            v50Var.h.a(0);
-            if (!s50Var.j || s50Var.c()) {
-                s50Var.a.play();
-            }
+            e(j, (int) j2, this.l);
+            this.h = elapsedRealtime;
+            this.i = 0L;
         }
     }
 
-    public final void s() {
-        if (!this.P) {
-            this.P = true;
-            if (this.t.c()) {
-                this.Q = false;
-            }
-            s50 s50Var = this.t;
-            if (!s50Var.j) {
-                s50Var.j = true;
-                v50 v50Var = s50Var.e;
-                long b = s50Var.b();
-                v50Var.w = v50Var.a();
-                v50Var.b.getClass();
-                v50Var.u = wkc.T(SystemClock.elapsedRealtime());
-                v50Var.x = b;
-                s50Var.a.stop();
-                s50Var.o = 0;
-            }
-        }
+    public final synchronized void g(defpackage.u93 r11, boolean r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.g(u93, boolean):void");
     }
 
-    public final void t() {
-        if (!this.O && p() && e()) {
-            s();
-            this.O = true;
-        }
-    }
-
-    public final void u(long r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.u(long):void");
-    }
-
-    public final void v() {
-        mj2 mj2Var = this.p;
-        if (mj2Var != null) {
-            mj2 mj2Var2 = this.o;
-            if (mj2Var2 != null) {
-                this.p = mj2Var2;
-                this.o = null;
-                mj2Var = mj2Var2;
-            }
-            try {
-                this.p = this.p.c(((u50) this.r).c(i((ur4) mj2Var.d)));
-            } catch (v10 e) {
-                zma.k(new a50(e, (ur4) this.p.c));
-                return;
-            }
-        }
-        f();
-    }
-
-    public final void w() {
-        f();
-        au5 listIterator = this.g.listIterator(0);
-        while (listIterator.hasNext()) {
-            ((x30) listIterator.next()).reset();
-        }
-        this.e.reset();
-        this.f.reset();
-        s30 s30Var = this.q;
-        if (s30Var != null) {
-            mh9 mh9Var = s30Var.a;
-            for (int i = 0; i < mh9Var.d; i++) {
-                x30 x30Var = (x30) mh9Var.get(i);
-                x30Var.c(v30.d);
-                x30Var.reset();
-            }
-            s30Var.b.clear();
-            s30Var.c = new ByteBuffer[0];
-            t30 t30Var = t30.e;
-            s30Var.d = false;
-        }
-        this.R = false;
-        this.a0 = false;
-    }
-
-    public final void x() {
-        if (p()) {
-            s50 s50Var = this.t;
-            pn8 pn8Var = this.x;
-            AudioTrack audioTrack = s50Var.a;
-            try {
-                audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(wkc.h(pn8Var.a, 0.1f, 8.0f)).setPitch(wkc.h(pn8Var.b, 0.1f, 8.0f)).setAudioFallbackMode(2));
-            } catch (IllegalArgumentException e) {
-                ood.g("AudioTrackAudioOutput", "Failed to set playback params", e);
-            }
-            v50 v50Var = s50Var.e;
-            v50Var.i = audioTrack.getPlaybackParams().getSpeed();
-            v50Var.h.a(0);
-            v50Var.e();
-            PlaybackParams playbackParams = this.t.a.getPlaybackParams();
-            this.x = new pn8(playbackParams.getSpeed(), playbackParams.getPitch());
-        }
-    }
-
-    public final void y(b20 b20Var) {
-        if (b20Var.equals(this.r)) {
-            return;
-        }
-        ((u50) this.r).d();
-        this.r = b20Var;
-        pc3 pc3Var = this.s;
-        if (pc3Var != null) {
-            u50 u50Var = (u50) b20Var;
-            u50Var.f();
-            xd6 xd6Var = u50Var.e;
-            if (xd6Var == null) {
-                xd6Var = new xd6(Thread.currentThread());
-                u50Var.e = xd6Var;
-            }
-            xd6Var.a(pc3Var);
-        }
-        v();
-    }
-
-    public final void z(int i) {
-        boolean z = false;
-        if (this.U) {
-            if (this.T == i) {
-                this.U = false;
-            } else {
-                return;
-            }
-        }
-        if (this.T != i) {
-            this.T = i;
-            if (i != 0) {
-                z = true;
-            }
-            this.S = z;
-            v();
-        }
+    public final synchronized void h(defpackage.u93 r2, boolean r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc3.h(u93, boolean):void");
     }
 }

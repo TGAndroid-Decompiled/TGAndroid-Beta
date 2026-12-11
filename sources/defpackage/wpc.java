@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.view.View;
-public abstract class wpc {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
-    }
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class wpc {
+    public final cl5 a = new cl5((byte) 27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                gwb.w(autoCloseable);
+            } catch (Exception e) {
+                xpb.f(e);
+            }
+        }
     }
 }

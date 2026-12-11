@@ -1,65 +1,95 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class t20 extends FrameLayout {
+import org.telegram.messenger.MediaController;
+public final class t20 implements Runnable {
     public final byte a;
-    public final q30 b;
+    public final u20 b;
 
-    public t20(q30 q30Var, Activity activity, byte b) {
-        super(activity);
+    public t20(u20 u20Var, byte b) {
         this.a = b;
-        this.b = q30Var;
+        this.b = u20Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
+    public final void run() {
+        long U;
+        long j;
+        float f;
         byte b = this.a;
-        q30 q30Var = this.b;
+        u20 u20Var = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = q30Var.c2;
-                int E = js8.E(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + bm.M((i5 * 48) + 4);
-                    int M2 = bm.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
-                }
-                return;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                t7 t7Var = q30Var.K1;
-                if (t7Var != null && (textView = q30Var.P1) != null) {
-                    int left = (textView.getLeft() - bm.M(4.0f)) - t7Var.getMeasuredWidth();
-                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
+                int i = u20Var.w + 1;
+                u20Var.w = i;
+                if (i == 1) {
+                    p30 p30Var = u20Var.I;
+                    p30Var.w2 = -1;
+                    p30Var.x2 = MediaController.y().v0.b0;
+                    u20Var.x = System.currentTimeMillis();
+                    am.g3(this, 2000L);
+                    am.f3(u20Var.F);
+                    return;
+                } else if (i == 2) {
+                    am.g3(this, 2000L);
+                    return;
+                } else {
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                q30 q30Var = this.b;
-                if (q30Var.X1.getTag() != null) {
-                    q30Var.L0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
             default:
-                return super.onTouchEvent(motionEvent);
+                p30 p30Var2 = u20Var.I;
+                tnc tncVar = MediaController.y().j0;
+                if (tncVar == null) {
+                    U = 0;
+                } else {
+                    U = tncVar.U();
+                }
+                if (U != 0 && U != -9223372036854775807L) {
+                    float f2 = p30Var2.x2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j2 = currentTimeMillis - u20Var.x;
+                    u20Var.x = currentTimeMillis;
+                    long j3 = currentTimeMillis - u20Var.y;
+                    int i2 = u20Var.w;
+                    if (i2 == 1) {
+                        j = 3;
+                    } else if (i2 == 2) {
+                        j = 6;
+                    } else {
+                        j = 12;
+                    }
+                    long j4 = j2 * j;
+                    float f3 = ((f2 * f) - ((float) j4)) / ((float) U);
+                    if (f3 < 0.0f) {
+                        f3 = 0.0f;
+                    }
+                    p30Var2.x2 = f3;
+                    ca7 ca7Var = MediaController.y().v0;
+                    if (ca7Var != null && ca7Var.J3()) {
+                        p30Var2.R0(ca7Var, false);
+                    }
+                    if (p30Var2.w2 == -1 && u20Var.w > 0) {
+                        if (j3 > 200 || p30Var2.x2 == 0.0f) {
+                            u20Var.y = currentTimeMillis;
+                            if (p30Var2.x2 == 0.0f) {
+                                MediaController.y().g0(MediaController.y().v0, 0.0f);
+                                tnc tncVar2 = MediaController.y().j0;
+                                if (tncVar2 != null) {
+                                    tncVar2.f0();
+                                }
+                            } else {
+                                MediaController.y().g0(MediaController.y().v0, f3);
+                            }
+                        }
+                        if (u20Var.w > 0 && p30Var2.x2 > 0.0f) {
+                            am.g3(u20Var.F, 16L);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                u20Var.x = System.currentTimeMillis();
+                return;
         }
     }
 }

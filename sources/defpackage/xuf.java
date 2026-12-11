@@ -1,29 +1,51 @@
 package defpackage;
-public final class xuf {
-    public static final xuf e = new xuf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
 
-    public xuf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
-    }
+import java.util.Set;
+public abstract class xuf extends pmd implements Set {
+    public transient wsf f;
 
+    @Override
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this || obj == this) {
             return true;
         }
-        if (obj == null || !(obj instanceof xuf)) {
-            return false;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        xuf xufVar = (xuf) obj;
-        return true;
+        return false;
     }
 
+    @Override
     public final int hashCode() {
-        return 506991;
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
+    }
+
+    public final wsf l() {
+        wsf wsfVar = this.f;
+        if (wsfVar == null) {
+            nvf nvfVar = new nvf((sid) this);
+            this.f = nvfVar;
+            return nvfVar;
+        }
+        return wsfVar;
     }
 }

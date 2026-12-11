@@ -1,3 +1,4 @@
 package defpackage;
-public final class ac3 extends IllegalStateException {
+public interface ac3 {
+    void a(bc3 bc3Var);
 }

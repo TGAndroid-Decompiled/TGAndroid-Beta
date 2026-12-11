@@ -1,69 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class fh8 extends FrameLayout {
-    public final lf0 a;
-    public final TextView b;
-    public final TextView c;
-    public final View d;
-    public final hh8 e;
-
-    public fh8(hh8 hh8Var, Context context) {
-        super(context);
-        this.e = hh8Var;
-        lf0 lf0Var = new lf0(context);
-        this.a = lf0Var;
-        addView(lf0Var, k1f.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230870);
-        addView(linearLayout, k1f.e(-1, 60, 83));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView m = js8.m(linearLayout, textView, k1f.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.c = m;
-        m.setTextSize(1, 13.0f);
-        m.setTextColor(-1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setMaxLines(1);
-        m.setGravity(80);
-        linearLayout.addView(m, k1f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(nwb.M0(false));
-        addView(view, k1f.c(-1.0f, -1));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.e.e;
-        lf0 lf0Var = this.a;
-        if (lf0Var.getImageReceiver().E() && lf0Var.getImageReceiver().i1 == 1.0f) {
-            return;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class fh8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+        boolean z2 = false;
+        TLRPC.PhotoSize x = gf4.x(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize x2 = gf4.x(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
+            z2 = true;
         }
-        paint.setColor(nwb.x0(null, nwb.X9, false));
-        canvas.drawRect(0.0f, 0.0f, lf0Var.getMeasuredWidth(), lf0Var.getMeasuredHeight(), paint);
+        tL_userProfilePhoto.has_video = z2;
+        if (x != null) {
+            user.photo.photo_small = x.location;
+        }
+        if (x2 != null) {
+            user.photo.photo_big = x2.location;
+        }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize x = gf4.x(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x2 = gf4.x(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize x3 = gf4.x(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x4 = gf4.x(photo2.sizes, 1000, false, null, false);
+        if (x3 != null && x != null) {
+            gf4.H(i);
+            File L = gf4.L(x3, null, true, true);
+            gf4.H(i);
+            gf4.L(x, null, true, true).renameTo(L);
+            StringBuilder sb = new StringBuilder();
+            sb.append(x.location.volume_id);
+            sb.append("_");
+            String l = gp9.l(sb, x.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(x3.location.volume_id);
+            sb2.append("_");
+            us5.z().P(l, gp9.l(sb2, x3.location.local_id, "@50_50"), vs5.i(x, photo));
+        }
+        if (x4 != null && x2 != null) {
+            gf4.H(i);
+            File L2 = gf4.L(x4, null, true, true);
+            gf4.H(i);
+            gf4.L(x2, null, true, true).renameTo(L2);
+            StringBuilder sb3 = new StringBuilder();
+            sb3.append(x2.location.volume_id);
+            sb3.append("_");
+            String l2 = gp9.l(sb3, x2.location.local_id, "@150_150");
+            StringBuilder sb4 = new StringBuilder();
+            sb4.append(x4.location.volume_id);
+            sb4.append("_");
+            us5.z().P(l2, gp9.l(sb4, x4.location.local_id, "@150_150"), vs5.i(x2, photo));
+        }
     }
 }

@@ -1,23 +1,32 @@
 package defpackage;
 
-import java.util.List;
-public final class hj0 implements kj0, r69 {
+import java.util.Collections;
+public final class hj0 implements Runnable {
     public final byte a;
-    public final lj0 b;
+    public final mj0 b;
 
-    public hj0(lj0 lj0Var, byte b) {
+    public hj0(mj0 mj0Var, byte b) {
         this.a = b;
-        this.b = lj0Var;
+        this.b = mj0Var;
     }
 
     @Override
-    public final void a(pj0 pj0Var, List list) {
-        this.b.m(pj0Var, list, null);
-    }
-
-    @Override
-    public final void b(pj0 pj0Var, List list) {
+    public final void run() {
         byte b = this.a;
-        this.b.n(pj0Var, list);
+        mj0 mj0Var = this.b;
+        switch (b) {
+            case 0:
+                mj0Var.getClass();
+                try {
+                    mj0Var.o(Collections.singletonList(mj0.k), new ij0(mj0Var, (byte) 0));
+                    return;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
+            default:
+                mj0Var.q();
+                return;
+        }
     }
 }

@@ -1,68 +1,44 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ua6 implements Iterator {
-    public final CharSequence a;
-    public byte b;
-    public int c;
-    public int d;
-    public int e;
+import android.view.KeyEvent;
+public final class ua6 implements m8, ud {
+    public final byte a;
+    public final bb6 b;
 
-    public ua6(CharSequence charSequence) {
-        this.a = charSequence;
+    public ua6(bb6 bb6Var, byte b) {
+        this.a = b;
+        this.b = bb6Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        int i;
-        byte b = this.b;
-        if (b != 0) {
-            if (b != 1) {
-                return false;
-            }
-            return true;
-        }
-        int i2 = 2;
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
-        }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i2;
-                this.d = length;
-                return true;
+    public final void h(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            bb6 bb6Var = this.b;
+            if (bb6Var.s.isShowing()) {
+                bb6Var.s.d(true);
             }
         }
-        i2 = -1;
-        this.b = (byte) 1;
-        this.e = i2;
-        this.d = length;
-        return true;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = (byte) 0;
-            int i = this.d;
-            int i2 = this.c;
-            this.c = this.e + i;
-            return this.a.subSequence(i2, i).toString();
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        bb6 bb6Var = this.b;
+        switch (b) {
+            case 1:
+                ab6 ab6Var = bb6Var.r;
+                if (ab6Var != null) {
+                    ab6Var.e();
+                    return;
+                }
+                return;
+            default:
+                ab6 ab6Var2 = bb6Var.r;
+                if (ab6Var2 != null) {
+                    ab6Var2.h();
+                    return;
+                }
+                return;
         }
-        pb5.o();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

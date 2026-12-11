@@ -1,39 +1,21 @@
 package defpackage;
-public final class mdd implements qdd {
-    public static final Object c = new Object();
-    public volatile ndd a;
-    public volatile Object b;
 
-    public static mdd b(ndd nddVar) {
-        if (nddVar instanceof mdd) {
-            return (mdd) nddVar;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = nddVar;
-        return obj;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mdd extends c4 {
+    public static final Parcelable.Creator<mdd> CREATOR = new s27((byte) 21);
+    public final String a;
+
+    public mdd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.s(parcel, r);
     }
 }

@@ -1,38 +1,21 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public final class x18 {
-    public final LaunchActivity a;
-    public final ArrayList b = new ArrayList();
-    public int c = Integer.MIN_VALUE;
+import java.util.HashSet;
+public abstract class x18 {
+    public static final HashSet a;
 
-    public x18(LaunchActivity launchActivity) {
-        this.a = launchActivity;
-    }
-
-    public final void a() {
-        boolean isEmpty = this.b.isEmpty();
-        LaunchActivity launchActivity = this.a;
-        try {
-            if (!isEmpty && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (Build.VERSION.SDK_INT < 24 || !launchActivity.isInMultiWindowMode())) {
-                if (this.c == Integer.MIN_VALUE) {
-                    this.c = launchActivity.getRequestedOrientation();
-                }
-                if (launchActivity.getRequestedOrientation() != 1) {
-                    launchActivity.setRequestedOrientation(1);
-                    return;
-                }
-                return;
-            }
-            int i = this.c;
-            if (i != Integer.MIN_VALUE) {
-                launchActivity.setRequestedOrientation(i);
-                this.c = Integer.MIN_VALUE;
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
+    static {
+        HashSet hashSet = new HashSet();
+        a = hashSet;
+        hashSet.add("com.google.android.projection.gearhead");
+        hashSet.add("com.google.android.mediasimulator");
+        hashSet.add("com.android.car.media");
+        hashSet.add("com.android.car.carlauncher");
+        hashSet.add("com.google.android.car.kitchensink");
+        hashSet.add("com.google.android.wearable.app");
+        hashSet.add("com.google.android.wearable.media.sessions");
+        hashSet.add("com.google.android.googlequicksearchbox");
+        hashSet.add("com.google.android.apps.gsa.staticplugins");
+        hashSet.add("com.google.android.bluetooth");
     }
 }

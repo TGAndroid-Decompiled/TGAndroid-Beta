@@ -1,148 +1,158 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
-public final class ih1 implements Runnable {
-    public final byte a;
-    public final Context b;
+public final class ih1 implements View.OnClickListener {
+    public final byte a = 1;
+    public final l61 b;
+    public final long c;
+    public final TLRPC.User d;
+    public final int e;
+    public final vy0 f;
+    public final boolean h;
+    public final ewb n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public ih1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public ih1(l61 l61Var, asb asbVar, li7 li7Var, long j, TLRPC.User user, String[] strArr, int i, vy0 vy0Var, boolean z, ewb ewbVar) {
+        this.b = l61Var;
+        this.r = asbVar;
+        this.s = li7Var;
+        this.c = j;
+        this.d = user;
+        this.w = strArr;
+        this.e = i;
+        this.f = vy0Var;
+        this.h = z;
+        this.n = ewbVar;
     }
 
     @Override
-    public final void run() {
-        Handler handler;
+    public final void onClick(View view) {
         byte b = this.a;
-        Context context = this.b;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
         switch (b) {
             case 0:
-                v11.u(context, kh6.M0(2131752474, null));
-                return;
-            case 1:
-                nwb.J(context, false);
-                return;
-            case 2:
-                new kj5(context).show();
-                return;
-            case 3:
-                fg5.k(context);
-                return;
-            case 4:
-                v11.u(context, kh6.M0(2131744556, null));
-                return;
-            case 5:
-                Activity X = bm.X(context);
-                if (X == null) {
-                    X = LaunchActivity.H1;
-                }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
+                long[] jArr = (long[]) obj3;
+                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
+                final Context context = (Context) obj;
+                final l61 l61Var = this.b;
+                if (!l61Var.R) {
+                    l61Var.setLoading(true);
+                    final long j = jArr[0];
+                    TL_payments.connectStarRefBot connectstarrefbot = new TL_payments.connectStarRefBot();
+                    final int i = this.e;
+                    connectstarrefbot.bot = li7.s1(i).o1(starrefprogram.bot_id);
+                    connectstarrefbot.peer = li7.s1(i).j1(j);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                    final vy0 vy0Var = this.f;
+                    final long j2 = this.c;
+                    final boolean z = this.h;
+                    final ewb ewbVar = this.n;
+                    final TLRPC.User user = this.d;
+                    connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() {
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            am.f3(new nh1(l61.this, tLObject, i, j, vy0Var, starrefprogram, j2, z, context, ewbVar, user, tL_error));
+                        }
+                    });
                     return;
                 }
-                return;
-            case 6:
-                if (Build.VERSION.SDK_INT >= 28) {
-                    handler = y29.a(Looper.getMainLooper());
-                } else {
-                    handler = new Handler(Looper.getMainLooper());
-                }
-                handler.postDelayed(new ih1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                return;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new ih1(context, (byte) 8));
-                return;
-            case 8:
-                hqd.b(context, new tc((byte) 1), hqd.a, false);
-                return;
-            case 9:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 10:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 11:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 12:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 13:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 14:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 15:
-                new kj5(context).show();
-                return;
-            case 16:
-                v11.u(context, kh6.M0(2131744556, null));
-                return;
-            case 17:
-                v11.u(context, kh6.M0(2131744556, null));
-                return;
-            case 18:
-                v11.u(context, kh6.M0(2131747400, null));
-                return;
-            case 19:
-                v11.u(context, kh6.M0(2131744609, null));
-                return;
-            case 20:
-                v11.u(context, kh6.M0(2131744556, null));
-                return;
-            case 21:
-                v11.u(context, kh6.M0(2131744634, null));
-                return;
-            case 22:
-                Activity X2 = bm.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, fa6.g1(10)));
-                    return;
-                }
-                return;
-            case 23:
-                Activity X3 = bm.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, fa6.g1(9)));
-                    return;
-                }
-                return;
-            case 24:
-                new kj5(context).show();
-                return;
-            case 25:
-                v11.w(context, kh6.M0(2131743782, null), false);
-                return;
-            case 26:
-                v11.w(context, kh6.M0(2131743782, null), false);
-                return;
-            case 27:
-                new qzc(context.getApplicationContext(), 2131232846, 46, new vc((byte) 10));
-                return;
-            case 28:
-                v11.u(context, kh6.M0(2131742434, null));
                 return;
             default:
-                z.d(context);
+                asb asbVar = (asb) obj3;
+                qp8 qp8Var = asbVar.f;
+                final li7 li7Var = (li7) obj2;
+                String[] strArr = (String[]) obj;
+                final l61 l61Var2 = this.b;
+                if (!l61Var2.R) {
+                    EditTextBoldCursor textView = qp8Var.getTextView();
+                    if (textView.getText().toString().trim().length() <= 16) {
+                        l61Var2.setLoading(true);
+                        am.w1(qp8Var);
+                        final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
+                        final long j3 = this.c;
+                        tL_messages_editChatParticipantRank.peer = li7Var.j1(j3);
+                        final TLRPC.User user2 = this.d;
+                        tL_messages_editChatParticipantRank.participant = li7.n1(user2);
+                        tL_messages_editChatParticipantRank.rank = strArr[0];
+                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
+                        sc scVar = new sc((byte) 0);
+                        final vy0 vy0Var2 = this.f;
+                        final boolean z2 = this.h;
+                        final ewb ewbVar2 = this.n;
+                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, scVar, new qkc() {
+                            @Override
+                            public final void a(Object obj4, Object obj5) {
+                                int i2;
+                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
+                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
+                                vy0 vy0Var3 = vy0Var2;
+                                if (updates != null) {
+                                    long j4 = user2.id;
+                                    TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank2 = tL_messages_editChatParticipantRank;
+                                    String str = tL_messages_editChatParticipantRank2.rank;
+                                    li7 li7Var2 = li7.this;
+                                    li7Var2.E5(-j3, j4, str);
+                                    li7Var2.Z3(updates, false);
+                                    vy0Var3.dismiss();
+                                    e S = LaunchActivity.S();
+                                    if (!TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) && S != null) {
+                                        m41 b0 = m41.b0(S);
+                                        if (z2) {
+                                            i2 = 2131743860;
+                                        } else {
+                                            i2 = 2131743859;
+                                        }
+                                        e41 I = b0.I(2131623990, jh6.M0(i2, null), tL_messages_editChatParticipantRank2.rank);
+                                        i31 i31Var = I.e;
+                                        if (i31Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                                            ((FrameLayout.LayoutParams) i31Var.getLayoutParams()).width = -2;
+                                            ((FrameLayout.LayoutParams) i31Var.getLayoutParams()).gravity |= 1;
+                                        }
+                                        I.j();
+                                    }
+                                } else if (tL_error != null) {
+                                    zr8.u(vy0Var3.E, ewbVar2, tL_error, false);
+                                    l61Var2.setLoading(false);
+                                }
+                            }
+                        });
+                        return;
+                    }
+                    float f = -asbVar.y;
+                    asbVar.y = f;
+                    am.D3(f, textView, null);
+                    gy0.APP_ERROR.a();
+                    return;
+                }
                 return;
         }
     }
 
-    public ih1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public ih1(l61 l61Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, vy0 vy0Var, long j, boolean z, Context context, ewb ewbVar, TLRPC.User user) {
+        this.b = l61Var;
+        this.r = jArr;
+        this.e = i;
+        this.s = starrefprogram;
+        this.f = vy0Var;
+        this.c = j;
+        this.h = z;
+        this.w = context;
+        this.n = ewbVar;
+        this.d = user;
     }
 }

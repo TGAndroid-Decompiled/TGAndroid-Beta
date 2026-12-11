@@ -41,7 +41,7 @@ public class r65 {
     }
 
     public final void b(float f, float f2, float f3, float f4) {
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(f, f2, f3, f4);
         c(rectF);
     }

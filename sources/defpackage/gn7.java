@@ -1,35 +1,40 @@
 package defpackage;
-public final class gn7 {
-    public final float[] a;
-    public final float[] b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j = new float[3];
+public final class gn7 implements il7 {
+    public final int a;
 
-    public gn7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
-        boolean z;
-        this.a = fArr;
-        this.b = fArr2;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        if (f2 > f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.g = new float[fArr.length];
-        this.h = new float[fArr.length];
-        this.i = new float[fArr.length];
+    public gn7(int i) {
+        this.a = i;
     }
 
-    public final void a(int[] r43, int[] r44, float r45, defpackage.hn7 r46, boolean r47) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gn7.a(int[], int[], float, hn7, boolean):void");
+    @Override
+    public final sr4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof gn7) && this.a == ((gn7) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "Mp4AlternateGroup: " + this.a;
+    }
+
+    @Override
+    public final void b(sy6 sy6Var) {
     }
 }

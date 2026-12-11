@@ -1,17 +1,20 @@
 package defpackage;
-public final class cg6 {
-    public final byte a;
-    public final int b;
 
-    public cg6(int i, long j) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        p5f.f(z);
-        this.a = i;
-        this.b = (int) j;
+import android.net.Uri;
+import java.util.Map;
+public final class cg6 {
+    public long a;
+    public u93 b;
+    public long c;
+    public Uri d;
+    public Map e = ih9.h;
+    public long f;
+    public long g;
+
+    public cg6(long j, u93 u93Var, long j2) {
+        this.a = j;
+        this.b = u93Var;
+        this.d = u93Var.a;
+        this.c = j2;
     }
 }

@@ -1,17 +1,29 @@
 package defpackage;
-public final class dtd implements sy7 {
-    public static final dtd a = new Object();
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class dtd extends fqd {
+    public final htd h;
+
+    public dtd(htd htdVar) {
+        super((byte) 1);
+        this.h = htdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        htd htdVar = this.h;
+        ijf.a(i, htdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = htdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

@@ -5,11 +5,11 @@ public final class yb5 implements Runnable {
     public final Object c;
     public final Object d;
 
-    public yb5(int i, int[] iArr, ui5 ui5Var) {
+    public yb5(int i, int[] iArr, b76 b76Var) {
         this.a = (byte) 4;
         this.b = i;
         this.c = iArr;
-        this.d = ui5Var;
+        this.d = b76Var;
     }
 
     private final void a() {
@@ -17,16 +17,16 @@ public final class yb5 implements Runnable {
     }
 
     private final void b() {
-        kq8 kq8Var = (kq8) this.c;
-        kw1 kw1Var = ((tm1) this.d).b;
-        int i = kw1.Md;
+        aq8 aq8Var = (aq8) this.c;
+        hw1 hw1Var = ((qm1) this.d).b;
+        int i = hw1.Qd;
         int i2 = this.b;
-        kw1Var.Ta(i2);
+        hw1Var.Ua(i2);
         boolean z = true;
         if (i2 != 1 && i2 != 13) {
             z = false;
         }
-        kq8Var.b(z);
+        aq8Var.b(z);
     }
 
     @Override

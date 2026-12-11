@@ -24,31 +24,31 @@ public final class p35 {
         } else {
             i = 0;
         }
-        long j3 = nwb.Cm + lxb.b;
+        long j3 = jwb.Cm + hxb.b;
         if (y35Var.u != j3) {
             y35Var.u = j3;
             i |= 16;
         }
         Iterator it = y35Var.n.iterator();
         while (it.hasNext()) {
-            if (((hf9) it.next()).d0()) {
+            if (((ye9) it.next()).d0()) {
                 y35Var.i++;
             }
         }
         if (i == 0) {
             return;
         }
-        if (o2e.a(i, 16)) {
+        if (h2e.a(i, 16)) {
             int size = arrayList2.size();
             for (int i2 = 0; i2 < size; i2++) {
                 w35 w35Var = (w35) arrayList2.get(i2);
-                w35Var.a.a(w35Var.b.g());
+                w35Var.a.a(w35Var.b.f());
             }
         }
         int size2 = arrayList.size();
         for (int i3 = 0; i3 < size2; i3++) {
             x35 x35Var = (x35) arrayList.get(i3);
-            if (o2e.a(i, 32)) {
+            if (h2e.a(i, 32)) {
                 n35 n35Var = x35Var.b;
                 p45 p45Var = y35.H;
                 if (!Objects.equals(n35Var.b, p45Var)) {
@@ -56,7 +56,7 @@ public final class p35 {
                     n35Var.g(p45Var);
                 }
             }
-            if (o2e.a(i, 16)) {
+            if (h2e.a(i, 16)) {
                 x35Var.b.updateColors();
             }
             x35Var.b.invalidateSelf();

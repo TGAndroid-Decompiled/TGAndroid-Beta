@@ -1,31 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class fpa implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class fpa implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final eqa b;
-    public final kra c;
+    public final int b;
+    public final KeyEvent.Callback c;
 
-    public fpa(kra kraVar, eqa eqaVar, byte b) {
+    public fpa(KeyEvent.Callback callback, int i, byte b) {
         this.a = b;
-        this.c = kraVar;
-        this.b = eqaVar;
+        this.c = callback;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        eqa eqaVar = this.b;
-        kra kraVar = this.c;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
         switch (b) {
             case 0:
-                kraVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqaVar.h.invalidate();
-                return;
+                era eraVar = (era) callback;
+                eraVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                eraVar.P(i);
+                return true;
             default:
-                kraVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqaVar.h.invalidate();
-                return;
+                ekc ekcVar = (ekc) callback;
+                k3a k3aVar = ekcVar.j1;
+                k3aVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = k3aVar.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = k3aVar.getChildAt(i2);
+                    k3aVar.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= i) {
+                        if (S == 1 && k3aVar.getAdapter() == ekcVar.k1 && (childAt instanceof ab5)) {
+                            childAt = ((ab5) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay((int) ((Math.min(k3aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / k3aVar.getMeasuredHeight()) * 100.0f));
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
+                }
+                animatorSet.start();
+                return true;
         }
     }
 }

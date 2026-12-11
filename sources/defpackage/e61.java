@@ -15,17 +15,17 @@ public class e61 {
     public boolean i;
     public float j;
 
-    public e61(x48 x48Var) {
+    public e61(l48 l48Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = x48Var;
+        this.a = l48Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return bh4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return ah4.A(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {
@@ -56,12 +56,12 @@ public class e61 {
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
             this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 24));
+            ofFloat.addUpdateListener(new g0(this, (byte) 23));
             this.g.addListener(new a8((byte) 9, this, z));
             boolean z2 = this.i;
             ValueAnimator valueAnimator2 = this.g;
             if (z2) {
-                valueAnimator2.setInterpolator(t63.f);
+                valueAnimator2.setInterpolator(r63.f);
                 this.g.setDuration(this.b * 60.0f);
                 this.g.setStartDelay(0L);
             } else {

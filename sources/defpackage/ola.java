@@ -1,34 +1,51 @@
 package defpackage;
-public final class ola extends xp {
-    public final byte c;
-    public final nma d;
 
-    public ola(nma nmaVar, byte b) {
-        this.c = b;
-        this.d = nmaVar;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class ola implements View.OnTouchListener {
+    public final byte a;
+    public final Rect b;
+    public final gma c;
+
+    public ola(gma gmaVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = gmaVar;
+                this.b = new Rect();
+                return;
+            default:
+                this.c = gmaVar;
+                this.b = new Rect();
+                return;
+        }
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        nma nmaVar = this.d;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        gma gmaVar = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                if (i != 0) {
-                    return 1;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = gmaVar.A2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        gmaVar.A2.d(true);
+                    }
                 }
-                return nmaVar.y1.J;
-            case 1:
-                kma kmaVar = nmaVar.D1;
-                if (i != kmaVar.x && i != kmaVar.y && i != kmaVar.E && i != kmaVar.G && kmaVar.d(i) != 0) {
-                    return 1;
-                }
-                return 4;
+                return false;
             default:
-                if (i != 0) {
-                    return 1;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = gmaVar.A2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        gmaVar.A2.d(true);
+                    }
                 }
-                return nmaVar.z1.J;
+                return false;
         }
     }
 }

@@ -1,12 +1,12 @@
 package defpackage;
-public final class dw9 extends zd0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+public final class dw9 {
+    public final short a;
+    public final int b;
+    public final int c;
 
-    public dw9(boolean r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dw9.<init>(boolean, boolean):void");
+    public dw9(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

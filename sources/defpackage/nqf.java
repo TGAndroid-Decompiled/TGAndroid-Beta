@@ -1,83 +1,44 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class nqf extends lic implements ListIterator {
-    public final int b;
-    public int c;
-    public final etf d;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class nqf extends aqf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public nqf(etf etfVar, int i) {
-        super((byte) 4);
-        int size = etfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = etfVar;
-            return;
-        }
-        hu3.g(nhf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public nqf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void close() {
+        a3.j(this);
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        rqf rqfVar = new rqf(Executors.callable(runnable, null));
+        return new cqf(rqfVar, this.b.schedule(rqfVar, j, timeUnit));
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        mqf mqfVar = new mqf(runnable);
+        return new cqf(mqfVar, this.b.scheduleAtFixedRate(mqfVar, j, j2, timeUnit));
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        pb5.o();
-        return null;
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        mqf mqfVar = new mqf(runnable);
+        return new cqf(mqfVar, this.b.scheduleWithFixedDelay(mqfVar, j, j2, timeUnit));
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        pb5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        rqf rqfVar = new rqf(callable);
+        return new cqf(rqfVar, this.b.schedule(rqfVar, j, timeUnit));
     }
 }

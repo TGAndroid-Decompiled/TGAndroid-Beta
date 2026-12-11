@@ -1,110 +1,86 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.text.Editable;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.widget.TextView;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-public final class ivb implements ActionMode.Callback {
-    public final ActionMode.Callback a;
-    public final TextView b;
-    public Class c;
-    public Method d;
-    public boolean e;
-    public boolean f = false;
+import android.graphics.Bitmap;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
+public final class ivb {
+    public final Bitmap a;
+    public int b;
 
-    public ivb(ActionMode.Callback callback, TextView textView) {
-        this.a = callback;
-        this.b = textView;
+    public ivb(Bitmap bitmap) {
+        this.a = bitmap;
     }
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        return this.a.onActionItemClicked(actionMode, menuItem);
+    public static int b(wua wuaVar) {
+        int i = (int) wuaVar.a;
+        int i2 = (int) wuaVar.b;
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i3 = iArr[0];
+        GLES20.glBindTexture(3553, i3);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+        return i3;
     }
 
-    @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        return this.a.onCreateActionMode(actionMode, menu);
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        this.a.onDestroyActionMode(actionMode);
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        Method declaredMethod;
-        boolean z;
-        TextView textView = this.b;
-        Context context = textView.getContext();
-        PackageManager packageManager = context.getPackageManager();
-        boolean z2 = this.f;
-        Class<?> cls = Integer.TYPE;
-        if (!z2) {
-            this.f = true;
-            try {
-                Class<?> cls2 = Class.forName("com.android.internal.view.menu.MenuBuilder");
-                this.c = cls2;
-                this.d = cls2.getDeclaredMethod("removeItemAt", cls);
-                this.e = true;
-            } catch (ClassNotFoundException | NoSuchMethodException unused) {
-                this.c = null;
-                this.d = null;
-                this.e = false;
+    public final void a(boolean z) {
+        Bitmap bitmap;
+        int i = this.b;
+        if (i != 0) {
+            GLES20.glDeleteTextures(1, new int[]{i}, 0);
+            this.b = 0;
+            if (z && (bitmap = this.a) != null && !bitmap.isRecycled()) {
+                bitmap.recycle();
             }
         }
+    }
+
+    public final int c() {
+        int i = this.b;
+        if (i != 0) {
+            return i;
+        }
+        Bitmap bitmap = this.a;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return 0;
+        }
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i2 = iArr[0];
+        this.b = i2;
+        GLES20.glBindTexture(3553, i2);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
         try {
-            if (this.e && this.c.isInstance(menu)) {
-                declaredMethod = this.d;
-            } else {
-                declaredMethod = menu.getClass().getDeclaredMethod("removeItemAt", cls);
+            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
+        } catch (Exception e) {
+            lf4.g(e, true);
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i3 = width * height;
+            int[] iArr2 = new int[i3];
+            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr2[i4];
+                iArr2[i4] = (i5 & (-16711936)) | ((i5 & 255) << 16) | ((i5 >> 16) & 255);
             }
-            for (int size = menu.size() - 1; size >= 0; size--) {
-                MenuItem item = menu.getItem(size);
-                if (item.getIntent() != null && "android.intent.action.PROCESS_TEXT".equals(item.getIntent().getAction())) {
-                    declaredMethod.invoke(menu, Integer.valueOf(size));
-                }
-            }
-            ArrayList arrayList = new ArrayList();
-            if (context instanceof Activity) {
-                for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain"), 0)) {
-                    if (!context.getPackageName().equals(resolveInfo.activityInfo.packageName)) {
-                        ActivityInfo activityInfo = resolveInfo.activityInfo;
-                        if (activityInfo.exported) {
-                            String str = activityInfo.permission;
-                            if (str != null && context.checkSelfPermission(str) != 0) {
-                            }
-                        }
-                    }
-                    arrayList.add(resolveInfo);
-                }
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                ResolveInfo resolveInfo2 = (ResolveInfo) arrayList.get(i);
-                MenuItem add = menu.add(0, 0, i + 100, resolveInfo2.loadLabel(packageManager));
-                Intent type = new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain");
-                if ((textView instanceof Editable) && textView.onCheckIsTextEditor() && textView.isEnabled()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                Intent putExtra = type.putExtra("android.intent.extra.PROCESS_TEXT_READONLY", !z);
-                ActivityInfo activityInfo2 = resolveInfo2.activityInfo;
-                add.setIntent(putExtra.setClassName(activityInfo2.packageName, activityInfo2.name)).setShowAsAction(1);
-            }
-        } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException unused2) {
+            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
         }
-        return this.a.onPrepareActionMode(actionMode, menu);
+        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
+            int pixel = bitmap.getPixel(0, 0);
+            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
+            allocateDirect.putInt(((-16711936) & pixel) | ((pixel & 255) << 16) | ((pixel >> 16) & 255)).position(0);
+            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        }
+        rbf.a();
+        return this.b;
     }
 }

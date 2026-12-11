@@ -1,3 +1,10 @@
 package defpackage;
-public final class bh3 extends zr2 {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface bh3 {
+    int objectTypeIndication() default -1;
+
+    int[] tags();
 }

@@ -1,48 +1,26 @@
 package defpackage;
 
-import android.graphics.Point;
-public final class myb extends w1e {
-    public final byte a;
-    public final zu7 b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class myb extends gma {
+    public final oyb Q2;
 
-    public myb(zu7 zu7Var, byte b) {
-        this.a = b;
-        this.b = zu7Var;
+    public myb(oyb oybVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = oybVar;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((etc) this.b).w.invalidate();
-                return;
-            default:
-                return;
+    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = bm.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((dzb) this.b).z0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
+        int m = vn6Var.m();
+        zyb zybVar = this.Q2.a;
+        if (m == 1) {
+            zybVar.n0.m(((TLRPC.Dialog) vn6Var.n(0)).id, Integer.valueOf(i), 61);
+        } else {
+            zybVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(vn6Var.m()), null, null);
         }
     }
 }

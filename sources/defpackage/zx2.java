@@ -1,3 +1,9 @@
 package defpackage;
-public final class zx2 extends t93 {
+
+import android.content.ClipData;
+import android.view.ContentInfo;
+public abstract class zx2 {
+    public static ContentInfo.Builder a(ClipData clipData, int i) {
+        return new ContentInfo.Builder(clipData, i);
+    }
 }

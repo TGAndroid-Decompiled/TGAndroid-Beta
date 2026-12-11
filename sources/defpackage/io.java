@@ -30,15 +30,15 @@ public class io extends View {
         ho hoVar = new ho(z, z2, z3, z4, z5);
         this.c = hoVar;
         hoVar.setCallback(this);
-        hoVar.J = new c1(this, (byte) 19);
+        hoVar.J = new yn(this, (byte) 0);
     }
 
     public final void a() {
         this.c.a();
     }
 
-    public final void b(float f, long j, t63 t63Var) {
-        this.c.n(f, j, t63Var);
+    public final void b(float f, long j, r63 r63Var) {
+        this.c.n(f, j, r63Var);
     }
 
     public final void c(CharSequence charSequence, boolean z, boolean z2) {

@@ -10,8 +10,8 @@ public final class n6 extends ViewOutlineProvider {
 
     @Override
     public final void getOutline(View view, Outline outline) {
-        float M = bm.M(29.0f);
-        float M2 = bm.M(12.0f);
+        float M = am.M(29.0f);
+        float M2 = am.M(12.0f);
         this.a.rewind();
         this.a.addRoundRect(0.0f, 0.0f, view.getWidth(), view.getHeight(), new float[]{M, M, M, M, M2, M2, M2, M2}, Path.Direction.CW);
         int i = Build.VERSION.SDK_INT;

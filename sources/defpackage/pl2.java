@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
-public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, pd2, hv5, w29, im0, yja, l43 {
+public final class pl2 implements pz2, d8d, ss2, gde, ebc, l40, e02, q40, t49, nd2, gv5, l29, jm0, rja, j43 {
     public final byte a;
     public static final pl2 b = new pl2((byte) 1);
     public static final String[] c = new String[0];
@@ -42,15 +42,15 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
         }
     }
 
-    public static nz2 c2(Editable editable, int i) {
-        Object[] objArr = (nz2[]) editable.getSpans(0, editable.length(), nz2.class);
+    public static kz2 f2(Editable editable, int i) {
+        Object[] objArr = (kz2[]) editable.getSpans(0, editable.length(), kz2.class);
         if (objArr.length != 0) {
             for (int length = objArr.length; length > 0; length--) {
                 int i2 = length - 1;
                 if (editable.getSpanFlags(objArr[i2]) == 17) {
-                    nz2 nz2Var = objArr[i2];
-                    if (nz2Var.a == i) {
-                        return nz2Var;
+                    kz2 kz2Var = objArr[i2];
+                    if (kz2Var.a == i) {
+                        return kz2Var;
                     }
                 }
             }
@@ -59,19 +59,19 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
         return null;
     }
 
-    public static boolean d2(boolean z, String str, Editable editable, Attributes attributes) {
+    public static boolean g2(boolean z, String str, Editable editable, Attributes attributes) {
         byte b2;
         Object obj = null;
         boolean z2 = false;
         if (str.startsWith("animated-emoji")) {
             if (z) {
-                String a = mz2.a("data-document-id", attributes);
+                String a = jz2.a("data-document-id", attributes);
                 if (a != null) {
-                    editable.setSpan(new bn(Long.parseLong(a), (Paint.FontMetricsInt) null), editable.length(), editable.length(), 17);
+                    editable.setSpan(new an(Long.parseLong(a), (Paint.FontMetricsInt) null), editable.length(), editable.length(), 17);
                     return true;
                 }
             } else {
-                Object[] spans = editable.getSpans(0, editable.length(), bn.class);
+                Object[] spans = editable.getSpans(0, editable.length(), an.class);
                 if (spans.length != 0) {
                     int length = spans.length;
                     while (true) {
@@ -86,7 +86,7 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
                         length--;
                     }
                 }
-                Object obj2 = (bn) obj;
+                Object obj2 = (an) obj;
                 if (obj2 != null) {
                     int spanStart = editable.getSpanStart(obj2);
                     editable.removeSpan(obj2);
@@ -100,15 +100,15 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
             return false;
         } else if (str.equals("spoiler")) {
             if (z) {
-                editable.setSpan(new nz2(0), editable.length(), editable.length(), 17);
+                editable.setSpan(new kz2(0), editable.length(), editable.length(), 17);
                 return true;
             }
-            Object c2 = c2(editable, 0);
-            if (c2 != null) {
-                int spanStart2 = editable.getSpanStart(c2);
-                editable.removeSpan(c2);
+            Object f2 = f2(editable, 0);
+            if (f2 != null) {
+                int spanStart2 = editable.getSpanStart(f2);
+                editable.removeSpan(f2);
                 if (spanStart2 != editable.length()) {
-                    editable.setSpan(c2, spanStart2, editable.length(), 33);
+                    editable.setSpan(f2, spanStart2, editable.length(), 33);
                     return true;
                 }
                 return true;
@@ -116,22 +116,22 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
             return false;
         } else if (str.equals("pre")) {
             if (z) {
-                String a2 = mz2.a("language", attributes);
+                String a2 = jz2.a("language", attributes);
                 if (a2 == null) {
-                    a2 = mz2.a("lang", attributes);
+                    a2 = jz2.a("lang", attributes);
                 }
                 if (a2 == null) {
-                    a2 = mz2.a("lng", attributes);
+                    a2 = jz2.a("lng", attributes);
                 }
-                editable.setSpan(new nz2(a2), editable.length(), editable.length(), 17);
+                editable.setSpan(new kz2(a2), editable.length(), editable.length(), 17);
                 return true;
             }
-            Object c22 = c2(editable, 1);
-            if (c22 != null) {
-                int spanStart3 = editable.getSpanStart(c22);
-                editable.removeSpan(c22);
+            Object f22 = f2(editable, 1);
+            if (f22 != null) {
+                int spanStart3 = editable.getSpanStart(f22);
+                editable.removeSpan(f22);
                 if (spanStart3 != editable.length()) {
-                    editable.setSpan(c22, spanStart3, editable.length(), 33);
+                    editable.setSpan(f22, spanStart3, editable.length(), 33);
                     return true;
                 }
                 return true;
@@ -141,21 +141,21 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
             int i2 = 3;
             if (str.equals("blockquote")) {
                 if (z) {
-                    String a3 = mz2.a("class", attributes);
-                    if (mz2.a("data-collapsed", attributes) != null || (a3 != null && a3.contains("telegram-collapsed-quote"))) {
+                    String a3 = jz2.a("class", attributes);
+                    if (jz2.a("data-collapsed", attributes) != null || (a3 != null && a3.contains("telegram-collapsed-quote"))) {
                         z2 = true;
                     }
                     if (!z2) {
                         i2 = 2;
                     }
-                    editable.setSpan(new nz2(i2), editable.length(), editable.length(), 17);
+                    editable.setSpan(new kz2(i2), editable.length(), editable.length(), 17);
                     return true;
                 }
-                nz2[] nz2VarArr = (nz2[]) editable.getSpans(0, editable.length(), nz2.class);
-                for (int length2 = nz2VarArr.length - 1; length2 >= 0; length2--) {
-                    nz2 nz2Var = nz2VarArr[length2];
-                    if (editable.getSpanFlags(nz2Var) == 17 && ((b2 = nz2Var.a) == 2 || b2 == 3)) {
-                        obj = nz2Var;
+                kz2[] kz2VarArr = (kz2[]) editable.getSpans(0, editable.length(), kz2.class);
+                for (int length2 = kz2VarArr.length - 1; length2 >= 0; length2--) {
+                    kz2 kz2Var = kz2VarArr[length2];
+                    if (editable.getSpanFlags(kz2Var) == 17 && ((b2 = kz2Var.a) == 2 || b2 == 3)) {
+                        obj = kz2Var;
                         break;
                     }
                 }
@@ -172,15 +172,15 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
             }
             if (str.equals("details")) {
                 if (z) {
-                    editable.setSpan(new nz2(3), editable.length(), editable.length(), 17);
+                    editable.setSpan(new kz2(3), editable.length(), editable.length(), 17);
                     return true;
                 }
-                Object c23 = c2(editable, 3);
-                if (c23 != null) {
-                    int spanStart5 = editable.getSpanStart(c23);
-                    editable.removeSpan(c23);
+                Object f23 = f2(editable, 3);
+                if (f23 != null) {
+                    int spanStart5 = editable.getSpanStart(f23);
+                    editable.removeSpan(f23);
                     if (spanStart5 != editable.length()) {
-                        editable.setSpan(c23, spanStart5, editable.length(), 33);
+                        editable.setSpan(f23, spanStart5, editable.length(), 33);
                     }
                     return true;
                 }
@@ -190,22 +190,32 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void C() {
-        Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
+    public final int A1(int i, int i2, int i3) {
+        q40 q40Var;
+        switch (this.a) {
+            case 17:
+                if (i2 == 6) {
+                    q40Var = q40.l;
+                } else if (i2 > i3) {
+                    q40Var = q40.i;
+                } else if (i2 < i3) {
+                    q40Var = q40.j;
+                } else {
+                    q40Var = q40.k;
+                }
+                return q40Var.A1(i, i2, i3);
+            default:
+                return (i / i2) * i3;
+        }
     }
 
     @Override
-    public final int C0() {
-        return 352321535;
-    }
-
-    @Override
-    public final boolean C1(bn bnVar) {
+    public final boolean D(td2 td2Var, TLRPC.TodoItem todoItem) {
         return false;
     }
 
     @Override
-    public final boolean D(vd2 vd2Var, TLRPC.TodoItem todoItem) {
+    public final boolean D1(an anVar) {
         return false;
     }
 
@@ -215,33 +225,33 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final int E1() {
+    public final int F0() {
+        return 352321535;
+    }
+
+    @Override
+    public final int F1() {
         return 0;
     }
 
     @Override
-    public final TL_stories.StoryItem F0() {
-        return null;
-    }
-
-    @Override
-    public final float G0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final boolean H0(vd2 vd2Var, TLRPC.TodoItem todoItem, boolean z) {
+    public final boolean G0(td2 td2Var, TLRPC.TodoItem todoItem, boolean z) {
         return false;
     }
 
     @Override
-    public final zv1 I() {
-        return null;
+    public final void H() {
+        Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
     }
 
     @Override
-    public final float I0() {
+    public final float H0() {
         return -1.0f;
+    }
+
+    @Override
+    public final wv1 I() {
+        return null;
     }
 
     @Override
@@ -250,12 +260,22 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final em8 K1() {
+    public final float J0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final ul8 J1() {
         return null;
     }
 
     @Override
-    public final boolean L0(long j) {
+    public final TL_stories.StoryItem L0() {
+        return null;
+    }
+
+    @Override
+    public final boolean L1(long j) {
         return false;
     }
 
@@ -265,7 +285,7 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final boolean M1(long j) {
+    public final boolean M0(long j) {
         return false;
     }
 
@@ -275,43 +295,38 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final String N0(vd2 vd2Var) {
+    public final String O0(td2 td2Var) {
         return null;
     }
 
     @Override
-    public final int P(vd2 vd2Var) {
+    public final int P(td2 td2Var) {
         return 0;
     }
 
     @Override
-    public final String[] P0() {
+    public final String[] Q0() {
         return c;
     }
 
     @Override
-    public final boolean Q0() {
-        return false;
-    }
-
-    @Override
-    public final tw1 R() {
+    public final qw1 R() {
         return null;
     }
 
     @Override
-    public final boolean R0(vd2 vd2Var, TL_iv.PageBlock pageBlock) {
+    public final boolean R0() {
         return false;
     }
 
     @Override
-    public final boolean S1(pa7 pa7Var) {
+    public final boolean R1(ca7 ca7Var) {
         return true;
     }
 
     @Override
-    public final gv5 T1(kt4 kt4Var) {
-        return new iv5(kt4Var);
+    public final boolean S0(td2 td2Var, TL_iv.PageBlock pageBlock) {
+        return false;
     }
 
     @Override
@@ -320,17 +335,17 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final boolean V0() {
+    public final boolean V1(td2 td2Var, TLRPC.User user) {
         return false;
     }
 
     @Override
-    public final boolean W1(vd2 vd2Var, TLRPC.User user) {
+    public final boolean W0() {
         return false;
     }
 
     @Override
-    public final boolean X1(vd2 vd2Var) {
+    public final boolean W1(td2 td2Var) {
         return false;
     }
 
@@ -340,13 +355,13 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final CharacterStyle Z(vd2 vd2Var) {
-        return null;
+    public final fv5 Y1(it4 it4Var) {
+        return new hv5(it4Var);
     }
 
     @Override
-    public final int Z1() {
-        return 1711276032;
+    public final CharacterStyle Z(td2 td2Var) {
+        return null;
     }
 
     @Override
@@ -365,8 +380,13 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final boolean c0() {
+    public final boolean b0() {
         return false;
+    }
+
+    @Override
+    public final int b2() {
+        return 1711276032;
     }
 
     @Override
@@ -375,13 +395,13 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final boolean e() {
-        return false;
+    public final Object d0(ao2 ao2Var) {
+        return new wud((a7e) ao2Var.a(a7e.class), (y74) ao2Var.a(y74.class));
     }
 
     @Override
-    public final Object e0(ao2 ao2Var) {
-        return new cvd((h7e) ao2Var.a(h7e.class), (z74) ao2Var.a(z74.class));
+    public final boolean e() {
+        return false;
     }
 
     @Override
@@ -390,13 +410,8 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override
-    public final Object mo9get() {
-        return mlc.a;
+    public final Object mo8get() {
+        return dlc.a;
     }
 
     @Override
@@ -451,8 +466,18 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
+    public final boolean h1() {
+        return false;
+    }
+
+    @Override
     public final int i() {
         return 0;
+    }
+
+    @Override
+    public final boolean i2(int i) {
+        return false;
     }
 
     @Override
@@ -461,63 +486,53 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final boolean j2(int i) {
+    public final boolean j0(td2 td2Var, boolean z) {
         return false;
     }
 
     @Override
-    public final boolean k0(vd2 vd2Var, boolean z) {
+    public final boolean j2(td2 td2Var, ca7 ca7Var) {
         return false;
     }
 
     @Override
-    public final boolean k2(vd2 vd2Var, pa7 pa7Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean l1() {
-        return false;
-    }
-
-    @Override
-    public final boolean m1(pa7 pa7Var) {
-        return nq1.a(pa7Var);
-    }
-
-    @Override
-    public final qub m2() {
+    public final mub l2() {
         return null;
     }
 
     @Override
-    public final boolean n1(vd2 vd2Var, int i) {
+    public final boolean m1() {
         return false;
     }
 
     @Override
-    public final boolean o0(vd2 vd2Var, TLRPC.Chat chat) {
+    public final boolean n0(td2 td2Var, TLRPC.Chat chat) {
         return false;
     }
 
     @Override
-    public final int p0() {
-        return 0;
+    public final boolean n1(ca7 ca7Var) {
+        return kq1.a(ca7Var);
     }
 
     @Override
-    public final float q1() {
+    public final boolean o1(td2 td2Var, int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean r0(td2 td2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override
+    public final float r1() {
         return 0.0f;
     }
 
     @Override
-    public final int r1() {
+    public final int s1() {
         return 0;
-    }
-
-    @Override
-    public final boolean s0(vd2 vd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
     }
 
     @Override
@@ -526,7 +541,27 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void v0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
+    public final int t0() {
+        return 0;
+    }
+
+    @Override
+    public final boolean u0(td2 td2Var) {
+        return false;
+    }
+
+    @Override
+    public final int v0() {
+        return 0;
+    }
+
+    @Override
+    public final TLRPC.TL_channels_sendAsPeers w() {
+        return null;
+    }
+
+    @Override
+    public final void w0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
         q40 q40Var;
         switch (this.a) {
             case 17:
@@ -539,11 +574,11 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
                 } else {
                     q40Var = q40.k;
                 }
-                q40Var.v0(shortBuffer, i, shortBuffer2, i2);
+                q40Var.w0(shortBuffer, i, shortBuffer2, i2);
                 return;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    jh6.j("Output must be 2 or 1 channels");
+                    ih6.i("Output must be 2 or 1 channels");
                     return;
                 }
                 int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -555,7 +590,7 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
                         shortBuffer2.put(s2);
                         shortBuffer2.put(s3);
                     } else if (i2 == 1) {
-                        shortBuffer2.put(egf.w3(s2, s3));
+                        shortBuffer2.put(wff.x3(s2, s3));
                     }
                 }
                 return;
@@ -563,32 +598,17 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final TLRPC.TL_channels_sendAsPeers w() {
-        return null;
-    }
-
-    @Override
-    public final boolean w0(vd2 vd2Var) {
+    public final boolean x0(long j) {
         return false;
     }
 
     @Override
-    public final void w1(vd2 vd2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        v11.u(vd2Var.getContext(), str);
+    public final void x1(td2 td2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        v11.u(td2Var.getContext(), str);
     }
 
     @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean y1() {
-        return false;
-    }
-
-    @Override
-    public final hja z0(edf edfVar, JSONObject jSONObject) {
+    public final aja z0(wcf wcfVar, JSONObject jSONObject) {
         o40 o40Var;
         long currentTimeMillis;
         jSONObject.optInt("settings_version", 0);
@@ -603,34 +623,19 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
         }
         o40 o40Var2 = o40Var;
         JSONObject jSONObject2 = jSONObject.getJSONObject("features");
-        s10 s10Var = new s10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false));
+        r10 r10Var = new r10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false));
         long j = optInt;
         if (jSONObject.has("expires_at")) {
             currentTimeMillis = jSONObject.optLong("expires_at");
         } else {
             currentTimeMillis = (j * 1000) + System.currentTimeMillis();
         }
-        return new hja(currentTimeMillis, o40Var2, s10Var, optDouble, optDouble2, optInt2);
+        return new aja(currentTimeMillis, o40Var2, r10Var, optDouble, optDouble2, optInt2);
     }
 
     @Override
-    public final int z1(int i, int i2, int i3) {
-        q40 q40Var;
-        switch (this.a) {
-            case 17:
-                if (i2 == 6) {
-                    q40Var = q40.l;
-                } else if (i2 > i3) {
-                    q40Var = q40.i;
-                } else if (i2 < i3) {
-                    q40Var = q40.j;
-                } else {
-                    q40Var = q40.k;
-                }
-                return q40Var.z1(i, i2, i3);
-            default:
-                return (i / i2) * i3;
-        }
+    public final boolean z1() {
+        return false;
     }
 
     @Override
@@ -647,19 +652,15 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void B1() {
+    public final void C() {
     }
 
     @Override
-    public final void D1() {
+    public final void C1() {
     }
 
     @Override
-    public final void H() {
-    }
-
-    @Override
-    public final void I1() {
+    public final void E1() {
     }
 
     @Override
@@ -667,23 +668,19 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void R1() {
+    public final void P1() {
     }
 
     @Override
-    public final void S0() {
+    public final void T0() {
     }
 
     @Override
-    public final void U0() {
+    public final void V0() {
     }
 
     @Override
-    public final void Y0() {
-    }
-
-    @Override
-    public final void Y1() {
+    public final void X1() {
     }
 
     @Override
@@ -691,11 +688,11 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void a2() {
+    public final void Z1() {
     }
 
     @Override
-    public final void b1() {
+    public final void a1() {
     }
 
     @Override
@@ -703,11 +700,19 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
+    public final void c1() {
+    }
+
+    @Override
+    public final void c2() {
+    }
+
+    @Override
     public final void d() {
     }
 
     @Override
-    public final void e2() {
+    public final void d2() {
     }
 
     @Override
@@ -715,11 +720,11 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void i0() {
+    public final void h0() {
     }
 
     @Override
-    public final void k1() {
+    public final void k2() {
     }
 
     @Override
@@ -727,11 +732,11 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void l2() {
+    public final void l1() {
     }
 
     @Override
-    public final void m0() {
+    public final void o0() {
     }
 
     @Override
@@ -743,7 +748,7 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void r0() {
+    public final void q0() {
     }
 
     @Override
@@ -751,15 +756,11 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void s1() {
+    public final void t1() {
     }
 
     @Override
-    public final void x0() {
-    }
-
-    @Override
-    public final void A0(int i) {
+    public final void y0() {
     }
 
     @Override
@@ -767,55 +768,55 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void D0(vd2 vd2Var) {
+    public final void C0(td2 td2Var) {
     }
 
     @Override
-    public final void F(vd2 vd2Var) {
+    public final void D0(int i) {
     }
 
     @Override
-    public final void F1(int i) {
+    public final void F(td2 td2Var) {
     }
 
     @Override
-    public final void H1(vd2 vd2Var) {
+    public final void H1(td2 td2Var) {
     }
 
     @Override
-    public final void J1(vd2 vd2Var) {
+    public final void I1(td2 td2Var) {
     }
 
     @Override
-    public final void K0(vd2 vd2Var) {
+    public final void K0(td2 td2Var) {
     }
 
     @Override
-    public final void O(vd2 vd2Var) {
+    public final void N1(td2 td2Var) {
     }
 
     @Override
-    public final void O0(vd2 vd2Var) {
+    public final void O(td2 td2Var) {
     }
 
     @Override
-    public final void O1(vd2 vd2Var) {
+    public final void O1(int i) {
     }
 
     @Override
-    public final void P1(boolean z) {
+    public final void P0(td2 td2Var) {
     }
 
     @Override
-    public final void Q(vd2 vd2Var) {
+    public final void Q(td2 td2Var) {
     }
 
     @Override
-    public final void S(pa7 pa7Var) {
+    public final void Q1(boolean z) {
     }
 
     @Override
-    public final void W0(vd2 vd2Var) {
+    public final void S(ca7 ca7Var) {
     }
 
     @Override
@@ -823,51 +824,55 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
+    public final void X0(td2 td2Var) {
+    }
+
+    @Override
     public final void a(String str) {
     }
 
     @Override
-    public final void a1(vd2 vd2Var) {
+    public final void b1(td2 td2Var) {
     }
 
     @Override
-    public final void c1(vd2 vd2Var) {
+    public final void c0(ca7 ca7Var) {
     }
 
     @Override
-    public final void d0(pa7 pa7Var) {
+    public final void d1(td2 td2Var) {
     }
 
     @Override
-    public final void f1(CharSequence charSequence) {
+    public final void e2(td2 td2Var) {
     }
 
     @Override
-    public final void f2(vd2 vd2Var) {
+    public final void f0(String str) {
     }
 
     @Override
-    public final void g0(String str) {
+    public final void g1(CharSequence charSequence) {
     }
 
     @Override
-    public final void j0(vd2 vd2Var) {
+    public final void i0(td2 td2Var) {
     }
 
     @Override
-    public final void j1(vd2 vd2Var) {
+    public final void k(td2 td2Var) {
     }
 
     @Override
-    public final void k(vd2 vd2Var) {
+    public final void k1(td2 td2Var) {
     }
 
     @Override
-    public final void n(float f2) {
+    public final void m(float f2) {
     }
 
     @Override
-    public final void n2(vd2 vd2Var) {
+    public final void m2(td2 td2Var) {
     }
 
     @Override
@@ -875,55 +880,55 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void p1(ma7 ma7Var) {
+    public final void q1(z97 z97Var) {
     }
 
     @Override
-    public final void x1(vd2 vd2Var) {
+    public final void y1(td2 td2Var) {
     }
 
     @Override
-    public final void z(vd2 vd2Var) {
+    public final void z(td2 td2Var) {
     }
 
     @Override
-    public final void A1(vd2 vd2Var, qr0 qr0Var) {
+    public final void A0(td2 td2Var, boolean z) {
     }
 
     @Override
-    public final void B0(vd2 vd2Var, boolean z) {
+    public final void B1(td2 td2Var, rr0 rr0Var) {
     }
 
     @Override
-    public final void J0(vd2 vd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    public final void I0(td2 td2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
     @Override
-    public final void L1(String str, String str2) {
+    public final void K1(String str, String str2) {
     }
 
     @Override
-    public final void N1(vd2 vd2Var, lb8 lb8Var) {
+    public final void M1(td2 td2Var, cb8 cb8Var) {
     }
 
     @Override
-    public final void T(vd2 vd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    public final void T(td2 td2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
     }
 
     @Override
-    public final void V1(vd2 vd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    public final void U1(td2 td2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
     }
 
     @Override
-    public final void h0(vd2 vd2Var, int i) {
+    public final void g0(td2 td2Var, int i) {
     }
 
     @Override
-    public final void l0(vd2 vd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    public final void k0(td2 td2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
     @Override
-    public final void o1(vd2 vd2Var, boolean z) {
+    public final void p1(td2 td2Var, boolean z) {
     }
 
     @Override
@@ -931,11 +936,11 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void t1(vd2 vd2Var, int i) {
+    public final void s0(td2 td2Var, long j) {
     }
 
     @Override
-    public final void u0(vd2 vd2Var, long j) {
+    public final void u1(td2 td2Var, int i) {
     }
 
     @Override
@@ -943,79 +948,79 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void E(vd2 vd2Var, TLRPC.Document document, RectF rectF) {
+    public final void E(td2 td2Var, TLRPC.Document document, RectF rectF) {
     }
 
     @Override
-    public final void G1(vd2 vd2Var, TLObject tLObject, boolean z) {
+    public final void G1(td2 td2Var, TLObject tLObject, boolean z) {
     }
 
     @Override
-    public final void L(vd2 vd2Var, CharacterStyle characterStyle, boolean z) {
+    public final void L(td2 td2Var, CharacterStyle characterStyle, boolean z) {
     }
 
     @Override
-    public final void M0(vd2 vd2Var, float f2, float f3) {
+    public final void N0(td2 td2Var, float f2, float f3) {
     }
 
     @Override
-    public final void T0(CharSequence charSequence, boolean z, boolean z2) {
+    public final void U0(CharSequence charSequence, boolean z, boolean z2) {
     }
 
     @Override
-    public final void b2(vd2 vd2Var, float f2, float f3) {
+    public final void a2(td2 td2Var, float f2, float f3) {
     }
 
     @Override
-    public final void d1(View view, CharSequence charSequence, boolean z) {
+    public final void e1(View view, CharSequence charSequence, boolean z) {
     }
 
     @Override
-    public final void i1(vd2 vd2Var, float f2, float f3) {
+    public final void h2(td2 td2Var, boolean z, boolean z2) {
     }
 
     @Override
-    public final void i2(vd2 vd2Var, boolean z, boolean z2) {
+    public final void j1(td2 td2Var, float f2, float f3) {
     }
 
     @Override
-    public final void n0(vd2 vd2Var, int i, int i2) {
+    public final void m0(td2 td2Var, int i, int i2) {
     }
 
     @Override
-    public final void u(vd2 vd2Var, float f2, float f3) {
+    public final void u(td2 td2Var, float f2, float f3) {
     }
 
     @Override
-    public final void u1(vd2 vd2Var, boolean z, boolean z2) {
+    public final void v1(td2 td2Var, boolean z, boolean z2) {
     }
 
     @Override
-    public final void V(vd2 vd2Var, TLRPC.User user, float f2, float f3) {
+    public final void V(td2 td2Var, TLRPC.User user, float f2, float f3) {
     }
 
     @Override
-    public final void m(vd2 vd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    public final void n(td2 td2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
     }
 
     @Override
-    public final void q0(vd2 vd2Var, float f2, float f3, boolean z) {
+    public final void p0(td2 td2Var, float f2, float f3, boolean z) {
     }
 
     @Override
-    public final void y(vd2 vd2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    public final void y(td2 td2Var, TLRPC.User user, TLRPC.Document document, String str) {
     }
 
     @Override
-    public final void G(vd2 vd2Var, int i, float f2, float f3, boolean z) {
+    public final void G(td2 td2Var, int i, float f2, float f3, boolean z) {
     }
 
     @Override
-    public final void X0(vd2 vd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    public final void Y0(td2 td2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
     }
 
     @Override
-    public final void e1(vd2 vd2Var, ArrayList arrayList, int i, int i2, int i3) {
+    public final void f1(td2 td2Var, ArrayList arrayList, int i, int i2, int i3) {
     }
 
     @Override
@@ -1023,14 +1028,14 @@ public final class pl2 implements sz2, m8d, ts2, nde, kbc, l40, i02, q40, e59, p
     }
 
     @Override
-    public final void Q1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public final void S1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 
     @Override
-    public final void U1(vd2 vd2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
+    public final void T1(td2 td2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
     }
 
     @Override
-    public final void v1(pa7 pa7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(ca7 ca7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

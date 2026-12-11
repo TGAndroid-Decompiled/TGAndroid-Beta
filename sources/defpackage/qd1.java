@@ -10,7 +10,7 @@ import j$.util.Objects;
 import java.io.File;
 public final class qd1 {
     public final pd1 a;
-    public final egb b;
+    public final zfb b;
     public rd1 c;
     public Runnable d;
     public ld1 e;
@@ -22,7 +22,7 @@ public final class qd1 {
 
     public qd1(File file, pd1 pd1Var) {
         this.a = pd1Var;
-        this.b = new egb(new dq4(file.getAbsolutePath(), file, (byte) 27), pd1Var.O(), pd1Var.M(), new ct0(this, (byte) 24));
+        this.b = new zfb(new bq4(file.getAbsolutePath(), file, (byte) 27), pd1Var.M(), pd1Var.J(), new ct0(this, (byte) 23));
     }
 
     public static void e(View view, float[] fArr) {
@@ -42,7 +42,7 @@ public final class qd1 {
 
     public static void g(vd1 vd1Var, float[] fArr) {
         float extendedPaddingTop;
-        yw3 editText = vd1Var.getEditText();
+        ww3 editText = vd1Var.getEditText();
         Layout layout = editText.getLayout();
         if (layout != null && layout.getLineCount() > 0) {
             extendedPaddingTop = editText.getBaseline() - layout.getLineBaseline(0);
@@ -60,45 +60,45 @@ public final class qd1 {
             return;
         }
         pd1 pd1Var = this.a;
-        vd1 p = pd1Var.p();
-        p.setLoading(true);
-        egb egbVar = this.b;
-        Objects.requireNonNull(egbVar);
-        p.setPendingProvider(new lh0(egbVar, (byte) 29));
-        pd1Var.P(p);
-        egbVar.i();
-        egbVar.n = new nd1(pd1Var, (byte) 0);
-        egbVar.u = new od1(new TextPaint(p.getEditText().getPaint()), (byte) 0);
-        egbVar.v = p.getLineWidth() * 0.96f;
+        vd1 r = pd1Var.r();
+        r.setLoading(true);
+        zfb zfbVar = this.b;
+        Objects.requireNonNull(zfbVar);
+        r.setPendingProvider(new mh0(zfbVar, (byte) 29));
+        pd1Var.N(r);
+        zfbVar.i();
+        zfbVar.n = new nd1(pd1Var, (byte) 0);
+        zfbVar.u = new od1(new TextPaint(r.getEditText().getPaint()), (byte) 0);
+        zfbVar.v = r.getLineWidth() * 0.96f;
         rd1 rd1Var = this.c;
         if (rd1Var != null) {
             rd1Var.e();
             this.c = null;
         }
-        Context context = p.getContext();
-        FrameLayout k = pd1Var.k();
-        iwb o = pd1Var.o();
-        xo3 xo3Var = egbVar.f;
-        if (xo3Var == null) {
+        Context context = r.getContext();
+        FrameLayout l = pd1Var.l();
+        ewb o = pd1Var.o();
+        wo3 wo3Var = zfbVar.f;
+        if (wo3Var == null) {
             t = "";
         } else {
-            t = lp3.t(xo3Var.t());
+            t = kp3.t(wo3Var.t());
         }
-        rd1 rd1Var2 = new rd1(context, k, o, t, new i41(this, p, (byte) 16));
+        rd1 rd1Var2 = new rd1(context, l, o, t, new i41(this, r, (byte) 16));
         this.c = rd1Var2;
-        this.b.h(pd1Var.O(), pd1Var.M(), new j37(this, rd1Var2, p, (byte) 14));
+        this.b.h(pd1Var.M(), pd1Var.J(), new x27(this, rd1Var2, r, (byte) 14));
     }
 
     public final void b(vd1 vd1Var) {
         pd1 pd1Var = this.a;
         vd1Var.setPositionProvider(new nd1(pd1Var, (byte) 1));
         vd1Var.setOnEditing(new y0(this, vd1Var, (byte) 13));
-        vd1Var.setOnSeek(new sg2(pd1Var, (byte) 13));
-        vd1Var.setRangeProvider(new oo6(this));
+        vd1Var.setOnSeek(new rg2(pd1Var, (byte) 13));
+        vd1Var.setRangeProvider(new xhd(this));
     }
 
     public final boolean c() {
-        if (this.b.f != null && this.a.v() == null) {
+        if (this.b.f != null && this.a.z() == null) {
             return true;
         }
         return false;
@@ -140,7 +140,7 @@ public final class qd1 {
         if (ld1Var2 == null) {
             ld1 ld1Var3 = new ld1(vd1Var.getContext());
             this.e = ld1Var3;
-            ld1Var3.setOnClick(new glc(this) {
+            ld1Var3.setOnClick(new xkc(this) {
                 public final qd1 b;
 
                 {
@@ -149,7 +149,7 @@ public final class qd1 {
 
                 @Override
                 public final void a(Object obj) {
-                    bgb bgbVar;
+                    wfb wfbVar;
                     char c;
                     String charSequence;
                     boolean z;
@@ -167,14 +167,14 @@ public final class qd1 {
                                 qd1.g(vd1Var2, fArr);
                                 String str = null;
                                 if (vd1Var2.G0) {
-                                    bgbVar = vd1Var2.w(intValue);
+                                    wfbVar = vd1Var2.w(intValue);
                                 } else {
-                                    bgbVar = null;
+                                    wfbVar = null;
                                 }
-                                if (bgbVar != null) {
-                                    vd1Var2.E0 = bgbVar;
+                                if (wfbVar != null) {
+                                    vd1Var2.E0 = wfbVar;
                                     vd1Var2.H0 = true;
-                                    CharSequence charSequence3 = bgbVar.c;
+                                    CharSequence charSequence3 = wfbVar.c;
                                     String str2 = "";
                                     if (charSequence3 == null) {
                                         charSequence3 = "";
@@ -182,14 +182,14 @@ public final class qd1 {
                                     vd1Var2.setText(charSequence3);
                                     vd1Var2.H0 = false;
                                     vd1Var2.getEditText().setSelection(vd1Var2.getEditText().length());
-                                    glc glcVar = vd1Var2.M0;
-                                    if (glcVar != null) {
+                                    xkc xkcVar = vd1Var2.M0;
+                                    if (xkcVar != null) {
                                         ud1 ud1Var = vd1Var2.O0;
-                                        long j = bgbVar.a;
+                                        long j = wfbVar.a;
                                         if (ud1Var != null) {
-                                            j = Math.max(j, ((qd1) ((oo6) ud1Var).a).a.O());
+                                            j = Math.max(j, ((qd1) ((xhd) ud1Var).a).a.M());
                                         }
-                                        glcVar.a(Long.valueOf(j));
+                                        xkcVar.a(Long.valueOf(j));
                                     }
                                     ld1 ld1Var4 = qd1Var.e;
                                     float f = fArr[0];
@@ -209,9 +209,9 @@ public final class qd1 {
                                     }
                                     kd1 kd1Var = kd1VarArr[c];
                                     for (kd1 kd1Var2 : kd1VarArr) {
-                                        dtb dtbVar = kd1Var2.h;
-                                        kd1Var2.i = dtbVar;
-                                        if (dtbVar != null) {
+                                        ysb ysbVar = kd1Var2.h;
+                                        kd1Var2.i = ysbVar;
+                                        if (ysbVar != null) {
                                             z = true;
                                         } else {
                                             z = false;
@@ -255,14 +255,14 @@ public final class qd1 {
                                     vd1Var3.setSelectionWidth(-1.0f);
                                     return;
                                 }
-                                vd1Var3.setSelectionWidth(bm.U1(qd1Var.i, vd1Var3.getMeasuredWidth(), f4.floatValue()));
+                                vd1Var3.setSelectionWidth(am.U1(qd1Var.i, vd1Var3.getMeasuredWidth(), f4.floatValue()));
                                 return;
                             }
                             return;
                     }
                 }
             });
-            this.e.setOnSwitchProgress(new glc(this) {
+            this.e.setOnSwitchProgress(new xkc(this) {
                 public final qd1 b;
 
                 {
@@ -271,7 +271,7 @@ public final class qd1 {
 
                 @Override
                 public final void a(Object obj) {
-                    bgb bgbVar;
+                    wfb wfbVar;
                     char c;
                     String charSequence;
                     boolean z;
@@ -289,14 +289,14 @@ public final class qd1 {
                                 qd1.g(vd1Var2, fArr);
                                 String str = null;
                                 if (vd1Var2.G0) {
-                                    bgbVar = vd1Var2.w(intValue);
+                                    wfbVar = vd1Var2.w(intValue);
                                 } else {
-                                    bgbVar = null;
+                                    wfbVar = null;
                                 }
-                                if (bgbVar != null) {
-                                    vd1Var2.E0 = bgbVar;
+                                if (wfbVar != null) {
+                                    vd1Var2.E0 = wfbVar;
                                     vd1Var2.H0 = true;
-                                    CharSequence charSequence3 = bgbVar.c;
+                                    CharSequence charSequence3 = wfbVar.c;
                                     String str2 = "";
                                     if (charSequence3 == null) {
                                         charSequence3 = "";
@@ -304,14 +304,14 @@ public final class qd1 {
                                     vd1Var2.setText(charSequence3);
                                     vd1Var2.H0 = false;
                                     vd1Var2.getEditText().setSelection(vd1Var2.getEditText().length());
-                                    glc glcVar = vd1Var2.M0;
-                                    if (glcVar != null) {
+                                    xkc xkcVar = vd1Var2.M0;
+                                    if (xkcVar != null) {
                                         ud1 ud1Var = vd1Var2.O0;
-                                        long j = bgbVar.a;
+                                        long j = wfbVar.a;
                                         if (ud1Var != null) {
-                                            j = Math.max(j, ((qd1) ((oo6) ud1Var).a).a.O());
+                                            j = Math.max(j, ((qd1) ((xhd) ud1Var).a).a.M());
                                         }
-                                        glcVar.a(Long.valueOf(j));
+                                        xkcVar.a(Long.valueOf(j));
                                     }
                                     ld1 ld1Var4 = qd1Var.e;
                                     float f = fArr[0];
@@ -331,9 +331,9 @@ public final class qd1 {
                                     }
                                     kd1 kd1Var = kd1VarArr[c];
                                     for (kd1 kd1Var2 : kd1VarArr) {
-                                        dtb dtbVar = kd1Var2.h;
-                                        kd1Var2.i = dtbVar;
-                                        if (dtbVar != null) {
+                                        ysb ysbVar = kd1Var2.h;
+                                        kd1Var2.i = ysbVar;
+                                        if (ysbVar != null) {
                                             z = true;
                                         } else {
                                             z = false;
@@ -377,14 +377,14 @@ public final class qd1 {
                                     vd1Var3.setSelectionWidth(-1.0f);
                                     return;
                                 }
-                                vd1Var3.setSelectionWidth(bm.U1(qd1Var.i, vd1Var3.getMeasuredWidth(), f4.floatValue()));
+                                vd1Var3.setSelectionWidth(am.U1(qd1Var.i, vd1Var3.getMeasuredWidth(), f4.floatValue()));
                                 return;
                             }
                             return;
                     }
                 }
             });
-            this.a.J().addView(this.e, k1f.c(-1.0f, -1));
+            this.a.G().addView(this.e, b1f.c(-1.0f, -1));
         }
         this.e.setVisibility(0);
         p1Var.run();

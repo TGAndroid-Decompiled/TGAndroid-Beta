@@ -1,36 +1,35 @@
 package defpackage;
-public class erb {
-    public int a;
-    public int b;
-    public int c;
+
+import android.view.ViewGroup;
+public final class erb extends ViewGroup.MarginLayoutParams {
+    public grb a;
+    public grb b;
 
     public erb() {
-        c();
+        super(-2, -2);
+        grb grbVar = grb.e;
+        this.a = grbVar;
+        this.b = grbVar;
+        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        this.a = grbVar;
+        this.b = grbVar;
     }
 
-    public int a(nrb nrbVar, grb grbVar, zqb zqbVar, int i, boolean z) {
-        return this.a - zqbVar.a(grbVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = Integer.MIN_VALUE;
-        this.b = Integer.MIN_VALUE;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            zqb zqbVar = nrb.U;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return this.a + this.b;
+        if (obj == null || erb.class != obj.getClass()) {
+            return false;
+        }
+        erb erbVar = (erb) obj;
+        if (this.b.equals(erbVar.b) && this.a.equals(erbVar.a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

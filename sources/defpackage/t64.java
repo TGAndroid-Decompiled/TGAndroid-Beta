@@ -1,90 +1,28 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class t64 extends z2 implements s64, Serializable {
-    public final Enum[] a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public class t64 {
+    public final ArrayList a = new ArrayList();
+    public final vn6 b = new vn6();
+    public final vn6 c = new vn6();
 
-    public t64(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
-            return false;
+    public final void a(TL_ephemeral.EphemeralMessage ephemeralMessage, TLRPC.TL_message tL_message, ca7 ca7Var) {
+        long B0 = ca7.B0(tL_message);
+        this.a.add(ephemeralMessage);
+        vn6 vn6Var = this.b;
+        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) vn6Var.f(B0);
+        if (tL_messages_messages == null) {
+            tL_messages_messages = new TLRPC.TL_messages_messages();
+            vn6Var.k(B0, tL_messages_messages);
         }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
+        tL_messages_messages.messages.add(tL_message);
+        vn6 vn6Var2 = this.c;
+        ArrayList arrayList = (ArrayList) vn6Var2.f(B0);
+        if (arrayList == null) {
+            arrayList = ah4.s(vn6Var2, B0);
         }
-        hu3.g(k10.h(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int h() {
-        return this.a.length;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
+        arrayList.add(ca7Var);
     }
 }

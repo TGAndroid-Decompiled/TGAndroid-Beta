@@ -1,50 +1,11 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class uyc implements zu7 {
-    public final int a;
-    public final TL_wallet.walletTransaction[] b;
-    public final pl5 c;
-
-    public uyc(int i, TL_wallet.walletTransaction[] wallettransactionArr, pl5 pl5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = pl5Var;
-    }
-
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class uyc extends ShapeDrawable.ShaderFactory {
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == dv7.e4 || i == dv7.f4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                    if (wallettransaction != wallettransaction2) {
-                        if (c.z0(wallettransaction2, wallettransaction)) {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    wallettransaction = null;
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
-        }
+    public final Shader resize(int i, int i2) {
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
     }
 }

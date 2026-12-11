@@ -1,33 +1,84 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.View;
-public interface ih0 {
-    void a(boolean z);
+import org.telegram.ui.ActionBar.e;
+public final class ih0 implements a31 {
+    public final byte a;
+    public final e b;
 
-    void b(boolean z);
+    public ih0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
 
-    View d();
+    @Override
+    public final boolean a() {
+        byte b = this.a;
+        return true;
+    }
 
-    void dismiss();
+    @Override
+    public final void b(float f) {
+        byte b = this.a;
+    }
 
-    int e(int i);
+    @Override
+    public final void c(e41 e41Var) {
+        byte b = this.a;
+    }
 
-    boolean f();
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
 
-    void g(int i);
+    @Override
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return am.n;
+                }
+                return 0;
+            default:
+                return eVar.getBottomInset();
+        }
+    }
 
-    boolean i();
+    @Override
+    public final boolean f(int i) {
+        byte b = this.a;
+        return false;
+    }
 
-    m41 j();
+    @Override
+    public final void g(e41 e41Var) {
+        byte b = this.a;
+    }
 
-    void n(Runnable runnable);
+    @Override
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
+    }
 
-    void p();
+    private final void i(float f) {
+    }
 
-    boolean s();
+    private final void j(float f) {
+    }
 
-    boolean u(Dialog dialog);
+    private final void k(e41 e41Var) {
+    }
 
-    boolean x();
+    private final void l(e41 e41Var) {
+    }
+
+    private final void m(e41 e41Var) {
+    }
+
+    private final void n(e41 e41Var) {
+    }
 }

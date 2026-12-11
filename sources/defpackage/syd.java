@@ -1,12 +1,51 @@
 package defpackage;
 
-import java.io.IOException;
-public final class syd extends IOException {
-    public static syd a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+import java.io.Serializable;
+public final class syd extends azd implements Serializable {
+    public static final syd b = new syd((byte) 0);
+    public static final syd c = new syd((byte) 1);
+    public final byte a;
+
+    public syd(byte b2) {
+        this.a = b2;
     }
 
-    public static syd b() {
-        return new IOException("Failed to parse the message.");
+    @Override
+    public final azd a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

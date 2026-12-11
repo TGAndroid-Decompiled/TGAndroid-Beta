@@ -1,40 +1,101 @@
 package defpackage;
-public abstract class kzd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b == w3Var) {
-                b4Var.b = w3Var2;
-                return true;
+
+import java.util.Iterator;
+public final class kzd extends cwd {
+    public static final Object[] F;
+    public static final kzd G;
+    public final transient int E;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
+
+    static {
+        Object[] objArr = new Object[0];
+        F = objArr;
+        G = new kzd(0, 0, 0, objArr, objArr);
+    }
+
+    public kzd(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 4);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.E = i3;
+    }
+
+    @Override
+    public final nvd B() {
+        return nvd.A(this.E, this.s);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
+                while (true) {
+                    int i = rotateLeft & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 != null) {
+                        if (obj2.equals(obj)) {
+                            return true;
+                        }
+                        rotateLeft = i + 1;
+                    } else {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
             }
+        } else {
             return false;
         }
     }
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a == obj) {
-                b4Var.a = obj2;
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final int hashCode() {
+        return this.w;
     }
 
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c == a4Var) {
-                b4Var.c = a4Var2;
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
     }
 
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.E;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    @Override
+    public final int q() {
+        return this.E;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.E;
+    }
+
+    @Override
+    public final bic u() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.s;
     }
 }

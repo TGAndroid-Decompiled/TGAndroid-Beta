@@ -1,71 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g4a extends EditTextBoldCursor {
-    public final fm N1;
-    public int O1;
-    public final ho P1;
-    public final iwb Q1;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class g4a implements TextWatcher {
+    public final y20 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    public g4a(Context context, iwb iwbVar) {
-        super(context);
-        this.Q1 = iwbVar;
-        this.N1 = new fm(this);
-        ho hoVar = new ho(false, true, true);
-        this.P1 = hoVar;
-        hoVar.n(0.2f, 160L, t63.h);
-        hoVar.w(bm.M(15.33f));
-        hoVar.setCallback(this);
-        hoVar.b = 5;
+    public g4a(n7 n7Var, y20 y20Var) {
+        this.a = y20Var;
+        this.b = n7Var;
+    }
+
+    public final void a() {
+        this.e = true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = nwb.p7;
-        } else {
-            i = nwb.P5;
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
         }
-        int a = this.N1.a(nwb.w0(i, this.Q1), false);
-        ho hoVar = this.P1;
-        hoVar.u(a);
-        hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hoVar.draw(canvas);
+        this.c = obj;
+        this.a.l(this.b);
+        if (!isEmpty && isEmpty2 && !this.e) {
+            b(false);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            y20 y20Var = this.a;
+            if (!y20Var.c()) {
+                return;
+            }
+            if (z) {
+                y20Var.i();
+            } else {
+                y20Var.h();
+            }
+            this.d = z;
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        ho hoVar = this.P1;
-        if (hoVar != null) {
-            this.O1 = 12 - charSequence.length();
-            hoVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
-            }
-            hoVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

@@ -32,7 +32,7 @@ public final class tf5 implements View.OnClickListener {
 
     @Override
     public final void onClick(View view) {
-        wc8 wc8Var;
+        nc8 nc8Var;
         byte b = this.a;
         float f = 0.0f;
         boolean z = true;
@@ -66,79 +66,90 @@ public final class tf5 implements View.OnClickListener {
                 mi2 mi2Var = (mi2) obj;
                 CheckBoxBase checkBoxBase = mi2Var.a;
                 mi2Var.a(!checkBoxBase.q, true);
-                xi7.e1().edit().putBoolean("callmiconstart", checkBoxBase.q).apply();
+                li7.e1().edit().putBoolean("callmiconstart", checkBoxBase.q).apply();
                 return;
             case 5:
                 mh5 mh5Var = (mh5) obj;
                 mh5Var.d(mh5Var);
                 return;
             case 6:
-                ((oh5) obj).b.a1(19);
+                ((oh5) obj).b.b1(19);
                 return;
             case 7:
                 ei5 ei5Var = ((ci5) obj).J;
                 ei5Var.Y = null;
                 ei5Var.a0.b();
                 ei5Var.h.b();
-                ei5Var.m0();
-                ei5Var.w0();
+                ei5Var.n0();
+                ei5Var.x0();
                 return;
             case 8:
-                ((yi5) obj).d.i0(null);
+                ji5 ji5Var = (ji5) obj;
+                lt5 lt5Var = ji5Var.M;
+                if (ji5Var.x == null) {
+                    z = false;
+                }
+                lt5Var.n(z, new cb5(ji5Var, (byte) 9), new o1(ji5Var, (byte) 24), 0);
+                ji5Var.Q.I(0);
+                ji5Var.Q.L(43);
+                ji5Var.f.d();
                 return;
             case 9:
-                ((kj5) obj).dismiss();
+                ((xi5) obj).d.j0(null);
                 return;
             case 10:
-                hk5 hk5Var = (hk5) obj;
-                hk5Var.a0(!hk5Var.E, true);
-                aj7 aj7Var = hk5Var.r;
-                boolean z2 = hk5Var.E;
-                ValueAnimator valueAnimator = aj7Var.f;
+                ((jj5) obj).dismiss();
+                return;
+            case 11:
+                gk5 gk5Var = (gk5) obj;
+                gk5Var.b0(!gk5Var.E, true);
+                oi7 oi7Var = gk5Var.r;
+                boolean z2 = gk5Var.E;
+                ValueAnimator valueAnimator = oi7Var.f;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
-                float f2 = aj7Var.e;
+                float f2 = oi7Var.e;
                 if (z2) {
                     f = 1.0f;
                 }
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                aj7Var.f = ofFloat;
-                ofFloat.addUpdateListener(new kf0(aj7Var, (byte) 9));
-                aj7Var.f.addListener(new si4((byte) 15, aj7Var, z2));
-                aj7Var.f.setDuration(320L);
-                aj7Var.f.setInterpolator(t63.h);
-                aj7Var.f.start();
-                return;
-            case 11:
-                ((ru5) obj).dismiss();
+                oi7Var.f = ofFloat;
+                ofFloat.addUpdateListener(new kf0(oi7Var, (byte) 9));
+                oi7Var.f.addListener(new ri4((byte) 15, oi7Var, z2));
+                oi7Var.f.setDuration(320L);
+                oi7Var.f.setInterpolator(r63.h);
+                oi7Var.f.start();
                 return;
             case 12:
-                ((wx5) obj).f0();
+                ((qu5) obj).dismiss();
                 return;
             case 13:
-                ((bz5) obj).performClick();
+                ((ux5) obj).g0();
                 return;
             case 14:
-                r16 r16Var = (r16) obj;
-                r16Var.u1 = xi7.s1(r16Var.a).j1(pa7.C1(r16Var.s1));
-                r16Var.v1 = true;
-                r16Var.dismiss();
+                ((zy5) obj).performClick();
                 return;
             case 15:
-                t16 t16Var = (t16) obj;
-                t16Var.h1 = true;
-                t16Var.dismiss();
+                p16 p16Var = (p16) obj;
+                p16Var.u1 = li7.s1(p16Var.a).j1(ca7.C1(p16Var.s1));
+                p16Var.v1 = true;
+                p16Var.dismiss();
                 return;
             case 16:
-                ((z16) obj).dismiss();
+                r16 r16Var = (r16) obj;
+                r16Var.h1 = true;
+                r16Var.dismiss();
                 return;
             case 17:
-                ((yb5) obj).run();
+                ((x16) obj).dismiss();
                 return;
             case 18:
+                ((yb5) obj).run();
+                return;
+            case 19:
                 LaunchActivity launchActivity = (LaunchActivity) obj;
-                String str = LaunchActivity.C1;
+                String str = LaunchActivity.D1;
                 ArrayList arrayList = launchActivity.D0;
                 launchActivity.G0 = null;
                 launchActivity.t0(new LanguageSelectActivity());
@@ -149,94 +160,94 @@ public final class tf5 implements View.OnClickListener {
                 }
                 arrayList.clear();
                 return;
-            case 19:
-                ((ic6) obj).performClick();
-                return;
             case 20:
-                pb6 pb6Var = (pb6) obj;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pb6Var.getParentActivity());
-                String M0 = kh6.M0(2131745689, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.U = M0;
-                deVar.S = kh6.M0(2131745686, null);
-                alertDialog$Builder.j(kh6.M0(2131745687, null), new fb6(pb6Var, (byte) 1));
-                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-                pb6Var.showDialog(deVar);
+                ((hc6) obj).performClick();
                 return;
             case 21:
-                ((wc8) obj).p(!wc8Var.g0, true);
+                ob6 ob6Var = (ob6) obj;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ob6Var.getParentActivity());
+                String M0 = jh6.M0(2131745681, null);
+                ce ceVar = alertDialog$Builder.a;
+                ceVar.U = M0;
+                ceVar.S = jh6.M0(2131745678, null);
+                alertDialog$Builder.j(jh6.M0(2131745679, null), new eb6(ob6Var, (byte) 1));
+                alertDialog$Builder.g(jh6.M0(2131752564, null), null);
+                ob6Var.showDialog(ceVar);
                 return;
             case 22:
-                ((ri6) obj).J();
+                ((nc8) obj).p(!nc8Var.g0, true);
                 return;
             case 23:
-                final tl6 tl6Var = (tl6) obj;
-                nn6 nn6Var = tl6Var.E;
+                ((qi6) obj).J();
+                return;
+            case 24:
+                final sl6 sl6Var = (sl6) obj;
+                nn6 nn6Var = sl6Var.E;
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(nn6Var.getParentActivity());
-                String M02 = kh6.M0(2131745734, "RestorePasswordNoEmailTitle");
-                de deVar2 = alertDialog$Builder2.a;
-                deVar2.S = M02;
-                deVar2.U = kh6.M0(2131745738, "RestoreEmailTroubleText");
-                alertDialog$Builder2.j(kh6.M0(2131747497, null), new vd() {
+                String M02 = jh6.M0(2131745726, "RestorePasswordNoEmailTitle");
+                ce ceVar2 = alertDialog$Builder2.a;
+                ceVar2.S = M02;
+                ceVar2.U = jh6.M0(2131745730, "RestoreEmailTroubleText");
+                alertDialog$Builder2.j(jh6.M0(2131747489, null), new ud() {
                     @Override
-                    public final void m(de deVar3, int i2) {
+                    public final void p(ce ceVar3, int i2) {
                         byte b2 = r2;
-                        tl6 tl6Var2 = tl6Var;
+                        sl6 sl6Var2 = sl6Var;
                         switch (b2) {
                             case 0:
-                                tl6Var2.E.K1(6, true, new Bundle(), true);
+                                sl6Var2.E.L1(6, true, new Bundle(), true);
                                 return;
                             default:
-                                tl6Var2.E.P1(tl6Var2.r, tl6Var2.s, tl6Var2.w);
+                                sl6Var2.E.Q1(sl6Var2.r, sl6Var2.s, sl6Var2.w);
                                 return;
                         }
                     }
                 });
-                alertDialog$Builder2.g(kh6.M0(2131745780, null), new vd() {
+                alertDialog$Builder2.g(jh6.M0(2131745772, null), new ud() {
                     @Override
-                    public final void m(de deVar3, int i2) {
+                    public final void p(ce ceVar3, int i2) {
                         byte b2 = r2;
-                        tl6 tl6Var2 = tl6Var;
+                        sl6 sl6Var2 = sl6Var;
                         switch (b2) {
                             case 0:
-                                tl6Var2.E.K1(6, true, new Bundle(), true);
+                                sl6Var2.E.L1(6, true, new Bundle(), true);
                                 return;
                             default:
-                                tl6Var2.E.P1(tl6Var2.r, tl6Var2.s, tl6Var2.w);
+                                sl6Var2.E.Q1(sl6Var2.r, sl6Var2.s, sl6Var2.w);
                                 return;
                         }
                     }
                 });
-                Dialog showDialog = nn6Var.showDialog(deVar2);
+                Dialog showDialog = nn6Var.showDialog(ceVar2);
                 if (showDialog != null) {
                     showDialog.setCanceledOnTouchOutside(false);
                     showDialog.setCancelable(false);
                     return;
                 }
                 return;
-            case 24:
-                bm6 bm6Var = (bm6) obj;
-                nn6 nn6Var2 = bm6Var.H;
+            case 25:
+                am6 am6Var = (am6) obj;
+                nn6 nn6Var2 = am6Var.H;
                 if (nn6Var2.W.getTag() == null) {
                     AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(nn6Var2.getParentActivity());
-                    String M03 = kh6.M0(2131745762, "ResetMyAccountWarning");
-                    de deVar3 = alertDialog$Builder3.a;
-                    deVar3.S = M03;
-                    deVar3.U = kh6.M0(2131745760, "ResetMyAccountWarningText");
-                    alertDialog$Builder3.j(kh6.M0(2131745761, "ResetMyAccountWarningReset"), new c35(bm6Var, (byte) 29));
-                    alertDialog$Builder3.g(kh6.M0(2131752563, "Cancel"), null);
-                    nn6Var2.showDialog(deVar3);
+                    String M03 = jh6.M0(2131745754, "ResetMyAccountWarning");
+                    ce ceVar3 = alertDialog$Builder3.a;
+                    ceVar3.S = M03;
+                    ceVar3.U = jh6.M0(2131745752, "ResetMyAccountWarningText");
+                    alertDialog$Builder3.j(jh6.M0(2131745753, "ResetMyAccountWarningReset"), new c35(am6Var, (byte) 29));
+                    alertDialog$Builder3.g(jh6.M0(2131752564, "Cancel"), null);
+                    nn6Var2.showDialog(ceVar3);
                     return;
                 }
                 return;
-            case 25:
-                dm6 dm6Var = (dm6) obj;
-                dv7.e().a(new hd0(dm6Var, (byte) 2), 311);
-                Context context = dm6Var.getContext();
+            case 26:
+                cm6 cm6Var = (cm6) obj;
+                ru7.e().a(new hd0(cm6Var, (byte) 2), 311);
+                Context context = cm6Var.getContext();
                 HashSet hashSet = new HashSet();
                 HashMap hashMap = new HashMap();
                 String str2 = o21.h;
-                o5f.f(str2);
+                f5f.f(str2);
                 hashSet.add(GoogleSignInOptions.x);
                 if (hashSet.contains(GoogleSignInOptions.F)) {
                     Scope scope = GoogleSignInOptions.E;
@@ -245,496 +256,492 @@ public final class tf5 implements View.OnClickListener {
                     }
                 }
                 hashSet.add(GoogleSignInOptions.y);
-                ae4 a = lxe.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str2, null, hashMap, null));
-                a.k().addOnCompleteListener(new g64(dm6Var, a, (byte) 25));
-                return;
-            case 26:
-                jp6 jp6Var = (jp6) obj;
-                jp6Var.M.c(jp6Var, true);
+                zd4 a = dxe.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str2, null, hashMap, null));
+                a.k().addOnCompleteListener(new e64(cm6Var, a, (byte) 25));
                 return;
             case 27:
-                final xp6 xp6Var = (xp6) obj;
-                aq6 aq6Var = xp6Var.L;
-                if (xp6Var.n != null) {
-                    View view2 = aq6Var.fragmentView;
+                ip6 ip6Var = (ip6) obj;
+                ip6Var.M.c(ip6Var, true);
+                return;
+            case 28:
+                final wp6 wp6Var = (wp6) obj;
+                zp6 zp6Var = wp6Var.L;
+                if (wp6Var.n != null) {
+                    View view2 = zp6Var.fragmentView;
                     if (view2 instanceof ViewGroup) {
-                        wz5 I = wz5.I((ViewGroup) view2, null, xp6Var);
-                        if (xp6Var.n.revoked) {
-                            I.b(2131232118, kh6.M0(2131751556, null), new Runnable() {
+                        uz5 I = uz5.I((ViewGroup) view2, null, wp6Var);
+                        if (wp6Var.n.revoked) {
+                            I.b(2131232118, jh6.M0(2131751557, null), new Runnable() {
                                 @Override
                                 public final void run() {
                                     switch (r2) {
                                         case 0:
-                                            final xp6 xp6Var2 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = xp6Var2.n;
-                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(xp6Var2.L.getParentActivity());
-                                            alertDialog$Builder4.a.S = kh6.M0(2131751492, null);
-                                            alertDialog$Builder4.a.U = kh6.M0(2131751491, null);
-                                            alertDialog$Builder4.j(kh6.M0(2131751556, null), new vd() {
+                                            final wp6 wp6Var2 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = wp6Var2.n;
+                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(wp6Var2.L.getParentActivity());
+                                            alertDialog$Builder4.a.S = jh6.M0(2131751493, null);
+                                            alertDialog$Builder4.a.U = jh6.M0(2131751492, null);
+                                            alertDialog$Builder4.j(jh6.M0(2131751557, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported2 = tL_chatInviteExported;
-                                                    xp6 xp6Var3 = xp6Var2;
+                                                    wp6 wp6Var3 = wp6Var2;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var3.L.j0(tL_chatInviteExported2);
+                                                            wp6Var3.L.k0(tL_chatInviteExported2);
                                                             return;
                                                         default:
-                                                            xp6Var3.L.e0(tL_chatInviteExported2);
+                                                            wp6Var3.L.f0(tL_chatInviteExported2);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder4, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder4, null);
                                             return;
                                         case 1:
-                                            xp6 xp6Var3 = xp6Var;
+                                            wp6 wp6Var3 = wp6Var;
                                             try {
-                                                if (xp6Var3.n.link != null) {
-                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", xp6Var3.n.link));
-                                                    m41.j(xp6Var3.L).j();
+                                                if (wp6Var3.n.link != null) {
+                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", wp6Var3.n.link));
+                                                    m41.j(wp6Var3.L).j();
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e) {
-                                                mf4.g(e, true);
+                                                lf4.g(e, true);
                                                 return;
                                             }
                                         case 2:
-                                            xp6 xp6Var4 = xp6Var;
-                                            aq6 aq6Var2 = xp6Var4.L;
+                                            wp6 wp6Var4 = wp6Var;
+                                            zp6 zp6Var2 = wp6Var4.L;
                                             try {
-                                                if (xp6Var4.n.link != null) {
-                                                    Context context2 = xp6Var4.getContext();
-                                                    String str3 = xp6Var4.n.link;
-                                                    aq6Var2.showDialog(new wp6(xp6Var4, context2, str3, str3, aq6Var2.getResourceProvider()));
+                                                if (wp6Var4.n.link != null) {
+                                                    Context context2 = wp6Var4.getContext();
+                                                    String str3 = wp6Var4.n.link;
+                                                    zp6Var2.showDialog(new vp6(wp6Var4, context2, str3, str3, zp6Var2.getResourceProvider()));
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e2) {
-                                                mf4.g(e2, true);
+                                                lf4.g(e2, true);
                                                 return;
                                             }
                                         case 3:
-                                            xp6 xp6Var5 = xp6Var;
-                                            aq6 aq6Var3 = xp6Var5.L;
-                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = xp6Var5.n;
-                                            pb6 pb6Var2 = new pb6(1, aq6Var3.n);
-                                            pb6Var2.T = aq6Var3.t0;
-                                            pb6Var2.d0(tL_chatInviteExported2);
-                                            aq6Var3.presentFragment(pb6Var2);
+                                            wp6 wp6Var5 = wp6Var;
+                                            zp6 zp6Var3 = wp6Var5.L;
+                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = wp6Var5.n;
+                                            ob6 ob6Var2 = new ob6(1, zp6Var3.n);
+                                            ob6Var2.T = zp6Var3.t0;
+                                            ob6Var2.e0(tL_chatInviteExported2);
+                                            zp6Var3.presentFragment(ob6Var2);
                                             return;
                                         default:
-                                            final xp6 xp6Var6 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = xp6Var6.n;
-                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(xp6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = kh6.M0(2131745689, null);
-                                            alertDialog$Builder5.a.S = kh6.M0(2131745686, null);
-                                            alertDialog$Builder5.j(kh6.M0(2131745687, null), new vd() {
+                                            final wp6 wp6Var6 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = wp6Var6.n;
+                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(wp6Var6.L.getParentActivity());
+                                            alertDialog$Builder5.a.U = jh6.M0(2131745681, null);
+                                            alertDialog$Builder5.a.S = jh6.M0(2131745678, null);
+                                            alertDialog$Builder5.j(jh6.M0(2131745679, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported3;
-                                                    xp6 xp6Var32 = xp6Var6;
+                                                    wp6 wp6Var32 = wp6Var6;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder5, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder5, null);
                                             return;
                                     }
                                 }
                             }, true);
                         } else {
-                            I.b(2131232113, kh6.M0(2131751720, null), new Runnable() {
+                            I.b(2131232113, jh6.M0(2131751721, null), new Runnable() {
                                 @Override
                                 public final void run() {
                                     switch (r2) {
                                         case 0:
-                                            final xp6 xp6Var2 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = xp6Var2.n;
-                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(xp6Var2.L.getParentActivity());
-                                            alertDialog$Builder4.a.S = kh6.M0(2131751492, null);
-                                            alertDialog$Builder4.a.U = kh6.M0(2131751491, null);
-                                            alertDialog$Builder4.j(kh6.M0(2131751556, null), new vd() {
+                                            final wp6 wp6Var2 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = wp6Var2.n;
+                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(wp6Var2.L.getParentActivity());
+                                            alertDialog$Builder4.a.S = jh6.M0(2131751493, null);
+                                            alertDialog$Builder4.a.U = jh6.M0(2131751492, null);
+                                            alertDialog$Builder4.j(jh6.M0(2131751557, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported;
-                                                    xp6 xp6Var32 = xp6Var2;
+                                                    wp6 wp6Var32 = wp6Var2;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder4, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder4, null);
                                             return;
                                         case 1:
-                                            xp6 xp6Var3 = xp6Var;
+                                            wp6 wp6Var3 = wp6Var;
                                             try {
-                                                if (xp6Var3.n.link != null) {
-                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", xp6Var3.n.link));
-                                                    m41.j(xp6Var3.L).j();
+                                                if (wp6Var3.n.link != null) {
+                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", wp6Var3.n.link));
+                                                    m41.j(wp6Var3.L).j();
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e) {
-                                                mf4.g(e, true);
+                                                lf4.g(e, true);
                                                 return;
                                             }
                                         case 2:
-                                            xp6 xp6Var4 = xp6Var;
-                                            aq6 aq6Var2 = xp6Var4.L;
+                                            wp6 wp6Var4 = wp6Var;
+                                            zp6 zp6Var2 = wp6Var4.L;
                                             try {
-                                                if (xp6Var4.n.link != null) {
-                                                    Context context2 = xp6Var4.getContext();
-                                                    String str3 = xp6Var4.n.link;
-                                                    aq6Var2.showDialog(new wp6(xp6Var4, context2, str3, str3, aq6Var2.getResourceProvider()));
+                                                if (wp6Var4.n.link != null) {
+                                                    Context context2 = wp6Var4.getContext();
+                                                    String str3 = wp6Var4.n.link;
+                                                    zp6Var2.showDialog(new vp6(wp6Var4, context2, str3, str3, zp6Var2.getResourceProvider()));
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e2) {
-                                                mf4.g(e2, true);
+                                                lf4.g(e2, true);
                                                 return;
                                             }
                                         case 3:
-                                            xp6 xp6Var5 = xp6Var;
-                                            aq6 aq6Var3 = xp6Var5.L;
-                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = xp6Var5.n;
-                                            pb6 pb6Var2 = new pb6(1, aq6Var3.n);
-                                            pb6Var2.T = aq6Var3.t0;
-                                            pb6Var2.d0(tL_chatInviteExported2);
-                                            aq6Var3.presentFragment(pb6Var2);
+                                            wp6 wp6Var5 = wp6Var;
+                                            zp6 zp6Var3 = wp6Var5.L;
+                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = wp6Var5.n;
+                                            ob6 ob6Var2 = new ob6(1, zp6Var3.n);
+                                            ob6Var2.T = zp6Var3.t0;
+                                            ob6Var2.e0(tL_chatInviteExported2);
+                                            zp6Var3.presentFragment(ob6Var2);
                                             return;
                                         default:
-                                            final xp6 xp6Var6 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = xp6Var6.n;
-                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(xp6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = kh6.M0(2131745689, null);
-                                            alertDialog$Builder5.a.S = kh6.M0(2131745686, null);
-                                            alertDialog$Builder5.j(kh6.M0(2131745687, null), new vd() {
+                                            final wp6 wp6Var6 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = wp6Var6.n;
+                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(wp6Var6.L.getParentActivity());
+                                            alertDialog$Builder5.a.U = jh6.M0(2131745681, null);
+                                            alertDialog$Builder5.a.S = jh6.M0(2131745678, null);
+                                            alertDialog$Builder5.j(jh6.M0(2131745679, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported3;
-                                                    xp6 xp6Var32 = xp6Var6;
+                                                    wp6 wp6Var32 = wp6Var6;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder5, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder5, null);
                                             return;
                                     }
                                 }
                             }, false);
-                            I.b(2131232373, kh6.M0(2131745122, null), new Runnable() {
+                            I.b(2131232373, jh6.M0(2131745108, null), new Runnable() {
                                 @Override
                                 public final void run() {
                                     switch (r2) {
                                         case 0:
-                                            final xp6 xp6Var2 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = xp6Var2.n;
-                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(xp6Var2.L.getParentActivity());
-                                            alertDialog$Builder4.a.S = kh6.M0(2131751492, null);
-                                            alertDialog$Builder4.a.U = kh6.M0(2131751491, null);
-                                            alertDialog$Builder4.j(kh6.M0(2131751556, null), new vd() {
+                                            final wp6 wp6Var2 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = wp6Var2.n;
+                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(wp6Var2.L.getParentActivity());
+                                            alertDialog$Builder4.a.S = jh6.M0(2131751493, null);
+                                            alertDialog$Builder4.a.U = jh6.M0(2131751492, null);
+                                            alertDialog$Builder4.j(jh6.M0(2131751557, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported;
-                                                    xp6 xp6Var32 = xp6Var2;
+                                                    wp6 wp6Var32 = wp6Var2;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder4, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder4, null);
                                             return;
                                         case 1:
-                                            xp6 xp6Var3 = xp6Var;
+                                            wp6 wp6Var3 = wp6Var;
                                             try {
-                                                if (xp6Var3.n.link != null) {
-                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", xp6Var3.n.link));
-                                                    m41.j(xp6Var3.L).j();
+                                                if (wp6Var3.n.link != null) {
+                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", wp6Var3.n.link));
+                                                    m41.j(wp6Var3.L).j();
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e) {
-                                                mf4.g(e, true);
+                                                lf4.g(e, true);
                                                 return;
                                             }
                                         case 2:
-                                            xp6 xp6Var4 = xp6Var;
-                                            aq6 aq6Var2 = xp6Var4.L;
+                                            wp6 wp6Var4 = wp6Var;
+                                            zp6 zp6Var2 = wp6Var4.L;
                                             try {
-                                                if (xp6Var4.n.link != null) {
-                                                    Context context2 = xp6Var4.getContext();
-                                                    String str3 = xp6Var4.n.link;
-                                                    aq6Var2.showDialog(new wp6(xp6Var4, context2, str3, str3, aq6Var2.getResourceProvider()));
+                                                if (wp6Var4.n.link != null) {
+                                                    Context context2 = wp6Var4.getContext();
+                                                    String str3 = wp6Var4.n.link;
+                                                    zp6Var2.showDialog(new vp6(wp6Var4, context2, str3, str3, zp6Var2.getResourceProvider()));
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e2) {
-                                                mf4.g(e2, true);
+                                                lf4.g(e2, true);
                                                 return;
                                             }
                                         case 3:
-                                            xp6 xp6Var5 = xp6Var;
-                                            aq6 aq6Var3 = xp6Var5.L;
-                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = xp6Var5.n;
-                                            pb6 pb6Var2 = new pb6(1, aq6Var3.n);
-                                            pb6Var2.T = aq6Var3.t0;
-                                            pb6Var2.d0(tL_chatInviteExported2);
-                                            aq6Var3.presentFragment(pb6Var2);
+                                            wp6 wp6Var5 = wp6Var;
+                                            zp6 zp6Var3 = wp6Var5.L;
+                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = wp6Var5.n;
+                                            ob6 ob6Var2 = new ob6(1, zp6Var3.n);
+                                            ob6Var2.T = zp6Var3.t0;
+                                            ob6Var2.e0(tL_chatInviteExported2);
+                                            zp6Var3.presentFragment(ob6Var2);
                                             return;
                                         default:
-                                            final xp6 xp6Var6 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = xp6Var6.n;
-                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(xp6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = kh6.M0(2131745689, null);
-                                            alertDialog$Builder5.a.S = kh6.M0(2131745686, null);
-                                            alertDialog$Builder5.j(kh6.M0(2131745687, null), new vd() {
+                                            final wp6 wp6Var6 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = wp6Var6.n;
+                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(wp6Var6.L.getParentActivity());
+                                            alertDialog$Builder5.a.U = jh6.M0(2131745681, null);
+                                            alertDialog$Builder5.a.S = jh6.M0(2131745678, null);
+                                            alertDialog$Builder5.j(jh6.M0(2131745679, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported3;
-                                                    xp6 xp6Var32 = xp6Var6;
+                                                    wp6 wp6Var32 = wp6Var6;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder5, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder5, null);
                                             return;
                                     }
                                 }
                             }, false);
-                            I.l(2131232126, kh6.M0(2131751235, null), new Runnable() {
+                            I.l(2131232126, jh6.M0(2131751236, null), new Runnable() {
                                 @Override
                                 public final void run() {
                                     switch (r2) {
                                         case 0:
-                                            final xp6 xp6Var2 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = xp6Var2.n;
-                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(xp6Var2.L.getParentActivity());
-                                            alertDialog$Builder4.a.S = kh6.M0(2131751492, null);
-                                            alertDialog$Builder4.a.U = kh6.M0(2131751491, null);
-                                            alertDialog$Builder4.j(kh6.M0(2131751556, null), new vd() {
+                                            final wp6 wp6Var2 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = wp6Var2.n;
+                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(wp6Var2.L.getParentActivity());
+                                            alertDialog$Builder4.a.S = jh6.M0(2131751493, null);
+                                            alertDialog$Builder4.a.U = jh6.M0(2131751492, null);
+                                            alertDialog$Builder4.j(jh6.M0(2131751557, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported;
-                                                    xp6 xp6Var32 = xp6Var2;
+                                                    wp6 wp6Var32 = wp6Var2;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder4, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder4, null);
                                             return;
                                         case 1:
-                                            xp6 xp6Var3 = xp6Var;
+                                            wp6 wp6Var3 = wp6Var;
                                             try {
-                                                if (xp6Var3.n.link != null) {
-                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", xp6Var3.n.link));
-                                                    m41.j(xp6Var3.L).j();
+                                                if (wp6Var3.n.link != null) {
+                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", wp6Var3.n.link));
+                                                    m41.j(wp6Var3.L).j();
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e) {
-                                                mf4.g(e, true);
+                                                lf4.g(e, true);
                                                 return;
                                             }
                                         case 2:
-                                            xp6 xp6Var4 = xp6Var;
-                                            aq6 aq6Var2 = xp6Var4.L;
+                                            wp6 wp6Var4 = wp6Var;
+                                            zp6 zp6Var2 = wp6Var4.L;
                                             try {
-                                                if (xp6Var4.n.link != null) {
-                                                    Context context2 = xp6Var4.getContext();
-                                                    String str3 = xp6Var4.n.link;
-                                                    aq6Var2.showDialog(new wp6(xp6Var4, context2, str3, str3, aq6Var2.getResourceProvider()));
+                                                if (wp6Var4.n.link != null) {
+                                                    Context context2 = wp6Var4.getContext();
+                                                    String str3 = wp6Var4.n.link;
+                                                    zp6Var2.showDialog(new vp6(wp6Var4, context2, str3, str3, zp6Var2.getResourceProvider()));
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e2) {
-                                                mf4.g(e2, true);
+                                                lf4.g(e2, true);
                                                 return;
                                             }
                                         case 3:
-                                            xp6 xp6Var5 = xp6Var;
-                                            aq6 aq6Var3 = xp6Var5.L;
-                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = xp6Var5.n;
-                                            pb6 pb6Var2 = new pb6(1, aq6Var3.n);
-                                            pb6Var2.T = aq6Var3.t0;
-                                            pb6Var2.d0(tL_chatInviteExported2);
-                                            aq6Var3.presentFragment(pb6Var2);
+                                            wp6 wp6Var5 = wp6Var;
+                                            zp6 zp6Var3 = wp6Var5.L;
+                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = wp6Var5.n;
+                                            ob6 ob6Var2 = new ob6(1, zp6Var3.n);
+                                            ob6Var2.T = zp6Var3.t0;
+                                            ob6Var2.e0(tL_chatInviteExported2);
+                                            zp6Var3.presentFragment(ob6Var2);
                                             return;
                                         default:
-                                            final xp6 xp6Var6 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = xp6Var6.n;
-                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(xp6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = kh6.M0(2131745689, null);
-                                            alertDialog$Builder5.a.S = kh6.M0(2131745686, null);
-                                            alertDialog$Builder5.j(kh6.M0(2131745687, null), new vd() {
+                                            final wp6 wp6Var6 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = wp6Var6.n;
+                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(wp6Var6.L.getParentActivity());
+                                            alertDialog$Builder5.a.U = jh6.M0(2131745681, null);
+                                            alertDialog$Builder5.a.S = jh6.M0(2131745678, null);
+                                            alertDialog$Builder5.j(jh6.M0(2131745679, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported3;
-                                                    xp6 xp6Var32 = xp6Var6;
+                                                    wp6 wp6Var32 = wp6Var6;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder5, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder5, null);
                                             return;
                                     }
                                 }
-                            }, (xp6Var.n.permanent || !aq6Var.q0) ? false : false);
+                            }, (wp6Var.n.permanent || !zp6Var.q0) ? false : false);
                             I.m(2131232118, new Runnable() {
                                 @Override
                                 public final void run() {
                                     switch (r2) {
                                         case 0:
-                                            final xp6 xp6Var2 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = xp6Var2.n;
-                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(xp6Var2.L.getParentActivity());
-                                            alertDialog$Builder4.a.S = kh6.M0(2131751492, null);
-                                            alertDialog$Builder4.a.U = kh6.M0(2131751491, null);
-                                            alertDialog$Builder4.j(kh6.M0(2131751556, null), new vd() {
+                                            final wp6 wp6Var2 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported = wp6Var2.n;
+                                            AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(wp6Var2.L.getParentActivity());
+                                            alertDialog$Builder4.a.S = jh6.M0(2131751493, null);
+                                            alertDialog$Builder4.a.U = jh6.M0(2131751492, null);
+                                            alertDialog$Builder4.j(jh6.M0(2131751557, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported;
-                                                    xp6 xp6Var32 = xp6Var2;
+                                                    wp6 wp6Var32 = wp6Var2;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder4, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder4, null);
                                             return;
                                         case 1:
-                                            xp6 xp6Var3 = xp6Var;
+                                            wp6 wp6Var3 = wp6Var;
                                             try {
-                                                if (xp6Var3.n.link != null) {
-                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", xp6Var3.n.link));
-                                                    m41.j(xp6Var3.L).j();
+                                                if (wp6Var3.n.link != null) {
+                                                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", wp6Var3.n.link));
+                                                    m41.j(wp6Var3.L).j();
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e) {
-                                                mf4.g(e, true);
+                                                lf4.g(e, true);
                                                 return;
                                             }
                                         case 2:
-                                            xp6 xp6Var4 = xp6Var;
-                                            aq6 aq6Var2 = xp6Var4.L;
+                                            wp6 wp6Var4 = wp6Var;
+                                            zp6 zp6Var2 = wp6Var4.L;
                                             try {
-                                                if (xp6Var4.n.link != null) {
-                                                    Context context2 = xp6Var4.getContext();
-                                                    String str3 = xp6Var4.n.link;
-                                                    aq6Var2.showDialog(new wp6(xp6Var4, context2, str3, str3, aq6Var2.getResourceProvider()));
+                                                if (wp6Var4.n.link != null) {
+                                                    Context context2 = wp6Var4.getContext();
+                                                    String str3 = wp6Var4.n.link;
+                                                    zp6Var2.showDialog(new vp6(wp6Var4, context2, str3, str3, zp6Var2.getResourceProvider()));
                                                     return;
                                                 }
                                                 return;
                                             } catch (Exception e2) {
-                                                mf4.g(e2, true);
+                                                lf4.g(e2, true);
                                                 return;
                                             }
                                         case 3:
-                                            xp6 xp6Var5 = xp6Var;
-                                            aq6 aq6Var3 = xp6Var5.L;
-                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = xp6Var5.n;
-                                            pb6 pb6Var2 = new pb6(1, aq6Var3.n);
-                                            pb6Var2.T = aq6Var3.t0;
-                                            pb6Var2.d0(tL_chatInviteExported2);
-                                            aq6Var3.presentFragment(pb6Var2);
+                                            wp6 wp6Var5 = wp6Var;
+                                            zp6 zp6Var3 = wp6Var5.L;
+                                            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = wp6Var5.n;
+                                            ob6 ob6Var2 = new ob6(1, zp6Var3.n);
+                                            ob6Var2.T = zp6Var3.t0;
+                                            ob6Var2.e0(tL_chatInviteExported2);
+                                            zp6Var3.presentFragment(ob6Var2);
                                             return;
                                         default:
-                                            final xp6 xp6Var6 = xp6Var;
-                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = xp6Var6.n;
-                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(xp6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = kh6.M0(2131745689, null);
-                                            alertDialog$Builder5.a.S = kh6.M0(2131745686, null);
-                                            alertDialog$Builder5.j(kh6.M0(2131745687, null), new vd() {
+                                            final wp6 wp6Var6 = wp6Var;
+                                            final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = wp6Var6.n;
+                                            AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(wp6Var6.L.getParentActivity());
+                                            alertDialog$Builder5.a.U = jh6.M0(2131745681, null);
+                                            alertDialog$Builder5.a.S = jh6.M0(2131745678, null);
+                                            alertDialog$Builder5.j(jh6.M0(2131745679, null), new ud() {
                                                 @Override
-                                                public final void m(de deVar4, int i2) {
+                                                public final void p(ce ceVar4, int i2) {
                                                     byte b2 = r3;
                                                     TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported3;
-                                                    xp6 xp6Var32 = xp6Var6;
+                                                    wp6 wp6Var32 = wp6Var6;
                                                     switch (b2) {
                                                         case 0:
-                                                            xp6Var32.L.j0(tL_chatInviteExported22);
+                                                            wp6Var32.L.k0(tL_chatInviteExported22);
                                                             return;
                                                         default:
-                                                            xp6Var32.L.e0(tL_chatInviteExported22);
+                                                            wp6Var32.L.f0(tL_chatInviteExported22);
                                                             return;
                                                     }
                                                 }
                                             });
-                                            js8.y(null, 2131752563, alertDialog$Builder5, null);
+                                            zr8.y(null, 2131752564, alertDialog$Builder5, null);
                                             return;
                                     }
                                 }
-                            }, kh6.M0(2131745686, null), aq6Var.q0, true);
+                            }, jh6.M0(2131745678, null), zp6Var.q0, true);
                         }
-                        I.Z(aq6Var.b.a1(xp6Var, false));
+                        I.Z(zp6Var.b.a1(wp6Var, false));
                         I.c0();
                         return;
                     }
                     return;
                 }
                 return;
-            case 28:
-                ((h07) obj).dismiss();
-                return;
             default:
-                tb7 tb7Var = (tb7) obj;
-                tb7.b(tb7Var.getContext(), tb7Var.a, tb7Var.n, false, tb7Var.y, new o97(tb7Var, (byte) 3), tb7Var.c);
+                ((vz6) obj).dismiss();
                 return;
         }
     }

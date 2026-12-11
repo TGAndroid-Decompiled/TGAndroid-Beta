@@ -1,7 +1,10 @@
 package defpackage;
-public final class sl0 extends ql0 {
-    @Override
-    public final void a(ozd ozdVar) {
-        ozdVar.a(this);
+public final class sl0 {
+    public final byte[] a;
+    public final byte[] b;
+
+    public sl0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

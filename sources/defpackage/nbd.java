@@ -1,36 +1,76 @@
 package defpackage;
 
 import android.view.View;
-import android.view.WindowInsets;
-public class nbd extends mbd {
-    public static final sbd r;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class nbd extends kcf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = sbd.h(null, windowInsets);
-    }
-
-    public nbd(sbd sbdVar, WindowInsets windowInsets) {
-        super(sbdVar, windowInsets);
+    public nbd(Window window, q79 q79Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public yv5 f(int i) {
-        return yv5.c(this.c.getInsets(qbd.a(i)));
+    public final void a() {
+        this.a.hide(519);
     }
 
     @Override
-    public yv5 g(int i) {
-        return yv5.c(this.c.getInsetsIgnoringVisibility(qbd.a(i)));
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public boolean p(int i) {
-        return this.c.isVisible(qbd.a(i));
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void d(View view) {
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override
+    public final void e(boolean z) {
+        if (z) {
+            h(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
+        }
+        i(8192);
+        this.a.setSystemBarsAppearance(0, 8);
+    }
+
+    @Override
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(4096);
+    }
+
+    @Override
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

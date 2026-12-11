@@ -24,7 +24,7 @@ public final class ni2 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         boolean z;
         a aVar;
-        cv1 cv1Var;
+        zu1 zu1Var;
         byte b = this.a;
         float f = 0.0f;
         int i = 0;
@@ -54,7 +54,7 @@ public final class ni2 extends AnimatorListenerAdapter {
                     }
                     TextureView textureView = jn2Var.e;
                     if (textureView != null) {
-                        bm.E2(textureView);
+                        am.E2(textureView);
                         jn2Var.e = null;
                     }
                     jn2Var.f = false;
@@ -68,19 +68,19 @@ public final class ni2 extends AnimatorListenerAdapter {
                 cp2Var.invalidate();
                 return;
             case 3:
-                k03 k03Var = (k03) obj;
-                k03Var.l = 1.0f;
-                k03Var.o = null;
-                k03Var.p = null;
-                k03Var.q = null;
-                View view = k03Var.G;
+                h03 h03Var = (h03) obj;
+                h03Var.l = 1.0f;
+                h03Var.o = null;
+                h03Var.p = null;
+                h03Var.q = null;
+                View view = h03Var.G;
                 if (view != null) {
-                    if (k03Var.h == 0 && k03Var.F) {
+                    if (h03Var.h == 0 && h03Var.F) {
                         view.setVisibility(8);
                     }
-                    k03Var.G.invalidate();
+                    h03Var.G.invalidate();
                 }
-                k03Var.c = -1;
+                h03Var.c = -1;
                 return;
             case 4:
                 ((CropAreaView) obj).d0 = null;
@@ -93,201 +93,201 @@ public final class ni2 extends AnimatorListenerAdapter {
                 }
                 return;
             case 6:
-                AnimatorSet[] animatorSetArr2 = ((w83) obj).n;
+                AnimatorSet[] animatorSetArr2 = ((u83) obj).n;
                 if (animator.equals(animatorSetArr2[0])) {
                     animatorSetArr2[0] = null;
                     return;
                 }
                 return;
             case 7:
-                ji3 ji3Var = (ji3) obj;
-                li3 li3Var = ji3Var.n;
-                li3Var.h = null;
-                boolean z2 = li3Var.s;
-                ki3[] ki3VarArr = li3Var.f;
+                ii3 ii3Var = (ii3) obj;
+                ki3 ki3Var = ii3Var.n;
+                ki3Var.h = null;
+                boolean z2 = ki3Var.s;
+                ji3[] ji3VarArr = ki3Var.f;
                 if (z2) {
-                    ki3VarArr[1].setVisibility(8);
+                    ji3VarArr[1].setVisibility(8);
                 } else {
-                    ki3 ki3Var = ki3VarArr[0];
-                    ki3VarArr[0] = ki3VarArr[1];
-                    ki3VarArr[1] = ki3Var;
-                    ki3Var.setVisibility(8);
-                    if (li3Var.f[0].f == li3Var.e.getFirstTabId()) {
+                    ji3 ji3Var = ji3VarArr[0];
+                    ji3VarArr[0] = ji3VarArr[1];
+                    ji3VarArr[1] = ji3Var;
+                    ji3Var.setVisibility(8);
+                    if (ki3Var.f[0].f == ki3Var.e.getFirstTabId()) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    li3Var.x = z;
-                    li3Var.e.i(1.0f, li3Var.f[0].f);
+                    ki3Var.x = z;
+                    ki3Var.e.j(1.0f, ki3Var.f[0].f);
                 }
-                li3Var.n = false;
-                ji3Var.c = false;
-                ji3Var.b = false;
-                li3.c0(li3Var).setEnabled(true);
-                li3Var.e.setEnabled(true);
+                ki3Var.n = false;
+                ii3Var.c = false;
+                ii3Var.b = false;
+                ki3.d0(ki3Var).setEnabled(true);
+                ki3Var.e.setEnabled(true);
                 return;
             case 8:
                 super.onAnimationEnd(animator);
-                ((yi3) obj).P.p = false;
+                ((xi3) obj).P.p = false;
                 return;
             case 9:
-                ck3 ck3Var = (ck3) obj;
-                ck3Var.M.a5(ck3Var.L, 0.0f);
+                bk3 bk3Var = (bk3) obj;
+                bk3Var.M.b5(bk3Var.L, 0.0f);
                 return;
             case 10:
-                bm3 bm3Var = (bm3) obj;
-                boolean z3 = bm3Var.H0;
+                am3 am3Var = (am3) obj;
+                boolean z3 = am3Var.H0;
                 if (z3) {
                     f = 1.0f;
                 }
-                bm3Var.I0 = f;
+                am3Var.I0 = f;
                 if (!z3) {
-                    bm3Var.F0.setVisibility(8);
+                    am3Var.F0.setVisibility(8);
                 }
-                View view2 = bm3Var.fragmentView;
+                View view2 = am3Var.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
                     return;
                 }
                 return;
             case 11:
-                bm3 bm3Var2 = ((ul3) obj).e0;
-                bm3Var2.i3 = null;
-                if (!bm3Var2.m3) {
-                    am3[] am3VarArr = bm3Var2.f0;
-                    am3 am3Var = am3VarArr[0];
-                    am3 am3Var2 = am3VarArr[1];
-                    am3VarArr[0] = am3Var2;
-                    am3VarArr[1] = am3Var;
-                    bm3Var2.A0.j(1.0f, am3Var2.h);
-                    bm3Var2.p5(false);
-                    bm3Var2.F5(-1, true);
-                    bm3Var2.f0[0].d.getClass();
-                    bm3Var2.f0[1].d.getClass();
+                am3 am3Var2 = ((tl3) obj).e0;
+                am3Var2.i3 = null;
+                if (!am3Var2.m3) {
+                    zl3[] zl3VarArr = am3Var2.f0;
+                    zl3 zl3Var = zl3VarArr[0];
+                    zl3 zl3Var2 = zl3VarArr[1];
+                    zl3VarArr[0] = zl3Var2;
+                    zl3VarArr[1] = zl3Var;
+                    am3Var2.A0.j(1.0f, zl3Var2.h);
+                    am3Var2.q5(false);
+                    am3Var2.G5(-1, true);
+                    am3Var2.f0[0].d.getClass();
+                    am3Var2.f0[1].d.getClass();
                 }
-                bm3Var2.f0[1].setVisibility(8);
-                bm3Var2.j5(true);
-                bm3Var2.j3 = false;
-                bm3Var2.p3 = false;
-                aVar = ((e) bm3Var2).actionBar;
+                am3Var2.f0[1].setVisibility(8);
+                am3Var2.k5(true);
+                am3Var2.j3 = false;
+                am3Var2.p3 = false;
+                aVar = ((e) am3Var2).actionBar;
                 aVar.setEnabled(true);
-                bm3Var2.A0.setEnabled(true);
-                bm3Var2.L2(bm3Var2.f0[0]);
+                am3Var2.A0.setEnabled(true);
+                am3Var2.M2(am3Var2.f0[0]);
                 return;
             case 12:
                 super.onAnimationEnd(animator);
-                ((xl3) obj).setScrollEnabled(true);
+                ((wl3) obj).setScrollEnabled(true);
                 return;
             case 13:
-                int i2 = fo3.L;
-                ((fo3) ((eo3) obj).b).c();
+                int i2 = eo3.L;
+                ((eo3) ((do3) obj).b).c();
                 return;
             case 14:
-                fo3 fo3Var = (fo3) obj;
-                fo3Var.d = null;
-                fo3Var.e();
+                eo3 eo3Var = (eo3) obj;
+                eo3Var.d = null;
+                eo3Var.e();
                 return;
             case 15:
-                lp3 lp3Var = (lp3) obj;
-                if (lp3Var.G0 <= 0.0f && (cv1Var = lp3Var.F0) != null && lp3Var.H0 == animator) {
-                    cv1Var.t0(lp3Var.I0);
-                    lp3Var.F0 = null;
+                kp3 kp3Var = (kp3) obj;
+                if (kp3Var.G0 <= 0.0f && (zu1Var = kp3Var.F0) != null && kp3Var.H0 == animator) {
+                    zu1Var.t0(kp3Var.I0);
+                    kp3Var.F0 = null;
                     return;
                 }
                 return;
             case 16:
-                xw3 xw3Var = (xw3) obj;
-                xw3Var.O = false;
-                xw3Var.d.setTranslationY(0.0f);
-                xw3Var.d.setAlpha(0.0f);
-                xw3Var.c();
-                xw3Var.V = 0.0f;
-                xw3Var.k();
+                vw3 vw3Var = (vw3) obj;
+                vw3Var.O = false;
+                vw3Var.d.setTranslationY(0.0f);
+                vw3Var.d.setAlpha(0.0f);
+                vw3Var.c();
+                vw3Var.V = 0.0f;
+                vw3Var.k();
                 return;
             case 17:
-                ((sx3) obj).a.E1 = false;
+                ((qx3) obj).a.E1 = false;
                 return;
             case 18:
                 super.onAnimationEnd(animator);
-                ((r04) obj).d = null;
+                ((p04) obj).d = null;
                 return;
             case 19:
-                ((a54) obj).a0 = null;
+                ((y44) obj).a0 = null;
                 return;
             case 20:
                 super.onAnimationEnd(animator);
-                ((j44) obj).n = null;
+                ((h44) obj).n = null;
                 return;
             case 21:
-                s54 s54Var = (s54) obj;
-                if (s54Var.w == animator) {
-                    s54Var.w = null;
+                q54 q54Var = (q54) obj;
+                if (q54Var.w == animator) {
+                    q54Var.w = null;
                     return;
                 }
                 return;
             case 22:
-                qc4 qc4Var = (qc4) obj;
-                if (qc4Var.m0 == animator) {
-                    qc4Var.m0 = null;
-                    qc4Var.l0 = 1.0f;
-                    qc4Var.w0 = false;
-                    qc4Var.z0 = false;
-                    qc4Var.w();
-                    qc4Var.requestLayout();
-                    qc4Var.invalidate();
+                oc4 oc4Var = (oc4) obj;
+                if (oc4Var.m0 == animator) {
+                    oc4Var.m0 = null;
+                    oc4Var.l0 = 1.0f;
+                    oc4Var.w0 = false;
+                    oc4Var.z0 = false;
+                    oc4Var.w();
+                    oc4Var.requestLayout();
+                    oc4Var.invalidate();
                     return;
                 }
                 return;
             case 23:
-                ((i04) obj).run();
+                ((g04) obj).run();
                 return;
             case 24:
-                fd4 fd4Var = (fd4) ((yc4) obj).d;
-                fd4Var.H = -1;
-                fd4Var.I = 1.0f;
-                while (i < fd4Var.getChildCount()) {
-                    fd4Var.getChildAt(i).setAlpha(1.0f);
-                    fd4Var.getChildAt(i).setTranslationY(0.0f);
+                ed4 ed4Var = (ed4) ((xc4) obj).d;
+                ed4Var.H = -1;
+                ed4Var.I = 1.0f;
+                while (i < ed4Var.getChildCount()) {
+                    ed4Var.getChildAt(i).setAlpha(1.0f);
+                    ed4Var.getChildAt(i).setTranslationY(0.0f);
                     i++;
                 }
-                fd4Var.requestLayout();
+                ed4Var.requestLayout();
                 return;
             case 25:
-                fd4 fd4Var2 = (fd4) obj;
-                fd4Var2.H = -1;
-                fd4Var2.I = 1.0f;
-                ArrayList arrayList = fd4Var2.d;
+                ed4 ed4Var2 = (ed4) obj;
+                ed4Var2.H = -1;
+                ed4Var2.I = 1.0f;
+                ArrayList arrayList = ed4Var2.d;
                 int size = arrayList.size();
                 while (i < size) {
                     Object obj2 = arrayList.get(i);
                     i++;
-                    ((ad4) obj2).setAlpha(1.0f);
+                    ((zc4) obj2).setAlpha(1.0f);
                 }
-                fd4Var2.requestLayout();
+                ed4Var2.requestLayout();
                 return;
             case 26:
-                lh4 lh4Var = (lh4) obj;
-                FrameLayout frameLayout = lh4Var.b;
-                k91 k91Var = (k91) lh4Var.c;
+                kh4 kh4Var = (kh4) obj;
+                FrameLayout frameLayout = kh4Var.b;
+                k91 k91Var = (k91) kh4Var.c;
                 if (k91Var.getParent() != null) {
                     frameLayout.removeView(k91Var);
                 }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((jb) lh4Var.d);
+                frameLayout.getViewTreeObserver().removeOnPreDrawListener((ib) kh4Var.d);
                 return;
             case 27:
                 ((pj4) obj).a();
                 return;
             case 28:
-                vq4 vq4Var = (vq4) obj;
-                vq4Var.w = 1.0f;
-                vq4Var.invalidate();
+                tq4 tq4Var = (tq4) obj;
+                tq4Var.w = 1.0f;
+                tq4Var.invalidate();
                 return;
             default:
                 super.onAnimationEnd(animator);
-                tw4 tw4Var = ((ow4) obj).b;
-                tw4Var.b.d = 0.0f;
-                tw4Var.e0 = null;
-                tw4Var.j(tw4Var.M);
+                rw4 rw4Var = ((mw4) obj).b;
+                rw4Var.b.d = 0.0f;
+                rw4Var.e0 = null;
+                rw4Var.j(rw4Var.M);
                 return;
         }
     }

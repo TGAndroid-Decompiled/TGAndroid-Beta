@@ -55,12 +55,12 @@ public final class bf5 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             default:
-                m8b m8bVar = (m8b) view;
+                h8b h8bVar = (h8b) view;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m8bVar.r = vo2.f(floatValue2, i4, i3);
-                m8bVar.s = vo2.f(floatValue2, i2, i);
-                m8bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{m8bVar.r, m8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                m8bVar.invalidate();
+                h8bVar.r = vo2.f(floatValue2, i4, i3);
+                h8bVar.s = vo2.f(floatValue2, i2, i);
+                h8bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{h8bVar.r, h8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                h8bVar.invalidate();
                 return;
         }
     }

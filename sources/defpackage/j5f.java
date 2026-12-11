@@ -1,11 +1,17 @@
 package defpackage;
+public final class j5f implements fy7 {
+    public static final j5f a = new Object();
 
-import android.os.Build;
-public abstract class j5f {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

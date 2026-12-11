@@ -42,8 +42,8 @@ public final class c implements Runnable {
                             long d = dVar.t.d();
                             dVar.x = elapsedRealtime;
                             if (d >= 0) {
-                                u30 u30Var = dVar.g;
-                                ((p40) u30Var.c).a((n40) u30Var.b, d);
+                                t30 t30Var = dVar.g;
+                                ((p40) t30Var.c).a((n40) t30Var.b, d);
                             }
                         }
                     }
@@ -63,7 +63,7 @@ public final class c implements Runnable {
                     p40Var.h.a("waveform extraction failed", th);
                     bArr = null;
                 }
-                p40Var.i.post(new wx6(p40Var, n40Var, bArr, (byte) 11));
+                p40Var.i.post(new kx6(p40Var, n40Var, bArr, (byte) 11));
                 return;
         }
     }

@@ -1,3 +1,18 @@
 package defpackage;
-public final class qud extends kv9 {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class qud {
+    public static final int a = 0;
+
+    static {
+        qud.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

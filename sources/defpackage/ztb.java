@@ -1,17 +1,33 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ztb extends c4 {
-    public static final Parcelable.Creator<ztb> CREATOR = new mve((byte) 16);
-    public String a;
-    public String b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class ztb extends ww3 {
+    public final bub i2;
+
+    public ztb(bub bubVar, Context context) {
+        super(context);
+        this.i2 = bubVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.s(parcel, r);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        o64 o64Var = this.i2.J;
+        if (o64Var != null && o64Var.getVisibility() == 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i2.m();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i2.m();
     }
 }

@@ -1,44 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class q97 extends View {
-    public final ArrayList a;
-    public final int b;
-    public final ViewGroup c;
-    public final o97 d;
-
-    public q97(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.a = new ArrayList();
-        this.d = new o97(this, (byte) 0);
-        this.c = viewGroup;
-        this.b = i;
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        o97 o97Var = this.d;
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            dv7.f(i).e.remove(o97Var);
-            dv7.f(i).d(o97Var);
-        } else if (!arrayList.isEmpty() && getVisibility() != 0) {
-            dv7.f(i).e.remove(o97Var);
-            setVisibility(0);
-        }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class q97 extends TLRPC.TL_messageMediaStory {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = li7.s1(djc.t0).y1(this.user_id);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((p97) arrayList.get(i)).a(canvas);
-            }
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147811);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

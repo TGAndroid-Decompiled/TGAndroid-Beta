@@ -1,26 +1,9 @@
 package defpackage;
 
-import java.util.concurrent.ThreadFactory;
-public final class qt2 implements ThreadFactory {
-    public final byte a;
-    public final String b;
-
-    public qt2(String str, byte b) {
-        this.a = b;
-        this.b = str;
-    }
-
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable, str);
-                thread.setPriority(10);
-                return thread;
-            default:
-                return new Thread(runnable, str);
-        }
+import android.os.Handler;
+import android.os.Looper;
+public abstract class qt2 {
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
     }
 }

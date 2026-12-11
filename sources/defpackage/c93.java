@@ -1,36 +1,48 @@
 package defpackage;
-public final class c93 {
-    public final b93 a;
-    public final b93 b;
-    public final double c;
 
-    public c93(b93 b93Var, b93 b93Var2, double d) {
-        this.a = b93Var;
-        this.b = b93Var2;
-        this.c = d;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class c93 extends b2 {
+    public final byte f;
+
+    public c93(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof c93) {
-                c93 c93Var = (c93) obj;
-                if (this.a != c93Var.a || this.b != c93Var.b || Double.compare(this.c, c93Var.c) != 0) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(d());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                dze.f(0, allocate);
+                dze.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                c(writableByteChannel);
+                return;
+            default:
+                super.getBox(writableByteChannel);
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final long getSize() {
+        int i;
+        switch (this.f) {
+            case 1:
+                long b = b();
+                long j = 8 + b;
+                if (b + 16 >= 4294967296L) {
+                    i = 16;
+                } else {
+                    i = 8;
+                }
+                return j + i;
+            default:
+                return super.getSize();
+        }
     }
 }

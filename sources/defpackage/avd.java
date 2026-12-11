@@ -1,40 +1,58 @@
 package defpackage;
+public final class avd extends nvd {
+    public final transient nvd r;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class avd implements OnCompleteListener, Runnable {
-    public static final eh9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public d1e b;
-    public Task c;
+    public avd(nvd nvdVar) {
+        super((byte) 4);
+        this.r = nvdVar;
+    }
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            d1e d1eVar = this.b;
-            if (d1eVar != null) {
-                Task task = this.c;
-                int i = d1e.d;
-                d1eVar.a(task);
-            }
+    @Override
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        nvd nvdVar = this.r;
+        hef.a(i, nvdVar.size());
+        return nvdVar.get((nvdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        nvd nvdVar = this.r;
+        int lastIndexOf = nvdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
+        return (nvdVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    public final int lastIndexOf(Object obj) {
+        nvd nvdVar = this.r;
+        int indexOf = nvdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (nvdVar.size() - 1) - indexOf;
     }
 
     @Override
-    public final void run() {
-        e.delete(this.a);
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final nvd y() {
+        return this.r;
+    }
+
+    @Override
+    public final nvd subList(int i, int i2) {
+        nvd nvdVar = this.r;
+        hef.b(i, i2, nvdVar.size());
+        return nvdVar.subList(nvdVar.size() - i2, nvdVar.size() - i).y();
     }
 }

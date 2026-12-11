@@ -1,127 +1,152 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class k7b extends FrameLayout {
-    public final iwb a;
-    public final Drawable b;
-    public final Drawable c;
-    public final TextView d;
-    public final io e;
-    public SpannableString f;
-    public boolean h;
-    public int n;
-    public final gn r;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class k7b extends fgc {
+    public static final int b = 0;
 
-    public k7b(Context context, iwb iwbVar) {
-        super(context);
-        int i;
-        this.r = new gn(this, 0L, 500L, t63.h);
-        this.a = iwbVar;
-        Drawable e = k10.e(context, 2131232787);
-        this.b = e;
-        lxb.x(this, e, nwb.h5, iwbVar, PorterDuff.Mode.SRC_IN);
-        this.c = k10.e(context, 2131232786);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.d = textView;
-        js8.v(textView, 1, 15.0f);
-        lxb.X(textView, nwb.G6, iwbVar);
-        addView(textView, k1f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
-        io ioVar = new io(context, false, false, false);
-        this.e = ioVar;
-        ioVar.setTextSize(bm.M(15.0f));
-        lxb.U(ioVar, nwb.z6, iwbVar);
-        if (kh6.a0) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        ioVar.setGravity(i);
-        addView(ioVar, k1f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+    static {
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        String r;
+        boolean z2;
+        boolean z3;
+        long j;
         float f;
-        float M;
-        float f2;
-        Paint paint;
         int i;
-        super.onDraw(canvas);
-        float e = this.r.e(false, this.n);
-        if (kh6.a0) {
-            f = -1.0f;
-        } else {
-            f = 1.0f;
-        }
-        float M2 = bm.M(24.0f);
-        float M3 = bm.M(24.0f);
-        float M4 = bm.M(2.5f);
-        if (kh6.a0) {
-            M = (getWidth() - bm.M(19.0f)) - M2;
-        } else {
-            M = bm.M(19.0f);
-        }
-        int ceil = (int) Math.ceil(e);
-        while (true) {
-            ceil--;
-            f2 = 0.0f;
-            if (ceil < 0) {
-                break;
-            }
-            float i2 = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f3 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
-            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
-            int i3 = (int) f3;
-            int i4 = (int) measuredHeight;
-            int i5 = (int) (f3 + M2);
-            int i6 = (int) (measuredHeight + M3);
-            Drawable drawable = this.b;
-            drawable.setBounds(i3, i4, i5, i6);
-            int i7 = (int) (i2 * 255.0f);
-            drawable.setAlpha(i7);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i3, i4, i5, i6);
-            drawable2.setAlpha(i7);
-            drawable2.draw(canvas);
-        }
-        if (this.h) {
-            iwb iwbVar = this.a;
-            if (iwbVar != null) {
-                paint = iwbVar.e("paintDivider");
+        l7b l7bVar = (l7b) view;
+        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) ggcVar.H;
+        kua kuaVar = l7bVar.d;
+        lf0 lf0Var = l7bVar.c;
+        ewb ewbVar = l7bVar.b;
+        TextView textView = l7bVar.f;
+        TextView textView2 = l7bVar.e;
+        TextView textView3 = l7bVar.h;
+        TextView textView4 = l7bVar.n;
+        long n = fi3.n(starsSubscription.peer);
+        l7bVar.r = !TextUtils.isEmpty(starsSubscription.title);
+        int i2 = (n > 0L ? 1 : (n == 0L ? 0 : -1));
+        int i3 = l7bVar.a;
+        if (i2 < 0) {
+            TLRPC.Chat M0 = li7.s1(i3).M0(Long.valueOf(-n));
+            zc0 zc0Var = new zc0((ewb) null);
+            zc0Var.p(M0);
+            lf0Var.g(M0, zc0Var);
+            if (M0 != null) {
+                r = M0.title;
             } else {
-                paint = null;
+                r = null;
             }
-            if (paint == null) {
-                paint = nwb.j0;
-            }
-            Paint paint2 = paint;
-            if (!kh6.a0) {
-                f2 = bm.M(22.0f);
-            }
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
+            z2 = false;
+        } else {
+            TLRPC.User X1 = li7.s1(i3).X1(Long.valueOf(n));
+            zc0 zc0Var2 = new zc0((ewb) null);
+            zc0Var2.q(X1);
+            lf0Var.g(X1, zc0Var2);
+            r = rjc.r(X1);
+            z2 = !rjc.v(X1);
         }
+        long currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
+        kuaVar.l(j10.f(kuaVar, r, false, null, 0), false);
+        if (!TextUtils.isEmpty(starsSubscription.title)) {
+            textView2.setVisibility(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (starsSubscription.photo != null) {
+                dt5 dt5Var = new dt5(14.0f, i3, textView2);
+                dt5Var.a(4.0f);
+                dt5Var.f = false;
+                SpannableString spannableString = new SpannableString("x");
+                z3 = z2;
+                j = currentTime;
+                spannableString.setSpan(dt5Var, 0, 1, 33);
+                dt5Var.b.d0(vs5.p(g6d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
+                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+            } else {
+                z3 = z2;
+                j = currentTime;
+            }
+            spannableStringBuilder.append(j10.f(kuaVar, starsSubscription.title, false, null, 0));
+            textView2.setText(spannableStringBuilder);
+        } else {
+            z3 = z2;
+            j = currentTime;
+            textView2.setVisibility(8);
+        }
+        if (l7bVar.r) {
+            f = 13.0f;
+        } else {
+            f = 14.0f;
+        }
+        textView.setTextSize(1, f);
+        int i4 = 2131744566;
+        if (!starsSubscription.canceled && !starsSubscription.bot_canceled) {
+            long j2 = starsSubscription.until_date;
+            if (j2 < j) {
+                textView.setText(jh6.a0(null, null, 2131744566, jh6.u(j2, false)));
+                textView3.setVisibility(8);
+                zr8.x(textView4, jwb.lk, ewbVar, null, 2131744548);
+            } else {
+                textView.setText(jh6.a0(null, null, 2131744553, jh6.u(j2, false)));
+                textView3.setVisibility(0);
+                textView3.setText(t7b.c1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
+                hxb.X(textView4, jwb.z6, ewbVar);
+                int i5 = starsSubscription.pricing.period;
+                if (i5 == 2592000) {
+                    textView4.setText(jh6.M0(2131744632, null));
+                } else if (i5 == 60) {
+                    textView4.setText("per minute");
+                } else if (i5 == 300) {
+                    textView4.setText("per 5 minutes");
+                }
+            }
+        } else {
+            long j3 = starsSubscription.until_date;
+            if (j3 >= j) {
+                i4 = 2131744560;
+            }
+            textView.setText(jh6.a0(null, null, i4, jh6.u(j3, false)));
+            textView3.setVisibility(8);
+            hxb.X(textView4, jwb.lk, ewbVar);
+            if (starsSubscription.bot_canceled) {
+                if (z3) {
+                    i = 2131744551;
+                } else {
+                    i = 2131744550;
+                }
+            } else {
+                i = 2131744549;
+            }
+            textView4.setText(jh6.M0(i, null));
+        }
+        l7bVar.s = z;
+        l7bVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new l7b(i, ewbVar, context);
+    }
+
+    @Override
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        Object obj = ggcVar.H;
+        if (obj instanceof TL_stars.StarsSubscription) {
+            Object obj2 = ggcVar2.H;
+            if (obj2 instanceof TL_stars.StarsSubscription) {
+                return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
+            }
+            return false;
+        }
+        return false;
     }
 }

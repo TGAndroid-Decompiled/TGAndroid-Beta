@@ -49,15 +49,15 @@ public final class wp extends xp {
                 }
                 return 1;
             default:
-                kv9 kv9Var = (kv9) obj;
-                enb enbVar = (enb) kv9Var.d;
-                LocationManager locationManager = (LocationManager) kv9Var.c;
-                if (enbVar.a > System.currentTimeMillis()) {
-                    z = enbVar.b;
+                op9 op9Var = (op9) obj;
+                anb anbVar = (anb) op9Var.d;
+                LocationManager locationManager = (LocationManager) op9Var.c;
+                if (anbVar.a > System.currentTimeMillis()) {
+                    z = anbVar.b;
                 } else {
-                    Context context = (Context) kv9Var.b;
+                    Context context = (Context) op9Var.b;
                     Location location3 = null;
-                    if (b5f.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                    if (s4f.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
                         try {
                         } catch (Exception e) {
                             Log.d("TwilightManager", "Failed to get last known location", e);
@@ -71,7 +71,7 @@ public final class wp extends xp {
                     } else {
                         location = null;
                     }
-                    if (b5f.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                    if (s4f.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
                         try {
                             if (locationManager.isProviderEnabled("gps")) {
                                 location3 = locationManager.getLastKnownLocation("gps");
@@ -86,23 +86,23 @@ public final class wp extends xp {
                     z = false;
                     if (location != null) {
                         long currentTimeMillis = System.currentTimeMillis();
-                        gfc gfcVar = gfc.d;
-                        gfc gfcVar2 = gfcVar;
-                        if (gfcVar == null) {
+                        afc afcVar = afc.d;
+                        afc afcVar2 = afcVar;
+                        if (afcVar == null) {
                             ?? obj2 = new Object();
-                            gfc.d = obj2;
-                            gfcVar2 = obj2;
+                            afc.d = obj2;
+                            afcVar2 = obj2;
                         }
-                        gfc gfcVar3 = gfcVar2;
-                        gfcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
-                        gfcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
-                        if (gfcVar3.c) {
+                        afc afcVar3 = afcVar2;
+                        afcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        afcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        if (afcVar3.c) {
                             z = true;
                         }
-                        long j2 = gfcVar3.b;
-                        long j3 = gfcVar3.a;
-                        gfcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
-                        long j4 = gfcVar3.b;
+                        long j2 = afcVar3.b;
+                        long j3 = afcVar3.a;
+                        afcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = afcVar3.b;
                         if (j2 != -1 && j3 != -1) {
                             if (currentTimeMillis > j3) {
                                 j2 = j4;
@@ -113,8 +113,8 @@ public final class wp extends xp {
                         } else {
                             j = currentTimeMillis + 43200000;
                         }
-                        enbVar.b = z;
-                        enbVar.a = j;
+                        anbVar.b = z;
+                        anbVar.a = j;
                     } else {
                         Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
                         int i = Calendar.getInstance().get(11);
@@ -144,9 +144,9 @@ public final class wp extends xp {
         }
     }
 
-    public wp(aq aqVar, kv9 kv9Var) {
+    public wp(aq aqVar, op9 op9Var) {
         super(aqVar);
         this.d = aqVar;
-        this.e = kv9Var;
+        this.e = op9Var;
     }
 }

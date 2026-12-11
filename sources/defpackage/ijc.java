@@ -1,12 +1,14 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class ijc extends pm {
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+import java.util.ArrayList;
+public final class ijc {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+
+    public ijc(int i) {
+        this.a = i;
     }
 }

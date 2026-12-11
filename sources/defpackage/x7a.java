@@ -1,51 +1,65 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-public final class x7a extends xp {
-    public final byte c;
-    public final m9a d;
+public final class x7a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final e9a c;
 
-    public x7a(m9a m9aVar, byte b) {
-        this.c = b;
-        this.d = m9aVar;
+    public x7a(e9a e9aVar, boolean z, byte b) {
+        this.a = b;
+        this.c = e9aVar;
+        this.b = z;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        m9a m9aVar = this.d;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        byte b = this.a;
+        int i2 = 8;
+        boolean z = this.b;
+        e9a e9aVar = this.c;
         switch (b) {
             case 0:
-                if (m9aVar.x0.indexOfKey(i) < 0 && m9aVar.A0.indexOfKey(i) < 0 && i != m9aVar.f && i != m9aVar.E && i != m9aVar.n && i != m9aVar.h && i != m9aVar.w && i != m9aVar.a && i != m9aVar.y) {
-                    if ((i >= m9aVar.F && i < m9aVar.G) || m9aVar.R) {
-                        return 8;
-                    }
-                    return 5;
-                }
-                return m9aVar.s0.J;
-            default:
-                v8a v8aVar = m9aVar.r0;
-                int d = v8aVar.d(i);
-                if (d == 6) {
-                    return m9aVar.s0.J;
-                }
-                if (d == 5) {
-                    return 8;
-                }
-                m9a m9aVar2 = v8aVar.s;
-                if (m9aVar2.a0 == 14) {
-                    ArrayList arrayList = m9aVar2.D1;
-                    if (arrayList != null && i >= (i2 = v8aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
+                r7a r7aVar = e9aVar.j0;
+                if (z) {
+                    i = 0;
                 } else {
-                    int i3 = v8aVar.c;
-                    if (i > i3 && (i - i3) - 1 < m9aVar2.E1.size()) {
-                        return 8;
-                    }
+                    i = 8;
                 }
-                return 5;
+                r7aVar.setVisibility(i);
+                b8a b8aVar = e9aVar.i0;
+                if (!z) {
+                    i2 = 0;
+                }
+                b8aVar.setVisibility(i2);
+                e9aVar.G1 = null;
+                if (!z && (arrayList2 = e9aVar.C1) != null) {
+                    arrayList2.clear();
+                    ArrayList arrayList3 = e9aVar.F1;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    e9aVar.r0.E(false);
+                }
+                if (!z && (arrayList = e9aVar.D1) != null) {
+                    arrayList.clear();
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = e9aVar.k0;
+                if (z && e9aVar.j0.getVisibility() == 0) {
+                    i2 = 0;
+                }
+                frameLayout.setVisibility(i2);
+                e9aVar.J1 = null;
+                return;
         }
     }
 }

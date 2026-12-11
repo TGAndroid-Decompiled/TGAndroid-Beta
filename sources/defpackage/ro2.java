@@ -37,11 +37,11 @@ public final class ro2 implements TextWatcher {
         byte b = this.a;
     }
 
-    public ro2(ImageView imageView, hw6 hw6Var, bl3 bl3Var) {
+    public ro2(ImageView imageView, vv6 vv6Var, al3 al3Var) {
         this.a = (byte) 1;
         this.b = imageView;
-        this.c = hw6Var;
-        this.d = bl3Var;
+        this.c = vv6Var;
+        this.d = al3Var;
     }
 
     private final void a(int i, int i2, int i3, CharSequence charSequence) {

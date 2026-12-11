@@ -1,4 +1,5 @@
 package defpackage;
-public interface vld {
-    int zza();
+
+import android.os.IInterface;
+public interface vld extends IInterface {
 }

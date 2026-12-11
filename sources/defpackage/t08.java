@@ -1,38 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 public final class t08 implements Runnable {
-    public final byte a = 1;
-    public final dv7 b;
-    public final zu7[] c;
+    public final byte a;
+    public final v08 b;
 
-    public t08(dv7 dv7Var, zu7[] zu7VarArr) {
-        this.b = dv7Var;
-        this.c = zu7VarArr;
+    public t08(v08 v08Var, byte b) {
+        this.a = b;
+        this.b = v08Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zu7[] zu7VarArr = this.c;
-        dv7 dv7Var = this.b;
+        v08 v08Var = this.b;
         switch (b) {
             case 0:
-                zu7 zu7Var = zu7VarArr[0];
-                if (zu7Var != null) {
-                    dv7Var.n(zu7Var, 1);
-                    zu7VarArr[0] = null;
-                    return;
+                EditTextBoldCursor editTextBoldCursor = v08Var.n1;
+                editTextBoldCursor.requestFocus();
+                am.H3(editTextBoldCursor);
+                return;
+            case 1:
+                nza nzaVar = v08Var.j1;
+                if (nzaVar != null) {
+                    nzaVar.run();
                 }
+                v08Var.dismiss();
                 return;
             default:
-                OpusDred.lambda$loadDocument$12(dv7Var, zu7VarArr);
+                int i = v08Var.a;
+                String str = v08Var.h1.slug;
+                HashMap hashMap = b08.a;
+                zk7 a0 = zk7.a0(i);
+                a0.a.b(new fk7(a0, str, (byte) 1));
                 return;
         }
-    }
-
-    public t08(zu7[] zu7VarArr, dv7 dv7Var) {
-        this.c = zu7VarArr;
-        this.b = dv7Var;
     }
 }

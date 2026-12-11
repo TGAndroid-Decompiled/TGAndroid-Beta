@@ -1,5 +1,5 @@
 package defpackage;
-public final class w90 extends p13 {
+public final class w90 extends n13 {
     public final String a;
     public final String b;
     public final String c;
@@ -20,8 +20,8 @@ public final class w90 extends p13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof p13) {
-            w90 w90Var = (w90) ((p13) obj);
+        if (obj instanceof n13) {
+            w90 w90Var = (w90) ((n13) obj);
             if (this.a.equals(w90Var.a) && this.b.equals(w90Var.b)) {
                 String str = w90Var.c;
                 String str2 = this.c;
@@ -91,6 +91,6 @@ public final class w90 extends p13 {
         sb.append(", developmentPlatform=");
         sb.append(this.e);
         sb.append(", developmentPlatformVersion=");
-        return k10.k(sb, this.f, "}");
+        return j10.k(sb, this.f, "}");
     }
 }

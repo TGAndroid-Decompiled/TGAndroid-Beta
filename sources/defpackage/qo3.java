@@ -1,36 +1,26 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.ui.Dictation.DictationAsr;
 public final class qo3 implements Runnable {
     public final byte a;
+    public final uo3 b;
 
-    public qo3(byte b) {
+    public qo3(uo3 uo3Var, byte b) {
         this.a = b;
+        this.b = uo3Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo3.run():void");
-    }
-
-    public qo3(View view, jc6 jc6Var, ClickableSpan clickableSpan, byte b) {
-        this.a = b;
-    }
-
-    public qo3(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+        byte b = this.a;
+        uo3 uo3Var = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.Q(uo3Var);
+                return;
+            default:
+                DictationAsr.Q(uo3Var);
+                return;
+        }
     }
 }

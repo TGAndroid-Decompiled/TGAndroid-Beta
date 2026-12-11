@@ -1,63 +1,81 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class b22 extends FrameLayout {
-    private final Path a;
-    public final xo3 b;
-    public int c;
-    public final f32 d;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
+public final class b22 extends vw3 {
+    public final b32 d0;
 
-    public b22(f32 f32Var, Context context) {
-        super(context);
-        this.d = f32Var;
-        this.a = new Path();
-        this.b = new xo3((byte) 8);
+    public b22(b32 b32Var, Context context, k22 k22Var, ewb ewbVar) {
+        super(context, k22Var, null, 1, true, ewbVar);
+        this.d0 = b32Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        f32 f32Var = this.d;
-        qm0 qm0Var = f32Var.K1;
-        if (qm0Var != null) {
-            qm0Var.setBounds(0, (int) f32Var.Z2, getMeasuredWidth(), getMeasuredHeight());
-            qm0Var.draw(canvas);
+    public final void g() {
+        super.g();
+        y44 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.T.e);
         }
-        float M = bm.M(20.0f);
-        int M2 = bm.M(7.0f);
-        int M3 = bm.M(7.0f);
-        RectF rectF = bm.P;
-        float f = M2;
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, 255, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), bm.M(6.0f) + M2);
-        xo3 xo3Var = this.b;
-        xo3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        xo3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    }
+
+    @Override
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.d0.k1;
+        if (eVar instanceof hw1) {
+            hw1.F6(menu, ((hw1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        b32 b32Var = this.d0;
+        b22 b22Var = b32Var.Y1;
+        if (!b32Var.A2) {
+            if (motionEvent.getX() > b22Var.getEditText().getLeft() && motionEvent.getX() < b22Var.getEditText().getRight() && motionEvent.getY() > b22Var.getEditText().getTop() && motionEvent.getY() < b22Var.getEditText().getBottom()) {
+                b32Var.A0(b22Var.getEditText(), true);
+            } else {
+                b32Var.A0(b22Var.getEditText(), false);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        ImageView imageView = this.d.C0;
-        int top = i5 - imageView.getTop();
         super.onLayout(z, i, i2, i3, i4);
-        this.c = getHeight();
-        if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
-            imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-            imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(t63.h).start();
+        this.d0.w1();
+    }
+
+    @Override
+    public final void r() {
+        this.d0.i1();
+    }
+
+    @Override
+    public final void t(int i, int i2) {
+        boolean z;
+        b32 b32Var = this.d0;
+        b32Var.w1();
+        if (b32Var.h1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            b32Var.Z0(z);
         }
+    }
+
+    @Override
+    public final void x() {
+        this.d0.q3 = true;
     }
 }

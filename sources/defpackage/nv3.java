@@ -1,46 +1,8 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-public final class nv3 extends f2 {
-    public static final so4 n;
-    public static final so4 r;
-
-    static {
-        cb4 cb4Var = new cb4(nv3.class, "ESDescriptorBox.java");
-        cb4Var.e(cb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        cb4Var.e(cb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = cb4Var.e(cb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = cb4Var.e(cb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
-    }
-
-    public final boolean equals(Object obj) {
-        nq1.s(cb4.c(n, this, this, obj));
-        if (this != obj) {
-            if (obj != null && nv3.class == obj.getClass()) {
-                ByteBuffer byteBuffer = this.e;
-                ByteBuffer byteBuffer2 = ((nv3) obj).e;
-                if (byteBuffer != null) {
-                    if (byteBuffer.equals(byteBuffer2)) {
-                        return true;
-                    }
-                    return false;
-                } else if (byteBuffer2 == null) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        nq1.s(cb4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
-        }
-        return 0;
-    }
+public abstract class nv3 {
+    public static final r63 a = new r63(0.39d, 0.575d, 0.565d, 1.0d);
+    public static final r63 b = new r63(0.445d, 0.05d, 0.55d, 0.95d);
+    public static final r63 c = new r63(0.55d, 0.085d, 0.68d, 0.53d);
+    public static final r63 d = new r63(0.25d, 0.46d, 0.45d, 0.94d);
+    public static final r63 e = new r63(0.455d, 0.03d, 0.515d, 0.955d);
 }

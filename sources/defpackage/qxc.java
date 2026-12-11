@@ -1,15 +1,27 @@
 package defpackage;
-public final class qxc extends x25 {
-    public final pm1 E;
 
-    public qxc(pm1 pm1Var, pm1 pm1Var2) {
-        super(pm1Var, 1.0f);
-        this.E = pm1Var2;
+import android.animation.ValueAnimator;
+public final class qxc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final hzc b;
+
+    public qxc(hzc hzcVar, byte b) {
+        this.a = b;
+        this.b = hzcVar;
     }
 
     @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.E.invalidate();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hzc hzcVar = this.b;
+        switch (b) {
+            case 0:
+                hzcVar.T0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                hzcVar.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hzcVar.c1();
+                return;
+        }
     }
 }

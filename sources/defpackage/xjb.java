@@ -1,6 +1,6 @@
 package defpackage;
-public interface xjb {
-    bkb a(long j);
 
-    void b(long j, zya zyaVar);
+import android.view.MotionEvent;
+public interface xjb {
+    boolean h(MotionEvent motionEvent);
 }

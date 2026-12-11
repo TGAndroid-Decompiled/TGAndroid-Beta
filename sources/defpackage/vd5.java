@@ -18,13 +18,13 @@ public final class vd5 implements ViewTreeObserver.OnPreDrawListener {
             case 0:
                 xe5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
                 xe5Var.P3.h(null);
-                bm.Y3(xe5Var.a4);
+                am.Y3(xe5Var.a4);
                 xe5Var.b.requestLayout();
                 return false;
             default:
                 xe5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
                 xe5Var.P3.h(null);
-                bm.Y3(xe5Var.a4);
+                am.Y3(xe5Var.a4);
                 xe5Var.b.requestLayout();
                 return false;
         }

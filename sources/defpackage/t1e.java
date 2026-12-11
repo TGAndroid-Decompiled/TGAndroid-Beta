@@ -1,25 +1,17 @@
 package defpackage;
-public final class t1e extends p0e {
-    @Override
-    public final void a(long j, Object obj) {
-        ((cod) ((jyd) qde.l(j, obj))).a = false;
+public final class t1e implements fy7 {
+    public static final t1e a = new Object();
+
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
     }
 
     @Override
-    public final void b(swd swdVar, swd swdVar2, long j) {
-        jyd jydVar = (jyd) qde.l(j, swdVar);
-        jyd jydVar2 = (jyd) qde.l(j, swdVar2);
-        int size = jydVar.size();
-        int size2 = jydVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((cod) jydVar).a) {
-                jydVar = jydVar.f(size2 + size);
-            }
-            jydVar.addAll(jydVar2);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        if (size > 0) {
-            jydVar2 = jydVar;
-        }
-        qde.d(j, swdVar, jydVar2);
+        throw new ClassCastException();
     }
 }

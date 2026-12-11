@@ -1,17 +1,30 @@
 package defpackage;
-public final class kee implements sy7 {
-    public static final kee a = new Object();
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class kee extends pff {
+    public final sxa a = new sxa((byte) 17);
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        sxa sxaVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) sxaVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) sxaVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw new ClassCastException();
+        List<Throwable> list = (List) concurrentHashMap.get(new zde(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

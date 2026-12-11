@@ -20,10 +20,10 @@ public abstract class wz0 extends vy0 {
     public int A1;
     public boolean B1;
     public boolean C1;
-    public gn D1;
+    public fn D1;
     public boolean E1;
     public boolean F1;
-    public xv3 G1;
+    public vv3 G1;
     public boolean H1;
     public boolean I1;
     public float J1;
@@ -32,7 +32,7 @@ public abstract class wz0 extends vy0 {
     public int M1;
     public final Drawable h1;
     public final xs i1;
-    public final hf9 j1;
+    public final ye9 j1;
     public final sz0 k1;
     public boolean l1;
     public int m1;
@@ -82,7 +82,7 @@ public abstract class wz0 extends vy0 {
         } else {
             qz0Var = new rz0(this, context, z3, z);
         }
-        hf9 C0 = C0(context);
+        ye9 C0 = C0(context);
         this.j1 = C0;
         xs xsVar = new xs((byte) 1);
         this.i1 = xsVar;
@@ -99,22 +99,22 @@ public abstract class wz0 extends vy0 {
             C0.setHasFixedSize(true);
             C0.setAdapter(B0(C0));
             this.N = qz0Var;
-            qz0Var.addView(C0, k1f.c(-2.0f, -1));
+            qz0Var.addView(C0, b1f.c(-2.0f, -1));
         } else {
             C0.setAdapter(new uz0(this, B0(C0), context));
             this.b = qz0Var;
             sz0 sz0Var = new sz0(this, context, qz0Var);
             this.k1 = sz0Var;
-            lxb.h(nwb.h5, this.H0, sz0Var);
-            lxb.l(sz0Var, 5, nwb.G6, this.H0);
-            lxb.l(sz0Var, 3, nwb.z8, this.H0);
+            hxb.h(jwb.h5, this.H0, sz0Var);
+            hxb.l(sz0Var, 5, jwb.G6, this.H0);
+            hxb.l(sz0Var, 3, jwb.z8, this.H0);
             sz0Var.setBackButtonImage(2131231246);
-            lxb.l(sz0Var, 1, nwb.y8, this.H0);
+            hxb.l(sz0Var, 1, jwb.y8, this.H0);
             sz0Var.setCastShadows(true);
             sz0Var.setTitle(E0());
-            sz0Var.setActionBarMenuOnItemClick(new t8(this, (byte) 11));
+            sz0Var.setActionBarMenuOnItemClick(new t8(this, (byte) 12));
             qz0Var.addView(C0);
-            qz0Var.addView(sz0Var, k1f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
+            qz0Var.addView(sz0Var, b1f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
             C0.j(new y(qz0Var, (byte) 9));
         }
         if (i == 2) {
@@ -130,35 +130,35 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void A0() {
-        sc scVar = this.Y;
-        if (scVar != null && this.b != null && this.q0 != null && P0() && !this.o1) {
+        rc rcVar = this.Y;
+        if (rcVar != null && this.b != null && this.q0 != null && P0() && !this.o1) {
             Rect bounds = this.q0.getBounds();
             if (this.b.getMeasuredWidth() >= this.c.getMeasuredWidth()) {
-                scVar.c(((this.b.getMeasuredHeight() - bounds.top) - bm.M(30.0f)) - ((int) this.b.getTranslationY()));
+                rcVar.c(((this.b.getMeasuredHeight() - bounds.top) - am.M(30.0f)) - ((int) this.b.getTranslationY()));
             } else {
-                scVar.c(0);
+                rcVar.c(0);
             }
         }
     }
 
-    public gf9 B0(hf9 hf9Var) {
-        return new wy0(this, (byte) 7);
+    public xe9 B0(ye9 ye9Var) {
+        return new wy0(this, (byte) 0);
     }
 
-    public hf9 C0(Context context) {
-        return new cv(this, context, this.H0, (byte) 2);
+    public ye9 C0(Context context) {
+        return new bv(this, context, this.H0, (byte) 2);
     }
 
     public int D0() {
-        return bm.M(56.0f);
+        return am.M(56.0f);
     }
 
     public CharSequence E0() {
-        return kh6.M0(2131743817, null);
+        return null;
     }
 
     public final boolean F0() {
-        if (vo2.h(nwb.w0(nwb.h5, this.H0)) > 0.699999988079071d) {
+        if (vo2.h(jwb.w0(jwb.h5, this.H0)) > 0.699999988079071d) {
             return true;
         }
         return false;
@@ -212,13 +212,13 @@ public abstract class wz0 extends vy0 {
         this.I1 = false;
         if (!this.o1) {
             boolean z2 = this.F1;
-            hf9 hf9Var = this.j1;
+            ye9 ye9Var = this.j1;
             if (z2) {
-                int height = hf9Var.getHeight();
-                for (int i3 = 0; i3 < hf9Var.getChildCount(); i3++) {
-                    View childAt = hf9Var.getChildAt(i3);
+                int height = ye9Var.getHeight();
+                for (int i3 = 0; i3 < ye9Var.getChildCount(); i3++) {
+                    View childAt = ye9Var.getChildAt(i3);
                     int S = RecyclerView.S(childAt);
-                    if (S != -1 && S != hf9Var.getAdapter().b() - 1) {
+                    if (S != -1 && S != ye9Var.getAdapter().b() - 1) {
                         int top = childAt.getTop();
                         if (this.E1) {
                             i2 = (int) childAt.getTranslationY();
@@ -228,13 +228,13 @@ public abstract class wz0 extends vy0 {
                         height = Math.min(height, top + i2);
                     }
                 }
-                i = height - bm.M(16.0f);
+                i = height - am.M(16.0f);
             } else {
-                ig9 L = hf9Var.L(0);
-                int i4 = -bm.M(16.0f);
+                zf9 L = ye9Var.L(0);
+                int i4 = -am.M(16.0f);
                 if (L != null) {
                     View view2 = L.a;
-                    i4 = view2.getBottom() - bm.M(16.0f);
+                    i4 = view2.getBottom() - am.M(16.0f);
                     if (this.E1) {
                         i = ((int) view2.getTranslationY()) + i4;
                     }
@@ -248,7 +248,7 @@ public abstract class wz0 extends vy0 {
                 } else {
                     f2 = 16.0f;
                 }
-                i5 -= bm.M(f2);
+                i5 -= am.M(f2);
             }
             float f3 = i5;
             this.J1 = f3;
@@ -257,7 +257,7 @@ public abstract class wz0 extends vy0 {
             float f4 = 1.0f;
             sz0 sz0Var = this.k1;
             if (i6 == 1) {
-                float M = 1.0f - ((bm.M(16.0f) + i5) / D0());
+                float M = 1.0f - ((am.M(16.0f) + i5) / D0());
                 if (M < 0.0f) {
                     M = 0.0f;
                 }
@@ -266,36 +266,36 @@ public abstract class wz0 extends vy0 {
                 } else {
                     z = false;
                 }
-                bm.W3(sz0Var, z, 1.0f, true, this.l1);
+                am.W3(sz0Var, z, 1.0f, true, this.l1);
             } else if (i6 == 2) {
-                float max = Math.max(((bm.M(8.0f) + (i5 - this.A1)) + this.y1) - bm.m, 0.0f);
-                gn gnVar = this.D1;
+                float max = Math.max(((am.M(8.0f) + (i5 - this.A1)) + this.y1) - am.m, 0.0f);
+                fn fnVar = this.D1;
                 if (max == 0.0f) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
                 }
-                float e = gnVar.e(false, f);
+                float e = fnVar.e(false, f);
                 if (e != 0.0f && e != 1.0f) {
                     canvas.save();
                     canvas.clipRect(0.0f, max, this.b.getMeasuredWidth(), this.b.getMeasuredHeight());
                     this.I1 = true;
                 }
                 this.s1 = e;
-                f4 = bm.U1(1.0f, 0.5f, e);
+                f4 = am.U1(1.0f, 0.5f, e);
                 sz0Var.e.setAlpha(e);
                 G0(e);
                 sz0Var.e.setScaleX(e);
                 sz0Var.e.setPivotY(imageView.getMeasuredHeight() / 2.0f);
                 sz0Var.e.setScaleY(e);
-                qua titleTextView = sz0Var.getTitleTextView();
-                titleTextView.setTranslationX(bm.U1(bm.M(21.0f) - titleTextView.getLeft(), 0.0f, e) + 0.0f);
+                kua titleTextView = sz0Var.getTitleTextView();
+                titleTextView.setTranslationX(am.U1(am.M(21.0f) - titleTextView.getLeft(), 0.0f, e) + 0.0f);
                 if (this.H1) {
                     titleTextView.setTranslationX(((sz0Var.getMeasuredWidth() - titleTextView.getTextWidth()) / 2.0f) - titleTextView.getLeft());
                 }
                 sz0Var.setTranslationY(max);
-                i5 -= bm.X1(e, 0, bm.M(13.0f) + (((this.w1 - this.x1) - this.y1) - this.z1));
-                sz0Var.getBackground().setBounds(0, bm.X1(e, sz0Var.getHeight(), 0), sz0Var.getWidth(), sz0Var.getHeight());
+                i5 -= am.X1(e, 0, am.M(13.0f) + (((this.w1 - this.x1) - this.y1) - this.z1));
+                sz0Var.getBackground().setBounds(0, am.X1(e, sz0Var.getHeight(), 0), sz0Var.getWidth(), sz0Var.getHeight());
                 int i7 = (e > 0.5f ? 1 : (e == 0.5f ? 0 : -1));
                 boolean z3 = this.C1;
                 if (i7 > 0) {
@@ -309,23 +309,23 @@ public abstract class wz0 extends vy0 {
                 }
             }
             if (P0()) {
-                boolean z4 = this instanceof ip0;
+                boolean z4 = this instanceof jp0;
                 Drawable drawable = this.q0;
                 if (!z4) {
                     drawable.setBounds(0, i5, view.getMeasuredWidth(), view.getMeasuredHeight());
                 } else {
-                    drawable.setBounds(-bm.M(6.0f), i5, bm.M(6.0f) + view.getMeasuredWidth(), view.getMeasuredHeight());
+                    drawable.setBounds(-am.M(6.0f), i5, am.M(6.0f) + view.getMeasuredWidth(), view.getMeasuredHeight());
                 }
                 A0();
                 this.q0.draw(canvas);
                 if (this.t1 && f4 > 0.0f) {
-                    int M2 = bm.M(36.0f);
-                    int M3 = bm.M(20.0f) + i5;
+                    int M2 = am.M(36.0f);
+                    int M3 = am.M(20.0f) + i5;
                     RectF rectF = this.v1;
-                    rectF.set((view.getMeasuredWidth() - M2) / 2.0f, M3, (view.getMeasuredWidth() + M2) / 2.0f, bm.M(4.0f) + M3);
-                    nwb.s0.setColor(nwb.w0(nwb.xj, this.H0));
-                    nwb.s0.setAlpha((int) (paint.getAlpha() * f4));
-                    canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), nwb.s0);
+                    rectF.set((view.getMeasuredWidth() - M2) / 2.0f, M3, (view.getMeasuredWidth() + M2) / 2.0f, am.M(4.0f) + M3);
+                    jwb.s0.setColor(jwb.w0(jwb.xj, this.H0));
+                    jwb.s0.setAlpha((int) (paint.getAlpha() * f4));
+                    canvas.drawRoundRect(rectF, am.M(2.0f), am.M(2.0f), jwb.s0);
                 }
             }
             H0(canvas, i5);
@@ -333,13 +333,13 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void N0() {
-        hf9 hf9Var = this.j1;
-        if (hf9Var != null && this.i1 != null && hf9Var.getChildCount() > 0) {
+        ye9 ye9Var = this.j1;
+        if (ye9Var != null && this.i1 != null && ye9Var.getChildCount() > 0) {
             View view = null;
             int i = -1;
             int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < hf9Var.getChildCount(); i3++) {
-                View childAt = hf9Var.getChildAt(i3);
+            for (int i3 = 0; i3 < ye9Var.getChildCount(); i3++) {
+                View childAt = ye9Var.getChildAt(i3);
                 int S = RecyclerView.S(childAt);
                 if (S >= 0 && childAt.getTop() < i2) {
                     i2 = childAt.getTop();
@@ -362,10 +362,10 @@ public abstract class wz0 extends vy0 {
         this.M1 = 2;
         int currentActionBarHeight = a.getCurrentActionBarHeight();
         this.x1 = currentActionBarHeight;
-        this.w1 = currentActionBarHeight + bm.m;
-        this.y1 = bm.M(16.0f);
-        this.z1 = bm.M(-20.0f);
-        this.D1 = new gn(this.b, 0L, 350L, t63.h);
+        this.w1 = currentActionBarHeight + am.m;
+        this.y1 = am.M(16.0f);
+        this.z1 = am.M(-20.0f);
+        this.D1 = new fn(this.b, 0L, 350L, r63.h);
         this.k1.e.setPivotX(0.0f);
         this.j1.setClipToPadding(true);
     }
@@ -376,17 +376,17 @@ public abstract class wz0 extends vy0 {
 
     public final void Q0() {
         if (this.f1 != null) {
-            LaunchActivity.H1.H(true, true, true);
+            LaunchActivity.I1.H(true, true, true);
             return;
         }
         sz0 sz0Var = this.k1;
         if (sz0Var != null && sz0Var.getTag() != null) {
-            bm.o3(this, F0());
+            am.o3(this, F0());
             return;
         }
         e eVar = this.n1;
         if (eVar != null) {
-            bm.o3(this, eVar.isLightStatusBar());
+            am.o3(this, eVar.isLightStatusBar());
         }
     }
 
@@ -400,7 +400,7 @@ public abstract class wz0 extends vy0 {
     public final void S0() {
         sz0 sz0Var = this.k1;
         if (sz0Var != null && !TextUtils.equals(E0(), sz0Var.getTitle())) {
-            sz0Var.R(E0(), false, 350L, t63.h);
+            sz0Var.R(E0(), false, 350L, r63.h);
         }
     }
 
@@ -424,11 +424,11 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void y0() {
-        hf9 hf9Var = this.j1;
-        if (hf9Var != null && hf9Var.getLayoutManager() != null && this.K1 >= 0) {
-            int top = (this.L1 - this.b.getTop()) - hf9Var.getPaddingTop();
-            if (hf9Var.getLayoutManager() instanceof ra6) {
-                ((ra6) hf9Var.getLayoutManager()).g1(this.K1, top);
+        ye9 ye9Var = this.j1;
+        if (ye9Var != null && ye9Var.getLayoutManager() != null && this.K1 >= 0) {
+            int top = (this.L1 - this.b.getTop()) - ye9Var.getPaddingTop();
+            if (ye9Var.getLayoutManager() instanceof pa6) {
+                ((pa6) ye9Var.getLayoutManager()).g1(this.K1, top);
             }
             this.K1 = -1;
         }
@@ -444,7 +444,7 @@ public abstract class wz0 extends vy0 {
     public void J0(float f) {
     }
 
-    public void K0(hva hvaVar) {
+    public void K0(bva bvaVar) {
     }
 
     public void H0(Canvas canvas, int i) {
@@ -453,24 +453,24 @@ public abstract class wz0 extends vy0 {
     public void I0(int i, int i2) {
     }
 
-    public wz0(org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.iwb r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(org.telegram.ui.ActionBar.e, boolean, boolean, iwb):void");
+    public wz0(org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.ewb r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(org.telegram.ui.ActionBar.e, boolean, boolean, ewb):void");
     }
 
-    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.iwb r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, iwb):void");
+    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.ewb r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, ewb):void");
     }
 
-    public wz0(int r2, defpackage.iwb r3, android.content.Context r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(int, iwb, android.content.Context, boolean):void");
+    public wz0(int r2, defpackage.ewb r3, android.content.Context r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(int, ewb, android.content.Context, boolean):void");
     }
 
-    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, int r6, defpackage.iwb r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, int, iwb):void");
+    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, int r6, defpackage.ewb r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, int, ewb):void");
     }
 
-    public wz0(defpackage.iwb r3, android.content.Context r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(iwb, android.content.Context, boolean):void");
+    public wz0(defpackage.ewb r3, android.content.Context r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(ewb, android.content.Context, boolean):void");
     }
 
     public wz0(org.telegram.ui.ActionBar.e r4, boolean r5) {

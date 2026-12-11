@@ -1,30 +1,81 @@
 package defpackage;
-public final class ise implements sy7 {
-    public static final ise a = new Object();
-    public static final ce4 b = new ce4("durationMs", k10.n(kwb.p(dwd.class, new xtd(1))));
-    public static final ce4 c = new ce4("errorCode", k10.n(kwb.p(dwd.class, new xtd(2))));
-    public static final ce4 d = new ce4("isColdCall", k10.n(kwb.p(dwd.class, new xtd(3))));
-    public static final ce4 e = new ce4("autoManageModelOnBackground", k10.n(kwb.p(dwd.class, new xtd(4))));
-    public static final ce4 f = new ce4("autoManageModelOnLowMemory", k10.n(kwb.p(dwd.class, new xtd(5))));
-    public static final ce4 g = new ce4("isNnApiEnabled", k10.n(kwb.p(dwd.class, new xtd(6))));
-    public static final ce4 h = new ce4("eventsCount", k10.n(kwb.p(dwd.class, new xtd(7))));
-    public static final ce4 i = new ce4("otherErrors", k10.n(kwb.p(dwd.class, new xtd(8))));
-    public static final ce4 j = new ce4("remoteConfigValueForAcceleration", k10.n(kwb.p(dwd.class, new xtd(9))));
-    public static final ce4 k = new ce4("isAccelerated", k10.n(kwb.p(dwd.class, new xtd(10))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        xhf xhfVar = (xhf) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, xhfVar.a);
-        ty7Var.a(c, xhfVar.b);
-        ty7Var.a(d, xhfVar.c);
-        ty7Var.a(e, null);
-        ty7Var.a(f, null);
-        ty7Var.a(g, null);
-        ty7Var.a(h, null);
-        ty7Var.a(i, null);
-        ty7Var.a(j, null);
-        ty7Var.a(k, null);
+import java.math.RoundingMode;
+public abstract class ise {
+    public static boolean a(double d) {
+        if (jse.b(d)) {
+            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(jse.a(d)) <= Math.getExponent(d)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean b(double d) {
+        if (d > 0.0d && jse.b(d)) {
+            long a = jse.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static int c(double d) {
+        boolean z;
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        boolean z2 = false;
+        if (d > 0.0d && jse.b(d)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        g5f.e("x must be positive and finite", z);
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) >= -1022) {
+            switch (ds3.a[roundingMode.ordinal()]) {
+                case 1:
+                    d2f.b(b(d));
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    z2 = !b(d);
+                    break;
+                case 4:
+                    if (exponent < 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 5:
+                    if (exponent >= 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                        z2 = true;
+                        break;
+                    }
+                    break;
+                default:
+                    pb5.h();
+                    return 0;
+            }
+            if (z2) {
+                return exponent + 1;
+            }
+            return exponent;
+        }
+        return c(d * 4.503599627370496E15d) - 52;
     }
 }

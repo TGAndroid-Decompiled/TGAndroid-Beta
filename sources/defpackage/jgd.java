@@ -1,16 +1,32 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Scope;
-public abstract class jgd {
-    public static final ex5 a;
-    public static final zo b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+public final class jgd extends c4 implements wl9 {
+    public static final Parcelable.Creator<jgd> CREATOR = new qed((byte) 10);
+    public final ArrayList a;
+    public final String b;
 
-    static {
-        ?? obj = new Object();
-        ex5 ex5Var = new ex5((byte) 2);
-        a = ex5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new zo("SignIn.API", ex5Var, obj);
+    public jgd(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
+    }
+
+    @Override
+    public final Status a() {
+        if (this.b != null) {
+            return Status.e;
+        }
+        return Status.r;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.n(parcel, 1, this.a);
+        i7f.l(parcel, 2, this.b);
+        i7f.s(parcel, r);
     }
 }

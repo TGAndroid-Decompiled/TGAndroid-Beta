@@ -1,126 +1,194 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public final class wab extends gf9 {
-    public int c;
-    public final ebb d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class wab extends ca9 implements bwb {
+    public float E;
+    public float F;
+    public ValueAnimator G;
+    public ValueAnimator H;
+    public final abb I;
+    public int r;
+    public float s;
+    public ValueAnimator w;
+    public boolean x;
+    public long y;
 
-    public wab(ebb ebbVar) {
-        this.d = ebbVar;
-    }
-
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        if (ig9Var.f == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        int length;
-        ebb ebbVar = this.d;
-        bbb[] bbbVarArr = ebbVar.h3;
-        if (bbbVarArr == null) {
-            length = 0;
+    public wab(abb abbVar, Context context) {
+        super(context);
+        int w0;
+        ewb ewbVar = abbVar.o2;
+        this.I = abbVar;
+        this.x = false;
+        this.E = 1.0f;
+        if (abbVar.F3) {
+            w0 = vo2.o(jwb.w0(jwb.Ll, ewbVar), 102);
         } else {
-            length = bbbVarArr.length;
+            w0 = jwb.w0(jwb.Ef, ewbVar);
         }
-        int i = length + 1;
-        if (i != this.c) {
-            uy8 uy8Var = ebbVar.u3;
-            if (uy8Var != null) {
-                uy8Var.requestLayout();
-            }
-            this.c = i;
-        }
-        return i;
+        k(w0);
+        setScaleType(ImageView.ScaleType.CENTER);
+        setLayerNum(null);
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        ebb ebbVar;
-        bbb[] bbbVarArr;
-        boolean z = true;
-        if (ig9Var.f == 1 && (bbbVarArr = (ebbVar = this.d).h3) != null) {
-            int i2 = i - 1;
-            bbb bbbVar = bbbVarArr[i2];
-            final abb abbVar = (abb) ig9Var.a;
-            if (ebbVar.v3 != i2) {
-                z = false;
-            }
-            abbVar.getClass();
-            if (!TextUtils.isEmpty(bbbVar.d)) {
-                abbVar.setContentDescription(bbbVar.d);
-            } else if (!TextUtils.isEmpty(bbbVar.a)) {
-                abbVar.setContentDescription(bbbVar.a);
-            } else {
-                abbVar.setContentDescription(null);
-            }
-            ValueAnimator valueAnimator = abbVar.H;
+    public final void c() {
+        this.x = true;
+        if (this.E < 1.0f) {
+            ValueAnimator valueAnimator = this.H;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
-                abbVar.H = null;
+                this.H = null;
             }
-            abbVar.setImageResource(0);
-            abbVar.a();
-            final boolean I1 = abbVar.I.I1();
-            abbVar.x = false;
-            abbVar.E = 1.0f;
-            qm.g(njc.t0).b(bbbVar.c, new nm() {
-                @Override
-                public final void a(TLRPC.Document document) {
-                    abb abbVar2 = abb.this;
-                    abbVar2.setOnlyLastFrame(!I1);
-                    abbVar2.g(24, 24, document);
-                    abbVar2.d();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, 1.0f);
+            this.H = ofFloat;
+            ofFloat.addUpdateListener(new tab(this, (byte) 2));
+            this.H.addListener(new vab(this, (byte) 0));
+            this.H.setDuration(320L);
+            this.H.setInterpolator(r63.h);
+            this.H.start();
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.F;
+            if (f != 1.0f) {
+                this.F = Utilities.i(((1000.0f / am.r) / 100.0f) + f, 1.0f, 0.0f);
+                invalidate();
+                this.I.invalidate();
+            }
+        }
+        float A = ah4.A(1.0f, this.F, 0.15f, 0.85f) * this.E;
+        int i = (A > 1.0f ? 1 : (A == 1.0f ? 0 : -1));
+        if (i != 0) {
+            canvas.save();
+            canvas.scale(A, A, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        super.draw(canvas);
+        if (i != 0) {
+            canvas.restore();
+        }
+    }
+
+    public final void j() {
+        if (System.currentTimeMillis() - this.y > 250) {
+            this.y = System.currentTimeMillis();
+            z99 animatedDrawable = getAnimatedDrawable();
+            if (animatedDrawable == null && getImageReceiver() != null) {
+                animatedDrawable = getImageReceiver().y();
+            }
+            if (animatedDrawable != null) {
+                animatedDrawable.stop();
+                animatedDrawable.I(0);
+                animatedDrawable.D(true);
+            } else if (animatedDrawable == null) {
+                setProgress(0.0f);
+                d();
+            }
+        }
+    }
+
+    public final void k(int i) {
+        if (this.r != i) {
+            this.r = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+    }
+
+    public final void l(boolean z, boolean z2) {
+        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            float f = 0.0f;
+            if (z2) {
+                float f2 = this.s;
+                if (z) {
+                    f = 1.0f;
                 }
-            });
-            bm.g3(new n7b(abbVar, (byte) 4), 60L);
-            abbVar.l(z, false);
-            abbVar.setAlpha(ebbVar.x3);
-            abbVar.setScaleX(ebbVar.x3);
-            abbVar.setScaleY(ebbVar.x3);
-            abbVar.j();
-        }
-    }
-
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        abb abbVar;
-        ebb ebbVar = this.d;
-        if (i == 0) {
-            uy8 uy8Var = new uy8((byte) 11, ebbVar.getContext(), this);
-            ebbVar.u3 = uy8Var;
-            abbVar = uy8Var;
-        } else {
-            abbVar = new abb(ebbVar, ebbVar.getContext());
-        }
-        return new ig9(abbVar);
-    }
-
-    @Override
-    public final void y(ig9 ig9Var) {
-        boolean z = true;
-        if (ig9Var.f == 1) {
-            abb abbVar = (abb) ig9Var.a;
-            if (this.d.v3 != ig9Var.b() - 1) {
-                z = false;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new tab(this, (byte) 1));
+                this.w.addListener(new vab(this, (byte) 1));
+                this.w.setDuration(350L);
+                this.w.setInterpolator(r63.h);
+                this.w.start();
+                return;
             }
-            abbVar.l(z, false);
-            abbVar.j();
+            if (z) {
+                f = 1.0f;
+            }
+            m(f);
         }
+    }
+
+    public final void m(float f) {
+        this.s = f;
+        abb abbVar = this.I;
+        ewb ewbVar = abbVar.o2;
+        if (abbVar.F3) {
+            k(vo2.o(jwb.w0(jwb.Ll, ewbVar), (int) (am.U1(0.4f, 0.8f, f) * 255.0f)));
+        } else {
+            k(vo2.f(this.s, jwb.w0(jwb.Ef, ewbVar), jwb.w0(jwb.Gf, ewbVar)));
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        super.onMeasure(zr8.f(4.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            this.I.invalidate();
+            if (z && (valueAnimator = this.G) != null) {
+                valueAnimator.removeAllListeners();
+                this.G.cancel();
+            }
+            if (!z) {
+                float f = this.F;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.G = ofFloat;
+                    ofFloat.addUpdateListener(new tab(this, (byte) 0));
+                    this.G.addListener(new vab(this, (byte) 2));
+                    j10.o(3.0f, this.G);
+                    this.G.setDuration(350L);
+                    this.G.start();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.w == null) {
+                m(this.s);
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

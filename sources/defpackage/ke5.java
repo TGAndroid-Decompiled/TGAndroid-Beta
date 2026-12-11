@@ -13,8 +13,8 @@ import android.view.Window;
 import android.view.WindowManager;
 import org.telegram.ui.LaunchActivity;
 public final class ke5 extends Dialog {
-    public final ep4 a;
-    public final wb b;
+    public final cp4 a;
+    public final vb b;
     public Bitmap c;
     public Paint d;
     public BitmapShader e;
@@ -23,15 +23,15 @@ public final class ke5 extends Dialog {
     public ValueAnimator n;
     public boolean r;
 
-    public ke5(LaunchActivity launchActivity, wb wbVar) {
+    public ke5(LaunchActivity launchActivity, vb vbVar) {
         super(launchActivity, 2131755352);
         this.f = new Matrix();
-        this.b = wbVar;
-        wbVar.setVisibility(4);
-        bm.m2(new u75(this, wbVar, (byte) 7), 14.0f);
-        ep4 ep4Var = new ep4(this, launchActivity, wbVar);
-        this.a = ep4Var;
-        ep4Var.setOnClickListener(new kh3(this, (byte) 29));
+        this.b = vbVar;
+        vbVar.setVisibility(4);
+        am.m2(new t75(this, vbVar, (byte) 7), 14.0f);
+        cp4 cp4Var = new cp4(this, launchActivity, vbVar);
+        this.a = cp4Var;
+        cp4Var.setOnClickListener(new jh3(this, (byte) 29));
     }
 
     public final void a(float f, je5 je5Var) {
@@ -42,10 +42,10 @@ public final class ke5 extends Dialog {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
         this.n = ofFloat;
-        ofFloat.addUpdateListener(new gc4(this, (byte) 17));
-        this.n.addListener(new wn4(this, f, je5Var, (byte) 1));
+        ofFloat.addUpdateListener(new wc4(this, (byte) 15));
+        this.n.addListener(new vn4(this, f, je5Var, (byte) 1));
         this.n.setDuration(420L);
-        this.n.setInterpolator(t63.h);
+        this.n.setInterpolator(r63.h);
         this.n.start();
     }
 
@@ -65,7 +65,7 @@ public final class ke5 extends Dialog {
             attributes.flags |= 16;
             getWindow().setAttributes(attributes);
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
@@ -85,7 +85,7 @@ public final class ke5 extends Dialog {
         attributes.flags = (-2013069056) | i;
         boolean z = o21.a;
         attributes.flags = i | (-2013060864);
-        bm.i2();
+        am.i2();
         attributes.flags |= 1152;
         if (Build.VERSION.SDK_INT >= 28) {
             attributes.layoutInDisplayCutoutMode = 1;
@@ -97,6 +97,6 @@ public final class ke5 extends Dialog {
     public final void show() {
         super.show();
         a(1.0f, null);
-        bm.g3(new je5(this, (byte) 1), 16L);
+        am.g3(new je5(this, (byte) 1), 16L);
     }
 }

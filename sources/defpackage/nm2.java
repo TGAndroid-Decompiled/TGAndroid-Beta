@@ -13,18 +13,18 @@ import android.view.MotionEvent;
 import android.view.ViewGroup;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public abstract class nm2 extends EditTextBoldCursor {
-    public static final nua e2;
-    public static final nua f2;
-    public static final nua g2;
-    public static final nua h2;
+    public static final hua e2;
+    public static final hua f2;
+    public static final hua g2;
+    public static final hua h2;
     public float N1;
     public float O1;
     public float P1;
     public float Q1;
-    public fya R1;
-    public fya S1;
-    public fya T1;
-    public fya U1;
+    public zxa R1;
+    public zxa S1;
+    public zxa T1;
+    public zxa U1;
     public boolean V1;
     public float W1;
     public float X1;
@@ -36,32 +36,32 @@ public abstract class nm2 extends EditTextBoldCursor {
     public boolean d2;
 
     static {
-        nua nuaVar = new nua(new t32((byte) 17), new t32((byte) 18));
-        nuaVar.c = 100.0f;
-        e2 = nuaVar;
-        nua nuaVar2 = new nua(new t32((byte) 19), new t32((byte) 20));
-        nuaVar2.c = 100.0f;
-        f2 = nuaVar2;
-        nua nuaVar3 = new nua(new t32((byte) 21), new t32((byte) 22));
-        nuaVar3.c = 100.0f;
-        g2 = nuaVar3;
-        nua nuaVar4 = new nua(new t32((byte) 23), new t32((byte) 24));
-        nuaVar4.c = 100.0f;
-        h2 = nuaVar4;
+        hua huaVar = new hua(new p32((byte) 17), new p32((byte) 18));
+        huaVar.c = 100.0f;
+        e2 = huaVar;
+        hua huaVar2 = new hua(new p32((byte) 19), new p32((byte) 20));
+        huaVar2.c = 100.0f;
+        f2 = huaVar2;
+        hua huaVar3 = new hua(new p32((byte) 21), new p32((byte) 22));
+        huaVar3.c = 100.0f;
+        g2 = huaVar3;
+        hua huaVar4 = new hua(new p32((byte) 23), new p32((byte) 24));
+        huaVar4.c = 100.0f;
+        h2 = huaVar4;
     }
 
-    public static void D(fya fyaVar, float f) {
-        gya gyaVar = fyaVar.m;
-        if (gyaVar != null && f == ((float) gyaVar.i)) {
+    public static void D(zxa zxaVar, float f) {
+        aya ayaVar = zxaVar.m;
+        if (ayaVar != null && f == ((float) ayaVar.i)) {
             return;
         }
-        fyaVar.d();
-        gya gyaVar2 = new gya(f);
-        gyaVar2.b(400.0f);
-        gyaVar2.a(1.0f);
-        gyaVar2.i = f;
-        fyaVar.m = gyaVar2;
-        fyaVar.h();
+        zxaVar.d();
+        aya ayaVar2 = new aya(f);
+        ayaVar2.b(400.0f);
+        ayaVar2.a(1.0f);
+        ayaVar2.i = f;
+        zxaVar.m = ayaVar2;
+        zxaVar.h();
     }
 
     public final void B(float f) {
@@ -74,16 +74,16 @@ public abstract class nm2 extends EditTextBoldCursor {
 
     public final void E(float f) {
         D(this.T1, f * 100.0f);
-        fya fyaVar = this.U1;
-        fyaVar.d();
+        zxa zxaVar = this.U1;
+        zxaVar.d();
         if (f != 0.0f) {
-            gya l = nq1.l(1.0f, 500.0f, 0.75f);
+            aya l = kq1.l(1.0f, 500.0f, 0.75f);
             l.i = 100.0d;
-            fyaVar.m = l;
-            fyaVar.b = 100.0f;
-            fyaVar.c = true;
-            fyaVar.a = 4000.0f;
-            fyaVar.h();
+            zxaVar.m = l;
+            zxaVar.b = 100.0f;
+            zxaVar.c = true;
+            zxaVar.a = 4000.0f;
+            zxaVar.h();
             return;
         }
         this.Q1 = 1.0f;
@@ -110,7 +110,7 @@ public abstract class nm2 extends EditTextBoldCursor {
             this.X1 = 0.0f;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.c2 = ofFloat;
-            ofFloat.addUpdateListener(new eq1(this, (byte) 15));
+            ofFloat.addUpdateListener(new h02(this, (byte) 13));
             this.c2.setDuration(220L);
             this.c2.start();
         }
@@ -190,7 +190,7 @@ public abstract class nm2 extends EditTextBoldCursor {
                 }
                 setSelection(0);
                 if (this.V1) {
-                    bm.H3(this);
+                    am.H3(this);
                 }
             }
             this.d2 = false;

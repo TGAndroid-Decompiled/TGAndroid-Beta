@@ -4,30 +4,30 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class zj4 extends AnimatorListenerAdapter {
     public final byte a = 0;
-    public final i52 b;
+    public final e52 b;
 
-    public zj4(i52 i52Var) {
-        this.b = i52Var;
+    public zj4(e52 e52Var) {
+        this.b = e52Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        i52 i52Var = this.b;
+        e52 e52Var = this.b;
         switch (b) {
             case 0:
-                ((kk4) i52Var.d).m0.e();
+                ((kk4) e52Var.d).m0.e();
                 return;
             default:
-                bo4 bo4Var = i52Var.b;
-                bo4Var.setAlpha(1.0f);
-                tf9.w0(bo4Var);
-                ((kk4) i52Var.d).b.removeView(bo4Var);
+                ao4 ao4Var = e52Var.b;
+                ao4Var.setAlpha(1.0f);
+                kf9.w0(ao4Var);
+                ((kk4) e52Var.d).b.removeView(ao4Var);
                 return;
         }
     }
 
-    public zj4(i52 i52Var, tf9 tf9Var) {
-        this.b = i52Var;
+    public zj4(e52 e52Var, kf9 kf9Var) {
+        this.b = e52Var;
     }
 }

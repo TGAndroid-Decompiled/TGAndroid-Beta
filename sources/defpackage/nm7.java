@@ -1,16 +1,22 @@
 package defpackage;
-public final class nm7 extends Exception {
-    public final byte a;
 
-    public nm7(String str, Throwable th) {
-        super(str, th);
-        o5f.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
+import android.os.Build;
+import java.lang.reflect.Method;
+public final class nm7 {
+    public Method a;
+    public Method b;
+    public Method c;
+
+    public nm7(Method method, Method method2, Method method3) {
+        this.a = method;
+        this.b = method2;
+        this.c = method3;
     }
 
-    public nm7(String str, int i) {
-        super(str);
-        o5f.g(str, "Provided message must not be empty.");
-        this.a = i;
+    public static void a() {
+        if (Build.VERSION.SDK_INT < 29) {
+            return;
+        }
+        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
     }
 }

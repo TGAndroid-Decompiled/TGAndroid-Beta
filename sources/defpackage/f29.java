@@ -1,49 +1,285 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class f29 implements glc {
-    public final byte a;
-    public final k29 b;
-    public final TL_stars.SavedStarGift c;
+import java.util.HashSet;
+public final class f29 extends View implements nu7 {
+    public static final boolean p0;
+    public static final double q0;
+    public static final float[] r0;
+    public static final float[] s0;
+    public float E;
+    public float F;
+    public final fn G;
+    public float H;
+    public f5b I;
+    public final ArrayList J;
+    public final ArrayList K;
+    public final HashSet L;
+    public int M;
+    public final DecelerateInterpolator N;
+    public final LinearInterpolator O;
+    public final ArrayList P;
+    public float Q;
+    public float R;
+    public float S;
+    public boolean T;
+    public double U;
+    public long V;
+    public float W;
+    public boolean a;
+    public float a0;
+    public final int b;
+    public float b0;
+    public final long c;
+    public float c0;
+    public final u76 d;
+    public float d0;
+    public boolean e;
+    public float e0;
+    public ly8 f;
+    public boolean f0;
+    public boolean g0;
+    public float h;
+    public float h0;
+    public float i0;
+    public float j0;
+    public long k0;
+    public float l0;
+    public float m0;
+    public float n;
+    public VelocityTracker n0;
+    public e29 o0;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public f29(k29 k29Var, TL_stars.SavedStarGift savedStarGift, byte b) {
-        this.a = b;
-        this.b = k29Var;
-        this.c = savedStarGift;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 33) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p0 = z;
+        q0 = 0.3839724354387525d;
+        r0 = new float[]{-24.0f, 16.0f, -8.0f, 28.0f, -16.0f, 6.0f};
+        s0 = new float[]{1.0f, 0.9f, 1.06f, 0.95f, 1.03f, 0.88f};
+    }
+
+    public f29(Context context, int i, long j, u76 u76Var) {
+        super(context);
+        this.a = p0;
+        this.e = true;
+        this.G = new fn(this, 0L, 350L, r63.h);
+        this.H = 1.0f;
+        this.J = new ArrayList();
+        this.K = new ArrayList();
+        this.L = new HashSet();
+        this.N = new DecelerateInterpolator();
+        this.O = new LinearInterpolator();
+        this.P = new ArrayList();
+        this.a0 = 1.0f;
+        this.m0 = 1.0f;
+        this.b = i;
+        this.c = j;
+        this.d = u76Var;
+    }
+
+    public final void a(Canvas canvas, boolean z) {
+        boolean z2;
+        if (this.T) {
+            canvas.save();
+            canvas.clipRect(0.0f, 0.0f, getWidth(), this.E);
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.P;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                e29 e29Var = (e29) arrayList.get(i);
+                if (e29Var.s >= 0.0f) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (z2 == z && e29Var.t > 0.0f) {
+                    float a = e29Var.o.a(0.1f) * e29Var.r;
+                    float M = am.M(21.0f) * a;
+                    RectF rectF = e29Var.n;
+                    float f = e29Var.p;
+                    float f2 = e29Var.q;
+                    rectF.set(f - M, f2 - M, f + M, f2 + M);
+                    canvas.save();
+                    canvas.translate(e29Var.p, e29Var.q);
+                    canvas.scale(a, a);
+                    if (e29Var.k != null && canvas.isHardwareAccelerated()) {
+                        e29Var.k.setAlpha((int) (e29Var.t * 255.0f));
+                        canvas.drawCircle(0.0f, 0.0f, am.M(10.0f) + am.M(21.0f), e29Var.k);
+                    } else {
+                        Paint paint = e29Var.j;
+                        if (paint != null) {
+                            paint.setAlpha((int) (e29Var.t * 255.0f));
+                            canvas.drawCircle(0.0f, 0.0f, am.M(10.0f) + am.M(21.0f), e29Var.j);
+                        }
+                    }
+                    e29Var.g.d();
+                    e29Var.g.b(canvas, jwb.r1(0.9f, -1), e29Var.t);
+                    if (e29Var.l != null) {
+                        int M2 = am.M(26.0f);
+                        int i2 = (-M2) / 2;
+                        int i3 = M2 / 2;
+                        e29Var.l.setBounds(i2, i2, i3, i3);
+                        e29Var.l.setAlpha((int) (e29Var.t * 255.0f));
+                        e29Var.l.draw(canvas);
+                    }
+                    canvas.restore();
+                }
+                i++;
+            }
+            canvas.restore();
+            if (!z) {
+                if (ae6.e(131072) || this.W != 0.0f || this.g0) {
+                    postInvalidateOnAnimation();
+                }
+            }
+        }
+    }
+
+    public final boolean b(float f, float f2) {
+        if (this.a && this.e && this.T && getVisibility() == 0 && getAlpha() >= 1.0f && this.h <= 0.0f && this.n >= 1.0f && f2 <= this.E && Math.abs(f - this.b0) <= this.d0 && Math.abs(f2 - this.c0) <= this.e0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f29.c():void");
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TL_stars.SavedStarGift savedStarGift = this.c;
-        k29 k29Var = this.b;
-        switch (b) {
-            case 0:
-                k29Var.a.e.b(new f29(k29Var, savedStarGift, (byte) 1), (String) obj);
-                return;
-            default:
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                goa goaVar = k29Var.a;
-                i5b i5bVar = goaVar.e;
-                int i = tL_starGiftCollection.collection_id;
-                i5bVar.getClass();
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(savedStarGift);
-                i5bVar.a(i, arrayList);
-                goaVar.f(true);
-                lrc lrcVar = goaVar.n;
-                int i2 = tL_starGiftCollection.collection_id;
-                lrcVar.e(i2, goaVar.e.f(i2) + 1);
-                e eVar = goaVar.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).u3(true);
-                }
-                goaVar.r();
-                m41.b0(eVar).R(savedStarGift.gift.getDocument(), bm.V2(kh6.a0(null, null, 2131750347, h3b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ru7.J3 && ((Long) objArr[0]).longValue() == this.c) {
+            c();
         }
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f29.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    public View getFrontLayer() {
+        if (!this.a) {
+            return null;
+        }
+        ly8 ly8Var = this.f;
+        if (ly8Var == null) {
+            ly8 ly8Var2 = new ly8((byte) 1, getContext(), this);
+            this.f = ly8Var2;
+            return ly8Var2;
+        }
+        return ly8Var;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        ly8 ly8Var = this.f;
+        if (ly8Var != null) {
+            ly8Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ru7.f(this.b).b(this, ru7.J3);
+        ArrayList arrayList = this.K;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((e29) obj).l.b(this);
+        }
+        c();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ru7.f(this.b).n(this, ru7.J3);
+        ArrayList arrayList = this.K;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((e29) obj).l.o(this);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f29.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setActionBarActionMode(float f) {
+        this.s = f;
+        invalidate();
+    }
+
+    public void setActive(boolean z) {
+        this.e = z;
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        ly8 ly8Var = this.f;
+        if (ly8Var != null) {
+            ly8Var.invalidate();
+        }
+    }
+
+    public void setBubbles(boolean z) {
+        boolean z2;
+        if (p0 && z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a = z2;
+    }
+
+    public void setExpandCoords(float f) {
+        this.E = f;
+        invalidate();
+    }
+
+    public void setExpandProgress(float f) {
+        if (this.h != f) {
+            this.h = f;
+            invalidate();
+        }
+    }
+
+    public void setProgressToStoriesInsets(float f) {
+        if (this.H == f) {
+            return;
+        }
+        this.H = f;
+        invalidate();
     }
 }

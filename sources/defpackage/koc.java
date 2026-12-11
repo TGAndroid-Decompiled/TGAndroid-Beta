@@ -1,6 +1,12 @@
 package defpackage;
-public interface koc {
-    void f(float f);
+public final class koc {
+    public final double a;
+    public final int b;
+    public final int c;
 
-    void g(float f);
+    public koc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
+    }
 }

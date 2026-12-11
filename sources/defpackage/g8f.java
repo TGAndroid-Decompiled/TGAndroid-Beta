@@ -1,17 +1,14 @@
 package defpackage;
-public final class g8f implements sy7 {
-    public static final g8f a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+import android.text.Spannable;
+public abstract class g8f {
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        Object[] spans;
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
+            }
         }
-        throw new ClassCastException();
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

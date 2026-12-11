@@ -1,14 +1,33 @@
 package defpackage;
-public final class lbc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+public final class lbc implements Runnable {
+    public final byte a;
+    public final qkc b;
+    public final String c;
+
+    public lbc(qkc qkcVar, String str, byte b) {
+        this.a = b;
+        this.b = qkcVar;
+        this.c = str;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        qkc qkcVar = this.b;
+        switch (b) {
+            case 0:
+                qkcVar.a(str, Boolean.FALSE);
+                return;
+            case 1:
+                qkcVar.a(null, str);
+                return;
+            case 2:
+                qkcVar.a(null, str);
+                return;
+            default:
+                qkcVar.a(null, str);
+                return;
+        }
+    }
 }

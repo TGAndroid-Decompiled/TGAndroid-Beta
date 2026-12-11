@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 public final class py2 extends o8 {
-    public final uy2 p;
+    public final ry2 p;
 
-    public py2(uy2 uy2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.p = uy2Var;
+    public py2(ry2 ry2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ry2Var;
     }
 
     @Override
     public final void dismiss() {
         d(true);
-        yy2 yy2Var = this.p.a;
-        yy2Var.k = null;
-        yy2Var.K = false;
-        if (yy2Var.R) {
-            yy2Var.b();
+        vy2 vy2Var = this.p.a;
+        vy2Var.k = null;
+        vy2Var.K = false;
+        if (vy2Var.R) {
+            vy2Var.b();
         }
     }
 }

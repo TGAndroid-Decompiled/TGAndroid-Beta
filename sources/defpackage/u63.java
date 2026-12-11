@@ -1,27 +1,24 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.Layout;
+import java.util.List;
 public final class u63 {
-    public CharSequence a = null;
-    public Bitmap b = null;
-    public Layout.Alignment c = null;
-    public Layout.Alignment d = null;
-    public float e = -3.4028235E38f;
-    public int f = Integer.MIN_VALUE;
-    public int g = Integer.MIN_VALUE;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public int j = Integer.MIN_VALUE;
-    public float k = -3.4028235E38f;
-    public float l = -3.4028235E38f;
-    public final float m = -3.4028235E38f;
-    public final boolean n = false;
-    public final int o = -16777216;
-    public int p = Integer.MIN_VALUE;
-    public float q;
+    public static final m61 c = new m61(new y41((byte) 2), eq7.b);
+    public static final u63 d;
+    public static final String e;
+    public static final String f;
+    public final dh9 a;
+    public final long b;
 
-    public final v63 a() {
-        return new v63(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
+    static {
+        zt5 zt5Var = bu5.b;
+        d = new u63(0L, dh9.e);
+        String str = nkc.a;
+        e = "0";
+        f = "1";
+    }
+
+    public u63(long j, List list) {
+        this.a = bu5.w(c, list);
+        this.b = j;
     }
 }

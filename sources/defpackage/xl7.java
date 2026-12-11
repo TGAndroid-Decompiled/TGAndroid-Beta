@@ -1,70 +1,48 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public final class xl7 {
-    public final vl7[] a;
-    public final long b;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public abstract class xl7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public xl7(List list) {
-        this((vl7[]) list.toArray(new vl7[0]));
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    public final xl7 a(vl7... vl7VarArr) {
-        if (vl7VarArr.length == 0) {
-            return this;
-        }
-        String str = wkc.a;
-        vl7[] vl7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(vl7VarArr2, vl7VarArr2.length + vl7VarArr.length);
-        System.arraycopy(vl7VarArr, 0, copyOf, vl7VarArr2.length, vl7VarArr.length);
-        return new xl7(this.b, (vl7[]) copyOf);
-    }
-
-    public final xl7 b(xl7 xl7Var) {
-        if (xl7Var == null) {
-            return this;
-        }
-        return a(xl7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && xl7.class == obj.getClass()) {
-            xl7 xl7Var = (xl7) obj;
-            if (Arrays.equals(this.a, xl7Var.a) && this.b == xl7Var.b) {
-                return true;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else if (read == 10) {
+                break;
+            } else if (read != 13) {
+                byteArrayOutputStream.write(read);
+            } else {
+                int read2 = inputStream.read();
+                if (read2 == -1) {
+                    byteArrayOutputStream.write(read);
+                    break;
+                } else if (read2 == 10) {
+                    break;
+                } else {
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return i2f.b(this.b) + (Arrays.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        String n;
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        if (j == -9223372036854775807L) {
-            n = "";
-        } else {
-            n = j07.n(j, ", presentationTimeUs=");
-        }
-        sb.append(n);
-        return sb.toString();
-    }
-
-    public xl7(long j, vl7... vl7VarArr) {
-        this.b = j;
-        this.a = vl7VarArr;
-    }
-
-    public xl7(vl7... vl7VarArr) {
-        this(-9223372036854775807L, vl7VarArr);
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

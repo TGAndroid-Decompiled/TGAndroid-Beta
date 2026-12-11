@@ -1,44 +1,42 @@
 package defpackage;
-public final class nuf {
-    public final erf a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public nuf(erf erfVar, String str, Object[] objArr) {
-        this.a = erfVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class nuf extends h55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            } else {
-                this.d = i | (charAt2 << i3);
-                return;
-            }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        if (queryLocalInterface instanceof zpe) {
+            return (zpe) queryLocalInterface;
         }
+        return new zpe(iBinder);
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        if ((i & 4) == 4) {
-            return 3;
-        }
-        return 2;
+    @Override
+    public final hb4[] f() {
+        return yrd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class wi2 extends z06 implements vi2 {
+public final class wi2 extends x06 implements vi2 {
     public final yi2 e;
 
     public wi2(yi2 yi2Var) {
@@ -12,7 +12,7 @@ public final class wi2 extends z06 implements vi2 {
     }
 
     @Override
-    public final v06 getParent() {
+    public final t06 getParent() {
         return j();
     }
 
@@ -23,6 +23,6 @@ public final class wi2 extends z06 implements vi2 {
 
     @Override
     public final void l(Throwable th) {
-        ((j16) this.e).i(j());
+        ((h16) this.e).i(j());
     }
 }

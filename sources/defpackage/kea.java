@@ -1,70 +1,117 @@
 package defpackage;
 
+import android.content.Context;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class kea implements RequestDelegate {
-    public final byte a = 2;
-    public final qfa b;
-    public final Object c;
-    public final pa7 d;
+import org.telegram.ui.ActionBar.e;
+public final class kea implements Runnable {
+    public final byte a = 0;
+    public final ifa b;
+    public final TLObject c;
+    public final ca7 d;
     public final String e;
-    public final Object f;
-    public final boolean g;
-    public final Object h;
-    public final Object i;
-    public final Object j;
-    public final boolean k;
-    public final Object l;
+    public final uea f;
+    public final boolean h;
+    public final uea n;
+    public final Object r;
+    public final HashMap s;
+    public final boolean w;
+    public final Object x;
+    public final TLObject y;
 
-    public kea(qfa qfaVar, String str, List list, boolean z, pa7 pa7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, kw1 kw1Var, TwoStepVerificationActivity twoStepVerificationActivity, TLObject[] tLObjectArr, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, boolean z2) {
-        this.b = qfaVar;
+    public kea(ifa ifaVar, TLObject tLObject, TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer, TLObject tLObject2, ca7 ca7Var, String str, uea ueaVar, boolean z, uea ueaVar2, Object obj, HashMap hashMap, boolean z2) {
+        this.b = ifaVar;
+        this.c = tLObject;
+        this.y = tL_messages_addPollAnswer;
+        this.x = tLObject2;
+        this.d = ca7Var;
         this.e = str;
-        this.l = list;
-        this.g = z;
-        this.d = pa7Var;
-        this.c = keyboardButtonProto;
-        this.f = kw1Var;
-        this.h = twoStepVerificationActivity;
-        this.i = tLObjectArr;
-        this.j = tL_inputCheckPasswordSRP;
-        this.k = z2;
+        this.f = ueaVar;
+        this.h = z;
+        this.n = ueaVar2;
+        this.r = obj;
+        this.s = hashMap;
+        this.w = z2;
     }
 
     @Override
-    public final void run(final org.telegram.tgnet.TLObject r21, final org.telegram.tgnet.TLRPC.TL_error r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kea.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.y;
+        Object obj = this.x;
+        switch (b) {
+            case 0:
+                TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer = (TLRPC.TL_messages_addPollAnswer) tLObject;
+                TLObject tLObject2 = (TLObject) obj;
+                TLObject tLObject3 = this.c;
+                boolean z = tLObject3 instanceof TLRPC.TL_messageMediaDocument;
+                ifa ifaVar = this.b;
+                ca7 ca7Var = this.d;
+                String str = this.e;
+                uea ueaVar = this.f;
+                boolean z2 = this.h;
+                uea ueaVar2 = this.n;
+                Object obj2 = this.r;
+                HashMap hashMap = this.s;
+                boolean z3 = this.w;
+                if (z) {
+                    TLRPC.Document document = ((TLRPC.TL_messageMediaDocument) tLObject3).document;
+                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                    tL_inputDocument.id = document.id;
+                    tL_inputDocument.access_hash = document.access_hash;
+                    tL_inputDocument.file_reference = document.file_reference;
+                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
+                    tL_inputMediaDocument.id = tL_inputDocument;
+                    tL_messages_addPollAnswer.answer.input_media = tL_inputMediaDocument;
+                    ifaVar.N(tLObject2, ca7Var, str, ueaVar, z2, ueaVar2, obj2, hashMap, z3);
+                    return;
+                } else if (tLObject3 instanceof TLRPC.TL_messageMediaPhoto) {
+                    TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) tLObject3).photo;
+                    TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+                    tL_inputPhoto.id = photo.id;
+                    tL_inputPhoto.access_hash = photo.access_hash;
+                    tL_inputPhoto.file_reference = photo.file_reference;
+                    TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto = new TLRPC.TL_inputMediaPhoto();
+                    tL_inputMediaPhoto.id = tL_inputPhoto;
+                    tL_messages_addPollAnswer.answer.input_media = tL_inputMediaPhoto;
+                    ifaVar.N(tLObject2, ca7Var, str, ueaVar, z2, ueaVar2, obj2, hashMap, z3);
+                    return;
+                } else if (ueaVar2 != null) {
+                    ueaVar2.c();
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                e eVar = (e) obj;
+                Context context = eVar.getContext();
+                ewb resourceProvider = eVar.getResourceProvider();
+                hk j = hk.j(((TLRPC.TL_inputMediaStakeDice) tLObject).ton_amount, ik.b);
+                ifa ifaVar2 = this.b;
+                TLObject tLObject4 = this.c;
+                ca7 ca7Var2 = this.d;
+                new bqb(context, resourceProvider, j, new eda(ifaVar2, tLObject4, ca7Var2, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 0)).show();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(ca7Var2);
+                ifaVar2.g(arrayList);
+                return;
+        }
     }
 
-    public kea(qfa qfaVar, TLObject tLObject, pa7 pa7Var, String str, cfa cfaVar, boolean z, cfa cfaVar2, Object obj, HashMap hashMap, boolean z2, TLRPC.Message message) {
-        this.b = qfaVar;
+    public kea(ifa ifaVar, e eVar, TLRPC.TL_inputMediaStakeDice tL_inputMediaStakeDice, TLObject tLObject, ca7 ca7Var, String str, uea ueaVar, boolean z, uea ueaVar2, Object obj, HashMap hashMap, boolean z2) {
+        this.b = ifaVar;
+        this.x = eVar;
+        this.y = tL_inputMediaStakeDice;
         this.c = tLObject;
-        this.d = pa7Var;
+        this.d = ca7Var;
         this.e = str;
-        this.f = cfaVar;
-        this.g = z;
-        this.h = cfaVar2;
-        this.i = obj;
-        this.j = hashMap;
-        this.k = z2;
-        this.l = message;
-    }
-
-    public kea(qfa qfaVar, TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer, TLObject tLObject, pa7 pa7Var, String str, cfa cfaVar, boolean z, cfa cfaVar2, Object obj, HashMap hashMap, boolean z2) {
-        this.b = qfaVar;
-        this.l = tL_messages_addPollAnswer;
-        this.c = tLObject;
-        this.d = pa7Var;
-        this.e = str;
-        this.f = cfaVar;
-        this.g = z;
-        this.h = cfaVar2;
-        this.i = obj;
-        this.j = hashMap;
-        this.k = z2;
+        this.f = ueaVar;
+        this.h = z;
+        this.n = ueaVar2;
+        this.r = obj;
+        this.s = hashMap;
+        this.w = z2;
     }
 }

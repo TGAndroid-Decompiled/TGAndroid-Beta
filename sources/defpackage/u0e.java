@@ -1,7 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface u0e extends Future {
-    void c(Runnable runnable, Executor executor);
+import android.os.Build;
+public abstract class u0e {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
+    }
 }

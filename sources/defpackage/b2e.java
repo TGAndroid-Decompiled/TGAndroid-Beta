@@ -1,24 +1,17 @@
 package defpackage;
+public final class b2e implements fy7 {
+    public static final b2e a = new Object();
 
-import java.io.File;
-public abstract class b2e {
-    public static boolean a(File file) {
-        if (file.isDirectory()) {
-            File[] listFiles = file.listFiles();
-            if (listFiles == null) {
-                return false;
-            }
-            boolean z = true;
-            for (File file2 : listFiles) {
-                if (a(file2) && z) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            return z;
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        file.delete();
-        return true;
+        throw new ClassCastException();
     }
 }

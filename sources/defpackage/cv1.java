@@ -1,18 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public abstract class cv1 extends hf9 implements xeb {
-    public final kw1 g3;
+import android.graphics.RectF;
+public final class cv1 implements Runnable {
+    public final byte a;
+    public final td2 b;
+    public final RectF c;
 
-    public cv1(kw1 kw1Var, Context context, iw1 iw1Var) {
-        super(context, iw1Var);
-        this.g3 = kw1Var;
+    public cv1(td2 td2Var, RectF rectF, byte b) {
+        this.a = b;
+        this.b = td2Var;
+        this.c = rectF;
     }
 
     @Override
-    public final void b(int[] iArr) {
-        kw1 kw1Var = this.g3;
-        iArr[0] = ((int) kw1Var.R9) - bm.M(4.0f);
-        iArr[1] = op9.f(3.0f, kw1Var.A0.getPaddingBottom(), kw1Var.A0.getMeasuredHeight());
+    public final void run() {
+        byte b = this.a;
+        RectF rectF = this.c;
+        td2 td2Var = this.b;
+        switch (b) {
+            case 0:
+                am.g3(new cv1(td2Var, rectF, (byte) 1), 400L);
+                return;
+            default:
+                if (td2Var.getScrimBlockBounds() == rectF) {
+                    td2Var.setScrimBlockBounds(null);
+                    return;
+                }
+                return;
+        }
     }
 }

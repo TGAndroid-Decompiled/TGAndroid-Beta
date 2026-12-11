@@ -14,8 +14,8 @@ public class ls extends ImageView {
     public ls(Context context) {
         super(context);
         this.b = new Path();
-        this.c = bm.M(5.0f);
-        this.d = bm.M(42.0f);
+        this.c = am.M(5.0f);
+        this.d = am.M(42.0f);
     }
 
     @Override

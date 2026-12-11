@@ -21,27 +21,27 @@ public final class qo2 extends FrameLayout {
         this.a = textView;
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.o());
-        addView(textView, k1f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        textView.setTypeface(am.o());
+        addView(textView, b1f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
         no2 no2Var = new no2(to2Var, context);
         this.b = no2Var;
-        addView(no2Var, k1f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        addView(no2Var, b1f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.c = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(nwb.b0(bm.M(10.0f), 436207615));
+        editTextBoldCursor.setBackground(jwb.b0(am.M(10.0f), 436207615));
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setTextColor(-1);
         editTextBoldCursor.setGravity(17);
         editTextBoldCursor.setSingleLine();
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(kh6.M0(2131751312, null), 6);
+        editTextBoldCursor.setImeActionLabel(jh6.M0(2131751313, null), 6);
         editTextBoldCursor.setInputType(2);
-        editTextBoldCursor.setTypeface(bm.o());
-        editTextBoldCursor.addTextChangedListener(new b00(this));
+        editTextBoldCursor.setTypeface(am.o());
+        editTextBoldCursor.addTextChangedListener(new a00(this));
         editTextBoldCursor.setOnFocusChangeListener(new cu0(this, (byte) 2));
-        editTextBoldCursor.setOnEditorActionListener(new gi((byte) 2));
-        addView(editTextBoldCursor, k1f.e(72, 36, 85));
+        editTextBoldCursor.setOnEditorActionListener(new fi((byte) 2));
+        addView(editTextBoldCursor, b1f.e(72, 36, 85));
     }
 
     public final void a(int i) {
@@ -51,13 +51,13 @@ public final class qo2 extends FrameLayout {
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
-                    textView.setText(kh6.M0(2131747333, null).toUpperCase());
+                    textView.setText(jh6.M0(2131747325, null).toUpperCase());
                 }
             } else {
-                textView.setText(kh6.M0(2131747332, null).toUpperCase());
+                textView.setText(jh6.M0(2131747324, null).toUpperCase());
             }
         } else {
-            textView.setText(kh6.M0(2131747330, null).toUpperCase());
+            textView.setText(jh6.M0(2131747322, null).toUpperCase());
         }
         b();
     }
@@ -90,6 +90,6 @@ public final class qo2 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(52.0f), 1073741824));
     }
 }

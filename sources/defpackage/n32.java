@@ -1,35 +1,33 @@
 package defpackage;
+public final class n32 implements ud, u32, ny4 {
+    public final w32 a;
 
-import android.content.Context;
-import android.view.View;
-public final class n32 extends rgc {
-    static {
-        rgc.h(new rgc());
-    }
-
-    public static sgc i(CharSequence charSequence, String str) {
-        sgc L = sgc.L(n32.class);
-        L.m = str;
-        L.n = charSequence;
-        return L;
+    public n32(w32 w32Var) {
+        this.a = w32Var;
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        o32 o32Var = (o32) view;
-        CharSequence charSequence = sgcVar.m;
-        CharSequence charSequence2 = sgcVar.n;
-        o32Var.b.setText(charSequence);
-        o32Var.c.setText(charSequence2);
+    public final void e(boolean z) {
+        w32 w32Var = this.a;
+        if (!w32Var.c0()) {
+            w32Var.U.d(0.0f);
+        }
     }
 
     @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        return new o32(context, iwbVar);
+    public final Object j(Object obj) {
+        boolean z;
+        Void r1 = (Void) obj;
+        if (this.a.d.y2.getKeyboardHeight() >= am.M(20.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void p(ce ceVar, int i) {
+        this.a.d.dismiss();
     }
 }

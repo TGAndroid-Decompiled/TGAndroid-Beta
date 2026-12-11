@@ -1,4 +1,12 @@
 package defpackage;
 public interface u9d {
-    Object run();
+    void b(boolean z);
+
+    void d();
+
+    void i();
+
+    void j();
+
+    void setCursor(String str);
 }

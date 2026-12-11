@@ -1,12 +1,11 @@
 package defpackage;
-public final class tsa {
-    public final String a;
-    public final String b;
-    public final nsa c;
 
-    public tsa(nsa nsaVar, String str, String str2) {
-        this.c = nsaVar;
-        this.a = str;
-        this.b = str2;
-    }
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public interface tsa {
+    float f(RecyclerView recyclerView);
+
+    RecyclerView j(View view);
+
+    void r(RecyclerView recyclerView);
 }

@@ -1,5 +1,8 @@
 package defpackage;
 
-import android.graphics.drawable.StateListDrawable;
-public final class bwb extends StateListDrawable {
+import java.util.HashSet;
+public interface bwb {
+    void addColorKeys(HashSet hashSet);
+
+    void updateColors();
 }

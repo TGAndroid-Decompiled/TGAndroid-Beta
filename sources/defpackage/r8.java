@@ -35,18 +35,18 @@ public final class r8 implements View.OnTouchListener {
             case 23:
             case 24:
             case 25:
-            case 26:
-            case 27:
                 break;
-            default:
+            case 26:
+                int i = ChatActivityEnterView.W7;
+                break;
+            case 27:
                 if (motionEvent.getActionMasked() == 0 && view.getParent() != null) {
                     view.getParent().requestDisallowInterceptTouchEvent(true);
                     return false;
                 }
                 return false;
-            case 28:
-                int i = ChatActivityEnterView.W7;
-                break;
+            default:
+                return true;
         }
         return true;
     }

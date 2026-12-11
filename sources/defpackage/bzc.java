@@ -1,11 +1,24 @@
 package defpackage;
+public final class bzc implements Runnable {
+    public final byte a;
+    public final czc b;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class bzc extends ShapeDrawable.ShaderFactory {
+    public bzc(czc czcVar, byte b) {
+        this.a = b;
+        this.b = czcVar;
+    }
+
     @Override
-    public final Shader resize(int i, int i2) {
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
+    public final void run() {
+        byte b = this.a;
+        czc czcVar = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new bzc(czcVar, (byte) 1));
+                return;
+            default:
+                czcVar.a();
+                return;
+        }
     }
 }

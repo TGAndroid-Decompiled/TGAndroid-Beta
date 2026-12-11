@@ -1,11 +1,11 @@
 package defpackage;
-public enum k3c extends g5c {
+public enum k3c extends a5c {
     public k3c() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("ScriptDataDoubleEscapeEnd", 32);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        g5c.a(q2cVar, ul1Var, g5c.S, g5c.L);
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a5c.a(k2cVar, rl1Var, a5c.L, a5c.S);
     }
 }

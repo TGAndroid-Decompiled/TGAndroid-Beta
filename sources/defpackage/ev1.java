@@ -1,51 +1,41 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
-public final class ev1 implements Runnable {
+import org.telegram.tgnet.TLRPC;
+public final class ev1 implements sk7 {
     public final byte a;
-    public final uv1 b;
-    public final pa7 c;
+    public final Object b;
+    public final Object c;
 
-    public ev1(uv1 uv1Var, pa7 pa7Var, byte b) {
+    public ev1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = uv1Var;
-        this.c = pa7Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void a(int i) {
+        l41 l41Var;
         byte b = this.a;
-        pa7 pa7Var = this.c;
-        uv1 uv1Var = this.b;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                kw1 kw1Var = uv1Var.a;
-                kw1Var.i6();
-                UndoView undoView = kw1Var.N3;
-                if (undoView != null) {
-                    if (kw1Var.a0.getVisibility() == 0 && kw1Var.T.getVisibility() != 0) {
-                        i = 16;
+                TLRPC.Document document = (TLRPC.Document) obj;
+                hw1 hw1Var = ((rv1) obj2).a;
+                if (i > 0 && hw1Var.getParentActivity() != null && hw1Var.fragmentView != null) {
+                    m41 b0 = m41.b0(hw1Var);
+                    if (ca7.K3(document)) {
+                        l41Var = l41.H;
                     } else {
-                        i = 17;
+                        l41Var = l41.J;
                     }
-                    undoView.k(0L, i, pa7Var.C0(), null, null, new ev1(uv1Var, pa7Var, (byte) 2));
+                    b0.m(l41Var, i, 0, 0, hw1Var.Ha).j();
                     return;
                 }
-                return;
-            case 1:
-                kw1 kw1Var2 = uv1Var.a;
-                kw1Var2.uc = pa7Var.f1();
-                kw1Var2.vc = 0;
                 return;
             default:
-                kw1 kw1Var3 = uv1Var.a;
-                if (kw1Var3.r5()) {
-                    ofa b2 = ofa.b(pa7Var.C0(), kw1Var3.l6, kw1Var3.F5, kw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = kw1Var3.X6();
-                    kw1Var3.getSendMessagesHelper().q0(b2);
-                    return;
-                }
+                ((int[]) obj2)[0] = i;
+                ((fe2) obj).run();
                 return;
         }
     }

@@ -1,249 +1,128 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class ue8 {
-    public static final List m;
-    public static final List n;
-    public static final int o;
-    public static final int p;
-    public static final int q;
-    public static final ue8[] r;
-    public final SharedPreferences a;
-    public final ArrayList b;
-    public final HashMap c;
-    public List d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public float i;
-    public String j;
-    public boolean k;
-    public boolean l;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class ue8 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public final Activity c;
+    public final cf8 d;
 
-    static {
-        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
-        m = asList;
-        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
-        n = asList2;
-        int size = asList.size();
-        o = size;
-        int size2 = asList2.size();
-        p = size2;
-        q = size + size2;
-        r = new ue8[4];
+    public ue8(cf8 cf8Var, Activity activity, Activity activity2) {
+        super(activity);
+        this.d = cf8Var;
+        this.c = activity2;
+        this.a = new RectF();
     }
 
-    public ue8(int i) {
-        List list;
-        int i2 = q;
-        this.b = new ArrayList(i2);
-        HashMap hashMap = new HashMap(e21.a.size());
-        this.c = hashMap;
-        this.d = new ArrayList(i2);
-        int i3 = 0;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
-        this.a = sharedPreferences;
-        this.f = sharedPreferences.getInt("brush", 0);
-        this.i = sharedPreferences.getFloat("weight", 0.5f);
-        this.j = sharedPreferences.getString("typeface", "roboto");
-        this.g = sharedPreferences.getInt("text_alignment", 0);
-        this.h = sharedPreferences.getInt("text_type", 0);
-        this.k = sharedPreferences.getBoolean("fill_shapes", false);
-        int i4 = 0;
-        while (i4 < o) {
-            i4 = bh4.g((int) sharedPreferences.getLong(op9.k(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        cf8 cf8Var = this.d;
+        Paint paint = cf8Var.q1;
+        int i = cf8Var.r1 - cf8Var.r0;
+        int M = am.M(30.0f) + getMeasuredHeight() + cf8Var.r0;
+        float M2 = am.M(12.0f);
+        int i2 = cf8Var.r0;
+        if (i + i2 < M2) {
+            f = 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2);
+        } else {
+            f = 1.0f;
         }
-        while (true) {
-            if (i3 < e21.a.size()) {
-                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(op9.k(i3, "brush_color_"), ((e21) list.get(i3)).b())));
-                i3++;
-            } else {
-                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
-                return;
+        int i3 = am.m;
+        int i4 = i + i3;
+        cf8Var.q0.setBounds(0, i4, getMeasuredWidth(), M - i3);
+        cf8Var.q0.draw(canvas);
+        if (f != 1.0f) {
+            paint.setColor(jwb.w0(jwb.h5, cf8Var.H0));
+            int i5 = cf8Var.r0 + i4;
+            RectF rectF = this.a;
+            rectF.set(cf8Var.s0, cf8Var.r0 + i4, getMeasuredWidth() - cf8Var.s0, am.M(24.0f) + i5);
+            float f2 = M2 * f;
+            canvas.drawRoundRect(rectF, f2, f2, paint);
+        }
+        int w0 = jwb.w0(jwb.h5, cf8Var.H0);
+        paint.setColor(Color.argb((int) (cf8Var.k1.getAlpha() * 255.0f), (int) (Color.red(w0) * 0.8f), (int) (Color.green(w0) * 0.8f), (int) (Color.blue(w0) * 0.8f)));
+        canvas.drawRect(cf8Var.s0, 0.0f, getMeasuredWidth() - cf8Var.s0, am.m, paint);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            cf8 cf8Var = this.d;
+            if (cf8Var.r1 != 0 && motionEvent.getY() < cf8Var.r1 && cf8Var.k1.getAlpha() == 0.0f) {
+                cf8Var.dismiss();
+                return true;
             }
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public static ue8 e(int i) {
-        ue8[] ue8VarArr = r;
-        if (ue8VarArr[i] == null) {
-            ue8VarArr[i] = new ue8(i);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        cf8 cf8Var = this.d;
+        cf8Var.p1 = true;
+        super.onLayout(z, i, i2, i3, i4);
+        cf8Var.p1 = false;
+        cf8Var.z0(false);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        this.b = true;
+        cf8 cf8Var = this.d;
+        ve8 ve8Var = cf8Var.i1;
+        int i4 = cf8Var.s0;
+        setPadding(i4, am.m, i4, 0);
+        this.b = false;
+        int paddingTop = size - getPaddingTop();
+        View.MeasureSpec.getSize(i);
+        ((FrameLayout.LayoutParams) cf8Var.l1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+        this.b = true;
+        int M = am.M(80.0f);
+        av4 av4Var = cf8Var.h1;
+        int i5 = ((cf8) av4Var.a).u1;
+        for (int i6 = 0; i6 < i5; i6++) {
+            ViewGroup T = av4Var.T(this.c, i6);
+            T.measure(i, 0);
+            M += T.getMeasuredHeight();
         }
-        return ue8VarArr[i];
-    }
-
-    public final void a() {
-        this.d.clear();
-        this.d.addAll(m);
-        SharedPreferences.Editor edit = this.a.edit();
-        for (int i = 0; i < e21.a.size(); i++) {
-            edit.remove("brush_color_" + i);
+        if (M < paddingTop) {
+            i3 = paddingTop - M;
+        } else {
+            i3 = paddingTop / 5;
         }
-        edit.remove("brush_color_-1");
-        this.c.clear();
-        edit.apply();
-        g();
-    }
-
-    public final int b(int i) {
-        int i2 = q;
-        if (i >= 0 && i < i2) {
-            List list = n;
-            ArrayList arrayList = new ArrayList(list);
-            arrayList.addAll(this.b);
-            if (i >= arrayList.size()) {
-                int i3 = p;
-                if (i < i3) {
-                    return ((Integer) list.get(i)).intValue();
-                }
-                return ((Integer) m.get(i - i3)).intValue();
-            }
-            return ((Integer) arrayList.get(i)).intValue();
+        if (ve8Var.getPaddingTop() != i3) {
+            ve8Var.getPaddingTop();
+            ve8Var.setPadding(0, i3, 0, 0);
         }
-        hu3.g(op9.k(i2, "Color palette index should be in range 0 ... "));
-        return 0;
+        this.b = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
     }
 
-    public final int c() {
-        long b;
-        Integer valueOf = Integer.valueOf(this.f);
-        HashMap hashMap = this.c;
-        Integer num = (Integer) hashMap.get(valueOf);
-        if (num == null) {
-            String str = "brush_color_" + this.f;
-            int i = this.f;
-            if (i == -1) {
-                b = -1;
-            } else {
-                b = ((e21) e21.a.get(i)).b();
-            }
-            num = Integer.valueOf((int) this.a.getLong(str, b));
-            hashMap.put(Integer.valueOf(this.f), num);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.d.I && super.onTouchEvent(motionEvent)) {
+            return true;
         }
-        return num.intValue();
+        return false;
     }
 
-    public final int d() {
-        int c = c();
-        ArrayList arrayList = new ArrayList(n);
-        arrayList.addAll(this.b);
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((Integer) arrayList.get(i)).intValue() == c) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    public final float f(String str, float f) {
-        return this.a.getFloat("weight_" + str, f);
-    }
-
-    public final void g() {
-        Integer num;
-        List list;
-        if (this.d.isEmpty() && !this.e) {
+    @Override
+    public final void requestLayout() {
+        if (this.b) {
             return;
         }
-        SharedPreferences.Editor edit = this.a.edit();
-        if (!this.d.isEmpty()) {
-            for (int i = 0; i < o; i++) {
-                String k = op9.k(i, "color_");
-                if (i < this.d.size()) {
-                    list = this.d;
-                } else {
-                    list = m;
-                }
-                edit.putLong(k, ((Integer) list.get(i)).intValue());
-            }
-            ArrayList arrayList = this.b;
-            arrayList.clear();
-            arrayList.addAll(this.d);
-            this.d.clear();
-        }
-        if (this.e) {
-            if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
-                edit.putLong("brush_color_" + this.f, num.intValue());
-            }
-            this.e = false;
-        }
-        edit.apply();
-    }
-
-    public final void h(int i, boolean z) {
-        List list;
-        ArrayList arrayList = new ArrayList(n);
-        Collection collection = this.b;
-        arrayList.addAll(collection);
-        int indexOf = arrayList.indexOf(Integer.valueOf(i));
-        HashMap hashMap = this.c;
-        if (indexOf != -1) {
-            if (z) {
-                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
-                this.e = true;
-                return;
-            }
-            return;
-        }
-        if (!this.d.isEmpty()) {
-            collection = this.d;
-        }
-        ArrayList arrayList2 = new ArrayList(collection);
-        this.d.clear();
-        this.d.add(Integer.valueOf(i));
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size() - 1;
-            list = this.d;
-            if (i2 >= size) {
-                break;
-            }
-            list.add((Integer) arrayList2.get(i2));
-            i2++;
-        }
-        int size2 = list.size();
-        List list2 = m;
-        int size3 = list2.size();
-        List list3 = this.d;
-        if (size2 < size3) {
-            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
-                this.d.add((Integer) list2.get(size4));
-            }
-        } else if (list3.size() > list2.size()) {
-            this.d = this.d.subList(0, list2.size());
-        }
-        if (z) {
-            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
-            this.e = true;
-        }
-    }
-
-    public final void i(int i, boolean z) {
-        this.f = i;
-        if (z) {
-            this.a.edit().putInt("brush", i).apply();
-        }
-        Integer num = (Integer) this.c.get(Integer.valueOf(i));
-        if (num != null) {
-            h(num.intValue(), false);
-            g();
-        }
-    }
-
-    public final void j(float f) {
-        this.i = f;
-        this.a.edit().putFloat("weight", f).apply();
-    }
-
-    public final void k(String str, float f) {
-        SharedPreferences.Editor edit = this.a.edit();
-        edit.putFloat("weight_" + str, f).apply();
+        super.requestLayout();
     }
 }

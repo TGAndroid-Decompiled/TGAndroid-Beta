@@ -1,25 +1,44 @@
 package defpackage;
-
-import android.content.Context;
-public final class g7e extends m43 {
-    public final mm7 b;
-
-    public g7e(mm7 mm7Var) {
-        super((byte) 4);
-        this.b = mm7Var;
+public abstract class g7e {
+    public static Object a(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            if (i <= 256) {
+                return new byte[i];
+            }
+            if (i <= 65536) {
+                return new short[i];
+            }
+            return new int[i];
+        }
+        ih6.i(gp9.k(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    @Override
-    public final Object a(Object obj) {
-        mpd z41Var;
-        yr5 yr5Var = (yr5) obj;
-        Context b = this.b.b();
-        m55.b.getClass();
-        if (f65.a(b) >= 204700000) {
-            z41Var = new kxc(b, yr5Var);
-        } else {
-            z41Var = new z41(b, yr5Var);
+    public static int b(int i, int i2, int i3) {
+        return (i & (~i3)) | (i2 & i3);
+    }
+
+    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g7e.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
+    }
+
+    public static int d(int i, Object obj) {
+        if (obj instanceof byte[]) {
+            return ((byte[]) obj)[i] & 255;
         }
-        return new fqe(yr5Var, z41Var, hjf.c());
+        if (obj instanceof short[]) {
+            return ((short[]) obj)[i] & 65535;
+        }
+        return ((int[]) obj)[i];
+    }
+
+    public static void e(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

@@ -1,28 +1,17 @@
 package defpackage;
+public final class gee implements fy7 {
+    public static final gee a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class gee extends WeakReference {
-    public final int a;
-
-    public gee(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == gee.class) {
-            if (this == obj) {
-                return true;
-            }
-            gee geeVar = (gee) obj;
-            if (this.a == geeVar.a && get() == geeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class gpd extends add {
+
+import android.os.Parcelable;
+public abstract class gpd implements Parcelable.Creator {
 }

@@ -1,83 +1,8 @@
 package defpackage;
+public interface ry7 {
+    q6a C();
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class ry7 {
-    public static final Logger a = Logger.getLogger(ry7.class.getName());
-    public static final HashMap b = new HashMap();
+    void h0(long j);
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(gc3.class);
-        hashSet.add(wz9.class);
-        hashSet.add(bh0.class);
-        hashSet.add(ba4.class);
-        hashSet.add(qy7.class);
-        hashSet.add(z29.class);
-        hashSet.add(g50.class);
-        hashSet.add(ca4.class);
-        hashSet.add(mv3.class);
-        hashSet.add(xb3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            ch3 ch3Var = (ch3) cls.getAnnotation(ch3.class);
-            int[] tags = ch3Var.tags();
-            int objectTypeIndication = ch3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
-    }
-
-    public static bh0 a(int i, ByteBuffer byteBuffer) {
-        bh0 bh0Var;
-        int i2 = lze.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
-        }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                bh0Var = (bh0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                bqb.f(e);
-                return null;
-            }
-        } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            bh0Var = new Object();
-        }
-        bh0Var.a = i2;
-        int a2 = lze.a(byteBuffer.get());
-        bh0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = lze.a(byteBuffer.get());
-            i3++;
-            bh0Var.b = (bh0Var.b << 7) | (a2 & 127);
-        }
-        bh0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(bh0Var.b);
-        bh0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + bh0Var.b);
-        return bh0Var;
-    }
+    long o(kd3 kd3Var);
 }

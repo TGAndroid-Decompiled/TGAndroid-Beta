@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class r4b implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class r4b implements RequestDelegate {
     public final byte a;
-    public final zkc b;
-    public final boolean[] c;
+    public final o5b b;
 
-    public r4b(byte b, zkc zkcVar, boolean[] zArr) {
+    public r4b(o5b o5bVar, byte b) {
         this.a = b;
-        this.b = zkcVar;
-        this.c = zArr;
+        this.b = o5bVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        zkc zkcVar = this.b;
+        o5b o5bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    zkcVar.a(0L, Boolean.FALSE);
-                    return;
-                }
+                am.f3(new u3b(o5bVar, tLObject, (byte) 1));
                 return;
             case 1:
-                if (!zArr[0]) {
-                    zkcVar.a(Boolean.FALSE, null);
-                    return;
-                }
+                am.f3(new u3b(o5bVar, tLObject, (byte) 2));
+                return;
+            case 2:
+                am.f3(new u3b(o5bVar, tLObject, (byte) 3));
+                return;
+            case 3:
+                am.f3(new u3b(o5bVar, tLObject, (byte) 4));
                 return;
             default:
-                if (!zArr[0]) {
-                    zkcVar.a(Boolean.FALSE, null);
-                    return;
-                }
+                am.f3(new u3b(o5bVar, tLObject, (byte) 0));
                 return;
         }
     }

@@ -1,9 +1,8 @@
 package defpackage;
-public final class l18 extends z7d {
-    public final co5 b;
 
-    public l18(int i, String str, co5 co5Var) {
-        super(i, str);
-        this.b = co5Var;
+import java.util.Comparator;
+public abstract class l18 implements Comparator {
+    public l18 a() {
+        return new gm9(this);
     }
 }

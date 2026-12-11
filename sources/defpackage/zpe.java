@@ -1,10 +1,16 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class zpe {
-    public static final int a = 0;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class zpe implements IInterface {
+    public final IBinder a;
 
-    static {
-        Logger.getLogger(zpe.class.getName());
+    public zpe(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

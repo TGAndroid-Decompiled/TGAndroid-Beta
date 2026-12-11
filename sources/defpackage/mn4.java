@@ -1,78 +1,53 @@
 package defpackage;
 
-import java.util.List;
-public final class mn4 implements ma4 {
-    public oa4 f;
-    public jac g;
-    public xl7 i;
-    public on4 j;
-    public int k;
-    public int l;
-    public ln4 m;
-    public int n;
-    public long o;
-    public final byte[] a = new byte[42];
-    public final z58 b = new z58(0, new byte[32768]);
-    public final boolean c = false;
-    public final boolean d = false;
-    public final e31 e = new Object();
-    public byte h = 0;
+import java.util.Arrays;
+public final class mn4 extends dlb {
+    public nn4 n;
+    public c01 o;
 
     @Override
-    public final int b(defpackage.na4 r32, defpackage.e31 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mn4.b(na4, e31):int");
-    }
-
-    @Override
-    public final boolean c(na4 na4Var) {
-        md3 md3Var = (md3) na4Var;
-        bve.a(md3Var, false, false);
-        z58 z58Var = new z58(4);
-        md3Var.d(z58Var.a, 0, 4, false);
-        if (z58Var.C() != 1716281667) {
+    public final boolean c(o58 o58Var, long j, bq4 bq4Var) {
+        byte[] bArr = o58Var.a;
+        nn4 nn4Var = this.n;
+        if (nn4Var == null) {
+            nn4 nn4Var2 = new nn4(17, bArr);
+            this.n = nn4Var2;
+            rr4 a = nn4Var2.c(Arrays.copyOfRange(bArr, 9, o58Var.c), null).a();
+            a.r = tl7.n("audio/ogg");
+            bq4Var.b = new sr4(a);
+            return true;
+        }
+        byte b = bArr[0];
+        if ((b & Byte.MAX_VALUE) == 3) {
+            w27 b2 = tue.b(o58Var);
+            nn4 nn4Var3 = new nn4(nn4Var.a, nn4Var.b, nn4Var.c, nn4Var.d, nn4Var.e, nn4Var.g, nn4Var.h, nn4Var.j, b2, nn4Var.l);
+            this.n = nn4Var3;
+            ?? obj = new Object();
+            obj.c = nn4Var3;
+            obj.d = b2;
+            obj.a = -1L;
+            obj.b = -1L;
+            this.o = obj;
+            return true;
+        } else if (b != -1) {
+            return true;
+        } else {
+            c01 c01Var = this.o;
+            if (c01Var != null) {
+                c01Var.a = j;
+                bq4Var.c = c01Var;
+            }
+            ((sr4) bq4Var.b).getClass();
             return false;
         }
-        return true;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        long j3 = 0;
-        if (j == 0) {
-            this.h = (byte) 0;
-        } else {
-            ln4 ln4Var = this.m;
-            if (ln4Var != null) {
-                ln4Var.d(j2);
-            }
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = null;
+            this.o = null;
         }
-        if (j2 != 0) {
-            j3 = -1;
-        }
-        this.o = j3;
-        this.n = 0;
-        this.b.K(0);
-    }
-
-    @Override
-    public final List e() {
-        au5 au5Var = cu5.b;
-        return mh9.e;
-    }
-
-    @Override
-    public final void f(oa4 oa4Var) {
-        this.f = oa4Var;
-        this.g = oa4Var.m0(0, 1);
-        oa4Var.A();
-    }
-
-    @Override
-    public final ma4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
     }
 }

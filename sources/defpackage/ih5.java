@@ -36,18 +36,18 @@ public final class ih5 extends RadialProgressView {
                 return;
             case 1:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
-                my8 my8Var = profileActivity.f0;
-                if (my8Var != null && my8Var.getImageReceiver().E()) {
+                dy8 dy8Var = profileActivity.f0;
+                if (dy8Var != null && dy8Var.getImageReceiver().E()) {
                     paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
                     canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
                 }
                 super.onDraw(canvas);
                 return;
             default:
-                tja tjaVar = (tja) obj;
-                lf0 lf0Var2 = tjaVar.H;
+                mja mjaVar = (mja) obj;
+                lf0 lf0Var2 = mjaVar.H;
                 if (lf0Var2 != null && lf0Var2.getImageReceiver().E()) {
-                    paint.setAlpha((int) (tjaVar.H.getImageReceiver().i1 * 85.0f));
+                    paint.setAlpha((int) (mjaVar.H.getImageReceiver().i1 * 85.0f));
                     canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
                 }
                 super.onDraw(canvas);
@@ -55,9 +55,9 @@ public final class ih5 extends RadialProgressView {
         }
     }
 
-    public ih5(tja tjaVar, Context context) {
+    public ih5(mja mjaVar, Context context) {
         super(context, null);
-        this.Q = tjaVar;
+        this.Q = mjaVar;
         Paint paint = new Paint(1);
         this.P = paint;
         paint.setColor(1426063360);

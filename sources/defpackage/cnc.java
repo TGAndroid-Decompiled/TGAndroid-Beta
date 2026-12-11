@@ -1,157 +1,149 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class cnc extends TextureView implements TextureView.SurfaceTextureListener {
-    public doc a;
-    public dj4 b;
-    public final ee9 c;
-    public int d;
-    public int e;
-    public ogb f;
-    public bnc h;
-    public int n;
-    public int r;
-    public bn0 s;
+import android.hardware.display.DisplayManager;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.Surface;
+public final class cnc {
+    public final ws6 a;
+    public final hnc b;
+    public final short c;
+    public boolean d;
+    public long g;
+    public boolean i;
+    public boolean l;
+    public boolean m;
+    public int e = 0;
+    public long f = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public float j = 1.0f;
+    public epb k = epb.a;
 
-    public cnc(doc docVar, Context context) {
-        super(context);
-        this.c = new Object();
-        this.a = docVar;
-        setSurfaceTextureListener(this);
+    public cnc(Context context, ws6 ws6Var, long j) {
+        this.a = ws6Var;
+        this.c = (int) j;
+        this.b = new hnc(context);
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        ee9 ee9Var = this.c;
-        ee9Var.a = f;
-        ee9Var.b = f2;
-        ee9Var.c = f3;
-        ee9Var.d = f4;
+    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.a01 r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cnc.a(long, long, long, long, boolean, boolean, long, long, a01):int");
     }
 
-    public Bitmap getUiBlurBitmap() {
-        gn0 gn0Var;
-        dj4 dj4Var = this.b;
-        if (dj4Var == null || (gn0Var = dj4Var.J) == null) {
-            return null;
-        }
-        synchronized (gn0Var.n) {
-            if (!gn0Var.q) {
-                return null;
-            }
-            return gn0Var.p;
-        }
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b == null && surfaceTexture != null && this.a != null) {
-            dj4 dj4Var = new dj4(surfaceTexture, new j1c(this, (byte) 10), this.f, this.s, i, i2);
-            this.b = dj4Var;
-            dj4Var.f(this.n, this.r);
-            dj4 dj4Var2 = this.b;
-            bn0 bn0Var = this.s;
-            gn0 gn0Var = dj4Var2.J;
-            if (gn0Var != null) {
-                bn0 bn0Var2 = gn0Var.t;
-                if (bn0Var2 != null && bn0Var2.m != null) {
-                    bn0Var2.m = null;
-                }
-                gn0Var.t = bn0Var;
-                if (bn0Var != null && bn0Var.m != gn0Var) {
-                    bn0Var.m = gn0Var;
-                    bn0Var.d();
-                }
-            }
-            int i4 = this.d;
-            if (i4 != 0 && (i3 = this.e) != 0) {
-                dj4 dj4Var3 = this.b;
-                dj4Var3.getClass();
-                dj4Var3.postRunnable(new aj4(dj4Var3, i4, i3, (byte) 0));
-            }
-            this.b.b(true, true, false);
-            bnc bncVar = this.h;
-            if (bncVar != null) {
-                bncVar.a(this.b);
-            }
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        dj4 dj4Var = this.b;
-        if (dj4Var != null) {
-            dj4Var.postRunnable(new bj4(dj4Var, (byte) 0));
-            this.b = null;
+    public final boolean b(boolean z) {
+        if (z && (this.e == 3 || (this.m && !this.l))) {
+            this.h = -9223372036854775807L;
             return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        dj4 dj4Var = this.b;
-        if (dj4Var != null) {
-            dj4Var.postRunnable(new aj4(dj4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new psb(this, (byte) 29));
+        } else if (this.h == -9223372036854775807L) {
+            return false;
+        } else {
+            this.k.getClass();
+            if (SystemClock.elapsedRealtime() < this.h) {
+                return true;
+            }
+            this.h = -9223372036854775807L;
+            return false;
         }
     }
 
-    public void setDelegate(bnc bncVar) {
-        this.h = bncVar;
-        dj4 dj4Var = this.b;
-        if (dj4Var != null) {
-            if (bncVar == null) {
-                dj4Var.c(null);
+    public final void c(boolean z) {
+        long j;
+        this.i = z;
+        long j2 = this.c;
+        if (j2 > 0) {
+            this.k.getClass();
+            j = SystemClock.elapsedRealtime() + j2;
+        } else {
+            j = -9223372036854775807L;
+        }
+        this.h = j;
+    }
+
+    public final void d() {
+        enc encVar;
+        this.d = true;
+        this.k.getClass();
+        this.g = nkc.T(SystemClock.elapsedRealtime());
+        hnc hncVar = this.b;
+        hncVar.d = true;
+        hncVar.b();
+        if (!hncVar.b) {
+            DisplayManager displayManager = (DisplayManager) hncVar.a.getSystemService("display");
+            enc encVar2 = null;
+            if (displayManager != null) {
+                try {
+                    Choreographer choreographer = Choreographer.getInstance();
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        encVar = new gnc(choreographer, displayManager);
+                    } else {
+                        encVar = new enc(choreographer, displayManager);
+                    }
+                    encVar2 = encVar;
+                } catch (RuntimeException e) {
+                    hod.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+                }
+            }
+            hncVar.c = encVar2;
+            hncVar.b = true;
+        }
+        enc encVar3 = hncVar.c;
+        if (encVar3 != null) {
+            encVar3.a();
+        }
+        hncVar.c(false);
+    }
+
+    public final void e(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i == 2) {
+                    this.e = Math.min(this.e, 2);
+                } else {
+                    xpb.b();
+                    return;
+                }
             } else {
-                bncVar.a(dj4Var);
+                this.e = 0;
             }
+        } else {
+            this.e = 1;
         }
+        this.b.b();
     }
 
-    public void setHDRInfo(ogb ogbVar) {
-        this.f = ogbVar;
-        dj4 dj4Var = this.b;
-        if (dj4Var != null) {
-            dj4Var.postRunnable(new di4(dj4Var, ogbVar, (byte) 3));
+    public final void f(Surface surface) {
+        boolean z;
+        if (surface != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.l = z;
+        this.m = false;
+        hnc hncVar = this.b;
+        if (hncVar.e != surface) {
+            hncVar.a();
+            hncVar.e = surface;
+            hncVar.c(true);
+        }
+        this.e = Math.min(this.e, 1);
     }
 
-    @Override
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        dj4 dj4Var = this.b;
-        if (dj4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            gn0 gn0Var = dj4Var.J;
-            if (gn0Var != null) {
-                Matrix matrix2 = gn0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                gn0Var.c(matrix2);
-                dj4Var.b(false, false, false);
-            }
+    public final void g(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        g5f.f(z);
+        if (f == this.j) {
+            return;
+        }
+        this.j = f;
+        hnc hncVar = this.b;
+        hncVar.h = f;
+        hncVar.c(false);
     }
 }

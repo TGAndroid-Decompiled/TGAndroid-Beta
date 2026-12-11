@@ -1,73 +1,56 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class mh4 extends FrameLayout implements fwb {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class mh4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public kua b;
+    public kua c;
+    public ImageView d;
+    public lh4 e;
+    public zb f;
+    public zb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public o8 y;
 
-    public mh4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(nwb.x0(null, nwb.Di, false));
-    }
-
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - bm.X1(this.d, 0, bm.M(4.0f)), getMeasuredHeight());
-        a(bm.M(8.0f), bm.X1(this.d, 0, bm.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + bm.X1(this.d, 0, bm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(bm.X1(this.d, 0, bm.M(8.0f)), bm.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(nwb.x0(null, nwb.Di, false));
-            invalidate();
-        } catch (Exception e) {
-            mf4.g(e, true);
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        FrameLayout frameLayout3 = frameLayout;
+        while (frameLayout3 != frameLayout2) {
+            float y = frameLayout3.getY() + f;
+            f2 += frameLayout3.getX();
+            if (frameLayout3 instanceof ScrollView) {
+                y -= frameLayout3.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout3.getParent() instanceof View)) {
+                break;
+            }
+            ?? r3 = (View) frameLayout3.getParent();
+            boolean z = r3 instanceof ViewGroup;
+            frameLayout3 = r3;
+            if (!z) {
+                return;
+            }
         }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(127.0f), 1073741824));
     }
 }

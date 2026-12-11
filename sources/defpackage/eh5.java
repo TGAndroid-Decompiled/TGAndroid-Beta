@@ -7,7 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 public final class eh5 {
-    public la9 c;
+    public ca9 c;
     public boolean d;
     public boolean e;
     public boolean f;
@@ -29,16 +29,16 @@ public final class eh5 {
             switch (b) {
                 case 0:
                     eh5Var.b.O(0, null);
-                    ia9 ia9Var = eh5Var.a;
-                    ia9Var.O(0, null);
-                    la9 la9Var = eh5Var.c;
-                    if (la9Var != null) {
-                        la9Var.setAnimation(ia9Var);
+                    z99 z99Var = eh5Var.a;
+                    z99Var.O(0, null);
+                    ca9 ca9Var = eh5Var.c;
+                    if (ca9Var != null) {
+                        ca9Var.setAnimation(z99Var);
                         return;
                     }
                     return;
                 case 1:
-                    ia9 ia9Var2 = eh5Var.b;
+                    z99 z99Var2 = eh5Var.b;
                     int nextInt = Utilities.b.nextInt(100);
                     int i2 = 120;
                     if (nextInt >= 32) {
@@ -56,12 +56,12 @@ public final class eh5 {
                         i = i2;
                         i2 = i3;
                     }
-                    ia9Var2.L(i2);
-                    ia9Var2.O(i2 - 1, eh5Var.i);
-                    ia9Var2.I(i);
-                    la9 la9Var2 = eh5Var.c;
-                    if (la9Var2 != null) {
-                        la9Var2.setAnimation(ia9Var2);
+                    z99Var2.L(i2);
+                    z99Var2.O(i2 - 1, eh5Var.i);
+                    z99Var2.I(i);
+                    ca9 ca9Var2 = eh5Var.c;
+                    if (ca9Var2 != null) {
+                        ca9Var2.setAnimation(z99Var2);
                         eh5Var.c.d();
                         return;
                     }
@@ -95,16 +95,16 @@ public final class eh5 {
             switch (b) {
                 case 0:
                     eh5Var.b.O(0, null);
-                    ia9 ia9Var = eh5Var.a;
-                    ia9Var.O(0, null);
-                    la9 la9Var = eh5Var.c;
-                    if (la9Var != null) {
-                        la9Var.setAnimation(ia9Var);
+                    z99 z99Var = eh5Var.a;
+                    z99Var.O(0, null);
+                    ca9 ca9Var = eh5Var.c;
+                    if (ca9Var != null) {
+                        ca9Var.setAnimation(z99Var);
                         return;
                     }
                     return;
                 case 1:
-                    ia9 ia9Var2 = eh5Var.b;
+                    z99 z99Var2 = eh5Var.b;
                     int nextInt = Utilities.b.nextInt(100);
                     int i2 = 120;
                     if (nextInt >= 32) {
@@ -122,12 +122,12 @@ public final class eh5 {
                         i = i2;
                         i2 = i3;
                     }
-                    ia9Var2.L(i2);
-                    ia9Var2.O(i2 - 1, eh5Var.i);
-                    ia9Var2.I(i);
-                    la9 la9Var2 = eh5Var.c;
-                    if (la9Var2 != null) {
-                        la9Var2.setAnimation(ia9Var2);
+                    z99Var2.L(i2);
+                    z99Var2.O(i2 - 1, eh5Var.i);
+                    z99Var2.I(i);
+                    ca9 ca9Var2 = eh5Var.c;
+                    if (ca9Var2 != null) {
+                        ca9Var2.setAnimation(z99Var2);
                         eh5Var.c.d();
                         return;
                     }
@@ -161,16 +161,16 @@ public final class eh5 {
             switch (b) {
                 case 0:
                     eh5Var.b.O(0, null);
-                    ia9 ia9Var = eh5Var.a;
-                    ia9Var.O(0, null);
-                    la9 la9Var = eh5Var.c;
-                    if (la9Var != null) {
-                        la9Var.setAnimation(ia9Var);
+                    z99 z99Var = eh5Var.a;
+                    z99Var.O(0, null);
+                    ca9 ca9Var = eh5Var.c;
+                    if (ca9Var != null) {
+                        ca9Var.setAnimation(z99Var);
                         return;
                     }
                     return;
                 case 1:
-                    ia9 ia9Var2 = eh5Var.b;
+                    z99 z99Var2 = eh5Var.b;
                     int nextInt = Utilities.b.nextInt(100);
                     int i2 = 120;
                     if (nextInt >= 32) {
@@ -188,12 +188,12 @@ public final class eh5 {
                         i = i2;
                         i2 = i3;
                     }
-                    ia9Var2.L(i2);
-                    ia9Var2.O(i2 - 1, eh5Var.i);
-                    ia9Var2.I(i);
-                    la9 la9Var2 = eh5Var.c;
-                    if (la9Var2 != null) {
-                        la9Var2.setAnimation(ia9Var2);
+                    z99Var2.L(i2);
+                    z99Var2.O(i2 - 1, eh5Var.i);
+                    z99Var2.I(i);
+                    ca9 ca9Var2 = eh5Var.c;
+                    if (ca9Var2 != null) {
+                        ca9Var2.setAnimation(z99Var2);
                         eh5Var.c.d();
                         return;
                     }
@@ -227,16 +227,16 @@ public final class eh5 {
             switch (b) {
                 case 0:
                     eh5Var.b.O(0, null);
-                    ia9 ia9Var = eh5Var.a;
-                    ia9Var.O(0, null);
-                    la9 la9Var = eh5Var.c;
-                    if (la9Var != null) {
-                        la9Var.setAnimation(ia9Var);
+                    z99 z99Var = eh5Var.a;
+                    z99Var.O(0, null);
+                    ca9 ca9Var = eh5Var.c;
+                    if (ca9Var != null) {
+                        ca9Var.setAnimation(z99Var);
                         return;
                     }
                     return;
                 case 1:
-                    ia9 ia9Var2 = eh5Var.b;
+                    z99 z99Var2 = eh5Var.b;
                     int nextInt = Utilities.b.nextInt(100);
                     int i2 = 120;
                     if (nextInt >= 32) {
@@ -254,12 +254,12 @@ public final class eh5 {
                         i = i2;
                         i2 = i3;
                     }
-                    ia9Var2.L(i2);
-                    ia9Var2.O(i2 - 1, eh5Var.i);
-                    ia9Var2.I(i);
-                    la9 la9Var2 = eh5Var.c;
-                    if (la9Var2 != null) {
-                        la9Var2.setAnimation(ia9Var2);
+                    z99Var2.L(i2);
+                    z99Var2.O(i2 - 1, eh5Var.i);
+                    z99Var2.I(i);
+                    ca9 ca9Var2 = eh5Var.c;
+                    if (ca9Var2 != null) {
+                        ca9Var2.setAnimation(z99Var2);
                         eh5Var.c.d();
                         return;
                     }
@@ -278,15 +278,15 @@ public final class eh5 {
             }
         }
     };
-    public final ia9 a = new ia9(2131624330, bm.M(24.0f), bm.M(24.0f), true, null);
-    public final ia9 b = new ia9(2131624046, bm.M(15.0f), bm.M(15.0f), true, null);
+    public final z99 a = new z99(2131624330, am.M(24.0f), am.M(24.0f), true, null);
+    public final z99 b = new z99(2131624046, am.M(15.0f), am.M(15.0f), true, null);
 
     public final void a(double d) {
         if (d > 1.5d) {
             boolean z = this.d;
             ch5 ch5Var = this.l;
             if (z) {
-                bm.r(ch5Var);
+                am.r(ch5Var);
             }
             if (!this.e) {
                 this.e = true;
@@ -295,7 +295,7 @@ public final class eh5 {
                     dh5Var.a();
                 }
             }
-            bm.g3(ch5Var, 500L);
+            am.g3(ch5Var, 500L);
             this.d = true;
         }
     }
@@ -303,22 +303,22 @@ public final class eh5 {
     public final void b() {
         this.g = null;
         this.e = false;
-        bm.r(this.l);
-        bm.r(this.j);
-        bm.r(this.m);
+        am.r(this.l);
+        am.r(this.j);
+        am.r(this.m);
         this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
     }
 
     public final void c(boolean z) {
         TLRPC.GroupCallParticipant groupCallParticipant;
-        ia9 ia9Var;
+        z99 z99Var;
         boolean z2;
         boolean z3;
         boolean z4;
         boolean z5;
         int i;
         boolean L;
-        if (this.c != null && (groupCallParticipant = this.h) != null && (ia9Var = this.a) != null) {
+        if (this.c != null && (groupCallParticipant = this.h) != null && (z99Var = this.a) != null) {
             if (groupCallParticipant.muted_by_you && !groupCallParticipant.self) {
                 z2 = true;
             } else {
@@ -347,46 +347,46 @@ public final class eh5 {
                 long j = this.h.lastRaiseHandDate;
                 long j2 = elapsedRealtime2 - j;
                 if (j != 0 && j2 <= 5000) {
-                    bm.g3(this.m, 5000 - j2);
+                    am.g3(this.m, 5000 - j2);
                 }
-                L = ia9Var.L(136);
+                L = z99Var.L(136);
             } else {
-                this.c.setAnimation(ia9Var);
-                ia9Var.O(0, null);
+                this.c.setAnimation(z99Var);
+                z99Var.O(0, null);
                 if (z4) {
                     if (this.f) {
-                        L = ia9Var.L(36);
+                        L = z99Var.L(36);
                     } else {
                         i = 99;
                     }
                 } else {
                     i = 69;
                 }
-                L = ia9Var.L(i);
+                L = z99Var.L(i);
             }
             if (z) {
                 if (L) {
                     if (z5) {
-                        ia9Var.I(99);
-                        ia9Var.L(136);
+                        z99Var.I(99);
+                        z99Var.L(136);
                     } else if (z4 && this.f && !z5) {
-                        ia9Var.I(0);
-                        ia9Var.L(36);
+                        z99Var.I(0);
+                        z99Var.L(36);
                     } else if (z4) {
-                        ia9Var.I(69);
-                        ia9Var.L(99);
+                        z99Var.I(69);
+                        z99Var.L(99);
                     } else {
-                        ia9Var.I(36);
-                        ia9Var.L(69);
+                        z99Var.I(36);
+                        z99Var.L(69);
                     }
                     this.c.d();
                     this.c.invalidate();
                 }
             } else {
-                ia9Var.J(ia9Var.f - 1, false, true);
+                z99Var.J(z99Var.f - 1, false, true);
                 this.c.invalidate();
             }
-            this.c.setAnimation(ia9Var);
+            this.c.setAnimation(z99Var);
             this.f = z5;
             if (this.k != z2) {
                 this.k = z2;

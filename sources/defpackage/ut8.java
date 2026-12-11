@@ -1,15 +1,17 @@
 package defpackage;
-public final class ut8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
 
-    public ut8(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+import android.content.Context;
+import android.view.View;
+public final class ut8 extends View {
+    public final vt8 a;
+
+    public ut8(vt8 vt8Var, Context context) {
+        super(context);
+        this.a = vt8Var;
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ut8.draw(android.graphics.Canvas):void");
     }
 }

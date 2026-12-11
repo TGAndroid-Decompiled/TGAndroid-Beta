@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.LaunchActivity;
-public final class vc5 extends p19 {
+public final class vc5 extends e19 {
     public final xe5 t1;
 
     public vc5(xe5 xe5Var, LaunchActivity launchActivity, rd5 rd5Var, ge5 ge5Var, uc5 uc5Var) {

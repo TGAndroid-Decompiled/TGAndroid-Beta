@@ -12,15 +12,15 @@ public abstract class sp {
         }
     }
 
-    public static mh6 b(Configuration configuration) {
-        return mh6.b(configuration.getLocales().toLanguageTags());
+    public static lh6 b(Configuration configuration) {
+        return lh6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(mh6 mh6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(mh6Var.a.a()));
+    public static void c(lh6 lh6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(lh6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, mh6 mh6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(mh6Var.a.a()));
+    public static void d(Configuration configuration, lh6 lh6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(lh6Var.a.a()));
     }
 }

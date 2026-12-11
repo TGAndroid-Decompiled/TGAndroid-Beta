@@ -1,242 +1,98 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class gw9 implements km8 {
-    public final nm8 a = pe3.b().h(this);
-    public om8 b;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
+public final class gw9 implements Runnable {
+    public final byte a;
+    public final ww9 b;
+
+    public gw9(ww9 ww9Var, byte b) {
+        this.a = b;
+        this.b = ww9Var;
+    }
 
     @Override
-    public final boolean B() {
-        TLRPC.Message message;
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var == null) {
-            return false;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ww9 ww9Var = this.b;
+                pv9 pv9Var = ww9Var.V;
+                File file = ww9Var.W;
+                if (pv9Var != null) {
+                    try {
+                        synchronized (pv9Var) {
+                            pv9Var.x = true;
+                            try {
+                                pv9Var.g();
+                            } finally {
+                                pv9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    b7f.c(pv9Var.a);
+                }
+                if (file != null) {
+                    b7f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                ww9 ww9Var2 = this.b;
+                if (ww9Var2.b0 == 3) {
+                    ww9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                ww9 ww9Var3 = this.b;
+                int i = ww9Var3.b0;
+                if (i == 2 || i == 6) {
+                    ww9Var3.K = SystemClock.elapsedRealtime();
+                    gv9 gv9Var = ww9Var3.m;
+                    gv9Var.b("recording started: retainedDurationMs=" + ww9Var3.J);
+                    ww9Var3.x(3);
+                    long j = ((long) ww9Var3.r) - ww9Var3.J;
+                    if (j > 0 && !ww9Var3.E) {
+                        ww9Var3.i.postDelayed(ww9Var3.Y, j);
+                        return;
+                    }
+                    ww9Var3.E = false;
+                    ww9Var3.q();
+                    return;
+                }
+                return;
+            default:
+                ww9 ww9Var4 = this.b;
+                ww9Var4.F = false;
+                gv9 gv9Var2 = ww9Var4.m;
+                gv9Var2.b("recording segment stopped: state=" + gp9.A(ww9Var4.b0) + ", retainedDurationMs=" + ww9Var4.J);
+                if (ww9Var4.D) {
+                    ww9Var4.D = false;
+                    ww9Var4.i();
+                    return;
+                } else if (ww9Var4.B) {
+                    ww9Var4.B = false;
+                    boolean z = ww9Var4.C;
+                    ww9Var4.j.execute(new nh7(ww9Var4, ww9Var4.V, z, ww9Var4.U, (byte) 13));
+                    return;
+                } else if (ww9Var4.b0 == 4) {
+                    try {
+                        File d = ww9Var4.d("round_video_preview_");
+                        ww9Var4.W = d;
+                        ww9Var4.O = System.nanoTime();
+                        gv9 gv9Var3 = ww9Var4.m;
+                        gv9Var3.b("preview snapshot started: file=" + d.getName());
+                        ww9Var4.j.execute(new ep9(ww9Var4, ww9Var4.V, d, (byte) 5));
+                        return;
+                    } catch (IOException e) {
+                        ww9Var4.h(e);
+                        return;
+                    }
+                } else {
+                    return;
+                }
         }
-        if (!pa7Var.g4() && ((message = pa7Var.k) == null || !message.noforwards)) {
-            long B0 = pa7.B0(message);
-            if (!gi3.B(B0) && !xi7.s1(pa7Var.K1).E2(B0)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean H0() {
-        return false;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean J(boolean z, float f, z6a z6aVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final boolean K0() {
-        return false;
-    }
-
-    @Override
-    public final void N(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final View O(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override
-    public final View T() {
-        return null;
-    }
-
-    @Override
-    public final boolean U() {
-        return false;
-    }
-
-    @Override
-    public final int W() {
-        return 1;
-    }
-
-    @Override
-    public final int Z() {
-        return 1;
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override
-    public final void b() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var != null) {
-            MediaController.z().U(pa7Var, true);
-        }
-    }
-
-    @Override
-    public final boolean d0() {
-        return false;
-    }
-
-    @Override
-    public final boolean e0() {
-        return false;
-    }
-
-    @Override
-    public final void f(long j) {
-        pa7 pa7Var = MediaController.z().v0;
-        long duration = getDuration();
-        if (pa7Var != null && duration > 0) {
-            MediaController.z().k0(pa7Var, ((float) j) / ((float) duration));
-        }
-    }
-
-    @Override
-    public final boolean g() {
-        if (MediaController.z().v0 != null && !MediaController.z().G()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long getDuration() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var != null) {
-            return (long) (pa7Var.M0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final eo8 h0() {
-        return null;
-    }
-
-    @Override
-    public final void i() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var != null) {
-            MediaController.z().V(pa7Var);
-        }
-    }
-
-    @Override
-    public final long k() {
-        pa7 pa7Var = MediaController.z().v0;
-        if (pa7Var != null) {
-            return (long) (pa7Var.M0() * pa7Var.b0 * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final boolean k0() {
-        return false;
-    }
-
-    @Override
-    public final void m0() {
-        this.b = null;
-        MediaController z = MediaController.z();
-        boolean z2 = this.a.f;
-        if (z.I0 == this) {
-            z.I0 = null;
-            doc docVar = z.F0;
-            if (docVar != null) {
-                docVar.z0(null);
-            }
-            if (z2) {
-                z.m(true, true, false, false);
-            }
-        }
-    }
-
-    @Override
-    public final int q() {
-        return 0;
-    }
-
-    @Override
-    public final void t(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final int x0() {
-        return 1;
-    }
-
-    @Override
-    public final float y0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void L0(int i) {
-    }
-
-    @Override
-    public final void P(View view) {
-    }
-
-    @Override
-    public final void S(View view) {
-    }
-
-    @Override
-    public final void V(om8 om8Var) {
-    }
-
-    @Override
-    public final void Y() {
-    }
-
-    @Override
-    public final void a0(float f) {
-    }
-
-    @Override
-    public final void l(View view) {
-    }
-
-    @Override
-    public final void t0(View view) {
-    }
-
-    @Override
-    public final void v0() {
-    }
-
-    @Override
-    public final void B0(int i, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void D0(Canvas canvas, int i, int i2) {
     }
 }

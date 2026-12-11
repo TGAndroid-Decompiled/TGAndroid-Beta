@@ -1,17 +1,18 @@
 package defpackage;
-public final class cre implements sy7 {
+public final class cre implements fy7 {
     public static final cre a = new Object();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
+    public static final be4 b = new be4("imageFormat", j10.n(gwb.p(wvd.class, new rtd(1))));
+    public static final be4 c = new be4("originalImageSize", j10.n(gwb.p(wvd.class, new rtd(2))));
+    public static final be4 d = new be4("compressedImageSize", j10.n(gwb.p(wvd.class, new rtd(3))));
+    public static final be4 e = new be4("isOdmlImage", j10.n(gwb.p(wvd.class, new rtd(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ehf ehfVar = (ehf) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, ehfVar.a);
+        gy7Var.a(c, ehfVar.b);
+        gy7Var.a(d, null);
+        gy7Var.a(e, null);
     }
 }

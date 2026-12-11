@@ -1,37 +1,52 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class uhd implements wo {
-    public static final uhd c;
-    public final boolean a;
-    public final String b;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+public final class uhd extends th0 {
+    public final byte q;
 
-    static {
-        vec vecVar = new vec((byte) 10, false);
-        vecVar.b = Boolean.FALSE;
-        c = new uhd(vecVar);
+    public uhd(mfd mfdVar, byte b) {
+        super(x50.a, mfdVar);
+        this.q = b;
     }
 
-    public uhd(vec vecVar) {
-        this.a = ((Boolean) vecVar.b).booleanValue();
-        this.b = (String) vecVar.c;
+    @Override
+    public final void a(wl9 wl9Var) {
+        a(wl9Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof uhd)) {
-            return false;
-        }
-        uhd uhdVar = (uhd) obj;
-        if (m4f.a(null, null) && this.a == uhdVar.a && m4f.a(this.b, uhdVar.b)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final wl9 d(Status status) {
+        byte b = this.q;
+        return status;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override
+    public final void n(h55 h55Var) {
+        switch (this.q) {
+            case 0:
+                ohd ohdVar = (ohd) h55Var;
+                yhd yhdVar = (yhd) ohdVar.k();
+                rhd rhdVar = new rhd(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = ohdVar.F;
+                Parcel e = yhdVar.e();
+                int i = lhd.a;
+                e.writeStrongBinder(rhdVar);
+                lhd.c(e, googleSignInOptions);
+                yhdVar.f(e, 102);
+                return;
+            default:
+                ohd ohdVar2 = (ohd) h55Var;
+                yhd yhdVar2 = (yhd) ohdVar2.k();
+                rhd rhdVar2 = new rhd(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = ohdVar2.F;
+                Parcel e2 = yhdVar2.e();
+                int i2 = lhd.a;
+                e2.writeStrongBinder(rhdVar2);
+                lhd.c(e2, googleSignInOptions2);
+                yhdVar2.f(e2, 103);
+                return;
+        }
     }
 }

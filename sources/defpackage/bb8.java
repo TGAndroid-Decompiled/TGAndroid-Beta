@@ -1,57 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class bb8 implements zkc {
-    public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final zu7 d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class bb8 extends ye9 {
+    public final boolean g3;
+    public final lb8 h3;
 
-    public bb8(zu7 zu7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = zu7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+    public bb8(lb8 lb8Var, Context context, ewb ewbVar, int i) {
+        super(context, ewbVar);
+        this.h3 = lb8Var;
+        this.g3 = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        zu7 zu7Var = this.d;
-        switch (b) {
-            case 0:
-                ((bc8) zu7Var).H0((boolean[]) obj4, this.b, this.c, (ya8) obj3, (k2b) obj, (u11) obj2);
+    public final Integer b1(int i) {
+        lb8 lb8Var = this.h3;
+        if ((i >= lb8Var.c0 && i < lb8Var.d0) || (i >= lb8Var.e0 && i < lb8Var.f0)) {
+            return 0;
+        }
+        return super.b1(i);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        lb8 lb8Var = this.h3;
+        rb8 rb8Var = lb8Var.F;
+        if (lb8Var.H && rb8Var != null && lb8Var.G != null) {
+            int save = canvas.save();
+            canvas.translate(rb8Var.getLeft() + lb8Var.G.getLeft(), lb8Var.G.getTop());
+            rb8Var.draw(canvas);
+            canvas.restoreToCount(save);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        f5b f5bVar;
+        super.onLayout(z, i, i2, i3, i4);
+        lb8 lb8Var = this.h3;
+        lb8Var.h();
+        if (lb8Var.L != null) {
+            if (lb8Var.K != null && lb8Var.b()) {
+                lb8Var.K.p(false);
                 return;
-            default:
-                h3b h3bVar = (h3b) zu7Var;
-                j15 j15Var = (j15) obj3;
-                String str = (String) obj2;
-                ((u11) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    t1b t1bVar = h3bVar.I2;
-                    if (t1bVar != null) {
-                        if (j15Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        t1bVar.a(this.b, this.c, z);
-                    }
-                    if (j15Var != null) {
-                        bm.f3(new c15(j15Var, (byte) 3));
-                        h3bVar.M0 = true;
-                    }
-                    h3bVar.dismiss();
-                    return;
-                }
-                return;
+            }
+            return;
+        }
+        sb8 sb8Var = lb8Var.q0;
+        if (this.g3) {
+            f5bVar = sb8Var.c;
+        } else {
+            f5bVar = sb8Var.b;
+        }
+        if (f5bVar != null && lb8Var.b()) {
+            f5bVar.a();
         }
     }
 }

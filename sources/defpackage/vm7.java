@@ -1,17 +1,27 @@
 package defpackage;
-
-import java.util.concurrent.Callable;
-public final class vm7 implements Callable {
+public final class vm7 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final xm7 b;
 
-    public vm7(Object obj, byte b) {
+    public vm7(xm7 xm7Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = xm7Var;
     }
 
     @Override
-    public final java.lang.Object call() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vm7.call():java.lang.Object");
+    public final void run() {
+        byte b = this.a;
+        xm7 xm7Var = this.b;
+        switch (b) {
+            case 0:
+                xm7Var.z();
+                return;
+            case 1:
+                xm7Var.a();
+                return;
+            default:
+                xm7Var.o(true);
+                return;
+        }
     }
 }

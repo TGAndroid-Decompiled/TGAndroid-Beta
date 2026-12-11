@@ -18,71 +18,71 @@ public abstract class zg0 {
         return getMessagesController().n4;
     }
 
-    public final ue8 getColorPalette() {
-        return ue8.e(this.parentAccountInstance.a);
+    public final le8 getColorPalette() {
+        return le8.e(this.parentAccountInstance.a);
     }
 
     public final ConnectionsManager getConnectionsManager() {
         return ConnectionsManager.getInstance(this.parentAccountInstance.a);
     }
 
-    public final sx2 getContactsController() {
-        return sx2.r(this.parentAccountInstance.a);
+    public final px2 getContactsController() {
+        return px2.r(this.parentAccountInstance.a);
     }
 
-    public final ws3 getDownloadController() {
-        return ws3.q(this.parentAccountInstance.a);
+    public final us3 getDownloadController() {
+        return us3.q(this.parentAccountInstance.a);
     }
 
-    public final hf4 getFileLoader() {
-        return hf4.H(this.parentAccountInstance.a);
+    public final gf4 getFileLoader() {
+        return gf4.H(this.parentAccountInstance.a);
     }
 
-    public final ig4 getFileRefController() {
-        return ig4.n(this.parentAccountInstance.a);
+    public final hg4 getFileRefController() {
+        return hg4.n(this.parentAccountInstance.a);
     }
 
-    public final ej6 getLocationController() {
-        return ej6.f(this.parentAccountInstance.a);
+    public final dj6 getLocationController() {
+        return dj6.f(this.parentAccountInstance.a);
     }
 
-    public final dy6 getMediaDataController() {
-        return dy6.d0(this.parentAccountInstance.a);
+    public final rx6 getMediaDataController() {
+        return rx6.d0(this.parentAccountInstance.a);
     }
 
-    public final n67 getMemberRequestsController() {
-        return n67.a(this.parentAccountInstance.a);
+    public final b67 getMemberRequestsController() {
+        return b67.a(this.parentAccountInstance.a);
     }
 
-    public final xi7 getMessagesController() {
-        return xi7.s1(this.parentAccountInstance.a);
+    public final li7 getMessagesController() {
+        return li7.s1(this.parentAccountInstance.a);
     }
 
-    public final ml7 getMessagesStorage() {
-        return ml7.a0(this.parentAccountInstance.a);
+    public final zk7 getMessagesStorage() {
+        return zk7.a0(this.parentAccountInstance.a);
     }
 
-    public final dv7 getNotificationCenter() {
-        return dv7.f(this.parentAccountInstance.a);
+    public final ru7 getNotificationCenter() {
+        return ru7.f(this.parentAccountInstance.a);
     }
 
-    public final cx7 getNotificationsController() {
-        return cx7.n(this.parentAccountInstance.a);
+    public final pw7 getNotificationsController() {
+        return pw7.n(this.parentAccountInstance.a);
     }
 
-    public final t5a getSecretChatHelper() {
-        return t5a.i(this.parentAccountInstance.a);
+    public final l5a getSecretChatHelper() {
+        return l5a.i(this.parentAccountInstance.a);
     }
 
-    public final qfa getSendMessagesHelper() {
-        return qfa.B(this.parentAccountInstance.a);
+    public final ifa getSendMessagesHelper() {
+        return ifa.B(this.parentAccountInstance.a);
     }
 
-    public final lab getStatsController() {
-        return lab.c(this.parentAccountInstance.a);
+    public final gab getStatsController() {
+        return gab.c(this.parentAccountInstance.a);
     }
 
-    public final njc getUserConfig() {
-        return njc.h(this.parentAccountInstance.a);
+    public final djc getUserConfig() {
+        return djc.h(this.parentAccountInstance.a);
     }
 }

@@ -1,76 +1,65 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class sg8 implements TextureView.SurfaceTextureListener {
-    public final boolean a;
-    public final bn0 b;
-    public final wg8 c;
+import org.telegram.tgnet.TLRPC;
+public final class sg8 implements nf8 {
+    public final t82 a;
 
-    public sg8(wg8 wg8Var, boolean z, bn0 bn0Var) {
-        this.c = wg8Var;
-        this.a = z;
-        this.b = bn0Var;
+    public sg8(t82 t82Var) {
+        this.a = t82Var;
     }
 
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        wg8 wg8Var = this.c;
-        TextureView textureView = wg8Var.j0;
-        if (wg8Var.m0 == null && surfaceTexture != null) {
-            dj4 dj4Var = new dj4(surfaceTexture, wg8Var.D0, wg8Var.I0, wg8Var.x0, this.a, this.b, i, i2);
-            wg8Var.m0 = dj4Var;
-            if (!this.a) {
-                dj4Var.f(wg8Var.K0, wg8Var.L0);
-                dj4 dj4Var2 = wg8Var.m0;
-                Matrix transform = textureView.getTransform(null);
-                int width = textureView.getWidth();
-                int height = textureView.getHeight();
-                gn0 gn0Var = dj4Var2.J;
-                if (gn0Var != null) {
-                    Matrix matrix = gn0Var.v;
-                    transform.invert(matrix);
-                    float f = width;
-                    float f2 = height;
-                    matrix.preScale(f, f2);
-                    matrix.postScale(1.0f / f, 1.0f / f2);
-                    gn0Var.c(matrix);
-                    dj4Var2.b(false, false, false);
-                }
+    public final void a() {
+        hw1 hw1Var;
+        TLRPC.Chat chat;
+        vg8 vg8Var = (vg8) this.a.e;
+        if (vg8Var.J && (hw1Var = vg8Var.V) != null && (chat = hw1Var.e) != null && !ve2.N(chat) && chat.slowmode_enabled && vg8Var.X != 2) {
+            ck.r0(vg8Var, jh6.M0(2131744960, null), jh6.M0(2131744953, null), null);
+            if (vg8Var.X == 1) {
+                vg8Var.X = (byte) 2;
             }
-            wg8Var.m0.c(wg8Var);
-            dj4 dj4Var3 = wg8Var.m0;
-            dj4Var3.getClass();
-            dj4Var3.postRunnable(new aj4(dj4Var3, i, i2, (byte) 1));
-            wg8Var.m0.b(true, true, false);
         }
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        wg8 wg8Var = this.c;
-        dj4 dj4Var = wg8Var.m0;
-        if (dj4Var != null) {
-            dj4Var.postRunnable(new bj4(dj4Var, (byte) 0));
-            wg8Var.m0 = null;
-            return true;
+    public final void c(of8 of8Var) {
+        boolean z;
+        int intValue = ((Integer) of8Var.getTag()).intValue();
+        vg8 vg8Var = (vg8) this.a.e;
+        lt6 lt6Var = vg8Var.K;
+        int i = -1;
+        int i2 = 1;
+        if (lt6Var != null) {
+            vt6 vt6Var = (vt6) lt6Var.e.get(intValue);
+            boolean containsKey = vg8Var.b.containsKey(Integer.valueOf(vt6Var.C));
+            z = !containsKey;
+            if (!containsKey && vg8Var.I > 0 && vg8Var.b.size() >= vg8Var.I) {
+                a();
+                return;
+            }
+            if (vg8Var.e && !containsKey) {
+                i = vg8Var.c.size();
+            }
+            of8Var.c(i, z, true);
+            vg8Var.c0(intValue, vt6Var);
+        } else {
+            am.w1(vg8Var.getParentActivity().getCurrentFocus());
+            zt6 zt6Var = (zt6) vg8Var.f.get(intValue);
+            boolean containsKey2 = vg8Var.b.containsKey(zt6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && vg8Var.I > 0 && vg8Var.b.size() >= vg8Var.I) {
+                a();
+                return;
+            }
+            if (vg8Var.e && !containsKey2) {
+                i = vg8Var.c.size();
+            }
+            of8Var.c(i, z, true);
+            vg8Var.c0(intValue, zt6Var);
         }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        wg8 wg8Var = this.c;
-        dj4 dj4Var = wg8Var.m0;
-        if (dj4Var != null) {
-            dj4Var.postRunnable(new aj4(dj4Var, i, i2, (byte) 1));
-            wg8Var.m0.b(false, true, false);
-            wg8Var.m0.postRunnable(new o28(this, (byte) 19));
+        if (!z) {
+            i2 = 2;
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        vg8Var.o0(i2);
+        vg8Var.t0.g();
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
-public final class ml0 {
-    public final int a;
-    public int b;
-    public int c;
 
-    public ml0(int i) {
-        this.a = i;
-    }
+import android.graphics.Bitmap;
+public interface ml0 {
+    int a(Bitmap bitmap);
+
+    void b();
+
+    void c();
 }

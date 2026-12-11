@@ -1,210 +1,153 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class utf extends grf implements RandomAccess, wsf, kuf {
-    public static final utf d = new utf(new long[0], 0, false);
-    public long[] b;
-    public int c;
+import java.util.concurrent.atomic.AtomicReference;
+public final class utf extends bkd {
+    public final AtomicReference c;
+    public final vg9 d;
 
-    public utf(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
-        this.c = i;
+    public utf(luf lufVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(lufVar);
+        this.d = new vg9(lufVar.i, (byte) 3);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            long[] jArr = this.b;
-            if (i2 < jArr.length) {
-                System.arraycopy(jArr, i, jArr, i3, i2 - i);
-            } else {
-                long[] jArr2 = new long[j07.y(i2, 3, 2, 1)];
-                System.arraycopy(jArr, 0, jArr2, 0, i);
-                System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-                this.b = jArr2;
-            }
-            this.b[i] = longValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
+    public final void T(us usVar, String str, String str2, boolean z) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
             return;
         }
-        hu3.g(k10.h(i, this.c, "Index:", ", Size:"));
+        lufVar.F = usVar;
+        lufVar.T = usVar.a;
+        lufVar.U = str2;
+        lufVar.L = str;
+        synchronized (luf.Y) {
+        }
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = zsf.a;
-        collection.getClass();
-        if (!(collection instanceof utf)) {
-            return super.addAll(collection);
-        }
-        utf utfVar = (utf) collection;
-        int i = utfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            long[] jArr = this.b;
-            if (i3 > jArr.length) {
-                jArr = Arrays.copyOf(jArr, i3);
-                this.b = jArr;
-            }
-            System.arraycopy(utfVar.b, 0, jArr, this.c, utfVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
-            return true;
-        }
-        throw new OutOfMemoryError();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof utf)) {
-            return super.equals(obj);
-        }
-        utf utfVar = (utf) obj;
-        if (this.c != utfVar.c) {
-            return false;
-        }
-        long[] jArr = utfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return Long.valueOf(this.b[i]);
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = zsf.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
+    public final void V(int i) {
+        if (((luf) this.c.get()) == null) {
             return;
         }
-        hu3.g(k10.h(i, this.c, "Index:", ", Size:"));
+        synchronized (luf.Y) {
+        }
     }
 
     @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
-            return -1;
-        }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
+    public final void W(int i) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar != null) {
+            lufVar.T = null;
+            lufVar.U = null;
+            lufVar.D(i);
+            if (lufVar.H != null) {
+                this.d.post(new og0(lufVar, i, (byte) 6));
             }
         }
-        return -1;
     }
 
     @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 >= i) {
-            long[] jArr = this.b;
-            System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
+    public final void X(int i) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
             return;
         }
-        hu3.g("toIndex < fromIndex");
+        lufVar.D(i);
     }
 
     @Override
-    public final Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        h();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final ysf zzg(int i) {
-        if (i >= this.c) {
-            return new utf(Arrays.copyOf(this.b, i), this.c, true);
+    public final void Y(qid qidVar) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
+            return;
         }
-        mc8.i();
-        return null;
+        luf.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new jzd(lufVar, qidVar, (byte) 22));
     }
 
     @Override
-    public final boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        h();
-        int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[j07.y(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
+    public final void Z(int i) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
+            return;
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
-        return true;
+        lufVar.D(i);
+    }
+
+    @Override
+    public final void a0(String str, byte[] bArr) {
+        if (((luf) this.c.get()) == null) {
+            return;
+        }
+        luf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    @Override
+    public final void c0(cjd cjdVar) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
+            return;
+        }
+        luf.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new jzd(lufVar, cjdVar, (byte) 21));
+    }
+
+    @Override
+    public final void d0(int i) {
+        luf lufVar = null;
+        luf lufVar2 = (luf) this.c.getAndSet(null);
+        if (lufVar2 != null) {
+            lufVar2.R = -1;
+            lufVar2.S = -1;
+            lufVar2.F = null;
+            lufVar2.L = null;
+            lufVar2.P = 0.0d;
+            lufVar2.E();
+            lufVar2.M = false;
+            lufVar2.Q = null;
+            lufVar = lufVar2;
+        }
+        if (lufVar != null) {
+            luf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = lufVar.C.get();
+                hpd hpdVar = lufVar.k;
+                hpdVar.sendMessage(hpdVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override
+    public final void e0(long j) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
+            return;
+        }
+        lufVar.C(0, j);
+    }
+
+    @Override
+    public final void f0(int i, long j) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
+            return;
+        }
+        lufVar.C(i, j);
+    }
+
+    @Override
+    public final void g0() {
+        luf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override
+    public final void i0(String str, String str2) {
+        luf lufVar = (luf) this.c.get();
+        if (lufVar == null) {
+            return;
+        }
+        luf.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new b02(lufVar, str, str2, false, (byte) 10));
     }
 }

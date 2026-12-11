@@ -1,47 +1,57 @@
 package defpackage;
 
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
-public final class o10 {
-    public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final y00 d;
-    public final boolean e;
-    public final Object f;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
+public abstract class o10 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    public o10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, y00 y00Var, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = y00Var;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new n10(onAudioFocusChangeListener, handler);
-            this.f = null;
-            return;
-        }
-        this.b = onAudioFocusChangeListener;
-        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(y00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof o10) {
-                o10 o10Var = (o10) obj;
-                if (this.a == o10Var.a && this.e == o10Var.e && Objects.equals(this.b, o10Var.b) && this.c.equals(o10Var.c) && Objects.equals(this.d, o10Var.d)) {
-                    return true;
-                }
-                return false;
+    public static o10 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new ho6(bufferedInputStream);
             }
-            return false;
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                o18 o18Var = new o18(file);
+                if (!o18Var.s) {
+                    return o18Var;
+                }
+                return null;
+            } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
+                o18 o18Var2 = new o18(file);
+                if (!o18Var2.s) {
+                    return o18Var2;
+                }
+                return null;
+            } else {
+                return new ro6(bufferedInputStream, file.length());
+            }
+        } catch (Exception unused) {
+            return null;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class w5e implements sy7 {
-    public static final w5e a = new Object();
-
-    static {
-        kwb.y(kwb.n(eld.class, new bkd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+public abstract class w5e {
+    public static int a(int i) {
+        if (i != 0) {
+            if (i != 90) {
+                if (i != 180) {
+                    if (i == 270) {
+                        return 3;
+                    }
+                    ih6.i(gp9.k(i, "Invalid rotation: "));
+                    return 0;
+                }
+                return 2;
+            }
+            return 1;
         }
-        throw new ClassCastException();
+        return 0;
     }
 }

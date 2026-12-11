@@ -1,28 +1,28 @@
 package defpackage;
-public final class laf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ftf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public laf(l6f l6fVar) {
-        this.a = l6fVar.a;
-        this.b = l6fVar.b;
-        this.c = l6fVar.c;
-        this.d = l6fVar.d;
-        this.e = (ftf) l6fVar.k;
-        this.f = l6fVar.e;
-        this.g = l6fVar.f;
-        this.h = l6fVar.g;
-        this.i = l6fVar.h;
-        this.j = l6fVar.i;
-        this.k = l6fVar.j;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+public abstract class laf {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            u5c.a(view, charSequence);
+            return;
+        }
+        w5c w5cVar = w5c.w;
+        if (w5cVar != null && w5cVar.a == view) {
+            w5c.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            w5c w5cVar2 = w5c.x;
+            if (w5cVar2 != null && w5cVar2.a == view) {
+                w5cVar2.a();
+            }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
+        }
+        new w5c(view, charSequence);
     }
 }

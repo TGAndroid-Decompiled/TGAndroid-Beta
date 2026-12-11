@@ -1,29 +1,17 @@
 package defpackage;
+public final class zse implements fy7 {
+    public static final zse a = new Object();
 
-import java.util.concurrent.TimeUnit;
-public abstract class zse {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = nu3.d;
-        int i2 = pu3.a;
-        return j2;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = nu3.d;
-        int i2 = pu3.a;
-        return j2;
-    }
-
-    public static final long c(int i, ru3 ru3Var) {
-        if (ru3Var.compareTo(ru3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, ru3Var.a));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return d(i, ru3Var);
-    }
-
-    public static final long d(long r5, defpackage.ru3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zse.d(long, ru3):long");
+        throw new ClassCastException();
     }
 }

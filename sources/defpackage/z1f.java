@@ -1,23 +1,28 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
 public abstract class z1f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        s5e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(jze.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    public static long[] a(long[]... jArr) {
+        boolean z;
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
+        }
+        int i = (int) j;
+        if (j == i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        g5f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
     }
 
-    public static AbstractList b(List list, pv4 pv4Var) {
-        if (list instanceof RandomAccess) {
-            return new zd6(list, pv4Var);
-        }
-        return new ae6(list, pv4Var);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

@@ -1,4 +1,14 @@
 package defpackage;
-public final class a0f {
-    public final String a;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class a0f {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
+
+    public static boolean a(defpackage.d36 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a0f.a(d36, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    }
 }

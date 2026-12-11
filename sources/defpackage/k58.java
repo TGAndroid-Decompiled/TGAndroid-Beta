@@ -1,3 +1,7 @@
 package defpackage;
-public interface k58 {
+public final class k58 extends rl0 {
+    @Override
+    public final void a(hzd hzdVar) {
+        hzdVar.n(this);
+    }
 }

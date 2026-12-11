@@ -1,64 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.WallpapersListActivity;
-public final class i5d extends gf9 {
-    public final Context c;
-    public final WallpapersListActivity d;
+import java.math.BigInteger;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Arrays;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+public abstract class i5d {
+    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
+    public static final BigInteger b = BigInteger.valueOf(2);
+    public static vy0 c;
+    public static ao2 d;
 
-    public i5d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.d = wallpapersListActivity;
-        this.c = context;
+    public static byte[] a(ao2 ao2Var, String str, int i, boolean z) {
+        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
+        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.putInt(bytes.length);
+        allocate.put(bytes);
+        allocate.putInt(i);
+        allocate.put(z ? (byte) 1 : (byte) 0);
+        byte[] array = allocate.array();
+        byte[] bArr = new byte[12];
+        new SecureRandom().nextBytes(bArr);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(1, new SecretKeySpec((byte[]) ao2Var.f, "AES"), new GCMParameterSpec(128, bArr));
+        byte[] doFinal = cipher.doFinal(array);
+        byte[] bArr2 = new byte[doFinal.length + 28];
+        System.arraycopy((byte[]) ao2Var.b, 0, bArr2, 0, 16);
+        System.arraycopy(bArr, 0, bArr2, 16, 12);
+        System.arraycopy(doFinal, 0, bArr2, 28, doFinal.length);
+        return bArr2;
     }
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        if (ig9Var.f == 0) {
-            return true;
+    public static byte[] b(BigInteger bigInteger) {
+        byte[] byteArray = bigInteger.toByteArray();
+        if (byteArray.length == 256) {
+            return byteArray;
         }
-        return false;
+        if (byteArray.length == 257 && byteArray[0] == 0) {
+            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
+        }
+        if (byteArray.length < 256) {
+            byte[] bArr = new byte[256];
+            System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
+            return bArr;
+        }
+        t8d.g(byteArray.length, "unexpected DH value size ");
+        return null;
     }
 
-    @Override
-    public final int b() {
-        return this.d.a;
+    public static String c(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        int length = bArr.length;
+        for (int i = 0; i < length; i++) {
+            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final int d(int i) {
-        int i2;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        i2 = wallpapersListActivity.uploadImageRow;
-        if (i != i2 && i != wallpapersListActivity.h && i != wallpapersListActivity.b && i != wallpapersListActivity.e) {
-            if (i != wallpapersListActivity.f && i != wallpapersListActivity.n) {
-                return 2;
+    public static byte[] d(byte[]... bArr) {
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            for (byte[] bArr2 : bArr) {
+                messageDigest.update(bArr2);
             }
-            return 3;
+            return messageDigest.digest();
+        } catch (Exception e) {
+            xpb.f(e);
+            return null;
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.ig9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i5d.t(ig9, int):void");
-    }
-
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View gtbVar;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 3) {
-                gtbVar = new c42(this, context, (byte) 1);
-                gtbVar.setTag(-33024);
-            } else {
-                gtbVar = new wtb(context);
-            }
-        } else {
-            gtbVar = new gtb(context);
-        }
-        return new ig9(gtbVar);
     }
 }

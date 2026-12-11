@@ -1,3 +1,3 @@
 package defpackage;
-public final class bif extends psf {
+public final class bif extends hsf {
 }

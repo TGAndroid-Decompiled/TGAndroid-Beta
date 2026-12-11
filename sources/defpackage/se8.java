@@ -1,56 +1,15 @@
 package defpackage;
+public final class se8 implements mq7, ak {
+    public final cf8 a;
 
-import android.app.Activity;
-public final class se8 implements glc {
-    public final byte a;
-    public final String[] b;
-    public final Activity c;
-    public final glc d;
-
-    public se8(String[] strArr, Activity activity, glc glcVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = glcVar;
+    public se8(cf8 cf8Var) {
+        this.a = cf8Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        glc glcVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        int[] iArr = (int[]) obj;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                glcVar.a(Boolean.valueOf(z));
-                return;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length2) {
-                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                            i2++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                glcVar.a(Boolean.valueOf(z));
-                return;
-        }
+    public final void s(int i, int i2, boolean z) {
+        cf8 cf8Var = this.a;
+        cf8Var.A1.b(cf8Var.D1, z, i, 0L);
+        cf8Var.dismiss();
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.view.View;
-public interface ve9 {
-    void d(int i, View view);
+import java.util.ArrayList;
+public abstract class ve9 {
+    public static final ArrayList a = new ArrayList();
 }

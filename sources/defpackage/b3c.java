@@ -1,11 +1,22 @@
 package defpackage;
-public enum b3c extends g5c {
+public enum b3c extends a5c {
     public b3c() {
-        super("Data", 0);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void c(defpackage.q2c r7, defpackage.ul1 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b3c.c(q2c, ul1):void");
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (rl1Var.o()) {
+            k2cVar.e();
+            k2cVar.h.append(rl1Var.i());
+            k2cVar.h("<" + rl1Var.i());
+            k2cVar.a(a5c.R);
+        } else if (rl1Var.m('/')) {
+            k2cVar.e();
+            k2cVar.a(a5c.P);
+        } else {
+            k2cVar.f('<');
+            k2cVar.c = a5c.L;
+        }
     }
 }

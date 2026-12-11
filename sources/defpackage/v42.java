@@ -1,59 +1,72 @@
 package defpackage;
 
-import java.io.File;
-import java.util.Comparator;
-public final class v42 implements Comparator {
-    public final byte a;
-    public final l52 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+public final class v42 extends ye9 {
+    public final byte g3;
+    public final Paint h3;
+    public final h52 i3;
 
-    public v42(l52 l52Var, byte b) {
-        this.a = b;
-        this.b = l52Var;
+    public v42(h52 h52Var, Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
+        this.g3 = b;
+        switch (b) {
+            case 1:
+                this.i3 = h52Var;
+                super(context, ewbVar);
+                this.h3 = new Paint();
+                return;
+            default:
+                this.i3 = h52Var;
+                this.h3 = new Paint();
+                return;
+        }
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        l52 l52Var = this.b;
-        e52 e52Var = (e52) obj;
-        e52 e52Var2 = (e52) obj2;
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.g3;
+        Paint paint = this.h3;
+        float f = 2.1474836E9f;
+        h52 h52Var = this.i3;
         switch (b) {
             case 0:
-                File file = e52Var.f;
-                if (file != null) {
-                    if (e52Var2.f == null) {
-                        return 1;
+                if (h52Var.J == 2 && getChildCount() > 0) {
+                    for (int i = 0; i < getChildCount(); i++) {
+                        if (getChildAt(i).getY() < f) {
+                            f = getChildAt(i).getY();
+                        }
                     }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != e52Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else if (!isDirectory && !l52Var.q0) {
-                        int i = (e52Var.f.lastModified() > e52Var2.f.lastModified() ? 1 : (e52Var.f.lastModified() == e52Var2.f.lastModified() ? 0 : -1));
-                        if (i == 0) {
-                            return 0;
-                        }
-                        if (i <= 0) {
-                            return 1;
-                        }
-                    } else {
-                        return e52Var.f.getName().compareToIgnoreCase(e52Var2.f.getName());
-                    }
+                    paint.setColor(jwb.x0(null, jwb.h5, false));
                 }
-                return -1;
+                super.dispatchDraw(canvas);
+                return;
             default:
-                if (l52Var.q0) {
-                    return e52Var.f.getName().compareToIgnoreCase(e52Var2.f.getName());
+                if (h52Var.J == 1 && getChildCount() > 0) {
+                    for (int i2 = 0; i2 < getChildCount(); i2++) {
+                        if (getChildAt(i2).getY() < f) {
+                            f = getChildAt(i2).getY();
+                        }
+                    }
+                    paint.setColor(jwb.x0(null, jwb.h5, false));
                 }
-                int i2 = (e52Var.f.lastModified() > e52Var2.f.lastModified() ? 1 : (e52Var.f.lastModified() == e52Var2.f.lastModified() ? 0 : -1));
-                if (i2 == 0) {
-                    return 0;
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 0:
+                if (this.i3.J != 0) {
+                    return false;
                 }
-                if (i2 <= 0) {
-                    return 1;
-                }
-                return -1;
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

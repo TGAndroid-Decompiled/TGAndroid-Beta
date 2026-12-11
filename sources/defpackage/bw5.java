@@ -1,30 +1,35 @@
 package defpackage;
-public final class bw5 implements e59, caa {
-    public final Object a;
 
-    public bw5(Object obj) {
-        this.a = obj;
-    }
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
+public final class bw5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final r b;
 
-    public static bw5 a(Object obj) {
-        if (obj != null) {
-            return new bw5(obj);
-        }
-        c9d.i("instance cannot be null");
-        return null;
-    }
-
-    public final Object b() {
-        if (hsd.b == null) {
-            hsd.b = new Exception();
-        }
-        synchronized (hsd.a) {
-        }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+    public bw5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
     @Override
-    public final Object mo9get() {
-        return this.a;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                ww9 ww9Var = rVar.Q;
+                if (ww9Var != null) {
+                    ww9Var.y(floatValue2);
+                    return;
+                }
+                return;
+        }
     }
 }

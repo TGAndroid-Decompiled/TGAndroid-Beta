@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class jte {
-    public abstract void a(Throwable th);
+public final class jte implements fy7 {
+    public static final jte a = new Object();
 
-    public abstract void b(t7d t7dVar);
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

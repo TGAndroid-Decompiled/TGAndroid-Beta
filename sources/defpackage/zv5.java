@@ -1,19 +1,11 @@
 package defpackage;
-public final class zv5 extends hz2 {
-    public Object a;
-    public Object b;
-    public final xsf c;
-    public int d;
+public final class zv5 {
+    public static final psf c = new psf((byte) 20);
+    public final String a;
+    public final String b;
 
-    public zv5(xsf xsfVar, hz2 hz2Var) {
-        super(hz2Var);
-        this.c = xsfVar;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.z(null, this);
+    public zv5(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

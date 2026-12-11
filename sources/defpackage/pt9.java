@@ -1,87 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
 import org.telegram.tgnet.tl.TL_iv;
-public final class pt9 extends rgc {
-    public static final int b = 0;
+import org.telegram.ui.Components.CheckBoxBase;
+public final class pt9 implements View.OnClickListener {
+    public final byte a;
+    public final xt9 b;
 
-    static {
-        rgc.h(new rgc());
+    public pt9(xt9 xt9Var, byte b) {
+        this.a = b;
+        this.b = xt9Var;
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        boolean z2;
-        rt9 rt9Var = (rt9) view;
-        vl0 vl0Var = (vl0) sgcVar.H;
-        rp9 rp9Var = (rp9) sgcVar.I;
-        tt9 tt9Var = rt9Var.w;
-        boolean z3 = true;
-        if (rt9Var.a != vl0Var) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        rt9Var.a = vl0Var;
-        rt9Var.F = rp9Var;
-        rt9Var.E = kh6.a0;
-        rt9Var.c(vl0Var);
-        TL_iv.PageBlock pageBlock = vl0Var.b;
-        if (!(pageBlock instanceof TL_iv.pageBlockTable)) {
-            return;
-        }
-        orb orbVar = new orb((TL_iv.pageBlockTable) pageBlock);
-        rt9Var.G = orbVar;
-        tt9Var.setModel(orbVar);
-        LinkedHashSet linkedHashSet = rt9Var.I;
-        Objects.requireNonNull(linkedHashSet);
-        tt9Var.setSelectionProvider(new qj9(linkedHashSet, (byte) 10));
-        rt9Var.A();
-        yn9 yn9Var = rt9Var.r;
-        vl0 vl0Var2 = rt9Var.a;
-        if (vl0Var2 != null) {
-            TL_iv.PageBlock pageBlock2 = vl0Var2.b;
-            if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                TL_iv.RichText richText = pageblocktable.title;
-                if (richText == null) {
-                    richText = new TL_iv.textEmpty();
-                    pageblocktable.title = richText;
-                }
-                String l = hu9.l(richText);
-                SpannableStringBuilder r = hu9.r(pageblocktable.title, null, true);
-                vl0 vl0Var3 = rt9Var.a;
-                if (!vl0Var3.s) {
-                    vl0Var3.s = true;
-                    if (r.length() != 0 && (hu9.q(0, r.length(), r) & 1) == 0) {
-                        z3 = false;
+    public final void onClick(View view) {
+        Set set;
+        byte b = this.a;
+        xt9 xt9Var = this.b;
+        switch (b) {
+            case 0:
+                wl0 wl0Var = xt9Var.y;
+                if (wl0Var != null && wl0Var.e) {
+                    boolean z = !wl0Var.f;
+                    wl0Var.f = z;
+                    ((CheckBoxBase) xt9Var.e.b).f(-1, z, true);
+                    ut9 ut9Var = xt9Var.E;
+                    if (ut9Var != null) {
+                        wl0 wl0Var2 = xt9Var.y;
+                        boolean z2 = wl0Var2.f;
+                        cq9 cq9Var = ((lp9) ut9Var).a;
+                        wl0Var2.f = z2;
+                        oo9 oo9Var = cq9Var.S3;
+                        if (oo9Var != null) {
+                            oo9Var.d();
+                            cq9Var.S3.h();
+                            return;
+                        }
+                        return;
                     }
-                    vl0Var3.r = z3;
+                    return;
                 }
-                yn9Var.setAutoBold(rt9Var.a.r);
-                if (z2 || !String.valueOf(yn9Var.getText()).equals(l)) {
-                    yn9Var.setTextSilently(dy3.m(r, yn9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                    yn9Var.f();
+                return;
+            default:
+                ut9 ut9Var2 = xt9Var.E;
+                if (ut9Var2 != null) {
+                    wl0 wl0Var3 = xt9Var.y;
+                    cq9 cq9Var2 = ((lp9) ut9Var2).a;
+                    if (wl0Var3 != null && (wl0Var3.b instanceof TL_iv.pageBlockPreformatted) && (set = lm2.a.r) != null) {
+                        ArrayList arrayList = new ArrayList(set);
+                        Collections.sort(arrayList);
+                        TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) wl0Var3.b;
+                        uz5 J = cq9Var2.q3.J(view);
+                        J.Z(jwb.b0(am.M(3.0f), jwb.w0(jwb.d6, cq9Var2.p3)));
+                        J.r0 = true;
+                        J.p0 = am.M(350.0f);
+                        J.h(new vo9(cq9Var2, wl0Var3, (byte) 22), jh6.M0(2131753984, null), TextUtils.isEmpty(pageblockpreformatted.language));
+                        if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
+                            J.h(null, z97.b(pageblockpreformatted.language), true);
+                        }
+                        J.k();
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj = arrayList.get(i);
+                            i++;
+                            String str = (String) obj;
+                            J.h(new ep9(cq9Var2, wl0Var3, str, (byte) 0), z97.b(str), TextUtils.equals(str, pageblockpreformatted.language));
+                        }
+                        J.c0();
+                        return;
+                    }
+                    return;
                 }
-            }
+                return;
         }
-        rt9Var.updateColors();
-        rt9Var.x.requestLayout();
-    }
-
-    @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        rt9 rt9Var = new rt9(context, iwbVar);
-        rt9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
-        return rt9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
     }
 }

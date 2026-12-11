@@ -1,47 +1,51 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class e1a extends io {
-    public boolean s;
-    public final gn w;
-    public final SaveToGallerySettingsActivity x;
+import android.os.Bundle;
+import java.util.Map;
+public final class e1a implements i1a {
+    public final np a;
+    public boolean b;
+    public Bundle c;
+    public final cpb d;
 
-    public e1a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new gn(this);
-        getDrawable().K = true;
+    public e1a(np npVar, aqc aqcVar) {
+        npVar.getClass();
+        this.a = npVar;
+        this.d = new cpb(new kg4(aqcVar, (byte) 3));
+    }
+
+    public final void a() {
+        if (!this.b) {
+            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+            Bundle bundle = new Bundle();
+            Bundle bundle2 = this.c;
+            if (bundle2 != null) {
+                bundle.putAll(bundle2);
+            }
+            if (c != null) {
+                bundle.putAll(c);
+            }
+            this.c = bundle;
+            this.b = true;
+            f1a f1aVar = (f1a) this.d.getValue();
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.s) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
         }
-        gn gnVar = this.w;
-        gnVar.e(false, f);
-        int i = nwb.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(vo2.f(gnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(nwb.n6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        float f;
-        if (this.s != z) {
-            this.s = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
+        for (Map.Entry entry : ((f1a) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((c1a) entry.getValue()).e.c();
+            if (!fx5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
             }
-            this.w.e(z2, f);
-            invalidate();
         }
+        this.b = false;
+        return bundle;
     }
 }

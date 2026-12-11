@@ -1,11 +1,3 @@
 package defpackage;
-
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public interface xf9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    void c(boolean z);
+public abstract class xf9 {
 }

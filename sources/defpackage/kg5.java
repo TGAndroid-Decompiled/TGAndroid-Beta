@@ -14,11 +14,11 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class kg5 extends FrameLayout implements zu7, VoIPService.StateListener {
+public final class kg5 extends FrameLayout implements nu7, VoIPService.StateListener {
     public float E;
     public final int F;
-    public final la9 G;
-    public final ia9 H;
+    public final ca9 G;
+    public final z99 H;
     public boolean I;
     public final jg5[] J;
     public boolean K;
@@ -27,8 +27,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     public final OvershootInterpolator N;
     public float O;
     public final Paint a;
-    public final pl0 b;
-    public final pl0 c;
+    public final ql0 b;
+    public final ql0 c;
     public float d;
     public float e;
     public float f;
@@ -43,8 +43,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     public kg5(Context context, int i) {
         super(context);
         this.a = new Paint(1);
-        this.b = new pl0(8);
-        this.c = new pl0(9);
+        this.b = new ql0(8);
+        this.c = new ql0(9);
         this.r = 1.0f;
         this.y = new Matrix();
         this.E = 0.0f;
@@ -54,21 +54,21 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         for (int i2 = 0; i2 < 4; i2++) {
             this.J[i2] = new jg5(i2);
         }
-        this.b.b = bm.M(37.0f);
-        this.b.a = bm.M(32.0f);
-        this.c.b = bm.M(37.0f);
-        this.c.a = bm.M(32.0f);
+        this.b.b = am.M(37.0f);
+        this.b.a = am.M(32.0f);
+        this.c.b = am.M(37.0f);
+        this.c.a = am.M(32.0f);
         this.b.b();
         this.c.b();
-        ia9 ia9Var = new ia9(2131624332, bm.M(22.0f), bm.M(30.0f), true, null);
-        this.H = ia9Var;
+        z99 z99Var = new z99(2131624332, am.M(22.0f), am.M(30.0f), true, null);
+        this.H = z99Var;
         setWillNotDraw(false);
         ?? imageView = new ImageView(context);
         this.G = imageView;
-        imageView.setAnimation(ia9Var);
+        imageView.setAnimation(z99Var);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         addView(imageView);
-        this.x = new LinearGradient(0.0f, 0.0f, bm.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
+        this.x = new LinearGradient(0.0f, 0.0f, am.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
     }
 
     private void setAmplitude(double d) {
@@ -83,7 +83,7 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
             int callState = sharedInstance.getCallState();
             if (callState != 1 && callState != 2 && callState != 6 && callState != 5) {
                 TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !we2.w(14, sharedInstance.getChat())) {
+                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ve2.w(14, sharedInstance.getChat())) {
                     if (!sharedInstance.isMicMute()) {
                         sharedInstance.setMicMute(true, false, false);
                     }
@@ -105,9 +105,9 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.S4) {
+        if (i == ru7.S4) {
             setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
-        } else if (i == dv7.x2) {
+        } else if (i == ru7.x2) {
             a();
         }
     }
@@ -118,8 +118,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         int i;
         super.onAttachedToWindow();
         setAmplitude(0.0d);
-        dv7.e().b(this, dv7.S4);
-        dv7.f(this.F).b(this, dv7.x2);
+        ru7.e().b(this, ru7.S4);
+        ru7.f(this.F).b(this, ru7.x2);
         if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
             z = true;
         } else {
@@ -133,9 +133,9 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         } else {
             i = 24;
         }
-        ia9 ia9Var = this.H;
-        ia9Var.L(i);
-        ia9Var.J(ia9Var.f - 1, false, true);
+        z99 z99Var = this.H;
+        z99Var.L(i);
+        z99Var.J(z99Var.f - 1, false, true);
         a();
     }
 
@@ -153,12 +153,12 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
         } else {
             i = 24;
         }
-        ia9 ia9Var = this.H;
-        if (ia9Var.L(i)) {
+        z99 z99Var = this.H;
+        if (z99Var.L(i)) {
             if (z) {
-                ia9Var.I(0);
+                z99Var.I(0);
             } else {
-                ia9Var.I(12);
+                z99Var.I(12);
             }
         }
         this.G.d();
@@ -168,8 +168,8 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        dv7.e().n(this, dv7.S4);
-        dv7.f(this.F).n(this, dv7.x2);
+        ru7.e().n(this, ru7.S4);
+        ru7.f(this.F).n(this, ru7.x2);
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().unregisterStateListener(this);
         }
@@ -191,7 +191,7 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
             } else {
                 i = 2131754811;
             }
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(i, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(i, null)));
         }
     }
 
@@ -233,22 +233,22 @@ public final class kg5 extends FrameLayout implements zu7, VoIPService.StateList
             this.E = f;
         }
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && we2.W(sharedInstance.getChat())) {
-            M0 = kh6.M0(2131743032, null);
+        if (sharedInstance != null && ve2.W(sharedInstance.getChat())) {
+            M0 = jh6.M0(2131743018, null);
         } else {
-            M0 = kh6.M0(2131742891, null);
+            M0 = jh6.M0(2131742877, null);
         }
         if (i == 0) {
-            StringBuilder l = k10.l(M0, ", ");
-            l.append(kh6.M0(2131742818, null));
+            StringBuilder l = j10.l(M0, ", ");
+            l.append(jh6.M0(2131742804, null));
             M0 = l.toString();
         } else if (i == 2) {
-            StringBuilder l2 = k10.l(M0, ", ");
-            l2.append(kh6.M0(2131751767, null));
+            StringBuilder l2 = j10.l(M0, ", ");
+            l2.append(jh6.M0(2131751768, null));
             M0 = l2.toString();
         } else if (i == 3) {
-            StringBuilder l3 = k10.l(M0, ", ");
-            l3.append(kh6.M0(2131742877, null));
+            StringBuilder l3 = j10.l(M0, ", ");
+            l3.append(jh6.M0(2131742863, null));
             M0 = l3.toString();
         }
         setContentDescription(M0);

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class xrf {
+public final class xrf extends tcd implements io5 {
 }

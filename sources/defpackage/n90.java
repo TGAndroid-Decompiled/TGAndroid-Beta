@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class n90 extends i13 {
+public final class n90 extends g13 {
     public final int a;
     public final String b;
     public final int c;
@@ -28,8 +28,8 @@ public final class n90 extends i13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i13) {
-            n90 n90Var = (n90) ((i13) obj);
+        if (obj instanceof g13) {
+            n90 n90Var = (n90) ((g13) obj);
             if (this.a == n90Var.a && this.b.equals(n90Var.b) && this.c == n90Var.c && this.d == n90Var.d && this.e == n90Var.e && this.f == n90Var.f && this.g == n90Var.g) {
                 String str = n90Var.h;
                 String str2 = this.h;

@@ -58,14 +58,14 @@ public final class pz0 extends View {
     public final RectF d0;
     public float e;
     public final RectF e0;
-    public final gn f;
+    public final fn f;
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public dtb h0;
+    public ysb h0;
     public boolean i0;
     public pg0 j0;
-    public xo3 k0;
+    public wo3 k0;
     public final int n;
     public final int r;
     public int s;
@@ -75,7 +75,7 @@ public final class pz0 extends View {
 
     public pz0(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.f = new gn(this, 0L, 350L, t63.h);
+        this.f = new fn(this, 0L, 350L, r63.h);
         this.R = new RectF();
         this.S = new ArrayList();
         this.b0 = new int[2];
@@ -91,14 +91,14 @@ public final class pz0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         lz0 lz0Var = new lz0(this, this);
         this.w = lz0Var;
-        aqc.l(this, lz0Var);
+        qpc.l(this, lz0Var);
         setImportantForAccessibility(2);
-        spc.i(this, new lh0(this, (byte) 16));
+        ipc.i(this, new mh0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
         if (viewGroup.getWidth() > 0 && viewGroup.getHeight() > 0) {
-            final SurfaceTexture d = al.d();
+            final SurfaceTexture d = zk.d();
             d.setDefaultBufferSize(viewGroup.getWidth(), viewGroup.getHeight());
             final Surface surface = new Surface(d);
             final Bitmap createBitmap = Bitmap.createBitmap(viewGroup.getWidth(), viewGroup.getHeight(), Bitmap.Config.ARGB_8888);
@@ -129,7 +129,7 @@ public final class pz0 extends View {
     }
 
     private float getScrollStep() {
-        return bm.M(200.0f);
+        return am.M(200.0f);
     }
 
     private void setModalAccessibility(boolean z) {
@@ -192,7 +192,7 @@ public final class pz0 extends View {
         this.a0 = ofFloat;
         ofFloat.addUpdateListener(new iz0(this, (byte) 0));
         this.a0.addListener(new h0(this, (byte) 29));
-        this.a0.setInterpolator(t63.h);
+        this.a0.setInterpolator(r63.h);
         this.a0.setDuration(320L);
         this.a0.start();
     }
@@ -237,14 +237,14 @@ public final class pz0 extends View {
             fz0Var.i();
         }
         this.c = ez0Var;
-        post(new ct0(mz0Var, (byte) 10));
+        post(new ct0(mz0Var, (byte) 9));
         invalidate();
         this.e = 0.0f;
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.d = ofFloat;
         ofFloat.addUpdateListener(new iz0(this, (byte) 2));
         this.d.addListener(new k8(this, c, mz0Var, (byte) 2));
-        bm.n(this.d, 220.0d, 30.0d);
+        am.n(this.d, 220.0d, 30.0d);
         ValueAnimator valueAnimator3 = this.d;
         valueAnimator3.setDuration(((float) valueAnimator3.getDuration()) * 1.1f);
         this.d.start();
@@ -303,17 +303,17 @@ public final class pz0 extends View {
             rectF2.offset(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
             canvas2.save();
             canvas2.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - this.s);
-            nz0 mo22d = this.b.mo22d();
+            nz0 mo21d = this.b.mo21d();
             float f10 = this.e;
             RectF rectF3 = this.f0;
-            float y = mo22d.y(canvas2, rectF2, f10, rectF3, f10);
+            float y = mo21d.y(canvas2, rectF2, f10, rectF3, f10);
             if (this.c != null) {
                 this.g0.rewind();
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float B = j07.B(1.0f, this.e, bm.M(50.0f), rectF3.top);
-                rectF2.set(rectF3.left, B, rectF3.right, bm.M(50.0f) + B);
+                float B = xz6.B(1.0f, this.e, am.M(50.0f), rectF3.top);
+                rectF2.set(rectF3.left, B, rectF3.right, am.M(50.0f) + B);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
                 canvas2 = canvas;
@@ -357,10 +357,10 @@ public final class pz0 extends View {
         }
         Canvas canvas3 = canvas;
         canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, 255, 31);
-        float M = bm.M(55.0f) + bm.M(40.0f) + bm.m;
-        float M2 = bm.M(68.0f);
-        int min = (int) Math.min(bm.M(340.0f), 0.95f * width);
-        if (bm.R1()) {
+        float M = am.M(55.0f) + am.M(40.0f) + am.m;
+        float M2 = am.M(68.0f);
+        int min = (int) Math.min(am.M(340.0f), 0.95f * width);
+        if (am.R1()) {
             f = rectF4.height() * 0.5f;
         } else {
             f = 0.75f * height;
@@ -390,7 +390,7 @@ public final class pz0 extends View {
         } else {
             scrollMin = ((getScrollMin() - getScrollOffset()) / (getScrollWindow() * 0.15f)) * 0.2f;
         }
-        float U1 = bm.U1(0.0f, 1.0f - Utilities.i(scrollMin, 1.0f, 0.0f), this.W);
+        float U1 = am.U1(0.0f, 1.0f - Utilities.i(scrollMin, 1.0f, 0.0f), this.W);
         int i10 = 0;
         while (true) {
             int i11 = i7;
@@ -423,7 +423,7 @@ public final class pz0 extends View {
                 f3 = M2;
                 i2 = i10;
                 float max = (c - Math.max(getScrollMin(), getScrollOffset())) / getScrollWindow();
-                float min2 = (Math.min(5.0f, c) * bm.M(6.0f)) + f16;
+                float min2 = (Math.min(5.0f, c) * am.M(6.0f)) + f16;
                 float f17 = i8;
                 float f18 = ((((height - f3) - (0.26f * f17)) - min2) * max) + min2;
                 float f19 = min / 2.0f;
@@ -439,7 +439,7 @@ public final class pz0 extends View {
                 boolean z = i4;
                 this.a.d(rectF, Utilities.i(ez0Var2.c(), f14, f15));
                 rectF.offset(this.a.getX(), this.a.getY());
-                bm.d2(U1, rectF, rectF5, rectF5);
+                am.d2(U1, rectF, rectF5, rectF5);
                 hz0 hz0Var = this.a;
                 if (hz0Var != null) {
                     hz0Var.setupTab(ez0Var2);
@@ -459,18 +459,18 @@ public final class pz0 extends View {
                     fArr2[6] = rectF5.left;
                     fArr2[7] = (rectF5.height() * 1.0f) + rectF5.top;
                     fArr[i11] = rectF5.left;
-                    fArr[i] = rectF5.top - bm.M(0.0f);
+                    fArr[i] = rectF5.top - am.M(0.0f);
                     fArr[2] = rectF5.right;
-                    fArr[3] = rectF5.top - bm.M(0.0f);
+                    fArr[3] = rectF5.top - am.M(0.0f);
                     float f22 = U1 * 1.0f;
-                    fArr[4] = (bm.U1(1.0f, 0.83f, f22) * (rectF5.width() / 2.0f)) + rectF5.centerX();
-                    fArr[5] = (bm.U1(1.0f, 0.6f, f22) * ((rectF5.height() * 1.0f) + bm.M(0.0f))) + (rectF5.top - bm.M(0.0f));
-                    fArr[6] = rectF5.centerX() - (bm.U1(1.0f, 0.83f, f22) * (rectF5.width() / 2.0f));
-                    fArr[7] = (bm.U1(1.0f, 0.6f, f22) * ((rectF5.height() * 1.0f) + bm.M(0.0f))) + (rectF5.top - bm.M(0.0f));
+                    fArr[4] = (am.U1(1.0f, 0.83f, f22) * (rectF5.width() / 2.0f)) + rectF5.centerX();
+                    fArr[5] = (am.U1(1.0f, 0.6f, f22) * ((rectF5.height() * 1.0f) + am.M(0.0f))) + (rectF5.top - am.M(0.0f));
+                    fArr[6] = rectF5.centerX() - (am.U1(1.0f, 0.83f, f22) * (rectF5.width() / 2.0f));
+                    fArr[7] = (am.U1(1.0f, 0.6f, f22) * ((rectF5.height() * 1.0f) + am.M(0.0f))) + (rectF5.top - am.M(0.0f));
                     matrix.setPolyToPoly(fArr2, 0, fArr, 0, 4);
                     canvas3.concat(matrix);
-                    float U12 = bm.U1(ez0Var2.b(), 1.0f, this.W);
-                    float U13 = bm.U1(Utilities.l((c - e) + 2.0f), 1.0f, Utilities.l((U1 - 0.1f) / 0.8f));
+                    float U12 = am.U1(ez0Var2.b(), 1.0f, this.W);
+                    float U13 = am.U1(Utilities.l((c - e) + 2.0f), 1.0f, Utilities.l((U1 - 0.1f) / 0.8f));
                     f6 = 1.0f;
                     f4 = U1;
                     f5 = f16;
@@ -499,34 +499,34 @@ public final class pz0 extends View {
         int i12 = i6;
         canvas3.save();
         if (this.k0 == null) {
-            this.k0 = new xo3((byte) 8);
+            this.k0 = new wo3((byte) 8);
         }
-        RectF rectF6 = bm.P;
+        RectF rectF6 = am.P;
         rectF6.set(0.0f, 0.0f, width, f23);
         this.k0.r(canvas3, rectF6, i12, this.W);
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new dtb(kh6.M0(2131753085, null), 14.0f, bm.o());
+            this.h0 = new ysb(jh6.M0(2131753086, null), 14.0f, am.o());
         }
-        if (this.j0 == null || this.i0 != nwb.I.o()) {
-            boolean o = nwb.I.o();
+        if (this.j0 == null || this.i0 != jwb.I.o()) {
+            boolean o = jwb.I.o();
             this.i0 = o;
             if (o) {
-                i0 = nwb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                i0 = jwb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.j0 = i0;
             } else {
-                i0 = nwb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                i0 = jwb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.j0 = i0;
             }
             i0.setCallback(this);
         }
-        float M3 = this.h0.c + bm.M(24.0f);
+        float M3 = this.h0.c + am.M(24.0f);
         float f24 = (width - M3) / 2.0f;
-        this.j0.setBounds((int) f24, (int) ((f23 - (bm.M(95.0f) / 2.0f)) - bm.M(14.0f)), (int) ((M3 + width) / 2.0f), (int) ((f23 - (bm.M(95.0f) / 2.0f)) + bm.M(14.0f)));
+        this.j0.setBounds((int) f24, (int) ((f23 - (am.M(95.0f) / 2.0f)) - am.M(14.0f)), (int) ((M3 + width) / 2.0f), (int) ((f23 - (am.M(95.0f) / 2.0f)) + am.M(14.0f)));
         this.j0.setAlpha((int) (this.W * f2));
         this.j0.draw(canvas3);
-        this.h0.c(f24 + bm.M(12.0f), f23 - (bm.M(95.0f) / 2.0f), this.W, -1, canvas3);
+        this.h0.c(f24 + am.M(12.0f), f23 - (am.M(95.0f) / 2.0f), this.W, -1, canvas3);
         canvas.restore();
     }
 
@@ -578,7 +578,7 @@ public final class pz0 extends View {
                 while (it.hasNext()) {
                     ((fy0) it.next()).m(true);
                 }
-                bm.g3(new ct0(this, (byte) 11), 100L);
+                am.g3(new ct0(this, (byte) 10), 100L);
                 return;
             }
             ValueAnimator valueAnimator = this.d;
@@ -601,9 +601,9 @@ public final class pz0 extends View {
             int i2 = iArr[1] - iArr2[1];
             this.R.set(i, iArr[1] - iArr2[1], this.T.getWidth() + i, this.T.getHeight() + i2);
             View view2 = this.T;
-            bm.n0 = true;
-            this.N = bm.k2(14.0f, 14, view2);
-            bm.n0 = false;
+            am.n0 = true;
+            this.N = am.k2(14.0f, 14, view2);
+            am.n0 = false;
             Paint paint = new Paint(1);
             this.P = paint;
             Bitmap bitmap = this.N;
@@ -612,12 +612,12 @@ public final class pz0 extends View {
             this.O = bitmapShader;
             paint.setShader(bitmapShader);
             ColorMatrix colorMatrix = new ColorMatrix();
-            if (nwb.I.o()) {
+            if (jwb.I.o()) {
                 f = 0.08f;
             } else {
                 f = 0.25f;
             }
-            bm.i(colorMatrix, f);
+            am.i(colorMatrix, f);
             this.P.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
             this.Q = new Matrix();
             ArrayList arrayList = this.S;
@@ -679,7 +679,7 @@ public final class pz0 extends View {
         this.U = ofFloat;
         ofFloat.addUpdateListener(new iz0(this, (byte) 1));
         this.U.setDuration(250L);
-        this.U.setInterpolator(t63.h);
+        this.U.setInterpolator(r63.h);
         this.U.start();
     }
 

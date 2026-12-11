@@ -1,86 +1,42 @@
 package defpackage;
+public final class p6a {
+    public final s6a a;
+    public final s6a b;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public abstract class p6a extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final id b = new id(this, (byte) 17);
-
-    public boolean a() {
-        return true;
+    public p6a(s6a s6aVar, s6a s6aVar2) {
+        this.a = s6aVar;
+        this.b = s6aVar2;
     }
 
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
-        }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-        }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        boolean z = false;
-        if (i != 4096 && i != 8192) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && p6a.class == obj.getClass()) {
+                p6a p6aVar = (p6a) obj;
+                if (this.a.equals(p6aVar.a) && this.b.equals(p6aVar.b)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        if (i == 8192) {
-            z = true;
-        }
-        c(z);
-        if (view != null) {
-            WeakHashMap weakHashMap = aqc.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new wx9(this, view, (byte) 12);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
-                } else {
-                    view.removeCallbacks(runnable);
-                }
-                view.postDelayed(runnable, 400L);
-            }
-        }
         return true;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 
-    @Override
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
-            return true;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        s6a s6aVar = this.a;
+        sb.append(s6aVar);
+        s6a s6aVar2 = this.b;
+        if (s6aVar.equals(s6aVar2)) {
+            str = "";
+        } else {
+            str = ", " + s6aVar2;
         }
-        return g(view, i, bundle);
+        return j10.k(sb, str, "]");
     }
 }

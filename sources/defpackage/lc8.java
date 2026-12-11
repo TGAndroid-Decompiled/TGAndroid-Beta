@@ -1,31 +1,33 @@
 package defpackage;
-
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
-public final class lc8 implements NativeLifecycleLock.NativePointerCallable {
+public final class lc8 implements Runnable {
     public final byte a;
-    public final long b;
-    public final String c;
+    public final Runnable b;
+    public final long c;
 
-    public lc8(long j, String str, byte b) {
+    public lc8(Runnable runnable, long j, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = str;
+        this.b = runnable;
+        this.c = j;
     }
 
     @Override
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
+    public final void run() {
         switch (this.a) {
             case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
+                Runnable runnable = this.b;
+                am.r(runnable);
+                am.g3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
+            case 1:
+                Runnable runnable2 = this.b;
+                am.r(runnable2);
+                am.g3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
             default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+                Runnable runnable3 = this.b;
+                am.r(runnable3);
+                am.g3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
         }
     }
 }

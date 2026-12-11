@@ -17,14 +17,14 @@ public final class ea {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final yy6[] c;
+    public final my6[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final fa[] g;
 
     static {
-        String str = wkc.a;
+        String str = nkc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -39,32 +39,32 @@ public final class ea {
         s = "b";
     }
 
-    public ea(int i2, int[] iArr, yy6[] yy6VarArr, long[] jArr, String[] strArr, fa[] faVarArr) {
+    public ea(int i2, int[] iArr, my6[] my6VarArr, long[] jArr, String[] strArr, fa[] faVarArr) {
         boolean z;
         Uri uri;
         int i3 = 0;
-        if (iArr.length == yy6VarArr.length) {
+        if (iArr.length == my6VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        p5f.f(z);
-        p5f.f(iArr.length == faVarArr.length);
+        g5f.f(z);
+        g5f.f(iArr.length == faVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = yy6VarArr;
+        this.c = my6VarArr;
         this.e = jArr;
-        this.b = new Uri[yy6VarArr.length];
+        this.b = new Uri[my6VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 < uriArr.length) {
-                yy6 yy6Var = yy6VarArr[i3];
-                if (yy6Var == null) {
+                my6 my6Var = my6VarArr[i3];
+                if (my6Var == null) {
                     uri = null;
                 } else {
-                    ty6 ty6Var = yy6Var.b;
-                    ty6Var.getClass();
-                    uri = ty6Var.a;
+                    hy6 hy6Var = my6Var.b;
+                    hy6Var.getClass();
+                    uri = hy6Var.a;
                 }
                 uriArr[i3] = uri;
                 i3++;

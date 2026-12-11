@@ -1,22 +1,42 @@
 package defpackage;
-public final class qr0 extends or0 {
-    public final byte a;
-    public final int b;
-    public final int c;
 
-    public qr0(int i, int i2, int i3) {
-        this.a = i;
-        this.c = i2;
-        this.b = i3;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class qr0 extends pr0 {
+    public final TL_keyboard.KeyboardInlineButton a;
+
+    public qr0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+        this.a = keyboardInlineButton;
     }
 
     @Override
-    public final int c() {
-        return this.b;
+    public final int a() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            if (keyboardButtonStyle.bg_success) {
+                return 3;
+            }
+            if (keyboardButtonStyle.bg_danger) {
+                return 4;
+            }
+            if (keyboardButtonStyle.bg_primary) {
+                return 2;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    @Override
+    public final long b() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            return keyboardButtonStyle.icon;
+        }
+        return 0L;
     }
 
     @Override
     public final String d() {
-        return kh6.M0(this.c, null);
+        return this.a.text;
     }
 }

@@ -1,135 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-public final class o19 extends ek2 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final Context e;
-    public final Paint f;
-    public lf0 g;
-    public final p19 h;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class o19 extends gma {
+    public final e Q2;
+    public final aoa R2;
 
-    public o19(p19 p19Var, Context context, my8 my8Var) {
-        this.h = p19Var;
-        this.e = context;
-        this.g = my8Var;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setColor(-16777216);
+    public o19(aoa aoaVar, Context context, String str, String str2, ewb ewbVar, e eVar) {
+        super(context, null, str, false, str2, false, ewbVar);
+        this.R2 = aoaVar;
+        this.Q2 = eVar;
     }
 
     @Override
-    public final void a(wqc wqcVar, Object obj) {
-        l19 l19Var = (l19) obj;
-        View view = l19Var.b;
-        if (view != null) {
-            wqcVar.removeView(view);
-        }
-        if (l19Var.a) {
-            return;
-        }
-        j19 j19Var = l19Var.c;
-        if (j19Var.getImageReceiver().n0 != null) {
-            Drawable t = j19Var.getImageReceiver().t();
-            if (t instanceof fn) {
-                ((fn) t).w(j19Var);
+    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        m41 b0;
+        String str;
+        if (z && (b0 = m41.b0(this.Q2)) != null) {
+            if (vn6Var.m() == 1) {
+                long j = vn6Var.j(0);
+                if (j == djc.h(this.a).n) {
+                    e41 G = b0.G(2131624188, 5000, am.V2(jh6.a0(null, null, 2131749743, new Object[0])));
+                    G.s = false;
+                    G.j();
+                } else {
+                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                    int i3 = this.a;
+                    if (i2 < 0) {
+                        TLRPC.Chat M0 = li7.s1(i3).M0(Long.valueOf(-j));
+                        if (tL_forumTopic != null) {
+                            str = tL_forumTopic.title;
+                        } else {
+                            str = M0.title;
+                        }
+                        e41 G2 = b0.G(2131624029, 5000, am.V2(jh6.a0(null, null, 2131749747, str)));
+                        G2.s = false;
+                        G2.j();
+                    } else {
+                        e41 G3 = b0.G(2131624029, 5000, am.V2(jh6.a0(null, null, 2131749747, li7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                        G3.s = false;
+                        G3.j();
+                    }
+                }
+            } else {
+                e41 Q = b0.Q(2131624029, 36, am.V2(jh6.G(vn6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(vn6Var.m()))));
+                Q.s = false;
+                Q.j();
+            }
+            try {
+                this.R2.performHapticFeedback(3);
+            } catch (Exception unused) {
             }
         }
-        j19Var.setRoundRadius(0);
-        wqcVar.removeView(j19Var);
-        j19Var.getImageReceiver().c();
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final int c(Object obj) {
-        int indexOf = this.c.indexOf((l19) obj);
-        if (indexOf == -1) {
-            return -2;
-        }
-        return indexOf;
-    }
-
-    @Override
-    public final CharSequence d(int i) {
-        return (k(i) + 1) + "/" + this.h.getRealCount();
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.wqc r46, int r47) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o19.e(wqc, int):java.lang.Object");
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        l19 l19Var = (l19) obj;
-        if (l19Var.a) {
-            if (view == l19Var.b) {
-                return true;
-            }
-            return false;
-        } else if (view == l19Var.c) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    @Override
-    public final void g() {
-        ArrayList arrayList;
-        int size;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((lf0) arrayList.get(i)).getImageReceiver().c();
-            }
-            i++;
-        }
-        ArrayList arrayList2 = this.c;
-        arrayList2.clear();
-        arrayList.clear();
-        p19 p19Var = this.h;
-        int size2 = p19Var.Y0.size();
-        if (p19Var.j1) {
-            size2++;
-        }
-        gi7 gi7Var = p19Var.T0;
-        if (gi7Var == null) {
-            size = 0;
-        } else {
-            size = gi7Var.b.size();
-        }
-        int max = Math.max(size, size2) + (j() << 1);
-        for (int i2 = 0; i2 < max; i2++) {
-            arrayList2.add(new Object());
-            arrayList.add(null);
-        }
-        super.g();
-    }
-
-    @Override
-    public final int j() {
-        p19 p19Var = this.h;
-        int size = p19Var.Y0.size();
-        if (p19Var.j1) {
-            size++;
-        }
-        if (size >= 2) {
-            return p19Var.getOffscreenPageLimit();
-        }
-        return 0;
     }
 }

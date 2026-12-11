@@ -1,60 +1,67 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class vtb extends wtb {
-    public Drawable E;
-    public int F;
-    public boolean G;
-    public final iwb x;
-    public ColorDrawable y;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class vtb extends ReplacementSpan {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public final boolean d;
+    public final int e;
 
-    public vtb(Context context, iwb iwbVar) {
-        super(context, iwbVar);
-        this.x = iwbVar;
-    }
-
-    public void setBackground(boolean z) {
-        int i;
-        Context context = getContext();
-        if (z) {
-            i = 2131231236;
-        } else {
-            i = 2131231235;
-        }
-        int i2 = nwb.b7;
-        iwb iwbVar = this.x;
-        Drawable W0 = nwb.W0(context, i, nwb.w0(i2, iwbVar));
-        ColorDrawable colorDrawable = new ColorDrawable(nwb.w0(nwb.a7, iwbVar));
-        this.y = colorDrawable;
-        this.E = W0;
-        zo2 zo2Var = new zo2(colorDrawable, W0, 0, 0);
-        zo2Var.x = true;
-        setBackground(zo2Var);
+    public vtb(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.b = i;
+        this.c = i2;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.K0 = true;
+        imageReceiver.f0(bitmap);
+        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
+        this.e = i4;
+        this.d = true;
     }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            ColorDrawable colorDrawable = this.y;
-            iwb iwbVar = this.x;
-            if (colorDrawable != null) {
-                colorDrawable.setColor(nwb.w0(nwb.a7, iwbVar));
-            }
-            if (this.E != null) {
-                int w0 = nwb.w0(nwb.b7, iwbVar);
-                if (w0 != this.F || !this.G) {
-                    this.F = w0;
-                    this.G = true;
-                    this.E.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
-                }
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = this.b;
+        int i7 = this.c;
+        ImageReceiver imageReceiver = this.a;
+        canvas.save();
+        if (this.d) {
+            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
+        } else {
+            imageReceiver.i0((int) f, zr8.g(xz6.x(4.0f, i5, i3), i7, 2, i3), i6, i7);
         }
+        imageReceiver.h(canvas, null);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3 = this.c;
+        if (fontMetricsInt != null) {
+            if (this.d) {
+                int i4 = this.e;
+                int i5 = -(i3 - i4);
+                fontMetricsInt.ascent = i5;
+                fontMetricsInt.top = i5;
+                fontMetricsInt.descent = i4;
+                fontMetricsInt.bottom = i4;
+            } else {
+                int M = ((-i3) / 2) - am.M(4.0f);
+                fontMetricsInt.ascent = M;
+                fontMetricsInt.top = M;
+                int M2 = (i3 - (i3 / 2)) - am.M(4.0f);
+                fontMetricsInt.descent = M2;
+                fontMetricsInt.bottom = M2;
+            }
+        }
+        return this.b;
     }
 }

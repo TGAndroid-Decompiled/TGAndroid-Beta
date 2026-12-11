@@ -1,84 +1,108 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public final class c07 extends MediaRouter2$TransferCallback {
-    public final d07 a;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.TranslateAnimation;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+public final class c07 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final HashMap a;
+    public final HashMap b;
+    public final i07 c;
 
-    public c07(d07 d07Var) {
-        this.a = d07Var;
+    public c07(i07 i07Var, HashMap hashMap, HashMap hashMap2) {
+        this.c = i07Var;
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        d07 d07Var = this.a;
-        t17 t17Var = (t17) d07Var.w.remove(routingController);
-        if (t17Var != null) {
-            e55 e55Var = (e55) d07Var.s.b;
-            if (t17Var == e55Var.e) {
-                b27 c = e55Var.c();
-                if (e55Var.e() != c) {
-                    e55Var.j(c, 2);
-                    return;
-                }
-                return;
-            }
-            int i = e55.F;
-            return;
-        }
-        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
-    }
-
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        b27 b27Var;
-        d07 d07Var = this.a;
-        d07Var.w.remove(routingController);
-        if (routingController2 == d07Var.r.getSystemController()) {
-            e55 e55Var = (e55) d07Var.s.b;
-            b27 c = e55Var.c();
-            if (e55Var.e() != c) {
-                e55Var.j(c, 3);
-                return;
-            }
-            return;
-        }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
-        }
-        int i = 0;
-        String id = jh6.f(selectedRoutes.get(0)).getId();
-        d07Var.w.put(routingController2, new zz6(d07Var, routingController2, id));
-        e55 e55Var2 = (e55) d07Var.s.b;
-        ArrayList arrayList = e55Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                b27Var = (b27) obj;
-                if (b27Var.c() == e55Var2.r && TextUtils.equals(id, b27Var.b)) {
+    @Override
+    public final void onGlobalLayout() {
+        HashMap hashMap;
+        HashMap hashMap2;
+        t18 t18Var;
+        int i;
+        p17 p17Var;
+        i07 i07Var = this.c;
+        i07Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        HashSet hashSet = i07Var.Y;
+        if (hashSet != null && i07Var.Z != null) {
+            int size = hashSet.size() - i07Var.Z.size();
+            boolean z = true;
+            yz6 yz6Var = new yz6(i07Var, (byte) 1);
+            int firstVisiblePosition = i07Var.V.getFirstVisiblePosition();
+            int i2 = 0;
+            boolean z2 = false;
+            while (true) {
+                int childCount = i07Var.V.getChildCount();
+                hashMap = this.a;
+                hashMap2 = this.b;
+                if (i2 >= childCount) {
                     break;
                 }
-            } else {
-                b27Var = null;
-                break;
+                View childAt = i07Var.V.getChildAt(i2);
+                p17 p17Var2 = (p17) i07Var.W.getItem(firstVisiblePosition + i2);
+                Rect rect = (Rect) hashMap.get(p17Var2);
+                int top = childAt.getTop();
+                if (rect != null) {
+                    i = rect.top;
+                } else {
+                    i = (i07Var.f0 * size) + top;
+                }
+                AnimationSet animationSet = new AnimationSet(z);
+                HashSet hashSet2 = i07Var.Y;
+                if (hashSet2 != null && hashSet2.contains(p17Var2)) {
+                    AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                    p17Var = p17Var2;
+                    alphaAnimation.setDuration(i07Var.z0);
+                    animationSet.addAnimation(alphaAnimation);
+                    i = top;
+                } else {
+                    p17Var = p17Var2;
+                }
+                TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i - top, 0.0f);
+                translateAnimation.setDuration(i07Var.y0);
+                animationSet.addAnimation(translateAnimation);
+                z = true;
+                animationSet.setFillAfter(true);
+                animationSet.setFillEnabled(true);
+                animationSet.setInterpolator(i07Var.B0);
+                if (!z2) {
+                    animationSet.setAnimationListener(yz6Var);
+                    z2 = true;
+                }
+                childAt.clearAnimation();
+                childAt.startAnimation(animationSet);
+                p17 p17Var3 = p17Var;
+                hashMap.remove(p17Var3);
+                hashMap2.remove(p17Var3);
+                i2++;
+            }
+            for (Map.Entry entry : hashMap2.entrySet()) {
+                p17 p17Var4 = (p17) entry.getKey();
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
+                Rect rect2 = (Rect) hashMap.get(p17Var4);
+                if (i07Var.Z.contains(p17Var4)) {
+                    t18Var = new t18(bitmapDrawable, rect2);
+                    t18Var.h = 0.0f;
+                    t18Var.e = i07Var.A0;
+                    t18Var.d = i07Var.B0;
+                } else {
+                    t18 t18Var2 = new t18(bitmapDrawable, rect2);
+                    t18Var2.g = i07Var.f0 * size;
+                    t18Var2.e = i07Var.y0;
+                    t18Var2.d = i07Var.B0;
+                    t18Var2.l = new it4(i07Var, p17Var4, false, (byte) 8);
+                    i07Var.a0.add(p17Var4);
+                    t18Var = t18Var2;
+                }
+                i07Var.V.a.add(t18Var);
             }
         }
-        if (b27Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
-        } else {
-            e55Var2.j(b27Var, 3);
-        }
-        d07Var.r(routingController2);
-    }
-
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

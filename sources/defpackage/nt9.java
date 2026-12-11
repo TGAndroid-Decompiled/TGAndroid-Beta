@@ -1,55 +1,102 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.tl.TL_iv;
-public final class nt9 implements zub {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final TL_iv.pageTableCell e;
+public final class nt9 extends FrameLayout {
+    public final pn9 a;
+    public TL_iv.pageTableCell b;
 
-    public nt9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
+    public nt9(Context context, ewb ewbVar) {
+        super(context);
+        pn9 pn9Var = new pn9(context, ewbVar);
+        this.a = pn9Var;
+        pn9Var.setTextSize(1, Math.max(8, uma.R0 - 2));
+        pn9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(pn9Var, b1f.e(-1, -2, 51));
+    }
+
+    public final void a() {
+        int i;
+        int i2;
+        int i3;
+        pn9 pn9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) pn9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        if (pagetablecell.align_right) {
+            i = 5;
+        } else if (pagetablecell.align_center) {
+            i = 1;
+        } else {
+            i = 3;
+        }
+        if (pagetablecell.valign_middle) {
+            i2 = i | 16;
+        } else if (pagetablecell.valign_bottom) {
+            i2 = i | 80;
+        } else {
+            i2 = i | 48;
+        }
+        layoutParams.gravity = i2;
+        pn9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        if (pagetablecell2.align_right) {
+            i3 = 53;
+        } else if (pagetablecell2.align_center) {
+            i3 = 49;
+        } else {
+            i3 = 51;
+        }
+        pn9Var.setGravity(i3);
+        pn9Var.setTypeface(null);
+    }
+
+    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        pn9 pn9Var = this.a;
+        if (pn9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z2 = false;
+            if (x >= pn9Var.getLeft() && x < pn9Var.getRight()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (y < pn9Var.getTop() || y >= pn9Var.getBottom()) {
+                z2 = true;
+            }
+            if (z && z2 && pn9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - pn9Var.getTop(), pn9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - pn9Var.getLeft(), max);
+                boolean onTouchEvent = pn9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override
-    public final Rect c() {
-        return null;
+    public void setCompact(boolean z) {
+        pn9 pn9Var = this.a;
+        if (z) {
+            pn9Var.setPadding(am.M(5.0f), am.M(5.0f), am.M(5.0f), am.M(5.0f));
+            pn9Var.setMinHeight(am.M(18.0f));
+            return;
+        }
+        pn9Var.setPadding(am.M(12.0f), am.M(8.0f), am.M(12.0f), am.M(9.0f));
+        pn9Var.setMinHeight(am.M(36.0f));
     }
 
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.d;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return orb.h(this.e);
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

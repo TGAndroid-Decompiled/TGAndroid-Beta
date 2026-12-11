@@ -1,35 +1,31 @@
 package defpackage;
-public enum y4c extends g5c {
+public enum y4c extends a5c {
     public y4c() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
+        super("TagOpen", 7);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        h2c h2cVar = q2cVar.m;
-        char d = ul1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                b3c b3cVar = g5c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        h2cVar.g.append(d);
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char i = rl1Var.i();
+        if (i != '!') {
+            if (i != '/') {
+                if (i != '?') {
+                    if (rl1Var.o()) {
+                        k2cVar.d(true);
+                        k2cVar.c = a5c.r;
                         return;
                     }
-                    q2cVar.l(this);
-                    q2cVar.j();
-                    q2cVar.c = b3cVar;
+                    k2cVar.m(this);
+                    k2cVar.f('<');
+                    k2cVar.c = a5c.a;
                     return;
                 }
-                q2cVar.m(this);
-                q2cVar.j();
-                q2cVar.c = b3cVar;
+                k2cVar.a(a5c.g0);
                 return;
             }
-            q2cVar.c = g5c.C0;
+            k2cVar.a(a5c.n);
             return;
         }
-        q2cVar.m(this);
-        h2cVar.g.append((char) 65533);
+        k2cVar.a(a5c.h0);
     }
 }

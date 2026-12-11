@@ -1,12 +1,9 @@
 package defpackage;
 
-import android.util.SparseArray;
 import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
 public final class v15 implements Runnable {
     public final byte a;
     public final Object b;
@@ -25,49 +22,31 @@ public final class v15 implements Runnable {
     }
 
     private final void a() {
-        xi7 xi7Var = (xi7) this.b;
-        TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) this.c;
-        ArrayList arrayList = (ArrayList) this.d;
-        wn6 wn6Var = (wn6) this.e;
-        wn6 wn6Var2 = (wn6) this.f;
-        xi7Var.getMessagesStorage().o1(updates_difference.users, updates_difference.chats, true, false);
-        if (!arrayList.isEmpty()) {
-            SparseArray sparseArray = new SparseArray();
-            for (int i = 0; i < arrayList.size(); i++) {
-                TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) arrayList.get(i);
-                long[] d2 = xi7Var.getMessagesStorage().d2(tL_updateMessageID.random_id, 0L, null, tL_updateMessageID.id, 0, -1, 0);
-                if (d2 != null) {
-                    sparseArray.put(tL_updateMessageID.id, d2);
-                }
-            }
-            if (sparseArray.size() != 0) {
-                bm.f3(new mf7(xi7Var, sparseArray, (byte) 0));
-            }
-        }
-        Utilities.d.b(new nf7(xi7Var, updates_difference, wn6Var, wn6Var2, (byte) 0));
-    }
-
-    private final void b() {
-        long j;
-        ml7 ml7Var = (ml7) this.b;
-        wn6 wn6Var = (wn6) this.f;
-        ml7Var.getMessagesController().k4((ArrayList) this.c, true);
-        ml7Var.getMessagesController().d4((ArrayList) this.d, true);
-        ml7Var.getMessagesController().h4((ArrayList) this.e);
-        for (int i = 0; i < wn6Var.m(); i++) {
-            long j2 = wn6Var.j(i);
-            il7 il7Var = (il7) wn6Var.n(i);
-            if (!ml7Var.getMessagesController().v2(j2) && !ml7Var.u0(8, j2) && !ml7Var.getMessagesController().C2(j2)) {
-                j = j2;
+        fr7 fr7Var = (fr7) this.b;
+        TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) this.c;
+        TLRPC.TL_inputPhoneContact tL_inputPhoneContact = (TLRPC.TL_inputPhoneContact) this.d;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
+        TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.e;
+        e eVar = fr7Var.B1;
+        fr7Var.w1 = false;
+        if (tL_contacts_importedContacts != null) {
+            if (!tL_contacts_importedContacts.users.isEmpty()) {
+                li7.s1(fr7Var.a).k4(tL_contacts_importedContacts.users, false);
+                li7.s1(fr7Var.a).J3(tL_contacts_importedContacts.users.get(0), null, eVar, 1);
+                fr7Var.dismiss();
+                return;
+            } else if (eVar.getParentActivity() == null) {
+                return;
             } else {
-                xi7 messagesController = ml7Var.getMessagesController();
-                j = j2;
-                ml7 messagesStorage = messagesController.getMessagesStorage();
-                messagesStorage.a.b(new tg2(messagesStorage, j, new zf7(messagesController, j), (byte) 5));
+                am.W3(fr7Var.M1, true, 0.5f, true, true);
+                am.W3(fr7Var.N1, false, 0.5f, true, true);
+                ck.u(eVar, tL_inputPhoneContact.first_name, tL_inputPhoneContact.last_name, tL_inputPhoneContact.phone);
+                return;
             }
-            int i2 = il7Var.a;
-            ml7Var.getMessagesController().r3(j, i2, i2, il7Var.b, false, 0L, il7Var.c, true, 0);
         }
+        am.W3(fr7Var.M1, true, 0.5f, true, true);
+        am.W3(fr7Var.N1, false, 0.5f, true, true);
+        ck.c0(fr7Var.a, tL_error, eVar, tL_contacts_importContacts, new Object[0]);
     }
 
     @Override

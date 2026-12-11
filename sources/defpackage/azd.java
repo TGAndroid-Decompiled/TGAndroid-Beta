@@ -1,17 +1,8 @@
 package defpackage;
-public final class azd implements sy7 {
-    public static final azd a = new Object();
 
-    static {
-        kwb.y(kwb.o(gmd.class, new zkd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import java.util.Comparator;
+public abstract class azd implements Comparator {
+    public azd a() {
+        return new xzd(this);
     }
 }

@@ -1,6 +1,8 @@
 package defpackage;
-public interface an5 {
-    d68 a(wm5 wm5Var, sm5 sm5Var);
 
-    d68 d();
+import android.net.Uri;
+public interface an5 {
+    void a();
+
+    boolean b(Uri uri, pd pdVar, boolean z);
 }

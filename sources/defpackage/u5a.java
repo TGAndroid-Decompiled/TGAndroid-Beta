@@ -1,128 +1,65 @@
 package defpackage;
 
-import android.view.WindowManager;
-import java.util.Arrays;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.messenger.MediaController;
 public final class u5a implements Runnable {
     public final byte a;
-    public final SecretMediaViewer b;
+    public final z5a b;
 
-    public u5a(SecretMediaViewer secretMediaViewer, byte b) {
+    public u5a(z5a z5aVar, byte b) {
         this.a = b;
-        this.b = secretMediaViewer;
+        this.b = z5aVar;
     }
 
     @Override
     public final void run() {
-        Locale locale;
-        String format;
-        String format2;
         byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
+        z5a z5aVar = this.b;
         switch (b) {
             case 0:
-                secretMediaViewer.J0 = null;
-                secretMediaViewer.l0 = (byte) 0;
-                secretMediaViewer.e.setLayerType(0, null);
-                secretMediaViewer.e.setVisibility(4);
-                secretMediaViewer.s = false;
-                secretMediaViewer.M = null;
-                secretMediaViewer.L = false;
-                secretMediaViewer.j();
-                bm.g3(new u5a(secretMediaViewer, (byte) 4), 50L);
-                return;
-            case 1:
-                pu puVar = secretMediaViewer.e;
-                if (puVar != null) {
-                    puVar.setLayerType(0, null);
-                    secretMediaViewer.e.setVisibility(4);
-                    secretMediaViewer.l0 = (byte) 0;
-                    secretMediaViewer.s = false;
-                    secretMediaViewer.M = null;
-                    secretMediaViewer.L = false;
-                    secretMediaViewer.j();
-                    bm.g3(new u5a(secretMediaViewer, (byte) 4), 50L);
-                    secretMediaViewer.e.setScaleX(1.0f);
-                    secretMediaViewer.e.setScaleY(1.0f);
-                    return;
-                }
-                return;
-            case 2:
-                xj8 xj8Var = secretMediaViewer.E;
-                if (xj8Var != null) {
-                    long S = xj8Var.S();
-                    long U = secretMediaViewer.E.U();
-                    if (U == -9223372036854775807L) {
-                        S = 0;
-                        U = 0;
-                    }
-                    if (U > 0) {
-                        loc locVar = secretMediaViewer.P;
-                        if (!locVar.f) {
-                            locVar.h(false, ((float) S) / ((float) U));
-                            secretMediaViewer.Q.invalidate();
+                u5a u5aVar = z5aVar.a0;
+                tnc tncVar = z5aVar.x;
+                if (tncVar != null) {
+                    z5aVar.b0 = ((float) tncVar.S()) / ((float) z5aVar.x.U());
+                    y5a y5aVar = z5aVar.O;
+                    if (y5aVar != null) {
+                        y5aVar.Gc = (z5aVar.x.U() - z5aVar.x.S()) / 1000;
+                        z5aVar.O.Y3();
+                        o6a seekBarWaveform = z5aVar.O.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = z5aVar.b0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            td2 td2Var = seekBarWaveform.n;
+                            if (td2Var != null) {
+                                td2Var.invalidate();
+                            }
                         }
                     }
-                    int[] iArr = secretMediaViewer.i1;
-                    Arrays.fill(iArr, 0);
-                    int[] iArr2 = secretMediaViewer.j1;
-                    Arrays.fill(iArr2, 0);
-                    xj8 xj8Var2 = secretMediaViewer.E;
-                    if (xj8Var2 != null) {
-                        long max = Math.max(0L, xj8Var2.S()) / 1000;
-                        long max2 = Math.max(0L, secretMediaViewer.E.U()) / 1000;
-                        iArr[0] = (int) (max / 60);
-                        iArr[1] = (int) (max % 60);
-                        iArr2[0] = (int) (max2 / 60);
-                        iArr2[1] = (int) (max2 % 60);
-                    }
-                    int i = iArr[0];
-                    if (i >= 60) {
-                        locale = Locale.ROOT;
-                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
-                    } else {
-                        locale = Locale.ROOT;
-                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
-                    }
-                    int i2 = iArr2[0];
-                    if (i2 >= 60) {
-                        format2 = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1]));
-                    } else {
-                        format2 = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
-                    }
-                    secretMediaViewer.R.l(format + " / " + format2, false);
-                    if (secretMediaViewer.E.c0()) {
-                        bm.g3(secretMediaViewer.h1, 17L);
+                    if (z5aVar.x.c0()) {
+                        am.r(u5aVar);
+                        am.g3(u5aVar, 16L);
                         return;
                     }
                     return;
                 }
                 return;
-            case 3:
-                secretMediaViewer.n(false, true);
+            case 1:
+                z5aVar.c();
+                return;
+            case 2:
+                z5aVar.b();
                 return;
             default:
-                zs5 zs5Var = secretMediaViewer.h0;
-                if (zs5Var != null) {
-                    zs5Var.a();
-                    secretMediaViewer.h0 = null;
-                }
-                secretMediaViewer.h.g0(null);
-                try {
-                    if (secretMediaViewer.d.getParent() != null) {
-                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                if (z5aVar.d == null) {
+                    am.f3(new u5a(z5aVar, (byte) 2));
+                    td2 td2Var2 = z5aVar.P;
+                    if (td2Var2 != null) {
+                        td2Var2.setVisibility(0);
+                        z5aVar.P.invalidate();
                     }
-                } catch (Exception e) {
-                    mf4.g(e, true);
                 }
-                secretMediaViewer.i0 = false;
+                MediaController.y().E0();
                 return;
         }
-    }
-
-    public u5a(SecretMediaViewer secretMediaViewer, el8 el8Var, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
     }
 }

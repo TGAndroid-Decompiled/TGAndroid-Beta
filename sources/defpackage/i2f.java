@@ -1,28 +1,22 @@
 package defpackage;
 public abstract class i2f {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
         }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
+        if (f > f3) {
+            return f3;
         }
-        p5f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+        return f;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
+        }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

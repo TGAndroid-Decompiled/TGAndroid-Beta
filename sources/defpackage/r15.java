@@ -9,13 +9,13 @@ public final class r15 {
     public int e;
     public long f;
     public long g;
-    public xw8 h;
+    public ow8 h;
 
     public r15(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
         this.a = null;
         this.b = tL_premiumGiftCodeOption;
         this.c = null;
-        this.d = js8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
+        this.d = zr8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
     public final String a() {
@@ -30,11 +30,11 @@ public final class r15 {
                 return tL_premiumGiftCodeOption.currency;
             }
         }
-        xw8 xw8Var = this.h;
-        if (xw8Var == null) {
+        ow8 ow8Var = this.h;
+        if (ow8Var == null) {
             return "";
         }
-        return xw8Var.a().c;
+        return ow8Var.a().c;
     }
 
     public final int b() {
@@ -60,10 +60,10 @@ public final class r15 {
             if (this.h == null) {
                 return "";
             }
-            lj0.h();
-            return lj0.f(a(), 6, e(), false);
+            mj0.h();
+            return mj0.f(a(), 6, e(), false);
         }
-        return lj0.h().e(e(), a());
+        return mj0.h().e(e(), a());
     }
 
     public final int d() {
@@ -90,11 +90,11 @@ public final class r15 {
                 return tL_premiumGiftCodeOption.amount;
             }
         }
-        xw8 xw8Var = this.h;
-        if (xw8Var == null) {
+        ow8 ow8Var = this.h;
+        if (ow8Var == null) {
             return 0L;
         }
-        return xw8Var.a().b;
+        return ow8Var.a().b;
     }
 
     public final long f() {

@@ -1,30 +1,47 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ComposeShader;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
-public final class at2 extends zs2 {
-    public final qka d;
+public final class at2 extends ys2 {
+    public int d;
+    public boolean e;
+    public final byte f;
 
-    public at2() {
+    public at2(byte b) {
         super((byte) 0);
-        this.d = new qka(Shader.TileMode.CLAMP);
+        this.f = b;
     }
 
     @Override
-    public final void G(Canvas canvas, l4d l4dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(l4dVar.c(), l4dVar);
-        Bitmap a = l4dVar.a();
-        qka qkaVar = this.d;
-        boolean c = f | qkaVar.c(a);
-        qkaVar.d.setLocalMatrix(l4dVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(qkaVar.d, ((qka) this.b).d, PorterDuff.Mode.SRC_OVER));
+    public final void E(Canvas canvas, b4d b4dVar) {
+        switch (this.f) {
+            case 0:
+                h(canvas, b4dVar, b4dVar.b(), -16777216);
+                return;
+            default:
+                h(canvas, b4dVar, b4dVar.e(), b4dVar.j);
+                return;
         }
-        c(canvas, l4dVar);
+    }
+
+    public final void h(Canvas canvas, b4d b4dVar, int i, int i2) {
+        f(b4dVar.k, b4dVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((kka) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
+        }
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        }
+        paint.setColor(i);
+        c(canvas, b4dVar);
     }
 }

@@ -1,28 +1,26 @@
 package defpackage;
 public final class lv5 implements Runnable {
     public final byte a;
-    public final ov5 b;
+    public final nv5 b;
+    public final u88 c;
 
-    public lv5(ov5 ov5Var, byte b) {
+    public lv5(nv5 nv5Var, u88 u88Var, byte b) {
         this.a = b;
-        this.b = ov5Var;
+        this.b = nv5Var;
+        this.c = u88Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ov5 ov5Var = this.b;
+        u88 u88Var = this.c;
+        nv5 nv5Var = this.b;
         switch (b) {
             case 0:
-                e21 e21Var = ov5Var.A;
-                if (e21Var != null) {
-                    ov5Var.a.g(e21Var);
-                    ov5Var.A = null;
-                    return;
-                }
+                am.f3(new lv5(nv5Var, u88Var, (byte) 1));
                 return;
             default:
-                ov5Var.a(null, true, null);
+                nv5Var.i = u88Var.a;
                 return;
         }
     }

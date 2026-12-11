@@ -23,16 +23,16 @@ public final class ue5 extends Drawable {
         int centerX = getBounds().centerX();
         int centerY = getBounds().centerY();
         View view = this.e;
-        if (view instanceof qua) {
-            M = bm.M(1.0f) + centerY;
-            centerX -= bm.M(3.0f);
+        if (view instanceof kua) {
+            M = am.M(1.0f) + centerY;
+            centerX -= am.M(3.0f);
         } else {
-            M = bm.M(2.0f) + centerY;
+            M = am.M(2.0f) + centerY;
         }
         Paint paint = this.a;
         paint.setColor(-1147527);
         paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
+        canvas.drawCircle(centerX, M, am.M(4.0f), paint);
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j = elapsedRealtime - this.b;
         if (j > 17) {
@@ -60,12 +60,12 @@ public final class ue5 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override

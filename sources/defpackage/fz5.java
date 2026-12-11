@@ -1,16 +1,20 @@
 package defpackage;
-public abstract class fz5 extends hi0 {
-    static {
-        dk6.a(fz5.class);
-    }
 
-    public static byte[] d(String str) {
-        byte[] bArr = new byte[4];
-        if (str != null) {
-            for (int i = 0; i < Math.min(4, str.length()); i++) {
-                bArr[i] = (byte) str.charAt(i);
-            }
-        }
-        return bArr;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+public final class fz5 {
+    public final ArrayList a;
+    public final int b;
+    public final nz7 c;
+    public final jz7 d;
+    public final CarText e;
+
+    public fz5(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

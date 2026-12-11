@@ -1,10 +1,22 @@
 package defpackage;
-public final class qx4 {
-    public xw4 a;
-    public final hu6 b;
 
-    public qx4(xw4 xw4Var, hu6 hu6Var) {
-        this.a = xw4Var;
-        this.b = hu6Var;
+import org.telegram.ui.Wallet.c;
+public final class qx4 implements qkc {
+    public final byte a;
+    public final Object b;
+
+    public qx4(c cVar, p pVar) {
+        this.a = (byte) 5;
+        this.b = pVar;
+    }
+
+    @Override
+    public final void a(java.lang.Object r22, java.lang.Object r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx4.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public qx4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

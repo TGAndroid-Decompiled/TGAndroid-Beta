@@ -1,65 +1,55 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_account;
-public final class lta implements Runnable {
+import android.view.View;
+public final class lta implements View.OnClickListener {
     public final byte a;
-    public final ota b;
+    public final qta b;
 
-    public lta(ota otaVar, byte b) {
+    public lta(qta qtaVar, byte b) {
         this.a = b;
-        this.b = otaVar;
+        this.b = qtaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        ota otaVar = this.b;
+        qta qtaVar = this.b;
         switch (b) {
             case 0:
-                qta qtaVar = otaVar.a;
-                if (qtaVar.e()) {
-                    TL_account.inputSimBindDiagnosticEvent a = otaVar.a("background");
-                    if (!qtaVar.g && qtaVar.e()) {
-                        qtaVar.c(a);
-                        qtaVar.j();
-                        return;
-                    }
+                if (!qtaVar.O && qtaVar.N) {
+                    qtaVar.x(true);
+                    return;
+                }
+                d6 d6Var = qtaVar.k0;
+                if (d6Var != null) {
+                    d6Var.b(-1);
                     return;
                 }
                 return;
             case 1:
-                otaVar.b = null;
-                otaVar.c = 0;
-                if (otaVar.d != null) {
-                    Utilities.d.a(otaVar.d);
-                    otaVar.d = null;
-                }
-                qta qtaVar2 = otaVar.a;
-                qtaVar2.i = null;
-                qtaVar2.f = 0;
-                qtaVar2.e = 0;
-                if (!qtaVar2.g) {
-                    qtaVar2.a();
-                    return;
-                }
-                return;
-            case 2:
-                otaVar.d = null;
-                qta qtaVar3 = otaVar.a;
-                if (qtaVar3.e()) {
-                    TL_account.inputSimBindDiagnosticEvent a2 = otaVar.a("subscription_changed");
-                    if (!qtaVar3.g && qtaVar3.e()) {
-                        qtaVar3.c(a2);
-                        qtaVar3.j();
-                        return;
+                if (qtaVar.s.length() != 0) {
+                    qtaVar.s.setText("");
+                } else if (qtaVar.K()) {
+                    while (qtaVar.K()) {
+                        qtaVar.W();
                     }
-                    return;
+                } else if (qtaVar.P()) {
+                    qtaVar.u();
                 }
+                qtaVar.s.requestFocus();
+                am.H3(qtaVar.s);
                 return;
             default:
-                otaVar.a.i = otaVar.a("login");
-                return;
+                if (qtaVar.s.length() != 0) {
+                    qtaVar.s.setText("");
+                    return;
+                } else if (qtaVar.P()) {
+                    qtaVar.u();
+                    return;
+                } else {
+                    qtaVar.x(true);
+                    return;
+                }
         }
     }
 }

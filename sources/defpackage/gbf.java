@@ -1,24 +1,17 @@
 package defpackage;
+public final class gbf implements fy7 {
+    public static final gbf a = new Object();
 
-import java.util.Arrays;
-public final class gbf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof gbf)) {
-            return false;
-        }
-        gbf gbfVar = (gbf) obj;
-        if (m4f.a(null, null) && m4f.a(this.a, gbfVar.a) && m4f.a(null, null)) {
-            return true;
-        }
-        return false;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

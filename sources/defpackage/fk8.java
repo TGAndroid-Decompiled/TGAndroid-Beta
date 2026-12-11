@@ -1,143 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class fk8 extends sk8 {
-    public final byte p0;
-    public final zu7 q0;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class fk8 implements LineHeightSpan {
+    public final byte a;
 
-    public fk8(zu7 zu7Var, Context context, vk8 vk8Var, FrameLayout frameLayout, byte b) {
-        super(context, vk8Var, frameLayout);
-        this.p0 = b;
-        this.q0 = zu7Var;
+    public fk8(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final boolean D() {
-        switch (this.p0) {
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
             case 0:
-                return !((PhotoViewer) this.q0).s;
-            default:
-                return super.D();
-        }
-    }
-
-    @Override
-    public final void E() {
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.K && getScrollY() <= 0) {
-                    bm.g3(secretMediaViewer.q1, 3000L);
-                    return;
-                }
+                fontMetricsInt.descent = am.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
                 return;
             default:
-                return;
-        }
-    }
-
-    @Override
-    public final void F() {
-        switch (this.p0) {
-            case 1:
-                bm.r(((SecretMediaViewer) this.q0).q1);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void G() {
-        boolean z;
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.J0 == null) {
-                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    secretMediaViewer.l(z, true);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3;
-        switch (this.p0) {
-            case 0:
-                super.invalidate();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                gj8[] gj8VarArr = photoViewer.X0;
-                ImageView[] imageViewArr = photoViewer.y3;
-                if (photoViewer.K) {
-                    int scrollY = getScrollY();
-                    float translationY = photoViewer.R1.getTranslationY();
-                    float f = 0.0f;
-                    if (scrollY == 0 && translationY == 0.0f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (scrollY == 0 && translationY == 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (!z) {
-                        int b = gj8VarArr[0].b() + gj8VarArr[0].j;
-                        if (D()) {
-                            i = bm.m;
-                        } else {
-                            i = 0;
-                        }
-                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - bm.M(12.0f);
-                        if (top > bm.M(32.0f) + ((int) imageViewArr[0].getY())) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        if (top > b) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        z2 = z3;
-                    }
-                    if (photoViewer.z3) {
-                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
-                            imageViewArr[0].setTag(2);
-                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new v48(this, (byte) 14)).start();
-                        } else if (imageViewArr[0].getTag() == null && !z2) {
-                            imageViewArr[0].setTag(3);
-                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
-                        }
-                    }
-                    gj8 gj8Var = gj8VarArr[0];
-                    if (z) {
-                        f = 1.0f;
-                    }
-                    gj8Var.e(2, f, true);
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
+                fontMetricsInt.ascent -= am.M(2.0f);
+                fontMetricsInt.top -= am.M(2.0f);
                 return;
         }
     }

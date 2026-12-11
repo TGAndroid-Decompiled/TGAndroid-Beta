@@ -1,98 +1,103 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.animation.AnimationUtils;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class cx1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a = 0;
-    public final float b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import org.telegram.ui.Wallet.c;
+public final class cx1 implements Runnable {
+    public final byte a = 2;
+    public final long b;
+    public final boolean c;
+    public final int d;
+    public final int e;
+    public final Object f;
+    public final Object h;
 
-    public cx1(ov5 ov5Var, wo8 wo8Var, e21 e21Var, float f) {
-        this.c = ov5Var;
-        this.d = wo8Var;
-        this.e = e21Var;
-        this.b = f;
+    public cx1(zk7 zk7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = zk7Var;
+        this.b = j;
+        this.h = arrayList;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        int currentColor;
+    public final void run() {
         byte b = this.a;
-        float f2 = this.b;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
+        Object obj = this.h;
+        Object obj2 = this.f;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                k02 k02Var = (k02) obj2;
-                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                CharSequence charSequence = (CharSequence) obj;
                 int i = ChatActivityEnterView.W7;
-                int i2 = (chatActivityEnterView.M5 > 0.0f ? 1 : (chatActivityEnterView.M5 == 0.0f ? 0 : -1));
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (i2 != 0) {
-                    if (chatActivityEnterView.M5 != 0.0f) {
-                        f = (float) (AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.N5);
-                    } else {
-                        f = chatActivityEnterView.T5;
-                    }
-                    floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
+                chatActivityEnterView.g0 = null;
+                chatActivityEnterView.Q0(true);
+                az1 az1Var = chatActivityEnterView.F0;
+                if (az1Var != null) {
+                    az1Var.setText("");
                 }
-                chatActivityEnterView.T5 = floatValue;
-                float interpolation = t63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
-                float f3 = chatActivityEnterView.U5;
-                float i3 = Utilities.i((floatValue - f3) / Math.max(60.0f, chatActivityEnterView.V5 - f3), 1.0f, 0.0f);
-                k02Var.w = interpolation;
-                k02Var.x = i3;
-                k02Var.invalidate();
-                double radians = Math.toRadians(k02Var.e());
-                chatActivityEnterView.L5.S = ((float) Math.sin(radians)) * f2;
-                chatActivityEnterView.L5.T = (1.0f - ((float) Math.cos(radians))) * f2;
-                float f4 = chatActivityEnterView.W5;
-                if (floatValue >= f4) {
-                    float min = Math.min(1.0f, (floatValue - f4) / 260.0f);
-                    k02Var.y = min;
-                    k02Var.invalidate();
-                    chatActivityEnterView.s(min);
-                    if (!chatActivityEnterView.Y5) {
-                        chatActivityEnterView.Y5 = true;
-                        chatActivityEnterView.F2(true);
-                    }
+                e02 e02Var = chatActivityEnterView.O3;
+                if (e02Var != null) {
+                    e02Var.v(charSequence, this.c, this.d, this.e, this.b);
+                    return;
                 }
-                recordCircle.invalidate();
+                return;
+            case 1:
+                ((zk7) obj2).R0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 return;
             default:
-                e21 e21Var = (e21) obj;
-                si9 si9Var = ((ov5) obj3).a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e98 e98Var = new e98(new wo8[]{(wo8) obj2});
-                e21Var.getClass();
-                if (e21Var instanceof a21) {
-                    currentColor = -1;
-                } else {
-                    currentColor = si9Var.getCurrentColor();
+                TLObject tLObject = (TLObject) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
+                int i2 = this.d;
+                if (z) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    li7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    li7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                    }
                 }
-                e98Var.c = currentColor;
-                e98Var.d = floatValue2 * f2;
-                e98Var.e = e21Var;
-                i58 painting = si9Var.getPainting();
-                if (painting.L == null) {
-                    painting.f.f(new e47(painting, e98Var, true, true, null, (byte) 1));
+                boolean z2 = this.c;
+                long j = this.b;
+                if (tL_starGiftUnique == null || q08.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(ik.b).b != j)) {
+                    int i3 = this.e + 1;
+                    int[] iArr = q08.b;
+                    if (i3 < iArr.length) {
+                        am.g3(new bx1(i2, i3, j, str, z2), iArr[i3]);
+                        return;
+                    }
+                }
+                if (tL_starGiftUnique != null) {
+                    c.D(i2).B().i(tL_starGiftUnique);
+                    o5b.v(i2, false).b0(tL_starGiftUnique);
+                    bl9.q0(i2, tL_starGiftUnique);
                     return;
                 }
                 return;
         }
     }
 
-    public cx1(ChatActivityEnterView chatActivityEnterView, k02 k02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
-        this.c = chatActivityEnterView;
-        this.d = k02Var;
-        this.b = f;
-        this.e = recordCircle;
+    public cx1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
+        this.f = tLObject;
+        this.d = i;
+        this.c = z;
+        this.b = j;
+        this.e = i2;
+        this.h = str;
+    }
+
+    public cx1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.h = charSequence;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = j;
     }
 }

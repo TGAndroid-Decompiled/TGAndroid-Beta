@@ -1,118 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public interface dl8 {
-    void A(int i);
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class dl8 implements Runnable {
+    public final byte a;
+    public final fl8 b;
 
-    CharSequence B(int i);
+    public dl8(fl8 fl8Var, byte b) {
+        this.a = b;
+        this.b = fl8Var;
+    }
 
-    void C();
-
-    int D(int i, gnc gncVar);
-
-    void E(boolean z);
-
-    void F();
-
-    int G();
-
-    boolean H();
-
-    void I();
-
-    boolean J();
-
-    boolean K();
-
-    void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2);
-
-    el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    pa7 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(kw1 kw1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(gnc gncVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    zs5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fl8 fl8Var = this.b;
+        switch (b) {
+            case 0:
+                ck8 ck8Var = fl8Var.a;
+                RadialProgressView radialProgressView = ck8Var.n;
+                c8 c8Var = ck8Var.r;
+                radialProgressView.setVisibility(4);
+                if (ck8Var.G) {
+                    ck8Var.G = false;
+                    ck8Var.setPlaybackSpeed(ck8Var.F);
+                }
+                c8Var.setEnabled(true);
+                c8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = ck8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.t();
+                    return;
+                }
+                return;
+            default:
+                fl8Var.a.h.setVisibility(4);
+                return;
+        }
+    }
 }

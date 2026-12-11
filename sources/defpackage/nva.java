@@ -1,51 +1,38 @@
 package defpackage;
+public final class nva implements Runnable {
+    public final byte a;
+    public final pva b;
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
-public abstract class nva extends LinearLayout {
-    public boolean a() {
-        return this instanceof al6;
+    public nva(pva pvaVar, byte b) {
+        this.a = b;
+        this.b = pvaVar;
     }
 
-    public boolean b() {
-        return this instanceof al6;
-    }
-
-    public boolean c(boolean z) {
-        return true;
-    }
-
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void d() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void updateColors() {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        pva pvaVar = this.b;
+        switch (b) {
+            case 0:
+                pvaVar.W0 = false;
+                if (!pvaVar.Z0 && pvaVar.X0) {
+                    pvaVar.y(true);
+                    return;
+                }
+                return;
+            case 1:
+                pvaVar.W0 = false;
+                return;
+            case 2:
+                pvaVar.Z0 = false;
+                if (!pvaVar.W0 && pvaVar.X0) {
+                    pvaVar.y(true);
+                    return;
+                }
+                return;
+            default:
+                pvaVar.Z0 = false;
+                return;
+        }
     }
 }

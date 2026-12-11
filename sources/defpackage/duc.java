@@ -1,32 +1,32 @@
 package defpackage;
 
+import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
 public final class duc implements Runnable {
     public final byte a;
     public final VoIPService b;
-    public final TLRPC.TL_error c;
+    public final HashSet c;
+    public final String d;
 
-    public duc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public duc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = tL_error;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
+        String str = this.d;
+        HashSet hashSet = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                VoIPService.j(voIPService, hashSet, str);
                 return;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                VoIPService.p0(voIPService, hashSet, str);
                 return;
         }
     }

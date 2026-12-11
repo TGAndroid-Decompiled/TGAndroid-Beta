@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class yld extends ekd {
-    public final Object i;
-    public String j;
-    public bpe k;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class yld extends hkd {
+    public final cmd r;
 
-    public yld(kv9 kv9Var, String str, bpe bpeVar) {
-        super(kv9Var, str, bpeVar);
-        this.i = new Object();
+    public yld(cmd cmdVar) {
+        super((byte) 2);
+        this.r = cmdVar;
     }
 
     @Override
-    public final Object d(String str) {
-        bpe bpeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    bpe g = bpe.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                bpeVar = this.k;
-            }
-            return bpeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public final Object get(int i) {
+        cmd cmdVar = this.r;
+        kjf.a(i, cmdVar.w);
+        Object[] objArr = cmdVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.w;
     }
 }

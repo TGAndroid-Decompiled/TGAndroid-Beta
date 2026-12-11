@@ -23,7 +23,7 @@ public final class my0 extends ty0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
             return true;
         }
     }
@@ -31,7 +31,7 @@ public final class my0 extends ty0 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        setTag(2131296353, new zz((byte) 3));
+        setTag(2131296353, new yz((byte) 3));
     }
 
     @Override

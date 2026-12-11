@@ -1,56 +1,17 @@
 package defpackage;
+public final class bxe implements fy7 {
+    public static final bxe a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class bxe extends uid {
-    public mee b;
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+    }
 
     @Override
-    public final void T(zqe zqeVar) {
-        String str;
-        int i = zqeVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = v6e.a(i);
-                break;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        ige igeVar = new ige(new Status(i, str, null, null), zqeVar.b);
-        mee meeVar = this.b;
-        if (meeVar != null) {
-            meeVar.a(igeVar);
-            this.b = null;
-        }
+        throw new ClassCastException();
     }
 }

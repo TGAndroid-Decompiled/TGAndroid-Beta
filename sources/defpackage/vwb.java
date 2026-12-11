@@ -1,39 +1,53 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class vwb implements Runnable {
-    public final byte a;
-    public final ThemeActivity b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class vwb extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
 
-    public vwb(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    public vwb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.j1(new wwb(themeActivity, (byte) 0));
-                return;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(nwb.x, nwb.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                bm.f3(new rqb(themeActivity, str, (byte) 2));
-                return;
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = am.M(5.0f);
+        float M2 = am.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
+            d += 1.0471975511965976d;
         }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(jh6.M0(2131751974, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(62.0f), 1073741824));
     }
 }

@@ -1,7 +1,19 @@
 package defpackage;
-public final class jab extends qua {
-    @Override
-    public final boolean k(CharSequence charSequence) {
-        return l(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+
+import android.graphics.drawable.Drawable;
+public abstract class jab extends Drawable {
+    public final void a() {
+        hj2 d = hj2.d();
+        hj2.c();
+        d.d.add(this);
+    }
+
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b(int i) {
     }
 }

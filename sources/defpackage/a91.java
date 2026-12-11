@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class a91 extends ora {
+public final class a91 extends hra {
     public final b91 H0;
 
-    public a91(b91 b91Var, Context context, xs2 xs2Var, int i) {
-        super(context, xs2Var, i);
+    public a91(b91 b91Var, Context context, ws2 ws2Var, int i) {
+        super(context, ws2Var, i);
         this.H0 = b91Var;
     }
 

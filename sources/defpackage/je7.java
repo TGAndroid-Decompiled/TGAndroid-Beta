@@ -1,210 +1,156 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import android.util.Pair;
-import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 public final class je7 implements Runnable {
     public final byte a;
-    public final xi7 b;
+    public final li7 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayList f;
 
-    public je7(xi7 xi7Var, byte b) {
+    public je7(li7 li7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = xi7Var;
+        this.b = li7Var;
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        xi7 xi7Var = this.b;
+        ArrayList arrayList = this.f;
+        li7 li7Var = this.b;
         switch (b) {
             case 0:
-                dv7.f(xi7Var.currentAccount).k(198, new Object[0]);
+                long j = this.c;
+                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                long j2 = this.d;
+                int i2 = this.e;
+                if (i == 0) {
+                    TLRPC.Dialog dialog = (TLRPC.Dialog) li7Var.T.f(j2);
+                    if (dialog == null) {
+                        li7Var.getMessagesStorage().T1(j2, i2, true, false);
+                        return;
+                    }
+                    int i3 = dialog.unread_poll_votes_count + i2;
+                    dialog.unread_poll_votes_count = i3;
+                    if (i3 < 0) {
+                        dialog.unread_poll_votes_count = 0;
+                    }
+                    li7Var.getMessagesStorage().k2(dialog.unread_poll_votes_count, j2, 0L, false);
+                    li7Var.getNotificationCenter().k(308, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
+                    return;
+                }
+                int B = li7Var.getMessagesController().j4.B(i2, j2, j, true);
+                if (B >= 0) {
+                    li7Var.getMessagesStorage().k2(B, j2, j, true);
+                    li7Var.getNotificationCenter().k(308, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
+                    return;
+                }
                 return;
             case 1:
-                kh6.D0().j(xi7Var.currentAccount);
-                return;
-            case 2:
-                r71 r71Var = xi7Var.y4;
-                if (r71Var != null) {
-                    r71Var.a(Boolean.TRUE);
-                    xi7Var.y4 = null;
-                    return;
-                }
-                return;
-            case 3:
-                xi7Var.getNotificationCenter().k(186, new Object[0]);
-                return;
-            case 4:
-                r71 r71Var2 = xi7Var.y4;
-                if (r71Var2 != null) {
-                    r71Var2.a(Boolean.TRUE);
-                    xi7Var.y4 = null;
-                    return;
-                }
-                return;
-            case 5:
-                r71 r71Var3 = xi7Var.y4;
-                if (r71Var3 != null) {
-                    r71Var3.a(Boolean.FALSE);
-                    xi7Var.y4 = null;
-                    return;
-                }
-                return;
-            case 6:
-                xi7Var.p3();
-                return;
-            case 7:
-                xi7 messagesController = xi7Var.getMessagesController();
-                xi7Var.getNotificationCenter().a(messagesController, 141);
-                xi7Var.getNotificationCenter().a(messagesController, 142);
-                xi7Var.getNotificationCenter().a(messagesController, 143);
-                xi7Var.getNotificationCenter().a(messagesController, 145);
-                xi7Var.getNotificationCenter().a(messagesController, 146);
-                xi7Var.getNotificationCenter().a(messagesController, 21);
-                xi7Var.getNotificationCenter().a(messagesController, 51);
-                return;
-            case 8:
-                je7 je7Var = xi7Var.C4;
-                bm.r(je7Var);
-                long currentTime = xi7Var.K3 - xi7Var.getConnectionsManager().getCurrentTime();
-                if (currentTime > 0) {
-                    bm.g3(je7Var, currentTime);
-                    return;
-                }
-                return;
-            case 9:
-                xi7Var.getNotificationCenter().k(2, 524288);
-                xi7Var.x5();
-                return;
-            case 10:
-                xi7Var.q(null, null, null);
-                return;
-            case 11:
-                a.w();
-                ConnectionsManager connectionsManager = xi7Var.getConnectionsManager();
-                connectionsManager.setPushConnectionEnabled(connectionsManager.isPushConnectionEnabled());
-                return;
-            case 12:
-                njc userConfig = xi7Var.getUserConfig();
-                if ((userConfig.l0 != null || userConfig.k0 != null) && Math.abs(SystemClock.elapsedRealtime() - userConfig.m0) >= 1800000) {
-                    userConfig.t();
-                    return;
-                }
-                return;
-            case 13:
-                xi7Var.getNotificationCenter().k(49, new Object[0]);
-                xi7Var.getNotificationCenter().k(2, 2);
-                xi7Var.getUserConfig().u(true);
-                return;
-            case 14:
-                xi7Var.getNotificationsController().g(0);
-                return;
-            case 15:
-                xi7Var.getNotificationsController().g(1);
-                return;
-            case 16:
-                xi7Var.getNotificationsController().g(2);
-                return;
-            case 17:
-                if (xi7Var.n4.D0.f) {
-                    ConcurrentHashMap concurrentHashMap = s9d.a;
-                    bm.f3(new mta((byte) 27));
-                    return;
-                }
-                return;
-            case 18:
-                xi7Var.a3(true);
-                return;
-            case 19:
-                xi7Var.K(false);
-                return;
-            case 20:
-                SharedPreferences sharedPreferences = xi7Var.Z3;
-                sharedPreferences.getBoolean("EnableContactJoined", true);
-                xi7Var.A2 = sharedPreferences.getInt("nextTosCheckTime", 0);
-                return;
-            case 21:
-                xi7Var.P = true;
-                return;
-            case 22:
-                xi7Var.getNotificationCenter().k(122, new Object[0]);
-                return;
-            case 23:
-                xi7Var.getNotificationCenter().k(245, new Object[0]);
-                return;
-            case 24:
-                xi7Var.getNotificationCenter().k(199, new Object[0]);
-                return;
-            case 25:
-                HashSet hashSet = xi7Var.Y4;
-                if (!hashSet.isEmpty()) {
-                    TL_account.getRequirementsToContact getrequirementstocontact = new TL_account.getRequirementsToContact();
-                    ArrayList arrayList = new ArrayList();
-                    Iterator it = hashSet.iterator();
-                    while (it.hasNext()) {
-                        Long l = (Long) it.next();
-                        l.getClass();
-                        getrequirementstocontact.id.add(xi7Var.q1(xi7Var.X1(l)));
-                        arrayList.add(l);
+                long j3 = this.c;
+                int i4 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+                long j4 = this.d;
+                int i5 = this.e;
+                if (i4 == 0) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) li7Var.T.f(j4);
+                    if (dialog2 == null) {
+                        li7Var.getMessagesStorage().T1(j4, i5, true, true);
+                        return;
                     }
-                    hashSet.clear();
-                    if (!getrequirementstocontact.id.isEmpty()) {
-                        xi7Var.getConnectionsManager().sendRequest(getrequirementstocontact, new zy3(xi7Var, arrayList, (byte) 28));
+                    int i6 = dialog2.unread_reactions_count + i5;
+                    dialog2.unread_reactions_count = i6;
+                    if (i6 < 0) {
+                        dialog2.unread_reactions_count = 0;
+                    }
+                    li7Var.getMessagesStorage().l2(dialog2.unread_reactions_count, j4, 0L, false);
+                    if (li7Var.v2(j4) || li7Var.B2(j4) || j4 > 0) {
+                        li7Var.getNotificationCenter().k(307, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
+                        return;
+                    }
+                    return;
+                }
+                int C = li7Var.getMessagesController().j4.C(i5, j4, j3, true);
+                if (C >= 0) {
+                    li7Var.getMessagesStorage().l2(C, j4, j3, true);
+                    if (li7Var.v2(j4) || li7Var.B2(j4) || j4 > 0) {
+                        li7Var.getNotificationCenter().k(307, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
                         return;
                     }
                     return;
                 }
                 return;
-            case 26:
-                wn6 wn6Var = new wn6();
-                HashSet hashSet2 = xi7Var.j5;
-                Iterator it2 = hashSet2.iterator();
-                while (it2.hasNext()) {
-                    Pair pair = (Pair) it2.next();
-                    Pair pair2 = (Pair) wn6Var.f(((l5b) pair.first).a);
-                    if (pair2 == null) {
-                        long j = ((l5b) pair.first).a;
-                        pair2 = new Pair(new HashSet(), (AtomicBoolean) pair.second);
-                        wn6Var.k(j, pair2);
-                    }
-                    if (!((AtomicBoolean) pair.second).get()) {
-                        ((AtomicBoolean) pair2.second).set(false);
-                    }
-                    ((HashSet) pair2.first).add(Integer.valueOf(((l5b) pair.first).b));
-                }
-                hashSet2.clear();
-                for (int i = 0; i < wn6Var.m(); i++) {
-                    Pair pair3 = (Pair) wn6Var.n(i);
-                    long j2 = wn6Var.j(i);
-                    boolean z = ((AtomicBoolean) pair3.second).get();
-                    TLRPC.TL_reportMessagesDelivery tL_reportMessagesDelivery = new TLRPC.TL_reportMessagesDelivery();
-                    tL_reportMessagesDelivery.peer = xi7Var.j1(j2);
-                    tL_reportMessagesDelivery.id.addAll((HashSet) pair3.first);
-                    tL_reportMessagesDelivery.push = z;
-                    xi7Var.getConnectionsManager().sendRequest(tL_reportMessagesDelivery, null);
-                }
+            case 2:
+                z6c z6cVar = li7Var.getMessagesController().j4;
+                int i7 = this.e;
+                long j5 = this.c;
+                long j6 = this.d;
+                z6cVar.B(i7, j5, j6, false);
+                li7Var.getMessagesStorage().k2(i7, j5, j6, false);
+                li7Var.getNotificationCenter().k(308, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i7), arrayList);
                 return;
-            case 27:
-                xi7Var.u2 = 0L;
-                xi7Var.y2 = null;
-                xi7Var.o2 = xi7Var.getConnectionsManager().getCurrentTime() + 3600;
-                xi7.e1().edit().putLong("proxy_dialog", xi7Var.u2).remove("proxyDialogAddress").putInt("nextPromoInfoCheckTime", xi7Var.o2).commit();
+            case 3:
+                vn6 vn6Var = li7Var.T;
+                long j7 = this.c;
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) vn6Var.f(j7);
+                int i8 = this.e;
+                if (dialog3 == null) {
+                    li7Var.getMessagesStorage().T1(j7, i8, false, true);
+                    return;
+                }
+                dialog3.unread_reactions_count = i8;
+                zk7 messagesStorage = li7Var.getMessagesStorage();
+                long j8 = this.d;
+                messagesStorage.l2(i8, j7, j8, false);
+                li7Var.getNotificationCenter().k(307, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i8), arrayList);
                 return;
-            case 28:
-                xi7Var.getNotificationCenter().k(2, 4);
+            case 4:
+                vn6 vn6Var2 = li7Var.T;
+                long j9 = this.c;
+                TLRPC.Dialog dialog4 = (TLRPC.Dialog) vn6Var2.f(j9);
+                int i9 = this.e;
+                if (dialog4 == null) {
+                    li7Var.getMessagesStorage().T1(j9, i9, false, false);
+                    return;
+                }
+                dialog4.unread_poll_votes_count = i9;
+                zk7 messagesStorage2 = li7Var.getMessagesStorage();
+                long j10 = this.d;
+                messagesStorage2.k2(i9, j9, j10, false);
+                li7Var.getNotificationCenter().k(308, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i9), arrayList);
+                return;
+            case 5:
+                z6c z6cVar2 = li7Var.getMessagesController().j4;
+                int i10 = this.e;
+                long j11 = this.c;
+                long j12 = this.d;
+                z6cVar2.C(i10, j11, j12, false);
+                li7Var.getMessagesStorage().l2(i10, j11, j12, false);
+                li7Var.getNotificationCenter().k(307, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i10), arrayList);
                 return;
             default:
-                xi7Var.p3();
+                z6c z6cVar3 = li7Var.getMessagesController().j4;
+                int i11 = this.e;
+                long j13 = this.c;
+                long j14 = this.d;
+                z6cVar3.C(i11, j13, j14, false);
+                li7Var.getMessagesStorage().l2(i11, j13, j14, false);
+                li7Var.getNotificationCenter().k(307, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i11), arrayList);
                 return;
         }
+    }
+
+    public je7(li7 li7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = li7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = arrayList;
     }
 }

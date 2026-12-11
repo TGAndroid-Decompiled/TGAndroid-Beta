@@ -1,24 +1,21 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public interface m7d {
-    void a(boolean z, i7d i7dVar, float f, boolean z2);
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class m7d implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
+    }
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    @Override
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(p7d p7dVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
+    }
 }

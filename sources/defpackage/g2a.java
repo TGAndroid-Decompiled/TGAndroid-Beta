@@ -1,33 +1,26 @@
 package defpackage;
-public class g2a extends c2 implements d03 {
-    public final gz2 e;
 
-    public g2a(gz2 gz2Var, tz2 tz2Var) {
-        super(tz2Var, true);
-        this.e = gz2Var;
+import android.view.View;
+public final class g2a implements View.OnClickListener {
+    public final byte a;
+    public final l2a b;
+
+    public g2a(l2a l2aVar, byte b) {
+        this.a = b;
+        this.b = l2aVar;
     }
 
     @Override
-    public final boolean A() {
-        return true;
-    }
-
-    @Override
-    public void f(Object obj) {
-        hgc.c(ize.a(this.e), z7e.a(obj));
-    }
-
-    @Override
-    public void g(Object obj) {
-        this.e.resumeWith(z7e.a(obj));
-    }
-
-    @Override
-    public final d03 getCallerFrame() {
-        gz2 gz2Var = this.e;
-        if (gz2Var instanceof d03) {
-            return (d03) gz2Var;
+    public final void onClick(View view) {
+        byte b = this.a;
+        l2a l2aVar = this.b;
+        switch (b) {
+            case 0:
+                l2aVar.f.a(((Integer) view.getTag(2131296463)).intValue());
+                return;
+            default:
+                l2aVar.f.a(((Integer) view.getTag(2131296463)).intValue());
+                return;
         }
-        return null;
     }
 }

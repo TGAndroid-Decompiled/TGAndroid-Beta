@@ -1,43 +1,12 @@
 package defpackage;
 public abstract class e6f {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
-                }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
             }
-        } else if (i3 < 0) {
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
-        } else {
-            jh6.j("Step is zero.");
-            return 0;
         }
-        return i2;
+        return false;
     }
 }

@@ -107,9 +107,9 @@ public abstract class vo2 {
             if (max == f) {
                 y = ((f2 - f3) / f4) % 6.0f;
             } else if (max == f2) {
-                y = nq1.y(f3, f, f4, 2.0f);
+                y = kq1.y(f3, f, f4, 2.0f);
             } else {
-                y = nq1.y(f, f2, f4, 4.0f);
+                y = kq1.y(f, f2, f4, 4.0f);
             }
             abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
         }
@@ -164,7 +164,7 @@ public abstract class vo2 {
             dArr[2] = (d4 + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
             return;
         }
-        jh6.j("outXyz must have a length of 3.");
+        ih6.i("outXyz must have a length of 3.");
     }
 
     public static int e(double d, double d2, double d3) {
@@ -206,7 +206,7 @@ public abstract class vo2 {
             double h2 = h(i2) + 0.05d;
             return Math.max(h, h2) / Math.min(h, h2);
         }
-        t32.c(Integer.toHexString(i2), "background can not be translucent: #");
+        p32.c(Integer.toHexString(i2), "background can not be translucent: #");
         return 0.0d;
     }
 
@@ -239,7 +239,7 @@ public abstract class vo2 {
             }
             return i3;
         }
-        t32.c(Integer.toHexString(i2), "background can not be translucent: #");
+        p32.c(Integer.toHexString(i2), "background can not be translucent: #");
         return 0;
     }
 
@@ -257,7 +257,7 @@ public abstract class vo2 {
             dArr[2] = (n2 - n3) * 200.0d;
             return;
         }
-        jh6.j("outLab must have a length of 3.");
+        ih6.i("outLab must have a length of 3.");
     }
 
     public static int k(int i, int i2) {
@@ -271,7 +271,7 @@ public abstract class vo2 {
         if (i5 == 0) {
             return 0;
         }
-        return nq1.j(255, i2, i3 * i4, (i * 255) * i2) / (i5 * 255);
+        return kq1.j(255, i2, i3 * i4, (i * 255) * i2) / (i5 * 255);
     }
 
     public static int m(int i) {
@@ -292,7 +292,7 @@ public abstract class vo2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        jh6.j("alpha must be between 0 and 255.");
+        ih6.i("alpha must be between 0 and 255.");
         return 0;
     }
 }

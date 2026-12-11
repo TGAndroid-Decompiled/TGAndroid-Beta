@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class sc0 extends hf9 {
+public final class sc0 extends ye9 {
     public final ArrayList g3;
     public final int h3;
     public int i3;
@@ -17,15 +17,15 @@ public final class sc0 extends hf9 {
         this.g3 = new ArrayList();
         this.h3 = 200;
         this.i3 = -1;
-        ra6 ra6Var = new ra6();
-        ra6Var.i1(0);
-        setLayoutManager(ra6Var);
+        pa6 pa6Var = new pa6();
+        pa6Var.i1(0);
+        setLayoutManager(pa6Var);
         for (int i = 0; i < 7; i++) {
             ?? obj = new Object();
             int i2 = this.h3;
             this.h3 = i2 + 1;
             obj.a = i2;
-            int[] iArr = wc0.d0[i];
+            int[] iArr = wc0.f0[i];
             obj.c = iArr[0];
             obj.d = iArr[1];
             obj.e = iArr[2];
@@ -37,7 +37,7 @@ public final class sc0 extends hf9 {
             int i4 = this.h3;
             this.h3 = i4 + 1;
             obj2.a = i4;
-            int[] iArr2 = wc0.e0[i3];
+            int[] iArr2 = wc0.g0[i3];
             obj2.c = iArr2[0];
             obj2.d = iArr2[1];
             obj2.e = 0;
@@ -45,7 +45,7 @@ public final class sc0 extends hf9 {
             obj2.b = true;
             this.g3.add(obj2);
         }
-        setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        setPadding(am.M(4.0f), 0, am.M(4.0f), 0);
         setClipToPadding(false);
         this.g1 = true;
         setOnItemClickListener(new u(this, (byte) 6));
@@ -78,11 +78,11 @@ public final class sc0 extends hf9 {
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.j3.b();
         wc0 wc0Var = this.l3;
-        wc0Var.Q = size;
-        if (size < bm.M(39.0f)) {
-            wc0Var.Q = bm.M(39.0f);
-        } else if (wc0Var.Q > bm.M(150.0f)) {
-            wc0Var.Q = bm.M(48.0f);
+        wc0Var.P = size;
+        if (size < am.M(39.0f)) {
+            wc0Var.P = am.M(39.0f);
+        } else if (wc0Var.P > am.M(150.0f)) {
+            wc0Var.P = am.M(48.0f);
         }
         super.onMeasure(i, i2);
     }

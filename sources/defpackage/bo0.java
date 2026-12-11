@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.view.View;
-public final class bo0 implements vd, gz7, v35 {
-    public final vy0 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class bo0 implements Runnable {
+    public final byte a = 1;
+    public final TLRPC.Chat b;
 
-    public bo0(vy0 vy0Var) {
-        this.a = vy0Var;
+    public bo0(d3b d3bVar, TLRPC.Chat chat) {
+        this.b = chat;
     }
 
     @Override
-    public final sbd f0(View view, sbd sbdVar) {
-        return this.a.V(sbdVar);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
+            case 0:
+                if (chat != null) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    LaunchActivity.Q().showAsSheet(new up0(-chat.id), obj);
+                    return;
+                }
+                return;
+            default:
+                d3b.d2(cab.f0(chat, true));
+                return;
+        }
     }
 
-    @Override
-    public final int g() {
-        return nwb.w0(nwb.h5, this.a.H0);
-    }
-
-    @Override
-    public final void m(de deVar, int i) {
-        this.a.dismiss();
-        d25.a1(false, null);
+    public bo0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

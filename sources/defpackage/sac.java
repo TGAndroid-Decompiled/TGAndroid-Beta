@@ -1,18 +1,21 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class sac extends ShapeDrawable.ShaderFactory {
-    public final cr5 a;
-
-    public sac(cr5 cr5Var) {
-        this.a = cr5Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sac extends c4 {
+    public static final Parcelable.Creator<sac> CREATOR = new jid((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
     @Override
-    public final Shader resize(int i, int i2) {
-        cr5 cr5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, cr5Var.a, cr5Var.b, Shader.TileMode.CLAMP);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        int i2 = this.a;
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        i7f.l(parcel, 2, this.b);
+        i7f.l(parcel, 3, this.c);
+        i7f.s(parcel, r);
     }
 }

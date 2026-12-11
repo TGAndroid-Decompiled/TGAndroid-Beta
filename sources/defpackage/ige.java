@@ -1,17 +1,17 @@
 package defpackage;
+public final class ige implements fy7 {
+    public static final ige a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class ige implements em9 {
-    public final Status a;
-    public final int b;
-
-    public ige(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

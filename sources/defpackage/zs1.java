@@ -2,49 +2,80 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public final class zs1 extends ww1 {
-    public final kw1 d;
+import android.widget.ImageView;
+public final class zs1 extends FrameLayout {
+    public final byte a;
+    public final hw1 b;
 
-    public zs1(kw1 kw1Var, Context context) {
+    public zs1(hw1 hw1Var, Context context, byte b) {
         super(context);
-        this.d = kw1Var;
+        this.a = b;
+        this.b = hw1Var;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        int i5;
+        switch (this.a) {
+            case 1:
+                hw1 hw1Var = this.b;
+                if (view == hw1Var.j3) {
+                    ImageView imageView = hw1Var.h3;
+                    if (imageView != null && imageView.getVisibility() != 8) {
+                        i5 = 66;
+                    } else {
+                        i5 = 18;
+                    }
+                    ImageView imageView2 = hw1Var.i3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = am.M(i5);
+                }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                return;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                return;
+        }
     }
 
     @Override
     public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        kw1 kw1Var = this.d;
-        ys1 ys1Var = kw1Var.a0;
-        if (ys1Var != null) {
-            ys1Var.invalidate();
-        }
-        if (getVisibility() != 8) {
-            kw1Var.G7(true);
-            FrameLayout frameLayout = kw1Var.R;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
-            }
-            kw1Var.N7();
-            kw1Var.P7();
-            View view = kw1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
+        switch (this.a) {
+            case 2:
+                super.setTranslationY(f);
+                this.b.m1.invalidate();
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
         }
     }
 
     @Override
     public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i == 8 && (frameLayout = this.d.R) != null) {
-            frameLayout.setTranslationY(0.0f);
+        boolean z;
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                vtf vtfVar = this.b.Kd;
+                boolean z2 = false;
+                if (i == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (getMeasuredWidth() > 0) {
+                    z2 = true;
+                }
+                vtfVar.s(2, z, z2);
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
     }
 }

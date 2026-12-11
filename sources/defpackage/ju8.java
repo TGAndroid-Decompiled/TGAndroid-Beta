@@ -1,33 +1,25 @@
 package defpackage;
+public final class ju8 {
+    public static final ju8 a;
+    public static final ju8 b;
+    public static final ju8 c;
+    public static final ju8[] d;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-public final class ju8 extends ImageView {
-    public final byte a;
-    public final lu8 b;
-
-    public ju8(lu8 lu8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = lu8Var;
-        this.a = i;
-        setBackground(nwb.f0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new lb(this, i, (byte) 5));
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("VERY_LOW", 1);
+        b = r1;
+        ?? r3 = new Enum("HIGHEST", 2);
+        c = r3;
+        d = new ju8[]{r0, r1, r3};
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
+    public static ju8 valueOf(String str) {
+        return (ju8) Enum.valueOf(ju8.class, str);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(40.0f), bm.M(40.0f));
+    public static ju8[] values() {
+        return (ju8[]) d.clone();
     }
 }

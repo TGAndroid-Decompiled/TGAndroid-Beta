@@ -1,27 +1,45 @@
 package defpackage;
+public final class zy9 implements Runnable {
+    public final byte a;
+    public final gz9 b;
+    public final Runnable c;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class zy9 extends qm0 {
-    public final RectF l0;
-
-    public zy9(az9 az9Var) {
-        super(az9Var, az9Var, az9Var);
-        this.l0 = new RectF();
+    public zy9(gz9 gz9Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = gz9Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.T.m;
-        if (!rect.isEmpty() && this.c != 0) {
-            RectF rectF = this.l0;
-            rectF.set(rect);
-            canvas.save();
-            canvas.clipPath(m());
-            o79.c(canvas, rectF, 0.0f, this.c / 255.0f);
-            canvas.restore();
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        gz9 gz9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!gz9Var.h) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            default:
+                if (!gz9Var.h) {
+                    gz9Var.h = true;
+                    gz9Var.e.C();
+                    gz9Var.b.removeCallbacks(gz9Var.n);
+                    a94 a94Var = gz9Var.f;
+                    if (a94Var != null) {
+                        a94Var.g1();
+                        gz9Var.f = null;
+                    }
+                    gz9Var.g = null;
+                    gz9Var.a.quitSafely();
+                }
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
     }
 }

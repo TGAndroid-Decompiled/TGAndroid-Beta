@@ -1,72 +1,68 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class ac2 implements Runnable {
+import org.telegram.ui.ActionBar.e;
+public final class ac2 implements ixb {
     public final byte a;
-    public final mc2 b;
-    public final de[] c;
-    public final int d;
 
-    public ac2(mc2 mc2Var, de[] deVarArr, int i, byte b) {
+    public ac2(e eVar, byte b) {
         this.a = b;
-        this.b = mc2Var;
-        this.c = deVarArr;
-        this.d = i;
     }
 
     @Override
-    public final void run() {
+    public final void a(float f) {
         byte b = this.a;
-        final int i = this.d;
-        de[] deVarArr = this.c;
-        final mc2 mc2Var = this.b;
-        switch (b) {
-            case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            mc2 mc2Var2 = mc2Var;
-                            switch (b2) {
-                                case 0:
-                                    mc2Var2.c0(i2);
-                                    return;
-                                default:
-                                    mc2Var2.a0(i2);
-                                    return;
-                            }
-                        }
-                    });
-                    mc2Var.showDialog(deVarArr[0]);
-                    return;
-                }
-                return;
-            default:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            mc2 mc2Var2 = mc2Var;
-                            switch (b2) {
-                                case 0:
-                                    mc2Var2.c0(i2);
-                                    return;
-                                default:
-                                    mc2Var2.a0(i2);
-                                    return;
-                            }
-                        }
-                    });
-                    mc2Var.showDialog(deVarArr[0]);
-                    return;
-                }
-                return;
-        }
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.a;
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
     }
 }

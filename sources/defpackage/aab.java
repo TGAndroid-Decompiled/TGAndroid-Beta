@@ -1,36 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class aab {
-    public TLRPC.User a;
-    public String b;
+import android.content.Context;
+public final class aab extends m9b {
+    public fq1 E;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public static TLRPC.User a(ArrayList arrayList, long j) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.User user = (TLRPC.User) obj;
-            if (user.id == j) {
-                return user;
-            }
+    public aab(Context context, int i, int i2, wg0 wg0Var, int i3) {
+        super(context, i2, wg0Var, null);
+        this.w = i;
+        this.x = i3;
+    }
+
+    @Override
+    public final void b(o9b o9bVar) {
+        int i;
+        if (o9bVar != null && (i = this.y) >= 0) {
+            o9bVar.a(this.w, this.x, i, this.E);
         }
-        return null;
-    }
-
-    public final void b(e eVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", this.a.id);
-        xi7.s1(njc.t0).j4(this.a, false, false);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
-    }
-
-    public final void c(final org.telegram.tgnet.TLRPC.ChatFull r17, final defpackage.hab r18, final defpackage.de[] r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aab.c(org.telegram.tgnet.TLRPC$ChatFull, hab, de[], boolean):void");
     }
 }

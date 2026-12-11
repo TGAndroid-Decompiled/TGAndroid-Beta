@@ -1,60 +1,35 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class v0e extends jwd {
-    public final transient Object s;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class v0e extends c4 {
+    public static final Parcelable.Creator<v0e> CREATOR = new g3e((byte) 15);
+    public final long a;
+    public final ak5[] b;
+    public final int c;
+    public final boolean d;
 
-    public v0e(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
-
-    @Override
-    public final tvd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            ztd ztdVar = tvd.n;
-            if (objArr[i] == null) {
-                c9d.i(op9.k(i, "at index "));
-                return null;
-            }
+    public v0e(long j, ak5[] ak5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = ak5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
         }
-        return tvd.A(1, objArr);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new dyd(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return bh4.y("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final lic u() {
-        return new dyd(this.s);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        i7f.o(parcel, 3, this.b, i);
+        i7f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        i7f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

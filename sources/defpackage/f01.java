@@ -1,17 +1,17 @@
 package defpackage;
 public final class f01 implements d01 {
-    public final z58 a;
+    public final o58 a;
     public final int b;
     public final int c;
     public int d;
     public short e;
 
-    public f01(vn7 vn7Var) {
-        z58 z58Var = vn7Var.e;
-        this.a = z58Var;
-        z58Var.N(12);
-        this.c = z58Var.E() & 255;
-        this.b = z58Var.E();
+    public f01(in7 in7Var) {
+        o58 o58Var = in7Var.e;
+        this.a = o58Var;
+        o58Var.N(12);
+        this.c = o58Var.E() & 255;
+        this.b = o58Var.E();
     }
 
     @Override
@@ -26,18 +26,18 @@ public final class f01 implements d01 {
 
     @Override
     public final int c() {
-        z58 z58Var = this.a;
+        o58 o58Var = this.a;
         int i = this.c;
         if (i == 8) {
-            return z58Var.A();
+            return o58Var.A();
         }
         if (i == 16) {
-            return z58Var.H();
+            return o58Var.H();
         }
         int i2 = this.d;
         this.d = i2 + 1;
         if (i2 % 2 == 0) {
-            ?? A = z58Var.A();
+            ?? A = o58Var.A();
             this.e = A;
             return (A & 240) >> 4;
         }

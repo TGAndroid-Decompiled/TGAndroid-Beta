@@ -1,3 +1,3 @@
 package defpackage;
-public final class pl9 extends go6 {
+public abstract class pl9 extends h55 {
 }

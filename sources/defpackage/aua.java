@@ -1,285 +1,438 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-public final class aua extends View implements ab4 {
-    public final nn0 E;
-    public int F;
-    public int G;
-    public int H;
-    public final xta a;
-    public final int b;
-    public final zta c;
-    public final yta d;
-    public final Drawable e;
-    public final bk2 f;
-    public final TextPaint h;
-    public final Paint n;
-    public final RectF r;
-    public CharSequence s;
-    public float w;
-    public final nn0 x;
-    public final nn0 y;
+import java.util.Arrays;
+import java.util.Map;
+public class aua {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public aua(Context context, xta xtaVar, int i, String str, zta ztaVar, yta ytaVar) {
-        super(context);
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.n = new Paint(1);
-        this.r = new RectF();
-        t63 t63Var = t63.h;
-        this.x = new nn0(0, this, t63Var, 380L, true);
-        this.y = new nn0(1, this, t63Var, 250L, false);
-        this.E = new nn0(2, this, t63Var, 380L, true);
-        this.a = xtaVar;
-        this.b = i;
-        this.c = ztaVar;
-        this.d = ytaVar;
-        this.s = str;
-        this.e = context.getDrawable(2131231248).mutate();
-        bk2 bk2Var = new bk2(bm.M(18.0f), bm.M(2.0f), -1);
-        this.f = bk2Var;
-        bk2Var.setCallback(this);
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(15.0f));
-        d();
-        CharSequence charSequence = this.s;
-        if (charSequence != null) {
-            f = textPaint.measureText(charSequence, 0, charSequence.length());
+    public aua(int i) {
+        int[] iArr;
+        Object[] objArr;
+        if (i == 0) {
+            iArr = ys3.c;
         } else {
-            f = 0.0f;
+            iArr = new int[i];
         }
-        this.w = f;
-        setContentDescription(str);
-        setOnClickListener(new lra(this, (byte) 1));
+        this.a = iArr;
+        if (i == 0) {
+            objArr = ys3.e;
+        } else {
+            objArr = new Object[i << 1];
+        }
+        this.b = objArr;
     }
 
-    public final void a(boolean z, boolean z2) {
-        boolean z3;
-        bb4 bb4Var;
-        nn0 nn0Var = this.x;
-        if (nn0Var.f == z && (z2 || (bb4Var = nn0Var.h) == null || !bb4Var.h)) {
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
+                }
+            }
+            return -1;
+        }
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        int a = ys3.a(i2, i, this.a);
+        if (a < 0 || fx5.a(obj, this.b[a << 1])) {
+            return a;
+        }
+        int i3 = a + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (fx5.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (fx5.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public final void clear() {
+        int i = this.c;
+        if (i > 0) {
+            this.a = ys3.c;
+            this.b = ys3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i <= 0) {
             return;
         }
-        xta xtaVar = this.a;
-        if (z2 && xtaVar.N()) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        nn0Var.a(z, z3);
-        t(0, nn0Var.e, 0.0f, null);
-        xtaVar.requestLayout();
+        ug.b();
     }
 
-    public final void b(boolean z) {
-        this.y.a(z, this.a.N());
-        invalidate();
+    public final boolean containsKey(Object obj) {
+        if (d(obj) >= 0) {
+            return true;
+        }
+        return false;
     }
 
-    public final void c(boolean z, boolean z2) {
-        boolean z3;
-        bb4 bb4Var;
-        nn0 nn0Var = this.E;
-        if (nn0Var.f == z && (z2 || (bb4Var = nn0Var.h) == null || !bb4Var.h)) {
-            return;
+    public final boolean containsValue(Object obj) {
+        if (b(obj) >= 0) {
+            return true;
         }
-        xta xtaVar = this.a;
-        if (z2 && xtaVar.N()) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        nn0Var.a(z, z3);
-        t(2, nn0Var.e, 0.0f, null);
-        xtaVar.requestLayout();
+        return false;
     }
 
-    public final void d() {
+    public final int d(Object obj) {
+        if (obj == null) {
+            return e();
+        }
+        return c(obj.hashCode(), obj);
+    }
+
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
+        }
+        int a = ys3.a(i, 0, this.a);
+        if (a < 0 || this.b[a << 1] == null) {
+            return a;
+        }
+        int i2 = a + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
+            i2++;
+        }
+        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
+            }
+        }
+        return ~i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        try {
+            if (obj instanceof aua) {
+                int i = this.c;
+                if (i != ((aua) obj).c) {
+                    return false;
+                }
+                aua auaVar = (aua) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = auaVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !auaVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
+            } else {
+                int i4 = this.c;
+                for (int i5 = 0; i5 < i4; i5++) {
+                    Object f2 = f(i5);
+                    Object i6 = i(i5);
+                    Object obj3 = ((Map) obj).get(f2);
+                    if (i6 == null) {
+                        if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                            return false;
+                        }
+                    } else if (!i6.equals(obj3)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        } catch (ClassCastException | NullPointerException unused) {
+        }
+        return false;
+    }
+
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
+        }
+        sma.i(gp9.k(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final Object g(int i) {
+        int i2;
+        if (i >= 0 && i < (i2 = this.c)) {
+            Object[] objArr = this.b;
+            int i3 = i << 1;
+            Object obj = objArr[i3 + 1];
+            if (i2 <= 1) {
+                clear();
+                return obj;
+            }
+            int i4 = i2 - 1;
+            int[] iArr = this.a;
+            int i5 = 8;
+            if (iArr.length > 8 && i2 < iArr.length / 3) {
+                if (i2 > 8) {
+                    i5 = i2 + (i2 >> 1);
+                }
+                this.a = Arrays.copyOf(iArr, i5);
+                this.b = Arrays.copyOf(this.b, i5 << 1);
+                if (i2 == this.c) {
+                    if (i > 0) {
+                        rt.b(0, 0, i, iArr, this.a);
+                        rt.c(0, 0, i3, objArr, this.b);
+                    }
+                    if (i < i4) {
+                        int i6 = i + 1;
+                        rt.b(i, i6, i2, iArr, this.a);
+                        rt.c(i3, i6 << 1, i2 << 1, objArr, this.b);
+                    }
+                } else {
+                    ug.b();
+                    return null;
+                }
+            } else {
+                if (i < i4) {
+                    int i7 = i + 1;
+                    rt.b(i, i7, i2, iArr, iArr);
+                    Object[] objArr2 = this.b;
+                    rt.c(i3, i7 << 1, i2 << 1, objArr2, objArr2);
+                }
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = null;
+                objArr3[i8 + 1] = null;
+            }
+            if (i2 == this.c) {
+                this.c = i4;
+                return obj;
+            }
+            ug.b();
+            return null;
+        }
+        sma.i(gp9.k(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return null;
+    }
+
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return obj2;
+    }
+
+    public final Object h(int i, Object obj) {
+        if (i >= 0 && i < this.c) {
+            int i2 = (i << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj2 = objArr[i2];
+            objArr[i2] = obj;
+            return obj2;
+        }
+        sma.i(gp9.k(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final int hashCode() {
         int i;
-        xta xtaVar = this.a;
-        iwb iwbVar = xtaVar.a;
-        this.F = nwb.w0(nwb.Di, iwbVar);
-        this.G = vo2.f(0.5f, nwb.w0(nwb.a7, iwbVar), this.F);
-        int w0 = nwb.w0(nwb.Hi, iwbVar);
-        this.H = w0;
-        int i2 = xtaVar.r0;
-        zta ztaVar = this.c;
-        zta ztaVar2 = zta.b;
-        if (ztaVar != ztaVar2) {
-            w0 = i2;
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i2 = this.c;
+        int i3 = 1;
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i2) {
+            Object obj = objArr[i3];
+            int i6 = iArr[i4];
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i5 += i6 ^ i;
+            i4++;
+            i3 += 2;
         }
-        this.e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        this.f.b(w0);
-        this.h.setColor(w0);
-        if (ztaVar == ztaVar2) {
-            i = nwb.r1(0.2f, this.H);
+        return i5;
+    }
+
+    public final Object i(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
+        }
+        sma.i(gp9.k(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final boolean isEmpty() {
+        if (this.c <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
         } else {
-            i = xtaVar.t0;
+            e = e();
+            i = 0;
         }
-        setBackground(nwb.Y(i, bm.M(23.0f), bm.M(23.0f)));
-        invalidate();
-    }
-
-    public int getButtonId() {
-        return this.b;
-    }
-
-    public int getButtonWidth() {
-        if (this.d != yta.a && !TextUtils.isEmpty(this.s)) {
-            return j07.e(32.0f, (int) Math.ceil(this.w), bm.M(46.0f));
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
         }
-        return bm.M(46.0f);
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                ug.b();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            rt.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            rt.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        ug.b();
+        return null;
     }
 
-    public yta getShape() {
-        return this.d;
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        if (obj3 == null) {
+            return put(obj, obj2);
+        }
+        return obj3;
     }
 
-    public float getShownFactor() {
-        return this.E.e;
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0 && fx5.a(obj2, i(d))) {
+            g(d);
+            return true;
+        }
+        return false;
     }
 
-    public zta getStyle() {
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d >= 0 && fx5.a(obj2, i(d))) {
+            h(d, obj3);
+            return true;
+        }
+        return false;
+    }
+
+    public final int size() {
         return this.c;
     }
 
-    public float getTargetVisibleFactor() {
-        if (this.E.f) {
-            if (this.c == zta.b || this.x.f) {
-                return 1.0f;
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
             }
-            return 0.0f;
-        }
-        return 0.0f;
-    }
-
-    public float getVisibleFactor() {
-        float f;
-        float f2 = this.E.e;
-        if (this.c == zta.b) {
-            f = 1.0f;
-        } else {
-            f = this.x.e;
-        }
-        return f2 * f;
-    }
-
-    @Override
-    public final boolean isShown() {
-        return this.E.f;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        if (this.c == zta.b) {
-            int f2 = vo2.f(this.x.e, this.G, this.F);
-            Paint paint = this.n;
-            paint.setColor(f2);
-            RectF rectF = this.r;
-            rectF.set(0.0f, 0.0f, width, height);
-            float f3 = height / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-        }
-        float f4 = this.y.e;
-        if (f4 < 1.0f) {
-            float U1 = bm.U1(1.0f, 0.6f, f4);
-            canvas.save();
-            canvas.scale(U1, U1, width / 2.0f, height / 2.0f);
-            float f5 = 1.0f - f4;
-            int i = (int) (f5 * 255.0f);
-            if (this.d != yta.a && !TextUtils.isEmpty(this.s)) {
-                TextPaint textPaint = this.h;
-                int alpha = textPaint.getAlpha();
-                textPaint.setAlpha((int) (alpha * f5));
-                float descent = ((height - textPaint.descent()) - textPaint.ascent()) / 2.0f;
-                CharSequence charSequence = this.s;
-                f = 0.0f;
-                canvas.drawText(charSequence, 0, charSequence.length(), (width - this.w) / 2.0f, descent, textPaint);
-                textPaint.setAlpha(alpha);
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
             } else {
-                f = 0.0f;
-                Drawable drawable = this.e;
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = drawable.getIntrinsicHeight();
-                drawable.setBounds((int) ((width - intrinsicWidth) / 2.0f), (int) ((height - intrinsicHeight) / 2.0f), (int) ((intrinsicWidth + width) / 2.0f), (int) ((intrinsicHeight + height) / 2.0f));
-                drawable.setAlpha(i);
-                drawable.draw(canvas);
+                sb.append("(this Map)");
             }
-            canvas.restore();
-        } else {
-            f = 0.0f;
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
+            }
         }
-        if (f4 > f) {
-            float U12 = bm.U1(0.6f, 1.0f, f4);
-            canvas.save();
-            canvas.scale(U12, U12, width / 2.0f, height / 2.0f);
-            bk2 bk2Var = this.f;
-            bk2Var.setBounds(0, 0, (int) width, (int) height);
-            bk2Var.setAlpha((int) (f4 * 255.0f));
-            bk2Var.draw(canvas);
-            canvas.restore();
-        }
+        sb.append('}');
+        return sb.toString();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(getButtonWidth(), bm.M(46.0f));
-    }
-
-    public void setText(CharSequence charSequence) {
-        float f;
-        if (TextUtils.equals(this.s, charSequence)) {
-            return;
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
         }
-        this.s = charSequence;
-        setContentDescription(charSequence);
-        CharSequence charSequence2 = this.s;
-        if (charSequence2 != null) {
-            f = this.h.measureText(charSequence2, 0, charSequence2.length());
-        } else {
-            f = 0.0f;
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
         }
-        this.w = f;
-        requestLayout();
-        this.a.requestLayout();
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void t(int i, float f, float f2, bb4 bb4Var) {
-        if (i == 0 || i == 2) {
-            this.a.r();
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void D(float f, int i) {
+        return null;
     }
 }

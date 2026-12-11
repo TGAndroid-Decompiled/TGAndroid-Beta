@@ -1,24 +1,18 @@
 package defpackage;
+public final class jyb extends zyb {
+    public final hw1 m2;
+    public final boolean n2;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jyb extends AnimatorListenerAdapter {
-    public final dzb a;
-
-    public jyb(dzb dzbVar) {
-        this.a = dzbVar;
+    public jyb(Object obj, hw1 hw1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = hw1Var;
+        this.n2 = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        char c;
-        dzb dzbVar = this.a;
-        j4d[] j4dVarArr = dzbVar.L0;
-        if (dzbVar.Y0 != null) {
-            c = 0;
-        } else {
-            c = 2;
-        }
-        j4dVarArr[c].setVisibility(4);
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        fw1 fw1Var = this.m2.Ha;
+        fw1Var.r(fw1Var.f, fw1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

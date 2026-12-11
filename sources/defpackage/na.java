@@ -1,14 +1,16 @@
 package defpackage;
-public abstract class na {
-    public int a;
-    public boolean b;
 
-    public na(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
+import java.util.ArrayList;
+public abstract class na extends xe9 {
+    public final la c = new la();
 
-    public boolean a(na naVar) {
-        return false;
+    public final void E(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList2 == null) {
+            arrayList2 = new ArrayList();
+        }
+        la laVar = this.c;
+        laVar.b = arrayList;
+        laVar.c = arrayList2;
+        m58.a(laVar, true).c(this);
     }
 }

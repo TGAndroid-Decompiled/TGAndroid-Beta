@@ -1,4 +1,3 @@
 package defpackage;
-public interface glc {
-    void a(Object obj);
+public interface glc extends v54 {
 }

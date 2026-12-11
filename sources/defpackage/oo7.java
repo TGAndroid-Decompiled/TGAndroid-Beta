@@ -1,6 +1,8 @@
 package defpackage;
+public final class oo7 {
+    public final boolean a;
 
-import java.util.ArrayList;
-public interface oo7 {
-    void a(ArrayList arrayList);
+    public oo7(boolean z) {
+        this.a = z;
+    }
 }

@@ -3,86 +3,135 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class g48 extends FrameLayout {
-    public final byte a;
-    public final kjb b;
+public final class g48 extends i64 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public final fjb y;
 
-    public g48(kjb kjbVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = kjbVar;
-                super(context);
-                return;
-            default:
-                this.b = kjbVar;
-                setWillNotDraw(false);
-                return;
-        }
+    public g48(fjb fjbVar, Context context, dd3 dd3Var) {
+        super(context, dd3Var);
+        this.y = fjbVar;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(am.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                if (this.b.Q1) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+        if (this.y.Q1) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                kjb kjbVar = this.b;
-                Paint paint = kjbVar.R0;
-                f38 f38Var = kjbVar.L0;
-                paint.setAlpha((int) ((1.0f - kjbVar.T0) * f38Var.getAlpha() * 20.0f));
-                RectF rectF = bm.P;
-                f38Var.b(rectF);
-                t48 t48Var = kjbVar.t0;
-                int top = t48Var.getTop();
-                float translationY = f38Var.getTranslationY() + t48Var.getTranslationY() + f38Var.getTop() + top;
-                float f = rectF.left;
-                q38 q38Var = kjbVar.M0;
-                rectF.set(bm.U1(f, q38Var.getLeft(), kjbVar.T0), bm.U1(rectF.top + translationY, q38Var.getTop() - q38Var.getTranslationY(), kjbVar.T0), bm.U1(rectF.right, q38Var.getRight(), kjbVar.T0), bm.U1(translationY + rectF.bottom, q38Var.getBottom() - q38Var.getTranslationY(), kjbVar.T0));
-                float M = bm.M(bm.X1(kjbVar.T0, 32, 16));
-                Paint paint2 = kjbVar.S0;
-                int alpha = paint2.getAlpha();
-                paint2.setAlpha((int) (alpha * kjbVar.T0));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                paint2.setAlpha(alpha);
-                canvas.drawRoundRect(rectF, M, M, paint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        int i;
+        int i2;
+        Canvas canvas2;
+        int measuredWidth;
+        float measuredWidth2;
+        int measuredHeight;
+        float measuredHeight2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        fjb fjbVar = this.y;
+        p64 p64Var = fjbVar.j0;
+        if (p64Var != null && !p64Var.r && p64Var.n) {
+            i = p64Var.getStickyX();
+            i2 = fjbVar.j0.getStickyY();
+        } else {
+            i = 0;
+            i2 = 0;
+        }
+        if (i != 0) {
+            this.w = i;
+        }
+        if (i2 != 0) {
+            this.x = i2;
+        }
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = xz6.z((float) min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = kq1.w((float) min, 150.0f, f, 0.0f);
+            invalidate();
+        }
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = xz6.z((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = kq1.w((float) min, 150.0f, f2, 0.0f);
+            invalidate();
+        }
+        float f3 = this.s;
+        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+        Paint paint = this.h;
+        if (i3 != 0) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            int i4 = this.x;
+            if (i4 == 1) {
+                measuredHeight = am.M(64.0f);
+            } else if (i4 == 2) {
+                measuredHeight2 = getMeasuredHeight() / 2.0f;
+                float f4 = measuredHeight2;
+                canvas2 = canvas;
+                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
+            } else {
+                measuredHeight = getMeasuredHeight() - am.M(64.0f);
+            }
+            measuredHeight2 = measuredHeight;
+            float f42 = measuredHeight2;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f5 = this.r;
+        if (f5 != 0.0f) {
+            paint.setAlpha((int) (f5 * 255.0f));
+            int i5 = this.w;
+            if (i5 == 1) {
+                measuredWidth = am.M(8.0f);
+            } else if (i5 == 2) {
+                measuredWidth2 = getMeasuredWidth() / 2.0f;
+                float f6 = measuredWidth2;
+                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+            } else {
+                measuredWidth = getMeasuredWidth() - am.M(8.0f);
+            }
+            measuredWidth2 = measuredWidth;
+            float f62 = measuredWidth2;
+            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0) {
-                    kjb kjbVar = this.b;
-                    if (kjbVar.U0) {
-                        kjbVar.J0(false);
-                        return true;
-                    }
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        fjb fjbVar = this.y;
+        g48 g48Var = fjbVar.r0;
+        if (fjbVar.r1 <= 0) {
+            fjbVar.r1 = g48Var.getMeasuredWidth();
         }
+        if (fjbVar.s1 <= 0) {
+            fjbVar.s1 = g48Var.getMeasuredHeight();
+        }
+        fjbVar.B0();
     }
 }

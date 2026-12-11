@@ -1,70 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class m43 {
-    public Object a;
+import android.os.CancellationSignal;
+public final class m43 implements dv4 {
+    public final byte a;
+    public final Object b;
 
-    public m43(byte b) {
+    public m43(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        mhc mhcVar = mhc.a;
+        Object obj2 = this.b;
         switch (b) {
-            case 2:
-                this.a = new Object();
-                return;
-            case 3:
+            case 0:
+                Throwable th = (Throwable) obj;
+                ((CancellationSignal) obj2).cancel();
+                return mhcVar;
             default:
-                this.a = new LinkedHashMap();
-                return;
-            case 4:
-                this.a = new HashMap();
-                return;
+                Throwable th2 = (Throwable) obj;
+                ((gc1) obj2).resumeWith(mhcVar);
+                return mhcVar;
         }
-    }
-
-    public abstract Object a(Object obj);
-
-    public Object b(l43 l43Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
-        }
-    }
-
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public m43(String str, Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    public m43(y7d y7dVar, String str, dl5 dl5Var) {
-        this.a = y7dVar;
     }
 }

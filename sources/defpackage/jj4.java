@@ -2,7 +2,7 @@ package defpackage;
 
 import android.animation.ValueAnimator;
 import android.view.View;
-public final class jj4 extends je3 {
+public final class jj4 extends he3 {
     public final rj4 F;
 
     public jj4(rj4 rj4Var) {
@@ -10,9 +10,9 @@ public final class jj4 extends je3 {
     }
 
     @Override
-    public final void C(ig9 ig9Var, ie3 ie3Var) {
-        super.C(ig9Var, ie3Var);
-        View view = ig9Var.a;
+    public final void C(zf9 zf9Var, ge3 ge3Var) {
+        super.C(zf9Var, ge3Var);
+        View view = zf9Var.a;
         if (view instanceof pj4) {
             pj4 pj4Var = (pj4) view;
             if (pj4Var.x) {
@@ -33,9 +33,9 @@ public final class jj4 extends je3 {
     }
 
     @Override
-    public final void f(ig9 ig9Var) {
-        super.f(ig9Var);
-        View view = ig9Var.a;
+    public final void f(zf9 zf9Var) {
+        super.f(zf9Var);
+        View view = zf9Var.a;
         view.setTranslationX(0.0f);
         if (view instanceof pj4) {
             ((pj4) view).a();
@@ -50,7 +50,7 @@ public final class jj4 extends je3 {
         boolean isEmpty4 = this.q.isEmpty();
         if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
-            ofFloat.addUpdateListener(new gc4(this, (byte) 7));
+            ofFloat.addUpdateListener(new wc4(this, (byte) 5));
             ofFloat.setDuration(this.e);
             ofFloat.start();
         }
@@ -58,14 +58,14 @@ public final class jj4 extends je3 {
     }
 
     @Override
-    public final boolean r(defpackage.ig9 r23, defpackage.t89 r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jj4.r(ig9, t89, int, int, int, int):boolean");
+    public final boolean r(defpackage.zf9 r34, defpackage.k89 r35, int r36, int r37, int r38, int r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jj4.r(zf9, k89, int, int, int, int):boolean");
     }
 
     @Override
-    public final void x(ig9 ig9Var) {
-        ig9Var.a.setTranslationX(0.0f);
-        View view = ig9Var.a;
+    public final void x(zf9 zf9Var) {
+        zf9Var.a.setTranslationX(0.0f);
+        View view = zf9Var.a;
         if (view instanceof pj4) {
             ((pj4) view).a();
         }

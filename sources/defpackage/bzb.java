@@ -1,95 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class bzb extends gf9 {
-    public final Context c;
-    public final dzb d;
+import android.graphics.Canvas;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class bzb extends td2 {
+    public final GestureDetector Yd;
+    public final em Zd;
+    public final em ae;
+    public final int be;
+    public final czb ce;
 
-    public bzb(dzb dzbVar, Context context) {
-        this.d = dzbVar;
-        this.c = context;
+    public bzb(czb czbVar, Context context, int i, ewb ewbVar, Context context2, int i2) {
+        super(context, i, false, null, ewbVar);
+        this.ce = czbVar;
+        this.be = i2;
+        this.Yd = new GestureDetector(context2, new do3(this, (byte) 2));
+        r63 r63Var = r63.g;
+        this.Zd = new em(this, 180L, r63Var, 0);
+        this.ae = new em(this, 180L, r63Var, 0);
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.d.W0;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return 0;
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        BlendMode blendMode;
-        m98 m98Var = (m98) ig9Var.a;
-        dzb dzbVar = this.d;
-        m98Var.setPattern((TLRPC.TL_wallPaper) dzbVar.W0.get(i));
-        m98Var.getImageReceiver().p1 = new PorterDuffColorFilter(dzbVar.l1, dzbVar.u1);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = 0;
-            if (dzbVar.b == 1) {
-                int D0 = nwb.D0(nwb.Ge);
-                long j = dzbVar.w.l;
-                int i3 = (int) j;
-                if (i3 == 0) {
-                    if (j == 0) {
-                        i2 = D0;
-                    }
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int w0;
+        int w02;
+        ai7 ai7Var;
+        ca7 messageObject = getMessageObject();
+        em emVar = this.ae;
+        em emVar2 = this.Zd;
+        zc0 zc0Var = this.D7;
+        if (messageObject != null && getMessageObject().e1 >= 0) {
+            int i2 = getMessageObject().e1;
+            if (i2 >= 14) {
+                bi7 bi7Var = li7.s1(djc.t0).H3;
+                if (bi7Var != null) {
+                    ai7Var = bi7Var.d(i2);
                 } else {
-                    i2 = i3;
+                    ai7Var = null;
                 }
-            } else if (dzbVar.D1 instanceof g5d) {
-                i2 = dzbVar.e1;
+                if (ai7Var != null) {
+                    int f = ai7Var.f();
+                    w0 = jwb.w0(jwb.p8[zc0.e(f)], this.fc);
+                    w02 = jwb.w0(jwb.q8[zc0.e(f)], this.fc);
+                } else {
+                    long j = i2;
+                    w0 = jwb.w0(jwb.p8[zc0.d(j)], this.fc);
+                    w02 = jwb.w0(jwb.q8[zc0.d(j)], this.fc);
+                }
+            } else {
+                long j2 = i2;
+                w0 = jwb.w0(jwb.p8[zc0.d(j2)], this.fc);
+                w02 = jwb.w0(jwb.q8[zc0.d(j2)], this.fc);
             }
-            if (i2 != 0 && dzbVar.n1 >= 0.0f) {
-                ImageReceiver imageReceiver = dzbVar.z0.getImageReceiver();
-                blendMode = BlendMode.SOFT_LIGHT;
-                imageReceiver.P(blendMode);
-                return;
+            zc0Var.h(emVar2.a(w0, false), emVar.a(w02, false));
+        } else {
+            emVar2.a(zc0Var.b(), false);
+            boolean z = zc0Var.g;
+            int i3 = zc0Var.e;
+            if (z) {
+                hwb i4 = jwb.I.i(false);
+                iwb iwbVar = jwb.I;
+                if (i4 != null) {
+                    i = i4.c;
+                } else {
+                    i = 0;
+                }
+                i3 = jwb.B(iwbVar, i, i3);
             }
-            m98Var.getImageReceiver().P(null);
+            emVar.a(i3, false);
         }
+        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
+            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - am.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
+            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
+            getAvatarImage().h(canvas, null);
+        } else if (this.be == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        int i2 = this.d.J1;
-        azb azbVar = new azb(this);
-        ?? lf0Var = new lf0(this.c);
-        lf0Var.H = new RectF();
-        int i3 = njc.t0;
-        lf0Var.K = i3;
-        lf0Var.setRoundRadius(bm.M(6.0f));
-        lf0Var.V = i2;
-        lf0Var.U = azbVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(lf0Var, null);
-        lf0Var.I = radialProgress2;
-        radialProgress2.p(bm.M(30.0f), bm.M(30.0f), bm.M(70.0f), bm.M(70.0f));
-        lf0Var.R = new Paint(3);
-        lf0Var.T = ws3.q(i3).k();
-        lf0Var.setOutlineProvider(new sj((byte) 7));
-        lf0Var.setClipToOutline(true);
-        return new ig9(lf0Var);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.ce.a()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        this.Yd.onTouchEvent(motionEvent);
+        return true;
     }
 }

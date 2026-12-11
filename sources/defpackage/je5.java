@@ -14,16 +14,16 @@ public final class je5 implements Runnable {
         ke5 ke5Var = this.b;
         switch (b) {
             case 0:
-                wb wbVar = ke5Var.b;
-                if (wbVar != null) {
-                    wbVar.setVisibility(0);
+                vb vbVar = ke5Var.b;
+                if (vbVar != null) {
+                    vbVar.setVisibility(0);
                 }
-                bm.g3(new je5(ke5Var, (byte) 2), 16L);
+                am.g3(new je5(ke5Var, (byte) 2), 16L);
                 return;
             case 1:
-                wb wbVar2 = ke5Var.b;
-                if (wbVar2 != null) {
-                    wbVar2.setVisibility(4);
+                vb vbVar2 = ke5Var.b;
+                if (vbVar2 != null) {
+                    vbVar2.setVisibility(4);
                     return;
                 }
                 return;

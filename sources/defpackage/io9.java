@@ -1,39 +1,94 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class io9 implements j62, m32 {
-    public final so9 a;
-    public final f32 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class io9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
 
-    public io9(so9 so9Var, f32 f32Var) {
-        this.a = so9Var;
-        this.b = f32Var;
+    public io9(Context context, int i) {
+        Drawable e = j10.e(context, i);
+        this.d = jwb.d6;
+        this.g = true;
+        this.a = context;
+        this.b = e;
     }
 
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        f32 f32Var = this.b;
-        if (messageMedia != null && messageMedia.geo != null) {
-            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-            pageblockmap.geo = messageMedia.geo;
-            pageblockmap.zoom = 15;
-            pageblockmap.w = 600;
-            pageblockmap.h = 400;
-            this.a.Q.U1(pageblockmap);
-            f32Var.W(true);
+    public final void a(boolean z) {
+        if (this.g == z) {
             return;
         }
-        f32Var.W(true);
+        this.g = z;
+        invalidateSelf();
     }
 
     @Override
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.Q.d2((pa7) arrayList.get(0));
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(kq1.A(2, centerX, drawable), kq1.z(2, centerY, drawable), kq1.x(2, centerX, drawable), kq1.k(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int M = am.M(9.0f) + centerX;
+            int M2 = am.M(9.0f) + centerY;
+            int x0 = jwb.x0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = j10.e(context, 2131232784);
+                this.c = e;
+                this.e = x0;
+                e.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+            }
+            if (x0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = x0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = j10.e(context, 2131232783);
+            }
+            this.c.setBounds(M - am.M(9.0f), M2 - am.M(9.0f), am.M(9.0f) + M, am.M(9.0f) + M2);
+            this.c.draw(canvas);
+            this.f.setBounds(M - am.M(9.0f), M2 - am.M(9.0f), am.M(9.0f) + M, am.M(9.0f) + M2);
+            this.f.draw(canvas);
         }
-        this.b.W(true);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return Math.max(am.M(38.0f), this.b.getIntrinsicHeight());
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return Math.max(am.M(38.0f), this.b.getIntrinsicWidth());
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

@@ -1,19 +1,6 @@
 package defpackage;
+public interface v93 {
+    Object a(rv4 rv4Var, ez2 ez2Var);
 
-import android.net.Uri;
-import java.util.Map;
-public final class v93 {
-    public Uri a;
-    public byte b;
-    public byte[] c;
-    public Map d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
-
-    public final w93 a() {
-        p5f.l(this.a, "The uri must be set.");
-        return new w93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
-    }
+    up4 getData();
 }

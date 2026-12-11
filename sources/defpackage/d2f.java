@@ -1,12 +1,16 @@
 package defpackage;
-public final class d2f {
-    public final ete a;
-    public final hue b;
-    public final d1f c;
+public abstract class d2f {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+    }
 
-    public d2f(z0e z0eVar) {
-        this.a = (ete) z0eVar.b;
-        this.b = (hue) z0eVar.c;
-        this.c = (d1f) z0eVar.d;
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

@@ -1,5 +1,12 @@
 package defpackage;
 public abstract class qqd {
-    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
-    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
+    public static final s64 a = new s64("audio_recorder_noise_suppression", m40.a);
+    public static final s64 b = new s64("round_video_output_resolution", uw9.P480);
+    public static final s64 c = new s64("round_video_camera_resolution", qw9.a);
+    public static final s64 d = new s64("round_video_frame_rate", rw9.FPS_30);
+    public static final vw5 e = new Object();
+    public static final rn0 f = new Object();
+    public static final s64 g = new s64("round_video_last_camera", pw9.a);
+    public static final s64 h = new s64("header_done_button_style", sta.a);
+    public static final s64 i = new s64("header_done_button_shape", rta.b);
 }

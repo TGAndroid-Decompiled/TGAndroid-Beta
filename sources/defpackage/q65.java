@@ -59,7 +59,7 @@ public final class q65 extends Drawable {
         int[] iArr = this.f;
         a(pathInterpolator, i2, iArr);
         this.b.setColors(iArr);
-        this.c.setColor(nwb.r1(this.h / 255.0f, this.g));
+        this.c.setColor(jwb.r1(this.h / 255.0f, this.g));
     }
 
     public final void c(int i2, int i3) {
@@ -98,7 +98,7 @@ public final class q65 extends Drawable {
     public final void setAlpha(int i2) {
         this.h = i2;
         this.b.setAlpha(i2);
-        this.c.setColor(nwb.r1(this.h / 255.0f, this.g));
+        this.c.setColor(jwb.r1(this.h / 255.0f, this.g));
     }
 
     @Override

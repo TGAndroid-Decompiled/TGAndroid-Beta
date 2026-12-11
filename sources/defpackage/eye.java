@@ -1,17 +1,25 @@
 package defpackage;
-public final class eye implements sy7 {
-    public static final eye a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class eye {
+    public static volatile eye a;
+    public static volatile eye b;
+    public static final eye c;
 
     static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (eye.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

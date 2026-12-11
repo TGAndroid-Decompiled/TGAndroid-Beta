@@ -1,178 +1,234 @@
 package defpackage;
 
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
-public final class kd3 extends n74 implements Runnable {
-    private static volatile Thread _thread;
-    private static volatile int debugStatus;
-    public static final kd3 w;
-    public static final long x;
+import java.io.EOFException;
+import java.io.InterruptedIOException;
+import java.util.Arrays;
+public final class kd3 implements ma4 {
+    public final g93 b;
+    public final long c;
+    public long d;
+    public int f;
+    public int h;
+    public byte[] e = new byte[65536];
+    public final byte[] a = new byte[4096];
 
     static {
-        Long l;
-        ?? n74Var = new n74();
-        w = n74Var;
-        n74Var.g(false);
-        try {
-            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
-        } catch (SecurityException unused) {
-            l = 1000L;
-        }
-        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+        ny6.a("media3.extractor");
     }
 
-    @Override
-    public final or3 a(long j, b1c b1cVar, tz2 tz2Var) {
-        long j2 = 0;
-        if (j > 0) {
-            if (j >= 9223372036854L) {
-                j2 = Long.MAX_VALUE;
-            } else {
-                j2 = 1000000 * j;
+    public kd3(g93 g93Var, long j, long j2) {
+        this.b = g93Var;
+        this.d = j;
+        this.c = j2;
+    }
+
+    public final boolean a(int i, boolean z) {
+        e(i);
+        int i2 = this.h - this.f;
+        while (i2 < i) {
+            kd3 kd3Var = this;
+            int i3 = i;
+            boolean z2 = z;
+            i2 = kd3Var.j(this.e, this.f, i3, i2, z2);
+            if (i2 == -1) {
+                return false;
             }
+            kd3Var.h = kd3Var.f + i2;
+            this = kd3Var;
+            i = i3;
+            z = z2;
         }
-        if (j2 < 4611686018427387903L) {
-            long nanoTime = System.nanoTime();
-            k74 k74Var = new k74(j2 + nanoTime, b1cVar);
-            p(nanoTime, k74Var);
-            return k74Var;
-        }
-        return lu7.a;
+        this.f += i;
+        return true;
     }
 
     @Override
-    public final void j(Runnable runnable) {
-        if (debugStatus != 4) {
-            super.j(runnable);
-            return;
-        }
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    public final void b(int i, int i2, byte[] bArr) {
+        d(bArr, i, i2, false);
     }
 
     @Override
-    public final Thread m() {
-        Thread thread;
-        Thread thread2 = _thread;
-        if (thread2 == null) {
-            synchronized (this) {
-                thread = _thread;
-                if (thread == null) {
-                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
-                    _thread = thread;
-                    thread.setContextClassLoader(w.getClass().getClassLoader());
-                    thread.setDaemon(true);
-                    thread.start();
-                }
-            }
-            return thread;
-        }
-        return thread2;
-    }
-
-    @Override
-    public final void o(long j, l74 l74Var) {
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-    }
-
-    public final synchronized void q() {
-        boolean z;
-        int i = debugStatus;
-        if (i != 2 && i != 3) {
-            z = false;
+    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
+        int min;
+        int i3 = this.h;
+        if (i3 == 0) {
+            min = 0;
         } else {
-            z = true;
+            min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
         }
-        if (!z) {
-            return;
+        int i4 = min;
+        while (i4 < i2 && i4 != -1) {
+            i4 = j(bArr, i, i2, i4, z);
         }
-        debugStatus = 3;
-        Unsafe unsafe = cy.a;
-        unsafe.putObjectVolatile(this, n74.r, (Object) null);
-        unsafe.putObjectVolatile(this, n74.h, (Object) null);
-        notifyAll();
+        if (i4 != -1) {
+            this.d += i4;
+        }
+        if (i4 == -1) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        boolean n;
-        rzb.a.set(this);
-        try {
-            synchronized (this) {
-                int i = debugStatus;
-                if (i != 2 && i != 3) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                if (z) {
-                    _thread = null;
-                    q();
-                    if (n()) {
-                    }
-                } else {
-                    debugStatus = 1;
-                    notifyAll();
-                    long j = Long.MAX_VALUE;
-                    while (true) {
-                        Thread.interrupted();
-                        long h = h();
-                        if (h == Long.MAX_VALUE) {
-                            long nanoTime = System.nanoTime();
-                            if (j == Long.MAX_VALUE) {
-                                j = x + nanoTime;
-                            }
-                            long j2 = j - nanoTime;
-                            if (j2 <= 0) {
-                                _thread = null;
-                                q();
-                                if (n()) {
-                                    return;
-                                }
-                            } else if (h > j2) {
-                                h = j2;
-                            }
-                        } else {
-                            j = Long.MAX_VALUE;
-                        }
-                        if (h > 0) {
-                            int i2 = debugStatus;
-                            if (i2 != 2 && i2 != 3) {
-                                z2 = false;
-                            } else {
-                                z2 = true;
-                            }
-                            if (z2) {
-                                if (n) {
-                                    return;
-                                }
-                            } else {
-                                LockSupport.parkNanos(this, h);
-                            }
-                        }
-                    }
-                }
+    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
+        if (!a(i2, z)) {
+            return false;
+        }
+        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
+        return true;
+    }
+
+    public final void e(int i) {
+        int i2 = this.f + i;
+        byte[] bArr = this.e;
+        if (i2 > bArr.length) {
+            this.e = Arrays.copyOf(this.e, nkc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
+        }
+    }
+
+    @Override
+    public final long f() {
+        return this.d + this.f;
+    }
+
+    @Override
+    public final void g(int i) {
+        a(i, false);
+    }
+
+    @Override
+    public final long getLength() {
+        return this.c;
+    }
+
+    @Override
+    public final long getPosition() {
+        return this.d;
+    }
+
+    public final int h(int i, int i2, byte[] bArr) {
+        kd3 kd3Var;
+        int min;
+        e(i2);
+        int i3 = this.h;
+        int i4 = this.f;
+        int i5 = i3 - i4;
+        if (i5 == 0) {
+            kd3Var = this;
+            min = kd3Var.j(this.e, i4, i2, 0, true);
+            if (min == -1) {
+                return -1;
             }
-        } finally {
-            _thread = null;
-            q();
-            if (!n()) {
-                m();
-            }
+            kd3Var.h += min;
+        } else {
+            kd3Var = this;
+            min = Math.min(i2, i5);
         }
+        System.arraycopy(kd3Var.e, kd3Var.f, bArr, i, min);
+        kd3Var.f += min;
+        return min;
     }
 
     @Override
-    public final void shutdown() {
-        debugStatus = 4;
-        super.shutdown();
+    public final void i() {
+        this.f = 0;
+    }
+
+    public final int j(byte[] bArr, int i, int i2, int i3, boolean z) {
+        if (!Thread.interrupted()) {
+            int read = this.b.read(bArr, i + i3, i2 - i3);
+            if (read == -1) {
+                if (i3 == 0 && z) {
+                    return -1;
+                }
+                throw new EOFException();
+            }
+            return i3 + read;
+        }
+        throw new InterruptedIOException();
+    }
+
+    public final int k(int i) {
+        kd3 kd3Var;
+        int min = Math.min(this.h, i);
+        m(min);
+        if (min == 0) {
+            byte[] bArr = this.a;
+            kd3Var = this;
+            min = kd3Var.j(bArr, 0, Math.min(i, bArr.length), 0, true);
+        } else {
+            kd3Var = this;
+        }
+        if (min != -1) {
+            kd3Var.d += min;
+        }
+        return min;
+    }
+
+    public final boolean l(int i, boolean z) {
+        int min = Math.min(this.h, i);
+        m(min);
+        int i2 = min;
+        while (i2 < i && i2 != -1) {
+            byte[] bArr = this.a;
+            i2 = j(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
+        }
+        if (i2 != -1) {
+            this.d += i2;
+        }
+        if (i2 != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void m(int i) {
+        byte[] bArr;
+        int i2 = this.h - i;
+        this.h = i2;
+        this.f = 0;
+        byte[] bArr2 = this.e;
+        if (i2 < bArr2.length - 524288) {
+            bArr = new byte[65536 + i2];
+        } else {
+            bArr = bArr2;
+        }
+        System.arraycopy(bArr2, i, bArr, 0, i2);
+        this.e = bArr;
     }
 
     @Override
-    public final String toString() {
-        return "DefaultExecutor";
+    public final void p(int i) {
+        l(i, false);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        kd3 kd3Var;
+        int i3 = this.h;
+        int i4 = 0;
+        if (i3 != 0) {
+            int min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+            i4 = min;
+        }
+        if (i4 == 0) {
+            kd3Var = this;
+            i4 = kd3Var.j(bArr, i, i2, 0, true);
+        } else {
+            kd3Var = this;
+        }
+        if (i4 != -1) {
+            kd3Var.d += i4;
+        }
+        return i4;
+    }
+
+    @Override
+    public final void readFully(byte[] bArr, int i, int i2) {
+        c(bArr, i, i2, false);
     }
 }

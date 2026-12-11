@@ -12,32 +12,32 @@ import android.widget.TextView;
 public final class b6 extends FrameLayout {
     public final byte a;
 
-    public b6(Context context, int i, String str, CharSequence charSequence, iwb iwbVar) {
+    public b6(Context context, int i, String str, CharSequence charSequence, ewb ewbVar) {
         super(context);
         this.a = (byte) 4;
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = nwb.G6;
-        lxb.s(imageView, i2, iwbVar, PorterDuff.Mode.SRC_IN);
+        int i2 = jwb.G6;
+        hxb.s(imageView, i2, ewbVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        addView(imageView, k1f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        addView(imageView, b1f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, k1f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        ic6 ic6Var = new ic6(context, null);
-        ic6Var.setTypeface(bm.o());
-        ic6Var.setTextSize(1, 14.0f);
-        lxb.X(ic6Var, i2, iwbVar);
-        int i3 = nwb.Xc;
-        lxb.G(ic6Var, i3, iwbVar);
-        ic6Var.setText(str);
-        linearLayout.addView(ic6Var, k1f.t(-1, -2, 55, 0, 0, 0, 2));
-        ic6 ic6Var2 = new ic6(context, null);
-        ic6Var2.setTextSize(1, 14.0f);
-        lxb.X(ic6Var2, nwb.y6, iwbVar);
-        lxb.G(ic6Var2, i3, iwbVar);
-        ic6Var2.setText(charSequence);
-        linearLayout.addView(ic6Var2, k1f.t(-1, -2, 55, 0, 0, 0, 0));
+        addView(linearLayout, b1f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        hc6 hc6Var = new hc6(context, null);
+        hc6Var.setTypeface(am.o());
+        hc6Var.setTextSize(1, 14.0f);
+        hxb.X(hc6Var, i2, ewbVar);
+        int i3 = jwb.Xc;
+        hxb.G(hc6Var, i3, ewbVar);
+        hc6Var.setText(str);
+        linearLayout.addView(hc6Var, b1f.t(-1, -2, 55, 0, 0, 0, 2));
+        hc6 hc6Var2 = new hc6(context, null);
+        hc6Var2.setTextSize(1, 14.0f);
+        hxb.X(hc6Var2, jwb.y6, ewbVar);
+        hxb.G(hc6Var2, i3, ewbVar);
+        hc6Var2.setText(charSequence);
+        linearLayout.addView(hc6Var2, b1f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     @Override
@@ -86,16 +86,16 @@ public final class b6 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                int intrinsicHeight = nwb.i3.getIntrinsicHeight();
-                nwb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                nwb.i3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), nwb.j2);
+                int intrinsicHeight = jwb.i3.getIntrinsicHeight();
+                jwb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                jwb.i3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), jwb.j2);
                 return;
             case 29:
-                int intrinsicHeight2 = nwb.i3.getIntrinsicHeight();
-                nwb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
-                nwb.i3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), nwb.j2);
+                int intrinsicHeight2 = jwb.i3.getIntrinsicHeight();
+                jwb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
+                jwb.i3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), jwb.j2);
                 return;
             default:
                 super.onDraw(canvas);
@@ -153,16 +153,16 @@ public final class b6 extends FrameLayout {
                 super.onMeasure(i, i2);
                 return;
             case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(50.0f), 1073741824));
                 return;
             case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(50.0f), 1073741824));
                 return;
             case 4:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), bm.M(325.0f)), View.MeasureSpec.getMode(i)), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), am.M(325.0f)), View.MeasureSpec.getMode(i)), i2);
                 return;
             case 6:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(58.0f), 1073741824));
                 return;
             case 7:
                 super.onMeasure(i, i2);
@@ -177,16 +177,16 @@ public final class b6 extends FrameLayout {
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
                 return;
             case 11:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(12.0f), 1073741824));
                 return;
             case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(86.0f), 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(86.0f), 1073741824));
                 return;
             case 13:
                 setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
                 return;
             case 16:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(120.0f), 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(120.0f), 1073741824));
                 return;
             case 20:
                 super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
@@ -224,20 +224,20 @@ public final class b6 extends FrameLayout {
     public b6(int i, Context context, String str) {
         super(context);
         this.a = (byte) 21;
-        setPadding(0, bm.M(7.0f), 0, bm.M(7.0f));
-        ImageView k = bh4.k(context, i);
+        setPadding(0, am.M(7.0f), 0, am.M(7.0f));
+        ImageView k = ah4.k(context, i);
         k.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = nwb.j5;
-        lxb.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
-        boolean z = kh6.a0;
-        addView(k, k1f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        int i2 = jwb.j5;
+        hxb.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
+        boolean z = jh6.a0;
+        addView(k, b1f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        lxb.X(textView, i2, null);
+        hxb.X(textView, i2, null);
         textView.setTextSize(1, 14.0f);
-        textView.setGravity(kh6.a0 ? 5 : 3);
+        textView.setGravity(jh6.a0 ? 5 : 3);
         textView.setText(str);
-        boolean z2 = kh6.a0;
-        addView(textView, k1f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+        boolean z2 = jh6.a0;
+        addView(textView, b1f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
     }
 
     public b6(Context context, byte b) {

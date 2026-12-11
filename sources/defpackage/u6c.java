@@ -1,46 +1,33 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class u6c implements Runnable {
-    public final byte a;
-    public final f7c b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u6c implements RequestDelegate {
+    public final long a;
+    public final int b;
+    public final z6c c;
 
-    public u6c(f7c f7cVar, byte b) {
-        this.a = b;
-        this.b = f7cVar;
+    public u6c(z6c z6cVar, long j, int i) {
+        this.c = z6cVar;
+        this.a = j;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        f7c f7cVar = this.b;
-        switch (b) {
-            case 0:
-                dv7 f = dv7.f(f7cVar.currentAccount);
-                int i = xi7.w5;
-                f.k(2, 512);
-                return;
-            default:
-                f7cVar.a.b();
-                f7cVar.b.b();
-                f7cVar.d.clear();
-                SharedPreferences.Editor edit = f7cVar.getUserConfig().j().edit();
-                for (String str : f7cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            z6c z6cVar = this.c;
+            li7 messagesController = z6cVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.W3(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                z6cVar.c(this.b, i3, j);
+            }
         }
     }
 }

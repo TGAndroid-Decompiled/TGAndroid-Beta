@@ -1,169 +1,97 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.net.Uri;
-import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.concurrent.locks.ReentrantLock;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class ndb {
-    public static final ReentrantLock c = new ReentrantLock();
-    public static ndb d;
-    public final ReentrantLock a = new ReentrantLock();
-    public final SharedPreferences b;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ndb extends FrameLayout implements bwb {
+    public avb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public hl4 J;
+    public float K;
+    public boolean L;
+    public pf1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public ly8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
 
-    public ndb(Context context) {
-        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
+    @Override
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = jwb.Kj;
+        if (i != jwb.x0(null, i2, false)) {
+            this.y = jwb.x0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(am.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(am.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), vo2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(am.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), vo2.o(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(am.M(6.0f));
+        }
+        hxb.X(this.E.getTextView(), jwb.G6, null);
+        hxb.h(jwb.d7, null, this.x);
     }
 
-    public static ndb a(Context context) {
-        o5f.h(context);
-        ReentrantLock reentrantLock = c;
-        reentrantLock.lock();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        hl4 hl4Var = this.J;
+        if (hl4Var != null) {
+            hl4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) hl4Var.d;
+            if (!animatorSet.isRunning()) {
+                animatorSet.start();
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        hl4 hl4Var = this.J;
+        if (hl4Var != null) {
+            hl4Var.a = false;
+            ((AnimatorSet) hl4Var.d).cancel();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
         try {
-            ndb ndbVar = d;
-            if (ndbVar == null) {
-                ndbVar = new ndb(context.getApplicationContext());
-                d = ndbVar;
+            if (this.f != null && this.h != null && this.y != jwb.x0(null, jwb.Kj, false)) {
+                invalidate();
             }
-            return ndbVar;
-        } finally {
-            reentrantLock.unlock();
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
     }
 
-    public static final String f(String str, String str2) {
-        return j07.o(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
-    }
-
-    public final GoogleSignInAccount b() {
-        String e;
-        String e2 = e("defaultGoogleSignInAccount");
-        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
-            try {
-                return GoogleSignInAccount.b(e);
-            } catch (JSONException unused) {
-            }
-        }
-        return null;
-    }
-
-    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        o5f.h(googleSignInAccount);
-        o5f.h(googleSignInOptions);
-        String str = googleSignInAccount.n;
-        d("defaultGoogleSignInAccount", str);
-        String f = f("googleSignInAccount", str);
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str2 = googleSignInAccount.a;
-            if (str2 != null) {
-                jSONObject.put("id", str2);
-            }
-            String str3 = googleSignInAccount.b;
-            if (str3 != null) {
-                jSONObject.put("tokenId", str3);
-            }
-            String str4 = googleSignInAccount.c;
-            if (str4 != null) {
-                jSONObject.put("email", str4);
-            }
-            String str5 = googleSignInAccount.d;
-            if (str5 != null) {
-                jSONObject.put("displayName", str5);
-            }
-            String str6 = googleSignInAccount.s;
-            if (str6 != null) {
-                jSONObject.put("givenName", str6);
-            }
-            String str7 = googleSignInAccount.w;
-            if (str7 != null) {
-                jSONObject.put("familyName", str7);
-            }
-            Uri uri = googleSignInAccount.e;
-            if (uri != null) {
-                jSONObject.put("photoUrl", uri.toString());
-            }
-            String str8 = googleSignInAccount.f;
-            if (str8 != null) {
-                jSONObject.put("serverAuthCode", str8);
-            }
-            jSONObject.put("expirationTime", googleSignInAccount.h);
-            jSONObject.put("obfuscatedIdentifier", str);
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = googleSignInAccount.r;
-            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
-            Arrays.sort(scopeArr, g07.f);
-            int i = 0;
-            for (Scope scope : scopeArr) {
-                jSONArray.put(scope.b);
-            }
-            jSONObject.put("grantedScopes", jSONArray);
-            jSONObject.remove("serverAuthCode");
-            d(f, jSONObject.toString());
-            String f2 = f("googleSignInOptions", str);
-            String str9 = googleSignInOptions.n;
-            String str10 = googleSignInOptions.h;
-            JSONObject jSONObject2 = new JSONObject();
-            try {
-                JSONArray jSONArray2 = new JSONArray();
-                ArrayList arrayList2 = googleSignInOptions.b;
-                Collections.sort(arrayList2, GoogleSignInOptions.G);
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray2.put(((Scope) obj).b);
-                }
-                jSONObject2.put("scopes", jSONArray2);
-                Account account = googleSignInOptions.c;
-                if (account != null) {
-                    jSONObject2.put("accountName", account.name);
-                }
-                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
-                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
-                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
-                if (!TextUtils.isEmpty(str10)) {
-                    jSONObject2.put("serverClientId", str10);
-                }
-                if (!TextUtils.isEmpty(str9)) {
-                    jSONObject2.put("hostedDomain", str9);
-                }
-                d(f2, jSONObject2.toString());
-            } catch (JSONException e) {
-                bqb.f(e);
-            }
-        } catch (JSONException e2) {
-            bqb.f(e2);
-        }
-    }
-
-    public final void d(String str, String str2) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            this.b.edit().putString(str, str2).apply();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    public final String e(String str) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            return this.b.getString(str, null);
-        } finally {
-            reentrantLock.unlock();
-        }
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

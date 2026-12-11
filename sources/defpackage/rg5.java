@@ -1,5 +1,5 @@
 package defpackage;
-public final class rg5 implements uqc {
+public final class rg5 implements kqc {
     public final ud5 a;
 
     public rg5(ud5 ud5Var) {

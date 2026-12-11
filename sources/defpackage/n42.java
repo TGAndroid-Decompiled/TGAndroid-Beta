@@ -1,38 +1,245 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.messenger.Utilities;
-public final class n42 implements Runnable {
-    public final byte a;
-    public final o42 b;
-    public final String c;
-    public final int d;
+import org.telegram.tgnet.TLRPC;
+public final class n42 extends FrameLayout {
+    public final lf0 a;
+    public final ng0 b;
+    public final kua c;
+    public final mi2 d;
+    public final zc0 e;
+    public TLRPC.User f;
+    public int h;
+    public CharSequence n;
+    public CharSequence r;
+    public TLRPC.User s;
+    public String w;
+    public boolean x;
 
-    public n42(o42 o42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = o42Var;
-        this.c = str;
-        this.d = i;
+    public n42(Context context, ewb ewbVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        this.e = new zc0(ewbVar);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        lf0Var.setRoundRadius(am.M(23.0f));
+        boolean z = jh6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i6 = i | 48;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 14.0f;
+        }
+        if (z) {
+            f2 = 14.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(lf0Var, b1f.d(46, 46.0f, i6, f, 9.0f, f2, 0.0f));
+        ng0 ng0Var = new ng0(context, (byte) 1);
+        this.b = ng0Var;
+        ru7.i(ng0Var);
+        hxb.W(ng0Var, jwb.j5, ewbVar);
+        ng0Var.setTypeface(am.o());
+        ng0Var.setTextSize(16);
+        if (jh6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        ng0Var.setGravity(i2 | 48);
+        boolean z2 = jh6.a0;
+        if (z2) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i7 = i3 | 48;
+        if (z2) {
+            f3 = 28.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 28.0f;
+        }
+        addView(ng0Var, b1f.d(-1, 20.0f, i7, f3, 12.0f, f4, 0.0f));
+        kua kuaVar = new kua(context);
+        this.c = kuaVar;
+        kuaVar.setTextSize(13);
+        hxb.W(kuaVar, jwb.q5, ewbVar);
+        if (jh6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        kuaVar.setGravity(i4 | 48);
+        boolean z3 = jh6.a0;
+        if (z3) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i8 = i5 | 48;
+        if (z3) {
+            f5 = 28.0f;
+        } else {
+            f5 = 72.0f;
+        }
+        if (z3) {
+            f6 = 72.0f;
+        } else {
+            f6 = 28.0f;
+        }
+        addView(kuaVar, b1f.d(-1, 20.0f, i8, f5, 36.0f, f6, 0.0f));
+        mi2 mi2Var = new mi2(21, ewbVar, context);
+        this.d = mi2Var;
+        mi2Var.b(-1, jwb.d6, jwb.k7);
+        mi2Var.setDrawUnchecked(false);
+        mi2Var.setDrawBackgroundAsArc(3);
+        boolean z4 = jh6.a0;
+        int i9 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            f7 = 0.0f;
+        } else {
+            f7 = 44.0f;
+        }
+        if (z4) {
+            f8 = 44.0f;
+        } else {
+            f8 = 0.0f;
+        }
+        addView(mi2Var, b1f.d(24, 24.0f, i9, f7, 37.0f, f8, 0.0f));
+    }
+
+    public final void a(TLRPC.User user, CharSequence charSequence, m42 m42Var, boolean z) {
+        lf0 lf0Var = this.a;
+        ng0 ng0Var = this.b;
+        String str = "";
+        if (user == null && charSequence == null) {
+            this.r = null;
+            this.n = null;
+            ng0Var.l("", false);
+            this.c.l("", false);
+            lf0Var.setImageDrawable(null);
+        } else {
+            this.r = null;
+            this.n = charSequence;
+            this.f = user;
+            this.x = z;
+            setWillNotDraw(!z);
+            zc0 zc0Var = this.e;
+            TLRPC.User user2 = this.f;
+            if (user2 != null) {
+                zc0Var.q(user2);
+                TLRPC.UserStatus userStatus = this.f.status;
+            } else {
+                CharSequence charSequence2 = this.n;
+                long j = this.h;
+                if (charSequence2 != null) {
+                    zc0Var.j(j, charSequence2.toString(), null, null);
+                } else {
+                    zc0Var.j(j, "#", null, null);
+                }
+            }
+            CharSequence charSequence3 = this.n;
+            if (charSequence3 != null) {
+                ng0Var.l(charSequence3, false);
+            } else {
+                TLRPC.User user3 = this.f;
+                if (user3 != null) {
+                    str = rjc.r(user3);
+                }
+                ng0Var.l(str, false);
+            }
+            setStatus(this.r);
+            TLRPC.User user4 = this.f;
+            if (user4 != null) {
+                lf0Var.g(user4, zc0Var);
+            } else {
+                lf0Var.setImageDrawable(zc0Var);
+            }
+        }
+        Utilities.e.b(new gz1(this, m42Var, (byte) 13));
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                o42 o42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                o42Var.getClass();
-                bm.f3(new n42(o42Var, str, i, (byte) 1));
-                return;
-            default:
-                o42 o42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                o42Var2.getClass();
-                int i3 = njc.t0;
-                Utilities.g.b(new r01(o42Var2, str2, new ArrayList(sx2.r(i3).Z.values()), new ArrayList(sx2.r(i3).f0), i3, i2));
-                return;
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.x) {
+            if (jh6.a0) {
+                M = 0.0f;
+            } else {
+                M = am.M(70.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (jh6.a0) {
+                i = am.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, jwb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(64.0f) + (this.x ? 1 : 0), 1073741824));
+    }
+
+    public void setCurrentId(int i) {
+        this.h = i;
+    }
+
+    public void setStatus(CharSequence charSequence) {
+        String str;
+        this.r = charSequence;
+        if (charSequence != null) {
+            this.c.l(charSequence, false);
+            return;
+        }
+        TLRPC.User user = this.f;
+        if (user != null) {
+            if (TextUtils.isEmpty(user.phone)) {
+                this.c.l(jh6.M0(2131747490, null), false);
+            } else if (this.s != this.f && (str = this.w) != null) {
+                this.c.l(str, false);
+            } else {
+                this.c.l("", false);
+                Utilities.e.b(new l42(this, (byte) 0));
+            }
         }
     }
 }

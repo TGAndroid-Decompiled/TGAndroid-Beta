@@ -1,213 +1,402 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-public final class ggc implements fnb {
-    public final z58 a = new z58();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+public final class ggc extends ma {
+    public static int K = 10000;
+    public static LongSparseArray L;
+    public static HashMap M;
+    public int A;
+    public float B;
+    public long C;
+    public xkc D;
+    public View.OnClickListener E;
+    public View.OnClickListener F;
+    public xkc G;
+    public Object H;
+    public Object I;
+    public boolean J;
+    public View c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public boolean j;
+    public int k;
+    public zo2 l;
+    public CharSequence m;
+    public CharSequence n;
+    public CharSequence o;
+    public CharSequence p;
+    public String[] q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public boolean x;
+    public long y;
+    public int z;
 
-    public ggc(List list) {
-        if (list.size() == 1 && (((byte[]) list.get(0)).length == 48 || ((byte[]) list.get(0)).length == 53)) {
-            byte[] bArr = (byte[]) list.get(0);
-            this.c = bArr[24];
-            this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-            this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-            int i = bArr[25] * 20;
-            this.h = i;
-            boolean z = (bArr[0] & 32) != 0;
-            this.b = z;
-            if (z) {
-                this.f = wkc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-                return;
-            } else {
-                this.f = 0.85f;
-                return;
-            }
-        }
-        this.c = 0;
-        this.d = -1;
-        this.e = "sans-serif";
-        this.b = false;
-        this.f = 0.85f;
-        this.h = -1;
+    public ggc(int i) {
+        super(i, false);
+        this.g = true;
+        this.v = -1;
+        this.J = true;
     }
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & 255) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
+    public static ggc A(int i, CharSequence charSequence) {
+        ggc ggcVar = new ggc(35);
+        ggcVar.d = i;
+        ggcVar.m = charSequence;
+        return ggcVar;
     }
 
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        boolean z;
-        boolean z2;
-        if (i != i2) {
-            int i6 = i5 | 33;
-            if ((i & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((i & 2) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
-                } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
-                }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else if (!z && !z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
+    public static ggc B(String str, CharSequence charSequence, int i) {
+        ggc ggcVar = new ggc(41);
+        ggcVar.d = i;
+        ggcVar.m = charSequence;
+        ggcVar.p = str;
+        return ggcVar;
+    }
+
+    public static ggc C(int i, CharSequence charSequence) {
+        ggc ggcVar = new ggc(7);
+        ggcVar.d = i;
+        ggcVar.m = charSequence;
+        return ggcVar;
+    }
+
+    public static ggc D(CharSequence charSequence) {
+        ggc ggcVar = new ggc(7);
+        ggcVar.m = charSequence;
+        return ggcVar;
+    }
+
+    public static ggc E(int i) {
+        ggc ggcVar = new ggc(28);
+        ggcVar.A = i;
+        return ggcVar;
+    }
+
+    public static ggc F(int i, int i2) {
+        ggc ggcVar = new ggc(28);
+        ggcVar.d = i;
+        ggcVar.A = i2;
+        return ggcVar;
+    }
+
+    public static ggc G(int i, String str) {
+        ggc ggcVar = new ggc(39);
+        ggcVar.d = i;
+        ggcVar.m = str;
+        ggcVar.A = 1;
+        return ggcVar;
+    }
+
+    public static fgc H(int i) {
+        LongSparseArray longSparseArray = L;
+        if (longSparseArray == null) {
+            return null;
+        }
+        return (fgc) longSparseArray.get(i);
+    }
+
+    public static ggc L(Class cls) {
+        if (M == null) {
+            M = new HashMap();
+        }
+        if (L == null) {
+            L = new LongSparseArray();
+        }
+        fgc fgcVar = (fgc) M.get(cls);
+        if (fgcVar != null) {
+            return new ggc(fgcVar.a);
+        }
+        odc.e(cls, "UItemFactory was not setuped: ");
+        return null;
+    }
+
+    public static ggc b(String str) {
+        ggc ggcVar = new ggc(1);
+        ggcVar.m = str;
+        return ggcVar;
+    }
+
+    public static ggc c(int i, int i2, String str) {
+        ggc ggcVar = new ggc(3);
+        ggcVar.d = i;
+        ggcVar.k = i2;
+        ggcVar.m = str;
+        return ggcVar;
+    }
+
+    public static ggc d(int i, int i2, String str, String str2) {
+        ggc ggcVar = new ggc(3);
+        ggcVar.d = i;
+        ggcVar.k = i2;
+        ggcVar.m = str;
+        ggcVar.o = str2;
+        return ggcVar;
+    }
+
+    public static ggc e(int i, String str) {
+        ggc ggcVar = new ggc(3);
+        ggcVar.d = i;
+        ggcVar.m = str;
+        return ggcVar;
+    }
+
+    public static ggc f(String str, CharSequence charSequence, int i) {
+        ggc ggcVar = new ggc(3);
+        ggcVar.d = i;
+        ggcVar.m = str;
+        ggcVar.o = charSequence;
+        return ggcVar;
+    }
+
+    public static ggc g(CharSequence charSequence) {
+        ggc ggcVar = new ggc(7);
+        ggcVar.m = charSequence;
+        ggcVar.r = true;
+        return ggcVar;
+    }
+
+    public static ggc h(int i, int i2, o9b o9bVar) {
+        ggc ggcVar = new ggc(i + 18);
+        ggcVar.A = i2;
+        ggcVar.H = o9bVar;
+        return ggcVar;
+    }
+
+    public static ggc i(int i, CharSequence charSequence) {
+        ggc ggcVar = new ggc(4);
+        ggcVar.d = i;
+        ggcVar.m = charSequence;
+        return ggcVar;
+    }
+
+    public static ggc j(int i, View view) {
+        ggc ggcVar = new ggc(-1);
+        ggcVar.d = i;
+        ggcVar.c = view;
+        ggcVar.A = -1;
+        return ggcVar;
+    }
+
+    public static ggc k(View view) {
+        ggc ggcVar = new ggc(-1);
+        ggcVar.c = view;
+        ggcVar.A = -1;
+        return ggcVar;
+    }
+
+    public static ggc l(int i, View view) {
+        ggc ggcVar = new ggc(-4);
+        ggcVar.d = i;
+        ggcVar.c = view;
+        ggcVar.A = -1;
+        return ggcVar;
+    }
+
+    public static ggc m(View view) {
+        ggc ggcVar = new ggc(-4);
+        ggcVar.c = view;
+        ggcVar.A = -1;
+        return ggcVar;
+    }
+
+    public static ggc n(View view, int i) {
+        ggc ggcVar = new ggc(-4);
+        ggcVar.c = view;
+        ggcVar.A = i;
+        return ggcVar;
+    }
+
+    public static ggc o(int i, String str, String str2) {
+        ggc ggcVar = new ggc(40);
+        ggcVar.d = i;
+        ggcVar.m = str;
+        ggcVar.p = str2;
+        return ggcVar;
+    }
+
+    public static ggc p(int i) {
+        ggc ggcVar = new ggc(34);
+        ggcVar.A = i;
+        return ggcVar;
+    }
+
+    public static ggc q(int i, int i2) {
+        ggc ggcVar = new ggc(34);
+        ggcVar.d = i;
+        ggcVar.A = i2;
+        return ggcVar;
+    }
+
+    public static ggc r(View view, boolean z) {
+        ggc ggcVar = new ggc(-3);
+        ggcVar.c = view;
+        ggcVar.A = 0;
+        ggcVar.z = z ? 1 : 0;
+        return ggcVar;
+    }
+
+    public static ggc s(String str) {
+        ggc ggcVar = new ggc(31);
+        ggcVar.m = str;
+        return ggcVar;
+    }
+
+    public static ggc t(String str, String str2, View.OnClickListener onClickListener) {
+        ggc ggcVar = new ggc(31);
+        ggcVar.m = str;
+        ggcVar.n = str2;
+        ggcVar.E = onClickListener;
+        return ggcVar;
+    }
+
+    public static ggc u(int i, String str) {
+        ggc ggcVar = new ggc(0);
+        ggcVar.d = i;
+        ggcVar.m = str;
+        return ggcVar;
+    }
+
+    public static ggc v(String str) {
+        ggc ggcVar = new ggc(0);
+        ggcVar.m = str;
+        return ggcVar;
+    }
+
+    public static ggc w(pk1 pk1Var) {
+        ggc ggcVar = new ggc(24);
+        ggcVar.H = pk1Var;
+        return ggcVar;
+    }
+
+    public static ggc x(TLObject tLObject) {
+        ggc ggcVar = new ggc(32);
+        ggcVar.H = tLObject;
+        return ggcVar;
+    }
+
+    public static ggc y(int i, CharSequence charSequence) {
+        ggc ggcVar = new ggc(10);
+        ggcVar.d = i;
+        ggcVar.m = charSequence;
+        return ggcVar;
+    }
+
+    public static ggc z(int i, String str, String str2) {
+        ggc ggcVar = new ggc(44);
+        ggcVar.d = i;
+        ggcVar.m = str;
+        ggcVar.o = str2;
+        return ggcVar;
+    }
+
+    public final boolean I(Class cls) {
+        HashMap hashMap;
+        fgc fgcVar;
+        if (this.a >= 10000 && (hashMap = M) != null && (fgcVar = (fgc) hashMap.get(cls)) != null && fgcVar.a == this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean J(defpackage.ggc r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ggc.J(ggc):boolean");
+    }
+
+    public final boolean K(ggc ggcVar) {
+        if (this.d == ggcVar.d && this.i == ggcVar.i && this.y == ggcVar.y && this.k == ggcVar.k && this.j == ggcVar.j && this.t == ggcVar.t && this.s == ggcVar.s && this.u == ggcVar.u && this.r == ggcVar.r && this.c == ggcVar.c && TextUtils.equals(this.m, ggcVar.m) && TextUtils.equals(this.n, ggcVar.n) && TextUtils.equals(this.o, ggcVar.o) && this.c == ggcVar.c && this.A == ggcVar.A && Math.abs(this.B - ggcVar.B) < 0.01f && this.C == ggcVar.C && this.l == ggcVar.l && Objects.equals(this.H, ggcVar.H) && Objects.equals(this.I, ggcVar.I)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void M(boolean z) {
+        this.e = z;
+        if (this.a == 11) {
+            this.a = 12;
         }
     }
 
     @Override
-    public final vmb h(int i, int i2, byte[] bArr) {
-        return op9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void m(byte[] bArr, int i, int i2, enb enbVar, uv2 uv2Var) {
-        boolean z;
-        String y;
-        int i3;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        int i4;
-        z58 z58Var = this.a;
-        z58Var.L(i + i2, bArr);
-        z58Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        if (z58Var.a() >= 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        p5f.f(z);
-        int H = z58Var.H();
-        if (H == 0) {
-            y = "";
-        } else {
-            int i8 = z58Var.b;
-            Charset J = z58Var.J();
-            int i9 = H - (z58Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
-            }
-            y = z58Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            au5 au5Var = cu5.b;
-            uv2Var.accept(new y63(-9223372036854775807L, -9223372036854775807L, mh9.e));
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
-        }
-        float f = this.f;
-        while (z58Var.a() >= 8) {
-            int i10 = z58Var.b;
-            int m = z58Var.m();
-            int m2 = z58Var.m();
-            if (m2 == 1937013100) {
-                if (z58Var.a() >= i7) {
-                    z3 = i5;
-                } else {
-                    z3 = i6;
-                }
-                p5f.f(z3);
-                int H2 = z58Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    if (z58Var.a() >= 12) {
-                        z4 = i5;
+    public final boolean a(ma maVar) {
+        fgc H;
+        if (this != maVar) {
+            if (ggc.class == maVar.getClass()) {
+                ggc ggcVar = (ggc) maVar;
+                int i = this.a;
+                if (i == ggcVar.a) {
+                    if (i == 31) {
+                        if (TextUtils.equals(this.m, ggcVar.m) && TextUtils.equals(this.n, ggcVar.n)) {
+                            return true;
+                        }
+                        return false;
+                    } else if (i == 28) {
+                        if (this.A == ggcVar.A) {
+                            return true;
+                        }
+                        return false;
+                    } else if (i != 35 && i != 37) {
+                        if (i >= 10000 && (H = H(i)) != null) {
+                            return H.c(this, ggcVar);
+                        }
+                        return J(ggcVar);
+                    } else if (this.d == ggcVar.d && TextUtils.equals(this.m, ggcVar.m) && this.e == ggcVar.e) {
+                        return true;
                     } else {
-                        z4 = i6;
+                        return false;
                     }
-                    p5f.f(z4);
-                    int H3 = z58Var.H();
-                    int H4 = z58Var.H();
-                    z58Var.O(i7);
-                    int i12 = i11;
-                    int A = z58Var.A();
-                    z58Var.O(i5);
-                    int m3 = z58Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder m4 = op9.m(H4, "Truncating styl end (", ") to cueText.length() (");
-                        m4.append(spannableStringBuilder.length());
-                        m4.append(").");
-                        ood.f("Tx3gParser", m4.toString());
-                        H4 = spannableStringBuilder.length();
-                    }
-                    if (H3 >= H4) {
-                        ood.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
-                    }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
                 }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                if (z58Var.a() >= 2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                p5f.f(z2);
-                f = wkc.h(z58Var.H() / this.h, 0.0f, 0.95f);
-            } else {
-                i3 = 2;
+                return false;
             }
-            z58Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
+            return false;
         }
-        uv2Var.accept(new y63(-9223372036854775807L, -9223372036854775807L, cu5.u(new v63(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0))));
+        return true;
     }
 
-    @Override
-    public final int r() {
-        return 2;
-    }
-
-    @Override
-    public final void reset() {
+    public final boolean equals(Object obj) {
+        fgc H;
+        if (this != obj) {
+            if (obj != null && ggc.class == obj.getClass()) {
+                ggc ggcVar = (ggc) obj;
+                int i = this.a;
+                if (i == ggcVar.a) {
+                    if (i != 36 && i != 35) {
+                        if (i == 28) {
+                            if (this.d == ggcVar.d) {
+                                return true;
+                            }
+                            return false;
+                        } else if (i == 31) {
+                            return TextUtils.equals(this.m, ggcVar.m);
+                        } else {
+                            if (i >= 10000 && (H = H(i)) != null) {
+                                return H.e(this, ggcVar);
+                            }
+                            return K(ggcVar);
+                        }
+                    } else if (this.d == ggcVar.d) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

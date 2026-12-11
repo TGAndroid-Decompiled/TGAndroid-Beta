@@ -1,39 +1,15 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class e1e implements Parcelable {
-    public static final Parcelable.Creator<e1e> CREATOR = new ind((byte) 17);
-    public final Messenger a;
-
-    public e1e(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
-    }
-
+import dalvik.system.PathClassLoader;
+public final class e1e extends PathClassLoader {
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
             try {
-                return this.a.getBinder().equals(((e1e) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+        return super.loadClass(str, z);
     }
 }

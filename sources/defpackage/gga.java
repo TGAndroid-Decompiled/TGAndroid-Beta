@@ -1,91 +1,24 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class gga implements Iterator, gz2 {
-    public byte a;
-    public Object b;
-    public gz2 c;
+import java.util.List;
+public interface gga {
+    String a();
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b != 4) {
-            if (b != 5) {
-                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
-            }
-            return new IllegalStateException("Iterator has failed.");
-        }
-        return new NoSuchElementException();
-    }
+    boolean c();
 
-    public final void c(Object obj, bm9 bm9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = bm9Var;
-    }
+    int d(String str);
 
-    @Override
-    public final tz2 getContext() {
-        return g54.a;
-    }
+    s7f e();
 
-    @Override
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            gz2 gz2Var = this.c;
-            gz2Var.getClass();
-            this.c = null;
-            gz2Var.resumeWith(whc.a);
-        }
-        if (b != 1) {
-            if (b == 2 || b == 3) {
-                return true;
-            }
-            if (b == 4) {
-                return false;
-            }
-            throw a();
-        }
-        throw null;
-    }
+    int f();
 
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b != 0 && b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    this.a = (byte) 0;
-                    Object obj = this.b;
-                    this.b = null;
-                    return obj;
-                }
-                throw a();
-            }
-            this.a = (byte) 1;
-            throw null;
-        } else if (hasNext()) {
-            return next();
-        } else {
-            pb5.o();
-            return null;
-        }
-    }
+    String g(int i);
 
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
+    List getAnnotations();
 
-    @Override
-    public final void resumeWith(Object obj) {
-        f7f.b(obj);
-        this.a = (byte) 4;
-    }
+    List h(int i);
+
+    gga i(int i);
+
+    boolean isInline();
 }

@@ -1,51 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class dgc extends ViewGroup {
-    public final j68 a;
-    public final fgc b;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class dgc extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    public dgc(fgc fgcVar, Context context, j68 j68Var) {
-        super(context);
-        this.b = fgcVar;
-        this.a = j68Var;
+    public dgc() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        fgc fgcVar = this.b;
-        aVar = ((e) fgcVar).actionBar;
-        aVar2 = ((e) fgcVar).actionBar;
-        int measuredWidth = aVar2.getMeasuredWidth();
-        aVar3 = ((e) fgcVar).actionBar;
-        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
-        k91 k91Var = fgcVar.E;
-        k91Var.layout(0, 0, k91Var.getMeasuredWidth(), fgcVar.E.getMeasuredHeight());
-        j68 j68Var = this.a;
-        j68Var.layout(0, 0, j68Var.getMeasuredWidth(), j68Var.getMeasuredHeight());
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = jwb.x0(null, i, false);
+        }
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        fgc fgcVar = this.b;
-        aVar = ((e) fgcVar).actionBar;
-        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        k91 k91Var = fgcVar.E;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        aVar2 = ((e) fgcVar).actionBar;
-        k91Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(3.0f) + aVar2.getMeasuredHeight(), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        setMeasuredDimension(size, size2);
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    public dgc(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    public dgc(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

@@ -1,13 +1,14 @@
 package defpackage;
 public final class e0d {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public long h;
-    public long i;
-    public long j;
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
+
+    public e0d(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
+    }
 }

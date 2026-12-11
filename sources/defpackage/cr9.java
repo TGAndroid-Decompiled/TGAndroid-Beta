@@ -1,156 +1,192 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class cr9 extends vm9 implements fwb, oub {
-    public pp9 E;
-    public boolean F;
-    public final int[] G;
-    public final iwb n;
-    public final Paint r;
-    public final HorizontalScrollView s;
-    public final ImageView w;
-    public Bitmap x;
-    public int y;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class cr9 {
+    public static ColorMatrixColorFilter f;
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public Bitmap c;
+    public final RadialProgress2 d;
+    public w57 e;
 
-    public cr9(Context context, iwb iwbVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.y = 0;
-        this.G = new int[4];
-        this.n = iwbVar;
-        setWillNotDraw(false);
-        f(bm.M(16.0f), bm.M(6.0f), bm.M(16.0f), bm.M(6.0f));
-        ImageView imageView = new ImageView(context);
-        this.w = imageView;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
-        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
-        this.s = horizontalScrollView;
-        horizontalScrollView.setHorizontalScrollBarEnabled(false);
-        horizontalScrollView.setClipToPadding(false);
-        horizontalScrollView.setPadding(0, 0, 0, 0);
-        horizontalScrollView.setFillViewport(true);
-        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, k1f.e(-1, -2, 16));
-        updateColors();
+    public cr9(zq9 zq9Var, ewb ewbVar) {
+        this.a = new ImageReceiver(zq9Var);
+        this.b = new ImageReceiver(zq9Var);
+        RadialProgress2 radialProgress2 = new RadialProgress2(zq9Var, ewbVar);
+        this.d = radialProgress2;
+        radialProgress2.d = -1;
+        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
+        radialProgress2.setIcon(3, false, false);
     }
 
-    private String getSource() {
-        vl0 vl0Var = this.a;
-        if (vl0Var != null) {
-            TL_iv.PageBlock pageBlock = vl0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockMath) {
-                return ((TL_iv.pageBlockMath) pageBlock).source;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.lg));
-        hashSet.add(Integer.valueOf(nwb.G6));
-    }
-
-    public final void g(vl0 vl0Var, pp9 pp9Var) {
-        i56 a;
-        this.a = vl0Var;
-        this.E = pp9Var;
-        c(vl0Var);
-        this.x = null;
-        this.s.scrollTo(0, 0);
-        String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = i56.a(source, bm.M(bna.R0 + 4), false)) != null) {
-            this.x = a.a;
-        }
-        this.w.setImageBitmap(this.x);
-        invalidate();
-    }
-
-    public vl0 getRow() {
-        return this.a;
-    }
-
-    public final void i(int[] iArr) {
-        int max;
-        int paddingTop = getPaddingTop();
-        int height = getHeight() - getPaddingBottom();
-        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
-            iArr[0] = getPaddingLeft();
-            iArr[1] = paddingTop;
-            iArr[2] = getWidth() - getPaddingRight();
-            iArr[3] = height;
+    public final void a() {
+        String str;
+        String sb;
+        TLRPC.Photo photo;
+        TLRPC.Document document;
+        TLRPC.PhotoSize photoSize;
+        int abs;
+        w57 w57Var = this.e;
+        TLRPC.PhotoSize photoSize2 = null;
+        ImageReceiver imageReceiver = this.a;
+        if (w57Var == null) {
+            imageReceiver.g0(null);
             return;
         }
-        Bitmap bitmap = this.x;
-        if (bitmap != null) {
-            max = bitmap.getWidth();
+        int i = am.q.x;
+        String m = ah4.m(i, i, "_");
+        StringBuilder sb2 = new StringBuilder();
+        w57 w57Var2 = this.e;
+        if (w57Var2 == null) {
+            sb = "null";
         } else {
-            max = Math.max(1, getWidth() / 2);
-        }
-        int width = (getWidth() - max) / 2;
-        iArr[0] = width - bm.M(4.0f);
-        iArr[1] = paddingTop;
-        iArr[2] = bm.M(4.0f) + width + max;
-        iArr[3] = height;
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        int[] iArr = this.G;
-        i(iArr);
-        arrayList.add(i7f.a(iArr[0], iArr[1], iArr[2], iArr[3]));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        pp9 pp9Var;
-        pub textSelectionHelper;
-        if (this.y != nwb.w0(nwb.G6, this.n)) {
-            updateColors();
-        }
-        if (this.x != null && (pp9Var = this.E) != null && (textSelectionHelper = pp9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
-                int[] iArr = this.G;
-                i(iArr);
-                canvas.drawRoundRect(iArr[0], iArr[1], iArr[2], iArr[3], bm.M(4.0f), bm.M(4.0f), this.r);
+            if (w57Var2.b) {
+                str = "v";
+            } else if (w57Var2.c) {
+                str = "a";
+            } else {
+                str = "p";
+            }
+            if (w57Var2.e != null) {
+                StringBuilder l = j10.l(str, ":local:");
+                l.append(this.e.e);
+                sb = l.toString();
+            } else {
+                long j = 0;
+                if (w57Var2.b()) {
+                    w57 w57Var3 = this.e;
+                    TLRPC.Document document2 = w57Var3.h;
+                    if (document2 != null) {
+                        j = document2.id;
+                    } else {
+                        TLRPC.Photo photo2 = w57Var3.g;
+                        if (photo2 != null) {
+                            j = photo2.id;
+                        }
+                    }
+                }
+                StringBuilder l2 = j10.l(str, ":");
+                l2.append((int) this.e.a);
+                l2.append(":");
+                l2.append(j);
+                sb = l2.toString();
             }
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = nwb.lg;
-        iwb iwbVar = this.n;
-        this.r.setColor(nwb.w0(i, iwbVar));
-        int w0 = nwb.w0(nwb.G6, iwbVar);
-        if (!this.F || w0 != this.y) {
-            this.F = true;
-            this.y = w0;
-            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
+        sb2.append(sb);
+        sb2.append("@");
+        sb2.append(m);
+        if (sb2.toString().equals(null)) {
+            return;
         }
-        invalidate();
+        this.e.getClass();
+        w57 w57Var4 = this.e;
+        boolean z = w57Var4.b;
+        String str2 = w57Var4.e;
+        if (z) {
+            if (str2 != null) {
+                imageReceiver.o0(0, 0, false);
+                imageReceiver.Y(vs5.o(this.e.e), "g", null, m, null, m, null, 0L, null, null, 0);
+            } else if (w57Var4.b() && (document = this.e.h) != null) {
+                ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
+                int a1 = am.a1(false);
+                if (arrayList == null) {
+                    photoSize = null;
+                } else {
+                    int i2 = Integer.MAX_VALUE;
+                    photoSize = null;
+                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                        TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
+                        if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - a1)) < i2) {
+                            photoSize = photoSize3;
+                            i2 = abs;
+                        }
+                    }
+                }
+                ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
+                if (arrayList2 != null) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList2.size()) {
+                            break;
+                        } else if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
+                            photoSize2 = arrayList2.get(i4);
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                }
+                imageReceiver.o0(0, 0, false);
+                imageReceiver.Y(vs5.b(this.e.h), "g", vs5.c(photoSize, this.e.h), m, vs5.c(photoSize2, this.e.h), m, null, 0L, null, this.e.h, 0);
+            } else {
+                imageReceiver.g0(null);
+            }
+        } else if (str2 != null) {
+            imageReceiver.o0(w57Var4.l, w57Var4.m, true);
+            imageReceiver.d0(vs5.g(this.e.e), m, null, null, null, 0);
+        } else if (w57Var4.b() && (photo = this.e.g) != null) {
+            TLRPC.PhotoSize x = gf4.x(photo.sizes, am.a1(false), false, null, false);
+            TLRPC.PhotoSize x2 = gf4.x(this.e.g.sizes, 100, false, null, false);
+            imageReceiver.o0(0, 0, false);
+            imageReceiver.Z(vs5.i(x, this.e.g), m, vs5.i(x2, this.e.g), m, null, 0L, null, this.e.g, 0);
+        } else {
+            imageReceiver.g0(null);
+        }
+    }
+
+    public final boolean b() {
+        ImageReceiver imageReceiver;
+        Bitmap n;
+        if (c() && (n = (imageReceiver = this.a).n()) != null && !n.isRecycled()) {
+            ImageReceiver imageReceiver2 = this.b;
+            if ((imageReceiver2.n() == null || imageReceiver.m() == null) && (n != this.c || imageReceiver2.n() == null)) {
+                this.c = n;
+                imageReceiver2.f0(Utilities.D(n, false));
+                ColorMatrixColorFilter colorMatrixColorFilter = f;
+                if (colorMatrixColorFilter == null) {
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    am.o2(colorMatrix, 0.9f);
+                    am.i(colorMatrix, 0.6f);
+                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
+                    f = colorMatrixColorFilter2;
+                    colorMatrixColorFilter = colorMatrixColorFilter2;
+                }
+                imageReceiver2.p1 = colorMatrixColorFilter;
+            }
+            if (imageReceiver2.n() != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        w57 w57Var = this.e;
+        if (w57Var != null) {
+            if (w57Var.e != null || w57Var.b()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        w57 w57Var = this.e;
+        if (w57Var != null && !w57Var.b && !w57Var.b()) {
+            int i = this.e.l;
+            if (i == 90 || i == 270) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class lld extends add {
+public final class lld extends tcd implements wld {
 }

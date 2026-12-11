@@ -1,24 +1,33 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
-public final class j28 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public mr1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+public final class j28 extends View {
+    public final Paint a;
+    public float b;
 
-    public final void a(android.graphics.Canvas r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j28.a(android.graphics.Canvas, int):void");
+    public j28(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(am.M(2.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + am.M(am.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + am.M(am.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + am.M(am.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + am.M(am.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(-5.33f, 0.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

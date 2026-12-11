@@ -1,7 +1,5 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class gk6 implements ValueAnimator.AnimatorUpdateListener {
+public final class gk6 implements ud {
     public final byte a;
     public final nn6 b;
 
@@ -11,26 +9,20 @@ public final class gk6 implements ValueAnimator.AnimatorUpdateListener {
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void p(ce ceVar, int i) {
         byte b = this.a;
         nn6 nn6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nn6Var.c.setAlpha(floatValue);
-                nn6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nn6Var.c.setAlpha(floatValue2);
-                nn6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
+                nn6Var.b[nn6Var.a].d();
+                nn6Var.z1(true, true);
                 return;
             default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                nn6Var.W.setScaleX(f);
-                nn6Var.W.setScaleY(f);
-                nn6Var.W.setAlpha(floatValue3);
+                nn6Var.o0 = true;
+                if (nn6Var.a != 0) {
+                    nn6Var.L1(0, true, null, true);
+                    return;
+                }
                 return;
         }
     }

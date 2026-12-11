@@ -1,23 +1,28 @@
 package defpackage;
 public final class wp1 implements Runnable {
     public final byte a;
-    public final o8 b;
+    public final zz b;
 
-    public wp1(o8 o8Var, byte b) {
+    public wp1(zz zzVar, byte b) {
         this.a = b;
-        this.b = o8Var;
+        this.b = zzVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        o8 o8Var = this.b;
+        zz zzVar = this.b;
         switch (b) {
             case 0:
-                o8Var.d(true);
+                am.H3(zzVar);
                 return;
             default:
-                o8Var.d(true);
+                oo8 oo8Var = (oo8) zzVar.g2;
+                td2 td2Var = oo8Var.n;
+                if (td2Var != null && td2Var.getDelegate() != null) {
+                    oo8Var.n.getDelegate().p1(oo8Var.n, false);
+                    return;
+                }
                 return;
         }
     }

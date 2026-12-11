@@ -2,264 +2,442 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextPaint;
+import android.media.MediaMetadataRetriever;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.os.ParcelFileDescriptor;
 import android.view.View;
-import j$.util.Comparator$CC;
-import java.io.File;
-import java.io.RandomAccessFile;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.AnimatedFileDrawableStream;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public abstract class voc extends View implements zu7 {
-    public String E;
-    public int F;
-    public final TextPaint G;
-    public BitmapShader H;
-    public final RectF I;
-    public final Paint J;
-    public final Paint K;
-    public final RectF L;
-    public final Matrix M;
-    public final ai8 N;
-    public lk8 O;
-    public double P;
-    public boolean Q;
-    public final ImageReceiver R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    private final Path W;
-    public boolean a;
-    public long a0;
-    public fn b;
-    public long b0;
-    public long c;
-    public int c0;
-    public Uri d;
-    public int d0;
-    public Runnable e;
-    public ArrayList e0;
-    public toc f;
-    public TLRPC.Document f0;
-    public String g0;
-    public float h;
-    public int h0;
-    public int n;
-    public int r;
-    public boolean s;
-    public Bitmap w;
-    public Bitmap x;
-    public final Drawable y;
+public abstract class voc extends View {
+    public static final Object g0 = new Object();
+    public MediaMetadataRetriever E;
+    public uoc F;
+    public final ArrayList G;
+    public soc H;
+    public long I;
+    public int J;
+    public int K;
+    public int L;
+    public float M;
+    public float N;
+    public final RectF O;
+    public int P;
+    public int Q;
+    public final Paint R;
+    public final ArrayList S;
+    public final Rect T;
+    public final Paint U;
+    public final Paint V;
+    public final Paint W;
+    public long a;
+    public final Paint a0;
+    public int b;
+    public final Paint b0;
+    public int c;
+    public final Paint c0;
+    public float d;
+    public final fn d0;
+    public float e;
+    private Path e0;
+    public float f;
+    public boolean f0;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public float s;
+    public float w;
+    public boolean x;
+    public ParcelFileDescriptor y;
 
-    public voc(Context context, ai8 ai8Var) {
+    public voc(Context context) {
         super(context);
-        this.n = -1;
-        TextPaint textPaint = new TextPaint(1);
-        this.G = textPaint;
-        this.I = new RectF();
-        this.J = new Paint(2);
-        this.K = new Paint(2);
-        this.L = new RectF();
-        this.M = new Matrix();
-        this.W = new Path();
-        this.h0 = -1;
-        setVisibility(4);
-        this.y = context.getResources().getDrawable(2131232833);
-        textPaint.setTextSize(bm.M(13.0f));
-        textPaint.setColor(-1);
-        this.N = ai8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.R = imageReceiver;
-        imageReceiver.p0(this);
-        imageReceiver.h1 = new j1c(this, (byte) 12);
+        this.e = 1.0f;
+        this.s = 0.5f;
+        this.G = new ArrayList();
+        this.M = 1.0f;
+        this.N = 0.0f;
+        this.O = new RectF();
+        this.Q = 0;
+        this.R = new Paint(3);
+        ArrayList arrayList = new ArrayList();
+        this.S = arrayList;
+        Rect rect = new Rect();
+        this.T = rect;
+        Paint paint = new Paint(1);
+        this.U = paint;
+        Paint paint2 = new Paint(1);
+        this.V = paint2;
+        Paint paint3 = new Paint(1);
+        this.W = paint3;
+        Paint paint4 = new Paint(1);
+        this.a0 = paint4;
+        Paint paint5 = new Paint(1);
+        this.b0 = paint5;
+        Paint paint6 = new Paint(1);
+        this.c0 = paint6;
+        this.d0 = new fn(0.0f, this, 0L, 200L, r63.j);
+        this.e0 = new Path();
+        paint.setColor(-1);
+        paint2.setColor(-256);
+        paint3.setColor(637534208);
+        paint4.setColor(1291845632);
+        paint5.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint6.setColor(-16777216);
+        arrayList.add(rect);
     }
 
     public final void a() {
-        if (this.e != null) {
-            Utilities.e.a(this.e);
-            this.e = null;
-        }
-        if (this.f != null) {
-            Utilities.e.a(this.f);
-            this.f = null;
-        }
-        fn fnVar = this.b;
-        if (fnVar != null) {
-            AnimatedFileDrawableStream animatedFileDrawableStream = fnVar.v0;
-            if (animatedFileDrawableStream != null) {
-                animatedFileDrawableStream.b(true);
+        ArrayList arrayList;
+        Bitmap bitmap;
+        synchronized (g0) {
+            try {
+                ParcelFileDescriptor parcelFileDescriptor = this.y;
+                if (parcelFileDescriptor != null) {
+                    parcelFileDescriptor.close();
+                    this.y = null;
+                }
+            } catch (Exception e) {
+                lf4.g(e, true);
             }
-            if (fnVar.e0 != null) {
-                fnVar.e0.h();
+            try {
+                MediaMetadataRetriever mediaMetadataRetriever = this.E;
+                if (mediaMetadataRetriever != null) {
+                    mediaMetadataRetriever.release();
+                    this.E = null;
+                }
+            } catch (Exception e2) {
+                lf4.g(e2, true);
             }
         }
-        Utilities.e.b(new inc(this, (byte) 7));
-        setVisibility(4);
-        this.x = null;
-        this.H = null;
-        invalidate();
-        this.n = -1;
-        this.d = null;
-        this.s = false;
-        this.a = false;
-        if (this.a0 != 0) {
-            this.a0 = 0L;
-            this.g0 = null;
-            this.f0 = null;
-            this.e0 = null;
-            b(-1);
+        int i = 0;
+        while (true) {
+            int size = this.G.size();
+            arrayList = this.G;
+            if (i >= size) {
+                break;
+            }
+            toc tocVar = (toc) arrayList.get(i);
+            if (tocVar != null && (bitmap = tocVar.a) != null) {
+                bitmap.recycle();
+            }
+            i++;
+        }
+        arrayList.clear();
+        soc socVar = this.H;
+        if (socVar != null) {
+            socVar.cancel(true);
+            this.H = null;
         }
     }
 
-    public final void b(int i) {
-        int i2 = this.h0;
-        if (i2 == i) {
+    public abstract void b(Canvas canvas, RectF rectF);
+
+    public final void c(float f, float f2, Canvas canvas, Paint paint) {
+        float O = am.O(12.0f);
+        float M = am.M(2.0f);
+        float M2 = am.M(46.0f) + M;
+        float f3 = (1.0f - f2) * ((M2 - M) / 2.0f);
+        float f4 = M + f3;
+        float f5 = M2 - f3;
+        Paint paint2 = this.W;
+        paint2.setAlpha((int) (38.0f * f2));
+        paint.setAlpha((int) (f2 * 255.0f));
+        float measuredWidth = (((getMeasuredWidth() - (O * 2.0f)) - am.M(20.0f)) * f) + O + am.M(10.0f);
+        RectF rectF = this.O;
+        rectF.set(measuredWidth - am.O(1.5f), f4, am.O(1.5f) + measuredWidth, f5);
+        rectF.inset(-am.O(0.66f), -am.O(0.66f));
+        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint2);
+        rectF.set(measuredWidth - am.O(1.5f), f4, am.O(1.5f) + measuredWidth, f5);
+        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint);
+    }
+
+    public final void d(int i) {
+        float f;
+        int i2;
+        if (this.E == null) {
             return;
         }
-        int i3 = dv7.b2;
-        int i4 = dv7.a2;
-        if (i == -1) {
-            dv7.f(i2).n(this, i4);
-            dv7.f(this.h0).n(this, i3);
-        } else {
-            dv7.f(i).b(this, i4);
-            dv7.f(i).b(this, i3);
-        }
-        this.h0 = i;
-    }
-
-    public final void c(defpackage.pa7 r12, defpackage.doc r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.voc.c(pa7, doc):void");
-    }
-
-    public final void d(File file) {
-        try {
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-            ArrayList arrayList = new ArrayList();
-            long j = 0;
-            int i = 0;
-            int i2 = 0;
-            while (true) {
-                String readLine = randomAccessFile.readLine();
-                if (readLine != null) {
-                    if (readLine.startsWith("file=mtproto:")) {
-                        j = Long.parseLong(readLine.substring(13));
-                    } else if (readLine.startsWith("frame_width=")) {
-                        i = Integer.parseInt(readLine.substring(12));
-                    } else if (readLine.startsWith("frame_height=")) {
-                        i2 = Integer.parseInt(readLine.substring(13));
-                    } else {
-                        String[] split = readLine.split(",");
-                        if (split.length == 3) {
-                            arrayList.add(new uoc(Integer.parseInt(split[1]), Integer.parseInt(split[2]), Double.parseDouble(split[0])));
-                        }
-                    }
-                } else {
-                    Collections.sort(arrayList, Comparator$CC.comparingDouble(new gx7((byte) 6)));
-                    this.b0 = j;
-                    this.c0 = i;
-                    this.d0 = i2;
-                    this.e0 = arrayList;
-                    return;
-                }
+        if (i == 0) {
+            this.K = am.M(38.0f);
+            int i3 = this.b;
+            if (i3 != 0 && (i2 = this.c) != 0) {
+                f = i3 / i2;
+            } else {
+                f = 1.0f;
             }
-        } catch (Exception e) {
-            mf4.g(e, true);
-            this.e0 = null;
+            this.L = Math.max(1, (int) Math.ceil((getMeasuredWidth() - am.M(32.0f)) / (this.K * Utilities.i(f, 1.3333334f, 0.5625f))));
+            this.J = (int) Math.ceil((getMeasuredWidth() - am.M(32.0f)) / this.L);
+            this.I = this.a / this.L;
         }
+        soc socVar = new soc(this);
+        this.H = socVar;
+        socVar.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, Integer.valueOf(i), null, null);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.a2) {
-            if (((String) objArr[0]).equals(this.g0)) {
-                hf4.H(i2);
-                File K = hf4.K(this.f0);
-                if (K != null && K.exists()) {
-                    d(K);
-                }
-                this.g0 = null;
-                this.f0 = null;
-                b(-1);
-            }
-        } else if (i == dv7.b2 && ((String) objArr[0]).equals(this.g0)) {
-            this.g0 = null;
-            this.f0 = null;
-            b(-1);
-        }
+    public float getLeftProgress() {
+        return this.d;
     }
 
-    public final void e(defpackage.pa7 r18, final float r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.voc.e(pa7, float, int):void");
+    public long getLength() {
+        return Math.max(1L, this.a);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.R.I();
+    public float getProgress() {
+        return this.s;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.R.K();
+    public float getRightProgress() {
+        return this.e;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Bitmap bitmap = this.w;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.w = null;
-        }
-        boolean z = this.Q;
-        TextPaint textPaint = this.G;
-        Drawable drawable = this.y;
-        if (z) {
+        float f;
+        float f2;
+        float f3;
+        boolean z;
+        float f4;
+        float f5;
+        float f6;
+        Canvas canvas2;
+        float O = am.O(12.0f);
+        float measuredWidth = getMeasuredWidth() - (O * 2.0f);
+        float M = am.M(10.0f) + O + ((int) ((measuredWidth - am.M(20.0f)) * this.d));
+        float M2 = am.M(10.0f) + O + ((int) ((measuredWidth - am.M(20.0f)) * this.e));
+        float M3 = am.M(6.0f);
+        float M4 = M3 + am.M(38.0f);
+        ArrayList arrayList = this.G;
+        if (arrayList.isEmpty() && this.H == null) {
+            RectF rectF = am.P;
+            rectF.set(O, M3, measuredWidth + O, M4);
             canvas.save();
-            this.W.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            this.W.addRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), Path.Direction.CW);
-            canvas.clipPath(this.W);
-            canvas.scale(getWidth() / this.U, getHeight() / this.V);
-            canvas.translate(-this.S, -this.T);
-            ImageReceiver imageReceiver = this.R;
-            imageReceiver.i0(0.0f, 0.0f, imageReceiver.q(), imageReceiver.o());
-            imageReceiver.h(canvas, null);
+            this.e0.rewind();
+            this.e0.addRoundRect(rectF, am.M(6.0f), am.M(6.0f), Path.Direction.CW);
+            canvas.clipPath(this.e0);
+            b(canvas, rectF);
             canvas.restore();
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            drawable.draw(canvas);
-            canvas.drawText(this.E, (getMeasuredWidth() - this.F) / 2.0f, getMeasuredHeight() - bm.M(9.0f), textPaint);
-        } else if (this.x != null && this.H != null) {
-            Matrix matrix = this.M;
-            matrix.reset();
-            float measuredWidth = getMeasuredWidth() / this.x.getWidth();
-            matrix.preScale(measuredWidth, measuredWidth);
-            RectF rectF2 = this.L;
-            rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            canvas.drawRoundRect(rectF2, bm.M(6.0f), bm.M(6.0f), this.K);
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            drawable.draw(canvas);
-            canvas.drawText(this.E, (getMeasuredWidth() - this.F) / 2.0f, getMeasuredHeight() - bm.M(9.0f), textPaint);
+            d(0);
+            f = 2.0f;
+            f2 = 10.0f;
+            f3 = 6.0f;
+            f4 = M;
+            f6 = M3;
+            f5 = M2;
+        } else {
+            canvas.save();
+            this.e0.rewind();
+            RectF rectF2 = am.P;
+            float f7 = O + measuredWidth;
+            rectF2.set(O, M3, f7, M4);
+            f = 2.0f;
+            f2 = 10.0f;
+            f3 = 6.0f;
+            this.e0.addRoundRect(rectF2, am.M(6.0f), am.M(6.0f), Path.Direction.CW);
+            canvas.clipPath(this.e0);
+            if (arrayList.size() < this.L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.f0 = z;
+            if (!z) {
+                int i = 0;
+                while (true) {
+                    if (i >= arrayList.size()) {
+                        break;
+                    } else if (((toc) arrayList.get(i)).a == null) {
+                        this.f0 = true;
+                        break;
+                    } else {
+                        i++;
+                    }
+                }
+            }
+            if (this.f0) {
+                RectF rectF3 = am.P;
+                rectF3.set(O, M3, am.M(4.0f) + f7, M4);
+                b(canvas, rectF3);
+            }
+            int i2 = 0;
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                toc tocVar = (toc) arrayList.get(i3);
+                Bitmap bitmap = tocVar.a;
+                if (bitmap != null) {
+                    float f8 = (this.J * i2) + O;
+                    float M5 = am.M(6.0f);
+                    float f9 = tocVar.b;
+                    if (f9 != 1.0f) {
+                        float f10 = f9 + 0.045714285f;
+                        tocVar.b = f10;
+                        if (f10 > 1.0f) {
+                            tocVar.b = 1.0f;
+                        } else {
+                            invalidate();
+                        }
+                        Paint paint = this.R;
+                        paint.setAlpha((int) (r63.h.getInterpolation(tocVar.b) * 255.0f));
+                        canvas.drawBitmap(bitmap, f8, M5, paint);
+                    } else {
+                        canvas.drawBitmap(bitmap, f8, M5, (Paint) null);
+                    }
+                }
+                i2++;
+            }
+            Paint paint2 = this.a0;
+            canvas.drawRect(O, M3, M, am.M(46.0f), paint2);
+            f4 = M;
+            canvas.drawRect(M2, M3, f7, M4, paint2);
+            f5 = M2;
+            f6 = M3;
+            canvas.restore();
+        }
+        boolean z2 = this.x;
+        Paint paint3 = this.U;
+        if (!z2) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            RectF rectF4 = this.O;
+            rectF4.set(f4 - am.O(f2), f6, am.O(f2) + f5, M4);
+            paint3.setAlpha(255);
+            canvas2.drawRoundRect(rectF4, am.O(f3), am.O(f3), paint3);
+            rectF4.set(f4, am.O(f) + f6, f5, M4 - am.O(f));
+            canvas2.drawRect(rectF4, this.b0);
+            canvas2.restore();
+            float M6 = am.M(f);
+            float M7 = am.M(f2);
+            float O2 = f4 - ((am.O(f2) - M6) / f);
+            float f11 = (((M4 - f6) - M7) / f) + f6;
+            float f12 = M7 + f11;
+            rectF4.set(O2, f11, O2 - M6, f12);
+            float O3 = am.O(f3);
+            float O4 = am.O(f3);
+            Paint paint4 = this.c0;
+            canvas2.drawRoundRect(rectF4, O3, O4, paint4);
+            float O5 = ((am.O(f2) - M6) / f) + f5;
+            rectF4.set(O5, f11, M6 + O5, f12);
+            canvas2.drawRoundRect(rectF4, am.O(f3), am.O(f3), paint4);
+        } else {
+            canvas2 = canvas;
+        }
+        float e = this.d0.e(false, 0.0f);
+        if (e > 0.0f) {
+            c(this.e, e, canvas2, paint3);
+        }
+        c(this.s, 1.0f - e, canvas2, paint3);
+        if (this.x) {
+            c(this.f, 1.0f, canvas2, this.V);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.T.set(i, 0, i3, getMeasuredHeight());
+            setSystemGestureExclusionRects(this.S);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        Bitmap bitmap;
         super.onMeasure(i, i2);
-        setPivotY(getMeasuredHeight());
+        int size = View.MeasureSpec.getSize(i);
+        if (this.P != size) {
+            int i3 = 0;
+            while (true) {
+                arrayList = this.G;
+                if (i3 >= arrayList.size()) {
+                    break;
+                }
+                toc tocVar = (toc) arrayList.get(i3);
+                if (tocVar != null && (bitmap = tocVar.a) != null) {
+                    bitmap.recycle();
+                }
+                i3++;
+            }
+            arrayList.clear();
+            soc socVar = this.H;
+            if (socVar != null) {
+                socVar.cancel(true);
+                this.H = null;
+            }
+            invalidate();
+            this.P = size;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.voc.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(uoc uocVar) {
+        this.F = uocVar;
+    }
+
+    public void setMaxProgressDiff(float f) {
+        this.M = f;
+        float f2 = this.e;
+        float f3 = this.d;
+        if (f2 - f3 > f) {
+            this.e = f3 + f;
+            invalidate();
+        }
+    }
+
+    public void setMinProgressDiff(float f) {
+        this.N = f;
+    }
+
+    public void setMode(int i) {
+        if (this.Q == i) {
+            return;
+        }
+        this.Q = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        float f2 = 0.0f;
+        if (this.x && (f <= 0.0f || f >= 1.0f)) {
+            f = this.f;
+        }
+        long j = this.a;
+        if (j != 0) {
+            f2 = 240.0f / ((float) j);
+        }
+        float f3 = this.s;
+        if (f < f3 && f <= this.d + f2 && f3 + f2 >= this.e) {
+            this.d0.e(true, 1.0f);
+        }
+        this.s = f;
+        invalidate();
+    }
+
+    public void setRightProgress(float f) {
+        this.e = f;
+        uoc uocVar = this.F;
+        if (uocVar != null) {
+            ((e01) uocVar).b(1);
+        }
+        uoc uocVar2 = this.F;
+        if (uocVar2 != null) {
+            ((e01) uocVar2).e(this.e);
+        }
+        uoc uocVar3 = this.F;
+        if (uocVar3 != null) {
+            ((e01) uocVar3).c(1);
+        }
+        invalidate();
     }
 }

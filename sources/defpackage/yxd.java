@@ -1,18 +1,17 @@
 package defpackage;
+public final class yxd implements fy7 {
+    public static final yxd a = new Object();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class yxd extends tq5 {
-    public final Boolean b;
-    public final TaskCompletionSource c;
-
-    public yxd(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
     @Override
-    public final void T(Status status) {
-        i9f.a(status, this.b, this.c);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

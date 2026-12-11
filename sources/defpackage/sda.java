@@ -1,113 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class sda implements Runnable {
     public final byte a;
-    public final zg0 b;
-    public final ArrayList c;
+    public final int b;
+    public final int c;
     public final boolean d;
-    public final int e;
-    public final TLObject f;
-    public final boolean h;
-    public final TLObject n;
+    public final boolean e;
+    public final nu7 f;
+    public final Object h;
+    public final Object n;
     public final Object r;
-    public final int s;
 
-    public sda(xi7 xi7Var, TLRPC.User user, int i, boolean z, TLRPC.UserFull userFull, ArrayList arrayList, HashMap hashMap, int i2, boolean z2) {
-        this.a = (byte) 2;
-        this.b = xi7Var;
-        this.f = user;
-        this.e = i;
-        this.d = z;
-        this.n = userFull;
-        this.c = arrayList;
-        this.r = hashMap;
-        this.s = i2;
-        this.h = z2;
+    public sda(ifa ifaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, ca7 ca7Var, int i4) {
+        this.a = (byte) 0;
+        this.f = ifaVar;
+        this.b = i;
+        this.h = message;
+        this.d = i2;
+        this.e = i3;
+        this.n = message2;
+        this.r = ca7Var;
+        this.c = i4;
     }
 
     @Override
     public final void run() {
-        int i;
-        byte b = this.a;
-        Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.f;
-        zg0 zg0Var = this.b;
-        switch (b) {
-            case 0:
-                qfa qfaVar = (qfa) zg0Var;
-                dr3 dr3Var = qfaVar.getMessagesStorage().a;
-                ArrayList arrayList = this.c;
-                boolean z = this.d;
-                int i2 = this.e;
-                boolean z2 = this.h;
-                dr3Var.b(new sda(qfaVar, arrayList, z ? 1 : 0, i2, (TLRPC.Message) tLObject2, z2 ? 1 : 0, (TLRPC.Message) tLObject, (pa7) obj, this.s, (byte) 1));
-                return;
-            case 1:
-                qfa qfaVar2 = (qfa) zg0Var;
-                ml7 messagesStorage = qfaVar2.getMessagesStorage();
-                ArrayList arrayList2 = this.c;
-                boolean z3 = this.d;
-                messagesStorage.l1(arrayList2, true, false, false, 0, false, z3 ? 1 : 0, 0L);
-                int i3 = this.e;
-                boolean z4 = this.h;
-                int i4 = this.s;
-                bm.f3(new zda(qfaVar2, i3, (TLRPC.Message) tLObject2, z4 ? 1 : 0, z3 ? 1 : 0, (TLRPC.Message) tLObject, (pa7) obj, i4));
-                return;
-            default:
-                xi7 xi7Var = (xi7) zg0Var;
-                TLRPC.User user = (TLRPC.User) tLObject2;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) tLObject;
-                HashMap hashMap = (HashMap) obj;
-                wn6 wn6Var = xi7Var.d1;
-                LongSparseIntArray longSparseIntArray = xi7Var.z0;
-                long currentTimeMillis = System.currentTimeMillis() - xi7Var.k1.get(user.id, 0L);
-                if (user.bot) {
-                    i = 5000;
-                } else {
-                    i = 60000;
-                }
-                if (currentTimeMillis > i) {
-                    xi7Var.f3(user, this.e, this.d, null);
-                }
-                if (userFull != null) {
-                    if (wn6Var.f(user.id) == null) {
-                        wn6Var.k(user.id, userFull);
-                        xi7Var.l4.N(user.id);
-                        s5b.v(xi7Var.currentAccount, false).N(userFull);
-                        int indexOfKey = longSparseIntArray.indexOfKey(user.id);
-                        if (userFull.blocked) {
-                            if (indexOfKey < 0) {
-                                longSparseIntArray.put(user.id, 1);
-                                xi7Var.getNotificationCenter().k(46, new Object[0]);
-                            }
-                        } else if (indexOfKey >= 0) {
-                            longSparseIntArray.removeAt(indexOfKey);
-                            xi7Var.getNotificationCenter().k(46, new Object[0]);
-                        }
-                    }
-                    xi7Var.getNotificationCenter().k(70, Long.valueOf(user.id), userFull);
-                }
-                xi7Var.getNotificationCenter().k(71, Long.valueOf(user.id), this.c, hashMap, Integer.valueOf(this.s), Boolean.valueOf(this.h));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sda.run():void");
     }
 
-    public sda(qfa qfaVar, ArrayList arrayList, int i, int i2, TLRPC.Message message, int i3, TLRPC.Message message2, pa7 pa7Var, int i4, byte b) {
+    public sda(bkb bkbVar, fjb fjbVar, int i, int i2, kgb kgbVar, boolean z, boolean z2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = qfaVar;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-        this.f = message;
-        this.h = i3;
-        this.n = message2;
-        this.r = pa7Var;
-        this.s = i4;
+        this.f = bkbVar;
+        this.h = fjbVar;
+        this.b = i;
+        this.c = i2;
+        this.n = kgbVar;
+        this.d = z;
+        this.e = z2;
+        this.r = runnable;
     }
 }

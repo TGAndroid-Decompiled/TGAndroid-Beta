@@ -1,10 +1,17 @@
 package defpackage;
-public final class cvd {
-    public final h7e a;
-    public final z74 b;
+public final class cvd implements fy7 {
+    public static final cvd a = new Object();
 
-    public cvd(h7e h7eVar, z74 z74Var) {
-        this.a = h7eVar;
-        this.b = z74Var;
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

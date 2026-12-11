@@ -1,38 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class xn1 implements View.OnClickListener {
+import android.content.SharedPreferences;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class xn1 implements Runnable {
     public final byte a;
-    public final kw1 b;
-    public final ArrayList c;
+    public final boolean[] b;
 
-    public xn1(kw1 kw1Var, ArrayList arrayList, byte b) {
+    public xn1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = kw1Var;
-        this.c = arrayList;
+        this.b = zArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
-                kw1 kw1Var = this.b;
-                if (kw1Var.getParentActivity() != null && kw1Var.getParentActivity() != null) {
-                    new y04(kw1Var, kw1Var.getParentActivity(), kw1Var.Da, this.c).show();
-                    kw1Var.M5(true);
+                zArr[0] = true;
+                return;
+            case 1:
+                uo3[] uo3VarArr = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 2:
+                uo3[] uo3VarArr2 = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 3:
+                zArr[0] = true;
+                return;
+            case 4:
+                zArr[0] = true;
+                return;
+            case 5:
+                zArr[0] = true;
+                return;
+            case 6:
+                zArr[0] = true;
+                return;
+            case 7:
+                zArr[0] = true;
+                return;
+            case 8:
+                if (!zArr[0]) {
+                    SharedPreferences e1 = li7.e1();
+                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
+                    zArr[0] = true;
                     return;
                 }
                 return;
             default:
-                kw1 kw1Var2 = this.b;
-                er1 er1Var = new er1(kw1Var2, kw1Var2, kw1Var2.getParentActivity(), kw1Var2.Da, this.c);
-                boolean X7 = kw1Var2.X7();
-                er1Var.g0 = X7;
-                er1Var.h = X7;
-                er1Var.n0 = false;
-                kw1Var2.M5(false);
-                kw1Var2.showDialog(er1Var);
+                zArr[0] = true;
                 return;
         }
     }

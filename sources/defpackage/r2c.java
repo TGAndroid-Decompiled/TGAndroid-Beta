@@ -1,11 +1,11 @@
 package defpackage;
-public enum r2c extends g5c {
+public enum r2c extends a5c {
     public r2c() {
-        super("TagName", 9);
+        super("RawtextEndTagName", 15);
     }
 
     @Override
-    public final void c(defpackage.q2c r13, defpackage.ul1 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r2c.c(q2c, ul1):void");
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a5c.b(k2cVar, rl1Var, a5c.e);
     }
 }

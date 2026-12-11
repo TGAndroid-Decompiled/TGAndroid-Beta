@@ -1,61 +1,233 @@
 package defpackage;
-public final class ea9 extends ho6 {
-    public final byte[] c;
-    public final int d;
-    public final int e;
 
-    public ea9(int i, int i2, int[] iArr) {
-        super(i, i2);
-        int i3 = i * i2;
-        if (iArr.length >= i3) {
-            byte[] bArr = new byte[i3];
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr[i4];
-                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+public final class ea9 {
+    public static DecelerateInterpolator y;
+    public final View i;
+    public boolean k;
+    public boolean l;
+    public Drawable m;
+    public Drawable n;
+    public final Paint p;
+    public boolean s;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
+    public float j = 1.0f;
+    public int o = -1;
+    public int q = am.M(4.0f);
+    public Paint r = null;
+    public float t = 3000.0f;
+    private final Path u = new Path();
+    public final Matrix v = new Matrix();
+    public final PathMeasure w = new PathMeasure();
+    private final Path x = new Path();
+
+    public ea9(View view) {
+        if (y == null) {
+            y = new DecelerateInterpolator();
+        }
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeWidth(am.M(3.0f));
+        Paint paint2 = new Paint(1);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(am.M(2.0f));
+        new Paint(1);
+        this.i = view;
+    }
+
+    public final void a(Canvas canvas) {
+        Paint paint;
+        Drawable drawable = this.n;
+        RectF rectF = this.g;
+        if (drawable != null) {
+            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
+            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.n.draw(canvas);
+        }
+        Drawable drawable2 = this.m;
+        if (drawable2 != null) {
+            if (this.n != null) {
+                drawable2.setAlpha((int) ah4.z(1.0f, this.j, 255.0f, 1.0f));
+            } else {
+                drawable2.setAlpha(255);
             }
-            this.c = bArr;
-            this.d = i;
-            this.e = i2;
+            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.m.draw(canvas);
+        }
+        if (!this.k && !this.l) {
+            g(false);
             return;
         }
-        jh6.j("Pixel array length is less than width * height");
-        throw null;
-    }
-
-    @Override
-    public final byte[] a() {
-        byte[] bArr = this.c;
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.d;
-        if (i == i3 && i2 == this.e) {
-            return bArr;
-        }
-        int i4 = i * i2;
-        byte[] bArr2 = new byte[i4];
-        if (i == i3) {
-            System.arraycopy(bArr, 0, bArr2, 0, i4);
-            return bArr2;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
-            i5 += i3;
-        }
-        return bArr2;
-    }
-
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
+        Paint paint2 = this.r;
+        if (paint2 != null) {
+            paint = paint2;
+        } else {
+            int i = this.o;
+            Paint paint3 = this.p;
+            paint3.setColor(i);
+            if (this.l) {
+                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
+            } else {
+                paint3.setAlpha(255);
             }
-            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
-            return bArr;
+            paint = paint3;
         }
-        jh6.j(op9.k(i, "Requested row is outside the image: "));
-        return null;
+        float f = rectF.left;
+        float f2 = this.q;
+        RectF rectF2 = this.h;
+        rectF2.set(f + f2, rectF.top + f2, rectF.right - f2, rectF.bottom - f2);
+        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
+        g(true);
+    }
+
+    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        if (this.s) {
+            float height = rectF.height() * 0.32f;
+            if (Math.abs(f2) == 360.0f) {
+                canvas.drawRoundRect(rectF, height, height, paint);
+                return;
+            }
+            float f3 = ((((int) f) / 90) * 90) + 90;
+            float f4 = (-199.0f) + f3;
+            float f5 = ((f + f2) - f4) / 360.0f;
+            this.u.rewind();
+            this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
+            Matrix matrix = this.v;
+            matrix.reset();
+            matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
+            this.u.transform(matrix);
+            Path path = this.u;
+            PathMeasure pathMeasure = this.w;
+            pathMeasure.setPath(path, false);
+            float length = pathMeasure.getLength();
+            this.x.reset();
+            pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
+            this.x.rLineTo(0.0f, 0.0f);
+            canvas.drawPath(this.x, paint);
+            if (f5 > 1.0f) {
+                b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
+                return;
+            }
+            return;
+        }
+        canvas.drawArc(rectF, f, f2, false, paint);
+    }
+
+    public final void c() {
+        int M = am.M(2.0f);
+        RectF rectF = this.g;
+        int i = ((int) rectF.left) - M;
+        int i2 = ((int) rectF.top) - M;
+        int i3 = M << 1;
+        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
+    }
+
+    public final void d(Drawable drawable, boolean z, boolean z2) {
+        Drawable drawable2;
+        this.a = System.currentTimeMillis();
+        if (z2 && (drawable2 = this.m) != drawable) {
+            this.n = drawable2;
+            this.l = this.k;
+            this.j = 1.0f;
+            e(z2, 1.0f);
+        } else {
+            this.n = null;
+            this.l = false;
+        }
+        this.k = z;
+        this.m = drawable;
+        if (!z2) {
+            this.i.invalidate();
+        } else {
+            c();
+        }
+    }
+
+    public final void e(boolean z, float f) {
+        if (f != 1.0f && this.j != 0.0f && this.n != null) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        if (!z) {
+            this.f = f;
+            this.d = f;
+        } else {
+            float f2 = this.f;
+            if (f2 > f) {
+                this.f = f;
+                f2 = f;
+            }
+            this.d = f2;
+        }
+        this.c = f;
+        this.e = 0L;
+        c();
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.g.set(i, i2, i3, i4);
+    }
+
+    public final void g(boolean z) {
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (z) {
+            if (this.f != 1.0f) {
+                this.b = (((float) (360 * j)) / this.t) + this.b;
+                float f = this.c;
+                float f2 = this.d;
+                float f3 = f - f2;
+                if (f3 > 0.0f) {
+                    long j2 = this.e + j;
+                    this.e = j2;
+                    if (j2 >= 300) {
+                        this.f = f;
+                        this.d = f;
+                        this.e = 0L;
+                    } else {
+                        this.f = (y.getInterpolation(((float) j2) / 300.0f) * f3) + f2;
+                    }
+                }
+                c();
+            }
+            if (this.f >= 1.0f && this.n != null) {
+                float f4 = this.j - (((float) j) / 200.0f);
+                this.j = f4;
+                if (f4 <= 0.0f) {
+                    this.j = 0.0f;
+                    this.n = null;
+                }
+                c();
+            }
+        } else if (this.n != null) {
+            float f5 = this.j - (((float) j) / 200.0f);
+            this.j = f5;
+            if (f5 <= 0.0f) {
+                this.j = 0.0f;
+                this.n = null;
+            }
+            c();
+        }
     }
 }

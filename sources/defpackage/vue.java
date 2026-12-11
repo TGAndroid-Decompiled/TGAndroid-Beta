@@ -1,11 +1,17 @@
 package defpackage;
-public final class vue {
-    public static final bw5 a;
+public final class vue implements fy7 {
+    public static final vue a = new Object();
 
     static {
-        int i = jwd.r;
-        Object[] objArr = rzd.F;
-        new v0e("FIDO");
-        a = new bw5(Boolean.FALSE);
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

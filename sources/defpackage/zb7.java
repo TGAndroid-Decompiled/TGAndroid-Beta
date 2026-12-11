@@ -1,215 +1,130 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zb7 extends FrameLayout implements fwb {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final rd0 d;
-    public final qua e;
-    public final int f;
-    public final boolean h;
-    public final bo4 n;
-    public boolean r;
-    public dxb s;
-    public int w;
+public final class zb7 extends ye9 {
+    public final ArrayList g3;
+    public final fn h3;
+    public final fn i3;
+    public final wo3 j3;
+    public final dc7 k3;
 
-    public zb7(Context context, int i, pa7 pa7Var, TLRPC.Chat chat) {
-        super(context);
-        boolean z;
-        int i2;
-        long j;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.f = i;
-        if (!pa7Var.h4() && !pa7.R4(pa7Var.k)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.h = z;
-        bo4 bo4Var = new bo4(context, null);
-        this.n = bo4Var;
-        bo4Var.e(nwb.G8, nwb.i6, -1);
-        bo4Var.setViewType(13);
-        bo4Var.setIsSingleCell(false);
-        addView(bo4Var, k1f.c(-1.0f, -2));
-        qua quaVar = new qua(context);
-        this.e = quaVar;
-        quaVar.setTextSize(16);
-        quaVar.setEllipsizeByGradient(true);
-        quaVar.setRightPadding(bm.M(62.0f));
-        addView(quaVar, k1f.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
-        rd0 rd0Var = new rd0(context, false);
-        this.d = rd0Var;
-        rd0Var.setStyle(11);
-        rd0Var.setAvatarsTextSize(bm.M(22.0f));
-        addView(rd0Var, k1f.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-        lxb.W(quaVar, nwb.E8, null);
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = pa7Var.f1();
-        tL_messages_getMessageReadParticipants.peer = xi7.s1(i).j1(pa7.B0(pa7Var.k));
-        ImageView imageView = new ImageView(context);
-        addView(imageView, k1f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        if (z) {
-            i2 = 2131232308;
-        } else {
-            i2 = 2131232366;
-        }
-        Drawable mutate = context.getDrawable(i2).mutate();
-        lxb.x(this, mutate, nwb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        rd0Var.setAlpha(0.0f);
-        quaVar.setAlpha(0.0f);
-        TLRPC.Peer peer = pa7Var.k.from_id;
-        if (peer != null) {
-            j = peer.user_id;
-        } else {
-            j = 0;
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new ah(this, j, i, chat));
-        int x0 = nwb.x0(null, nwb.I5, false);
-        this.w = x0;
-        setBackground(nwb.Y(x0, 6, 0));
-        setEnabled(false);
+    public zb7(dc7 dc7Var, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.k3 = dc7Var;
+        this.g3 = new ArrayList(10);
+        r63 r63Var = r63.h;
+        this.h3 = new fn(this, 0L, 360L, r63Var);
+        this.i3 = new fn(this, 0L, 360L, r63Var);
+        this.j3 = new wo3((byte) 8);
     }
 
-    public final hf9 a() {
-        dxb dxbVar = this.s;
-        if (dxbVar != null) {
-            return dxbVar;
-        }
-        dxb dxbVar2 = new dxb(getContext(), null, (byte) 9);
-        this.s = dxbVar2;
-        getContext();
-        dxbVar2.setLayoutManager(new ra6());
-        this.s.i(new js(this, (byte) 6));
-        this.s.setAdapter(new wy0(this, (byte) 5));
-        return this.s;
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zb7.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public final void b() {
-        boolean z;
-        rd0 rd0Var;
-        String str;
-        ArrayList arrayList = this.c;
-        if (arrayList.size() > 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        td2 td2Var;
+        dc7 dc7Var = this.k3;
+        if (dc7Var.w && ((view == (td2Var = dc7Var.Q) && td2Var != null && td2Var.getCurrentPosition() == null) || view == dc7Var.X)) {
+            return false;
         }
-        setEnabled(z);
-        int i = 0;
-        while (true) {
-            rd0Var = this.d;
-            if (i >= 3) {
-                break;
+        if (!(view instanceof td2)) {
+            return true;
+        }
+        td2 td2Var2 = (td2) view;
+        td2Var2.setInvalidatesParent(true);
+        td2Var2.T0(canvas);
+        canvas.save();
+        canvas.translate(td2Var2.getX(), td2Var2.getY());
+        canvas.scale(td2Var2.getScaleX(), td2Var2.getScaleY(), td2Var2.getPivotX(), td2Var2.getPivotY());
+        if (td2Var2.M0() && td2Var2.getCurrentPosition() == null) {
+            canvas.save();
+            canvas.translate(0.0f, td2Var2.getPaddingTop());
+            td2Var2.N0(canvas, true, false);
+            canvas.restore();
+        }
+        canvas.restore();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        canvas.translate(td2Var2.getX(), td2Var2.getY() + td2Var2.getPaddingTop());
+        canvas.scale(td2Var2.getScaleX(), td2Var2.getScaleY(), td2Var2.getPivotX(), td2Var2.getPivotY());
+        if (td2Var2.getCurrentPosition() != null && (((td2Var2.getCurrentPosition().l & td2Var2.B()) != 0 && (td2Var2.getCurrentPosition().l & 1) != 0) || (td2Var2.getCurrentMessagesGroup() != null && td2Var2.getCurrentMessagesGroup().i))) {
+            td2Var2.R0(td2Var2.getAlpha(), canvas, false);
+        }
+        if (td2Var2.getCurrentPosition() != null && (((td2Var2.getCurrentPosition().l & 8) != 0 && (td2Var2.getCurrentPosition().l & 1) != 0) || (td2Var2.getCurrentMessagesGroup() != null && td2Var2.getCurrentMessagesGroup().i))) {
+            td2Var2.r1(canvas, td2Var2.getAlpha(), null);
+            td2Var2.W0(canvas, td2Var2.getAlpha());
+        }
+        if (td2Var2.getCurrentPosition() != null) {
+            td2Var2.i1(canvas, td2Var2.getAlpha());
+        }
+        if (td2Var2.getCurrentPosition() == null || td2Var2.getCurrentPosition().h) {
+            td2Var2.B1(td2Var2.getAlpha(), canvas, true);
+        }
+        td2Var2.j1(canvas);
+        td2Var2.getTransitionParams().d();
+        canvas.restore();
+        td2Var2.setInvalidatesParent(false);
+        return drawChild;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTop() != 0 && (childAt instanceof cc7)) {
+                cc7 cc7Var = (cc7) childAt;
+                cc7Var.Yd = childAt.getTop();
+                cc7Var.Zd = childAt.getBottom();
+                cc7Var.ae = cc7Var.getMessageObject().f1();
             }
-            int size = arrayList.size();
-            int i2 = this.f;
-            if (i < size) {
-                rd0Var.b(i, i2, (TLObject) arrayList.get(i));
-            } else {
-                rd0Var.b(i, i2, null);
-            }
-            i++;
         }
-        if (arrayList.size() == 1) {
-            rd0Var.setTranslationX(bm.M(24.0f));
-        } else if (arrayList.size() == 2) {
-            rd0Var.setTranslationX(bm.M(12.0f));
-        } else {
-            rd0Var.setTranslationX(0.0f);
-        }
-        int M = bm.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
-        qua quaVar = this.e;
-        quaVar.setRightPadding(M);
-        rd0Var.a(false);
-        ArrayList arrayList2 = this.a;
-        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
-            quaVar.l(sx2.o((TLObject) arrayList.get(0)), false);
-        } else if (arrayList2.size() == 0) {
-            quaVar.l(kh6.M0(2131747794, null), false);
-        } else {
-            if (this.h) {
-                str = "MessagePlayed";
-            } else {
-                str = "MessageSeen";
-            }
-            quaVar.l(kh6.G(arrayList2.size(), str, new Object[0]), false);
-        }
-        quaVar.animate().alpha(1.0f).setDuration(220L).start();
-        rd0Var.animate().alpha(1.0f).setDuration(220L).start();
-        bo4 bo4Var = this.n;
-        bo4Var.animate().alpha(0.0f).setDuration(220L).setListener(new si4(bo4Var)).start();
-        dxb dxbVar = this.s;
-        if (dxbVar != null) {
-            dxbVar.getAdapter();
-        }
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
+        float f;
+        int measuredHeight;
+        int l;
+        int i3;
+        dc7 dc7Var = this.k3;
+        if (dc7Var.N.isEmpty()) {
+            f = -6.0f;
+        } else {
+            f = 48.0f;
         }
-        boolean z = true;
-        this.r = true;
-        bo4 bo4Var = this.n;
-        if (bo4Var.getVisibility() != 0) {
-            z = false;
+        int M = am.M(f);
+        ViewGroup viewGroup = dc7Var.Z;
+        if (viewGroup == null) {
+            measuredHeight = 0;
+        } else {
+            measuredHeight = viewGroup.getMeasuredHeight();
         }
-        qua quaVar = this.e;
-        quaVar.setVisibility(8);
-        if (z) {
-            bo4Var.setVisibility(8);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((am.q.y - (M + measuredHeight)) - am.M(8.0f)) - dc7Var.d.b), Integer.MIN_VALUE));
+        if (dc7Var.p0) {
+            l = dc7Var.Y;
+        } else {
+            l = dc7Var.W.l();
         }
-        super.onMeasure(i, i2);
-        if (z) {
-            bo4Var.getLayoutParams().width = getMeasuredWidth();
-            bo4Var.setVisibility(0);
+        int max = Math.max(am.M(12.0f) + l, -((am.M(7.0f) + dc7Var.r0[0]) - getMeasuredWidth()));
+        int i4 = dc7Var.O;
+        int measuredWidth = getMeasuredWidth() - max;
+        if (dc7Var.P.i()) {
+            i3 = 0;
+        } else {
+            i3 = 40;
         }
-        quaVar.setVisibility(0);
-        quaVar.getLayoutParams().width = getMeasuredWidth() - bm.M(40.0f);
-        this.r = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.r) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int x0 = nwb.x0(null, nwb.I5, false);
-            if (getBackground() != null && x0 != this.w) {
-                this.w = x0;
-                nwb.H1(getBackground(), x0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - am.M(8.0f)) + Math.max(0, i4 - (measuredWidth - am.M(i3 + 8))));
+        setPivotX(getMeasuredWidth());
+        setPivotY(getMeasuredHeight());
+        setScaleX(max2);
+        setScaleY(max2);
     }
 }

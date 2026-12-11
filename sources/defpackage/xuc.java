@@ -1,22 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-public final class xuc extends pvb {
-    public final yuc M;
+import org.webrtc.RendererCommon;
+public final class xuc {
+    public float a;
+    public float b;
 
-    public xuc(yuc yucVar, Context context) {
-        super(context);
-        this.M = yucVar;
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = wuc.a[scalingType.ordinal()];
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    return 0.5625f;
+                }
+                dc8.i();
+                return 0.0f;
+            }
+            return 0.0f;
+        }
+        return 1.0f;
     }
 
-    @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.M.b();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xuc.b(boolean, int, int, int, int):android.graphics.Point");
     }
 }

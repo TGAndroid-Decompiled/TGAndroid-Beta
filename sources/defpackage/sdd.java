@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class sdd {
-    public static final zo a = new zo("Fpnv.API", new ex5((byte) 1), new Object());
+public abstract class sdd extends idd implements tdd {
+    public static final int i = 0;
 }

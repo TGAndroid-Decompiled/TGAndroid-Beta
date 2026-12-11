@@ -1,77 +1,31 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-public final class bpc extends View {
-    public final Paint a;
-    public final ho b;
-    public boolean c;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class bpc implements NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final VideoTrack b;
+    public final VideoSink c;
 
-    public bpc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(Integer.MIN_VALUE);
-        ho hoVar = new ho(false, true, true);
-        this.b = hoVar;
-        hoVar.n(0.2f, 200L, t63.h);
-        hoVar.w(bm.M(13.0f));
-        hoVar.u(-1);
-        hoVar.x(bm.o());
-        hoVar.setCallback(this);
-        hoVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (!TextUtils.equals(sb, hoVar.i)) {
-            hoVar.a();
-            hoVar.t(sb, false, true);
-        }
-    }
-
-    public final void a(boolean z) {
-        if (!this.c && z) {
-            return;
-        }
-        this.c = false;
-        animate().cancel();
-        if (z) {
-            js8.t(animate().translationY(bm.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), t63.h, 220L);
-            return;
-        }
-        setTranslationY(bm.M(6.0f));
-        setScaleX(0.8f);
-        setScaleY(0.8f);
-        setAlpha(0.0f);
+    public bpc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        ho hoVar = this.b;
-        float c = hoVar.c();
-        RectF rectF = bm.P;
-        rectF.set(((getWidth() - c) / 2.0f) - bm.M(6.0f), bm.M(2.0f), ((getWidth() + c) / 2.0f) + bm.M(6.0f), bm.M(23.0f));
-        canvas.drawRoundRect(rectF, bm.M(5.0f), bm.M(5.0f), this.a);
-        hoVar.setBounds((int) rectF.left, ((int) rectF.top) - bm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hoVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(25.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                VideoTrack.f(videoTrack, videoSink, j);
+                return;
+            default:
+                VideoTrack.g(videoTrack, videoSink, j);
+                return;
         }
-        return true;
     }
 }

@@ -1,20 +1,27 @@
 package defpackage;
+public final class iv9 implements Runnable {
+    public final byte a;
+    public final lv9 b;
 
-import android.util.Size;
-public final class iv9 {
-    public final yw9 a;
-    public final zw9 b;
-    public final ax9 c;
-    public final Size d;
-    public final float e;
-    public final boolean f;
+    public iv9(lv9 lv9Var, byte b) {
+        this.a = b;
+        this.b = lv9Var;
+    }
 
-    public iv9(yw9 yw9Var, zw9 zw9Var, ax9 ax9Var, Size size, float f, boolean z) {
-        this.a = yw9Var;
-        this.b = zw9Var;
-        this.c = ax9Var;
-        this.d = size;
-        this.e = f;
-        this.f = z;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        lv9 lv9Var = this.b;
+        switch (b) {
+            case 0:
+                if (lv9Var.W != 0) {
+                    lv9Var.V = true;
+                    return;
+                }
+                return;
+            default:
+                lv9Var.c();
+                return;
+        }
     }
 }

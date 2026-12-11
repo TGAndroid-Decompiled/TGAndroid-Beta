@@ -1,55 +1,58 @@
 package defpackage;
-public final class fn8 extends ho6 {
+
+import java.util.Locale;
+public final class fn8 {
+    public static final fn8 d = new fn8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
     public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    public fn8(int i, int i2, int i3, int i4, int i5, int i6) {
-        super(i5, i6);
-        if (i5 + i3 <= i && i6 + i4 <= i2) {
-            this.c = i;
-            this.d = i2;
-            this.e = i3;
-            this.f = i4;
-            return;
-        }
-        jh6.j("Crop rectangle does not fit within image data.");
-        throw null;
+    static {
+        String str = nkc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override
-    public final byte[] a() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i == i3 && i2 == this.d) {
-            return null;
+    public fn8(float f2, float f3) {
+        boolean z;
+        if (f2 > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        int i4 = i * i2;
-        byte[] bArr = new byte[i4];
-        int i5 = (this.f * i3) + this.e;
-        if (i != i3) {
-            if (i2 <= 0) {
-                return bArr;
-            }
-            System.arraycopy(null, i5, bArr, 0, i);
-            throw null;
-        }
-        System.arraycopy(null, i5, bArr, 0, i4);
-        throw null;
+        g5f.f(z);
+        g5f.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
     }
 
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
-            }
-            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
-            throw null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new IllegalArgumentException(op9.k(i, "Requested row is outside the image: "));
+        if (obj != null && fn8.class == obj.getClass()) {
+            fn8 fn8Var = (fn8) obj;
+            if (this.a == fn8Var.a && this.b == fn8Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = nkc.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public fn8(float f2) {
+        this(f2, 1.0f);
     }
 }

@@ -1,15 +1,22 @@
 package defpackage;
-public final class io7 implements glc {
-    public final byte a;
-    public final Object b;
 
-    public io7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import java.io.FileOutputStream;
+public final class io7 extends ez2 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final rje d;
+    public int e;
+
+    public io7(rje rjeVar, dz2 dz2Var) {
+        super(dz2Var);
+        this.d = rjeVar;
     }
 
     @Override
-    public final void a(java.lang.Object r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.io7.a(java.lang.Object):void");
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.h(null, this);
     }
 }

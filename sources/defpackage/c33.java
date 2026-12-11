@@ -1,25 +1,28 @@
 package defpackage;
-public final class c33 extends d33 {
-    public c33(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
+
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class c33 extends c4 {
+    public static final Parcelable.Creator<c33> CREATOR = new p41((byte) 10);
+    public final PendingIntent a;
+    public final i33 b;
+
+    public c33(PendingIntent pendingIntent, i33 i33Var) {
+        this.a = pendingIntent;
+        this.b = i33Var;
+        if (pendingIntent == null && i33Var == null) {
+            ih6.i("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
         }
     }
 
-    public c33(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        jh6.j("type must not be empty");
-        throw null;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.k(parcel, 2, this.b, i);
+        i7f.s(parcel, r);
     }
 }

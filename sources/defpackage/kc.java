@@ -1,28 +1,27 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.Color;
 import android.graphics.Shader;
-public final class kc extends hc {
-    public final qka n;
-    public final qka r;
+public final class kc extends gc {
+    public final kka n;
+    public int r;
 
-    public kc() {
-        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nuniform shader shaderGradientSoftLight;\nhalf4 main(float2 p) {\n    half a = shaderPattern.eval(p).a;\n    half4 gradient = shaderGradient.eval(p);\n    half4 gradientSoftLight = shaderGradientSoftLight.eval(p);\n    return half4(mix(gradient.rgb, gradientSoftLight.rgb, a), 1.0);\n}\n");
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.n = new qka(tileMode);
-        this.r = new qka(tileMode);
+    public kc(String str) {
+        super(str);
+        this.n = new kka(Shader.TileMode.CLAMP);
+        this.r = -1;
     }
 
     @Override
-    public final void G(Canvas canvas, l4d l4dVar) {
-        d(l4dVar);
-        boolean b = b(l4dVar);
-        Bitmap bitmap = l4dVar.h;
-        Matrix matrix = l4dVar.c;
-        c("shaderGradient", this.n, bitmap, matrix, b);
-        c("shaderGradientSoftLight", this.r, l4dVar.d(), matrix, b);
-        a(canvas, l4dVar);
+    public final void E(Canvas canvas, b4d b4dVar) {
+        d(b4dVar);
+        c("shaderGradient", this.n, b4dVar.h, b4dVar.c, b(b4dVar));
+        int alpha = Color.alpha(b4dVar.l);
+        if (alpha != this.r) {
+            this.r = alpha;
+            this.b.setFloatUniform("strength", alpha / 255.0f);
+        }
+        a(canvas, b4dVar);
     }
 }

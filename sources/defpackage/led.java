@@ -1,19 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class led extends pdd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            udd.b(parcel);
-            b((Bundle) udd.a(parcel));
-            return true;
-        }
-        return false;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class led extends hed {
+    public final TaskCompletionSource h;
+    public final hed n;
+    public final wcd r;
+
+    public led(wcd wcdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, hed hedVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = hedVar;
+        this.r = wcdVar;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final void b() {
+        synchronized (this.r.f) {
+            wcd wcdVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            wcdVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new sxa(wcdVar, taskCompletionSource, (byte) 9));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            wcd.b(this.r, this.n);
+        }
+    }
 }

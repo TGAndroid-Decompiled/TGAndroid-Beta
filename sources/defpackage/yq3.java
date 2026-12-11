@@ -1,31 +1,46 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class yq3 implements Executor {
-    public static final yq3 a;
-    public static final yq3[] b;
+import java.io.EOFException;
+public final class yq3 implements dac {
+    public final byte[] a = new byte[4096];
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new yq3[]{r0};
-    }
-
-    public static yq3 valueOf(String str) {
-        return (yq3) Enum.valueOf(yq3.class, str);
-    }
-
-    public static yq3[] values() {
-        return (yq3[]) b.clone();
+    @Override
+    public final void b(o58 o58Var, int i, int i2) {
+        o58Var.O(i);
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    public final int c(g93 g93Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = g93Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
+        }
+        return read;
     }
 
     @Override
-    public final String toString() {
-        return "DirectExecutor";
+    public final void e(int i, o58 o58Var) {
+        gwb.b(this, o58Var, i);
+    }
+
+    @Override
+    public final int f(g93 g93Var, int i, boolean z) {
+        return c(g93Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+    }
+
+    @Override
+    public final void g(sr4 sr4Var) {
+    }
+
+    @Override
+    public final void a(long j, int i, int i2, int i3, cac cacVar) {
     }
 }

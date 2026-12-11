@@ -1,20 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class md9 extends AnimatorListenerAdapter {
-    public final ld9 a;
-    public final nd9 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class md9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final b59 e;
+    public final xkc f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public md9(nd9 nd9Var, ld9 ld9Var) {
-        this.b = nd9Var;
-        this.a = ld9Var;
+    public md9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, b59 b59Var, xkc xkcVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = b59Var;
+        this.f = xkcVar;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        ld9 ld9Var = this.a;
-        ld9Var.setLayerType(0, null);
-        this.b.d.removeView(ld9Var);
+    public final void a() {
+        int i;
+        if (!this.h && !this.i) {
+            this.i = true;
+            TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+            String str = this.g;
+            if (str != null) {
+                i = 10;
+            } else {
+                i = 15;
+            }
+            tL_messages_getPollVotes.limit = i;
+            tL_messages_getPollVotes.peer = this.b;
+            tL_messages_getPollVotes.id = this.c;
+            tL_messages_getPollVotes.option = this.d;
+            tL_messages_getPollVotes.offset = str;
+            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new sc((byte) 0), new hd9(this, (byte) 1));
+        }
     }
 }

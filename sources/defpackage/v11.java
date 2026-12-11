@@ -21,9 +21,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 public abstract class v11 {
-    public static i37 a;
+    public static w27 a;
     public static jj2 b;
-    public static tga c;
+    public static lga c;
     public static String d;
     public static WeakReference e;
     public static Pattern f;
@@ -124,7 +124,7 @@ public abstract class v11 {
             if (str.startsWith("https://t.me/")) {
                 return str.substring(13);
             }
-            Matcher matcher = LaunchActivity.D1.matcher(str);
+            Matcher matcher = LaunchActivity.E1.matcher(str);
             if (matcher.find()) {
                 return matcher.group(1);
             }
@@ -174,28 +174,28 @@ public abstract class v11 {
             }
             return sb.toString();
         } catch (Exception e2) {
-            mf4.g(e2, false);
+            lf4.g(e2, false);
             return str;
         }
     }
 
-    public static i37 e() {
+    public static w27 e() {
         jj2 jj2Var = b;
-        i37 i37Var = null;
+        w27 w27Var = null;
         if (jj2Var == null) {
             a = null;
         } else if (a == null) {
-            edf edfVar = new edf((byte) 14);
-            oo5 oo5Var = (oo5) jj2Var.b;
-            y73 y73Var = new y73(edfVar);
+            wcf wcfVar = new wcf((byte) 14);
+            no5 no5Var = (no5) jj2Var.b;
+            w73 w73Var = new w73(wcfVar);
             try {
-                if (((mo5) oo5Var).a(y73Var)) {
-                    i37Var = new i37(y73Var, (ComponentName) jj2Var.c, false, (byte) 18);
+                if (((lo5) no5Var).a(w73Var)) {
+                    w27Var = new w27(w73Var, (ComponentName) jj2Var.c, false, (byte) 18);
                 }
             } catch (RemoteException unused) {
             }
-            a = i37Var;
-            new WeakReference(i37Var);
+            a = w27Var;
+            new WeakReference(w27Var);
         }
         return a;
     }
@@ -209,11 +209,11 @@ public abstract class v11 {
         String str;
         String str2;
         String str3;
-        Typeface typeface = bm.a;
+        Typeface typeface = am.a;
         if (uri == null) {
             K0 = null;
         } else {
-            K0 = bm.K0(uri.toString(), false);
+            K0 = am.K0(uri.toString(), false);
         }
         String str4 = "";
         if (K0 == null) {
@@ -221,13 +221,13 @@ public abstract class v11 {
         } else {
             str = K0.toLowerCase();
         }
-        if (xi7.s1(njc.t0).n4.M3.f.contains(str)) {
+        if (li7.s1(djc.t0).n4.L3.f.contains(str)) {
             if (zArr != null) {
                 zArr[0] = true;
                 return false;
             }
         } else {
-            Matcher matcher = LaunchActivity.D1.matcher(str);
+            Matcher matcher = LaunchActivity.E1.matcher(str);
             if (matcher.find()) {
                 StringBuilder sb = new StringBuilder("https://t.me/");
                 sb.append(matcher.group(1));
@@ -303,9 +303,9 @@ public abstract class v11 {
 
     public static boolean i(String str) {
         try {
-            return TextUtils.equals(bm.K0(str, false), xi7.s1(njc.t0).P2);
+            return TextUtils.equals(am.K0(str, false), li7.s1(djc.t0).P2);
         } catch (Exception e2) {
-            mf4.g(e2, true);
+            lf4.g(e2, true);
             return false;
         }
     }
@@ -330,7 +330,7 @@ public abstract class v11 {
     }
 
     public static boolean k(String str) {
-        String K0 = bm.K0(str, true);
+        String K0 = am.K0(str, true);
         if (K0 != null && (K0.endsWith(".ton") || K0.endsWith(".adnl"))) {
             return true;
         }
@@ -346,7 +346,7 @@ public abstract class v11 {
         if (f == null) {
             f = Pattern.compile("^[a-zA-Z0-9\\-\\_\\.]+\\.[a-zA-Z0-9\\-\\_]+$");
         }
-        String K0 = bm.K0(str, true);
+        String K0 = am.K0(str, true);
         if (K0 != null && (K0.endsWith(".ton") || K0.endsWith(".adnl"))) {
             matches = f.matcher(K0).matches();
         } else {
@@ -363,10 +363,10 @@ public abstract class v11 {
     public static boolean m(Context context, String str, boolean z, boolean z2, u11 u11Var) {
         LaunchActivity launchActivity;
         if (str != null) {
-            if (bm.X(context) instanceof LaunchActivity) {
-                launchActivity = (LaunchActivity) bm.X(context);
+            if (am.X(context) instanceof LaunchActivity) {
+                launchActivity = (LaunchActivity) am.X(context);
             } else {
-                launchActivity = LaunchActivity.H1;
+                launchActivity = LaunchActivity.I1;
                 if (launchActivity == null) {
                     return false;
                 }
@@ -393,7 +393,7 @@ public abstract class v11 {
     public static boolean o(Context context, String str, boolean z, String str2) {
         Intent intent;
         if (str != null) {
-            od4.g.G(str);
+            nd4.g.L(str);
             try {
                 Uri parse = Uri.parse(str);
                 if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent")) {
@@ -418,7 +418,7 @@ public abstract class v11 {
                 context.startActivity(intent);
                 return true;
             } catch (Exception e2) {
-                mf4.g(e2, true);
+                lf4.g(e2, true);
                 return false;
             }
         }
@@ -431,8 +431,8 @@ public abstract class v11 {
         String openURL;
         m[] mVarArr;
         m mVar;
-        od4.g.G(str);
-        LaunchActivity launchActivity = LaunchActivity.H1;
+        nd4.g.L(str);
+        LaunchActivity launchActivity = LaunchActivity.I1;
         if (launchActivity != null && (O = launchActivity.O()) != null) {
             if (!TextUtils.isEmpty(str)) {
                 ArrayList<gz0> tabs = O.getTabs();
@@ -440,17 +440,17 @@ public abstract class v11 {
                     gz0Var = tabs.get(i);
                     o oVar = gz0Var.J;
                     if (oVar != null && !oVar.e0.isEmpty()) {
-                        Object g = k10.g(1, gz0Var.J.e0);
-                        if (g instanceof ww) {
-                            vw0 vw0Var = ((ww) g).b;
-                            if (vw0Var == null && (mVarArr = gz0Var.J.v0) != null && (mVar = mVarArr[0]) != null) {
-                                vw0Var = mVar.getWebView();
+                        Object g = j10.g(1, gz0Var.J.e0);
+                        if (g instanceof vw) {
+                            uw0 uw0Var = ((vw) g).b;
+                            if (uw0Var == null && (mVarArr = gz0Var.J.v0) != null && (mVar = mVarArr[0]) != null) {
+                                uw0Var = mVar.getWebView();
                             }
-                            if (vw0Var != null) {
-                                if (vw0Var.canGoBack()) {
-                                    openURL = vw0Var.getUrl();
+                            if (uw0Var != null) {
+                                if (uw0Var.canGoBack()) {
+                                    openURL = uw0Var.getUrl();
                                 } else {
-                                    openURL = vw0Var.getOpenURL();
+                                    openURL = uw0Var.getOpenURL();
                                 }
                                 if (TextUtils.equals(hz0.p(openURL), hz0.p(str))) {
                                     O.e(gz0Var);

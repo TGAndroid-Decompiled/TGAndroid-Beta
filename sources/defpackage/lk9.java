@@ -1,8 +1,12 @@
 package defpackage;
-public final class lk9 {
-    public final jl9 a;
+public final class lk9 extends pm {
+    @Override
+    public final int getIntrinsicHeight() {
+        return am.M(24.0f);
+    }
 
-    public lk9(jl9 jl9Var) {
-        this.a = jl9Var;
+    @Override
+    public final int getIntrinsicWidth() {
+        return am.M(24.0f);
     }
 }

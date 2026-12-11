@@ -1,30 +1,33 @@
 package defpackage;
+public abstract class tl9 extends yg0 implements bw4 {
+    public final byte a;
 
-import android.content.res.Resources;
-import j$.util.Objects;
-public final class tl9 {
-    public final Resources a;
-    public final Resources.Theme b;
-
-    public tl9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    public tl9(int i, dz2 dz2Var) {
+        super(dz2Var);
+        if (dz2Var != null && dz2Var.getContext() != e54.a) {
+            ih6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && tl9.class == obj.getClass()) {
-            tl9 tl9Var = (tl9) obj;
-            if (this.a.equals(tl9Var.a) && Objects.equals(this.b, tl9Var.b)) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final int getArity() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+    @Override
+    public final qz2 getContext() {
+        return e54.a;
+    }
+
+    @Override
+    public final String toString() {
+        if (getCompletion() == null) {
+            mg9.a.getClass();
+            return ng9.a(this);
+        }
+        return super.toString();
     }
 }

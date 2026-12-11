@@ -19,14 +19,14 @@ public final class om2 {
     public final void a(Runnable runnable) {
         Runnable runnable2 = (Runnable) this.a.remove(runnable);
         if (runnable2 != null) {
-            bm.r(runnable2);
+            am.r(runnable2);
         }
     }
 
     public final void b() {
         HashMap hashMap = this.a;
         for (Map.Entry entry : hashMap.entrySet()) {
-            bm.r((Runnable) entry.getValue());
+            am.r((Runnable) entry.getValue());
         }
         hashMap.clear();
     }

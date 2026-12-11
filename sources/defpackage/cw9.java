@@ -1,18 +1,153 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public final class cw9 extends aw9 {
-    public final int e;
-    public final int f;
-    public final int g;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+public abstract class cw9 extends FrameLayout {
+    public ValueAnimator E;
+    public float F;
+    public final bw9 a;
+    public final File b;
+    public long c;
+    public long d;
+    public final Paint e;
+    public final Paint f;
+    public final zv9 h;
+    public zp0 n;
+    public fd1 r;
+    public float s;
+    public ex9 w;
+    public ValueAnimator x;
+    public boolean y;
 
-    public cw9() {
-        super("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nuniform samplerExternalOES sTexture;\nuniform sampler2D hTexture;\nuniform vec2 sampleStepX;\nuniform vec2 sampleStepY;\nuniform float historyWeight;\nvoid main() {\n    vec3 current = texture2D(sTexture, vTextureCoord).rgb * 0.25;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepY).rgb) * 0.125;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepX - sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX - sampleStepY).rgb) * 0.0625;\n    vec3 history = texture2D(hTexture, vScreenTextureCoord).rgb;\n    float difference = dot(abs(current - history), vec3(0.333333));\n    float motion = smoothstep(0.035, 0.18, difference);\n    float weight = mix(historyWeight, historyWeight * 0.65, motion);\n    gl_FragColor = vec4(mix(current, history, weight), 1.0);\n}\n", (byte) 0);
-        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "hTexture");
-        this.e = GLES20.glGetUniformLocation(this.a, "sampleStepX");
-        this.f = GLES20.glGetUniformLocation(this.a, "sampleStepY");
-        this.g = GLES20.glGetUniformLocation(this.a, "historyWeight");
-        GLES20.glUseProgram(this.a);
-        GLES20.glUniform1i(glGetUniformLocation, 1);
+    public cw9(Context context) {
+        super(context);
+        this.c = -1L;
+        this.d = -1L;
+        this.e = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new zv9(this, (byte) 0);
+        this.s = 1.0f;
+        this.y = false;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.b = kgb.w(djc.t0, "mp4");
+        bw9 bw9Var = new bw9(this, context);
+        this.a = bw9Var;
+        bw9Var.setScaleX(0.0f);
+        bw9Var.setScaleY(0.0f);
+        addView(bw9Var);
+        bw9Var.setDelegate(new aw9(this));
+        bw9Var.initTexture();
+        setWillNotDraw(false);
+    }
+
+    public final void a(boolean z) {
+        fd1 fd1Var = this.r;
+        if (fd1Var != null) {
+            fd1Var.run();
+            this.r = null;
+        }
+        am.r(this.h);
+        this.a.destroy(true, null);
+        try {
+            this.b.delete();
+        } catch (Exception unused) {
+        }
+        if (z) {
+            if (getParent() instanceof ViewGroup) {
+                ((ViewGroup) getParent()).removeView(this);
+                return;
+            }
+            return;
+        }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
+        this.E = ofFloat;
+        ofFloat.addUpdateListener(new e39(this, (byte) 16));
+        this.E.addListener(new w29(this, (byte) 8));
+        this.E.setInterpolator(r63.h);
+        this.E.setDuration(280L);
+        this.E.start();
+    }
+
+    public final long b() {
+        if (this.c < 0) {
+            return 0L;
+        }
+        long j = this.d;
+        if (j < 0) {
+            j = System.currentTimeMillis();
+        }
+        return Math.min(59500L, j - this.c);
+    }
+
+    public abstract void c();
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = am.P;
+        bw9 bw9Var = this.a;
+        rectF.set(((1.0f - bw9Var.getScaleX()) * (bw9Var.getWidth() / 2.0f)) + bw9Var.getX(), ((1.0f - bw9Var.getScaleY()) * (bw9Var.getHeight() / 2.0f)) + bw9Var.getY(), (bw9Var.getX() + bw9Var.getWidth()) - ((1.0f - bw9Var.getScaleX()) * (bw9Var.getWidth() / 2.0f)), (bw9Var.getY() + bw9Var.getHeight()) - ((1.0f - bw9Var.getScaleY()) * (bw9Var.getHeight() / 2.0f)));
+        int r1 = jwb.r1(this.s, 536870912);
+        Paint paint = this.e;
+        paint.setShadowLayer(am.M(2.0f), 0.0f, am.M(0.66f), r1);
+        paint.setAlpha((int) (this.s * 255.0f));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        super.dispatchDraw(canvas);
+        ex9 ex9Var = this.w;
+        if (ex9Var != null && ex9Var.getWidth() > 0 && this.w.getHeight() > 0) {
+            canvas.save();
+            canvas.translate(rectF.left, rectF.top);
+            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
+            float alpha = this.w.getAlpha();
+            this.w.setDraw(true);
+            this.w.setAlpha(1.0f - this.s);
+            this.w.draw(canvas);
+            this.w.setAlpha(alpha);
+            this.w.setDraw(false);
+            canvas.restore();
+        }
+        if (this.c > 0) {
+            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
+            Paint paint2 = this.f;
+            paint2.setStrokeWidth(am.M(3.33f));
+            paint2.setColor(jwb.r1(this.s, -1090519041));
+            paint2.setShadowLayer(am.M(1.0f), 0.0f, am.M(0.33f), jwb.r1(this.s, 536870912));
+            rectF.inset(-am.M(7.665f), -am.M(7.665f));
+            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
+            if (this.d <= 0) {
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        bw9 bw9Var = this.a;
+        int measuredWidth = ((i3 - i) - bw9Var.getMeasuredWidth()) - am.M(16.0f);
+        int M = am.M(72.0f);
+        bw9Var.layout(measuredWidth, M, bw9Var.getMeasuredWidth() + measuredWidth, bw9Var.getMeasuredHeight() + M);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.43f);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
+        setMeasuredDimension(size, size2);
     }
 }

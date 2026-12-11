@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class dwe {
-    public static final java.io.Serializable a(defpackage.wp4 r4, defpackage.xp4 r5, defpackage.gz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dwe.a(wp4, xp4, gz2):java.io.Serializable");
+public final class dwe implements fy7 {
+    public static final dwe a = new Object();
+
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

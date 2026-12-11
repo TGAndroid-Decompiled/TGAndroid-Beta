@@ -1,38 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class w0d implements Runnable {
     public final byte a;
-    public final WalletEngine2 b;
-    public final zkc c;
-    public final TL_wallet.sendTransfer d;
-    public final String e;
+    public final AtomicBoolean b;
+    public final FutureTask c;
 
-    public w0d(WalletEngine2 walletEngine2, zkc zkcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
+    public w0d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
         this.a = b;
-        this.b = walletEngine2;
-        this.c = zkcVar;
-        this.d = sendtransfer;
-        this.e = str;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        zkc zkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(zkcVar, sendtransfer, str);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(zkcVar, sendtransfer, str);
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
                 return;
             default:
-                walletEngine2.lambda$prepareSendNFT$28(zkcVar, sendtransfer, str);
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
                 return;
         }
     }

@@ -1,58 +1,31 @@
 package defpackage;
-public enum r3c extends g5c {
+public enum r3c extends a5c {
     public r3c() {
-        super("BeforeAttributeName", 33);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        s3c s3cVar = g5c.Y;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        b3c b3cVar = g5c.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        q2cVar.k();
-                                        q2cVar.c = b3cVar;
-                                        return;
-                                    default:
-                                        q2cVar.i.A();
-                                        ul1Var.q();
-                                        q2cVar.c = s3cVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            q2cVar.l(this);
-                            q2cVar.c = b3cVar;
-                            return;
-                        }
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char i = rl1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        k2cVar.h(rl1Var.g('&', '<', 0));
+                        return;
                     } else {
-                        q2cVar.c = g5c.f0;
+                        k2cVar.g(new c2c());
                         return;
                     }
                 }
-                q2cVar.m(this);
-                q2cVar.i.A();
-                q2cVar.i.u(d);
-                q2cVar.c = s3cVar;
+                k2cVar.a(a5c.s);
                 return;
             }
+            k2cVar.a(a5c.d);
             return;
         }
-        q2cVar.m(this);
-        q2cVar.i.A();
-        ul1Var.q();
-        q2cVar.c = s3cVar;
+        k2cVar.m(this);
+        rl1Var.a();
+        k2cVar.f((char) 65533);
     }
 }

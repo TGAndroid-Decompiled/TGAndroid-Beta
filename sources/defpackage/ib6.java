@@ -1,29 +1,28 @@
 package defpackage;
-public final class ib6 implements Runnable {
-    public final byte a;
-    public final pb6 b;
 
-    public ib6(pb6 pb6Var, byte b) {
-        this.a = b;
-        this.b = pb6Var;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class ib6 extends u1 {
+    public final byte b = 1;
+
+    public ib6(Context context) {
+        super(context, (byte) 9);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pb6 pb6Var = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                v11.u(pb6Var.getParentActivity(), kh6.M0(2131745820, null));
-                return;
-            case 1:
-                pb6Var.r.d.requestFocus();
-                bm.H3(pb6Var.r.d);
+                super.dispatchDraw(canvas);
                 return;
             default:
-                pb6Var.r.d.clearFocus();
-                bm.w1(pb6Var.r.d);
+                super.dispatchDraw(canvas);
+                invalidate();
                 return;
         }
+    }
+
+    public ib6(ob6 ob6Var, Context context) {
+        super(context, (byte) 9);
     }
 }

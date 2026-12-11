@@ -1,47 +1,19 @@
 package defpackage;
 public final class rn7 {
-    public final byte a;
-    public final byte b;
-    public final float c;
-
-    public rn7(float f, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-    }
-
-    public static rn7 a(int i) {
-        int i2;
-        int i3 = (i >> 13) & 7;
-        if (i3 == 0) {
-            return null;
-        }
-        int i4 = (i >> 10) & 7;
-        int i5 = i & 511;
-        if ((i & 512) != 0) {
-            i2 = -1;
-        } else {
-            i2 = 1;
-        }
-        return new rn7((i5 * i2) / 10.0f, i3, i4);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof rn7) {
-            rn7 rn7Var = (rn7) obj;
-            if (this.a == rn7Var.a && this.b == rn7Var.b && Float.compare(this.c, rn7Var.c) == 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
-    }
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

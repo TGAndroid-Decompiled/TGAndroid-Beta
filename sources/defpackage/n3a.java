@@ -1,5 +1,9 @@
 package defpackage;
-public final class n3a {
-    public String a;
-    public int b;
+
+import org.telegram.messenger.MediaController;
+public final class n3a extends rma {
+    @Override
+    public final boolean d(ca7 ca7Var) {
+        return MediaController.y().R(ca7Var);
+    }
 }

@@ -1,8 +1,38 @@
 package defpackage;
-public abstract class t8b {
-    public final int a;
 
-    public t8b(int i) {
-        this.a = i;
+import java.nio.ByteBuffer;
+public final class t8b extends rj2 {
+    public static final fj4 h;
+    public static final fj4 n;
+    public long[] f;
+
+    static {
+        bb4 bb4Var = new bb4(t8b.class, "StaticChunkOffsetBox.java");
+        h = bb4Var.e(bb4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = bb4Var.e(bb4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    }
+
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = l4e.a(cze.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = cze.g(byteBuffer);
+        }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 public class bk2 extends Drawable {
-    public static final fb4 h = new fb4((byte) 1);
+    public static final eb4 h = new eb4((byte) 1);
     public float a;
     public final float b;
     public long c;
@@ -17,8 +17,8 @@ public class bk2 extends Drawable {
     public final RectF g;
 
     public bk2(float f, float f2, int i) {
-        this.a = bm.M(18.0f);
-        this.b = bm.M(2.25f);
+        this.a = am.M(18.0f);
+        this.b = am.M(2.25f);
         this.c = -1L;
         this.d = new float[2];
         Paint paint = new Paint();
@@ -38,9 +38,9 @@ public class bk2 extends Drawable {
         fArr[0] = Math.max(0.0f, f2 - 20.0f);
         fArr[1] = f2;
         for (int i2 = 0; i2 < 4; i2++) {
-            fb4 fb4Var = h;
-            fArr[1] = (fb4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (fb4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+            eb4 eb4Var = h;
+            fArr[1] = (eb4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (eb4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
     }
 
@@ -90,7 +90,7 @@ public class bk2 extends Drawable {
         float f4 = this.a;
         float f5 = i2;
         float f6 = i4 - i2;
-        this.g.set(nq1.y(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        this.g.set(kq1.y(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
         super.setBounds(i, i2, i3, i4);
         this.e.setStrokeWidth(f3);
     }
@@ -100,8 +100,8 @@ public class bk2 extends Drawable {
     }
 
     public bk2(int i) {
-        this.a = bm.M(18.0f);
-        this.b = bm.M(2.25f);
+        this.a = am.M(18.0f);
+        this.b = am.M(2.25f);
         this.c = -1L;
         this.d = new float[2];
         Paint paint = new Paint();

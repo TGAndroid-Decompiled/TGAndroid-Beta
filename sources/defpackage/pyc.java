@@ -1,56 +1,42 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class pyc extends erc {
-    public final ArrayList a;
-    public final Context b;
-    public final iwb c;
-    public final Rect d;
-    public final int e;
-    public final lr7[] f;
+import android.widget.TextView;
+public final class pyc extends TextView {
+    public final jnc a;
+    public final s85 b;
 
-    public pyc(ArrayList arrayList, Context context, iwb iwbVar, Rect rect, int i, lr7[] lr7VarArr) {
-        this.a = arrayList;
-        this.b = context;
-        this.c = iwbVar;
-        this.d = rect;
-        this.e = i;
-        this.f = lr7VarArr;
+    public pyc(Context context, s85 s85Var) {
+        super(context);
+        this.b = s85Var;
+        this.a = new jnc(this, (byte) 22);
+    }
+
+    public final void a() {
+        String M0;
+        jnc jncVar = this.a;
+        removeCallbacks(jncVar);
+        int k = this.b.k();
+        if (k > 0) {
+            M0 = jh6.a0(null, null, 2131742510, s85.a(k));
+        } else {
+            M0 = jh6.M0(2131742509, null);
+        }
+        setText(M0);
+        if (k > 0 && isAttachedToWindow()) {
+            postDelayed(jncVar, 1000L);
+        }
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        FrameLayout frameLayout = (FrameLayout) view;
-        frameLayout.removeAllViews();
-        lr7[] lr7VarArr = this.f;
-        frameLayout.addView(ozc.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, lr7VarArr, true), k1f.c(-2.0f, -1));
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
     }
 
     @Override
-    public final View d(int i) {
-        FrameLayout frameLayout = new FrameLayout(this.b);
-        int M = bm.M(20.0f);
-        int i2 = nwb.d6;
-        iwb iwbVar = this.c;
-        ShapeDrawable c0 = nwb.c0(M, 0, nwb.w0(i2, iwbVar));
-        Rect rect = this.d;
-        InsetDrawable insetDrawable = new InsetDrawable((Drawable) c0, rect.left, 0, rect.right, 0);
-        hxb M2 = lxb.M(i2);
-        frameLayout.setBackground(insetDrawable);
-        lxb.j(frameLayout, insetDrawable, M2, null, iwbVar);
-        return frameLayout;
-    }
-
-    @Override
-    public final int e() {
-        return this.a.size();
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

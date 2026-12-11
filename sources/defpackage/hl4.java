@@ -34,7 +34,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.concurrent.atomic.AtomicReference;
-public final class hl4 implements o93, ch8, oa4 {
+public final class hl4 implements m93, tg8, na4 {
     public static final gl4 e = new Object();
     public static hl4 f;
     public boolean a;
@@ -43,25 +43,25 @@ public final class hl4 implements o93, ch8, oa4 {
     public Object d;
 
     public hl4(View view) {
-        ml[] mlVarArr = {new ml(), new ml(), new ml()};
-        this.b = mlVarArr;
+        ll[] llVarArr = {new ll(), new ll(), new ll()};
+        this.b = llVarArr;
         this.c = new ArrayList();
         AnimatorSet animatorSet = new AnimatorSet();
         this.d = animatorSet;
-        animatorSet.playTogether(m(mlVarArr[0], 0, 255, 0, 300), m(mlVarArr[1], 0, 255, 150, 300), m(mlVarArr[2], 0, 255, 300, 300), m(mlVarArr[0], 255, 0, 1000, 400), m(mlVarArr[1], 255, 0, 1000, 400), m(mlVarArr[2], 255, 0, 1000, 400));
+        animatorSet.playTogether(m(llVarArr[0], 0, 255, 0, 300), m(llVarArr[1], 0, 255, 150, 300), m(llVarArr[2], 0, 255, 300, 300), m(llVarArr[0], 255, 0, 1000, 400), m(llVarArr[1], 255, 0, 1000, 400), m(llVarArr[2], 255, 0, 1000, 400));
         animatorSet.addListener(new k8(this, view));
     }
 
-    public static double K(fl4 fl4Var, fl4 fl4Var2) {
+    public static double J(fl4 fl4Var, fl4 fl4Var2) {
         double d = fl4Var.a - fl4Var2.a;
         double d2 = fl4Var.b - fl4Var2.b;
         return (d2 * d2) + (d * d);
     }
 
-    public static void a(im7[][][] im7VarArr, int i, im7 im7Var) {
-        im7[] im7VarArr2 = im7VarArr[i + im7Var.d][im7Var.c];
-        sm7 sm7Var = im7Var.a;
-        int ordinal = sm7Var.ordinal();
+    public static void a(vl7[][][] vl7VarArr, int i, vl7 vl7Var) {
+        vl7[] vl7VarArr2 = vl7VarArr[i + vl7Var.d][vl7Var.c];
+        fm7 fm7Var = vl7Var.a;
+        int ordinal = fm7Var.ordinal();
         char c = 2;
         if (ordinal != 1) {
             if (ordinal != 2) {
@@ -69,7 +69,7 @@ public final class hl4 implements o93, ch8, oa4 {
                     if (ordinal == 6) {
                         c = 0;
                     } else {
-                        ul4.i(sm7Var, "Illegal mode ");
+                        ul4.h(fm7Var, "Illegal mode ");
                         return;
                     }
                 } else {
@@ -79,26 +79,26 @@ public final class hl4 implements o93, ch8, oa4 {
                 c = 1;
             }
         }
-        im7 im7Var2 = im7VarArr2[c];
-        if (im7Var2 != null && im7Var2.f <= im7Var.f) {
+        vl7 vl7Var2 = vl7VarArr2[c];
+        if (vl7Var2 != null && vl7Var2.f <= vl7Var.f) {
             return;
         }
-        im7VarArr2[c] = im7Var;
+        vl7VarArr2[c] = vl7Var;
     }
 
-    public static boolean h(sm7 sm7Var, char c) {
+    public static boolean h(fm7 fm7Var, char c) {
         int i;
-        int ordinal = sm7Var.ordinal();
+        int ordinal = fm7Var.ordinal();
         if (ordinal != 1) {
             if (ordinal != 2) {
                 if (ordinal != 4) {
                     if (ordinal == 6) {
-                        return w54.c(String.valueOf(c));
+                        return u54.c(String.valueOf(c));
                     }
                     return false;
                 }
             } else {
-                int[] iArr = w54.a;
+                int[] iArr = u54.a;
                 if (c < '`') {
                     i = iArr[c];
                 } else {
@@ -125,7 +125,7 @@ public final class hl4 implements o93, ch8, oa4 {
         return ((i - iArr[4]) - iArr[3]) - (iArr[2] / 2.0f);
     }
 
-    public static boolean q(int[] iArr) {
+    public static boolean s(int[] iArr) {
         int i = 0;
         int i2 = 0;
         while (true) {
@@ -148,7 +148,7 @@ public final class hl4 implements o93, ch8, oa4 {
         return false;
     }
 
-    public static hl4 r() {
+    public static hl4 t() {
         hl4 hl4Var = f;
         if (hl4Var == null) {
             ?? obj = new Object();
@@ -158,29 +158,18 @@ public final class hl4 implements o93, ch8, oa4 {
         return hl4Var;
     }
 
-    public static omc t(int i) {
-        int F = js8.F(i);
+    public static fmc v(int i) {
+        int F = zr8.F(i);
         if (F != 0) {
             if (F != 1) {
-                return omc.c(40);
+                return fmc.c(40);
             }
-            return omc.c(26);
+            return fmc.c(26);
         }
-        return omc.c(9);
+        return fmc.c(9);
     }
 
-    @Override
-    public final void A() {
-        SparseArray sparseArray = (SparseArray) this.d;
-        ((oa4) this.b).A();
-        if (this.a) {
-            for (int i = 0; i < sparseArray.size(); i++) {
-                ((gnb) sparseArray.valueAt(i)).i = true;
-            }
-        }
-    }
-
-    public final Boolean B() {
+    public final Boolean A() {
         ApplicationInfo applicationInfo;
         Bundle bundle;
         sl4 sl4Var = ((FirebaseMessaging) this.d).a;
@@ -201,10 +190,21 @@ public final class hl4 implements o93, ch8, oa4 {
         }
     }
 
-    public final wr4 C() {
-        wr4 wr4Var = (wr4) this.d;
-        if (wr4Var != null) {
-            return wr4Var;
+    @Override
+    public final void B() {
+        SparseArray sparseArray = (SparseArray) this.d;
+        ((na4) this.b).B();
+        if (this.a) {
+            for (int i = 0; i < sparseArray.size(); i++) {
+                ((cnb) sparseArray.valueAt(i)).i = true;
+            }
+        }
+    }
+
+    public final ur4 C() {
+        ur4 ur4Var = (ur4) this.d;
+        if (ur4Var != null) {
+            return ur4Var;
         }
         int i = 0;
         int i2 = 0;
@@ -215,7 +215,7 @@ public final class hl4 implements o93, ch8, oa4 {
         for (int i4 = 5; i4 >= 0; i4--) {
             l = l(8, i4, l);
         }
-        int i5 = ((al0) this.b).b;
+        int i5 = ((bl0) this.b).b;
         int i6 = i5 - 7;
         for (int i7 = i5 - 1; i7 >= i6; i7--) {
             i = l(8, i7, i);
@@ -223,26 +223,26 @@ public final class hl4 implements o93, ch8, oa4 {
         for (int i8 = i5 - 8; i8 < i5; i8++) {
             i = l(i8, 8, i);
         }
-        wr4 a = wr4.a(l, i);
+        ur4 a = ur4.a(l, i);
         if (a == null) {
-            a = wr4.a(l ^ 21522, i ^ 21522);
+            a = ur4.a(l ^ 21522, i ^ 21522);
         }
         this.d = a;
         if (a != null) {
             return a;
         }
-        throw vr4.a();
+        throw tr4.a();
     }
 
-    public final omc D() {
-        omc omcVar = (omc) this.c;
-        if (omcVar != null) {
-            return omcVar;
+    public final fmc D() {
+        fmc fmcVar = (fmc) this.c;
+        if (fmcVar != null) {
+            return fmcVar;
         }
-        int i = ((al0) this.b).b;
+        int i = ((bl0) this.b).b;
         int i2 = (i - 17) / 4;
         if (i2 <= 6) {
-            return omc.c(i2);
+            return fmc.c(i2);
         }
         int i3 = i - 11;
         int i4 = 0;
@@ -252,7 +252,7 @@ public final class hl4 implements o93, ch8, oa4 {
                 i5 = l(i7, i6, i5);
             }
         }
-        omc b = omc.b(i5);
+        fmc b = fmc.b(i5);
         if (b != null && (b.a << 2) + 17 == i) {
             this.c = b;
             return b;
@@ -262,23 +262,23 @@ public final class hl4 implements o93, ch8, oa4 {
                 i4 = l(i8, i9, i4);
             }
         }
-        omc b2 = omc.b(i4);
+        fmc b2 = fmc.b(i4);
         if (b2 != null && (b2.a << 2) + 17 == i) {
             this.c = b2;
             return b2;
         }
-        throw vr4.a();
+        throw tr4.a();
     }
 
     public final void E() {
-        if (((wr4) this.d) != null) {
-            int i = js8.G(8)[((wr4) this.d).b];
-            al0 al0Var = (al0) this.b;
-            int i2 = al0Var.b;
+        if (((ur4) this.d) != null) {
+            int i = zr8.G(8)[((ur4) this.d).b];
+            bl0 bl0Var = (bl0) this.b;
+            int i2 = bl0Var.b;
             for (int i3 = 0; i3 < i2; i3++) {
                 for (int i4 = 0; i4 < i2; i4++) {
-                    if (lu2.a(i, i3, i4)) {
-                        al0Var.a(i4, i3);
+                    if (ku2.a(i, i3, i4)) {
+                        bl0Var.a(i4, i3);
                     }
                 }
             }
@@ -297,38 +297,30 @@ public final class hl4 implements o93, ch8, oa4 {
         if (!this.a) {
             return;
         }
-        ((kpb) this.d).e(new bz(this, (byte) 3));
+        ((gpb) this.d).e(new tz(this, (byte) 2));
         this.a = false;
     }
 
     public final boolean H(String str, String str2) {
         synchronized (this) {
-            if (!((l36) ((AtomicMarkableReference) this.b).getReference()).c(str, str2)) {
+            if (!((j36) ((AtomicMarkableReference) this.b).getReference()).c(str, str2)) {
                 return false;
             }
             AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) this.b;
-            atomicMarkableReference.set((l36) atomicMarkableReference.getReference(), true);
-            psb psbVar = new psb(this, (byte) 28);
+            atomicMarkableReference.set((j36) atomicMarkableReference.getReference(), true);
+            hub hubVar = new hub(this, (byte) 26);
             AtomicReference atomicReference = (AtomicReference) this.c;
-            while (!atomicReference.compareAndSet(null, psbVar)) {
+            while (!atomicReference.compareAndSet(null, hubVar)) {
                 if (atomicReference.get() != null) {
                     return true;
                 }
             }
-            ((o23) ((j37) ((xs2) this.d).b).c).a(psbVar);
+            ((m23) ((x27) ((ws2) this.d).b).c).a(hubVar);
             return true;
         }
     }
 
-    public final void I(boolean z) {
-        if (!((boolean[]) this.c)[0]) {
-            dwc dwcVar = (dwc) ((oy) this.d).d;
-            dwcVar.G3 = z;
-            dwcVar.invalidate();
-        }
-    }
-
-    public final void J(ViewGroup viewGroup, iwb iwbVar, gd0 gd0Var, ed0 ed0Var) {
+    public final void I(ViewGroup viewGroup, ewb ewbVar, gd0 gd0Var, ed0 ed0Var) {
         Objects.requireNonNull(viewGroup);
         Context context = viewGroup.getContext();
         if (((ViewGroup) this.b) != viewGroup) {
@@ -338,11 +330,11 @@ public final class hl4 implements o93, ch8, oa4 {
             }
             this.b = viewGroup;
             this.c = (WindowManager) context.getSystemService(WindowManager.class);
-            bd0 bd0Var = new bd0(this, context, iwbVar, ed0Var);
+            bd0 bd0Var = new bd0(this, context, ewbVar, ed0Var);
             this.d = bd0Var;
             m0 m0Var = new m0(this, (byte) 27);
-            WeakHashMap weakHashMap = aqc.a;
-            spc.i(bd0Var, m0Var);
+            WeakHashMap weakHashMap = qpc.a;
+            ipc.i(bd0Var, m0Var);
         }
         ((bd0) this.d).a(gd0Var);
         if (!this.a) {
@@ -352,55 +344,60 @@ public final class hl4 implements o93, ch8, oa4 {
             WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-1, -1, 1000, 0, -3);
             layoutParams.softInputMode = 16;
             layoutParams.flags |= -1945959040;
-            bm.m(layoutParams);
-            bm.v3((WindowManager) this.c, (bd0) this.d, layoutParams);
+            am.m(layoutParams);
+            am.v3((WindowManager) this.c, (bd0) this.d, layoutParams);
             ((WindowManager) this.c).addView((bd0) this.d, layoutParams);
             viewGroup.requestDisallowInterceptTouchEvent(true);
             this.a = true;
         }
     }
 
-    public final void L(Runnable runnable, Executor executor) {
+    public final void K(Runnable runnable, Executor executor) {
         synchronized (this.b) {
             if (this.a) {
-                ((ArrayDeque) this.c).add(new buf(runnable, executor));
+                ((ArrayDeque) this.c).add(new ttf(runnable, executor));
                 return;
             }
             this.a = true;
-            O(runnable, executor);
+            N(runnable, executor);
         }
     }
 
-    public final void M(SpannableString spannableString, int i) {
-        ml[] mlVarArr = (ml[]) this.b;
+    public final void L(SpannableString spannableString, int i) {
+        ll[] llVarArr = (ll[]) this.b;
         int i2 = i + 1;
-        spannableString.setSpan(mlVarArr[0], i, i2, 0);
+        spannableString.setSpan(llVarArr[0], i, i2, 0);
         int i3 = i + 2;
-        spannableString.setSpan(mlVarArr[1], i2, i3, 0);
-        spannableString.setSpan(mlVarArr[2], i3, i + 3, 0);
+        spannableString.setSpan(llVarArr[1], i2, i3, 0);
+        spannableString.setSpan(llVarArr[2], i3, i + 3, 0);
     }
 
-    public final void N() {
+    public final void M() {
         synchronized (this.b) {
             if (((ArrayDeque) this.c).isEmpty()) {
                 this.a = false;
                 return;
             }
-            buf bufVar = (buf) ((ArrayDeque) this.c).remove();
-            O(bufVar.b, bufVar.a);
+            ttf ttfVar = (ttf) ((ArrayDeque) this.c).remove();
+            N(ttfVar.b, ttfVar.a);
         }
     }
 
-    public final void O(Runnable runnable, Executor executor) {
+    public final void N(Runnable runnable, Executor executor) {
         try {
-            executor.execute(new iw4(this, runnable, (byte) 24));
+            executor.execute(new gw4(this, runnable, (byte) 24));
         } catch (RejectedExecutionException unused) {
-            N();
+            M();
         }
     }
 
-    public final void b(defpackage.omc r13, defpackage.im7[][][] r14, int r15, defpackage.im7 r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hl4.b(omc, im7[][][], int, im7):void");
+    @Override
+    public final void Q0(q6a q6aVar) {
+        ((na4) this.b).Q0(q6aVar);
+    }
+
+    public final void b(defpackage.fmc r13, defpackage.vl7[][][] r14, int r15, defpackage.vl7 r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hl4.b(fmc, vl7[][][], int, vl7):void");
     }
 
     public final void c(View view) {
@@ -414,28 +411,28 @@ public final class hl4 implements o93, ch8, oa4 {
     }
 
     @Override
-    public final q93 createDataSource() {
-        zd3 zd3Var = new zd3((String) this.d, 8000, 8000, this.a, (kt4) this.b);
-        hbc hbcVar = (hbc) this.c;
-        if (hbcVar != null) {
-            zd3Var.addTransferListener(hbcVar);
+    public final o93 createDataSource() {
+        xd3 xd3Var = new xd3((String) this.d, 8000, 8000, this.a, (it4) this.b);
+        bbc bbcVar = (bbc) this.c;
+        if (bbcVar != null) {
+            xd3Var.addTransferListener(bbcVar);
         }
-        return zd3Var;
+        return xd3Var;
     }
 
-    public final void d(z7d z7dVar) {
-        ArrayList arrayList = (ArrayList) s();
+    public final void d(q7d q7dVar) {
+        ArrayList arrayList = (ArrayList) u();
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            f95 f95Var = (f95) obj;
+            e95 e95Var = (e95) obj;
             try {
                 try {
-                    bm.f3(new av6(f95Var.c, (y7d) this.b, f95Var.a, "websocket error: ".concat(g95.b(z7dVar)), (byte) 25));
+                    am.f3(new ou6(e95Var.c, (p7d) this.b, e95Var.a, "websocket error: ".concat(f95.b(q7dVar)), (byte) 25));
                 } catch (Throwable unused) {
-                    f95Var.getClass();
+                    e95Var.getClass();
                 }
             } catch (Throwable unused2) {
             }
@@ -444,22 +441,22 @@ public final class hl4 implements o93, ch8, oa4 {
 
     @Override
     public final boolean e() {
-        return ((mt5) this.d).b.e();
+        return ((lt5) this.d).b.e();
     }
 
     public final void f() {
-        ArrayList arrayList = (ArrayList) s();
+        ArrayList arrayList = (ArrayList) u();
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            f95 f95Var = (f95) obj;
+            e95 e95Var = (e95) obj;
             try {
                 try {
-                    f95Var.getClass();
+                    e95Var.getClass();
                 } catch (Throwable unused) {
-                    f95Var.getClass();
+                    e95Var.getClass();
                 }
             } catch (Throwable unused2) {
             }
@@ -469,11 +466,11 @@ public final class hl4 implements o93, ch8, oa4 {
     public final int l(int i, int i2, int i3) {
         boolean b;
         boolean z = this.a;
-        al0 al0Var = (al0) this.b;
+        bl0 bl0Var = (bl0) this.b;
         if (z) {
-            b = al0Var.b(i2, i);
+            b = bl0Var.b(i2, i);
         } else {
-            b = al0Var.b(i, i2);
+            b = bl0Var.b(i, i2);
         }
         int i4 = i3 << 1;
         if (b) {
@@ -482,47 +479,28 @@ public final class hl4 implements o93, ch8, oa4 {
         return i4;
     }
 
-    public final ValueAnimator m(ml mlVar, int i, int i2, int i3, int i4) {
+    public final ValueAnimator m(ll llVar, int i, int i2, int i3, int i4) {
         ValueAnimator ofInt = ValueAnimator.ofInt(i, i2);
-        ofInt.addUpdateListener(new fl(this, mlVar, (byte) 15));
+        ofInt.addUpdateListener(new el(this, llVar, (byte) 15));
         ofInt.setDuration(i4);
         ofInt.setStartDelay(i3);
-        ofInt.setInterpolator(t63.f);
+        ofInt.setInterpolator(r63.f);
         return ofInt;
     }
 
-    @Override
-    public final jac m0(int i, int i2) {
-        SparseArray sparseArray = (SparseArray) this.d;
-        oa4 oa4Var = (oa4) this.b;
-        if (i2 != 3 && i2 != 5) {
-            this.a = true;
-        }
-        if (i2 != 3) {
-            return oa4Var.m0(i, i2);
-        }
-        gnb gnbVar = (gnb) sparseArray.get(i);
-        if (gnbVar != null) {
-            return gnbVar;
-        }
-        gnb gnbVar2 = new gnb(oa4Var.m0(i, i2), (dnb) this.c);
-        sparseArray.put(i, gnbVar2);
-        return gnbVar2;
-    }
-
-    public final xo3 n(omc omcVar) {
+    public final wo3 n(fmc fmcVar) {
         int i;
         String str = (String) this.b;
         int length = str.length();
-        CharsetEncoder[] charsetEncoderArr = ((jv3) this.c).a;
-        im7[][][] im7VarArr = (im7[][][]) Array.newInstance(im7.class, length + 1, charsetEncoderArr.length, 4);
-        b(omcVar, im7VarArr, 0, null);
+        CharsetEncoder[] charsetEncoderArr = ((hv3) this.c).a;
+        vl7[][][] vl7VarArr = (vl7[][][]) Array.newInstance(vl7.class, length + 1, charsetEncoderArr.length, 4);
+        b(fmcVar, vl7VarArr, 0, null);
         for (int i2 = 1; i2 <= length; i2++) {
             for (int i3 = 0; i3 < charsetEncoderArr.length; i3++) {
                 for (int i4 = 0; i4 < 4; i4++) {
-                    im7 im7Var = im7VarArr[i2][i3][i4];
-                    if (im7Var != null && i2 < length) {
-                        b(omcVar, im7VarArr, i2, im7Var);
+                    vl7 vl7Var = vl7VarArr[i2][i3][i4];
+                    if (vl7Var != null && i2 < length) {
+                        b(fmcVar, vl7VarArr, i2, vl7Var);
                     }
                 }
             }
@@ -532,8 +510,8 @@ public final class hl4 implements o93, ch8, oa4 {
         int i7 = -1;
         for (int i8 = 0; i8 < charsetEncoderArr.length; i8++) {
             for (int i9 = 0; i9 < 4; i9++) {
-                im7 im7Var2 = im7VarArr[length][i8][i9];
-                if (im7Var2 != null && (i = im7Var2.f) < i6) {
+                vl7 vl7Var2 = vl7VarArr[length][i8][i9];
+                if (vl7Var2 != null && (i = vl7Var2.f) < i6) {
                     i5 = i8;
                     i7 = i9;
                     i6 = i;
@@ -541,14 +519,14 @@ public final class hl4 implements o93, ch8, oa4 {
             }
         }
         if (i5 >= 0) {
-            return new xo3(this, omcVar, im7VarArr[length][i5][i7]);
+            return new wo3(this, fmcVar, vl7VarArr[length][i5][i7]);
         }
-        throw new Exception(bh4.y("Internal error: failed to encode \"", str, "\""));
+        throw new Exception(ah4.y("Internal error: failed to encode \"", str, "\""));
     }
 
-    public final hy6 o(UUID uuid, k84 k84Var) {
+    public final vx6 o(UUID uuid, j84 j84Var) {
         String str;
-        String str2 = k84Var.b;
+        String str2 = j84Var.b;
         if (this.a || TextUtils.isEmpty(str2)) {
             str2 = (String) this.c;
         }
@@ -569,18 +547,76 @@ public final class hl4 implements o93, ch8, oa4 {
             synchronized (((HashMap) this.d)) {
                 hashMap.putAll((HashMap) this.d);
             }
-            return vse.a(((hl4) this.b).createDataSource(), str2, k84Var.a, hashMap);
+            return nse.a(((hl4) this.b).createDataSource(), str2, j84Var.a, hashMap);
         }
         Map map = Collections.EMPTY_MAP;
         Uri uri = Uri.EMPTY;
-        p5f.l(uri, "The uri must be set.");
-        throw new iy6(new w93(uri, 1, null, map, 0L, -1L, null, 0), uri, rh9.h, 0L, new IllegalStateException("No license URL"));
+        g5f.l(uri, "The uri must be set.");
+        throw new wx6(new u93(uri, 1, null, map, 0L, -1L, null, 0), uri, ih9.h, 0L, new IllegalStateException("No license URL"));
     }
 
-    public final hy6 p(l84 l84Var) {
+    @Override
+    public final dac o0(int i, int i2) {
+        SparseArray sparseArray = (SparseArray) this.d;
+        na4 na4Var = (na4) this.b;
+        if (i2 != 3 && i2 != 5) {
+            this.a = true;
+        }
+        if (i2 != 3) {
+            return na4Var.o0(i, i2);
+        }
+        cnb cnbVar = (cnb) sparseArray.get(i);
+        if (cnbVar != null) {
+            return cnbVar;
+        }
+        cnb cnbVar2 = new cnb(na4Var.o0(i, i2), (zmb) this.c);
+        sparseArray.put(i, cnbVar2);
+        return cnbVar2;
+    }
+
+    @Override
+    public final void q(int i, boolean z, boolean z2) {
+        String str;
+        ArrayList arrayList = (ArrayList) this.c;
+        lt5 lt5Var = (lt5) this.d;
+        HashMap hashMap = (HashMap) this.b;
+        if (!hashMap.isEmpty() && lt5Var.b != null && !this.a && !z) {
+            this.a = true;
+            ArrayList arrayList2 = new ArrayList();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                Object obj = hashMap.get(arrayList.get(i2));
+                ?? obj2 = new Object();
+                arrayList2.add(obj2);
+                if (obj instanceof zt6) {
+                    zt6 zt6Var = (zt6) obj;
+                    String str2 = zt6Var.h;
+                    if (str2 != null) {
+                        obj2.c = str2;
+                    } else {
+                        obj2.l = zt6Var;
+                    }
+                    obj2.k = zt6Var.s;
+                    obj2.e = zt6Var.c;
+                    CharSequence charSequence = zt6Var.I;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    } else {
+                        str = null;
+                    }
+                    obj2.d = str;
+                    obj2.i = zt6Var.n;
+                    obj2.j = zt6Var.r;
+                    obj2.h = zt6Var.x;
+                }
+            }
+            lt5Var.e(arrayList2, false);
+        }
+    }
+
+    public final vx6 r(k84 k84Var) {
         boolean z;
         Charset charset = StandardCharsets.UTF_8;
-        byte[][] bArr = {"{\"signedRequest\":\"".getBytes(charset), l84Var.a, "\"}".getBytes(charset)};
+        byte[][] bArr = {"{\"signedRequest\":\"".getBytes(charset), k84Var.a, "\"}".getBytes(charset)};
         long j = 0;
         for (int i = 0; i < 3; i++) {
             j += bArr[i].length;
@@ -591,7 +627,7 @@ public final class hl4 implements o93, ch8, oa4 {
         } else {
             z = false;
         }
-        p5f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        g5f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
         byte[] bArr2 = new byte[i2];
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {
@@ -599,15 +635,15 @@ public final class hl4 implements o93, ch8, oa4 {
             System.arraycopy(bArr3, 0, bArr2, i3, bArr3.length);
             i3 += bArr3.length;
         }
-        q93 createDataSource = ((hl4) this.b).createDataSource();
-        String str = l84Var.b;
-        String h67Var = h67.i.toString();
+        o93 createDataSource = ((hl4) this.b).createDataSource();
+        String str = k84Var.b;
+        String v57Var = v57.i.toString();
         String valueOf = String.valueOf(i2);
-        s5e.a("Content-Length", valueOf);
-        return vse.a(createDataSource, str, bArr2, rh9.g(2, new Object[]{"Content-Type", h67Var, "Content-Length", valueOf}, null));
+        l5e.a("Content-Length", valueOf);
+        return nse.a(createDataSource, str, bArr2, ih9.g(2, new Object[]{"Content-Type", v57Var, "Content-Length", valueOf}, null));
     }
 
-    public final List s() {
+    public final List u() {
         synchronized (((ArrayList) this.c)) {
             if (!this.a) {
                 return (ArrayList) this.d;
@@ -619,7 +655,7 @@ public final class hl4 implements o93, ch8, oa4 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                arrayList.add((f95) obj);
+                arrayList.add((e95) obj);
             }
             this.d = arrayList;
             this.a = false;
@@ -627,7 +663,7 @@ public final class hl4 implements o93, ch8, oa4 {
         }
     }
 
-    public final boolean u(int i, int i2, int[] iArr) {
+    public final boolean w(int i, int i2, int[] iArr) {
         float f2;
         char c;
         float f3;
@@ -643,20 +679,20 @@ public final class hl4 implements o93, ch8, oa4 {
         int i6 = iArr[0] + iArr[1] + iArr[2] + iArr[3] + iArr[4];
         int j = (int) j(iArr, i2);
         int i7 = iArr[2];
-        al0 al0Var = (al0) this.b;
-        int i8 = al0Var.b;
-        int i9 = al0Var.a;
+        bl0 bl0Var = (bl0) this.b;
+        int i8 = bl0Var.b;
+        int i9 = bl0Var.a;
         int[] iArr2 = (int[]) this.d;
         Arrays.fill(iArr2, 0);
         int i10 = i;
         while (true) {
             f2 = Float.NaN;
             if (i10 >= 0) {
-                if (al0Var.b(j, i10)) {
+                if (bl0Var.b(j, i10)) {
                     iArr2[2] = iArr2[2] + 1;
                     i10--;
                 } else {
-                    while (i10 >= 0 && !al0Var.b(j, i10)) {
+                    while (i10 >= 0 && !bl0Var.b(j, i10)) {
                         c = c3;
                         int i11 = iArr2[1];
                         if (i11 > i7) {
@@ -668,7 +704,7 @@ public final class hl4 implements o93, ch8, oa4 {
                     }
                     c = c3;
                     if (i10 >= 0 && iArr2[1] <= i7) {
-                        while (i10 >= 0 && al0Var.b(j, i10)) {
+                        while (i10 >= 0 && bl0Var.b(j, i10)) {
                             int i12 = iArr2[0];
                             if (i12 > i7) {
                                 break;
@@ -678,12 +714,12 @@ public final class hl4 implements o93, ch8, oa4 {
                         }
                         if (iArr2[0] <= i7) {
                             int i13 = i + 1;
-                            while (i13 < i8 && al0Var.b(j, i13)) {
+                            while (i13 < i8 && bl0Var.b(j, i13)) {
                                 iArr2[c] = iArr2[c] + 1;
                                 i13++;
                             }
                             if (i13 != i8) {
-                                while (i13 < i8 && !al0Var.b(j, i13)) {
+                                while (i13 < i8 && !bl0Var.b(j, i13)) {
                                     int i14 = iArr2[3];
                                     if (i14 >= i7) {
                                         break;
@@ -692,7 +728,7 @@ public final class hl4 implements o93, ch8, oa4 {
                                     i13++;
                                 }
                                 if (i13 != i8 && iArr2[3] < i7) {
-                                    while (i13 < i8 && al0Var.b(j, i13)) {
+                                    while (i13 < i8 && bl0Var.b(j, i13)) {
                                         int i15 = iArr2[4];
                                         if (i15 >= i7) {
                                             break;
@@ -701,7 +737,7 @@ public final class hl4 implements o93, ch8, oa4 {
                                         i13++;
                                     }
                                     int i16 = iArr2[4];
-                                    if (i16 < i7 && Math.abs(((((iArr2[0] + iArr2[1]) + iArr2[c]) + iArr2[3]) + i16) - i6) * 5 < (i6 << 1) && q(iArr2)) {
+                                    if (i16 < i7 && Math.abs(((((iArr2[0] + iArr2[1]) + iArr2[c]) + iArr2[3]) + i16) - i6) * 5 < (i6 << 1) && s(iArr2)) {
                                         f3 = j(iArr2, i13);
                                     }
                                 }
@@ -723,11 +759,11 @@ public final class hl4 implements o93, ch8, oa4 {
             while (true) {
                 if (i19 < 0) {
                     break;
-                } else if (al0Var.b(i19, i17)) {
+                } else if (bl0Var.b(i19, i17)) {
                     iArr2[c] = iArr2[c] + 1;
                     i19--;
                 } else {
-                    while (i19 >= 0 && !al0Var.b(i19, i17)) {
+                    while (i19 >= 0 && !bl0Var.b(i19, i17)) {
                         int i20 = iArr2[1];
                         if (i20 > i18) {
                             break;
@@ -736,7 +772,7 @@ public final class hl4 implements o93, ch8, oa4 {
                         i19--;
                     }
                     if (i19 >= 0 && iArr2[1] <= i18) {
-                        while (i19 >= 0 && al0Var.b(i19, i17)) {
+                        while (i19 >= 0 && bl0Var.b(i19, i17)) {
                             int i21 = iArr2[0];
                             if (i21 > i18) {
                                 break;
@@ -746,12 +782,12 @@ public final class hl4 implements o93, ch8, oa4 {
                         }
                         if (iArr2[0] <= i18) {
                             int i22 = j + 1;
-                            while (i22 < i9 && al0Var.b(i22, i17)) {
+                            while (i22 < i9 && bl0Var.b(i22, i17)) {
                                 iArr2[c] = iArr2[c] + 1;
                                 i22++;
                             }
                             if (i22 != i9) {
-                                while (i22 < i9 && !al0Var.b(i22, i17)) {
+                                while (i22 < i9 && !bl0Var.b(i22, i17)) {
                                     int i23 = iArr2[3];
                                     if (i23 >= i18) {
                                         break;
@@ -760,7 +796,7 @@ public final class hl4 implements o93, ch8, oa4 {
                                     i22++;
                                 }
                                 if (i22 != i9 && iArr2[3] < i18) {
-                                    while (i22 < i9 && al0Var.b(i22, i17)) {
+                                    while (i22 < i9 && bl0Var.b(i22, i17)) {
                                         int i24 = iArr2[4];
                                         if (i24 >= i18) {
                                             break;
@@ -769,7 +805,7 @@ public final class hl4 implements o93, ch8, oa4 {
                                         i22++;
                                     }
                                     int i25 = iArr2[4];
-                                    if (i25 < i18 && Math.abs(((((iArr2[0] + iArr2[1]) + iArr2[c]) + iArr2[3]) + i25) - i6) * 5 < i6 && q(iArr2)) {
+                                    if (i25 < i18 && Math.abs(((((iArr2[0] + iArr2[1]) + iArr2[c]) + iArr2[3]) + i25) - i6) * 5 < i6 && s(iArr2)) {
                                         f2 = j(iArr2, i22);
                                     }
                                 }
@@ -785,7 +821,7 @@ public final class hl4 implements o93, ch8, oa4 {
                 int i27 = 0;
                 while (i17 >= i27 && i26 >= i27) {
                     r16 = z;
-                    if (!al0Var.b(i26 - i27, i17 - i27)) {
+                    if (!bl0Var.b(i26 - i27, i17 - i27)) {
                         break;
                     }
                     iArr2[c] = iArr2[c] + 1;
@@ -794,22 +830,22 @@ public final class hl4 implements o93, ch8, oa4 {
                 }
                 r16 = z;
                 if (iArr2[c] != 0) {
-                    while (i17 >= i27 && i26 >= i27 && !al0Var.b(i26 - i27, i17 - i27)) {
+                    while (i17 >= i27 && i26 >= i27 && !bl0Var.b(i26 - i27, i17 - i27)) {
                         iArr2[1] = iArr2[1] + 1;
                         i27++;
                     }
                     if (iArr2[1] != 0) {
-                        while (i17 >= i27 && i26 >= i27 && al0Var.b(i26 - i27, i17 - i27)) {
+                        while (i17 >= i27 && i26 >= i27 && bl0Var.b(i26 - i27, i17 - i27)) {
                             iArr2[r16] = iArr2[r16] + 1;
                             i27++;
                         }
                         if (iArr2[r16] != 0) {
-                            int i28 = al0Var.b;
+                            int i28 = bl0Var.b;
                             int i29 = 1;
                             while (true) {
                                 int i30 = i17 + i29;
                                 c2 = c4;
-                                if (i30 >= i28 || (i5 = i26 + i29) >= i9 || !al0Var.b(i5, i30)) {
+                                if (i30 >= i28 || (i5 = i26 + i29) >= i9 || !bl0Var.b(i5, i30)) {
                                     break;
                                 }
                                 iArr2[c] = iArr2[c] + 1;
@@ -818,7 +854,7 @@ public final class hl4 implements o93, ch8, oa4 {
                             }
                             while (true) {
                                 int i31 = i17 + i29;
-                                if (i31 >= i28 || (i4 = i26 + i29) >= i9 || al0Var.b(i4, i31)) {
+                                if (i31 >= i28 || (i4 = i26 + i29) >= i9 || bl0Var.b(i4, i31)) {
                                     break;
                                 }
                                 iArr2[c2] = iArr2[c2] + 1;
@@ -827,7 +863,7 @@ public final class hl4 implements o93, ch8, oa4 {
                             if (iArr2[c2] != 0) {
                                 while (true) {
                                     int i32 = i17 + i29;
-                                    if (i32 >= i28 || (i3 = i26 + i29) >= i9 || !al0Var.b(i3, i32)) {
+                                    if (i32 >= i28 || (i3 = i26 + i29) >= i9 || !bl0Var.b(i3, i32)) {
                                         break;
                                     }
                                     iArr2[4] = iArr2[4] + 1;
@@ -863,7 +899,7 @@ public final class hl4 implements o93, ch8, oa4 {
                                                         float f11 = i37;
                                                         float f12 = (f9 * f11) + f4;
                                                         float f13 = i38;
-                                                        arrayList.set(i36, new fl4(f12 / f13, k10.z(f11, f10, f3, f13), k10.z(f11, fl4Var.c, f7, f13), i38));
+                                                        arrayList.set(i36, new fl4(f12 / f13, j10.z(f11, f10, f3, f13), j10.z(f11, fl4Var.c, f7, f13), i38));
                                                         return true;
                                                     }
                                                 }
@@ -889,7 +925,7 @@ public final class hl4 implements o93, ch8, oa4 {
         return false;
     }
 
-    public final boolean w() {
+    public final boolean x() {
         ArrayList arrayList = (ArrayList) this.c;
         int size = arrayList.size();
         int size2 = arrayList.size();
@@ -922,26 +958,21 @@ public final class hl4 implements o93, ch8, oa4 {
         return false;
     }
 
-    public final synchronized void x() {
+    public final synchronized void y() {
         if (this.a) {
             return;
         }
-        Boolean B = B();
-        this.c = B;
-        if (B == null) {
-            ((g74) ((tmb) this.b)).a(new ul4((byte) 2));
+        Boolean A = A();
+        this.c = A;
+        if (A == null) {
+            ((f74) ((omb) this.b)).a(new ul4((byte) 2));
         }
         this.a = true;
     }
 
-    @Override
-    public final void x0(w6a w6aVar) {
-        ((oa4) this.b).x0(w6aVar);
-    }
-
-    public final synchronized boolean y() {
+    public final synchronized boolean z() {
         boolean h;
-        x();
+        y();
         Boolean bool = (Boolean) this.c;
         if (bool != null) {
             h = bool.booleanValue();
@@ -952,73 +983,34 @@ public final class hl4 implements o93, ch8, oa4 {
     }
 
     @Override
-    public final void z(int i, boolean z, boolean z2) {
-        String str;
-        ArrayList arrayList = (ArrayList) this.c;
-        mt5 mt5Var = (mt5) this.d;
-        HashMap hashMap = (HashMap) this.b;
-        if (!hashMap.isEmpty() && mt5Var.b != null && !this.a && !z) {
-            this.a = true;
-            ArrayList arrayList2 = new ArrayList();
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                Object obj = hashMap.get(arrayList.get(i2));
-                ?? obj2 = new Object();
-                arrayList2.add(obj2);
-                if (obj instanceof lu6) {
-                    lu6 lu6Var = (lu6) obj;
-                    String str2 = lu6Var.h;
-                    if (str2 != null) {
-                        obj2.c = str2;
-                    } else {
-                        obj2.l = lu6Var;
-                    }
-                    obj2.k = lu6Var.s;
-                    obj2.e = lu6Var.c;
-                    CharSequence charSequence = lu6Var.I;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
-                    }
-                    obj2.d = str;
-                    obj2.i = lu6Var.n;
-                    obj2.j = lu6Var.r;
-                    obj2.h = lu6Var.x;
-                }
-            }
-            mt5Var.e(arrayList2, false);
-        }
-    }
-
-    @Override
     public final void g() {
     }
 
     @Override
-    public final void v() {
+    public final void p() {
     }
 
     @Override
     public final void k(Editable editable) {
     }
 
-    public hl4(oa4 oa4Var, dnb dnbVar) {
-        this.b = oa4Var;
-        this.c = dnbVar;
+    public hl4(na4 na4Var, zmb zmbVar) {
+        this.b = na4Var;
+        this.c = zmbVar;
         this.d = new SparseArray();
     }
 
-    public hl4(al0 al0Var, byte b) {
+    public hl4(bl0 bl0Var, byte b) {
         switch (b) {
             case 3:
-                int i = al0Var.b;
+                int i = bl0Var.b;
                 if (i >= 21 && (i & 3) == 1) {
-                    this.b = al0Var;
+                    this.b = bl0Var;
                     return;
                 }
-                throw vr4.a();
+                throw tr4.a();
             default:
-                this.b = al0Var;
+                this.b = bl0Var;
                 this.c = new ArrayList();
                 this.d = new int[5];
                 return;
@@ -1033,15 +1025,15 @@ public final class hl4 implements o93, ch8, oa4 {
                 this.d = new AtomicReference();
                 return;
             default:
-                this.b = new kt4((byte) 3);
+                this.b = new it4((byte) 3);
                 return;
         }
     }
 
-    public hl4(xs2 xs2Var, boolean z) {
-        this.d = xs2Var;
+    public hl4(ws2 ws2Var, boolean z) {
+        this.d = ws2Var;
         this.c = new AtomicReference(null);
         this.a = z;
-        this.b = new AtomicMarkableReference(new l36(z ? 8192 : 1024), false);
+        this.b = new AtomicMarkableReference(new j36(z ? 8192 : 1024), false);
     }
 }

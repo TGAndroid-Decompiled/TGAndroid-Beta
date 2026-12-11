@@ -1,38 +1,19 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class tuc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
+import org.webrtc.VideoFrame;
+public abstract class tuc {
+    public static final int[] a;
 
-    public tuc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                return;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                return;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                return;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                return;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                return;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                return;
+    static {
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
     }
 }

@@ -1,40 +1,39 @@
 package defpackage;
-public final class zzb implements vl7 {
-    public final long a;
+public final class zzb implements o0a {
+    public final o0a a;
+    public final long b;
 
-    public zzb(long j) {
-        this.a = j;
+    public zzb(o0a o0aVar, long j) {
+        this.a = o0aVar;
+        this.b = j;
     }
 
     @Override
-    public final ur4 a() {
-        return null;
+    public final int a() {
+        return this.a.a();
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public final void f() {
+        this.a.f();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override
+    public final int n(long j) {
+        return this.a.n(j - this.b);
+    }
+
+    @Override
+    public final int r(bq4 bq4Var, zb3 zb3Var, int i) {
+        int r = this.a.r(bq4Var, zb3Var, i);
+        if (r == -4) {
+            zb3Var.e += this.b;
         }
-        if (obj != null && zzb.class == obj.getClass() && this.a == ((zzb) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return i2f.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override
-    public final void b(ez6 ez6Var) {
+        return r;
     }
 }

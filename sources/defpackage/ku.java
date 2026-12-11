@@ -15,9 +15,9 @@ public final class ku implements RequestDelegate {
     public final Object f;
     public final Object g;
 
-    public ku(u11 u11Var, de[] deVarArr, int i, Uri uri, Context context, boolean z) {
+    public ku(u11 u11Var, ce[] ceVarArr, int i, Uri uri, Context context, boolean z) {
         this.d = u11Var;
-        this.e = deVarArr;
+        this.e = ceVarArr;
         this.b = i;
         this.f = uri;
         this.g = context;
@@ -33,19 +33,19 @@ public final class ku implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                bm.f3(new cu((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (pa7) obj2, this.c, (String) obj));
+                am.f3(new cu((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (ca7) obj2, this.c, (String) obj));
                 return;
             default:
-                bm.f3(new cu((u11) obj4, (de[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                am.f3(new cu((u11) obj4, (ce[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 return;
         }
     }
 
-    public ku(o oVar, int i, TLRPC.WebPage webPage, pa7 pa7Var, boolean z, String str) {
+    public ku(o oVar, int i, TLRPC.WebPage webPage, ca7 ca7Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = pa7Var;
+        this.f = ca7Var;
         this.c = z;
         this.g = str;
     }

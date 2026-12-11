@@ -22,8 +22,8 @@ public abstract class ze0 {
         synchronized (ze0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = wkc.a;
-                executorService = Executors.newSingleThreadExecutor(new qt2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                String str = nkc.a;
+                executorService = Executors.newSingleThreadExecutor(new pt2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }
         }

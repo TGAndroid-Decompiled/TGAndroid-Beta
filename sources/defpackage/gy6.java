@@ -1,65 +1,114 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gy6 implements Parcelable {
-    public static final Parcelable.Creator<gy6> CREATOR = new p41((byte) 26);
-    public final String a;
-    public final CharSequence b;
-    public final CharSequence c;
-    public final CharSequence d;
-    public final Bitmap e;
-    public byte[] f;
-    public final Uri h;
-    public final Bundle n;
-    public final Uri r;
-    public MediaDescription s;
+public final class gy6 {
+    public static final gy6 f = new gy6(new fy6());
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
 
-    public gy6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = charSequence2;
-        this.d = charSequence3;
-        this.e = bitmap;
-        this.h = uri;
-        this.n = bundle;
-        this.r = uri2;
+    static {
+        String str = nkc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
     }
 
-    public final MediaDescription a() {
-        MediaDescription mediaDescription = this.s;
-        if (mediaDescription != null) {
-            return mediaDescription;
+    public gy6(fy6 fy6Var) {
+        long j2 = fy6Var.a;
+        long j3 = fy6Var.b;
+        long j4 = fy6Var.c;
+        float f2 = fy6Var.d;
+        float f3 = fy6Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
+    }
+
+    public final fy6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        return obj;
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        gy6 gy6Var = f;
+        long j2 = gy6Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
         }
-        MediaDescription.Builder builder = new MediaDescription.Builder();
-        builder.setMediaId(this.a);
-        builder.setTitle(this.b);
-        builder.setSubtitle(this.c);
-        builder.setDescription(this.d);
-        builder.setIconBitmap(this.e);
-        builder.setIconUri(this.h);
-        builder.setExtras(this.n);
-        builder.setMediaUri(this.r);
-        MediaDescription build = builder.build();
-        this.s = build;
-        return build;
+        long j4 = gy6Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = gy6Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = gy6Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = gy6Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof gy6)) {
+            return false;
+        }
+        gy6 gy6Var = (gy6) obj;
+        if (this.a == gy6Var.a && this.b == gy6Var.b && this.c == gy6Var.c && this.d == gy6Var.d && this.e == gy6Var.e) {
+            return true;
+        }
+        return false;
     }
 
-    public final String toString() {
-        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        a().writeToParcel(parcel, i);
+    public final int hashCode() {
+        int i2;
+        long j2 = this.a;
+        long j3 = this.b;
+        long j4 = this.c;
+        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int i4 = 0;
+        if (f2 != 0.0f) {
+            i2 = Float.floatToIntBits(f2);
+        } else {
+            i2 = 0;
+        }
+        int i5 = (i3 + i2) * 31;
+        float f3 = this.e;
+        if (f3 != 0.0f) {
+            i4 = Float.floatToIntBits(f3);
+        }
+        return i5 + i4;
     }
 }

@@ -1,8 +1,15 @@
 package defpackage;
-public interface axd {
-    public static final int D = 0;
+public final class axd extends Throwable {
+    public final byte a;
 
-    static {
-        nwd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", yxe.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", yxe.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", yxe.ALTERNATIVE_BILLING_ACTION}, null);
+    public axd(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

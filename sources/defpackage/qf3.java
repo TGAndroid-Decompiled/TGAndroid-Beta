@@ -1,194 +1,142 @@
 package defpackage;
+public final class qf3 extends sf3 implements Comparable {
+    public final boolean E;
+    public final boolean e;
+    public final boolean f;
+    public final boolean h;
+    public final boolean n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Map;
-public final class qf3 extends oac {
-    public static final qf3 F0 = new qf3(new pf3());
-    public static final String G0;
-    public static final String H0;
-    public static final String I0;
-    public static final String J0;
-    public static final String K0;
-    public static final String L0;
-    public static final String M0;
-    public static final String N0;
-    public static final String O0;
-    public static final String P0;
-    public static final String Q0;
-    public static final String R0;
-    public static final String S0;
-    public static final String T0;
-    public static final String U0;
-    public static final String V0;
-    public static final String W0;
-    public static final String X0;
-    public static final String Y0;
-    public final boolean A0;
-    public final boolean B0;
-    public final boolean C0;
-    public final SparseArray D0;
-    public final SparseBooleanArray E0;
-    public final boolean w0;
-    public final boolean x0;
-    public final boolean y0;
-    public final boolean z0;
-
-    static {
-        String str = wkc.a;
-        G0 = "rs";
-        H0 = "rt";
-        I0 = "ru";
-        J0 = "rv";
-        K0 = "rw";
-        L0 = "rx";
-        M0 = "ry";
-        N0 = "rz";
-        O0 = "s0";
-        P0 = "s1";
-        Q0 = "s2";
-        R0 = "s3";
-        S0 = "s4";
-        T0 = "s5";
-        U0 = "s6";
-        V0 = "s7";
-        W0 = "s8";
-        X0 = "s9";
-        Y0 = "sa";
-    }
-
-    public qf3(pf3 pf3Var) {
-        super(pf3Var);
-        this.w0 = pf3Var.J;
-        this.x0 = pf3Var.K;
-        this.y0 = pf3Var.L;
-        this.z0 = pf3Var.M;
-        this.A0 = pf3Var.N;
-        this.B0 = pf3Var.O;
-        this.C0 = pf3Var.P;
-        this.D0 = pf3Var.Q;
-        this.E0 = pf3Var.R;
-    }
-
-    @Override
-    public final nac a() {
-        return new pf3(this);
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle c = super.c();
-        c.putBoolean(G0, this.w0);
-        c.putBoolean(H0, false);
-        c.putBoolean(I0, this.x0);
-        c.putBoolean(U0, false);
-        c.putBoolean(J0, this.y0);
-        c.putBoolean(K0, false);
-        c.putBoolean(L0, false);
-        c.putBoolean(M0, false);
-        c.putBoolean(V0, false);
-        c.putBoolean(Y0, this.z0);
-        c.putBoolean(W0, this.A0);
-        c.putBoolean(N0, this.B0);
-        c.putBoolean(O0, false);
-        c.putBoolean(P0, this.C0);
-        c.putBoolean(X0, false);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        SparseArray sparseArray = new SparseArray();
-        int i = 0;
+    public qf3(int i, z9c z9cVar, int i2, pf3 pf3Var, int i3, String str, String str2) {
+        super(i, z9cVar, i2);
+        boolean z;
+        boolean z2;
+        dh9 dh9Var;
+        int i4;
+        int i5;
+        int bitCount;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6 = false;
+        this.f = xz6.c(i3, false);
+        int i6 = this.d.e;
+        int i7 = pf3Var.C;
+        dh9 dh9Var2 = pf3Var.y;
+        int i8 = i6 & (~i7);
+        if ((i8 & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h = z;
+        if ((i8 & 2) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.n = z2;
+        if (str2 != null) {
+            dh9Var = bu5.u(str2);
+        } else if (dh9Var2.isEmpty()) {
+            dh9Var = bu5.u("");
+        } else {
+            dh9Var = dh9Var2;
+        }
+        int i9 = 0;
         while (true) {
-            SparseArray sparseArray2 = this.D0;
-            if (i < sparseArray2.size()) {
-                int keyAt = sparseArray2.keyAt(i);
-                for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
-                    if (entry.getValue() == null) {
-                        arrayList2.add((gac) entry.getKey());
-                        arrayList.add(Integer.valueOf(keyAt));
-                    } else {
-                        ffc.d();
-                        return null;
-                    }
+            if (i9 < dh9Var.d) {
+                i4 = uf3.g(this.d, (String) dh9Var.get(i9), pf3Var.D);
+                if (i4 > 0) {
+                    break;
                 }
-                c.putIntArray(Q0, jze.e(arrayList));
-                c.putParcelableArrayList(R0, n41.c(arrayList2, new y41((byte) 5)));
-                SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
-                if (sparseArray.size() <= 0) {
-                    c.putSparseParcelableArray(S0, sparseArray3);
-                    i++;
-                } else {
-                    sparseArray.keyAt(0);
-                    lu2.t(sparseArray.valueAt(0));
-                    throw null;
-                }
+                i9++;
             } else {
-                SparseBooleanArray sparseBooleanArray = this.E0;
-                int[] iArr = new int[sparseBooleanArray.size()];
-                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                    iArr[i2] = sparseBooleanArray.keyAt(i2);
-                }
-                c.putIntArray(T0, iArr);
-                return c;
+                i4 = 0;
+                i9 = Integer.MAX_VALUE;
+                break;
             }
         }
+        this.r = i9;
+        this.s = i4;
+        if (str2 != null) {
+            i5 = 1088;
+        } else {
+            i5 = pf3Var.A;
+        }
+        int i10 = this.d.f;
+        l18 l18Var = uf3.l;
+        if (i10 != 0 && i10 == i5) {
+            bitCount = Integer.MAX_VALUE;
+        } else {
+            bitCount = Integer.bitCount(i10 & i5);
+        }
+        this.w = bitCount;
+        sr4 sr4Var = this.d;
+        if ((sr4Var.f & 1088) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.E = z3;
+        int f = uf3.f(sr4Var, pf3Var.z);
+        this.x = f;
+        if (uf3.h(str) == null) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        int g = uf3.g(this.d, str, z4);
+        this.y = g;
+        if (i4 <= 0 && ((!dh9Var2.isEmpty() || bitCount <= 0) && ((!dh9Var2.isEmpty() || f == Integer.MAX_VALUE) && !this.h && ((!this.n || g <= 0) && !pf3Var.x)))) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (xz6.c(i3, pf3Var.B0) && z5) {
+            z6 = true;
+        }
+        this.e = z6;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qf3.class == obj.getClass()) {
-                qf3 qf3Var = (qf3) obj;
-                if (super.equals(qf3Var) && this.w0 == qf3Var.w0 && this.x0 == qf3Var.x0 && this.y0 == qf3Var.y0 && this.z0 == qf3Var.z0 && this.A0 == qf3Var.A0 && this.B0 == qf3Var.B0 && this.C0 == qf3Var.C0) {
-                    SparseBooleanArray sparseBooleanArray = qf3Var.E0;
-                    SparseBooleanArray sparseBooleanArray2 = this.E0;
-                    int size = sparseBooleanArray2.size();
-                    if (sparseBooleanArray.size() == size) {
-                        int i = 0;
-                        while (true) {
-                            if (i < size) {
-                                if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
-                                    break;
-                                }
-                                i++;
-                            } else {
-                                SparseArray sparseArray = qf3Var.D0;
-                                SparseArray sparseArray2 = this.D0;
-                                int size2 = sparseArray2.size();
-                                if (sparseArray.size() == size2) {
-                                    for (int i2 = 0; i2 < size2; i2++) {
-                                        int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
-                                        if (indexOfKey >= 0) {
-                                            Map map = (Map) sparseArray2.valueAt(i2);
-                                            Map map2 = (Map) sparseArray.valueAt(indexOfKey);
-                                            if (map2.size() == map.size()) {
-                                                for (Map.Entry entry : map.entrySet()) {
-                                                    gac gacVar = (gac) entry.getKey();
-                                                    if (map2.containsKey(gacVar)) {
-                                                        if (!Objects.equals(entry.getValue(), map2.get(gacVar))) {
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    public final int a() {
+        return this.e ? 1 : 0;
     }
 
     @Override
-    public final int hashCode() {
-        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
+    public final boolean b(sf3 sf3Var) {
+        qf3 qf3Var = (qf3) sf3Var;
+        return false;
+    }
+
+    @Override
+    public final int compareTo(qf3 qf3Var) {
+        or2 c = or2.a.c(this.f, qf3Var.f);
+        Integer valueOf = Integer.valueOf(this.r);
+        Integer valueOf2 = Integer.valueOf(qf3Var.r);
+        eq7 eq7Var = eq7.b;
+        eq7 eq7Var2 = eq7.c;
+        or2 b = c.b(valueOf, valueOf2, eq7Var2);
+        int i = qf3Var.s;
+        int i2 = this.s;
+        or2 a = b.a(i2, i);
+        int i3 = qf3Var.w;
+        int i4 = this.w;
+        or2 c2 = a.a(i4, i3).b(Integer.valueOf(this.x), Integer.valueOf(qf3Var.x), eq7Var2).c(this.h, qf3Var.h);
+        Boolean valueOf3 = Boolean.valueOf(this.n);
+        Boolean valueOf4 = Boolean.valueOf(qf3Var.n);
+        if (i2 != 0) {
+            eq7Var = eq7Var2;
+        }
+        or2 a2 = c2.b(valueOf3, valueOf4, eq7Var).a(this.y, qf3Var.y);
+        if (i4 == 0) {
+            a2 = a2.d(this.E, qf3Var.E);
+        }
+        return a2.e();
     }
 }

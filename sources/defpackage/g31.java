@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.LinkedList;
-public final class g31 implements bv3 {
+public final class g31 implements zu3 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,7 +13,7 @@ public final class g31 implements bv3 {
     }
 
     @Override
-    public final void a(fya fyaVar, boolean z, float f, float f2) {
+    public final void a(zxa zxaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -27,82 +27,82 @@ public final class g31 implements bv3 {
                 }
                 return;
             case 1:
-                f32 f32Var = (f32) obj2;
-                ds0 ds0Var = (ds0) obj;
-                if (f32Var.z2 == fyaVar) {
-                    f32Var.H1.E(1.0f);
-                    f32Var.I1.E(1.0f);
-                    f32Var.H1.u();
-                    f32Var.I1.u();
-                    f32Var.d.invalidate();
-                    ds0Var.run();
+                b32 b32Var = (b32) obj2;
+                es0 es0Var = (es0) obj;
+                if (b32Var.z2 == zxaVar) {
+                    b32Var.H1.D(1.0f);
+                    b32Var.I1.D(1.0f);
+                    b32Var.H1.u();
+                    b32Var.I1.u();
+                    b32Var.d.invalidate();
+                    es0Var.run();
                     return;
                 }
                 return;
             case 2:
-                z32 z32Var = (z32) obj2;
+                v32 v32Var = (v32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (fyaVar == z32Var.H) {
-                    z32Var.H = null;
+                if (zxaVar == v32Var.H) {
+                    v32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
                     }
-                    Runnable runnable2 = z32Var.F;
+                    Runnable runnable2 = v32Var.F;
                     if (runnable2 != null) {
                         runnable2.run();
                     }
-                    float f3 = z32Var.h;
+                    float f3 = v32Var.h;
                     if (f3 != -1.0f) {
-                        boolean z2 = z32Var.s;
-                        z32Var.s = true;
-                        z32Var.setOffsetY(f3);
-                        z32Var.h = -1.0f;
-                        z32Var.s = z2;
+                        boolean z2 = v32Var.s;
+                        v32Var.s = true;
+                        v32Var.setOffsetY(f3);
+                        v32Var.h = -1.0f;
+                        v32Var.s = z2;
                     }
-                    z32Var.n = -2.1474836E9f;
+                    v32Var.n = -2.1474836E9f;
                     return;
                 }
                 return;
             case 3:
                 ((w05) obj2).b(0.0f);
-                ((ok4) obj).run();
+                ((wk4) obj).run();
                 return;
             case 4:
-                b78 b78Var = (b78) obj2;
-                kn7 kn7Var = (kn7) obj;
-                LinkedList linkedList = b78Var.V;
-                b78Var.U = null;
-                kn7Var.A = null;
-                kn7Var.z();
+                q68 q68Var = (q68) obj2;
+                xm7 xm7Var = (xm7) obj;
+                LinkedList linkedList = q68Var.V;
+                q68Var.U = null;
+                xm7Var.A = null;
+                xm7Var.z();
                 if (!z) {
-                    kn7Var.f = 1.0f;
-                    kn7Var.z();
+                    xm7Var.f = 1.0f;
+                    xm7Var.z();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        b78Var.W.poll();
+                        q68Var.W.poll();
                         return;
                     }
                     return;
                 }
                 return;
             case 5:
-                aga agaVar = (aga) obj2;
-                fya fyaVar2 = (fya) obj;
+                sfa sfaVar = (sfa) obj2;
+                zxa zxaVar2 = (zxa) obj;
                 if (!z) {
-                    agaVar.A.remove(fyaVar2);
-                    fyaVar.d();
+                    sfaVar.A.remove(zxaVar2);
+                    zxaVar.d();
                     return;
                 }
                 return;
             default:
-                uy1 uy1Var = (uy1) obj2;
-                fya fyaVar3 = (fya) obj;
+                qy1 qy1Var = (qy1) obj2;
+                zxa zxaVar3 = (zxa) obj;
                 if (!z) {
-                    uy1Var.A.remove(fyaVar3);
-                    fyaVar.d();
+                    qy1Var.A.remove(zxaVar3);
+                    zxaVar.d();
                     return;
                 }
-                uy1Var.getClass();
+                qy1Var.getClass();
                 return;
         }
     }

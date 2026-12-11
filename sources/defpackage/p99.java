@@ -1,375 +1,232 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.animation.Interpolator;
-import android.view.animation.LinearInterpolator;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.MetricAffectingSpan;
 import java.util.ArrayList;
-public final class p99 extends Drawable implements Animator.AnimatorListener {
-    public static final RectF c0 = new RectF();
-    public static final Rect d0 = new Rect();
-    public static final int[] e0 = new int[2];
-    public static final pn f0 = new pn("openFactor", (byte) 12);
-    public static final pn g0 = new pn("openFactor", (byte) 13);
-    public final vd2 E;
-    public final pa7 F;
-    public float G;
-    public Bitmap J;
-    public BitmapShader K;
-    public Paint M;
-    public hm0 Q;
-    public boolean T;
-    public boolean U;
-    public int V;
-    public int W;
-    public l31 X;
-    public float Y;
-    public float Z;
-    public final q99 a;
-    public final rz8 b;
-    public final LinearGradient f;
-    public final m99[] x;
-    public final Drawable y;
-    public final Paint c = new Paint(1);
-    public final Matrix d = new Matrix();
-    private final Path e = new Path();
-    public final RectF h = new RectF();
-    public final RectF n = new RectF();
-    public final RectF r = new RectF();
-    public final RectF s = new RectF();
-    public final RectF w = new RectF();
-    public float H = 0.0f;
-    public float I = 0.0f;
-    public final Matrix L = new Matrix();
-    public boolean N = false;
-    public boolean O = false;
-    public boolean P = false;
-    public boolean R = true;
-    public int S = -1;
-    public final ObjectAnimator a0 = ObjectAnimator.ofFloat(this, f0, 1.0f).setDuration(560L);
-    public final ObjectAnimator b0 = ObjectAnimator.ofFloat(this, g0, 1.0f).setDuration(240L);
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class p99 implements LeadingMarginSpan {
+    public final float[] E;
+    private final Path F;
+    public final Paint G;
+    public final float[] H;
+    private final Path I;
+    public int J;
+    public if4 K;
+    public SpannableString L;
+    public final boolean a;
+    public boolean b = true;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final o99 s;
+    public sl w;
+    public final Drawable x;
+    public final Paint y;
 
-    public p99(q99 q99Var, vd2 vd2Var, ArrayList arrayList, rz8 rz8Var) {
-        this.b = rz8Var;
-        this.a = q99Var;
-        this.E = vd2Var;
-        this.F = vd2Var.getMessageObject();
-        this.x = new m99[Math.min(5, arrayList.size())];
-        int i = 0;
+    public p99(boolean z, boolean z2, o99 o99Var) {
+        Paint paint = new Paint(1);
+        this.y = paint;
+        this.E = new float[8];
+        this.F = new Path();
+        Paint paint2 = new Paint(1);
+        this.G = paint2;
+        this.H = new float[8];
+        this.I = new Path();
+        this.J = -1;
+        this.a = z;
+        this.s = o99Var;
+        this.e = z2;
+        this.x = j10.e(a.b, 2131231975);
+        paint2.setColor(this.J);
+        paint.setColor(vo2.o(this.J, 30));
+    }
+
+    public static void c(SpannableStringBuilder spannableStringBuilder) {
+        int i;
+        int i2;
+        int i3;
+        TreeSet treeSet = new TreeSet();
+        HashMap hashMap = new HashMap();
+        o99[] o99VarArr = (o99[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), o99.class);
+        int i4 = 0;
         while (true) {
-            m99[] m99VarArr = this.x;
-            if (i < m99VarArr.length) {
-                m99VarArr[i] = new m99(this, ((Long) arrayList.get(i)).longValue());
-                i++;
-            } else {
-                this.c.setStyle(Paint.Style.FILL);
-                Drawable mutate = q99Var.getContext().getDrawable(2131232699).mutate();
-                this.y = mutate;
-                vd2Var.setHideSideButtonByQuickShare(true);
-                q99Var.performHapticFeedback(3, 1);
-                int w0 = nwb.w0(nwb.G8, this.E.getResourcesProvider());
-                mutate.setColorFilter(new PorterDuffColorFilter(nwb.x0(null, nwb.Ke, false), PorterDuff.Mode.MULTIPLY));
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(100.0f), new int[]{w0, 16777215 & w0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.f = linearGradient;
-                this.c.setShader(linearGradient);
-                ObjectAnimator objectAnimator = this.a0;
-                LinearInterpolator linearInterpolator = o99.b;
-                objectAnimator.setInterpolator(linearInterpolator);
-                this.a0.addListener(this);
-                this.b0.setInterpolator(linearInterpolator);
-                this.b0.addListener(this);
-                bm.m2(new io7(this, (byte) 25), 15.0f);
-                return;
+            int i5 = 1;
+            if (i4 >= o99VarArr.length) {
+                break;
             }
+            o99 o99Var = o99VarArr[i4];
+            int spanStart = spannableStringBuilder.getSpanStart(o99Var);
+            int spanEnd = spannableStringBuilder.getSpanEnd(o99Var);
+            treeSet.add(Integer.valueOf(spanStart));
+            Integer valueOf = Integer.valueOf(spanStart);
+            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
+                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
+            } else {
+                i2 = 0;
+            }
+            if (o99Var.a.e) {
+                i5 = 16;
+            }
+            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
+            treeSet.add(Integer.valueOf(spanEnd));
+            Integer valueOf2 = Integer.valueOf(spanEnd);
+            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
+                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
+            } else {
+                i3 = 0;
+            }
+            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
+            spannableStringBuilder.removeSpan(o99Var);
+            spannableStringBuilder.removeSpan(o99Var.a);
+            i4++;
         }
-    }
-
-    public static float b(float f, float f2, float f3, float f4) {
-        return (float) Math.toDegrees((float) Math.atan2(f4 - f2, f3 - f));
-    }
-
-    public static PointF g(float f, float f2, float f3, float f4, float f5, float f6, boolean z) {
-        float f7 = f4 - f;
-        float f8 = f5 - f2;
-        float sqrt = (float) Math.sqrt(Math.pow(f8, 2.0d) + Math.pow(f7, 2.0d));
-        if (sqrt <= f3 + f6 && sqrt >= Math.abs(f3 - f6)) {
-            float f9 = f3 * f3;
-            float f10 = ((sqrt * sqrt) + (f9 - (f6 * f6))) / (2.0f * sqrt);
-            float sqrt2 = (float) Math.sqrt(f9 - (f10 * f10));
-            float d = j07.d(f10, f7, sqrt, f);
-            float d2 = j07.d(f10, f8, sqrt, f2);
-            float f11 = (f8 * sqrt2) / sqrt;
-            float f12 = d + f11;
-            float f13 = (sqrt2 * f7) / sqrt;
-            float f14 = d2 - f13;
-            float f15 = d - f11;
-            float f16 = d2 + f13;
-            if (f12 != f15 && f12 < f15) {
-                if (z) {
-                    return new PointF(f12, f14);
+        Iterator it = treeSet.iterator();
+        int i6 = 0;
+        int i7 = 0;
+        boolean z = false;
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            int intValue = num.intValue();
+            int intValue2 = ((Integer) hashMap.get(num)).intValue();
+            if (i6 != intValue) {
+                int i8 = intValue - 1;
+                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
+                    i = intValue - 1;
+                } else {
+                    i = intValue;
                 }
-                return new PointF(f15, f16);
-            } else if (f14 > f16) {
-                return new PointF(f12, f14);
-            } else {
-                return new PointF(f15, f16);
+                if (i7 > 0) {
+                    e(spannableStringBuilder, i6, i, z);
+                }
+                i6 = intValue + 1;
+                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
+                    i6 = intValue;
+                }
+            }
+            if ((intValue2 & 2) != 0) {
+                i7--;
+            }
+            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
+                i7++;
+                if ((intValue2 & 16) != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
             }
         }
-        return null;
-    }
-
-    public static float h(float f, float f2, float f3) {
-        return bh4.A(f2, f, f3, f);
-    }
-
-    public static n99 j(Interpolator interpolator, int i, int i2, int i3, boolean z) {
-        float f = i3;
-        return new n99(z, i / f, i2 / f, interpolator);
-    }
-
-    public static float k(float f) {
-        if (f <= 0.0f) {
-            return f + 180.0f;
+        if (i6 < spannableStringBuilder.length() && i7 > 0) {
+            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
         }
-        return f - 180.0f;
     }
 
-    public final void a(Path path, RectF rectF, float f, float f2, boolean z, boolean z2) {
-        float f3 = f2 - f;
-        if (z) {
-            if (f3 > 0.0f) {
-                f3 -= 360.0f;
+    public static void d(Spannable spannable, int i, int i2, boolean z) {
+        p99[] p99VarArr = (p99[]) spannable.getSpans(i, i2, p99.class);
+        if (p99VarArr != null && p99VarArr.length > 0) {
+            return;
+        }
+        int j = Utilities.j(i, spannable.length(), 0);
+        int j2 = Utilities.j(i2, spannable.length(), 0);
+        ?? metricAffectingSpan = new MetricAffectingSpan();
+        p99 p99Var = new p99(false, z, metricAffectingSpan);
+        metricAffectingSpan.a = p99Var;
+        p99Var.c = j;
+        p99Var.d = j2;
+        spannable.setSpan(metricAffectingSpan, j, j2, 33);
+        spannable.setSpan(p99Var, j, j2, 33);
+    }
+
+    public static int e(Editable editable, int i, int i2, boolean z) {
+        if (editable == 0) {
+            return -1;
+        }
+        int j = Utilities.j(i, editable.length(), 0);
+        int j2 = Utilities.j(i2, editable.length(), 0);
+        if (j > 0 && editable.charAt(j - 1) != '\n') {
+            editable.insert(j, "\n");
+            j++;
+            j2++;
+        }
+        int i3 = j2 + 1;
+        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
+            editable.insert(j2, "\n");
+        }
+        ?? metricAffectingSpan = new MetricAffectingSpan();
+        p99 p99Var = new p99(true, z, metricAffectingSpan);
+        metricAffectingSpan.a = p99Var;
+        p99Var.c = j;
+        p99Var.d = j2;
+        editable.setSpan(p99Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
+        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
+        return i3;
+    }
+
+    public static java.util.ArrayList f(defpackage.mw3 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p99.f(mw3, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
+    }
+
+    public static ArrayList g(Layout layout, ArrayList arrayList) {
+        p99[] p99VarArr;
+        if (layout == null) {
+            if (arrayList != null) {
+                arrayList.clear();
+                return arrayList;
             }
-        } else if (f3 < 0.0f) {
-            f3 += 360.0f;
+        } else {
+            CharSequence text = layout.getText();
+            if (text != null && (text instanceof Spanned)) {
+                Spanned spanned = (Spanned) text;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                for (p99 p99Var : (p99[]) spanned.getSpans(0, spanned.length(), p99.class)) {
+                    boolean z = p99Var.n;
+                    l99 l99Var = new l99(null, layout, spanned, p99Var);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                    }
+                    arrayList.add(l99Var);
+                }
+                return arrayList;
+            } else if (arrayList != null) {
+                arrayList.clear();
+            }
         }
-        if (Math.abs(f3) > 270.0f && z2) {
-            this.R = false;
-        }
-        path.arcTo(rectF, f, f3);
+        return arrayList;
     }
 
-    public final void c() {
-        double sqrt;
-        boolean z;
+    @Override
+    public final int getLeadingMargin(boolean z) {
         float f;
-        float interpolation = 1.0f - o99.p.getInterpolation(this.H);
-        RectF rectF = this.n;
-        RectF rectF2 = this.h;
-        rectF.set(rectF2);
-        rectF.offset(0.0f, -((o99.h.getInterpolation(this.H) - o99.i.getInterpolation(this.H)) * bm.M(13.0f)));
-        float h = h(rectF.height(), (bm.M(2.0f) * interpolation) + bm.M(m6f.a), o99.l.getInterpolation(this.H)) / 2.0f;
-        n99 n99Var = o99.m;
-        float h2 = h(rectF.width(), (bm.M(10.0f) * interpolation) + i(), n99Var.getInterpolation(this.H));
-        float f2 = h * 2.0f;
-        float max = Math.max(h2, f2);
-        float interpolation2 = (n99Var.getInterpolation(this.H) * Math.min(bm.M(-12.0f) + this.G, (max - Math.max(rectF.width(), f2)) / 2.0f)) + rectF2.centerX() + h;
-        float interpolation3 = ((rectF2.bottom - h) - 1.0f) - (o99.n.getInterpolation(this.H) * ((bm.M(6.0f) * interpolation) + bm.M(38.0f)));
-        RectF rectF3 = this.r;
-        rectF3.left = interpolation2 - max;
-        rectF3.top = interpolation3 - h;
-        rectF3.right = interpolation2;
-        rectF3.bottom = interpolation3 + h;
-        if (this.R && !this.N) {
-            float h3 = h(bm.M(5.0f), bm.M(3.0f), o99.o.getInterpolation(this.H));
-            float f3 = rectF3.bottom + h3;
-            double width = (rectF.width() / 2.0f) + h3;
-            double abs = Math.abs(f3 - rectF.centerY());
-            if (width <= abs) {
-                sqrt = 0.0d;
-            } else {
-                sqrt = Math.sqrt((width * width) - (abs * abs));
-            }
-            float f4 = (float) sqrt;
-            float centerX = rectF.centerX() - f4;
-            boolean z2 = true;
-            if (centerX < (rectF3.height() / 2.0f) + rectF3.left) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                PointF g = g(rectF.centerX(), rectF.centerY(), (rectF.height() / 2.0f) + h3, (rectF3.height() / 2.0f) + rectF3.left, rectF3.centerY(), (rectF3.height() / 2.0f) + h3, true);
-                if (g != null) {
-                    centerX = g.x;
-                    f3 = g.y;
-                } else {
-                    this.R = false;
-                }
-            }
-            RectF rectF4 = this.s;
-            rectF4.set(centerX - h3, f3 - h3, centerX + h3, f3 + h3);
-            float f5 = rectF3.bottom + h3;
-            float centerX2 = rectF.centerX() + f4;
-            if (centerX2 <= rectF3.right - (rectF3.height() / 2.0f)) {
-                z2 = false;
-            }
-            if (z2) {
-                PointF g2 = g(rectF.centerX(), rectF.centerY(), (rectF.height() / 2.0f) + h3, rectF3.right - (rectF3.height() / 2.0f), rectF3.centerY(), (rectF3.height() / 2.0f) + h3, false);
-                if (g2 != null) {
-                    centerX2 = g2.x;
-                    f5 = g2.y;
-                } else {
-                    this.R = false;
-                }
-            }
-            RectF rectF5 = this.w;
-            rectF5.set(centerX2 - h3, f5 - h3, centerX2 + h3, f5 + h3);
-            float abs2 = Math.abs(rectF4.centerX() - rectF5.centerX());
-            float abs3 = Math.abs(rectF4.centerY() - rectF5.centerY());
-            if (Math.sqrt((abs3 * abs3) + (abs2 * abs2)) <= (rectF5.width() + rectF4.width()) / 2.0f && this.R) {
-                this.R = false;
-            }
-            if (this.R) {
-                Path path = this.e;
-                path.reset();
-                float b = b(rectF.centerX(), rectF.centerY(), rectF5.centerX(), rectF5.centerY());
-                float b2 = b(rectF.centerX(), rectF.centerY(), rectF4.centerX(), rectF4.centerY());
-                a(path, rectF, b, b2, false, false);
-                float f6 = -90.0f;
-                if (z) {
-                    f = b(rectF4.centerX(), rectF4.centerY(), (rectF3.height() / 2.0f) + rectF3.left, rectF3.centerY());
-                } else {
-                    f = -90.0f;
-                }
-                float k = k(b2);
-                float f7 = f;
-                a(path, rectF4, k, f7, true, true);
-                if (!z) {
-                    path.lineTo((rectF3.height() / 2.0f) + rectF3.left, rectF3.bottom);
-                }
-                float f8 = rectF3.left;
-                float f9 = rectF3.bottom;
-                RectF rectF6 = c0;
-                rectF6.set(f8, rectF3.top, rectF3.height() + f8, f9);
-                a(path, rectF6, k(f7), -90.0f, false, false);
-                path.lineTo(rectF3.right - (rectF3.height() / 2.0f), rectF3.top);
-                if (z2) {
-                    f6 = b(rectF5.centerX(), rectF5.centerY(), rectF3.right - (rectF3.height() / 2.0f), rectF3.centerY());
-                }
-                rectF6.set(rectF3.right - rectF3.height(), rectF3.top, rectF3.right, rectF3.bottom);
-                a(path, rectF6, -90.0f, k(f6), false, false);
-                if (!z2) {
-                    path.lineTo(rectF5.centerX(), rectF3.bottom);
-                }
-                a(path, rectF5, f6, k(b), true, true);
-                path.close();
-            }
+        if (this.b) {
+            f = 8.0f;
+        } else {
+            f = 10.0f;
         }
-    }
-
-    public final void d() {
-        this.b0.start();
-        this.P = true;
-        if (this.N && !this.U) {
-            hm0 hm0Var = new hm0(new p68(this, (byte) 25));
-            this.Q = hm0Var;
-            RectF rectF = this.r;
-            hm0Var.b((int) rectF.width(), (int) (rectF.height() + bm.M(30.0f)), 4.0f, bm.M(10.0f));
-        }
-        invalidateSelf();
+        return am.M(f);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        f(canvas, false, 255);
-    }
-
-    public final void e() {
-        m99[] m99VarArr;
-        this.E.setHideSideButtonByQuickShare(false);
-        if (!this.U) {
-            this.U = true;
-            Bitmap bitmap = this.J;
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-            hm0 hm0Var = this.Q;
-            if (hm0Var != null) {
-                hm0Var.a();
-            }
-            for (m99 m99Var : this.x) {
-                hm0 hm0Var2 = m99Var.f;
-                if (hm0Var2 != null) {
-                    hm0Var2.a();
-                }
-                hm0 hm0Var3 = m99Var.e;
-                if (hm0Var3 != null) {
-                    hm0Var3.a();
-                }
-            }
-        }
-    }
-
-    public final void f(android.graphics.Canvas r32, boolean r33, int r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p99.f(android.graphics.Canvas, boolean, int):void");
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    public final int i() {
-        return bm.M((53 * this.x.length) + 7);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        ObjectAnimator objectAnimator = this.a0;
-        rz8 rz8Var = this.b;
-        if (animator == objectAnimator) {
-            this.E.setHideSideButtonByQuickShare(false);
-            this.N = true;
-            invalidateSelf();
-            if (this.O) {
-                rz8Var.run();
-            }
-        } else if (animator == this.b0) {
-            this.O = true;
-            invalidateSelf();
-            l31 l31Var = this.X;
-            if (l31Var != null) {
-                l31Var.a.setVisibility(0);
-            }
-            if (this.N) {
-                rz8Var.run();
-            }
-        }
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

@@ -1,12 +1,5 @@
 package defpackage;
-public interface iga {
-    boolean e();
-
-    long g();
-
-    boolean s(sg6 sg6Var);
-
-    long t();
-
-    void u(long j);
+public final class iga extends s7f {
+    public static final iga b = new s7f();
+    public static final iga c = new s7f();
 }

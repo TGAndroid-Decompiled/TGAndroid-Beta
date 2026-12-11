@@ -1,5 +1,5 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class yte extends jse implements u9f, RandomAccess {
+public final class yte {
+    public static final yte b = new yte();
+    public final msd a = new msd(new Object());
 }

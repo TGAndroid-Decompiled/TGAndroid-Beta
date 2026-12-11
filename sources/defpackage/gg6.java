@@ -1,12 +1,18 @@
 package defpackage;
+public final class gg6 {
+    public final byte a;
+    public final long b;
 
-import java.io.IOException;
-public interface gg6 {
-    void Q0(jg6 jg6Var, long j, long j2, int i);
+    public gg6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
 
-    hg6 d2(jg6 jg6Var, long j, long j2, IOException iOException, int i);
-
-    void f0(jg6 jg6Var, long j, long j2);
-
-    void h(jg6 jg6Var, long j, long j2, boolean z);
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
+        }
+        return false;
+    }
 }

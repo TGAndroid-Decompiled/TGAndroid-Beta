@@ -11,9 +11,9 @@ public class ContactsWidgetService extends RemoteViewsService {
         Context applicationContext = getApplicationContext();
         ?? obj = new Object();
         obj.a = new ArrayList();
-        obj.g = new wn6();
+        obj.g = new vn6();
         obj.b = applicationContext;
-        nwb.S(applicationContext);
+        jwb.S(applicationContext);
         boolean z = false;
         int intExtra = intent.getIntExtra("appWidgetId", 0);
         obj.c = intExtra;

@@ -1,46 +1,38 @@
 package defpackage;
-public final class gsf extends etf {
-    public final transient int h;
-    public final transient int n;
-    public final etf r;
+public final class gsf implements qtf {
+    public static final gsf b = new gsf((byte) 0);
+    public final byte a;
 
-    public gsf(etf etfVar, int i, int i2) {
-        super((byte) 3);
-        this.r = etfVar;
-        this.h = i;
-        this.n = i2;
+    public gsf(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final Object get(int i) {
-        nhf.a(i, this.n);
-        return this.r.get(i + this.h);
+    public final fuf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (isf.class.isAssignableFrom(cls)) {
+                    try {
+                        return (fuf) isf.k(cls.asSubclass(isf.class)).h(3, null);
+                    } catch (Exception e) {
+                        odc.g("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
+                    }
+                }
+                ih6.i("Unsupported message type: ".concat(cls.getName()));
+                return null;
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 
     @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final etf subList(int i, int i2) {
-        nhf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return isf.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

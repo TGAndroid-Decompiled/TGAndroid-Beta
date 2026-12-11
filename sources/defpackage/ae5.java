@@ -14,13 +14,13 @@ public final class ae5 extends LinearLayout {
         super(context);
         setOrientation(0);
         setGravity(17);
-        setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
-        LinearLayout a = a(2131232341, kh6.M0(2131745935, null));
+        setPadding(am.M(3.0f), am.M(3.0f), am.M(3.0f), am.M(3.0f));
+        LinearLayout a = a(2131232341, jh6.M0(2131745927, null));
         this.c = a;
-        addView(a, k1f.o(-2, -1));
-        LinearLayout a2 = a(2131231736, kh6.M0(2131751293, null));
+        addView(a, b1f.o(-2, -1));
+        LinearLayout a2 = a(2131231736, jh6.M0(2131751294, null));
         this.b = a2;
-        addView(a2, k1f.o(-2, -1));
+        addView(a2, b1f.o(-2, -1));
     }
 
     public final LinearLayout a(int i, String str) {
@@ -28,16 +28,16 @@ public final class ae5 extends LinearLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(17);
-        linearLayout.setPadding(bm.M(25.0f), bm.M(7.0f), bm.M(25.0f), bm.M(7.0f));
-        linearLayout.addView(bh4.k(context, i), k1f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        linearLayout.setPadding(am.M(25.0f), am.M(7.0f), am.M(25.0f), am.M(7.0f));
+        linearLayout.addView(ah4.k(context, i), b1f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
         TextView textView = new TextView(context);
         textView.setGravity(16);
         textView.setText(str);
         textView.setTextSize(2, 14.0f);
         textView.setSingleLine(true);
         textView.setTextColor(-1);
-        linearLayout.addView(textView, k1f.o(-2, -2));
-        w7f.a(linearLayout);
+        linearLayout.addView(textView, b1f.o(-2, -2));
+        n7f.a(linearLayout);
         return linearLayout;
     }
 

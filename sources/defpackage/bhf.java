@@ -1,13 +1,24 @@
 package defpackage;
+public enum bhf implements jvd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public abstract class bhf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, uif uifVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(uifVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(uifVar) != obj && atomicReferenceFieldUpdater.get(uifVar) != obj) {
-                return false;
-            }
-        }
-        return true;
+    bhf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

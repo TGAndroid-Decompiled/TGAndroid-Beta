@@ -12,9 +12,9 @@ import android.view.TextureView;
 import android.view.View;
 import android.widget.ImageView;
 import org.telegram.messenger.ImageReceiver;
-public final class uf5 extends yuc {
+public final class uf5 extends puc {
     public float h0;
-    public final ue2 i0;
+    public final te2 i0;
     public final zg5 j0;
     public final TextPaint k0;
     public final StaticLayout l0;
@@ -27,10 +27,10 @@ public final class uf5 extends yuc {
     public final float s0;
     public final yf5 t0;
 
-    public uf5(yf5 yf5Var, Context context, ue2 ue2Var, zg5 zg5Var, TextPaint textPaint, StaticLayout staticLayout, TextPaint textPaint2, String str, float f, StaticLayout staticLayout2, xe5 xe5Var, String str2, float f2) {
+    public uf5(yf5 yf5Var, Context context, te2 te2Var, zg5 zg5Var, TextPaint textPaint, StaticLayout staticLayout, TextPaint textPaint2, String str, float f, StaticLayout staticLayout2, xe5 xe5Var, String str2, float f2) {
         super(context, false, false, true, true);
         this.t0 = yf5Var;
-        this.i0 = ue2Var;
+        this.i0 = te2Var;
         this.j0 = zg5Var;
         this.k0 = textPaint;
         this.l0 = staticLayout;
@@ -52,13 +52,13 @@ public final class uf5 extends yuc {
     @Override
     public final void b() {
         int i;
-        ve2 ve2Var;
+        ue2 ue2Var;
         invalidate();
         yf5 yf5Var = this.t0;
         boolean z = yf5Var.s0;
-        xuc xucVar = this.d;
-        if (!z && xucVar.getAlpha() != 1.0f) {
-            xucVar.animate().setDuration(300L).alpha(1.0f);
+        ouc oucVar = this.d;
+        if (!z && oucVar.getAlpha() != 1.0f) {
+            oucVar.animate().setDuration(300L).alpha(1.0f);
         }
         TextureView textureView = this.e;
         if (textureView != null && textureView.getAlpha() != 1.0f) {
@@ -69,14 +69,14 @@ public final class uf5 extends yuc {
             int i2 = (yf5Var.x0.getAlpha() > 1.0f ? 1 : (yf5Var.x0.getAlpha() == 1.0f ? 0 : -1));
             ImageView imageView2 = yf5Var.x0;
             if (i2 == 0) {
-                imageView2.animate().alpha(0.0f).setDuration(300L).setListener(new cx4(this, (byte) 6)).start();
+                imageView2.animate().alpha(0.0f).setDuration(300L).setListener(new ax4(this, (byte) 6)).start();
             } else if (imageView2.getParent() != null) {
                 yf5Var.a.removeView(yf5Var.x0);
             }
         }
-        int i3 = xucVar.f;
-        if (i3 != 0 && (i = xucVar.e) != 0 && (ve2Var = yf5Var.x) != null) {
-            ve2Var.a(i, i3, this.i0);
+        int i3 = oucVar.f;
+        if (i3 != 0 && (i = oucVar.e) != 0 && (ue2Var = yf5Var.x) != null) {
+            ue2Var.a(i, i3, this.i0);
         }
     }
 
@@ -98,17 +98,17 @@ public final class uf5 extends yuc {
         float f11;
         float f12;
         yf5 yf5Var = this.t0;
-        l63 l63Var = yf5Var.u0;
+        j63 j63Var = yf5Var.u0;
         Drawable drawable = yf5Var.v0;
         uf5 uf5Var = yf5Var.a;
         ImageReceiver imageReceiver = yf5Var.l0;
         ny0 ny0Var = yf5Var.O;
-        xuc xucVar = this.d;
-        boolean z = xucVar.c.P;
+        ouc oucVar = this.d;
+        boolean z = oucVar.c.P;
         TextPaint textPaint = this.k0;
-        ue2 ue2Var = this.i0;
+        te2 te2Var = this.i0;
         zg5 zg5Var = this.j0;
-        if (z && ((xucVar.getAlpha() == 1.0f || this.e.getAlpha() == 1.0f) && !yf5Var.s0)) {
+        if (z && ((oucVar.getAlpha() == 1.0f || this.e.getAlpha() == 1.0f) && !yf5Var.s0)) {
             f = 255.0f;
         } else {
             float f13 = yf5Var.k0;
@@ -141,20 +141,20 @@ public final class uf5 extends yuc {
                 imageReceiver.setAlpha(yf5Var.k0);
                 imageReceiver.h(canvas, null);
             }
-            ve2 ve2Var = yf5Var.x;
-            if (ve2Var == ue2Var.z) {
+            ue2 ue2Var = yf5Var.x;
+            if (ue2Var == te2Var.z) {
                 if (yf5Var.b || !zg5Var.b) {
-                    float M = bm.M(48.0f);
+                    float M = am.M(48.0f);
                     textPaint.setAlpha(255);
                     canvas.save();
-                    canvas.translate((M / 2.0f) + (((getMeasuredWidth() - M) / 2.0f) - (bm.M(400.0f) / 2.0f)), ((getMeasuredHeight() / 2) - M) + M + bm.M(10.0f));
+                    canvas.translate((M / 2.0f) + (((getMeasuredWidth() - M) / 2.0f) - (am.M(400.0f) / 2.0f)), ((getMeasuredHeight() / 2) - M) + M + am.M(10.0f));
                     this.l0.draw(canvas);
                     canvas.restore();
                 }
                 if (ny0Var.getVisibility() != 4) {
                     ny0Var.setVisibility(4);
                 }
-            } else if (ve2Var.b && ve2Var.a.self) {
+            } else if (ue2Var.b && ue2Var.a.self) {
                 if (ny0Var.getVisibility() != 0) {
                     ny0Var.setVisibility(0);
                     ny0Var.setScaleX(1.0f);
@@ -165,10 +165,10 @@ public final class uf5 extends yuc {
                 } else {
                     f3 = zg5Var.c;
                 }
-                int M2 = bm.M(33.0f);
+                int M2 = am.M(33.0f);
                 if (!yf5Var.r && !yf5Var.b) {
                     float f16 = M2;
-                    float M3 = bm.M(10.0f);
+                    float M3 = am.M(10.0f);
                     float f17 = 1.0f - zg5Var.c;
                     f4 = 400.0f;
                     if (!yf5Var.h && !yf5Var.f) {
@@ -179,7 +179,7 @@ public final class uf5 extends yuc {
                     g = (int) ((Math.max(f17, f9) * M3) + f16);
                 } else {
                     f4 = 400.0f;
-                    g = (int) lu2.g(bm.M(39.0f), zg5Var.c, bm.M(10.0f), M2);
+                    g = (int) ku2.g(am.M(39.0f), zg5Var.c, am.M(10.0f), M2);
                 }
                 int measuredWidth = (getMeasuredWidth() - g) / 2;
                 boolean z2 = yf5Var.h;
@@ -202,16 +202,16 @@ public final class uf5 extends yuc {
                         f6 = zg5Var.n;
                     }
                 }
-                float measuredHeight = ((getMeasuredHeight() - g) / 2) - bm.M(28.0f);
+                float measuredHeight = ((getMeasuredHeight() - g) / 2) - am.M(28.0f);
                 float f18 = f3;
-                float M4 = bm.M(17.0f);
-                float M5 = bm.M(74.0f);
+                float M4 = am.M(17.0f);
+                float M5 = am.M(74.0f);
                 if (!yf5Var.b && !yf5Var.r) {
                     f7 = f2;
                 } else {
                     f7 = zg5Var.c;
                 }
-                int M6 = (int) ((bm.M(17.0f) * f6) + (measuredHeight - (((f7 * M5) + M4) * f18)));
+                int M6 = (int) ((am.M(17.0f) * f6) + (measuredHeight - (((f7 * M5) + M4) * f18)));
                 int i3 = M6 + g;
                 drawable.setBounds(measuredWidth, M6, measuredWidth + g, i3);
                 drawable.draw(canvas);
@@ -229,14 +229,14 @@ public final class uf5 extends yuc {
                         ny0Var.setAlpha((1.0f - f5) * max);
                     }
                     i2 = i3;
-                    canvas.drawText(this.n0, (g / 2.0f) + (measuredWidth - (this.o0 / 2.0f)), bm.M(32.0f) + i3, textPaint2);
+                    canvas.drawText(this.n0, (g / 2.0f) + (measuredWidth - (this.o0 / 2.0f)), am.M(32.0f) + i3, textPaint2);
                 }
-                ny0Var.setTranslationY(((bm.M(72.0f) + i2) + yf5Var.p0) - this.O);
+                ny0Var.setTranslationY(((am.M(72.0f) + i2) + yf5Var.p0) - this.O);
                 ny0Var.setTranslationX(((getMeasuredWidth() - ny0Var.getMeasuredWidth()) / 2.0f) - this.P);
                 if (zg5Var.c < 1.0f && f5 < 1.0f) {
                     textPaint.setAlpha((int) ((1.0d - Math.max(f8, f5)) * 255.0d));
                     canvas.save();
-                    canvas.translate((g / 2.0f) + (measuredWidth - (bm.M(f4) / 2.0f)), bm.M(10.0f) + i2);
+                    canvas.translate((g / 2.0f) + (measuredWidth - (am.M(f4) / 2.0f)), am.M(10.0f) + i2);
                     this.p0.draw(canvas);
                     canvas.restore();
                 }
@@ -244,39 +244,39 @@ public final class uf5 extends yuc {
                 if (ny0Var.getVisibility() != 4) {
                     ny0Var.setVisibility(4);
                 }
-                qf1 qf1Var = this.q0.f4;
-                Paint paint2 = qf1Var.c;
-                Matrix matrix = qf1Var.i;
+                pf1 pf1Var = this.q0.f4;
+                Paint paint2 = pf1Var.c;
+                Matrix matrix = pf1Var.i;
                 long currentTimeMillis = System.currentTimeMillis();
-                long j = qf1Var.h;
+                long j = pf1Var.h;
                 if (j != 0) {
                     long j2 = currentTimeMillis - j;
                     if (j2 > 10) {
-                        float f20 = (((float) j2) / 500.0f) + qf1Var.g;
-                        qf1Var.g = f20;
+                        float f20 = (((float) j2) / 500.0f) + pf1Var.g;
+                        pf1Var.g = f20;
                         if (f20 > 4.0f) {
-                            qf1Var.g = 0.0f;
-                            mk8 mk8Var = qf1Var.p;
-                            if (mk8Var != null) {
-                                mk8Var.run();
+                            pf1Var.g = 0.0f;
+                            ok8 ok8Var = pf1Var.p;
+                            if (ok8Var != null) {
+                                ok8Var.run();
                             }
                         }
-                        qf1Var.h = currentTimeMillis;
+                        pf1Var.h = currentTimeMillis;
                     }
                 } else {
-                    qf1Var.h = currentTimeMillis;
+                    pf1Var.h = currentTimeMillis;
                 }
-                float f21 = qf1Var.g;
+                float f21 = pf1Var.g;
                 if (f21 <= 1.0f) {
-                    int i4 = qf1Var.f;
-                    matrix.setTranslate((((i4 + (i << 1)) * f21) - qf1Var.e) - yf5Var.getX(), 0.0f);
-                    qf1Var.b.setLocalMatrix(matrix);
-                    qf1Var.d.setLocalMatrix(matrix);
-                    RectF rectF = bm.P;
+                    int i4 = pf1Var.f;
+                    matrix.setTranslate((((i4 + (i << 1)) * f21) - pf1Var.e) - yf5Var.getX(), 0.0f);
+                    pf1Var.b.setLocalMatrix(matrix);
+                    pf1Var.d.setLocalMatrix(matrix);
+                    RectF rectF = am.P;
                     rectF.set(uf5Var.P, uf5Var.O, uf5Var.getMeasuredWidth() - uf5Var.P, uf5Var.getMeasuredHeight() - uf5Var.O);
-                    canvas.drawRect(rectF, qf1Var.a);
-                    if (qf1Var.k) {
-                        if (qf1Var.l) {
+                    canvas.drawRect(rectF, pf1Var.a);
+                    if (pf1Var.k) {
+                        if (pf1Var.l) {
                             rectF.inset(paint2.getStrokeWidth() / 2.0f, paint2.getStrokeWidth() / 2.0f);
                         }
                         float f22 = uf5Var.b;
@@ -292,11 +292,11 @@ public final class uf5 extends yuc {
             yf5Var.x0.setScaleY(uf5Var.d.getScaleY());
         }
         super.dispatchDraw(canvas);
-        float measuredHeight2 = (getMeasuredHeight() - this.O) - bm.M(80.0f);
-        if (yf5Var.x != ue2Var.z) {
+        float measuredHeight2 = (getMeasuredHeight() - this.O) - am.M(80.0f);
+        if (yf5Var.x != te2Var.z) {
             canvas.save();
             if ((yf5Var.b || yf5Var.r) && !xe5.q5 && !xe5.r5) {
-                measuredHeight2 = j07.B(1.0f, zg5Var.a0, bm.M(90.0f) * zg5Var.c, measuredHeight2);
+                measuredHeight2 = xz6.B(1.0f, zg5Var.a0, am.M(90.0f) * zg5Var.c, measuredHeight2);
             }
             f10 = 0.0f;
             canvas.translate(0.0f, measuredHeight2);
@@ -344,13 +344,13 @@ public final class uf5 extends yuc {
         }
         float f29 = f26 * f12;
         if (f29 > 0.0f) {
-            float M7 = bm.M(48.0f);
+            float M7 = am.M(48.0f);
             float measuredWidth2 = (getMeasuredWidth() - M7) / 2.0f;
             float measuredHeight3 = (getMeasuredHeight() - M7) / 2.0f;
-            if (yf5Var.x == ue2Var.z) {
+            if (yf5Var.x == te2Var.z) {
                 measuredHeight3 -= M7 / 2.5f;
             }
-            RectF rectF2 = bm.P;
+            RectF rectF2 = am.P;
             float f30 = measuredHeight3 + M7;
             rectF2.set((int) measuredWidth2, (int) measuredHeight3, (int) (measuredWidth2 + M7), (int) f30);
             if (f29 != 1.0f) {
@@ -358,13 +358,13 @@ public final class uf5 extends yuc {
             } else {
                 canvas.save();
             }
-            l63Var.setBounds((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
-            l63Var.draw(canvas);
+            j63Var.setBounds((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
+            j63Var.draw(canvas);
             canvas.restore();
             float f31 = f29 * zg5Var.c;
-            if (f31 > 0.0f && yf5Var.x != ue2Var.z) {
+            if (f31 > 0.0f && yf5Var.x != te2Var.z) {
                 textPaint.setAlpha((int) (f31 * f));
-                canvas.drawText(this.r0, (M7 / 2.0f) + (measuredWidth2 - (this.s0 / 2.0f)), f30 + bm.M(16.0f), textPaint);
+                canvas.drawText(this.r0, (M7 / 2.0f) + (measuredWidth2 - (this.s0 / 2.0f)), f30 + am.M(16.0f), textPaint);
             }
         }
     }
@@ -408,12 +408,12 @@ public final class uf5 extends yuc {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        ve2 ve2Var;
+        ue2 ue2Var;
         yf5 yf5Var = this.t0;
         uf5 uf5Var = yf5Var.a;
         boolean z2 = yf5Var.w;
-        xuc xucVar = this.d;
-        if (z2 && yf5Var.R && xucVar.f != 0 && xucVar.e != 0) {
+        ouc oucVar = this.d;
+        if (z2 && yf5Var.R && oucVar.f != 0 && oucVar.e != 0) {
             if (yf5Var.h) {
                 uf5Var.b0 = (byte) 1;
             } else if (yf5Var.b) {
@@ -428,9 +428,9 @@ public final class uf5 extends yuc {
             yf5Var.R = false;
         }
         super.onLayout(z, i, i2, i3, i4);
-        int i6 = xucVar.f;
-        if (i6 != 0 && (i5 = xucVar.e) != 0 && (ve2Var = yf5Var.x) != null) {
-            ve2Var.a(i5, i6, this.i0);
+        int i6 = oucVar.f;
+        if (i6 != 0 && (i5 = oucVar.e) != 0 && (ue2Var = yf5Var.x) != null) {
+            ue2Var.a(i5, i6, this.i0);
         }
     }
 

@@ -1,29 +1,47 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class y39 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final d49 b;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class y39 extends gs4 {
+    public final m0a b;
+    public final yq3 c;
+    public final AtomicBoolean d;
 
-    public y39(d49 d49Var, byte b) {
-        this.a = b;
-        this.b = d49Var;
+    public y39(m0a m0aVar) {
+        super(m0aVar);
+        this.b = m0aVar;
+        this.c = new yq3();
+        this.d = new AtomicBoolean(false);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        d49 d49Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d49Var.R = floatValue;
-                d49Var.r.setUseGyroscope(floatValue);
-                return;
-            default:
-                d49Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d49Var.e();
-                return;
+    public final void a(long j, int i, int i2, int i3, cac cacVar) {
+        h().a(j, i, i2, i3, cacVar);
+    }
+
+    @Override
+    public final void b(o58 o58Var, int i, int i2) {
+        h().b(o58Var, i, i2);
+    }
+
+    @Override
+    public final int c(g93 g93Var, int i, boolean z) {
+        return h().c(g93Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, o58 o58Var) {
+        h().e(i, o58Var);
+    }
+
+    @Override
+    public final int f(g93 g93Var, int i, boolean z) {
+        return h().f(g93Var, i, z);
+    }
+
+    public final dac h() {
+        if (this.d.get()) {
+            return this.c;
         }
+        return this.b;
     }
 }

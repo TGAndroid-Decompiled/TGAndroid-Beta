@@ -1,41 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xib implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gkb b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class xib extends zo7 {
+    private final Path O;
+    public final bkb P;
 
-    public xib(gkb gkbVar, byte b) {
-        this.a = b;
-        this.b = gkbVar;
+    public xib(bkb bkbVar, Activity activity, e83 e83Var, cn0 cn0Var) {
+        super(activity, e83Var, cn0Var);
+        this.P = bkbVar;
+        this.O = new Path();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gkb gkbVar = this.b;
-        switch (b) {
-            case 0:
-                gkbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                gkbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 2:
-                gkbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                gkbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                gkbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                gkbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gkbVar.m();
-                gkbVar.r.invalidate();
-                gkbVar.n.invalidate();
-                return;
+    public final void a(gn0 gn0Var, Canvas canvas, RectF rectF, float f) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
         }
+        canvas.save();
+        this.O.rewind();
+        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.O);
+        canvas.translate(0.0f, 0.0f);
+        gn0Var.b(canvas, true);
+        canvas.restore();
     }
 }

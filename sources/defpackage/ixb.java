@@ -1,6 +1,6 @@
 package defpackage;
-
-import android.view.View;
 public interface ixb {
-    int e(View view);
+    void a(float f);
+
+    void b();
 }

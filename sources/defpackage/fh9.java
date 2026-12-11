@@ -1,22 +1,54 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class fh9 {
-    public final gh9 a;
+import java.util.Map;
+public final class fh9 extends nu5 {
+    public final transient fu5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    public fh9(gh9 gh9Var) {
-        this.a = gh9Var;
+    public fh9(fu5 fu5Var, Object[] objArr, int i, int i2) {
+        this.d = fu5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        gh9 gh9Var = this.a;
-        gh9Var.g = string;
-        gh9Var.h = bundle.getString("transferableTitle");
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final bic iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final bu5 r() {
+        return new eh9(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

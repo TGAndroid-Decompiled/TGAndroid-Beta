@@ -15,9 +15,9 @@ public final class u61 extends w61 {
         int i2 = this.f;
         if (((i2 - (i + 1)) | i) < 0) {
             if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(op9.k(i, "Index < 0: "));
+                throw new ArrayIndexOutOfBoundsException(gp9.k(i, "Index < 0: "));
             }
-            throw new ArrayIndexOutOfBoundsException(k10.h(i, i2, "Index > length: ", ", "));
+            throw new ArrayIndexOutOfBoundsException(j10.h(i, i2, "Index > length: ", ", "));
         }
         return this.b[this.e + i];
     }

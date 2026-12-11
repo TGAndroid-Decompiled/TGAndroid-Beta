@@ -1,57 +1,89 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-public final class pt3 implements Runnable {
-    public final byte a;
-    public final qt3 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class pt3 implements Parcelable {
+    public static final Parcelable.Creator<pt3> CREATOR = new p41((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public pt3(qt3 qt3Var, byte b) {
-        this.a = b;
-        this.b = qt3Var;
+    public pt3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = nkc.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
+    }
+
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = x61.b;
+        UUID uuid3 = this.b;
+        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qt3 qt3Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    int i = qt3Var.x + 0;
-                    Bitmap bitmap = qt3Var.b;
-                    if (bitmap == null || bitmap.getWidth() != qt3Var.y || qt3Var.b.getHeight() != i) {
-                        Bitmap bitmap2 = qt3Var.b;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                        }
-                        qt3Var.b = Bitmap.createBitmap(qt3Var.y, i, Bitmap.Config.ARGB_8888);
-                        qt3Var.c = new Canvas(qt3Var.b);
-                    }
-                    qt3Var.b.eraseColor(0);
-                    qt3Var.c.save();
-                    qt3Var.c.translate(0.0f, 0);
-                    qt3Var.c(qt3Var.c);
-                    qt3Var.c.restore();
-                    qt3Var.b.prepareToDraw();
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    qt3Var.F = true;
-                }
-                bm.f3(qt3Var.I);
-                return;
-            default:
-                qt3Var.f = false;
-                qt3Var.g();
-                if (!qt3Var.a) {
-                    qt3Var.j();
-                    return;
-                } else if (qt3Var.w == qt3Var.K) {
-                    qt3Var.H = true;
-                    return;
-                } else {
-                    return;
-                }
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pt3)) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        pt3 pt3Var = (pt3) obj;
+        if (!Objects.equals(this.c, pt3Var.c) || !Objects.equals(this.d, pt3Var.d) || !Objects.equals(this.b, pt3Var.b) || !Arrays.equals(this.e, pt3Var.e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = this.a;
+        if (i == 0) {
+            int hashCode2 = this.b.hashCode() * 31;
+            String str = this.c;
+            if (str == null) {
+                hashCode = 0;
+            } else {
+                hashCode = str.hashCode();
+            }
+            int hashCode3 = Arrays.hashCode(this.e) + ku2.i((hashCode2 + hashCode) * 31, 31, this.d);
+            this.a = hashCode3;
+            return hashCode3;
+        }
+        return i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
+    }
+
+    public pt3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = tl7.n(str2);
+        this.e = bArr;
     }
 }

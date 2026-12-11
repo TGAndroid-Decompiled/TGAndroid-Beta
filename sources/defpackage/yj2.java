@@ -28,13 +28,13 @@ public final class yj2 implements ValueAnimator.AnimatorUpdateListener {
                 ck2Var.invalidateSelf();
                 return;
             case 1:
-                gcb gcbVar = (gcb) obj2;
-                gcbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gcbVar.invalidate();
-                ((u2a) obj).invalidate();
+                ccb ccbVar = (ccb) obj2;
+                ccbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ccbVar.invalidate();
+                ((l2a) obj).invalidate();
                 return;
             default:
-                ((mrc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((crc) obj2).D((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class o40 implements fv3 {
+public final class o40 implements dv3 {
     public int a;
 
     @Override

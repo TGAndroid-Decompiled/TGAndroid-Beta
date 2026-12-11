@@ -12,8 +12,8 @@ public final class qt implements Collection, Set {
     public int c;
 
     public qt(int i) {
-        this.a = at3.c;
-        this.b = at3.e;
+        this.a = ys3.c;
+        this.b = ys3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -26,12 +26,12 @@ public final class qt implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = o0e.a(this, null, 0);
+            a = h0e.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = o0e.a(this, obj, hashCode);
+            a = h0e.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -55,7 +55,7 @@ public final class qt implements Collection, Set {
                     rt.d(0, objArr.length, 6, objArr, this.b);
                 }
             } else {
-                vg.b();
+                ug.b();
                 return false;
             }
         }
@@ -76,7 +76,7 @@ public final class qt implements Collection, Set {
                 return true;
             }
         }
-        vg.b();
+        ug.b();
         return false;
     }
 
@@ -103,7 +103,7 @@ public final class qt implements Collection, Set {
             }
             return z;
         }
-        vg.b();
+        ug.b();
         return false;
     }
 
@@ -111,24 +111,24 @@ public final class qt implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = at3.c;
-            this.b = at3.e;
+            this.a = ys3.c;
+            this.b = ys3.e;
             i = 0;
             this.c = 0;
         }
         if (i == 0) {
             return;
         }
-        vg.b();
+        ug.b();
     }
 
     @Override
     public final boolean contains(Object obj) {
         int a;
         if (obj == null) {
-            a = o0e.a(this, null, 0);
+            a = h0e.a(this, null, 0);
         } else {
-            a = o0e.a(this, obj, obj.hashCode());
+            a = h0e.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -207,7 +207,7 @@ public final class qt implements Collection, Set {
         if (i2 == this.c) {
             this.c = i3;
         } else {
-            vg.b();
+            ug.b();
         }
     }
 
@@ -239,9 +239,9 @@ public final class qt implements Collection, Set {
     public final boolean remove(Object obj) {
         int a;
         if (obj == null) {
-            a = o0e.a(this, null, 0);
+            a = h0e.a(this, null, 0);
         } else {
-            a = o0e.a(this, obj, obj.hashCode());
+            a = h0e.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -285,7 +285,7 @@ public final class qt implements Collection, Set {
                             }
                             Object next = it.next();
                             if (i3 >= 0) {
-                                if (hx5.a(obj, next)) {
+                                if (fx5.a(obj, next)) {
                                     i2 = i3;
                                     break;
                                 }

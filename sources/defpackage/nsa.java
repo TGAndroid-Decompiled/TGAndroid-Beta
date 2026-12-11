@@ -1,136 +1,82 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import java.util.Arrays;
+import java.util.Random;
 public final class nsa {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public ve8[] i;
-    public Set j;
-    public vj6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new msa(context, (ShortcutInfo) it.next()).a());
+    public nsa(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
         }
-        return arrayList;
     }
 
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
+    public final nsa a() {
+        return new nsa(new Random(this.a.nextLong()));
     }
 
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(yye.a(iconCompat, this.a));
+    public final nsa b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ve8[] ve8VarArr = this.i;
-            if (ve8VarArr != null && ve8VarArr.length > 0) {
-                int length = ve8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    ve8 ve8Var = this.i[i];
-                    ve8Var.getClass();
-                    personArr[i] = fp.G(ve8Var);
-                    i++;
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 < i2 && i6 == iArr2[i5]) {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            } else {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
                 }
-                intents.setPersons(personArr);
+                i6 = i8;
             }
-            vj6 vj6Var = this.k;
-            if (vj6Var != null) {
-                intents.setLocusId(vj6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            ve8[] ve8VarArr2 = this.i;
-            if (ve8VarArr2 != null && ve8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", ve8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    ve8 ve8Var2 = this.i[i];
-                    ve8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = ve8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
-                    }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", ve8Var2.c);
-                    persistableBundle4.putString("key", ve8Var2.d);
-                    persistableBundle4.putBoolean("isBot", ve8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", ve8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
-                }
-            }
-            vj6 vj6Var2 = this.k;
-            if (vj6Var2 != null) {
-                this.n.putString("extraLocusId", vj6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.l(intents);
+        return new nsa(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 < 0) {
+            return -1;
         }
-        return intents.build();
+        return this.b[i2];
+    }
+
+    public nsa() {
+        this(new Random());
+    }
+
+    public nsa(Random random) {
+        this(new int[0], random);
     }
 }

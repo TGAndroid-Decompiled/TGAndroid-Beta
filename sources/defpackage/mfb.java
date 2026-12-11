@@ -1,107 +1,40 @@
 package defpackage;
+public final class mfb implements Runnable {
+    public final byte a;
+    public final nfb b;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-public final class mfb extends View {
-    public Paint a;
-    public boolean b;
-    public fsa c;
-    public gn d;
-    public gn e;
-    public float f;
-
-    public final void a(boolean z) {
-        fsa fsaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
-            }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
-        }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.e(true, f2);
-        }
-        invalidate();
-        this.b = true;
-        bm.r(fsaVar);
-        bm.g3(fsaVar, 2000L);
-    }
-
-    public final void b() {
-        int i;
-        fsa fsaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        if (Build.VERSION.SDK_INT >= 28) {
-            i = audioManager.getStreamMinVolume(3);
-        } else {
-            i = 0;
-        }
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= i) {
-            a(true);
-        } else if (!this.b) {
-            float f = streamVolume / streamMaxVolume;
-            this.f = f;
-            this.e.e(true, f);
-            this.b = true;
-            invalidate();
-            bm.r(fsaVar);
-            bm.g3(fsaVar, 2000L);
-        }
+    public mfb(nfb nfbVar, byte b) {
+        this.a = b;
+        this.b = nfbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        super.onDraw(canvas);
-        gn gnVar = this.e;
-        gnVar.e(false, this.f);
-        gn gnVar2 = this.d;
-        if (this.b) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        gnVar2.e(false, f);
-        if (gnVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (gnVar2.c * 255.0f));
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * gnVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
-        }
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        } else if (keyEvent.getAction() == 0 && i == 25) {
-            a(false);
-            return true;
-        } else {
-            return super.onKeyDown(i, keyEvent);
+    public final void run() {
+        byte b = this.a;
+        nfb nfbVar = this.b;
+        switch (b) {
+            case 0:
+                ofb ofbVar = nfbVar.v;
+                ofbVar.s = 0;
+                ofbVar.requestLayout();
+                pfb pfbVar = ofbVar.L;
+                pfbVar.L(pfbVar.getWidth(), pfbVar.getHeight());
+                pfbVar.requestLayout();
+                return;
+            case 1:
+                ofb ofbVar2 = nfbVar.v;
+                ofbVar2.s = 0;
+                ofbVar2.requestLayout();
+                pfb pfbVar2 = ofbVar2.L;
+                pfbVar2.L(pfbVar2.getWidth(), pfbVar2.getHeight());
+                pfbVar2.requestLayout();
+                return;
+            case 2:
+                nfbVar.v.post(new mfb(nfbVar, (byte) 3));
+                return;
+            default:
+                nfbVar.v.y = true;
+                return;
         }
     }
 }

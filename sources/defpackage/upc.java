@@ -1,12 +1,15 @@
 package defpackage;
+public final class upc {
+    public static final pd d = new pd(20, (byte) 11);
+    public int a;
+    public k89 b;
+    public k89 c;
 
-import android.view.View;
-public abstract class upc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
-    }
-
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+    public static upc a() {
+        upc upcVar = (upc) d.V();
+        if (upcVar == null) {
+            return new Object();
+        }
+        return upcVar;
     }
 }

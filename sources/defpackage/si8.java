@@ -1,27 +1,22 @@
 package defpackage;
 
-import android.net.Uri;
-public final class si8 implements glc {
-    public final byte a;
-    public final bj8 b;
+import org.telegram.ui.PhotoViewer;
+public final class si8 extends d6 {
+    public final ewb a;
+    public final PhotoViewer b;
 
-    public si8(bj8 bj8Var, byte b) {
-        this.a = b;
-        this.b = bj8Var;
+    public si8(PhotoViewer photoViewer, ewb ewbVar) {
+        this.b = photoViewer;
+        this.a = ewbVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        bj8 bj8Var = this.b;
-        Uri uri = (Uri) obj;
-        switch (b) {
-            case 0:
-                new m41(bj8Var.b.f0, null).m(l41.r, 1, -115203550, -1, null).j();
-                return;
-            default:
-                new m41(bj8Var.b.f0, null).m(l41.r, 1, -115203550, -1, null).j();
-                return;
-        }
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.si8.a():boolean");
+    }
+
+    @Override
+    public final void b(int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.si8.b(int):void");
     }
 }

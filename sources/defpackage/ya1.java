@@ -29,7 +29,7 @@ public final class ya1 implements VideoSink {
                 ((za1) this.b).b.d.onFrame(videoFrame);
                 if (z && !((za1) this.b).x) {
                     ((za1) this.b).x = true;
-                    bm.f3(((za1) this.b).y);
+                    am.f3(((za1) this.b).y);
                     return;
                 }
                 return;
@@ -37,9 +37,9 @@ public final class ya1 implements VideoSink {
                 ((og5) this.b).s = SystemClock.elapsedRealtime();
                 ((og5) this.b).w = videoFrame.getRotatedWidth();
                 ((og5) this.b).x = videoFrame.getRotatedHeight();
-                yuc yucVar = ((og5) this.b).c;
-                if (yucVar != null) {
-                    yucVar.d.onFrame(videoFrame);
+                puc pucVar = ((og5) this.b).c;
+                if (pucVar != null) {
+                    pucVar.d.onFrame(videoFrame);
                     return;
                 }
                 return;

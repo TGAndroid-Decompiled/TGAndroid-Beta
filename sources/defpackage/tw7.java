@@ -1,9 +1,32 @@
 package defpackage;
 
-import android.graphics.ImageDecoder;
-public final class tw7 implements ImageDecoder.OnHeaderDecodedListener {
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class tw7 implements ToDoubleFunction {
+    public final byte a;
+
+    public tw7(byte b) {
+        this.a = b;
+    }
+
     @Override
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new Object());
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return kza.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return kza.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return kza.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((koc) obj).a;
+        }
     }
 }

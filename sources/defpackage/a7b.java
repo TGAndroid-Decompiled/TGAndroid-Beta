@@ -1,34 +1,69 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class a7b extends ReplacementSpan {
-    public final Paint a;
-    public final dtb b;
-    public final int c;
+import android.graphics.drawable.Drawable;
+public final class a7b extends lf0 {
+    public pxa H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    public a7b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(nwb.r1(0.1f, i));
-        this.b = new dtb(str, 13.0f, bm.o());
+    public a7b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = j10.e(context2, 2131231617);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = bm.P;
-        int i6 = i3 + i5;
-        rectF.set(f, (i6 - bm.M(20.0f)) / 2.0f, bm.M(12.0f) + f + this.b.c, (bm.M(20.0f) + i6) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.a);
-        int i7 = this.c;
-        this.b.c(f + bm.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
+    public final void dispatchDraw(Canvas canvas) {
+        a7b a7bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        pxa pxaVar = this.H;
+        if (pxaVar == null) {
+            pxaVar = pxa.e(this);
+            this.H = pxaVar;
+        }
+        if (pxaVar != null) {
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.I.rewind();
+            this.I.addRoundRect(rectF, am.M(24.0f), am.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            a7bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, a7bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            a7bVar = this;
+            canvas2 = canvas;
+        }
+        int width = a7bVar.getWidth();
+        Drawable drawable = a7bVar.K;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (a7bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + a7bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + a7bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (bm.M(12.0f) + this.b.c);
+    public final void onAttachedToWindow() {
+        pxa pxaVar = this.H;
+        if (pxaVar != null) {
+            pxaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        pxa pxaVar = this.H;
+        if (pxaVar != null) {
+            pxaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

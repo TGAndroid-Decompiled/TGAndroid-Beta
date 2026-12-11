@@ -1,7 +1,7 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class fc5 extends yf9 {
+public final class fc5 extends pf9 {
     public final xe5 a;
 
     public fc5(xe5 xe5Var) {

@@ -20,10 +20,10 @@ public final class w15 extends ReplacementSpan {
         this.b = paint;
         this.c = new RectF();
         this.d = z;
-        textPaint.setTypeface(bm.q1("fonts/rmono.ttf"));
-        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setTypeface(am.q1("fonts/rmono.ttf"));
+        textPaint.setTextSize(am.M(13.0f));
         textPaint.setColor(i);
-        paint.setColor(nwb.r1(0.08f, i));
+        paint.setColor(jwb.r1(0.08f, i));
     }
 
     @Override
@@ -32,16 +32,16 @@ public final class w15 extends ReplacementSpan {
         float measureText = textPaint.measureText(charSequence, i, i2);
         float f2 = (i3 + i5) / 2.0f;
         RectF rectF = this.c;
-        rectF.set(f, f2 - bm.M(9.5f), f + measureText + bm.M(8.0f), bm.M(9.5f) + f2);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), this.b);
+        rectF.set(f, f2 - am.M(9.5f), f + measureText + am.M(8.0f), am.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), this.b);
         if (this.d) {
             int color = textPaint.getColor();
-            int r1 = nwb.r1(0.0f, color);
-            float M = f + bm.M(4.0f);
+            int r1 = jwb.r1(0.0f, color);
+            float M = f + am.M(4.0f);
             textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, r1, r1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
         }
         Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + bm.M(4.0f), lu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        canvas.drawText(charSequence, i, i2, f + am.M(4.0f), ku2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
         textPaint.setShader(null);
     }
 
@@ -50,6 +50,6 @@ public final class w15 extends ReplacementSpan {
         if (fontMetricsInt != null) {
             paint.getFontMetricsInt(fontMetricsInt);
         }
-        return bm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
+        return am.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

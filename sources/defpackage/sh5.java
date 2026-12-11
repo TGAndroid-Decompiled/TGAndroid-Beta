@@ -19,23 +19,23 @@ public final class sh5 implements View.OnClickListener {
                 ei5Var.Y = null;
                 ei5Var.a0.b();
                 ei5Var.h.b();
-                ei5Var.m0();
-                ei5Var.w0();
+                ei5Var.n0();
                 ei5Var.x0();
+                ei5Var.y0();
                 return;
             case 1:
                 ei5Var.f.r.clearFocus();
                 ei5Var.f.r.requestFocus();
-                bm.H3(ei5Var.f.r);
+                am.H3(ei5Var.f.r);
                 return;
             case 2:
-                ei5Var.s0();
+                ei5Var.t0();
                 return;
             case 3:
-                ei5Var.r0(ei5Var.o0());
+                ei5Var.s0(ei5Var.p0());
                 return;
             default:
-                ei5Var.r0(ei5Var.o0());
+                ei5Var.s0(ei5Var.p0());
                 return;
         }
     }

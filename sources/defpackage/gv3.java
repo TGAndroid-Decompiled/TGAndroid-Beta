@@ -1,6 +1,21 @@
 package defpackage;
+public enum gv3 implements dk {
+    ED256(-260),
+    ED512(-261),
+    ED25519(-8),
+    ES256(-7),
+    ECDH_HKDF_256(-25),
+    ES384(-35),
+    ES512(-36);
+    
+    public final short a;
 
-import android.content.Context;
-public interface gv3 {
-    zd0 a(Context context, String str, fv3 fv3Var);
+    gv3(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int a() {
+        return this.a;
+    }
 }

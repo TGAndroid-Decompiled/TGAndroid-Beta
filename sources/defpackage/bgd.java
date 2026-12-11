@@ -1,12 +1,17 @@
 package defpackage;
-public final class bgd {
-    public final tgd a;
-    public final int b;
-    public final k55 c;
 
-    public bgd(tgd tgdVar, int i, k55 k55Var) {
-        this.a = tgdVar;
-        this.b = i;
-        this.c = k55Var;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class bgd extends BasePendingResult {
+    public final Status o;
+
+    public bgd(Status status) {
+        super(null);
+        this.o = status;
+    }
+
+    @Override
+    public final wl9 d(Status status) {
+        return this.o;
     }
 }

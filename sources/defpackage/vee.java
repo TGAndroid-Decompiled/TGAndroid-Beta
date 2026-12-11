@@ -1,3 +1,3 @@
 package defpackage;
-public final class vee extends f1f {
+public final class vee extends w0f {
 }

@@ -1,269 +1,122 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class so8 extends o0c {
-    public static final int n = 0;
-    public final int e;
-    public final vsa f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final o0c[] k;
-    public final Object[] l;
-    public final HashMap m;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.ui.Components.RadialProgress2;
+public final class so8 extends Drawable {
+    public final TextPaint a;
+    public final TextPaint b;
+    public RadialProgress2 c;
+    public boolean d;
+    public StaticLayout g;
+    public StaticLayout h;
+    public String e = "";
+    public CharSequence f = "";
+    public int m = -1;
+    public final int i = am.M(64.0f);
+    public final int j = am.M(10.66f);
+    public final int k = am.M(12.0f);
+    public final int l = am.M(4.0f);
 
-    public so8(o0c[] o0cVarArr, Object[] objArr, vsa vsaVar) {
-        this.f = vsaVar;
-        this.e = vsaVar.c();
-        int length = o0cVarArr.length;
-        this.k = o0cVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = o0cVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            o0c o0cVar = o0cVarArr[i];
-            this.k[i4] = o0cVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += o0cVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
+    public so8() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(am.M(15.0f));
+        textPaint.setTypeface(am.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        textPaint2.setTextSize(am.M(13.0f));
     }
 
     @Override
-    public final int a(boolean z) {
-        if (this.e == 0) {
-            return -1;
-        }
-        int i = 0;
+    public final void draw(Canvas canvas) {
+        boolean z = this.d;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
         if (z) {
-            int[] iArr = this.f.b;
-            if (iArr.length > 0) {
-                i = iArr[0];
+            int alpha = textPaint2.getAlpha();
+            int alpha2 = textPaint.getAlpha();
+            textPaint2.setColor(jwb.x0(null, jwb.G6, false));
+            textPaint2.setAlpha(alpha);
+            textPaint.setColor(jwb.x0(null, jwb.y6, false));
+            textPaint.setAlpha(alpha2);
+        }
+        int width = getBounds().width();
+        int i = this.i;
+        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
+            this.m = width;
+            int i2 = (width - i) - this.k;
+            if (i2 <= 0) {
+                this.g = null;
+                this.h = null;
             } else {
-                i = -1;
+                float f = i2;
+                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
+                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
+                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
             }
         }
-        while (x(i).p()) {
-            i = w(i, z);
-            if (i == -1) {
-                return -1;
-            }
+        if (this.g != null && this.h != null) {
+            Rect bounds = getBounds();
+            float f2 = bounds.left + i;
+            float f3 = bounds.top + this.j;
+            this.c.p(am.M(10.0f) + bounds.left, am.M(9.0f) + bounds.top, am.M(42.0f) + am.M(10.0f) + bounds.left, am.M(42.0f) + am.M(9.0f) + bounds.top);
+            canvas.save();
+            canvas.translate(f2, f3);
+            this.g.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(f2, this.g.getHeight() + f3 + this.l);
+            this.h.draw(canvas);
+            canvas.restore();
+            this.c.draw(canvas);
         }
-        return x(i).a(z) + v(i);
     }
 
     @Override
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
+    public final int getIntrinsicHeight() {
+        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
+        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
+        int i2 = this.j;
+        int i3 = i + i2 + this.l;
+        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
+        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
     }
 
     @Override
-    public final int c(boolean z) {
-        int i;
-        int i2 = this.e;
-        if (i2 == 0) {
-            return -1;
-        }
-        vsa vsaVar = this.f;
-        if (z) {
-            int[] iArr = vsaVar.b;
-            if (iArr.length > 0) {
-                i = iArr[iArr.length - 1];
-            } else {
-                i = -1;
-            }
-        } else {
-            i = i2 - 1;
-        }
-        while (x(i).p()) {
-            if (z) {
-                i = vsaVar.d(i);
-                continue;
-            } else if (i > 0) {
-                i--;
-                continue;
-            } else {
-                i = -1;
-                continue;
-            }
-            if (i == -1) {
-                return -1;
-            }
-        }
-        return x(i).c(z) + v(i);
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        o0c x = x(s);
-        int i4 = i - v;
-        if (i2 == 2) {
-            i3 = 0;
-        } else {
-            i3 = i2;
-        }
-        int e = x.e(i4, i3, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (x(w).p()) {
-                w = w(w, z);
-            } else {
-                return x(w).a(z) + v(w);
-            }
-        }
-        if (i2 != 2) {
-            return -1;
-        }
-        return a(z);
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.m = -1;
+        this.g = null;
+        this.h = null;
     }
 
     @Override
-    public final l0c f(int i, l0c l0cVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), l0cVar, z);
-        l0cVar.c += v;
-        if (z) {
-            Object t = t(r);
-            Object obj = l0cVar.b;
-            obj.getClass();
-            l0cVar.b = Pair.create(t, obj);
-        }
-        return l0cVar;
+    public final void setAlpha(int i) {
+        this.c.E = i / 255.0f;
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+        invalidateSelf();
     }
 
     @Override
-    public final l0c g(Object obj, l0c l0cVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, l0cVar);
-        l0cVar.c += v;
-        l0cVar.b = obj;
-        return l0cVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.h;
-    }
-
-    @Override
-    public final int k(int r6, int r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.so8.k(int, int, boolean):int");
-    }
-
-    @Override
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override
-    public final n0c m(int i, n0c n0cVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, n0cVar, j);
-        Object t = t(s);
-        Object obj = n0c.p;
-        Object obj2 = n0cVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        n0cVar.a = t;
-        n0cVar.m += u;
-        n0cVar.n += u;
-        return n0cVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return wkc.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return wkc.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (z) {
-            vsa vsaVar = this.f;
-            int i2 = vsaVar.c[i] + 1;
-            int[] iArr = vsaVar.b;
-            if (i2 >= iArr.length) {
-                return -1;
-            }
-            return iArr[i2];
-        } else if (i >= this.e - 1) {
-            return -1;
-        } else {
-            return i + 1;
-        }
-    }
-
-    public final o0c x(int i) {
-        return this.k[i];
-    }
-
-    public so8(java.util.ArrayList r8, defpackage.vsa r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.so8.<init>(java.util.ArrayList, vsa):void");
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

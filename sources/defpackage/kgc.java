@@ -1,147 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
 import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class kgc extends jbf {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public class kgc extends URLSpan {
+    public final boolean a;
+    public final bvb b;
+    public TLObject c;
+    public String d;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
+    public kgc(String str, bvb bvbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = bvbVar;
     }
 
     @Override
-    public final Typeface a(Context context, mr4 mr4Var, Resources resources, int i) {
-        Object obj;
-        nr4[] nr4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
+    public void onClick(View view) {
+        String url = getURL();
+        if (url.startsWith("@")) {
+            v11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+            return;
         }
-        if (obj != null) {
-            for (nr4 nr4Var : mr4Var.a) {
-                int i2 = nr4Var.f;
-                File c2 = mbf.c(context);
-                if (c2 != null) {
-                    try {
-                        if (mbf.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, nr4Var.e, nr4Var.b, nr4Var.c)) {
-                            }
-                        }
-                    } finally {
-                        c2.delete();
-                    }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
-            }
-            return g(obj);
-        }
-        return null;
+        v11.u(view.getContext(), url);
     }
 
     @Override
-    public final Typeface b(Context context, qr4[] qr4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
+    public void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        bvb bvbVar = this.b;
+        if (bvbVar != null) {
+            bvbVar.a(textPaint);
         }
-        if (obj != null) {
-            int i2 = 0;
-            hua huaVar = new hua(0);
-            int length = qr4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    qr4 qr4Var = qr4VarArr[i2];
-                    Uri uri = qr4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) huaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = mbf.d(context, uri);
-                        huaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, qr4Var.b, qr4Var.c, qr4Var.d)) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
-                }
-            }
+        if (i == color && !this.a) {
+            z = true;
+        } else {
+            z = false;
         }
-        return null;
+        textPaint.setUnderlineText(z);
+    }
+
+    public kgc(String str, int i) {
+        this(str, (bvb) null);
+        this.a = true;
+    }
+
+    public kgc(String str) {
+        this(str, (bvb) null);
     }
 }

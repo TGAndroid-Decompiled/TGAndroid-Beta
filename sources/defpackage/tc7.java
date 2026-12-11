@@ -5,83 +5,164 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class tc7 implements RequestDelegate {
     public final byte a;
-    public final zc7 b;
+    public final li7 b;
+    public final long c;
 
-    public tc7(zc7 zc7Var, byte b) {
+    public tc7(li7 li7Var, long j, byte b) {
         this.a = b;
-        this.b = zc7Var;
+        this.b = li7Var;
+        this.c = j;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        final zc7 zc7Var = this.b;
+        long j = this.c;
+        li7 li7Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zc7 zc7Var2 = zc7Var;
-                        switch (b2) {
-                            case 0:
-                                zc7Var2.g0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                zc7Var2.e0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                zc7Var2.f0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+                    li7Var.T3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
+                    return;
+                }
                 return;
             case 1:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zc7 zc7Var2 = zc7Var;
-                        switch (b2) {
-                            case 0:
-                                zc7Var2.g0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                zc7Var2.e0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                zc7Var2.f0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                if (tL_error == null) {
+                    li7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
                 return;
-            default:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zc7 zc7Var2 = zc7Var;
-                        switch (b2) {
-                            case 0:
-                                zc7Var2.g0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                zc7Var2.e0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                zc7Var2.f0(tLObject2, tL_error2);
-                                return;
-                        }
+            case 2:
+                if (tL_error == null) {
+                    li7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 3:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    li7Var.X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                }
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 4:
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 5:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    li7Var.X3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
+                }
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 6:
+                if (tL_error == null) {
+                    am.f3(new be7(li7Var, tLObject, j));
+                    return;
+                }
+                return;
+            case 7:
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                } else {
+                    li7Var.getClass();
+                    return;
+                }
+            case 8:
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                } else {
+                    li7Var.getClass();
+                    return;
+                }
+            case 9:
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 10:
+                li7Var.getMessagesStorage().s1(j);
+                return;
+            case 11:
+                if (tL_error == null) {
+                    li7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 12:
+                if (tLObject != null) {
+                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
+                    li7 li7Var2 = this.b;
+                    zk7 messagesStorage = li7Var2.getMessagesStorage();
+                    int i = tL_chatOnlines.onlines;
+                    cr3 cr3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    cr3Var.b(new bj7(messagesStorage, i, j2, (byte) 7));
+                    am.f3(new jv6(li7Var2, j2, tL_chatOnlines, (byte) 7));
+                    return;
+                }
+                return;
+            case 13:
+                if (tL_error == null) {
+                    li7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    am.g3(new id7(li7Var, j, (byte) 19), 1000L);
+                    return;
+                }
+                return;
+            case 14:
+                if (tL_error == null) {
+                    li7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    am.g3(new id7(li7Var, j, (byte) 21), 1000L);
+                    return;
+                }
+                li7Var.getClass();
+                return;
+            case 15:
+                if (j != 0) {
+                    li7Var.getMessagesStorage().s1(j);
+                }
+                if (tLObject != null) {
+                    li7Var.Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 16:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j3 = -j;
+                    if (li7Var.N0(j3) == null) {
+                        li7Var.e3(0, j3, true);
+                        return;
                     }
-                });
+                    return;
+                } else if (tL_error != null && tL_error.code == 400) {
+                    li7Var.e3(0, -j, true);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                am.f3(new be7(li7Var, j, tLObject));
                 return;
         }
     }

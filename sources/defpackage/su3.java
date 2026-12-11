@@ -1,14 +1,14 @@
 package defpackage;
 public final class su3 {
     public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
+    public final boolean b;
+    public final byte[] c;
+    public final byte[] d;
 
-    public su3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
+    public su3(int i, boolean z, byte[] bArr, byte[] bArr2) {
         this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
+        this.b = z;
+        this.c = bArr;
+        this.d = bArr2;
     }
 }

@@ -1,27 +1,40 @@
 package defpackage;
+public final class f73 implements Runnable {
+    public final byte a;
+    public final l73 b;
 
-import android.database.Cursor;
-import android.widget.Filter;
-public final class f73 extends Filter {
-    public e73 a;
-
-    @Override
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
+    public f73(l73 l73Var, byte b) {
+        this.a = b;
+        this.b = l73Var;
     }
 
     @Override
-    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f73.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
-    }
-
-    @Override
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        e73 e73Var = this.a;
-        Cursor cursor = e73Var.c;
-        Object obj = filterResults.values;
-        if (obj != null && obj != cursor) {
-            e73Var.b((Cursor) obj);
+    public final void run() {
+        byte b = this.a;
+        l73 l73Var = this.b;
+        switch (b) {
+            case 0:
+                l73Var.a.invalidate();
+                return;
+            default:
+                f6a f6aVar = l73Var.c;
+                if (f6aVar.getParent() != null) {
+                    if (l73Var.d) {
+                        am.E2(f6aVar);
+                    } else {
+                        try {
+                            l73Var.b.removeView(f6aVar);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    b59 b59Var = l73Var.q;
+                    if (b59Var != null) {
+                        b59Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

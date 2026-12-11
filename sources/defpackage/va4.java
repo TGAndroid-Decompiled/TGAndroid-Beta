@@ -1,63 +1,70 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class va4 implements TextView.OnEditorActionListener {
-    public final ua4 a;
+public final class va4 implements TextWatcher {
+    public boolean a;
     public final int b;
-    public final pa7 c;
-    public final boolean d;
-    public final de[] e;
-    public final View f;
-    public final ya4 g;
+    public final ta4 c;
+    public final TextView[] d;
+    public final TLRPC.TL_factCheck e;
 
-    public va4(ya4 ya4Var, ua4 ua4Var, int i, pa7 pa7Var, boolean z, de[] deVarArr, View view) {
-        this.g = ya4Var;
-        this.a = ua4Var;
+    public va4(int i, ta4 ta4Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
         this.b = i;
-        this.c = pa7Var;
-        this.d = z;
-        this.e = deVarArr;
-        this.f = view;
+        this.c = ta4Var;
+        this.d = textViewArr;
+        this.e = tL_factCheck;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        String charSequence;
-        if (i != 6) {
-            return false;
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        int i2;
+        if (!this.a) {
+            int length = editable.length();
+            boolean z = true;
+            int i3 = this.b;
+            if (length > i3) {
+                this.a = true;
+                editable.delete(i3, editable.length());
+                ta4 ta4Var = this.c;
+                am.C3(ta4Var);
+                try {
+                    ta4Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                this.a = false;
+            }
+            TextView[] textViewArr = this.d;
+            if (textViewArr[0] != null) {
+                if (editable.length() <= 0 && this.e != null) {
+                    z = false;
+                }
+                TextView textView = textViewArr[0];
+                if (z) {
+                    i = 2131751313;
+                } else {
+                    i = 2131745979;
+                }
+                textView.setText(jh6.M0(i, null));
+                TextView textView2 = textViewArr[0];
+                if (z) {
+                    i2 = jwb.H5;
+                } else {
+                    i2 = jwb.q7;
+                }
+                textView2.setTextColor(jwb.x0(null, i2, false));
+            }
         }
-        ua4 ua4Var = this.a;
-        if (ua4Var.getText().toString().length() > this.b) {
-            bm.C3(ua4Var);
-            return true;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {ua4Var.getText()};
-        ya4 ya4Var = this.g;
-        tL_textWithEntities.entities = dy6.d0(ya4Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
-        } else {
-            charSequence = charSequence2.toString();
-        }
-        tL_textWithEntities.text = charSequence;
-        ya4Var.a(this.c, tL_textWithEntities, this.d);
-        de[] deVarArr = this.e;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == ya4.i) {
-            ya4.i = null;
-        }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

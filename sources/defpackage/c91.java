@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class c91 extends yma {
+public final class c91 extends rma {
     public final x81 m0;
     public final d91 n0;
 

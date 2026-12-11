@@ -16,7 +16,7 @@ public final class mg5 extends ViewGroup {
     public long G;
     public long H;
     public int[] I;
-    public final qw3 J;
+    public final ow3 J;
     public final pg5 K;
     public final ArrayList a;
     public final ArrayList b;
@@ -38,10 +38,10 @@ public final class mg5 extends ViewGroup {
         this.a = new ArrayList();
         this.b = new ArrayList();
         this.c = new ArrayList();
-        this.h = bm.M(2.0f);
+        this.h = am.M(2.0f);
         this.r = 1.0f;
         this.E = new lg5(this, (byte) 1);
-        this.J = new qw3(this, (byte) 14);
+        this.J = new ow3(this, (byte) 14);
         setBackgroundColor(-16777216);
         setChildrenDrawingOrderEnabled(true);
         this.n = pg5Var.c;
@@ -49,7 +49,7 @@ public final class mg5 extends ViewGroup {
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(-1);
-        imageView.setBackground(nwb.K(bm.M(28.0f), 1711276032));
+        imageView.setBackground(jwb.K(am.M(28.0f), 1711276032));
         addView(imageView);
         TextView textView = new TextView(launchActivity);
         this.d = textView;
@@ -57,7 +57,7 @@ public final class mg5 extends ViewGroup {
         textView.setTextSize(1, 11.0f);
         textView.setSingleLine();
         textView.setGravity(1);
-        textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        textView.setShadowLayer(am.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
         textView.setVisibility(8);
         addView(textView);
         za1 za1Var = new za1(launchActivity);
@@ -81,8 +81,8 @@ public final class mg5 extends ViewGroup {
     }
 
     public final boolean b() {
-        Activity X = bm.X(getContext());
-        if (X != null && bm.I1(X) && SystemClock.elapsedRealtime() - this.x > 1000) {
+        Activity X = am.X(getContext());
+        if (X != null && am.I1(X) && SystemClock.elapsedRealtime() - this.x > 1000) {
             return true;
         }
         return false;
@@ -96,7 +96,7 @@ public final class mg5 extends ViewGroup {
         float f4 = this.r;
         for (int i3 = 0; i3 < 4; i3++) {
             float f5 = og5Var.N[i3];
-            fArr[i3] = bh4.A(og5Var.O[i3], f5, f4, f5);
+            fArr[i3] = ah4.A(og5Var.O[i3], f5, f4, f5);
         }
         float f6 = this.h / 2.0f;
         float f7 = fArr[0];
@@ -197,8 +197,8 @@ public final class mg5 extends ViewGroup {
             og5 og5Var = (og5) arrayList.get(i3);
             float f4 = og5Var.K;
             fArr[i3] = f4;
-            ve2 ve2Var = og5Var.b;
-            if (ve2Var != null && ve2Var.b) {
+            ue2 ue2Var = og5Var.b;
+            if (ue2Var != null && ue2Var.b) {
                 f3 = 2.0f;
             } else {
                 f3 = 1.0f;
@@ -223,13 +223,13 @@ public final class mg5 extends ViewGroup {
         } else {
             f = this.n;
         }
-        hn7 a = n3f.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
+        um7 a = e3f.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
         int width = getWidth();
         int height = getHeight();
         float f5 = 0.001f;
         if (Math.abs(a.a - this.n) <= 0.001f && width > 0 && height > 0 && !e(width, height) && b()) {
             float f6 = width / height;
-            a = n3f.a(fArr, fArr2, f6, f6, iArr, 0.0f);
+            a = e3f.a(fArr, fArr2, f6, f6, iArr, 0.0f);
             z2 = true;
         } else {
             z2 = false;
@@ -246,7 +246,7 @@ public final class mg5 extends ViewGroup {
             sb.append(str);
             sb.append(" -> ");
             sb.append(a);
-            mf4.b(sb.toString());
+            lf4.b(sb.toString());
         }
         int size2 = arrayList.size();
         int i4 = 0;
@@ -263,10 +263,10 @@ public final class mg5 extends ViewGroup {
             float[] fArr3 = og5Var2.N;
             for (int i5 = 0; i5 < 4; i5++) {
                 float f9 = fArr3[i5];
-                fArr3[i5] = bh4.A(og5Var2.O[i5], f9, f7, f9);
+                fArr3[i5] = ah4.A(og5Var2.O[i5], f9, f7, f9);
             }
             float f10 = og5Var2.Q;
-            og5Var2.Q = bh4.A(og5Var2.R, f10, f7, f10);
+            og5Var2.Q = ah4.A(og5Var2.R, f10, f7, f10);
             f5 = f8;
         }
         float f11 = f5;
@@ -283,12 +283,12 @@ public final class mg5 extends ViewGroup {
             int i7 = 0;
             while (i7 < i) {
                 float f13 = fArr4[i7];
-                fArr4[i7] = bh4.A(fArr5[i7], f13, f12, f13);
+                fArr4[i7] = ah4.A(fArr5[i7], f13, f12, f13);
                 i7++;
                 i = 4;
             }
             float f14 = og5Var3.Q;
-            og5Var3.Q = bh4.A(og5Var3.R, f14, f12, f14);
+            og5Var3.Q = ah4.A(og5Var3.R, f14, f12, f14);
             System.arraycopy(og5Var3.N, 0, fArr5, 0, 4);
             og5Var3.R = 0.0f;
             i = 4;
@@ -323,9 +323,9 @@ public final class mg5 extends ViewGroup {
         }
         if (z3) {
             this.n = a.a;
-            nm8 nm8Var = this.K.a;
-            if (nm8Var != null) {
-                nm8Var.e();
+            dm8 dm8Var = this.K.a;
+            if (dm8Var != null) {
+                dm8Var.e();
             }
         }
         j();
@@ -337,12 +337,12 @@ public final class mg5 extends ViewGroup {
         }
         this.y = false;
         lg5 lg5Var = this.E;
-        bm.r(lg5Var);
+        am.r(lg5Var);
         if (z) {
             this.r = 0.0f;
             if (z3 && getWidth() > 0 && getHeight() > 0 && !e(getWidth(), getHeight())) {
                 this.y = true;
-                bm.g3(lg5Var, 500L);
+                am.g3(lg5Var, 500L);
             } else {
                 g();
             }
@@ -355,7 +355,7 @@ public final class mg5 extends ViewGroup {
 
     public final void g() {
         this.y = false;
-        bm.r(this.E);
+        am.r(this.E);
         ValueAnimator valueAnimator = this.s;
         if (valueAnimator != null) {
             valueAnimator.removeAllListeners();
@@ -364,9 +364,9 @@ public final class mg5 extends ViewGroup {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.s = ofFloat;
         ofFloat.setDuration(420L);
-        this.s.setInterpolator(t63.h);
-        this.s.addUpdateListener(new gc4(this, (byte) 20));
-        this.s.addListener(new cx4(this, (byte) 7));
+        this.s.setInterpolator(r63.h);
+        this.s.addUpdateListener(new wc4(this, (byte) 18));
+        this.s.addListener(new ax4(this, (byte) 7));
         this.s.start();
     }
 
@@ -434,10 +434,10 @@ public final class mg5 extends ViewGroup {
         }
         int i = 0;
         this.w = false;
-        bm.r(this.J);
+        am.r(this.J);
         this.f.b();
         this.y = false;
-        bm.r(this.E);
+        am.r(this.E);
         ValueAnimator valueAnimator = this.s;
         if (valueAnimator != null) {
             valueAnimator.removeAllListeners();
@@ -521,15 +521,15 @@ public final class mg5 extends ViewGroup {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = bm.M(6.0f);
-        int M2 = bm.M(6.0f);
-        int M3 = bm.M(6.0f);
+        int M = am.M(6.0f);
+        int M2 = am.M(6.0f);
+        int M3 = am.M(6.0f);
         ImageView imageView = this.e;
-        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + bm.M(6.0f));
+        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + am.M(6.0f));
         int i5 = i3 - i;
         TextView textView = this.d;
         int measuredWidth = (i5 - textView.getMeasuredWidth()) / 2;
-        textView.layout(measuredWidth, bm.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + bm.M(8.0f));
+        textView.layout(measuredWidth, am.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + am.M(8.0f));
         this.f.layout(0, 0, i5, i4 - i2);
         d();
     }
@@ -539,8 +539,8 @@ public final class mg5 extends ViewGroup {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
-        this.e.measure(View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(64.0f)), 1073741824), 0);
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(am.M(28.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(28.0f), 1073741824));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - am.M(64.0f)), 1073741824), 0);
         this.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 

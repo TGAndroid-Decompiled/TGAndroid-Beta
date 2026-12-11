@@ -1,5 +1,5 @@
 package defpackage;
-public final class fx0 implements y32, py4, vd {
+public final class fx0 implements u32, ny4, ud {
     public final fy0 a;
 
     public fx0(fy0 fy0Var) {
@@ -16,10 +16,10 @@ public final class fx0 implements y32, py4, vd {
     }
 
     @Override
-    public final Object h(Object obj) {
+    public final Object j(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
-        if (this.a.f.getKeyboardHeight() >= bm.M(20.0f)) {
+        if (this.a.f.getKeyboardHeight() >= am.M(20.0f)) {
             z = true;
         } else {
             z = false;
@@ -28,7 +28,7 @@ public final class fx0 implements y32, py4, vd {
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final void p(ce ceVar, int i) {
         this.a.m(false);
     }
 }

@@ -1,37 +1,23 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ojd extends fvf {
-    public final transient akd h;
-    public final transient qjd n;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+public final class ojd implements Continuation, ebc, msf {
+    public static final ojd a = new Object();
 
-    public ojd(akd akdVar, qjd qjdVar) {
-        super((byte) 3);
-        this.h = akdVar;
-        this.n = qjdVar;
+    @Override
+    public final Object apply(Object obj) {
+        return ((g2f) obj).a();
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new ul2(intent);
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        return null;
     }
 }

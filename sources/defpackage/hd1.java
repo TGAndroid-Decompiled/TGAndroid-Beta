@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.messenger.camera.CameraController;
-public final class hd1 extends mw9 {
+public final class hd1 extends cw9 {
     public final jd1 G;
 
     public hd1(jd1 jd1Var, Context context) {
@@ -12,7 +12,7 @@ public final class hd1 extends mw9 {
 
     @Override
     public final void c() {
-        bm.r(this.h);
+        am.r(this.h);
         if (this.c <= 0) {
             a(true);
         } else {
@@ -20,7 +20,7 @@ public final class hd1 extends mw9 {
         }
         jd1 jd1Var = this.G;
         if (jd1Var.O1) {
-            jd1Var.z(true, false);
+            jd1Var.A(true, false);
         }
     }
 }

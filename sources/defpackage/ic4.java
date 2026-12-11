@@ -1,171 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-public final class ic4 extends TextView {
-    public String a;
-    public boolean b;
-    public float c;
-    public ValueAnimator d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF h;
-    public Drawable n;
+public final class ic4 extends lf0 {
+    public boolean H;
+    public float I;
+    public final Paint J;
+    public final ur6 K;
 
     public ic4(Context context) {
         super(context);
-        this.e = new TextPaint(1);
+        this.I = 1.0f;
         Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new RectF();
-        paint.setColor(Integer.MIN_VALUE);
-    }
-
-    public final void a(ic4 ic4Var) {
-        boolean z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = null;
-        String str = ic4Var.a;
-        if (str != null && !TextUtils.equals(this.a, str)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = ic4Var.a;
-        this.b = ic4Var.b;
-        this.c = ic4Var.c;
-        if (z) {
-            super.requestLayout();
-        }
-        invalidate();
-    }
-
-    public final float b(String str) {
-        if (str == null) {
-            return 0.0f;
-        }
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        return textPaint.measureText(str) + bm.M(24.0f);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        float f;
-        if (this.b == z && (z2 || this.d == null)) {
-            return;
-        }
-        this.b = z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = null;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z2 && this.a != null && isAttachedToWindow()) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, f);
-            this.d = ofFloat;
-            ofFloat.addUpdateListener(new gc4(this, (byte) 1));
-            this.d.setDuration(220L);
-            this.d.setInterpolator(t63.f);
-            this.d.start();
-            return;
-        }
-        this.c = f;
-        invalidate();
-    }
-
-    public final void d(String str) {
-        boolean z;
-        if (!TextUtils.equals(this.a, str)) {
-            if (this.a != null && b(str) <= getMeasuredWidth()) {
-                z = false;
-            } else {
-                z = true;
-            }
-            this.a = str;
-            if (z) {
-                super.requestLayout();
-            } else {
-                invalidate();
-            }
-        }
-        c(true, true);
+        this.J = paint;
+        ur6 ur6Var = new ur6();
+        this.K = ur6Var;
+        paint.setColor(1711276032);
+        ur6Var.d(0, false);
+        ur6Var.c(-1);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float f;
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        if (this.a == null) {
-            f = 0.0f;
-        } else {
-            f = this.c;
+        super.onDraw(canvas);
+        if (this.H && this.I > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = am.M(22.0f);
+            float U1 = am.U1(0.5f, 1.0f, this.I);
+            canvas.save();
+            float f = width;
+            float f2 = height;
+            canvas.scale(U1, U1, f, f2);
+            int i = (int) (this.I * 102.0f);
+            Paint paint = this.J;
+            paint.setAlpha(i);
+            canvas.drawCircle(f, f2, M, paint);
+            float f3 = this.I;
+            ur6 ur6Var = this.K;
+            ur6Var.o = f3;
+            ur6Var.setBounds(width - M, height - M, width + M, height + M);
+            ur6Var.draw(canvas);
+            canvas.restore();
         }
-        textPaint.set(getPaint());
-        textPaint.setColor(getCurrentTextColor());
-        float U1 = bm.U1(textPaint.measureText(getText().toString()) + bm.M(8.0f), b(this.a), f);
-        float height = getHeight();
-        RectF rectF = this.h;
-        rectF.set(getWidth() - U1, 0.0f, getWidth(), height);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.f);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float f2 = height / 2.0f;
-        float A = lu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2);
-        float centerX = rectF.centerX();
-        int alpha = textPaint.getAlpha();
-        if (f < 1.0f) {
-            String charSequence = getText().toString();
-            textPaint.setAlpha((int) ((1.0f - f) * alpha));
-            canvas.drawText(charSequence, centerX - (textPaint.measureText(charSequence) / 2.0f), A, textPaint);
-        }
-        if (f > 0.0f) {
-            if (this.n == null) {
-                this.n = getContext().getResources().getDrawable(2131232831).mutate();
-            }
-            float measureText = centerX - ((textPaint.measureText(this.a) + bm.M(16.0f)) / 2.0f);
-            int i = (int) measureText;
-            this.n.setBounds(i, (int) (f2 - bm.M(7.0f)), bm.M(14.0f) + i, (int) (f2 + bm.M(7.0f)));
-            this.n.setAlpha((int) (255.0f * f));
-            this.n.draw(canvas);
-            textPaint.setAlpha((int) (alpha * f));
-            canvas.drawText(this.a, measureText + bm.M(16.0f), A, textPaint);
-        }
-        textPaint.setAlpha(alpha);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        int ceil = (int) Math.ceil(Math.max(textPaint.measureText(getText().toString()) + bm.M(8.0f), b(this.a)));
-        if (View.MeasureSpec.getMode(i2) == 1073741824) {
-            M = View.MeasureSpec.getSize(i2);
-        } else {
-            M = bm.M(16.0f);
-        }
-        setMeasuredDimension(ceil, M);
     }
 }

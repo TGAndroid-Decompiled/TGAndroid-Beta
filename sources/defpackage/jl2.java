@@ -1,7 +1,7 @@
 package defpackage;
-public final class jl2 implements qz6, pz6 {
-    public final qz6 a;
-    public pz6 b;
+public final class jl2 implements ez6, dz6 {
+    public final ez6 a;
+    public dz6 b;
     public il2[] c = new il2[0];
     public long d;
     public boolean e;
@@ -11,9 +11,9 @@ public final class jl2 implements qz6, pz6 {
     public long r;
     public ll2 s;
 
-    public jl2(qz6 qz6Var, boolean z, long j, long j2, int i) {
+    public jl2(ez6 ez6Var, boolean z, long j, long j2, int i) {
         long j3;
-        this.a = qz6Var;
+        this.a = ez6Var;
         if (z) {
             j3 = j;
         } else {
@@ -26,13 +26,13 @@ public final class jl2 implements qz6, pz6 {
     }
 
     @Override
-    public final void a(qz6 qz6Var) {
+    public final void a(ez6 ez6Var) {
         if (this.s != null) {
             return;
         }
-        pz6 pz6Var = this.b;
-        pz6Var.getClass();
-        pz6Var.a(this);
+        dz6 dz6Var = this.b;
+        dz6Var.getClass();
+        dz6Var.a(this);
     }
 
     public final boolean b() {
@@ -43,8 +43,8 @@ public final class jl2 implements qz6, pz6 {
     }
 
     @Override
-    public final long c(defpackage.n94[] r18, boolean[] r19, defpackage.x0a[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl2.c(n94[], boolean[], x0a[], boolean[], long):long");
+    public final long c(defpackage.m94[] r18, boolean[] r19, defpackage.o0a[] r20, boolean[] r21, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl2.c(m94[], boolean[], o0a[], boolean[], long):long");
     }
 
     @Override
@@ -54,42 +54,50 @@ public final class jl2 implements qz6, pz6 {
     }
 
     @Override
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override
-    public final long g() {
-        long g = this.a.g();
-        if (g != Long.MIN_VALUE) {
+    public final long e() {
+        long e = this.a.e();
+        if (e != Long.MIN_VALUE) {
             long j = this.r;
-            if (j == Long.MIN_VALUE || g < j) {
-                return g;
+            if (j == Long.MIN_VALUE || e < j) {
+                return e;
             }
         }
         return Long.MIN_VALUE;
     }
 
     @Override
-    public final long i(long j, x6a x6aVar) {
+    public final void f(aga agaVar) {
+        ez6 ez6Var = (ez6) agaVar;
+        dz6 dz6Var = this.b;
+        dz6Var.getClass();
+        dz6Var.f(this);
+    }
+
+    @Override
+    public final boolean g() {
+        return this.a.g();
+    }
+
+    @Override
+    public final long i(long j, r6a r6aVar) {
         long j2;
         long j3 = this.n;
         if (j == j3) {
             return j3;
         }
-        long j4 = wkc.j(x6aVar.a, 0L, j - j3);
-        long j5 = x6aVar.b;
+        long j4 = nkc.j(r6aVar.a, 0L, j - j3);
+        long j5 = r6aVar.b;
         long j6 = this.r;
         if (j6 == Long.MIN_VALUE) {
             j2 = Long.MAX_VALUE;
         } else {
             j2 = j6 - j;
         }
-        long j7 = wkc.j(j5, 0L, j2);
-        if (j4 != x6aVar.a || j7 != x6aVar.b) {
-            x6aVar = new x6a(j4, j7);
+        long j7 = nkc.j(j5, 0L, j2);
+        if (j4 != r6aVar.a || j7 != r6aVar.b) {
+            r6aVar = new r6a(j4, j7);
         }
-        return this.a.i(j, x6aVar);
+        return this.a.i(j, r6aVar);
     }
 
     @Override
@@ -127,31 +135,23 @@ public final class jl2 implements qz6, pz6 {
     }
 
     @Override
-    public final void o(iga igaVar) {
-        qz6 qz6Var = (qz6) igaVar;
-        pz6 pz6Var = this.b;
-        pz6Var.getClass();
-        pz6Var.o(this);
-    }
-
-    @Override
-    public final long p() {
+    public final long o() {
         if (b()) {
             this.e = true;
             long j = this.d;
             this.d = -9223372036854775807L;
             this.h = j;
-            long p = p();
-            if (p != -9223372036854775807L) {
-                return p;
+            long o = o();
+            if (o != -9223372036854775807L) {
+                return o;
             }
             return j;
         }
-        long p2 = this.a.p();
-        if (p2 != -9223372036854775807L) {
+        long o2 = this.a.o();
+        if (o2 != -9223372036854775807L) {
             long j2 = this.n;
             long j3 = this.r;
-            long max = Math.max(p2, j2);
+            long max = Math.max(o2, j2);
             if (j3 != Long.MIN_VALUE) {
                 max = Math.min(max, j3);
             }
@@ -164,19 +164,19 @@ public final class jl2 implements qz6, pz6 {
     }
 
     @Override
-    public final void q(pz6 pz6Var, long j) {
-        this.b = pz6Var;
-        this.a.q(this, j);
+    public final void p(dz6 dz6Var, long j) {
+        this.b = dz6Var;
+        this.a.p(this, j);
     }
 
     @Override
-    public final gac r() {
-        return this.a.r();
+    public final aac q() {
+        return this.a.q();
     }
 
     @Override
-    public final boolean s(sg6 sg6Var) {
-        return this.a.s(sg6Var);
+    public final boolean s(rg6 rg6Var) {
+        return this.a.s(rg6Var);
     }
 
     @Override

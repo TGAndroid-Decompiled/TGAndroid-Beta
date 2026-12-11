@@ -1,29 +1,17 @@
 package defpackage;
-public final class coa implements glc {
-    public final byte a;
-    public final kra b;
 
-    public coa(kra kraVar, byte b) {
-        this.a = b;
-        this.b = kraVar;
-    }
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class coa {
+    public final Context a;
+    public final e b;
+    public final ewb c;
+    public final era d;
 
-    @Override
-    public final void a(Object obj) {
-        wx9 wx9Var;
-        byte b = this.a;
-        kra kraVar = this.b;
-        leb lebVar = (leb) obj;
-        switch (b) {
-            case 0:
-                kraVar.getClass();
-                wx9Var = new wx9(kraVar, lebVar, (byte) 28);
-                break;
-            default:
-                int[] iArr = kra.y2;
-                wx9Var = new wx9(kraVar, lebVar, (byte) 28);
-                break;
-        }
-        bm.g3(wx9Var, 100L);
+    public coa(era eraVar, Context context, e eVar, ewb ewbVar) {
+        this.d = eraVar;
+        this.a = context;
+        this.b = eVar;
+        this.c = ewbVar;
     }
 }

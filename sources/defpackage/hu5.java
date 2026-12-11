@@ -1,42 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
+import java.util.Collection;
 import java.util.Map;
-public final class hu5 extends lic {
-    public final lic b;
-    public Object c;
-    public lic d;
+public final class hu5 extends vt5 {
+    public final cu5 b;
 
-    public hu5(du5 du5Var) {
-        super((byte) 0);
-        rh9 rh9Var = du5Var.e;
-        ou5 ou5Var = rh9Var.a;
-        if (ou5Var == null) {
-            ou5Var = rh9Var.c();
-            rh9Var.a = ou5Var;
-        }
-        this.b = ou5Var.n();
-        this.c = null;
-        this.d = f06.e;
+    public hu5(cu5 cu5Var) {
+        this.b = cu5Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.d.hasNext() && !this.b.hasNext()) {
-            return false;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((wt5) entry.getValue()).n();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new xt5(obj, this.d.next());
+    public final bic iterator() {
+        cu5 cu5Var = this.b;
+        cu5Var.getClass();
+        return new gu5(cu5Var);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.f;
     }
 }

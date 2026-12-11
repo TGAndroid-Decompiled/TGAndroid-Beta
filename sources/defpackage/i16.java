@@ -1,22 +1,27 @@
 package defpackage;
-public final class i16 extends fw4 implements vv4 {
-    public static final i16 a = new fw4(3, j16.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class i16 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final k5 b;
+    public final int c;
+
+    public i16(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        j16 j16Var = (j16) obj;
-        if (obj2 == null) {
-            int i = j16.c;
-            do {
-                v = j16Var.v();
-                if (!(v instanceof uu5)) {
-                    throw null;
-                }
-            } while (j16Var.K(v) < 0);
-            wze.c(j16Var, true, new rj6());
-            throw null;
+    public final void onCancel(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                return;
+            default:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                return;
         }
-        throw new ClassCastException();
     }
 }

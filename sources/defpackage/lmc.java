@@ -1,8 +1,26 @@
 package defpackage;
-public final class lmc {
-    public final float[] a = new float[20];
-    public final long[] b = new long[20];
-    public float c = 0.0f;
-    public int d = 0;
-    public int e = 0;
+
+import org.telegram.messenger.video.VideoAds;
+public final class lmc implements Runnable {
+    public final byte a;
+    public final VideoAds b;
+
+    public lmc(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                VideoAds.k(videoAds);
+                return;
+            default:
+                VideoAds.n(videoAds);
+                return;
+        }
+    }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class wve implements sy7 {
-    public static final wve a = new Object();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+public abstract class wve {
+    public static final java.lang.Object a(defpackage.up4 r5, defpackage.ez2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wve.a(up4, ez2):java.lang.Object");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final java.lang.Object b(defpackage.up4 r4, defpackage.ez2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wve.b(up4, ez2):java.lang.Object");
     }
 }

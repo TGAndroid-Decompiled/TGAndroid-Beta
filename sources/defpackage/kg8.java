@@ -1,99 +1,112 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
+import java.util.ArrayList;
+import org.telegram.tgnet.NativeByteBuffer;
 public final class kg8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+    public float a = 0.0f;
+    public float b = 25.0f;
+    public float c = 50.0f;
+    public float d = 75.0f;
+    public float e = 100.0f;
+    public float[] f;
 
-    public kg8(qa4 qa4Var, Bitmap bitmap, cva cvaVar, boolean z) {
-        float degrees;
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (t46 t46Var : qa4Var.b) {
-            PointF pointF5 = t46Var.a;
-            int i = t46Var.b;
-            if (i != 4) {
-                if (i != 5) {
-                    if (i != 10) {
-                        if (i == 11) {
-                            pointF4 = b(pointF5, bitmap, cvaVar, z);
-                        }
-                    } else {
-                        pointF2 = b(pointF5, bitmap, cvaVar, z);
-                    }
-                } else {
-                    pointF3 = b(pointF5, bitmap, cvaVar, z);
+    public final float[] a() {
+        float f = this.a;
+        float f2 = this.e;
+        char c = 2;
+        int i = 5;
+        char c2 = '\f';
+        char c3 = '\r';
+        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, this.b / 100.0f, 0.5f, this.c / 100.0f, 0.75f, this.d / 100.0f, 1.0f, f2 / 100.0f, 1.001f, f2 / 100.0f};
+        int i2 = 100;
+        ArrayList arrayList = new ArrayList(100);
+        ArrayList arrayList2 = new ArrayList(100);
+        arrayList2.add(Float.valueOf(fArr[0]));
+        arrayList2.add(Float.valueOf(fArr[1]));
+        int i3 = 1;
+        while (i3 < i) {
+            int i4 = (i3 - 1) << 1;
+            float f3 = fArr[i4];
+            float f4 = fArr[i4 + 1];
+            int i5 = i3 << 1;
+            float f5 = fArr[i5];
+            float f6 = fArr[i5 + 1];
+            int i6 = i3 + 1;
+            int i7 = i6 << 1;
+            char c4 = c;
+            float f7 = fArr[i7];
+            char c5 = c2;
+            float f8 = fArr[i7 + 1];
+            int i8 = (i3 + 2) << 1;
+            float f9 = fArr[i8];
+            float f10 = fArr[i8 + 1];
+            char c6 = c3;
+            int i9 = 1;
+            while (i9 < i2) {
+                float f11 = i9 * 0.01f;
+                float f12 = f11 * f11;
+                float f13 = f12 * f11;
+                float A = ((((((f5 * 3.0f) - f3) - (f7 * 3.0f)) + f9) * f13) + ((((f7 * 4.0f) + ((f3 * 2.0f) - (f5 * 5.0f))) - f9) * f12) + ah4.A(f7, f3, f11, f5 * 2.0f)) * 0.5f;
+                float max = Math.max(0.0f, Math.min(1.0f, ((((((f6 * 3.0f) - f4) - (f8 * 3.0f)) + f10) * f13) + ((((4.0f * f8) + ((2.0f * f4) - (5.0f * f6))) - f10) * f12) + ah4.A(f8, f4, f11, f6 * 2.0f)) * 0.5f));
+                if (A > f3) {
+                    arrayList2.add(Float.valueOf(A));
+                    arrayList2.add(Float.valueOf(max));
                 }
-            } else {
-                pointF = b(pointF5, bitmap, cvaVar, z);
+                if ((i9 - 1) % 2 == 0) {
+                    arrayList.add(Float.valueOf(max));
+                }
+                i9++;
+                i2 = 100;
             }
+            arrayList2.add(Float.valueOf(f7));
+            arrayList2.add(Float.valueOf(f8));
+            i3 = i6;
+            c = c4;
+            c2 = c5;
+            c3 = c6;
+            i = 5;
+            i2 = 100;
         }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
+        arrayList2.add(Float.valueOf(fArr[c2]));
+        arrayList2.add(Float.valueOf(fArr[c3]));
+        this.f = new float[arrayList.size()];
+        int i10 = 0;
+        while (true) {
+            float[] fArr2 = this.f;
+            if (i10 >= fArr2.length) {
+                break;
             }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            float f2 = pointF7.x;
-            double radians = (float) Math.toRadians(degrees - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
+            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
+            i10++;
         }
-        if (pointF3 != null && pointF4 != null) {
-            if (pointF3.x < pointF4.x) {
-                PointF pointF8 = pointF4;
-                pointF4 = pointF3;
-                pointF3 = pointF8;
-            }
-            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-            this.f = pointF9;
-            float f3 = this.e * 0.7f;
-            float f4 = pointF9.x;
-            double radians2 = (float) Math.toRadians(this.b + 90.0f);
-            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
+        int size = arrayList2.size();
+        float[] fArr3 = new float[size];
+        for (int i11 = 0; i11 < size; i11++) {
+            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
         }
+        return fArr3;
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, cva cvaVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
+    public final boolean b() {
+        if (Math.abs(this.a - 0.0f) < 1.0E-5d && Math.abs(this.b - 25.0f) < 1.0E-5d && Math.abs(this.c - 50.0f) < 1.0E-5d && Math.abs(this.d - 75.0f) < 1.0E-5d && Math.abs(this.e - 100.0f) < 1.0E-5d) {
+            return true;
         }
-        return new PointF((cvaVar.a * pointF.x) / width, (cvaVar.b * pointF.y) / height);
+        return false;
     }
 
-    public final PointF a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return null;
-                    }
-                    return this.g;
-                }
-                return this.f;
-            }
-            return this.d;
-        }
-        return this.c;
+    public final void c(NativeByteBuffer nativeByteBuffer) {
+        this.a = nativeByteBuffer.readFloat(true);
+        this.b = nativeByteBuffer.readFloat(true);
+        this.c = nativeByteBuffer.readFloat(true);
+        this.d = nativeByteBuffer.readFloat(true);
+        this.e = nativeByteBuffer.readFloat(true);
+    }
+
+    public final void d(NativeByteBuffer nativeByteBuffer) {
+        nativeByteBuffer.writeFloat(this.a);
+        nativeByteBuffer.writeFloat(this.b);
+        nativeByteBuffer.writeFloat(this.c);
+        nativeByteBuffer.writeFloat(this.d);
+        nativeByteBuffer.writeFloat(this.e);
     }
 }

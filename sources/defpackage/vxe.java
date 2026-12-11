@@ -1,12 +1,17 @@
 package defpackage;
+public final class vxe implements fy7 {
+    public static final vxe a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class vxe {
-    public static void a() {
-        SharedPreferences.Editor edit = xi7.e1().edit();
-        for (am5 am5Var : am5.values()) {
-            edit.remove(am5Var.a);
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

@@ -1,22 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class os7 extends gd4 {
-    public final int F;
-    public final jo0 G;
+import java.util.ArrayList;
+public final class os7 {
+    public final int a;
+    public final boolean b;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int e = 1;
+    public int f = 10;
+    public boolean g;
+    public boolean h;
+    public boolean i;
 
-    public os7(jo0 jo0Var, Context context, us7 us7Var, iwb iwbVar, xh7 xh7Var, int i) {
-        super(context, us7Var, iwbVar, xh7Var);
-        this.G = jo0Var;
-        this.F = i;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!((zs7) this.G.c).W0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public os7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 }

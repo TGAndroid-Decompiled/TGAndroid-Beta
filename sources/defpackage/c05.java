@@ -11,7 +11,6 @@ public final class c05 {
     public Integer g;
     public int i;
     public boolean j;
-    public TLRPC.Document k;
     public int c = -1;
     public double h = -1.0d;
 }

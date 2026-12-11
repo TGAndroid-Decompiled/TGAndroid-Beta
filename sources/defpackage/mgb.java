@@ -1,50 +1,36 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class mgb implements ngb, r4d {
-    public final byte a;
-    public final File b;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class mgb {
+    public final xd8 a;
+    public final fn b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    public mgb(File file, byte b) {
-        this.a = b;
-        this.b = file;
-    }
-
-    @Override
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
+    public mgb(zd8 zd8Var, xd8 xd8Var) {
+        float f;
+        this.a = xd8Var;
+        this.b = new fn(zd8Var, 0L, 360L, r63.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(am.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(am.M(3.0f), 0.0f, am.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(jh6.M0(2131744053, null), textPaint, am.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineLeft(0);
+        } else {
+            f = 0.0f;
         }
-    }
-
-    @Override
-    public final Bitmap j(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-            default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-        }
+        this.e = f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

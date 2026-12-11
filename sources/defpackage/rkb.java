@@ -1,20 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class rkb extends ho5 {
-    public final zkb a;
-
-    public rkb(zkb zkbVar, Context context) {
-        super(context);
-        this.a = zkbVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        k40 k40Var = this.a.G0;
-        if (k40Var != null) {
-            k40Var.m();
-        }
-    }
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class rkb {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public ea9 d;
+    public pkb e;
+    public okb f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public zeb m;
+    public boolean n;
+    public int o;
 }

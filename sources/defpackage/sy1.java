@@ -1,22 +1,33 @@
 package defpackage;
 
-import android.view.View;
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class sy1 implements xe9 {
-    public final ChatActivityEnterView a;
+public final class sy1 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final Dialog b;
+    public final ChatActivityEnterView c;
 
-    public sy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public sy1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        if (view instanceof kq0) {
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            chatActivityEnterView.setFieldText(((kq0) view).getCommand() + " ");
-            chatActivityEnterView.n0.c();
-            return true;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new jp1(dialog, (byte) 14), 100L);
+                return true;
+            default:
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new jp1(dialog, (byte) 14), 100L);
+                return true;
         }
-        return false;
     }
 }

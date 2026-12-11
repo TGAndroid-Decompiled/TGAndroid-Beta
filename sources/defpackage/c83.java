@@ -1,19 +1,13 @@
 package defpackage;
-public final class c83 implements sm4 {
-    public bw5 a;
-    public bw5 b;
-    public e59 c;
-    public e59 d;
-    public bw5 e;
-    public e59 f;
-    public bw5 g;
-    public e59 h;
-    public bw5 i;
-    public e59 j;
-    public e59 k;
-    public e59 l;
-    public e59 m;
-    public e59 n;
-    public e59 o;
-    public e59 p;
+public final class c83 extends ce {
+    @Override
+    public final int f(int i) {
+        if (i == jwb.h5) {
+            return -14277082;
+        }
+        if (i != jwb.j5 && i != jwb.H5 && i != jwb.A5) {
+            return jwb.w0(i, this.P0);
+        }
+        return -1;
+    }
 }

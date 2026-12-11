@@ -1,27 +1,17 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class rh2 implements yh5 {
-    public final ei5 a;
-    public final ai2 b;
+import android.app.Activity;
+public final class rh2 extends e35 {
+    public final zh2 i1;
 
-    public rh2(ai2 ai2Var, ei5 ei5Var) {
-        this.b = ai2Var;
-        this.a = ei5Var;
+    public rh2(zh2 zh2Var, Activity activity, zh2 zh2Var2) {
+        super(activity, zh2Var2);
+        this.i1 = zh2Var;
     }
 
     @Override
-    public final void f(TLRPC.User user) {
-        this.b.x0(user.id, null, null, null, "", true, 0, false);
-    }
-
-    @Override
-    public final void h(int i, ArrayList arrayList) {
-        if (this.a.getParentActivity() == null) {
-            return;
-        }
-        ai2 ai2Var = this.b;
-        ai2Var.getMessagesController().l(ai2Var.n, ai2Var, arrayList, i, new dx(this, (byte) 6), new m62((byte) 1), null);
+    public final void z0() {
+        zh2 zh2Var = this.i1;
+        zh2Var.getMessagesController().Q(zh2Var.getParentActivity(), zh2Var.n, zh2Var, new bf1(this, (byte) 27));
     }
 }

@@ -1,94 +1,69 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class g56 extends c4 {
-    public static final Parcelable.Creator<g56> CREATOR = new stf((byte) 2);
-    public final long a;
+public final class g56 implements lx3 {
+    public final String a;
     public final int b;
-    public final boolean c;
-    public final String d;
-    public final x0e e;
+    public final o58 c;
+    public final jf1 d;
+    public dac e;
+    public String f;
+    public sr4 g;
+    public byte h;
+    public int i;
+    public int j;
+    public short k;
+    public long l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public boolean q;
+    public long r;
+    public int s;
+    public long t;
+    public int u;
+    public String v;
 
-    public g56(long j, int i, boolean z, String str, x0e x0eVar) {
-        this.a = j;
+    public g56(String str, int i) {
+        this.a = str;
         this.b = i;
-        this.c = z;
-        this.d = str;
-        this.e = x0eVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof g56)) {
-            return false;
-        }
-        g56 g56Var = (g56) obj;
-        if (this.a != g56Var.a || this.b != g56Var.b || this.c != g56Var.c || !m4f.a(this.d, g56Var.d) || !m4f.a(this.e, g56Var.e)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder r = bh4.r("LastLocationRequest[");
-        long j = this.a;
-        if (j != Long.MAX_VALUE) {
-            r.append("maxAge=");
-            o3e.a(j, r);
-        }
-        int i = this.b;
-        if (i != 0) {
-            r.append(", ");
-            if (i != 0) {
-                if (i != 1) {
-                    if (i == 2) {
-                        str = "GRANULARITY_FINE";
-                    } else {
-                        mc8.i();
-                        return null;
-                    }
-                } else {
-                    str = "GRANULARITY_COARSE";
-                }
-            } else {
-                str = "GRANULARITY_PERMISSION_LEVEL";
-            }
-            r.append(str);
-        }
-        if (this.c) {
-            r.append(", bypass");
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            r.append(", moduleId=");
-            r.append(str2);
-        }
-        x0e x0eVar = this.e;
-        if (x0eVar != null) {
-            r.append(", impersonation=");
-            r.append(x0eVar);
-        }
-        r.append(']');
-        return r.toString();
+        o58 o58Var = new o58(1024);
+        this.c = o58Var;
+        byte[] bArr = o58Var.a;
+        this.d = new jf1(bArr.length, bArr);
+        this.l = -9223372036854775807L;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        r7f.l(parcel, 4, this.d);
-        r7f.k(parcel, 5, this.e, i);
-        r7f.s(parcel, r);
+    public final void b(defpackage.o58 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g56.b(o58):void");
+    }
+
+    @Override
+    public final void d() {
+        this.h = (byte) 0;
+        this.l = -9223372036854775807L;
+        this.m = false;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.l = j;
+    }
+
+    @Override
+    public final void h(na4 na4Var, tec tecVar) {
+        tecVar.a();
+        tecVar.b();
+        this.e = na4Var.o0(tecVar.d, 1);
+        tecVar.b();
+        this.f = tecVar.e;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

@@ -15,9 +15,9 @@ public abstract class ze5 extends ViewGroup {
         this.c = new LinkedHashMap(16);
     }
 
-    public final void a(bvc bvcVar) {
-        addView(bvcVar);
-        this.c.put(bvcVar, new ye5(bvcVar, new k75(this, (byte) 6)));
+    public final void a(suc sucVar) {
+        addView(sucVar);
+        this.c.put(sucVar, new ye5(sucVar, new cb5(this, (byte) 3)));
     }
 
     public final void b(boolean z, boolean z2) {
@@ -25,7 +25,7 @@ public abstract class ze5 extends ViewGroup {
         int min;
         int i;
         boolean z4;
-        bb4 bb4Var;
+        ab4 ab4Var;
         int measuredWidth;
         int i2;
         int measuredWidth2 = getMeasuredWidth();
@@ -47,56 +47,56 @@ public abstract class ze5 extends ViewGroup {
                 i3 = 1;
             }
             if (!z3) {
-                int min2 = Math.min(bm.M(50.0f) + Math.max((int) ((measuredWidth2 - (bm.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredWidth2 / i3);
-                min = bm.M(76.0f);
+                int min2 = Math.min(am.M(50.0f) + Math.max((int) ((measuredWidth2 - (am.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredWidth2 / i3);
+                min = am.M(76.0f);
                 i = (measuredWidth2 - (i3 * min2)) / 2;
                 measuredWidth2 = min2;
             } else {
-                min = Math.min(bm.M(50.0f) + Math.max((int) ((measuredHeight - (bm.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredHeight / i3);
+                min = Math.min(am.M(50.0f) + Math.max((int) ((measuredHeight - (am.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredHeight / i3);
                 i = (measuredHeight - (i3 * min)) / 2;
             }
             int i4 = 0;
             for (Map.Entry entry : linkedHashMap.entrySet()) {
                 ye5 ye5Var2 = (ye5) entry.getValue();
                 boolean z5 = ye5Var2.h;
-                bvc bvcVar = ye5Var2.e;
-                bb4 bb4Var2 = ye5Var2.b;
-                nn0 nn0Var = ye5Var2.c;
-                bb4 bb4Var3 = ye5Var2.a;
+                suc sucVar = ye5Var2.e;
+                ab4 ab4Var2 = ye5Var2.b;
+                on0 on0Var = ye5Var2.c;
+                ab4 ab4Var3 = ye5Var2.a;
                 if (z5) {
                     if (!z3) {
-                        measuredWidth = ((measuredWidth2 - bvcVar.getMeasuredWidth()) / 2) + (measuredWidth2 * i4) + i;
-                        i2 = getMeasuredHeight() - bm.M(76.0f);
+                        measuredWidth = ((measuredWidth2 - sucVar.getMeasuredWidth()) / 2) + (measuredWidth2 * i4) + i;
+                        i2 = getMeasuredHeight() - am.M(76.0f);
                     } else {
-                        measuredWidth = ((measuredWidth2 - bvcVar.getMeasuredWidth()) / 2) + (getMeasuredWidth() - measuredWidth2);
+                        measuredWidth = ((measuredWidth2 - sucVar.getMeasuredWidth()) / 2) + (getMeasuredWidth() - measuredWidth2);
                         i2 = (min * i4) + i;
                     }
-                    if (!z2 && ((z || bb4Var3.h) && nn0Var.f)) {
-                        bb4Var3.a(measuredWidth);
+                    if (!z2 && ((z || ab4Var3.h) && on0Var.f)) {
+                        ab4Var3.a(measuredWidth);
                     } else {
-                        bb4Var3.c(measuredWidth);
+                        ab4Var3.c(measuredWidth);
                     }
-                    if (!z2 && ((z || bb4Var2.h) && nn0Var.f)) {
-                        bb4Var2.a(i2);
+                    if (!z2 && ((z || ab4Var2.h) && on0Var.f)) {
+                        ab4Var2.a(i2);
                     } else {
-                        bb4Var2.c(i2);
+                        ab4Var2.c(i2);
                     }
                     i4++;
                 }
                 boolean z6 = ye5Var2.h;
-                if (!z2 && (z || ((bb4Var = nn0Var.h) != null && bb4Var.h))) {
+                if (!z2 && (z || ((ab4Var = on0Var.h) != null && ab4Var.h))) {
                     z4 = true;
                 } else {
                     z4 = false;
                 }
-                nn0Var.a(z6, z4);
+                on0Var.a(z6, z4);
             }
             invalidate();
         }
     }
 
-    public final void c(bvc bvcVar, boolean z, boolean z2) {
-        ye5 ye5Var = (ye5) this.c.get(bvcVar);
+    public final void c(suc sucVar, boolean z, boolean z2) {
+        ye5 ye5Var = (ye5) this.c.get(sucVar);
         if (ye5Var != null && ye5Var.h != z) {
             ye5Var.h = z;
             b(z2, false);
@@ -117,8 +117,8 @@ public abstract class ze5 extends ViewGroup {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), 1073741824);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(am.M(76.0f), 1073741824);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(am.M(76.0f), 1073741824);
         int childCount = getChildCount();
         for (int i3 = 0; i3 < childCount; i3++) {
             getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);

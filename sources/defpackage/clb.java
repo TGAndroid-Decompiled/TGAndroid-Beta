@@ -1,20 +1,13 @@
 package defpackage;
+public final class clb implements xd0 {
+    public final String a;
 
-import android.content.Context;
-import android.view.View;
-public final class clb extends hj6 {
-    public final dlb S;
-
-    public clb(dlb dlbVar, Context context, float f) {
-        super(context, f);
-        this.S = dlbVar;
+    public clb(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void invalidate() {
-        View view = this.S.c;
-        if (view != null) {
-            view.invalidate();
-        }
+    public final int getType() {
+        return 1852994675;
     }
 }

@@ -1,69 +1,40 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseBooleanArray;
-import java.util.ArrayList;
-public final class ra7 {
-    public final Boolean a;
-    public final byte b;
-    public final long c;
-    public final ArrayList e;
-    public final SparseBooleanArray g;
-    public final boolean i;
-    public final boolean j;
-    public final ta7 k;
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.content.Context;
+import android.view.MotionEvent;
+public final class ra7 extends c8 {
+    public final byte b0;
 
-    public ra7(defpackage.ta7 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ra7.<init>(ta7, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
+    public ra7(Context context, int i, boolean z, boolean z2, ewb ewbVar, byte b) {
+        super(i, ewbVar, context, z, z2);
+        this.b0 = b;
     }
 
-    public final ra7 a(ArrayList arrayList) {
-        ArrayList arrayList2 = this.e;
-        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList2.size(); i++) {
-                pa7 pa7Var = (pa7) arrayList2.get(i);
-                if (pa7Var != null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= arrayList.size()) {
-                            break;
-                        }
-                        pa7 pa7Var2 = (pa7) arrayList.get(i2);
-                        if (pa7Var2 != null && pa7Var.f1() == pa7Var2.f1() && pa7.B0(pa7Var.k) == pa7.B0(pa7Var2.k)) {
-                            arrayList2.set(i, pa7Var2);
-                            z = true;
-                            break;
-                        }
-                        i2++;
-                    }
-                }
-            }
-            if (z) {
-                return new ra7(this.k, this.a, this.b, arrayList2, this.c, null);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void b(ArrayList arrayList) {
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i < arrayList2.size()) {
-                pa7 pa7Var = (pa7) arrayList2.get(i);
-                if (this.g.get(pa7Var.f1(), false)) {
-                    arrayList.add(pa7Var);
-                }
-                i++;
-            } else {
+    @Override
+    public final void m() {
+        switch (this.b0) {
+            case 0:
+                setBackground(null);
                 return;
-            }
+            default:
+                setBackground(null);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.b0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
         }
     }
 }

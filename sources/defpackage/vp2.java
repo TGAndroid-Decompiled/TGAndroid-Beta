@@ -1,63 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class vp2 extends xk8 {
-    public final xp2 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class vp2 extends FrameLayout implements bwb {
+    public final lf0 a;
 
-    public vp2(xp2 xp2Var) {
-        this.a = xp2Var;
+    public vp2(Context context) {
+        super(context);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        lf0Var.setRoundRadius(am.M(20.0f));
+        addView(lf0Var, b1f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
     @Override
-    public final void F() {
-        this.a.x.getImageReceiver().v0(true, true);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = jwb.R0;
+        lf0 lf0Var = this.a;
+        kt3.a(canvas, drawable, (lf0Var.getWidth() / 2.0f) + lf0Var.getLeft(), (lf0Var.getHeight() / 2.0f) + lf0Var.getTop(), lf0Var.getHeight());
     }
 
     @Override
-    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            xp2 xp2Var = this.a;
-            TLRPC.Chat M0 = xp2Var.getMessagesController().M0(Long.valueOf(xp2Var.c));
-            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                xp2Var.x.getLocationInWindow(iArr);
-                el8 el8Var = new el8();
-                el8Var.b = iArr[0];
-                el8Var.c = iArr[1];
-                lf0 lf0Var = xp2Var.x;
-                el8Var.d = lf0Var;
-                ImageReceiver imageReceiver = lf0Var.getImageReceiver();
-                el8Var.a = imageReceiver;
-                el8Var.f = -xp2Var.c;
-                el8Var.e = imageReceiver.p();
-                el8Var.g = -1L;
-                el8Var.h = xp2Var.x.getImageReceiver().z();
-                el8Var.k = 1.0f;
-                el8Var.p = true;
-                return el8Var;
-            }
-        }
-        return null;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(136.0f), 1073741824));
     }
 
     @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.G.p(str, str2, z);
+    public final void addColorKeys(HashSet hashSet) {
     }
 
     @Override
-    public final boolean s() {
-        return false;
-    }
-
-    @Override
-    public final int x() {
-        return 1;
+    public final void updateColors() {
     }
 }

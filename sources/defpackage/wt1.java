@@ -1,80 +1,63 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class wt1 extends FrameLayout {
-    public float a;
-    public float b;
-    public final kw1 c;
+import java.util.ArrayList;
+public final class wt1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public wt1(kw1 kw1Var, Activity activity) {
-        super(activity);
-        this.c = kw1Var;
-        setOnLongClickListener(new xt(this, (byte) 2));
+    public wt1(rx6 rx6Var, int i, boolean z, xkc xkcVar) {
+        this.a = (byte) 8;
+        this.d = rx6Var;
+        this.c = i;
+        this.b = z;
+        this.e = xkcVar;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        kw1 kw1Var = this.c;
-        if (view == kw1Var.O2) {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), bm.M(48.0f));
-        }
-        qua[] quaVarArr = kw1Var.S2;
-        if (view != quaVarArr[0] && view != quaVarArr[1]) {
-            boolean drawChild = super.drawChild(canvas, view, j);
-            if (view == kw1Var.O2) {
-                canvas.restore();
-            }
-            return drawChild;
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - bm.M(38.0f), getMeasuredHeight());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt1.run():void");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        kw1 kw1Var = this.c;
-        if (kw1Var.P2) {
-            int i3 = 0;
-            while (true) {
-                AnimatorSet[] animatorSetArr = kw1Var.W2;
-                if (i3 < animatorSetArr.length) {
-                    AnimatorSet animatorSet = animatorSetArr[i3];
-                    if (animatorSet != null) {
-                        animatorSet.start();
-                    }
-                    i3++;
-                } else {
-                    kw1Var.P2 = false;
-                    return;
-                }
-            }
-        }
+    public wt1(xt1 xt1Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = xt1Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.a = motionEvent.getY();
-        int action = motionEvent.getAction();
-        kw1 kw1Var = this.c;
-        if (action == 1) {
-            kw1Var.finishPreviewFragment();
-        } else if (motionEvent.getAction() == 2) {
-            float f = this.b - this.a;
-            kw1Var.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.b = this.a;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
+    public wt1(pva pvaVar, boolean z, int i, td2 td2Var) {
+        this.a = (byte) 10;
+        this.d = pvaVar;
+        this.b = z;
+        this.c = i;
+        this.e = td2Var;
+    }
+
+    public wt1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public wt1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public wt1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

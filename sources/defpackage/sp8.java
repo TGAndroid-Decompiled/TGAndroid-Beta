@@ -1,51 +1,48 @@
 package defpackage;
+public final class sp8 implements Runnable {
+    public final byte a;
+    public final aq8 b;
 
-import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
-public final class sp8 extends aq8 {
-    public final vp8 G;
-
-    public sp8(vp8 vp8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = vp8Var;
+    public sp8(aq8 aq8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = aq8Var;
     }
 
     @Override
-    public final void j(boolean z) {
-        this.G.d.o0(this, z);
-    }
-
-    @Override
-    public final void k(aq8 aq8Var) {
-        this.G.d.p0(aq8Var);
-    }
-
-    @Override
-    public final boolean m(ArrayList arrayList) {
-        xp8 xp8Var = this.G.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        aq8 aq8Var = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new sp8(aq8Var, (byte) 3));
+                td2 td2Var = aq8Var.M;
+                if (td2Var != null) {
+                    td2Var.setVisibility(0);
+                    td2 td2Var2 = aq8Var.M;
+                    td2Var2.f6 = null;
+                    td2Var2.invalidate();
+                }
+                av1 av1Var = aq8Var.f0;
+                if (av1Var != null) {
+                    am.f3(av1Var);
+                    aq8Var.f0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                aq8Var.b(false);
+                return;
+            case 2:
+                aq8Var.b(false);
+                return;
+            default:
+                aq8Var.c();
+                return;
         }
-        a00 a00Var = this.d;
-        a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < xp8Var.n) {
-            for (int length = xp8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = xp8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            xp8Var.w[i] = (CharSequence) arrayList.remove(0);
-            xp8Var.E++;
-            i++;
-        }
-        xp8Var.v0();
-        xp8Var.h0 = (xp8Var.o0 + i) - 1;
-        xp8Var.b.f();
-        return true;
     }
 
-    @Override
-    public final void h(a00 a00Var, ActionMode actionMode) {
+    public sp8(aq8 aq8Var, byte b) {
+        this.a = b;
+        this.b = aq8Var;
     }
 }

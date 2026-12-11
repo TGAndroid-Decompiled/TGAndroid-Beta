@@ -1,20 +1,19 @@
 package defpackage;
-public enum b93 implements dy7 {
-    COLLECTION_UNKNOWN(0),
-    COLLECTION_SDK_NOT_INSTALLED(1),
-    COLLECTION_ENABLED(2),
-    COLLECTION_DISABLED(3),
-    COLLECTION_DISABLED_REMOTE(4),
-    COLLECTION_SAMPLED(5);
-    
-    public final byte a;
+public final class b93 extends h2 {
+    public static final fj4 e;
 
-    b93(int i) {
-        this.a = i;
+    static {
+        bb4 bb4Var = new bb4(b93.class, "DataEntryUrlBox.java");
+        e = bb4Var.e(bb4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final long getContentSize() {
+        return 4L;
+    }
+
+    public final String toString() {
+        kq1.s(bb4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

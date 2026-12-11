@@ -1,108 +1,68 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-public final class bv6 implements RequestDelegate {
+public final class bv6 implements Runnable {
     public final byte a;
-    public final dy6 b;
-    public final SharedPreferences c;
+    public final rx6 b;
+    public final ArrayList c;
+    public final int d;
+    public final int e;
 
-    public bv6(dy6 dy6Var, SharedPreferences sharedPreferences, byte b) {
+    public bv6(rx6 rx6Var, ArrayList arrayList, int i, int i2, byte b) {
         this.a = b;
-        this.b = dy6Var;
-        this.c = sharedPreferences;
+        this.b = rx6Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final dy6 dy6Var = this.b;
+        int i = this.e;
+        int i2 = this.d;
+        ArrayList arrayList = this.c;
+        rx6 rx6Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new tb5(this.b, tL_error, tLObject, this.c, (byte) 25));
-                return;
-            case 1:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        dy6 dy6Var2 = dy6Var;
-                        switch (b2) {
-                            case 0:
-                                dy6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    dy6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    dy6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                rx6Var.z1(i2, i, arrayList, true);
                 return;
             default:
-                dy6Var.getClass();
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        dy6 dy6Var2 = dy6Var;
-                        switch (b2) {
-                            case 0:
-                                dy6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    dy6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    dy6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
+                try {
+                    if (arrayList != null) {
+                        rx6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
+                        SQLitePreparedStatement executeFast = rx6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
+                        executeFast.requery();
+                        int i3 = 4;
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
                         }
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
+                        nativeByteBuffer.writeInt32(arrayList.size());
+                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
+                        }
+                        executeFast.bindByteBuffer(1, nativeByteBuffer);
+                        executeFast.bindInteger(2, i2);
+                        executeFast.bindInteger(3, i);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                        executeFast.dispose();
+                        return;
                     }
-                });
-                return;
+                    SQLitePreparedStatement executeFast2 = rx6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
+                    executeFast2.requery();
+                    executeFast2.bindLong(1, i);
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    return;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
         }
     }
 }

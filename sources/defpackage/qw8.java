@@ -1,82 +1,32 @@
 package defpackage;
+public enum qw8 {
+    d(2131231159, 2131232520, "MESSAGE"),
+    e(2131231160, 2131232521, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232526, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232520, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232373, "SHARE"),
+    s(2131231156, 2131232517, "CALL"),
+    w(2131231167, 2131232527, "VIDEO"),
+    x(2131231158, 2131232519, "JOIN"),
+    y(2131232701, 2131232343, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232525, "STORY"),
+    I(2131231164, 2131232524, "STOP"),
+    J(2131231161, 2131232522, "SET_PHOTO"),
+    EF16(2131231157, 2131232518, "EDIT_USERNAME"),
+    K(2131231157, 2131232518, "EDIT_INFO"),
+    L(2131231163, 2131232523, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-public final class qw8 extends d54 {
-    final rw8 this$0;
-
-    public static final class a extends d54 {
-        final rw8 this$0;
-
-        public a(rw8 rw8Var) {
-            this.this$0 = rw8Var;
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            rw8 rw8Var = this.this$0;
-            int i = rw8Var.a + 1;
-            rw8Var.a = i;
-            if (i == 1 && rw8Var.d) {
-                rw8Var.f.e(r86.ON_START);
-                rw8Var.d = false;
-            }
-        }
-    }
-
-    public qw8(rw8 rw8Var) {
-        this.this$0 = rw8Var;
-    }
-
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = wj9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((wj9) findFragmentByTag).a = this.this$0.n;
-        }
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        rw8 rw8Var = this.this$0;
-        int i = rw8Var.b - 1;
-        rw8Var.b = i;
-        if (i == 0) {
-            Handler handler = rw8Var.e;
-            handler.getClass();
-            handler.postDelayed(rw8Var.h, 700L);
-        }
-    }
-
-    @Override
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        pw8.a(activity, new a(this.this$0));
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        rw8 rw8Var = this.this$0;
-        int i = rw8Var.a - 1;
-        rw8Var.a = i;
-        if (i == 0 && rw8Var.c) {
-            rw8Var.f.e(r86.ON_STOP);
-            rw8Var.d = true;
-        }
+    qw8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

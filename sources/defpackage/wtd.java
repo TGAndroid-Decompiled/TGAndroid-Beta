@@ -1,26 +1,19 @@
 package defpackage;
-public final class wtd extends mqd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class wtd extends vkd {
+    public final transient Object[] e;
 
-    public wtd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public wtd(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
     }
 
     @Override
-    public final Object get(int i) {
-        qjf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wtd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        return 1;
     }
 }

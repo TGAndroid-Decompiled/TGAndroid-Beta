@@ -25,8 +25,8 @@ public final class tf0 extends xg0 {
             this.o0 = i;
             int i2 = this.o0;
             if (i2 < this.n0) {
-                l(canvas, (dm1) arrayList.get(i2));
-                p(canvas, (dm1) arrayList.get(this.o0));
+                l(canvas, (am1) arrayList.get(i2));
+                p(canvas, (am1) arrayList.get(this.o0));
                 i = this.o0 + 1;
             } else {
                 j(canvas);

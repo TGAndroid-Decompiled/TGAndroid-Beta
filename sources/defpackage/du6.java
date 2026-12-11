@@ -1,161 +1,106 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.content.ContentValues;
-import android.net.Uri;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.os.Build;
-import android.os.Environment;
-import android.provider.MediaStore;
-import android.text.TextUtils;
-import android.webkit.MimeTypeMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class du6 implements zu7 {
-    public k5 a;
-    public de b;
-    public ArrayList c;
-    public HashMap d;
-    public float e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public CountDownLatch r;
-    public fl7 s;
-    public boolean w;
+import java.util.List;
+public final class du6 extends MediaController.Callback {
+    public final WeakReference a;
 
-    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du6.a(java.io.File, java.io.File, java.lang.String):void");
-    }
-
-    public final boolean b(pa7 pa7Var) {
-        TLRPC.MessageMedia o1;
-        TLRPC.Photo photo;
-        TLRPC.PhotoSize x;
-        ?? r2;
-        ?? r6;
-        boolean z = false;
-        if (!pa7Var.E3() || (o1 = pa7.o1(pa7Var.k)) == null || (photo = o1.photo) == null || o1.document == null || (x = hf4.x(photo.sizes, bm.a1(true), false, null, true)) == null) {
-            return false;
-        }
-        hf4.H(this.a.a);
-        File L = hf4.L(x, null, false, true);
-        File L2 = hf4.L(o1.document, null, false, true);
-        if (L != null && L.exists()) {
-            r2 = 0;
-        } else {
-            r2 = 1;
-        }
-        if (L2 != null && L2.exists()) {
-            r6 = 0;
-        } else {
-            r6 = 1;
-        }
-        int i = r2 + r6;
-        if (i > 0) {
-            this.r = new CountDownLatch(i);
-            bm.f3(new xw6(this, (boolean) r2, x, pa7Var, o1.photo, (boolean) r6, o1.document));
-            this.r.await();
-        }
-        if (!this.f) {
-            if (L == null || !L.exists()) {
-                L = hf4.L(x, null, true, true);
-            }
-            if (L2 == null || !L2.exists()) {
-                L2 = hf4.L(o1.document, null, true, true);
-            }
-            if (L != null && L.exists() && L2 != null && L2.exists()) {
-                String E = hf4.E(L);
-                if (TextUtils.isEmpty(E)) {
-                    E = "jpg";
-                }
-                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
-                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
-                    mimeTypeFromExtension = "image/jpeg";
-                }
-                String q0 = bm.q0(0, E);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues contentValues = new ContentValues();
-                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
-                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
-                    contentValues.put("_display_name", q0);
-                    contentValues.put("mime_type", mimeTypeFromExtension);
-                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
-                    if (insert != null) {
-                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
-                        if (openOutputStream != null) {
-                            try {
-                                MediaController.M0(L, L2, openOutputStream, null);
-                                z = !this.f;
-                                openOutputStream.close();
-                            } catch (Throwable th) {
-                                try {
-                                    openOutputStream.close();
-                                } catch (Throwable th2) {
-                                    th.addSuppressed(th2);
-                                }
-                                throw th;
-                            }
-                        }
-                        if (z) {
-                            this.n++;
-                        } else {
-                            try {
-                                a.b.getContentResolver().delete(insert, null, null);
-                            } catch (Exception unused) {
-                            }
-                        }
-                    }
-                } else {
-                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
-                    file.mkdirs();
-                    File file2 = new File(file, q0);
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    try {
-                        MediaController.M0(L, L2, fileOutputStream, null);
-                        fileOutputStream.close();
-                        if (this.f) {
-                            file2.delete();
-                        } else {
-                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
-                            this.n++;
-                        }
-                    } catch (Throwable th3) {
-                        try {
-                            fileOutputStream.close();
-                        } catch (Throwable th4) {
-                            th3.addSuppressed(th4);
-                        }
-                        throw th3;
-                    }
-                }
-                float size = (100.0f / this.c.size()) + this.e;
-                this.e = size;
-                bm.f3(new bu6(this, (int) size, (byte) 3));
-                return true;
-            }
-        }
-        return true;
+    public du6(f07 f07Var) {
+        this.a = new WeakReference(f07Var);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        HashMap hashMap = this.d;
-        if (i != dv7.a2 && i != dv7.b2) {
-            if (i == dv7.Z1 && hashMap.containsKey((String) objArr[0])) {
-                bm.f3(new bu6(this, (int) k10.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((f07) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
             }
-        } else if (hashMap.remove((String) objArr[0]) != null) {
-            this.r.countDown();
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
+    }
+
+    @Override
+    public final void onExtrasChanged(Bundle bundle) {
+        x27.E(bundle);
+        f07 f07Var = (f07) this.a.get();
+    }
+
+    @Override
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        f07 f07Var = (f07) this.a.get();
+        if (f07Var != null) {
+            ot otVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            f07Var.a(mediaMetadataCompat);
+        }
+    }
+
+    @Override
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        f07 f07Var = (f07) this.a.get();
+        if (f07Var != null && f07Var.c == null) {
+            f07Var.b(PlaybackStateCompat.a(playbackState));
+        }
+    }
+
+    @Override
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((f07) this.a.get()) != null && list != null) {
+            ArrayList arrayList = new ArrayList(list.size());
+            for (Object obj : list) {
+                if (obj != null) {
+                    MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                    mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(t27.b(queueItem)), t27.c(queueItem));
+                } else {
+                    mediaSessionCompat$QueueItem = null;
+                }
+                arrayList.add(mediaSessionCompat$QueueItem);
+            }
+        }
+    }
+
+    @Override
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+        f07 f07Var = (f07) this.a.get();
+    }
+
+    @Override
+    public final void onSessionDestroyed() {
+        f07 f07Var = (f07) this.a.get();
+        if (f07Var != null) {
+            f07Var.d();
+        }
+    }
+
+    @Override
+    public final void onSessionEvent(String str, Bundle bundle) {
+        x27.E(bundle);
+        f07 f07Var = (f07) this.a.get();
     }
 }

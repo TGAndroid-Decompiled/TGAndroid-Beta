@@ -1,249 +1,456 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.ImageReceiver;
-public final class v72 {
-    public TextPaint B;
-    public TextPaint C;
-    public final w72 O;
-    public w72 a;
-    public hu6 b;
-    public ImageReceiver c;
-    public ImageReceiver d;
-    public boolean e;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public vxa s;
-    public Bitmap v;
-    public RectF f = null;
-    public final RectF g = new RectF();
-    public long h = 0;
-    public int i = 0;
-    public float j = 1.0f;
-    public float k = 0.0f;
-    public RectF p = null;
-    public final RectF q = new RectF();
-    public String r = null;
-    private Path t = new Path();
-    public final float[] u = new float[8];
-    public float w = 1.0f;
-    public final Paint x = new Paint(1);
-    public final RectF y = new RectF();
-    public final Paint z = new Paint(1);
-    public final Paint A = new Paint(1);
-    public final Paint D = new Paint(1);
-    public Bitmap E = null;
-    public String F = null;
-    public Bitmap G = null;
-    public String H = null;
-    public final Rect I = new Rect();
-    public final Rect J = new Rect();
-    public final Rect K = new Rect();
-    public final Rect L = new Rect();
-    public float M = 1.0f;
-    public long N = 0;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.UndoView;
+public final class v72 extends p22 {
+    public static final HashMap k0 = new HashMap();
+    public ewb J;
+    public bv K;
+    public pa6 L;
+    public u72 M;
+    public UndoView N;
+    public TextView O;
+    public float P;
+    public float Q;
+    public float R;
+    public float S;
+    public float T;
+    public float U;
+    public s72 V;
+    public boolean W;
+    public ValueAnimator a0;
+    public float b0;
+    public Drawable c0;
+    public ViewPropertyAnimator d0;
+    public ChatAttachAlertPhotoLayout e0;
+    public boolean f0;
+    public int g0;
+    public int h0;
+    public boolean i0;
+    public boolean j0;
 
-    public v72(w72 w72Var) {
-        this.O = w72Var;
-        this.a = w72Var;
+    public static int c0(v72 v72Var) {
+        return v72Var.getColumnWidth();
     }
 
-    public final boolean a(android.graphics.Canvas r35, boolean r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v72.a(android.graphics.Canvas, boolean):boolean");
+    public static float d0(v72 v72Var) {
+        return v72Var.getGroupHeightUnit();
     }
 
-    public final RectF b() {
-        float f = 0.0f;
-        if (this.g != null && this.c != null) {
-            x72 x72Var = this.O.z;
-            v72 v72Var = x72Var.Q.V;
-            if (v72Var != null && v72Var.b == this.b) {
-                f = x72Var.H;
-            }
-            float U1 = (((1.0f - f) * 0.2f) + 0.8f) * bm.U1(this.j, this.k, c());
-            RectF e = e(c());
-            float f2 = 1.0f - U1;
-            float f3 = U1 + 1.0f;
-            e.set(j07.d(e.width(), f2, 2.0f, e.left), ((e.height() * f2) / 2.0f) + e.top, j07.d(e.width(), f3, 2.0f, e.left), ((e.height() * f3) / 2.0f) + e.top);
-            return e;
+    public int getColumnWidth() {
+        b32 b32Var = this.d;
+        hz hzVar = b32Var.f3;
+        int i = hzVar.i - hzVar.h;
+        if (i <= 0) {
+            i = b32Var.g0 - (b32Var.w << 1);
         }
-        RectF rectF = this.y;
-        rectF.set(0.0f, 0.0f, 0.0f, 0.0f);
-        return rectF;
+        return Math.max(1, i);
     }
 
-    public final float c() {
-        return this.O.j.getInterpolation(Math.min(1.0f, ((float) (SystemClock.elapsedRealtime() - this.h)) / 200.0f));
+    public float getGroupHeightUnit() {
+        b32 b32Var = this.d;
+        return Math.max(1, Math.max(b32Var.g0, b32Var.h0)) * 0.5f;
     }
 
-    public final Object clone() {
-        v72 v72Var = new v72(this.O);
-        v72Var.g.set(this.g);
-        v72Var.c = this.c;
-        v72Var.b = this.b;
-        return v72Var;
+    private Drawable getWallpaper() {
+        fw1 fw1Var = this.d.z0;
+        if (fw1Var != null) {
+            return fw1Var.m();
+        }
+        return null;
     }
 
-    public final void d(s72 s72Var, ha7 ha7Var, boolean z) {
+    private int getWallpaperTop() {
+        int i;
+        if (getWallpaper() == null) {
+            return -1;
+        }
+        int currentItemTop = getCurrentItemTop();
+        b32 b32Var = this.d;
+        if (b32Var.m()) {
+            i = 16;
+        } else if (b32Var.o()) {
+            i = 6;
+        } else {
+            i = 12;
+        }
+        if (currentItemTop < b32Var.N0()) {
+            currentItemTop -= am.M((1.0f - (currentItemTop / b32Var.N0())) * i);
+        }
+        return Math.max(0, currentItemTop);
+    }
+
+    private void setAnchor(int i) {
+        if (i == Integer.MAX_VALUE) {
+            this.h0 = Integer.MIN_VALUE;
+            this.L.g1(0, 0);
+            return;
+        }
+        if (i <= am.M(7.0f)) {
+            i = -2147483647;
+        }
+        this.h0 = i;
+        requestLayout();
+    }
+
+    @Override
+    public final void B() {
+        vt6 vt6Var;
+        this.V = null;
+        UndoView undoView = this.N;
+        if (undoView != null) {
+            undoView.d(0, false);
+        }
+        ArrayList arrayList = this.M.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ArrayList arrayList2 = ((t72) obj).h;
+            int size2 = arrayList2.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                s72 s72Var = (s72) obj2;
+                if (s72Var.e && (vt6Var = s72Var.b) != null) {
+                    vt6Var.R = false;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void C() {
+        this.f0 = false;
+        ViewPropertyAnimator viewPropertyAnimator = this.d0;
+        if (viewPropertyAnimator != null) {
+            viewPropertyAnimator.cancel();
+        }
+        ViewPropertyAnimator interpolator = this.O.animate().alpha(0.0f).setDuration(150L).setInterpolator(r63.j);
+        this.d0 = interpolator;
+        interpolator.start();
+        if (getSelectedItemsCount() > 1) {
+            f0();
+        }
+        this.M.i(this.e0, true);
+    }
+
+    @Override
+    public final void J(int i) {
+        try {
+            this.d.p1.J(i);
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override
+    public final void N(int i, int i2) {
+        int i3;
         float f;
-        float f2;
-        float f3;
-        RectF rectF = this.g;
-        if (s72Var != null && ha7Var != null) {
-            this.i = ha7Var.l;
-            RectF rectF2 = this.q;
-            if (z) {
-                float c = c();
-                RectF rectF3 = this.f;
-                if (rectF3 != null) {
-                    bm.Y1(c, rectF3, rectF, rectF3);
-                }
-                RectF rectF4 = this.p;
-                if (rectF4 != null) {
-                    bm.Y1(c, rectF4, rectF2, rectF4);
-                }
-                this.j = bm.U1(this.j, this.k, c);
-                this.h = SystemClock.elapsedRealtime();
-            }
-            float f4 = ha7Var.o;
-            float f5 = s72Var.b;
-            float f6 = f4 / f5;
-            float f7 = ha7Var.n;
-            float f8 = s72Var.a;
-            float f9 = f7 / f8;
-            this.k = 1.0f;
-            rectF.set(f6, f9, (ha7Var.e / f5) + f6, (ha7Var.f / f8) + f9);
-            float M = bm.M(2.0f);
-            float M2 = bm.M(bna.T0 - 1);
-            int i = this.i;
-            if ((i & 5) == 5) {
-                f = M2;
-            } else {
-                f = M;
-            }
-            if ((i & 6) == 6) {
-                f2 = M2;
-            } else {
-                f2 = M;
-            }
-            if ((i & 10) == 10) {
-                f3 = M2;
-            } else {
-                f3 = M;
-            }
-            if ((i & 9) == 9) {
-                M = M2;
-            }
-            rectF2.set(f, f2, f3, M);
-            if (this.f == null) {
-                RectF rectF5 = new RectF();
-                this.f = rectF5;
-                rectF5.set(rectF);
-            }
-            if (this.p == null) {
-                RectF rectF6 = new RectF();
-                this.p = rectF6;
-                rectF6.set(rectF2);
-            }
-        } else if (z) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            this.j = bm.U1(this.j, this.k, c());
-            RectF rectF7 = this.f;
-            if (rectF7 != null) {
-                bm.Y1(c(), rectF7, rectF, this.f);
-            }
-            this.k = 0.0f;
-            this.h = elapsedRealtime;
+        int min;
+        bv bvVar = this.K;
+        this.i0 = true;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
+        b32 b32Var = this.d;
+        layoutParams.topMargin = b32Var.N0();
+        if (b32Var.l()) {
+            i3 = (int) (i2 / 3.5f);
+            this.g0 = i3;
         } else {
-            this.j = 0.0f;
-            this.k = 0.0f;
+            i3 = (i2 / 5) << 1;
+            this.g0 = i3;
+        }
+        int M = i3 - am.M(52.0f);
+        this.g0 = M;
+        if (M < 0) {
+            this.g0 = 0;
+        }
+        if (bvVar.getPaddingTop() != this.g0 || bvVar.getPaddingBottom() != this.f) {
+            bvVar.x1(bvVar.getPaddingLeft(), this.g0, bvVar.getPaddingRight(), this.f);
+            invalidate();
+        }
+        int i4 = this.h0;
+        if (i4 != Integer.MIN_VALUE) {
+            pa6 pa6Var = this.L;
+            if (i4 == -2147483647) {
+                min = -this.g0;
+            } else {
+                min = Math.min(0, (i4 - layoutParams.topMargin) - this.g0);
+            }
+            pa6Var.g1(0, min);
+        }
+        TextView textView = this.O;
+        if (b32Var.l()) {
+            f = 18.0f;
+        } else {
+            f = 20.0f;
+        }
+        textView.setTextSize(f);
+        this.i0 = false;
+    }
+
+    @Override
+    public final void P(int i) {
+        b32 b32Var = this.d;
+        if (i > 1) {
+            b32Var.q2.S(0);
+        } else {
+            b32Var.q2.u(0);
         }
     }
 
-    public final RectF e(float f) {
-        RectF rectF;
-        w72 w72Var = this.O;
-        int i = w72Var.m;
-        RectF rectF2 = this.y;
-        RectF rectF3 = this.g;
-        if (rectF3 != null && this.c != null) {
-            float f2 = (rectF3.left * w72Var.r) + w72Var.n;
-            float f3 = (rectF3.top * w72Var.s) + w72Var.p;
-            float width = rectF3.width() * w72Var.r;
-            float height = rectF3.height() * w72Var.s;
-            if (f < 1.0f && (rectF = this.f) != null) {
-                f2 = bm.U1((rectF.left * w72Var.r) + w72Var.n, f2, f);
-                f3 = bm.U1((this.f.top * w72Var.s) + w72Var.p, f3, f);
-                width = bm.U1(this.f.width() * w72Var.r, width, f);
-                height = bm.U1(this.f.height() * w72Var.s, height, f);
-            }
-            int i2 = this.i;
-            if ((i2 & 4) == 0) {
-                float f4 = i;
-                f3 += f4;
-                height -= f4;
-            }
-            if ((i2 & 8) == 0) {
-                height -= i;
-            }
-            if ((i2 & 1) == 0) {
-                float f5 = i;
-                f2 += f5;
-                width -= f5;
-            }
-            if ((i2 & 2) == 0) {
-                width -= i;
-            }
-            rectF2.set(f2, f3, width + f2, height + f3);
-            return rectF2;
+    @Override
+    public final void T(p22 p22Var) {
+        u72 u72Var = this.M;
+        this.f0 = true;
+        if (p22Var instanceof ChatAttachAlertPhotoLayout) {
+            this.e0 = (ChatAttachAlertPhotoLayout) p22Var;
+            u72Var.c.clear();
+            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e0;
+            u72Var.h = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            u72Var.d = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            u72Var.c();
+            u72Var.requestLayout();
+            setAnchor(p22Var.getCurrentItemTop());
+            postDelayed(new jp1(this, (byte) 26), 250L);
+            u72Var.i(this.e0, false);
+        } else {
+            V();
         }
-        rectF2.set(0.0f, 0.0f, 0.0f, 0.0f);
-        return rectF2;
+        ViewPropertyAnimator viewPropertyAnimator = this.d0;
+        if (viewPropertyAnimator != null) {
+            viewPropertyAnimator.cancel();
+        }
+        ViewPropertyAnimator interpolator = this.O.animate().alpha(1.0f).setDuration(150L).setInterpolator(r63.f);
+        this.d0 = interpolator;
+        interpolator.start();
+        this.d.E(true);
     }
 
-    public final void f(hu6 hu6Var) {
-        x72 x72Var = this.O.z;
-        this.b = hu6Var;
-        if (hu6Var.b) {
-            this.r = bm.h0(hu6Var.E, false, false);
-        } else {
-            this.r = null;
+    @Override
+    public final void V() {
+        this.K.C0(0);
+    }
+
+    @Override
+    public final boolean X() {
+        return true;
+    }
+
+    @Override
+    public final void b0(hr hrVar) {
+        hrVar.a(getWallpaperTop());
+    }
+
+    @Override
+    public final void c(Editable editable) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e0;
+        if (chatAttachAlertPhotoLayout != null) {
+            chatAttachAlertPhotoLayout.c(editable);
         }
-        ImageReceiver imageReceiver = this.c;
-        if (imageReceiver == null) {
-            this.c = new ImageReceiver(x72Var);
-            this.d = new ImageReceiver(x72Var);
-            imageReceiver = this.c;
-            imageReceiver.h1 = new q11(this, hu6Var, (byte) 27);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e0 = e0(canvas);
+        super.dispatchDraw(canvas);
+        if (e0) {
+            canvas.restore();
         }
-        ImageReceiver imageReceiver2 = imageReceiver;
-        int i = hu6Var.C;
-        String str = hu6Var.c;
-        if (str != null) {
-            imageReceiver2.Z(ws5.g(str), null, null, null, nwb.R4, 0L, null, null, 0);
-        } else if (hu6Var.I != null) {
-            if (hu6Var.b) {
-                StringBuilder m = op9.m(i, "vthumb://", ":");
-                m.append(hu6Var.I);
-                imageReceiver2.Z(ws5.g(m.toString()), null, null, null, nwb.R4, 0L, null, null, 0);
-                this.c.u0 = true;
-                return;
+    }
+
+    public final boolean e0(Canvas canvas) {
+        Drawable wallpaper;
+        b32 b32Var = this.d;
+        if (b32Var.z0 == null || (wallpaper = getWallpaper()) == null) {
+            return false;
+        }
+        int wallpaperTop = getWallpaperTop();
+        canvas.save();
+        canvas.clipRect(0, wallpaperTop, getWidth(), getHeight());
+        wallpaper.setBounds(0, wallpaperTop, getWidth(), b32Var.h0 + wallpaperTop);
+        wallpaper.draw(canvas);
+        return true;
+    }
+
+    @Override
+    public final void f(Canvas canvas, RectF rectF) {
+        boolean e0 = e0(canvas);
+        super.f(canvas, rectF);
+        if (e0) {
+            canvas.restore();
+        }
+    }
+
+    public final void f0() {
+        b32 b32Var = this.d;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
+        if (chatAttachAlertPhotoLayout != null) {
+            chatAttachAlertPhotoLayout.r1.setIcon(2131232430);
+            b32Var.p1.r1.setText(jh6.M0(2131753942, null));
+            b32Var.p1.r1.setRightIcon(2131232069);
+        }
+    }
+
+    public final void g0() {
+        ArrayList arrayList = this.M.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ArrayList arrayList2 = ((t72) obj).h;
+            int size2 = arrayList2.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                s72 s72Var = (s72) obj2;
+                RectF b = s72Var.b();
+                Bitmap createBitmap = Bitmap.createBitmap(Math.max(1, Math.round(b.width())), Math.max(1, Math.round(b.height())), Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.save();
+                canvas.translate(-b.left, -b.top);
+                s72Var.a(canvas, false);
+                canvas.restore();
+                Bitmap bitmap = s72Var.v;
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    s72Var.v.recycle();
+                }
+                s72Var.v = createBitmap;
+                s72Var.w = 0.0f;
+                s72Var.O.z.invalidate();
             }
-            imageReceiver2.o0(hu6Var.J, 0, true);
-            ImageReceiver imageReceiver3 = this.c;
-            StringBuilder m2 = op9.m(i, "thumb://", ":");
-            m2.append(hu6Var.I);
-            imageReceiver3.Z(ws5.g(m2.toString()), null, null, null, nwb.R4, 0L, null, null, 0);
-        } else {
-            imageReceiver2.g0(nwb.R4);
         }
+    }
+
+    @Override
+    public int getCurrentItemTop() {
+        bv bvVar = this.K;
+        if (bvVar.getChildCount() <= 0) {
+            bvVar.setTopGlowOffset(bvVar.getPaddingTop());
+            return Integer.MAX_VALUE;
+        }
+        View childAt = bvVar.getChildAt(0);
+        ie9 ie9Var = (ie9) bvVar.H(childAt);
+        int top = childAt.getTop();
+        int M = am.M(8.0f);
+        if (top < am.M(8.0f) || ie9Var == null || ie9Var.b() != 0) {
+            top = M;
+        }
+        bvVar.setTopGlowOffset(top);
+        return top;
+    }
+
+    @Override
+    public int getFirstOffset() {
+        return am.M(56.0f) + getListTopPadding();
+    }
+
+    @Override
+    public w22 getHeaderSpec() {
+        CharSequence charSequence;
+        w22 headerSpec = super.getHeaderSpec();
+        TextView textView = this.O;
+        if (textView != null) {
+            charSequence = textView.getText();
+        } else {
+            charSequence = null;
+        }
+        headerSpec.a = charSequence;
+        this.d.c0(headerSpec, true);
+        return headerSpec;
+    }
+
+    @Override
+    public RecyclerView getKeyboardList() {
+        return this.K;
+    }
+
+    @Override
+    public int getListTopPadding() {
+        return this.K.getPaddingTop();
+    }
+
+    public float getPreviewScale() {
+        if (!this.d.o()) {
+            return 0.8f;
+        }
+        return 0.45f;
+    }
+
+    @Override
+    public int getSelectedItemsCount() {
+        p72 p72Var;
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.M.b;
+        int size = arrayList2.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            t72 t72Var = (t72) arrayList2.get(i2);
+            if (t72Var != null && (p72Var = t72Var.k) != null && (arrayList = (ArrayList) p72Var.f) != null) {
+                i = arrayList.size() + i;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        u72 u72Var = this.M;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.h0 != Integer.MIN_VALUE && this.K.getChildCount() > 0) {
+            this.h0 = Integer.MIN_VALUE;
+        }
+        boolean z2 = !this.d.o();
+        if (this.j0 != z2) {
+            this.j0 = z2;
+            int size = u72Var.b.size();
+            for (int i5 = 0; i5 < size; i5++) {
+                t72 t72Var = (t72) u72Var.b.get(i5);
+                if (((ArrayList) t72Var.k.f).size() == 1) {
+                    t72Var.b(t72Var.k, true);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final int r() {
+        return 1;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.i0) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public final boolean s() {
+        this.d.s1(false);
+        return true;
     }
 }

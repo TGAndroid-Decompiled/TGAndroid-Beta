@@ -1,13 +1,13 @@
 package defpackage;
 public final class zd7 implements Runnable {
     public final byte a;
-    public final xi7 b;
-    public final int c;
+    public final Object b;
+    public final Object c;
 
-    public zd7(xi7 xi7Var, int i, byte b) {
+    public zd7(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = xi7Var;
-        this.c = i;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override

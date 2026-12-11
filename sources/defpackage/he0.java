@@ -1,5 +1,5 @@
 package defpackage;
-public final class he0 extends hz2 {
+public final class he0 extends ez2 {
     public Object[] a;
     public int b;
     public int c;
@@ -10,6 +10,6 @@ public final class he0 extends hz2 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return r1e.c(null, this);
+        return k1e.c(null, this);
     }
 }

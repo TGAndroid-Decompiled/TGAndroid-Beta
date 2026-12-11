@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public final class aj9 implements Iterable {
-    public final uc6 a;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class aj9 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final Context c;
+    public final ewb d;
+    public final nx9 e;
 
-    public aj9(zi9 zi9Var, Interpolator interpolator, long j) {
-        this.a = new uc6(new dq4(this, zi9Var, false, (byte) 21), interpolator, j);
-    }
-
-    public final void h(Object obj, boolean z) {
-        List list;
-        if (obj != null) {
-            list = Collections.singletonList(obj);
-        } else {
-            list = null;
-        }
-        this.a.m(list, z);
+    public aj9(e eVar, Context context, ewb ewbVar, nx9 nx9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = context;
+        this.d = ewbVar;
+        this.e = nx9Var;
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    public final void run() {
+        byte b = this.a;
+        nx9 nx9Var = this.e;
+        ewb ewbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                m41.b0(eVar).c(am.Q2(jh6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 11), ewbVar)).j();
+                am.f3(nx9Var);
+                return;
+            case 1:
+                m41.b0(eVar).c(am.Q2(jh6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 9), ewbVar)).j();
+                am.f3(nx9Var);
+                return;
+            default:
+                m41.b0(eVar).c(am.Q2(jh6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 14), ewbVar)).j();
+                am.f3(nx9Var);
+                return;
+        }
     }
 }

@@ -1,91 +1,62 @@
 package defpackage;
 
-import android.util.Property;
+import android.app.Activity;
+import android.content.SharedPreferences;
 import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class cy1 extends Property {
-    public final byte a;
-    public final ChatActivityEnterView b;
+import org.telegram.ui.Components.UndoView;
+public final class cy1 implements View.OnClickListener {
+    public final hw1 a;
+    public final Activity b;
+    public final ChatActivityEnterView c;
 
-    public cy1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                return;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                return;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                return;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                return;
-            default:
-                this.b = chatActivityEnterView;
-                return;
-        }
+    public cy1(ChatActivityEnterView chatActivityEnterView, hw1 hw1Var, Activity activity) {
+        this.c = chatActivityEnterView;
+        this.a = hw1Var;
+        this.b = activity;
     }
 
     @Override
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                return Float.valueOf(chatActivityEnterView.F);
-            case 1:
-                View view2 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                View view3 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                View view4 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.H);
-            default:
-                View view5 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.h);
+    public final void onClick(View view) {
+        String str;
+        int i;
+        int i2;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        ImageView imageView = chatActivityEnterView.x2;
+        hw1 hw1Var = this.a;
+        if (hw1Var == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.q2();
-                return;
-            case 1:
-                View view2 = (View) obj;
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.v2();
-                return;
-            case 2:
-                View view3 = (View) obj;
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.q2();
-                return;
-            case 3:
-                View view4 = (View) obj;
-                chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.z2();
-                return;
-            default:
-                View view5 = (View) obj;
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.v2();
-                return;
+        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
+        j63 j63Var = chatActivityEnterView.f0;
+        if (j63Var == null) {
+            j63Var = new j63(this.b, 2131231516, jwb.Ll);
+            chatActivityEnterView.f0 = j63Var;
         }
+        j63Var.a(chatActivityEnterView.V2, true);
+        imageView.setImageDrawable(chatActivityEnterView.f0);
+        SharedPreferences.Editor edit = li7.s1(chatActivityEnterView.R).Z3.edit();
+        edit.putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        pw7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, hw1Var.c(), true);
+        hw1Var.j6();
+        UndoView undoView = hw1Var.N3;
+        if (undoView != null) {
+            if (!chatActivityEnterView.V2) {
+                i2 = 54;
+            } else {
+                i2 = 55;
+            }
+            undoView.j(i2, 0L, null);
+        }
+        if (chatActivityEnterView.V2) {
+            str = "AccDescrChanSilentOn";
+            i = 2131754902;
+        } else {
+            str = "AccDescrChanSilentOff";
+            i = 2131754903;
+        }
+        imageView.setContentDescription(jh6.M0(i, str));
+        chatActivityEnterView.w2(true);
     }
 }

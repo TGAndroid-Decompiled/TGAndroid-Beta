@@ -1,6 +1,17 @@
 package defpackage;
+public final class cje implements fy7 {
+    public static final cje a = new Object();
 
-import java.util.List;
-public interface cje extends List {
-    Object zza();
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

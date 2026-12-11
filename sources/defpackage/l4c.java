@@ -1,42 +1,35 @@
 package defpackage;
-public enum l4c extends g5c {
+public enum l4c extends a5c {
     public l4c() {
-        super("BeforeDoctypeName", 51);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        h2c h2cVar = q2cVar.m;
-        boolean o = ul1Var.o();
-        m4c m4cVar = g5c.q0;
-        if (o) {
-            h2cVar.s();
-            q2cVar.c = m4cVar;
-            return;
-        }
-        char d = ul1Var.d();
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        b2c b2cVar = k2cVar.m;
+        char d = rl1Var.d();
         if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        h2cVar.s();
-                        h2cVar.e.append(d);
-                        q2cVar.c = m4cVar;
+            if (d != '\'') {
+                v2c v2cVar = a5c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        b2cVar.f.append(d);
                         return;
                     }
+                    k2cVar.l(this);
+                    k2cVar.j();
+                    k2cVar.c = v2cVar;
                     return;
                 }
-                q2cVar.l(this);
-                h2cVar.s();
-                q2cVar.j();
-                q2cVar.c = g5c.a;
+                k2cVar.m(this);
+                k2cVar.j();
+                k2cVar.c = v2cVar;
                 return;
             }
+            k2cVar.c = a5c.w0;
             return;
         }
-        q2cVar.m(this);
-        h2cVar.s();
-        h2cVar.e.append((char) 65533);
-        q2cVar.c = m4cVar;
+        k2cVar.m(this);
+        b2cVar.f.append((char) 65533);
     }
 }

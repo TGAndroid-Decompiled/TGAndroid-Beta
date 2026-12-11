@@ -1,33 +1,48 @@
 package defpackage;
+public final class zy7 implements w86, dc1 {
+    public final r86 a;
+    public final kt4 b;
+    public az7 c;
+    public final bz7 d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wallet.wobs.CommonWalletObject;
-public final class zy7 extends c4 {
-    public static final Parcelable.Creator<zy7> CREATOR = new stf((byte) 3);
-    public final int a;
-    public final String b;
-    public final CommonWalletObject c;
-
-    public zy7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
-        this.a = i;
-        this.b = str2;
-        if (i < 3) {
-            CommonWalletObject commonWalletObject2 = new CommonWalletObject();
-            commonWalletObject2.a = str;
-            this.c = commonWalletObject2;
-            return;
-        }
-        this.c = commonWalletObject;
+    public zy7(bz7 bz7Var, r86 r86Var, kt4 kt4Var) {
+        kt4Var.getClass();
+        this.d = bz7Var;
+        this.a = r86Var;
+        this.b = kt4Var;
+        r86Var.a(this);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.k(parcel, 4, this.c, i);
-        r7f.s(parcel, r);
+    public final void b(z86 z86Var, p86 p86Var) {
+        if (p86Var == p86.ON_START) {
+            bz7 bz7Var = this.d;
+            jt jtVar = bz7Var.b;
+            kt4 kt4Var = this.b;
+            jtVar.addLast(kt4Var);
+            az7 az7Var = new az7(bz7Var, kt4Var);
+            kt4Var.b.add(az7Var);
+            bz7Var.c();
+            kt4Var.c = new n23(0, bz7Var, bz7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = az7Var;
+        } else if (p86Var == p86.ON_STOP) {
+            az7 az7Var2 = this.c;
+            if (az7Var2 != null) {
+                az7Var2.cancel();
+            }
+        } else if (p86Var == p86.ON_DESTROY) {
+            cancel();
+        }
+    }
+
+    @Override
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        az7 az7Var = this.c;
+        if (az7Var != null) {
+            az7Var.cancel();
+        }
+        this.c = null;
     }
 }

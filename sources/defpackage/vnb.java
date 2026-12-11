@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.util.AndroidRuntimeException;
-public final class vnb extends AndroidRuntimeException {
+public interface vnb {
+    Object get();
 }

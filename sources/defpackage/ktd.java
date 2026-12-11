@@ -1,36 +1,17 @@
 package defpackage;
+public final class ktd implements fy7 {
+    public static final ktd a = new Object();
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class ktd extends hzd implements Serializable {
-    public final Comparator a;
-
-    public ktd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        if (obj instanceof ktd) {
-            return this.a.equals(((ktd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        throw new ClassCastException();
     }
 }

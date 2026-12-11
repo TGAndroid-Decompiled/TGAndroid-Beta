@@ -11,7 +11,7 @@ public interface dr {
 
     void dismiss();
 
-    CharSequence f();
+    CharSequence e();
 
     Drawable h();
 

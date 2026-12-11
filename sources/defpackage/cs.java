@@ -25,10 +25,10 @@ public final class cs {
         this.h = jj2Var;
     }
 
-    public static cs a(Context context, mr5 mr5Var, String str, String str2, ArrayList arrayList, jj2 jj2Var) {
+    public static cs a(Context context, lr5 lr5Var, String str, String str2, ArrayList arrayList, jj2 jj2Var) {
         String num;
         String packageName = context.getPackageName();
-        String d = mr5Var.d();
+        String d = lr5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         if (Build.VERSION.SDK_INT >= 28) {
             num = Long.toString(packageInfo.getLongVersionCode());

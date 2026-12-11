@@ -1,42 +1,36 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class o17 implements SeekBar.OnSeekBarChangeListener {
-    public final p17 a;
+import android.content.ComponentName;
+import java.util.ArrayList;
+public final class o17 {
+    public final i17 a;
+    public final ArrayList b = new ArrayList();
+    public final boolean c;
+    public final fj4 d;
+    public nr4 e;
 
-    public o17(p17 p17Var) {
-        this.a = p17Var;
+    public o17(i17 i17Var, boolean z) {
+        this.a = i17Var;
+        this.d = (fj4) i17Var.d;
+        this.c = z;
     }
 
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        boolean z2;
-        if (z) {
-            b27 b27Var = (b27) seekBar.getTag();
-            h17 h17Var = (h17) this.a.M.get(b27Var.c);
-            if (h17Var != null) {
-                if (i == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                h17Var.u(z2);
+    public final p17 a(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            p17 p17Var = (p17) obj;
+            if (p17Var.b.equals(str)) {
+                return p17Var;
             }
-            b27Var.j(i);
         }
+        return null;
     }
 
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        p17 p17Var = this.a;
-        if (p17Var.N != null) {
-            p17Var.I.removeMessages(2);
-        }
-        p17Var.N = (b27) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
+    public final String toString() {
+        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
     }
 }

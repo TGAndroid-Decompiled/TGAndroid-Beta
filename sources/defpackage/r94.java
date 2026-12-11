@@ -1,34 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-public final class r94 extends bic {
-    public final byte Q;
+import android.view.View;
+public final class r94 extends fgc {
+    static {
+        fgc.h(new fgc());
+    }
 
-    public r94(hf9 hf9Var, Context context, int i, int i2, boolean z, zkc zkcVar, iwb iwbVar, byte b) {
-        super(hf9Var, context, i, i2, z, zkcVar, iwbVar);
-        this.Q = b;
+    public static ggc i(String str, CharSequence charSequence, int i) {
+        ggc L = ggc.L(r94.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(ig9Var);
-        }
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        ((s94) view).a(ggcVar.A, ggcVar.m, ggcVar.n);
     }
 
     @Override
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == nwb.i5) {
-                    return -15921907;
-                }
-                return nwb.w0(i, this.x);
-            default:
-                return super.I(i);
-        }
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new s94(0, ewbVar, context);
     }
 }

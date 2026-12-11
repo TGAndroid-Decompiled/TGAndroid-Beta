@@ -1,40 +1,44 @@
 package defpackage;
 
 import android.os.Build;
-public final class zy extends bcd {
-    public final byte J;
-    public final Object K;
+public final class zy extends iad {
+    public final gz g;
 
-    public zy(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    public zy(gz gzVar, dz dzVar) {
+        super(dzVar);
+        this.g = gzVar;
     }
 
     @Override
-    public final sbd b(sbd sbdVar) {
-        ibd ebdVar;
-        byte b = this.J;
-        Object obj = this.K;
-        switch (b) {
-            case 0:
-                if (sbdVar != null && !((iz) obj).i(sbdVar)) {
-                    int i = Build.VERSION.SDK_INT;
-                    if (i >= 34) {
-                        ebdVar = new hbd(sbdVar);
-                    } else if (i >= 30) {
-                        ebdVar = new gbd(sbdVar);
-                    } else if (i >= 29) {
-                        ebdVar = new fbd(sbdVar);
-                    } else {
-                        ebdVar = new ebd(sbdVar);
-                    }
-                    ebdVar.c(8, yv5.e);
-                    return ebdVar.b();
-                }
-                return sbdVar;
-            default:
-                return ((kw1) obj).Q6(sbdVar);
+    public final void b(vad vadVar) {
+        if ((vadVar.a.c() & 8) != 0) {
+            gz gzVar = this.g;
+            gzVar.U = false;
+            gzVar.b.removeCallbacks(gzVar.V);
         }
+        super.b(vadVar);
+    }
+
+    @Override
+    public final void c(vad vadVar) {
+        gz gzVar = this.g;
+        xy xyVar = gzVar.V;
+        dz dzVar = gzVar.b;
+        if (Build.VERSION.SDK_INT >= 30 && (vadVar.a.c() & 8) != 0) {
+            gzVar.U = true;
+            dzVar.removeCallbacks(xyVar);
+            dzVar.postDelayed(xyVar, 150L);
+        }
+    }
+
+    @Override
+    public final sxa e(vad vadVar, sxa sxaVar) {
+        if ((vadVar.a.c() & 8) != 0) {
+            gz gzVar = this.g;
+            gzVar.U = false;
+            gzVar.b.removeCallbacks(gzVar.V);
+        }
+        super.e(vadVar, sxaVar);
+        return sxaVar;
     }
 }

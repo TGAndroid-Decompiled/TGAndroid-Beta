@@ -1,104 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class xv3 extends xw3 {
-    public final iwb d0;
-    public final boolean e0;
-    public final aw3 f0;
+import android.view.KeyEvent;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
+public final class xv3 implements View.OnFocusChangeListener {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public xv3(aw3 aw3Var, Context context, hva hvaVar, iwb iwbVar, boolean z) {
-        super(context, hvaVar, null, 4, true, null);
-        this.f0 = aw3Var;
-        this.d0 = iwbVar;
-        this.e0 = z;
+    public xv3(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final boolean a() {
-        if (this.f0.r && super.a()) {
-            return true;
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                yv3 yv3Var = (yv3) callback;
+                yv3Var.n = z;
+                if (yv3Var.h) {
+                    yv3Var.c();
+                    return;
+                }
+                return;
+            case 1:
+                jw3 jw3Var = (jw3) callback;
+                jw3Var.s = z;
+                if (jw3Var.n) {
+                    jw3Var.c();
+                }
+                jw3Var.a(z);
+                return;
+            case 2:
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    i9a i9aVar = (i9a) callback;
+                    i9aVar.Z1 = true;
+                    ra6 ra6Var = new ra6(i9aVar.getContext(), 2);
+                    ra6Var.a = 1;
+                    ra6Var.p = (a.getCurrentActionBarHeight() + am.m) - am.M(1.0f);
+                    ((pa6) i9aVar.j1.getLayoutManager()).v0(ra6Var);
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        return this.f0.s;
-    }
-
-    @Override
-    public final int i() {
-        return this.f0.a();
-    }
-
-    @Override
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        menu.add(2131296498, 2131296510, 6, kh6.M0(2131744852, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(kh6.M0(2131753657, null));
-        spannableStringBuilder.setSpan(new pgc(bm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(kh6.M0(2131748825, null));
-        spannableStringBuilder2.setSpan(new pgc(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(kh6.M0(2131744023, null));
-        ?? obj = new Object();
-        obj.a |= 8;
-        spannableStringBuilder3.setSpan(new gvb(obj, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(2131296498, 2131296511, 9, spannableStringBuilder3);
-        menu.add(2131296498, 2131296505, 10, kh6.M0(2131746003, null));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int i;
-        canvas.save();
-        int i2 = 0;
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        aw3 aw3Var = this.f0;
-        ho hoVar = aw3Var.y;
-        fm fmVar = aw3Var.w;
-        if (fmVar != null) {
-            if (aw3Var.x <= 0) {
-                i = nwb.p7;
-            } else {
-                i = nwb.P5;
-            }
-            hoVar.u(fmVar.a(nwb.w0(i, this.d0), false));
-        }
-        int min = Math.min(bm.M(48.0f), getHeight());
-        boolean z = this.e0;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = -bm.M(1.0f);
-        }
-        float scrollX = getScrollX();
-        float height = (getHeight() + f) - min;
-        int width = getWidth() + getScrollX();
-        if (!z) {
-            i2 = 44;
-        }
-        hoVar.o(scrollX, height, width - bm.M(i2 + 12), f + getHeight());
-        hoVar.draw(canvas);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f0.y && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

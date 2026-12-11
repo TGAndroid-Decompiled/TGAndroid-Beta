@@ -1,5 +1,5 @@
 package defpackage;
-public final class j71 implements b36 {
+public final class j71 implements z26 {
     public final byte a;
     public final m71 b;
     public final d71 c;
@@ -19,15 +19,15 @@ public final class j71 implements b36 {
             case 0:
                 d71Var.b = i;
                 m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
-                bm.Y3(m71Var.b);
+                am.Y3(m71Var.b);
                 return;
             default:
                 if (i == 4) {
                     m71Var.d.remove(d71Var);
-                    m71Var.Z();
+                    m71Var.a0();
                 } else {
                     d71Var.b = i;
-                    bm.Y3(m71Var.b);
+                    am.Y3(m71Var.b);
                 }
                 m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
                 return;

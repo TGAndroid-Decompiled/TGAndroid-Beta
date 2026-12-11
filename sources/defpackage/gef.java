@@ -1,17 +1,11 @@
 package defpackage;
-public final class gef {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof gef)) {
-            return true;
+public abstract class gef {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                t8d.i(gp9.k(i2, "at index "));
+                return;
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

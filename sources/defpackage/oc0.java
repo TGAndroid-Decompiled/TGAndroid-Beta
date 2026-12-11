@@ -21,13 +21,13 @@ public final class oc0 extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         Paint paint = this.b;
-        nwb.m(paint);
-        paint.setColor(nwb.w0(nwb.G8, this.c.getResourceProvider()));
+        jwb.m(paint);
+        paint.setColor(jwb.w0(jwb.G8, this.c.getResourceProvider()));
         paint.setAlpha((int) (getAlpha() * 255.0f));
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         this.a.rewind();
-        this.a.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
+        this.a.addRoundRect(rectF, am.M(12.0f), am.M(12.0f), Path.Direction.CW);
         canvas.drawPath(this.a, paint);
         super.dispatchDraw(canvas);
     }

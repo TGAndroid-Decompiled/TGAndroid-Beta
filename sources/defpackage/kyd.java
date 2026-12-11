@@ -1,19 +1,4 @@
 package defpackage;
-
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class kyd extends w0f {
-    public final TaskCompletionSource b;
-
-    public kyd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final void t(sje sjeVar) {
-        i9f.a(sjeVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
-    }
+public abstract class kyd {
+    public static final hb4[] a = {new hb4("name_ulr_private", 1), new hb4("name_sleep_segment_request", 1), new hb4("get_last_activity_feature_id", 1), new hb4("support_context_feature_id", 1), new hb4("get_current_location", 2), new hb4("get_last_location_with_request", 1), new hb4("set_mock_mode_with_callback", 1), new hb4("set_mock_location_with_callback", 1), new hb4("inject_location_with_callback", 1), new hb4("location_updates_with_callback", 1), new hb4("use_safe_parcelable_in_intents", 1)};
 }

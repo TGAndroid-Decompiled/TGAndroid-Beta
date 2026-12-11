@@ -13,8 +13,8 @@ public final class wa1 extends View {
     public final ImageReceiver a;
     public final ImageReceiver b;
     public final zc0 c;
-    public final pl0 d;
-    public final pl0 e;
+    public final ql0 d;
+    public final ql0 e;
     public final Paint f;
     public final Paint h;
     public float n;
@@ -27,42 +27,42 @@ public final class wa1 extends View {
         super(context);
         this.a = new ImageReceiver(this);
         this.b = new ImageReceiver(this);
-        this.c = new zc0((iwb) null);
-        pl0 pl0Var = new pl0(9);
-        this.d = pl0Var;
-        pl0 pl0Var2 = new pl0(12);
-        this.e = pl0Var2;
+        this.c = new zc0((ewb) null);
+        ql0 ql0Var = new ql0(9);
+        this.d = ql0Var;
+        ql0 ql0Var2 = new ql0(12);
+        this.e = ql0Var2;
         Paint paint = new Paint(1);
         this.f = paint;
         Paint paint2 = new Paint();
         this.h = paint2;
         paint2.setColor(Integer.MIN_VALUE);
-        paint.setColor(nwb.x0(null, nwb.fh, false));
-        pl0Var.a = 48.0f;
-        pl0Var.b = 58.999996f;
-        pl0Var2.a = 51.0f;
-        pl0Var2.b = 61.0f;
-        pl0Var.b();
-        pl0Var2.b();
+        paint.setColor(jwb.x0(null, jwb.fh, false));
+        ql0Var.a = 48.0f;
+        ql0Var.b = 58.999996f;
+        ql0Var2.a = 51.0f;
+        ql0Var2.b = 61.0f;
+        ql0Var.b();
+        ql0Var2.b();
     }
 
     public final void a(TLObject tLObject) {
-        ws5 ws5Var;
-        ws5 a;
+        vs5 vs5Var;
+        vs5 a;
         zc0 zc0Var = this.c;
         zc0Var.o(tLObject);
         this.a.U(tLObject, zc0Var, null);
         if (tLObject instanceof TLRPC.User) {
-            a = ws5.l(njc.t0, 1, (TLRPC.User) tLObject);
+            a = vs5.l(djc.t0, 1, (TLRPC.User) tLObject);
         } else if (tLObject instanceof TLRPC.Chat) {
-            a = ws5.a(1, (TLRPC.Chat) tLObject);
+            a = vs5.a(1, (TLRPC.Chat) tLObject);
         } else {
-            ws5Var = null;
-            this.b.d0(ws5Var, "50_50_b", new ColorDrawable(nwb.x0(null, nwb.ih, false)), null, tLObject, 0);
+            vs5Var = null;
+            this.b.d0(vs5Var, "50_50_b", new ColorDrawable(jwb.x0(null, jwb.ih, false)), null, tLObject, 0);
             invalidate();
         }
-        ws5Var = a;
-        this.b.d0(ws5Var, "50_50_b", new ColorDrawable(nwb.x0(null, nwb.ih, false)), null, tLObject, 0);
+        vs5Var = a;
+        this.b.d0(vs5Var, "50_50_b", new ColorDrawable(jwb.x0(null, jwb.ih, false)), null, tLObject, 0);
         invalidate();
     }
 
@@ -115,11 +115,11 @@ public final class wa1 extends View {
         float min3 = (height2 / 2.0f) - (Math.min(width, height) * 0.04f);
         if (this.s > 0.01f) {
             float f7 = this.n;
-            pl0 pl0Var = this.e;
-            pl0Var.e(f7, 1.0f);
+            ql0 ql0Var = this.e;
+            ql0Var.e(f7, 1.0f);
             float f8 = this.n;
-            pl0 pl0Var2 = this.d;
-            pl0Var2.e(f8, 1.0f);
+            ql0 ql0Var2 = this.d;
+            ql0Var2.e(f8, 1.0f);
             float f9 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
             canvas.save();
             canvas.translate(f6, min3);
@@ -127,9 +127,9 @@ public final class wa1 extends View {
             int i = (int) (this.s * 76.0f);
             Paint paint = this.f;
             paint.setAlpha(i);
-            pl0Var.a(0.0f, 0.0f, canvas, paint);
+            ql0Var.a(0.0f, 0.0f, canvas, paint);
             paint.setAlpha((int) (this.s * 110.0f));
-            pl0Var2.a(0.0f, 0.0f, canvas, paint);
+            ql0Var2.a(0.0f, 0.0f, canvas, paint);
             canvas.restore();
         }
         float f10 = (this.n * 0.2f * this.s) + 1.0f;

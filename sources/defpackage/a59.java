@@ -1,106 +1,73 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class a59 extends t3 implements RandomAccess {
-    public static final a59 d = new a59(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class a59 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final c59 b;
 
-    public a59(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
+    public a59(c59 c59Var, byte b) {
+        this.a = b;
+        this.b = c59Var;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[j07.y(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        c59 c59Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = c59Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    c59Var.s = null;
+                    c59Var.getClass();
+                    return;
+                }
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = c59Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    c59Var.s = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        jh6.g(this.c, op9.m(i, "Index:", ", Size:"));
     }
 
     @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        c59 c59Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = c59Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    c59Var.h = null;
+                }
+                ru7.e().k(102, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = c59Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    c59Var.s = null;
+                    if (c59Var.x) {
+                        c59Var.setLayerType(0, null);
+                    }
+                }
+                ru7.e().k(102, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = c59Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    c59Var.s = null;
+                    am.f3(new b59(this, (byte) 0));
+                }
+                ru7.e().k(102, 512);
+                return;
         }
-        jh6.g(this.c, op9.m(i, "Index:", ", Size:"));
-    }
-
-    public final a59 j(int i) {
-        if (i >= this.c) {
-            return new a59(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        mc8.i();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 }

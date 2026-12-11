@@ -1,30 +1,24 @@
 package defpackage;
-public enum vpe implements x1f {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
 
-    vpe(int i) {
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vpe extends c4 {
+    public static final Parcelable.Creator<vpe> CREATOR = new eve((byte) 1);
+    public final int a;
+    public final boolean b;
+
+    public vpe(int i, boolean z) {
         this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final String toString() {
-        return "<" + vpe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

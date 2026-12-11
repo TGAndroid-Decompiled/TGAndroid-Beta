@@ -9,9 +9,9 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.RuntimeShader;
 import java.util.Arrays;
-public final class d45 extends fxe {
-    public final RenderNode a = hm1.q();
-    public final RuntimeShader b = gc.d();
+public final class d45 extends xwe {
+    public final RenderNode a = em1.q();
+    public final RuntimeShader b = fc.d();
     public int c = -1;
     public int d = -1;
     public int e;
@@ -150,7 +150,7 @@ public final class d45 extends fxe {
         } else {
             beginRecording.save();
             beginRecording.translate(-rectF.left, -rectF.top);
-            e45Var.f.J(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            e45Var.f.P(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
             beginRecording.restore();
         }
         this.a.endRecording();

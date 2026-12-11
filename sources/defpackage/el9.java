@@ -1,72 +1,42 @@
 package defpackage;
-public final class el9 implements Runnable {
-    public final byte a;
-    public final hl9 b;
 
-    public el9(hl9 hl9Var, byte b) {
-        this.a = b;
-        this.b = hl9Var;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class el9 {
+    private volatile AtomicReferenceArray<Object> array;
+
+    public el9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        hl9 hl9Var = this.b;
-        switch (b) {
-            case 0:
-                al9 al9Var = hl9Var.c;
-                if (!al9Var.k.isEmpty()) {
-                    al9Var.k.clear();
-                    al9Var.s();
-                    return;
-                }
-                return;
-            case 1:
-                al9 al9Var2 = hl9Var.c;
-                if (!al9Var2.l.isEmpty()) {
-                    al9Var2.l.clear();
-                    al9Var2.s();
-                    return;
-                }
-                return;
-            case 2:
-                al9 al9Var3 = hl9Var.c;
-                if (!al9Var3.m.isEmpty()) {
-                    al9Var3.m.clear();
-                    al9Var3.s();
-                    return;
-                }
-                return;
-            case 3:
-                al9 al9Var4 = hl9Var.c;
-                zk9 zk9Var = al9Var4.q;
-                zk9 zk9Var2 = zk9.c;
-                if (zk9Var != zk9Var2) {
-                    al9Var4.q = zk9Var2;
-                    al9Var4.s();
-                    return;
-                }
-                return;
-            case 4:
-                al9 al9Var5 = hl9Var.c;
-                zk9 zk9Var3 = al9Var5.q;
-                zk9 zk9Var4 = zk9.d;
-                if (zk9Var3 != zk9Var4) {
-                    al9Var5.q = zk9Var4;
-                    al9Var5.s();
-                    return;
-                }
-                return;
-            default:
-                al9 al9Var6 = hl9Var.c;
-                zk9 zk9Var5 = al9Var6.q;
-                zk9 zk9Var6 = zk9.e;
-                if (zk9Var5 != zk9Var6) {
-                    al9Var6.q = zk9Var6;
-                    al9Var6.s();
-                    return;
-                }
-                return;
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
+        return null;
+    }
+
+    public final void c(int i, vz2 vz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, vz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, vz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

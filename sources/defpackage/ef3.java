@@ -1,20 +1,38 @@
 package defpackage;
 
-import android.graphics.Insets;
-import android.view.WindowInsetsAnimation;
-import android.view.animation.Interpolator;
-public abstract class ef3 {
-    public static WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
-        return new WindowInsetsAnimation.Bounds(insets, insets2);
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ef3 implements ThreadFactory {
+    public final byte a;
+    public final Object b;
+
+    public ef3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
-    public static WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
-        return new WindowInsetsAnimation(i, interpolator, j);
+    @Override
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new z74(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new d0a(runnable, (byte) 4));
+        }
     }
 
-    public static void c() {
-    }
-
-    public static void d() {
+    public ef3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

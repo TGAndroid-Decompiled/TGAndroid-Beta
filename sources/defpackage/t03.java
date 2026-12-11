@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public final class t03 implements cu4, gz7 {
-    public final y03 a;
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
+public final class t03 extends jf9 {
+    public final q65 a = new q65(2);
+    public final ewb b;
+    public final v03 c;
 
-    public t03(y03 y03Var) {
-        this.a = y03Var;
+    public t03(v03 v03Var, ewb ewbVar) {
+        this.c = v03Var;
+        this.b = ewbVar;
     }
 
     @Override
-    public final void a(int i) {
-        int min = Math.min(i, bm.M(144.0f));
-        if (i > 0) {
-            min -= bm.M(8.0f);
-        }
-        y03 y03Var = this.a;
-        if (y03Var.c2 != min) {
-            y03Var.c2 = min;
-            y03Var.O1.a(min);
-            y03Var.Y1.postOnAnimation(new ab2(y03Var, (byte) 22));
-        }
-    }
-
-    @Override
-    public final sbd f0(View view, sbd sbdVar) {
-        boolean z;
-        WindowInsets g = sbdVar.g();
-        y03 y03Var = this.a;
-        y03Var.m0(g);
-        nn0 nn0Var = y03Var.P1;
-        if (sbdVar.a.f(8).d > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nn0Var.a(z, true);
-        return sbd.b;
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        v03 v03Var = this.c;
+        int max = Math.max(0, am.M(80.0f) + ((int) v03Var.X1.getTranslationY()) + ((int) v03Var.O1.f));
+        int w0 = jwb.w0(jwb.h5, this.b);
+        q65 q65Var = this.a;
+        q65Var.b(w0);
+        q65Var.setBounds(0, max, recyclerView.getWidth(), am.M(8.0f) + max);
+        q65Var.draw(canvas);
+        v03Var.T0();
+        v03Var.U0();
     }
 }

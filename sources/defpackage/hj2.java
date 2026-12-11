@@ -13,9 +13,9 @@ public final class hj2 implements Choreographer.FrameCallback {
     public static hj2 s;
     public final Choreographer a;
     public final SparseArray b;
-    public final ug9 c;
-    public final ug9 d;
-    public final ug9 e;
+    public final lg9 c;
+    public final lg9 d;
+    public final lg9 e;
     public long f;
     public long h;
     public int n;
@@ -99,9 +99,9 @@ public final class hj2 implements Choreographer.FrameCallback {
         Choreographer choreographer = Choreographer.getInstance();
         this.a = choreographer;
         this.b = new SparseArray();
-        this.c = new ug9(0, false);
-        this.d = new ug9(0, false);
-        this.e = new ug9(0, false);
+        this.c = new lg9(0, false);
+        this.d = new lg9(0, false);
+        this.e = new lg9(0, false);
         choreographer.postFrameCallback(this);
     }
 
@@ -109,7 +109,7 @@ public final class hj2 implements Choreographer.FrameCallback {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        bqb.d("Choreographer60FpsContent must be used on the main thread");
+        xpb.d("Choreographer60FpsContent must be used on the main thread");
     }
 
     public static hj2 d() {
@@ -133,11 +133,11 @@ public final class hj2 implements Choreographer.FrameCallback {
         e(max).c.add(runnable);
     }
 
-    public final void b(en enVar, int i) {
+    public final void b(dn dnVar, int i) {
         c();
         int max = Math.max(1, Math.min(i, 60));
-        f(enVar);
-        e(max).b.add(enVar);
+        f(dnVar);
+        e(max).b.add(dnVar);
     }
 
     @Override
@@ -152,59 +152,59 @@ public final class hj2 implements Choreographer.FrameCallback {
             this.h = j;
             if (j4 >= 16666666) {
                 this.f = j4 % 16666666;
-                ug9 ug9Var = this.d;
-                ug9 ug9Var2 = this.c;
-                ug9 ug9Var3 = this.e;
+                lg9 lg9Var = this.d;
+                lg9 lg9Var2 = this.c;
+                lg9 lg9Var3 = this.e;
                 SparseArray sparseArray = this.b;
                 long j5 = 1 << this.n;
                 int i = 0;
                 while (i < sparseArray.size()) {
                     gj2 gj2Var = (gj2) sparseArray.valueAt(i);
                     if ((gj2Var.a & j5) != j3) {
-                        ug9 ug9Var4 = gj2Var.d;
-                        if (ug9Var4 != null) {
+                        lg9 lg9Var4 = gj2Var.d;
+                        if (lg9Var4 != null) {
                             gj2Var.d = null;
-                            Iterator it = ug9Var4.iterator();
+                            Iterator it = lg9Var4.iterator();
                             while (it.hasNext()) {
                                 ((Runnable) it.next()).run();
                             }
                         }
                         Iterator it2 = gj2Var.b.iterator();
                         while (it2.hasNext()) {
-                            en enVar = (en) it2.next();
-                            switch (enVar.a) {
+                            dn dnVar = (dn) it2.next();
+                            switch (dnVar.a) {
                                 case 0:
-                                    fn fnVar = (fn) enVar.b;
-                                    int i2 = fnVar.R0 + 1;
-                                    fnVar.R0 = i2;
+                                    en enVar = (en) dnVar.b;
+                                    int i2 = enVar.R0 + 1;
+                                    enVar.R0 = i2;
                                     if (i2 > 10) {
-                                        fnVar.S0 = true;
+                                        enVar.S0 = true;
                                     }
-                                    fnVar.i();
-                                    if (!fnVar.V0) {
+                                    enVar.i();
+                                    if (!enVar.V0) {
                                         break;
                                     } else {
-                                        fnVar.U0 = true;
-                                        fnVar.t();
+                                        enVar.U0 = true;
+                                        enVar.t();
                                         break;
                                     }
                                 case 1:
                                     Field field = EditTextBoldCursor.F1;
-                                    ((EditTextBoldCursor) enVar.b).invalidate();
+                                    ((EditTextBoldCursor) dnVar.b).invalidate();
                                     break;
                                 default:
-                                    ia9 ia9Var = (ia9) enVar.b;
-                                    int i3 = ia9Var.L0 + 1;
-                                    ia9Var.L0 = i3;
+                                    z99 z99Var = (z99) dnVar.b;
+                                    int i3 = z99Var.L0 + 1;
+                                    z99Var.L0 = i3;
                                     if (i3 > 10) {
-                                        ia9Var.M0 = true;
+                                        z99Var.M0 = true;
                                     }
-                                    ia9Var.h();
-                                    if (!ia9Var.P0) {
+                                    z99Var.h();
+                                    if (!z99Var.P0) {
                                         break;
                                     } else {
-                                        ia9Var.O0 = true;
-                                        ia9Var.t();
+                                        z99Var.O0 = true;
+                                        z99Var.t();
                                         break;
                                     }
                             }
@@ -217,22 +217,22 @@ public final class hj2 implements Choreographer.FrameCallback {
                     i++;
                     j3 = 0;
                 }
-                Iterator it4 = ug9Var3.iterator();
+                Iterator it4 = lg9Var3.iterator();
                 while (it4.hasNext()) {
                     ((View) it4.next()).invalidate();
                 }
-                Iterator it5 = ug9Var2.iterator();
+                Iterator it5 = lg9Var2.iterator();
                 while (it5.hasNext()) {
                     ((Drawable) it5.next()).invalidateSelf();
                 }
-                ug9Var3.clear();
-                ug9Var2.clear();
+                lg9Var3.clear();
+                lg9Var2.clear();
                 if (this.n % 2 == 0) {
-                    Iterator it6 = ug9Var.iterator();
+                    Iterator it6 = lg9Var.iterator();
                     while (it6.hasNext()) {
                         ((Drawable) it6.next()).invalidateSelf();
                     }
-                    ug9Var.clear();
+                    lg9Var.clear();
                 }
                 int i4 = this.n + 1;
                 this.n = i4;
@@ -256,13 +256,13 @@ public final class hj2 implements Choreographer.FrameCallback {
         return gj2Var;
     }
 
-    public final void f(en enVar) {
+    public final void f(dn dnVar) {
         c();
-        if (enVar != null) {
+        if (dnVar != null) {
             int i = 0;
             while (true) {
                 SparseArray sparseArray = this.b;
-                if (i < sparseArray.size() && !((gj2) sparseArray.valueAt(i)).b.remove(enVar)) {
+                if (i < sparseArray.size() && !((gj2) sparseArray.valueAt(i)).b.remove(dnVar)) {
                     i++;
                 } else {
                     return;
@@ -293,8 +293,8 @@ public final class hj2 implements Choreographer.FrameCallback {
             while (true) {
                 SparseArray sparseArray = this.b;
                 if (i < sparseArray.size()) {
-                    ug9 ug9Var = ((gj2) sparseArray.valueAt(i)).d;
-                    if (ug9Var == null || !ug9Var.remove(runnable)) {
+                    lg9 lg9Var = ((gj2) sparseArray.valueAt(i)).d;
+                    if (lg9Var == null || !lg9Var.remove(runnable)) {
                         i++;
                     } else {
                         return;

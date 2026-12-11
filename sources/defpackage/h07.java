@@ -1,290 +1,106 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.hardware.SensorManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.method.LinkMovementMethod;
-import android.widget.Button;
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AlphaAnimation;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import androidx.mediarouter.app.OverlayListView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class h07 extends cq {
-    public TextView E;
-    public LinearLayout F;
-    public Button G;
-    public ProgressBar H;
-    public ListView I;
-    public f07 J;
-    public final uk K;
-    public boolean L;
-    public long M;
-    public final d1 N;
-    public final d27 f;
-    public final e07 h;
-    public v17 n;
-    public ArrayList r;
-    public TextView s;
-    public TextView w;
-    public RelativeLayout x;
-    public TextView y;
+import java.util.HashSet;
+public final class h07 extends ArrayAdapter {
+    public final float a;
+    public final i07 b;
 
-    public h07(android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h07.<init>(android.content.Context):void");
+    public h07(i07 i07Var, Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.b = i07Var;
+        this.a = p2f.c(context);
     }
 
     @Override
-    public final void dismiss() {
-        try {
-            getContext().unregisterReceiver(this.K);
-        } catch (IllegalArgumentException unused) {
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        int i2;
+        int i3 = 0;
+        i07 i07Var = this.b;
+        if (view == null) {
+            view = LayoutInflater.from(viewGroup.getContext()).inflate(2131492931, viewGroup, false);
+        } else {
+            i07.o(i07Var.f0, (LinearLayout) view.findViewById(2131296736));
+            View findViewById = view.findViewById(2131296577);
+            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
+            int i4 = i07Var.e0;
+            layoutParams.width = i4;
+            layoutParams.height = i4;
+            findViewById.setLayoutParams(layoutParams);
         }
-        super.dismiss();
-    }
-
-    public final void e(List list) {
-        this.M = SystemClock.uptimeMillis();
-        this.r.clear();
-        this.r.addAll(list);
-        this.J.notifyDataSetChanged();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(2);
-        if (list.isEmpty()) {
-            i(0);
-            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-            return;
-        }
-        i(1);
-    }
-
-    public final void f() {
-        if (this.L) {
-            this.f.getClass();
-            d27.b();
-            ArrayList arrayList = new ArrayList(d27.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                b27 b27Var = (b27) arrayList.get(i);
-                if (b27Var.d() || !b27Var.g || !b27Var.h(this.n)) {
-                    arrayList.remove(i);
-                }
-                size = i;
+        p17 p17Var = (p17) getItem(i);
+        if (p17Var != null) {
+            boolean z = p17Var.g;
+            TextView textView = (TextView) view.findViewById(2131296566);
+            textView.setEnabled(z);
+            textView.setText(p17Var.d);
+            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(2131296578);
+            Context context = viewGroup.getContext();
+            OverlayListView overlayListView = i07Var.V;
+            int b = p2f.b(context);
+            int i5 = 255;
+            if (Color.alpha(b) != 255) {
+                b = vo2.k(b, ((Integer) overlayListView.getTag()).intValue());
             }
-            Collections.sort(arrayList, g07.b);
-            if (SystemClock.uptimeMillis() - this.M >= 300) {
-                e(arrayList);
-                return;
-            }
-            d1 d1Var = this.N;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
-        }
-    }
-
-    public final void h(v17 v17Var) {
-        if (v17Var != null) {
-            if (!this.n.equals(v17Var)) {
-                this.n = v17Var;
-                if (this.L) {
-                    d27 d27Var = this.f;
-                    e07 e07Var = this.h;
-                    d27Var.h(e07Var);
-                    d27Var.a(v17Var, e07Var, 1);
-                }
-                f();
-                return;
-            }
-            return;
-        }
-        jh6.j("selector must not be null");
-    }
-
-    public final void i(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return;
-                    }
-                    setTitle(2131689649);
-                    this.I.setVisibility(8);
-                    this.w.setVisibility(8);
-                    this.H.setVisibility(8);
-                    this.F.setVisibility(0);
-                    this.G.setVisibility(0);
-                    this.E.setVisibility(0);
-                    this.x.setVisibility(0);
-                    return;
-                }
-                setTitle(2131689641);
-                this.I.setVisibility(8);
-                this.w.setVisibility(8);
-                this.H.setVisibility(0);
-                this.F.setVisibility(8);
-                this.G.setVisibility(8);
-                this.E.setVisibility(4);
-                this.x.setVisibility(0);
-                return;
-            }
-            setTitle(2131689641);
-            this.I.setVisibility(0);
-            this.w.setVisibility(8);
-            this.H.setVisibility(8);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        setTitle(2131689641);
-        this.I.setVisibility(8);
-        this.w.setVisibility(0);
-        this.H.setVisibility(0);
-        this.F.setVisibility(8);
-        this.G.setVisibility(8);
-        this.E.setVisibility(8);
-        this.x.setVisibility(8);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L = true;
-        this.f.a(this.n, this.h, 1);
-        f();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(1);
-        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        String string;
-        boolean z;
-        super.onCreate(bundle);
-        setContentView(2131492928);
-        this.r = new ArrayList();
-        this.J = new f07(getContext(), this.r);
-        this.s = (TextView) findViewById(2131296548);
-        this.w = (TextView) findViewById(2131296547);
-        this.x = (RelativeLayout) findViewById(2131296551);
-        this.y = (TextView) findViewById(2131296552);
-        this.E = (TextView) findViewById(2131296549);
-        this.F = (LinearLayout) findViewById(2131296541);
-        this.G = (Button) findViewById(2131296540);
-        this.H = (ProgressBar) findViewById(2131296546);
-        Context context = getContext();
-        Boolean bool = ure.a;
-        boolean z2 = false;
-        if (bool == null) {
-            if (!ure.c(context)) {
-                PackageManager packageManager = context.getPackageManager();
-                Boolean bool2 = ure.e;
-                if (bool2 == null) {
-                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                    ure.e = bool2;
-                }
-                if (!bool2.booleanValue() && !ure.a(context) && !ure.d(context)) {
-                    z = true;
-                    bool = Boolean.valueOf(z);
-                    ure.a = bool;
-                }
-            }
-            z = false;
-            bool = Boolean.valueOf(z);
-            ure.a = bool;
-        }
-        if (!bool.booleanValue()) {
-            Boolean bool3 = ure.c;
-            if (bool3 == null) {
-                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
-                    z2 = true;
-                }
-                bool3 = Boolean.valueOf(z2);
-                ure.c = bool3;
-            }
-            if (!bool3.booleanValue()) {
-                if (!ure.c(context) && !ure.b(context.getResources())) {
-                    if (ure.d(context)) {
-                        string = context.getString(2131689646);
+            mediaRouteVolumeSlider.a(b, b);
+            mediaRouteVolumeSlider.setTag(p17Var);
+            i07Var.i0.put(p17Var, mediaRouteVolumeSlider);
+            mediaRouteVolumeSlider.b(!z);
+            mediaRouteVolumeSlider.setEnabled(z);
+            if (z) {
+                if (i07Var.P) {
+                    if (p17Var.e() && !r17.g()) {
+                        i2 = 0;
                     } else {
-                        PackageManager packageManager2 = context.getPackageManager();
-                        Boolean bool4 = ure.e;
-                        if (bool4 == null) {
-                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
-                            ure.e = bool4;
-                        }
-                        if (bool4.booleanValue()) {
-                            string = context.getString(2131689648);
-                        } else if (ure.a(context)) {
-                            string = context.getString(2131689643);
-                        } else {
-                            string = context.getString(2131689647);
-                        }
+                        i2 = p17Var.o;
                     }
-                } else {
-                    string = context.getString(2131689645);
+                    if (i2 == 1) {
+                        mediaRouteVolumeSlider.setMax(p17Var.q);
+                        mediaRouteVolumeSlider.setProgress(p17Var.p);
+                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(i07Var.c0);
+                    }
                 }
-                this.y.setText(string);
-                this.E.setMovementMethod(LinkMovementMethod.getInstance());
-                this.G.setOnClickListener(new tf5(this, (byte) 28));
-                ListView listView = (ListView) findViewById(2131296539);
-                this.I = listView;
-                listView.setAdapter((ListAdapter) this.J);
-                this.I.setOnItemClickListener(this.J);
-                this.I.setEmptyView(findViewById(16908292));
-                getWindow().setLayout(x2f.a(getContext()), -2);
-                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+                mediaRouteVolumeSlider.setMax(100);
+                mediaRouteVolumeSlider.setProgress(100);
+                mediaRouteVolumeSlider.setEnabled(false);
+            }
+            ImageView imageView = (ImageView) view.findViewById(2131296577);
+            if (!z) {
+                i5 = (int) (this.a * 255.0f);
+            }
+            imageView.setAlpha(i5);
+            LinearLayout linearLayout = (LinearLayout) view.findViewById(2131296736);
+            if (i07Var.a0.contains(p17Var)) {
+                i3 = 4;
+            }
+            linearLayout.setVisibility(i3);
+            HashSet hashSet = i07Var.Y;
+            if (hashSet != null && hashSet.contains(p17Var)) {
+                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                alphaAnimation.setDuration(0L);
+                alphaAnimation.setFillEnabled(true);
+                alphaAnimation.setFillAfter(true);
+                view.clearAnimation();
+                view.startAnimation(alphaAnimation);
             }
         }
-        string = context.getString(2131689644);
-        this.y.setText(string);
-        this.E.setMovementMethod(LinkMovementMethod.getInstance());
-        this.G.setOnClickListener(new tf5(this, (byte) 28));
-        ListView listView2 = (ListView) findViewById(2131296539);
-        this.I = listView2;
-        listView2.setAdapter((ListAdapter) this.J);
-        this.I.setOnItemClickListener(this.J);
-        this.I.setEmptyView(findViewById(16908292));
-        getWindow().setLayout(x2f.a(getContext()), -2);
-        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+        return view;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        this.L = false;
-        this.f.h(this.h);
-        d1 d1Var = this.N;
-        d1Var.removeMessages(1);
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.s.setText(charSequence);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.s.setText(i);
+    public final boolean isEnabled(int i) {
+        return false;
     }
 }

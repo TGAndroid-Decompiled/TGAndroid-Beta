@@ -1,96 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class f2b extends Drawable {
-    public Drawable g;
-    public int h;
-    public int i;
-    public final Paint b = new Paint(1);
-    public final Shader[] c = new Shader[2];
-    public final Matrix d = new Matrix();
-    public final gn e = new gn(1.0f, new jea(this, (byte) 24), 0, 420, t63.h);
-    public final RectF f = new RectF();
-    public final boolean a = true;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class f2b {
+    public final ik a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final hk c;
 
-    public final void a(int i, int i2) {
-        if (this.h == i && this.i == i2) {
+    public f2b(ik ikVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = ikVar;
+        this.b = tL_payments_paymentFormStarGift;
+        o5b[][] o5bVarArr = o5b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        ik ikVar2 = ik.a;
+        if (ikVar == ikVar2) {
+            this.c = hk.h(j, ikVar2);
             return;
         }
-        Shader[] shaderArr = this.c;
-        shaderArr[0] = shaderArr[1];
-        if (!this.a) {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        ik ikVar3 = ik.b;
+        if (ikVar == ikVar3) {
+            this.c = hk.j(j, ikVar3);
         } else {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new RadialGradient(0.0f, 0.0f, bm.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.c = hk.j(0L, ikVar2);
         }
-        this.e.e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        rectF.right = rectF.width() + rectF.left;
-        int i = 0;
-        float e = this.e.e(false, 1.0f);
-        while (true) {
-            Shader[] shaderArr = this.c;
-            if (i >= shaderArr.length) {
-                break;
-            }
-            if (shaderArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.25d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.d;
-                    matrix.reset();
-                    if (this.a) {
-                        matrix.postTranslate(rectF.centerX(), bm.M(145.0f));
-                    } else {
-                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
-                    }
-                    shaderArr[i].setLocalMatrix(matrix);
-                    Shader shader = shaderArr[i];
-                    Paint paint = this.b;
-                    paint.setShader(shader);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
-                }
-            }
-            i++;
-        }
-        if (this.g != null) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), bm.M(145.0f));
-            hza.a(canvas, 0, this.g, rectF.width(), bm.M(290.0f), 2.0f, 1.0f);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,4 +1,10 @@
 package defpackage;
-public final class nd6 {
-    public int a;
+public interface nd6 {
+    void I(int i, int i2);
+
+    void J0(int i, int i2);
+
+    void e0(int i, int i2);
+
+    void p(int i, int i2);
 }

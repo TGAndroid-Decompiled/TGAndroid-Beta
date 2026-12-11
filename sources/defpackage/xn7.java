@@ -1,36 +1,27 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xn7 {
-    public final bac a;
-    public final kac b;
-    public final jac c;
-    public final sec d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public ur4 h;
+import android.content.Context;
+public final class xn7 extends maa {
+    public final byte n;
 
-    public xn7(bac bacVar, kac kacVar, jac jacVar) {
-        boolean z;
-        sec secVar;
-        this.a = bacVar;
-        this.b = kacVar;
-        this.c = jacVar;
-        int i = bacVar.b;
-        ur4 ur4Var = bacVar.g;
-        if (i == 2) {
-            z = true;
-        } else {
-            z = false;
+    public xn7(Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
+        this.n = b;
+    }
+
+    @Override
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation == 2) {
+                    return am.M(48.0f);
+                }
+                return am.M(54.0f);
+            default:
+                if (getResources().getConfiguration().orientation == 2) {
+                    return am.M(48.0f);
+                }
+                return am.M(54.0f);
         }
-        this.e = z;
-        this.f = Objects.equals(ur4Var.t, "application/x-itut-t35");
-        if ("audio/true-hd".equals(ur4Var.t)) {
-            secVar = new sec();
-        } else {
-            secVar = null;
-        }
-        this.d = secVar;
     }
 }

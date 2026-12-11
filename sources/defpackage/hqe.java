@@ -1,16 +1,13 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class hqe implements IInterface {
-    public final IBinder a;
-
-    public hqe(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+import java.io.IOException;
+public abstract class hqe {
+    public static void a(o93 o93Var) {
+        if (o93Var != null) {
+            try {
+                o93Var.close();
+            } catch (IOException unused) {
+            }
+        }
     }
 }

@@ -1,37 +1,46 @@
 package defpackage;
+public final class gl1 {
+    public static final char[] a = new char[117];
+    public static final byte[] b = new byte[126];
 
-import java.util.Arrays;
-public final class gl1 extends kr5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final kr5[] f;
-
-    public gl1(String str, boolean z, boolean z2, String[] strArr, kr5[] kr5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = kr5VarArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && gl1.class == obj.getClass()) {
-                gl1 gl1Var = (gl1) obj;
-                if (this.c == gl1Var.c && this.d == gl1Var.d && this.b.equals(gl1Var.b) && Arrays.equals(this.e, gl1Var.e) && Arrays.equals(this.f, gl1Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    static {
+        int i = 0;
+        for (int i2 = 0; i2 < 32; i2++) {
         }
-        return true;
+        a('b', 8);
+        a('t', 9);
+        a('n', 10);
+        a('f', 12);
+        a('r', 13);
+        a('/', 47);
+        a('\"', 34);
+        a('\\', 92);
+        while (true) {
+            byte[] bArr = b;
+            if (i < 33) {
+                bArr[i] = Byte.MAX_VALUE;
+                i++;
+            } else {
+                bArr[9] = 3;
+                bArr[10] = 3;
+                bArr[13] = 3;
+                bArr[32] = 3;
+                bArr[44] = 4;
+                bArr[58] = 5;
+                bArr[123] = 6;
+                bArr[125] = 7;
+                bArr[91] = 8;
+                bArr[93] = 9;
+                bArr[34] = 1;
+                bArr[92] = 2;
+                return;
+            }
+        }
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
+    public static void a(char c, int i) {
+        if (c != 'u') {
+            a[c] = (char) i;
+        }
     }
 }

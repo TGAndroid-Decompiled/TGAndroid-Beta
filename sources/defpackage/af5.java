@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class af5 extends fse {
+public final class af5 extends xre {
     public final ArrayList a;
     public final ArrayList b;
     public final df5 c;
@@ -26,7 +26,7 @@ public final class af5 extends fse {
         int size = arrayList.size();
         df5 df5Var = this.c;
         if (i < size && i2 < df5Var.e.size()) {
-            return ((ve2) arrayList.get(i)).equals(df5Var.e.get(i2));
+            return ((ue2) arrayList.get(i)).equals(df5Var.e.get(i2));
         }
         int size2 = i - arrayList.size();
         ArrayList arrayList2 = df5Var.e;
@@ -35,22 +35,22 @@ public final class af5 extends fse {
         int size3 = i2 - arrayList2.size();
         ArrayList arrayList5 = this.b;
         if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
-            if (pa7.C1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == pa7.C1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
+            if (ca7.C1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == ca7.C1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
                 return true;
             }
             return false;
         }
         if (i < arrayList.size()) {
-            groupCallParticipant = ((ve2) arrayList.get(i)).a;
+            groupCallParticipant = ((ue2) arrayList.get(i)).a;
         } else {
             groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList5.get(size2);
         }
         if (i2 < arrayList3.size()) {
-            groupCallParticipant2 = ((ve2) arrayList3.get(i2)).a;
+            groupCallParticipant2 = ((ue2) arrayList3.get(i2)).a;
         } else {
             groupCallParticipant2 = (TLRPC.GroupCallParticipant) arrayList4.get(size3);
         }
-        if (pa7.C1(groupCallParticipant.peer) == pa7.C1(groupCallParticipant2.peer)) {
+        if (ca7.C1(groupCallParticipant.peer) == ca7.C1(groupCallParticipant2.peer)) {
             return true;
         }
         return false;

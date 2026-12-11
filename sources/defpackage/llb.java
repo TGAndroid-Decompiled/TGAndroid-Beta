@@ -1,4 +1,10 @@
 package defpackage;
-public final class llb implements aa4 {
-    public final byte a;
+
+import java.util.regex.Pattern;
+public abstract class llb {
+    public static final int a = 0;
+
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
+    }
 }

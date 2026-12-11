@@ -1,61 +1,31 @@
 package defpackage;
-public abstract class wz2 extends d2 implements rz2 {
-    public static final vz2 b = new vz2(pl2.b, new uz2((byte) 0));
+public final class wz2 {
+    public static final wz2 a;
+    public static final wz2 b;
+    public static final wz2 c;
+    public static final wz2 d;
+    public static final wz2 e;
+    public static final wz2[] f;
 
-    public wz2() {
-        super(pl2.b);
+    static {
+        ?? r0 = new Enum("CPU_ACQUIRED", 0);
+        a = r0;
+        ?? r1 = new Enum("BLOCKING", 1);
+        b = r1;
+        ?? r3 = new Enum("PARKING", 2);
+        c = r3;
+        ?? r5 = new Enum("DORMANT", 3);
+        d = r5;
+        ?? r7 = new Enum("TERMINATED", 4);
+        e = r7;
+        f = new wz2[]{r0, r1, r3, r5, r7};
     }
 
-    public void c(tz2 tz2Var, Runnable runnable) {
-        ae3.d.c(tz2Var, runnable);
+    public static wz2 valueOf(String str) {
+        return (wz2) Enum.valueOf(wz2.class, str);
     }
 
-    public boolean d(tz2 tz2Var) {
-        return !(this instanceof ghc);
-    }
-
-    public wz2 e(int i) {
-        v1f.a(i);
-        return new ga6(this, i);
-    }
-
-    @Override
-    public final rz2 get(sz2 sz2Var) {
-        rz2 rz2Var;
-        sz2Var.getClass();
-        if (sz2Var instanceof vz2) {
-            vz2 vz2Var = (vz2) sz2Var;
-            sz2 sz2Var2 = this.a;
-            if ((sz2Var2 != vz2Var && vz2Var.b != sz2Var2) || (rz2Var = (rz2) vz2Var.a.invoke(this)) == null) {
-                return null;
-            }
-            return rz2Var;
-        } else if (pl2.b != sz2Var) {
-            return null;
-        } else {
-            return this;
-        }
-    }
-
-    @Override
-    public final tz2 minusKey(sz2 sz2Var) {
-        sz2Var.getClass();
-        if (sz2Var instanceof vz2) {
-            vz2 vz2Var = (vz2) sz2Var;
-            sz2 sz2Var2 = this.a;
-            if (sz2Var2 != vz2Var && vz2Var.b != sz2Var2) {
-                return this;
-            }
-            if (((rz2) vz2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (pl2.b != sz2Var) {
-            return this;
-        }
-        return g54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + ub3.a(this);
+    public static wz2[] values() {
+        return (wz2[]) f.clone();
     }
 }

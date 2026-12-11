@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
+import android.content.ClipData;
+import android.view.ContentInfo;
 public interface ey2 {
-    iy2 build();
+    int a();
 
-    void c(Uri uri);
+    ClipData b();
 
-    void d(int i);
+    ContentInfo e();
 
-    void setExtras(Bundle bundle);
+    int f();
 }

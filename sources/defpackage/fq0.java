@@ -1,54 +1,80 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
 public final class fq0 {
-    public final RectF a = new RectF();
-    public final gn b;
-    public final gn c;
-    public final gn d;
-    public final gn e;
-    public final fm f;
-    public final fm g;
-    public final gn h;
-    public final gn i;
-    public final e61 j;
-    public final Paint k;
-    public final ho l;
-    public int m;
-    public final pg0 n;
-    public final bk2 o;
-    public final qf1 p;
+    public final Runnable a;
+    public boolean b;
+    public float c;
+    public int d;
+    public float e;
+    public int f;
+    public int g;
+    public ysb h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public rr0 j;
+    public pr0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public pg6 r;
+    public pg0 s;
+    public Drawable t;
+    public pm u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
 
-    public fq0(hq0 hq0Var) {
-        t63 t63Var = t63.h;
-        this.b = new gn(hq0Var, 0L, 320L, t63Var);
-        this.c = new gn(hq0Var, 0L, 320L, t63Var);
-        this.d = new gn(hq0Var, 0L, 320L, t63Var);
-        this.e = new gn(hq0Var, 0L, 320L, t63Var);
-        this.f = new fm(hq0Var, 320L, t63Var, 0);
-        this.g = new fm(hq0Var, 320L, t63Var, 0);
-        this.h = new gn(hq0Var, 0L, 320L, t63Var);
-        this.i = new gn(hq0Var, 0L, 320L, t63Var);
-        this.j = new e61(hq0Var);
-        this.k = new Paint(1);
-        ho hoVar = new ho(true, false, true);
-        this.l = hoVar;
-        pg0 Y = nwb.Y(0, 9, 9);
-        this.n = Y;
-        bk2 bk2Var = new bk2(-1);
-        this.o = bk2Var;
-        qf1 qf1Var = new qf1();
-        this.p = qf1Var;
-        hoVar.b = 17;
-        hoVar.w(bm.M(14.0f));
-        hoVar.x(bm.o());
-        hoVar.N = bm.q.x << 2;
-        hoVar.q(true);
-        hoVar.setCallback(hq0Var);
-        bk2Var.setCallback(hq0Var);
-        Y.setCallback(hq0Var);
-        qf1Var.l = true;
-        qf1Var.m = 2.0f;
+    public fq0(Runnable runnable) {
+        this.a = runnable;
+    }
+
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.ewb r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fq0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, ewb):boolean");
+    }
+
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / am.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
+            }
+        }
+        return ah4.A(1.0f, this.w, 0.04f, 0.96f);
+    }
+
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new g0(this, (byte) 17));
+                    this.x.addListener(new h0(this, (byte) 24));
+                    j10.o(2.0f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
+            }
+        }
     }
 }

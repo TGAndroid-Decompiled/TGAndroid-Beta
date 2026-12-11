@@ -4,25 +4,25 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.List;
 public class ChromecastOptionsProvider {
-    public static final we1 a;
+    public static final ve1 a;
 
     static {
         ArrayList arrayList = new ArrayList();
-        y76 y76Var = new y76();
+        w76 w76Var = new w76();
         ArrayList arrayList2 = new ArrayList();
-        ue1 ue1Var = we1.J;
-        if (ue1Var != null) {
-            a = new we1("CC1AD845", arrayList, false, y76Var, true, ue1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, we1.H, we1.I);
+        te1 te1Var = ve1.J;
+        if (te1Var != null) {
+            a = new ve1("CC1AD845", arrayList, false, w76Var, true, te1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, ve1.H, ve1.I);
         } else {
-            c9d.i("use Optional.orNull() instead of Optional.or(null)");
+            t8d.i("use Optional.orNull() instead of Optional.or(null)");
         }
     }
 
-    public List<cld> getAdditionalSessionProviders(Context context) {
+    public List<ukd> getAdditionalSessionProviders(Context context) {
         return null;
     }
 
-    public we1 getCastOptions(Context context) {
+    public ve1 getCastOptions(Context context) {
         return a;
     }
 }

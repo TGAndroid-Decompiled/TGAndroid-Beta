@@ -1,36 +1,18 @@
 package defpackage;
+public final class pha extends ez2 {
+    public Object a;
+    public final qha b;
+    public int c;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class pha implements sga {
-    public final zha a;
-
-    public pha(zha zhaVar) {
-        zhaVar.getClass();
-        this.a = zhaVar;
+    public pha(qha qhaVar, ez2 ez2Var) {
+        super(ez2Var);
+        this.b = qhaVar;
     }
 
     @Override
-    public final Object d() {
-        return new oha(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void n(Object obj, fhc fhcVar) {
-        byte[] bytes = g26.d.b(oha.Companion.serializer(), (oha) obj).getBytes(wl1.a);
-        bytes.getClass();
-        fhcVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object p(FileInputStream fileInputStream) {
-        try {
-            g26 g26Var = g26.d;
-            String str = new String(h4e.b(fileInputStream), wl1.a);
-            xsf xsfVar = g26Var.b;
-            return (oha) g26Var.a(oha.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

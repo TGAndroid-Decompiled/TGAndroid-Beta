@@ -1,12 +1,22 @@
 package defpackage;
-public final class z24 extends kw1 {
+
+import androidx.recyclerview.widget.RecyclerView;
+public final class z24 extends gb5 {
+    public final y44 Q;
+
+    public z24(y44 y44Var) {
+        super(8);
+        this.Q = y44Var;
+    }
+
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ys1 ys1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && (ys1Var = this.a0) != null) {
-            ys1Var.g2();
-            this.a0.postDelayed(new ux3(this, (byte) 8), 100L);
+    public final void u0(RecyclerView recyclerView, wf9 wf9Var, int i) {
+        try {
+            my3 my3Var = new my3((byte) 2, recyclerView.getContext(), this);
+            my3Var.a = i;
+            v0(my3Var);
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
     }
 }

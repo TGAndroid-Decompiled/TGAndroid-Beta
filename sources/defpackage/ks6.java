@@ -1,19 +1,20 @@
 package defpackage;
-public final class ks6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final js6 c;
-    public final String d;
+public final class ks6 {
+    public static final ks6 i = new ks6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final hr d = new hr();
+    public long h = -9223372036854775807L;
 
-    public ks6(defpackage.ur4 r10, defpackage.ps6 r11, boolean r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ks6.<init>(ur4, ps6, boolean, int):void");
-    }
-
-    public ks6(String str, Throwable th, String str2, boolean z, js6 js6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = js6Var;
-        this.d = str3;
+    public ks6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

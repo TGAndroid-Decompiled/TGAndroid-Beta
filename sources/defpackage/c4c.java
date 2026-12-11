@@ -1,22 +1,17 @@
 package defpackage;
-public enum c4c extends g5c {
+public enum c4c extends a5c {
     public c4c() {
-        super("MarkupDeclarationOpen", 43);
+        super("CharacterReferenceInRcdata", 3);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (ul1Var.k("--")) {
-            q2cVar.n.s();
-            q2cVar.c = g5c.i0;
-        } else if (ul1Var.l("DOCTYPE")) {
-            q2cVar.c = g5c.o0;
-        } else if (ul1Var.k("[CDATA[")) {
-            q2cVar.e();
-            q2cVar.c = g5c.E0;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        int[] c = k2cVar.c(null, false);
+        if (c == null) {
+            k2cVar.f('&');
         } else {
-            q2cVar.m(this);
-            q2cVar.a(g5c.g0);
+            k2cVar.h(new String(c, 0, c.length));
         }
+        k2cVar.c = a5c.c;
     }
 }

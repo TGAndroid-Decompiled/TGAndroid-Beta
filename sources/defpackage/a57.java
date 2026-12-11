@@ -1,7 +1,10 @@
 package defpackage;
-public final class a57 implements yu2 {
-    @Override
-    public final qd6 run() {
-        return qt5.b;
-    }
+public interface a57 {
+    a57 a();
+
+    a57 b();
+
+    a57 c(rrf rrfVar);
+
+    bi0 d(my6 my6Var);
 }

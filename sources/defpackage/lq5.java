@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.os.Binder;
-public abstract class lq5 extends Binder implements mq5 {
-    public static final int a = 0;
+import android.os.IInterface;
+public interface lq5 extends IInterface {
+    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
 }

@@ -1,37 +1,15 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oce extends c4 {
-    public static final Parcelable.Creator<oce> CREATOR = new n3e((byte) 17);
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
+public final class oce implements fy7 {
+    public static final oce a = new Object();
+    public static final be4 b = new be4("confidence", j10.n(gwb.o(zld.class, new rkd(1))));
+    public static final be4 c = new be4("languageCode", j10.n(gwb.o(zld.class, new rkd(2))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        int i2 = this.a;
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        boolean z = this.d;
-        r7f.q(parcel, 5, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.e;
-        r7f.q(parcel, 6, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        float f = this.f;
-        r7f.q(parcel, 7, 4);
-        parcel.writeFloat(f);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        rze rzeVar = (rze) obj;
+        gy7 gy7Var = (gy7) obj2;
+        rzeVar.getClass();
+        gy7Var.a(b, null);
+        gy7Var.a(c, rzeVar.a);
     }
 }

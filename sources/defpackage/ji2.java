@@ -12,7 +12,7 @@ public final class ji2 extends bk2 {
             case 0:
                 return (int) ((this.b * 2.0f) + this.a);
             default:
-                return bm.M(26.0f);
+                return am.M(26.0f);
         }
     }
 
@@ -22,7 +22,7 @@ public final class ji2 extends bk2 {
             case 0:
                 return (int) ((this.b * 2.0f) + this.a);
             default:
-                return bm.M(26.0f);
+                return am.M(26.0f);
         }
     }
 

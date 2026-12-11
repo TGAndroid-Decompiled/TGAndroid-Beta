@@ -1,232 +1,181 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Editable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.MetricAffectingSpan;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.TreeSet;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class y99 implements LeadingMarginSpan {
-    public final float[] E;
-    private final Path F;
-    public final Paint G;
-    public final float[] H;
-    private final Path I;
-    public int J;
-    public jf4 K;
-    public SpannableString L;
-    public final boolean a;
-    public boolean b = true;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final x99 s;
-    public tl w;
-    public final Drawable x;
-    public final Paint y;
+import org.telegram.ui.Components.RLottieNative;
+public class y99 extends z99 {
+    public volatile RLottieNative V0;
+    public boolean W0;
+    public boolean X0;
+    public volatile boolean Y0;
+    public boolean Z0;
+    public final int a1;
+    public int b1;
 
-    public y99(boolean z, boolean z2, x99 x99Var) {
-        Paint paint = new Paint(1);
-        this.y = paint;
-        this.E = new float[8];
-        this.F = new Path();
-        Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new float[8];
-        this.I = new Path();
-        this.J = -1;
-        this.a = z;
-        this.s = x99Var;
-        this.e = z2;
-        this.x = k10.e(a.b, 2131231975);
-        paint2.setColor(this.J);
-        paint.setColor(vo2.o(this.J, 30));
-    }
-
-    public static void c(SpannableStringBuilder spannableStringBuilder) {
-        int i;
-        int i2;
-        int i3;
-        TreeSet treeSet = new TreeSet();
-        HashMap hashMap = new HashMap();
-        x99[] x99VarArr = (x99[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), x99.class);
-        int i4 = 0;
-        while (true) {
-            int i5 = 1;
-            if (i4 >= x99VarArr.length) {
-                break;
-            }
-            x99 x99Var = x99VarArr[i4];
-            int spanStart = spannableStringBuilder.getSpanStart(x99Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(x99Var);
-            treeSet.add(Integer.valueOf(spanStart));
-            Integer valueOf = Integer.valueOf(spanStart);
-            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
-                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
-            } else {
-                i2 = 0;
-            }
-            if (x99Var.a.e) {
-                i5 = 16;
-            }
-            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
-            treeSet.add(Integer.valueOf(spanEnd));
-            Integer valueOf2 = Integer.valueOf(spanEnd);
-            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
-                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
-            } else {
-                i3 = 0;
-            }
-            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
-            spannableStringBuilder.removeSpan(x99Var);
-            spannableStringBuilder.removeSpan(x99Var.a);
-            i4++;
+    public y99(String str, int i, int i2) {
+        super(i, i2);
+        String str2;
+        this.a1 = -1;
+        this.K = (byte) 1;
+        if ("🎲".equals(str)) {
+            str2 = am.y2(null, 2131623999);
+            this.a1 = 60;
+        } else if ("🎯".equals(str)) {
+            str2 = am.y2(null, 2131623996);
+        } else {
+            str2 = null;
         }
-        Iterator it = treeSet.iterator();
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            int intValue2 = ((Integer) hashMap.get(num)).intValue();
-            if (i6 != intValue) {
-                int i8 = intValue - 1;
-                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
-                    i = intValue - 1;
-                } else {
-                    i = intValue;
-                }
-                if (i7 > 0) {
-                    e(spannableStringBuilder, i6, i, z);
-                }
-                i6 = intValue + 1;
-                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
-                    i6 = intValue;
-                }
-            }
-            if ((intValue2 & 2) != 0) {
-                i7--;
-            }
-            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
-                i7++;
-                if ((intValue2 & 16) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-        }
-        if (i6 < spannableStringBuilder.length() && i7 > 0) {
-            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
-        }
-    }
-
-    public static void d(Spannable spannable, int i, int i2, boolean z) {
-        y99[] y99VarArr = (y99[]) spannable.getSpans(i, i2, y99.class);
-        if (y99VarArr != null && y99VarArr.length > 0) {
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(str2)) {
             return;
         }
-        int j = Utilities.j(i, spannable.length(), 0);
-        int j2 = Utilities.j(i2, spannable.length(), 0);
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        y99 y99Var = new y99(false, z, metricAffectingSpan);
-        metricAffectingSpan.a = y99Var;
-        y99Var.c = j;
-        y99Var.d = j2;
-        spannable.setSpan(metricAffectingSpan, j, j2, 33);
-        spannable.setSpan(y99Var, j, j2, 33);
+        this.n0 = RLottieNative.b(str2, this.e, null, null);
     }
 
-    public static int e(Editable editable, int i, int i2, boolean z) {
-        if (editable == 0) {
-            return -1;
+    @Override
+    public void d() {
+        byte b = this.K;
+        if (b == 1) {
+            int i = this.b0 + 1;
+            int i2 = this.a1;
+            if (i2 == -1) {
+                i2 = this.e[0];
+            }
+            if (i < i2) {
+                this.b0 = i;
+                return;
+            }
+            this.b0 = 0;
+            this.O = false;
+            if (this.V0 != null) {
+                this.K = (byte) 2;
+            }
+            if (this.E) {
+                this.y = null;
+                this.E = false;
+            }
+        } else if (b == 2) {
+            int i3 = this.b0 + 1;
+            if (i3 < this.b1) {
+                this.b0 = i3;
+                return;
+            }
+            this.O = true;
+            this.N++;
         }
-        int j = Utilities.j(i, editable.length(), 0);
-        int j2 = Utilities.j(i2, editable.length(), 0);
-        if (j > 0 && editable.charAt(j - 1) != '\n') {
-            editable.insert(j, "\n");
-            j++;
-            j2++;
-        }
-        int i3 = j2 + 1;
-        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
-            editable.insert(j2, "\n");
-        }
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        y99 y99Var = new y99(true, z, metricAffectingSpan);
-        metricAffectingSpan.a = y99Var;
-        y99Var.c = j;
-        y99Var.d = j2;
-        editable.setSpan(y99Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
-        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
-        return i3;
     }
 
-    public static java.util.ArrayList f(defpackage.ow3 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.f(ow3, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
+    @Override
+    public int e() {
+        if (this.m0) {
+            return 3;
+        }
+        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
+            return 2;
+        }
+        return 1;
     }
 
-    public static ArrayList g(Layout layout, ArrayList arrayList) {
-        y99[] y99VarArr;
-        if (layout == null) {
-            if (arrayList != null) {
-                arrayList.clear();
-                return arrayList;
+    @Override
+    public void l() {
+        if (this.W) {
+            i();
+            if (this.Q == null && this.n0 != null) {
+                z(true);
+            }
+        }
+        if (this.n0 == null && this.V0 == null && this.C0 == null) {
+            A();
+            return;
+        }
+        this.U = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.l0) {
+            E();
+        }
+    }
+
+    @Override
+    public final boolean s() {
+        return this.Z0;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.K;
+        if (b == 1) {
+            rLottieNative = this.n0;
+        } else if (b == 2) {
+            rLottieNative = this.V0;
+            if (this.Y0) {
+                this.b0 = this.b1 - 1;
             }
         } else {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spanned)) {
-                Spanned spanned = (Spanned) text;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                for (y99 y99Var : (y99[]) spanned.getSpans(0, spanned.length(), y99.class)) {
-                    boolean z = y99Var.n;
-                    u99 u99Var = new u99(null, layout, spanned, y99Var);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
+            rLottieNative = this.n0;
+        }
+        if (rLottieNative.c(this.b0, bitmap, z) < 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void y(boolean z) {
+        this.l0 = false;
+        this.m0 = true;
+        i();
+        g();
+        if (!this.Z0 && !this.W0) {
+            if (this.Q == null && !this.y0) {
+                z(z);
+                ol0 ol0Var = this.C0;
+                if (ol0Var != null) {
+                    RandomAccessFile randomAccessFile = ol0Var.s;
+                    if (randomAccessFile != null) {
+                        try {
+                            randomAccessFile.close();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        ol0Var.s = null;
                     }
-                    arrayList.add(u99Var);
+                    ol0Var.r = true;
+                    this.C0 = null;
                 }
-                return arrayList;
-            } else if (arrayList != null) {
-                arrayList.clear();
+                A();
+                return;
             }
+            this.W = true;
+            return;
         }
-        return arrayList;
+        this.X0 = true;
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        float f;
-        if (this.b) {
-            f = 8.0f;
+    public final void z(boolean z) {
+        RLottieNative rLottieNative = this.n0;
+        RLottieNative rLottieNative2 = this.V0;
+        this.n0 = null;
+        this.V0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
+        }
+        iz8 iz8Var = new iz8(rLottieNative, rLottieNative2, (byte) 24);
+        if (z) {
+            er3.a(iz8Var);
         } else {
-            f = 10.0f;
+            Utilities.e.b(iz8Var);
         }
-        return bm.M(f);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

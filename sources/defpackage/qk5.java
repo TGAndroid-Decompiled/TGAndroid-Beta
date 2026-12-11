@@ -1,317 +1,110 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.app.Activity;
 import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qk5 {
-    public static volatile qk5[] g = new qk5[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public final pk5 b;
-    public final pk5 c;
-    public final pk5 d;
-    public final SharedPreferences e;
-    public final ArrayList f;
+public abstract class qk5 extends rhc {
+    public final int Q;
+    public final ArrayList R;
+    public boolean S;
+    public aeb T;
+    public boolean U;
+    public boolean V;
+    public int W;
+    public int X;
+    public boolean Y;
+    public int Z;
+    public String a0;
+    public String b0;
+    public int c0;
+    public yb5 d0;
+    public final boolean[] e0;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    public qk5(ye9 ye9Var, Activity activity, int i) {
+        super(ye9Var, activity, i, 0, false, null, null);
+        this.R = new ArrayList();
+        this.W = 0;
+        this.X = -1;
+        this.e0 = new boolean[1];
+        this.w = new qx4(this, (byte) 12);
+        this.Q = i;
     }
 
-    public qk5(int i) {
-        ArrayList arrayList = new ArrayList();
-        this.f = arrayList;
-        this.a = i;
-        this.b = new pk5(i);
-        this.c = new pk5(i);
-        this.d = new pk5(i);
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("hashtag_search_history" + i, 0);
-        this.e = sharedPreferences;
-        int i2 = sharedPreferences.getInt("count", 0);
-        arrayList.clear();
-        arrayList.ensureCapacity(i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            String string = sharedPreferences.getString("e_" + i3, "");
-            if (!string.startsWith("#") && !string.startsWith("$")) {
-                string = "#".concat(string);
-            }
-            arrayList.add(string);
+    public static String Y(String str, boolean[] zArr) {
+        boolean z;
+        if (zArr != null) {
+            zArr[0] = false;
         }
-    }
-
-    public static qk5 a(int i) {
-        qk5 qk5Var;
-        qk5 qk5Var2 = g[i];
-        if (qk5Var2 == null) {
-            synchronized (h[i]) {
-                qk5Var = g[i];
-                if (qk5Var == null) {
-                    qk5[] qk5VarArr = g;
-                    qk5 qk5Var3 = new qk5(i);
-                    qk5VarArr[i] = qk5Var3;
-                    qk5Var = qk5Var3;
+        if (str != null && !str.isEmpty()) {
+            String trim = str.trim();
+            if (trim.length() > 1) {
+                if ((trim.charAt(0) == '#' || trim.charAt(0) == '$') && trim.indexOf(64) < 0) {
+                    if (zArr != null) {
+                        if (trim.charAt(0) == '$') {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        zArr[0] = z;
+                    }
+                    return trim.substring(1);
                 }
+                return null;
             }
-            return qk5Var;
+            return null;
         }
-        return qk5Var2;
-    }
-
-    public final pk5 b(int i) {
-        if (i == 1) {
-            return this.b;
-        }
-        if (i == 2) {
-            return this.c;
-        }
-        if (i == 3) {
-            return this.d;
-        }
-        ul4.j("Unknown search type");
         return null;
     }
 
-    public final void c(String str) {
-        if (str.startsWith("#") || str.startsWith("$")) {
-            ArrayList arrayList = this.f;
-            int indexOf = arrayList.indexOf(str);
-            if (indexOf != -1) {
-                if (indexOf == 0) {
+    public final void W() {
+        aeb aebVar = this.T;
+        if (aebVar != null && aebVar.I != 0) {
+            ConnectionsManager.getInstance(aebVar.c).cancelRequest(aebVar.I, true);
+            aebVar.I = 0;
+        }
+        this.S = false;
+        if (this.X >= 0) {
+            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
+            this.X = -1;
+        }
+        am.r(this.d0);
+        this.W++;
+        this.V = false;
+    }
+
+    public final void X() {
+        ye9 ye9Var;
+        if (!TextUtils.isEmpty(this.a0) && !this.Y && !this.V && (ye9Var = this.d) != null) {
+            for (int i = 0; i < ye9Var.getChildCount(); i++) {
+                if (ye9Var.getChildAt(i) instanceof ao4) {
+                    Z(this.a0);
                     return;
                 }
-                arrayList.remove(indexOf);
             }
-            arrayList.add(0, str);
-            if (arrayList.size() >= 100) {
-                arrayList.subList(99, arrayList.size()).clear();
-            }
-            d();
         }
     }
 
-    public final void d() {
-        SharedPreferences.Editor edit = this.e.edit();
-        edit.clear();
-        ArrayList arrayList = this.f;
-        edit.putInt("count", arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            edit.putString(op9.k(i, "e_"), (String) arrayList.get(i));
+    public final void Z(String str) {
+        this.a0 = str;
+        String Y = Y(str, this.e0);
+        if (!TextUtils.equals(this.b0, Y)) {
+            this.R.clear();
+            this.Y = false;
+            this.Z = 0;
+            W();
+        } else if (this.V) {
+            return;
         }
-        edit.apply();
-    }
-
-    public final void e(final int i, final int i2, final int i3, String str) {
-        final String str2;
-        String str3;
-        final String str4;
-        final qk5 qk5Var;
-        TLRPC.TL_channels_searchPosts tL_channels_searchPosts;
-        final pk5 b = b(i2);
-        String str5 = b.k;
-        if (str5 != null || str != null) {
-            if (str != null) {
-                if (!str.isEmpty()) {
-                    if (!TextUtils.equals(str, b.k)) {
-                        b.a();
-                    } else if (b.f) {
-                        return;
-                    }
-                    str2 = str;
-                } else {
-                    return;
-                }
-            } else {
-                str2 = str5;
-            }
-            b.k = str2;
-            int indexOf = str2.indexOf(64);
-            TLObject tLObject = null;
-            if (indexOf >= 0) {
-                String substring = str2.substring(indexOf + 1);
-                str3 = str2.substring(0, indexOf);
-                str4 = substring;
-            } else {
-                str3 = str2;
-                str4 = null;
-            }
-            b.f = true;
-            boolean isEmpty = TextUtils.isEmpty(str4);
-            int i4 = this.a;
-            if (!isEmpty) {
-                TLObject c2 = xi7.s1(i4).c2(str4);
-                if (c2 == null) {
-                    u1c a = xi7.s1(i4).a2().a(str4, null, new glc() {
-                        @Override
-                        public final void a(Object obj) {
-                            Long l = (Long) obj;
-                            qk5 qk5Var2 = qk5.this;
-                            int i5 = qk5Var2.a;
-                            pk5 pk5Var = b;
-                            String str6 = pk5Var.k;
-                            String str7 = str2;
-                            if (TextUtils.equals(str6, str7)) {
-                                TLObject c22 = xi7.s1(i5).c2(str4);
-                                int i6 = i;
-                                if (c22 == null) {
-                                    if (r5[0] == pk5Var.e) {
-                                        pk5Var.e = null;
-                                        pk5Var.f = false;
-                                        pk5Var.n = true;
-                                        pk5Var.m = 0;
-                                        dv7.f(i5).k(dv7.K0, Integer.valueOf(i6), Integer.valueOf(pk5Var.m), Boolean.valueOf(pk5Var.n), Integer.valueOf(pk5Var.b()), Integer.valueOf(pk5Var.l), 0);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                qk5Var2.e(i6, i2, i3, str7);
-                            }
-                        }
-                    });
-                    b.e = a;
-                    final Runnable[] runnableArr = {a};
-                    return;
-                }
-                qk5Var = this;
-                tLObject = c2;
-            } else {
-                qk5Var = this;
-            }
-            if (i2 == 1) {
-                TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-                tL_messages_searchGlobal.limit = 21;
-                tL_messages_searchGlobal.q = str2;
-                tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-                tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                tL_channels_searchPosts = tL_messages_searchGlobal;
-                if (b.i != null) {
-                    tL_messages_searchGlobal.offset_rate = b.g;
-                    tL_messages_searchGlobal.offset_id = b.h;
-                    tL_messages_searchGlobal.offset_peer = xi7.s1(i4).m1(b.i);
-                    tL_channels_searchPosts = tL_messages_searchGlobal;
-                }
-            } else if (tLObject != null) {
-                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-                tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-                tL_messages_search.peer = xi7.k1(tLObject);
-                tL_messages_search.q = str3;
-                tL_messages_search.limit = 21;
-                int i5 = b.h;
-                tL_channels_searchPosts = tL_messages_search;
-                if (i5 != 0) {
-                    tL_messages_search.offset_id = i5;
-                    tL_channels_searchPosts = tL_messages_search;
-                }
-            } else {
-                TLRPC.TL_channels_searchPosts tL_channels_searchPosts2 = new TLRPC.TL_channels_searchPosts();
-                tL_channels_searchPosts2.flags |= 1;
-                tL_channels_searchPosts2.hashtag = str2;
-                tL_channels_searchPosts2.limit = 21;
-                tL_channels_searchPosts2.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                tL_channels_searchPosts = tL_channels_searchPosts2;
-                if (b.i != null) {
-                    tL_channels_searchPosts2.offset_rate = b.g;
-                    tL_channels_searchPosts2.offset_id = b.h;
-                    tL_channels_searchPosts2.offset_peer = xi7.s1(i4).m1(b.i);
-                    tL_channels_searchPosts = tL_channels_searchPosts2;
-                }
-            }
-            int sendRequest = ConnectionsManager.getInstance(i4).sendRequest(tL_channels_searchPosts, new RequestDelegate() {
-                @Override
-                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error) {
-                    if (tLObject2 instanceof TLRPC.messages_Messages) {
-                        final TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
-                        final ArrayList arrayList = new ArrayList();
-                        ArrayList<TLRPC.Message> arrayList2 = messages_messages.messages;
-                        int size = arrayList2.size();
-                        int i6 = 0;
-                        while (true) {
-                            final qk5 qk5Var2 = qk5.this;
-                            if (i6 < size) {
-                                TLRPC.Message message = arrayList2.get(i6);
-                                i6++;
-                                pa7 pa7Var = new pa7(qk5Var2.a, message, null, null, null, null, null, true, true, 0L, false, false, false, i2);
-                                if (pa7Var.A2()) {
-                                    pa7Var.S2 = true;
-                                }
-                                pa7Var.L5(str2, false);
-                                arrayList.add(pa7Var);
-                            } else {
-                                final int[] iArr = r4;
-                                final pk5 pk5Var = b;
-                                final int i7 = i;
-                                final int i8 = i3;
-                                bm.f3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        boolean z;
-                                        int i9 = qk5.this.a;
-                                        int i10 = iArr[0];
-                                        pk5 pk5Var2 = pk5Var;
-                                        int i11 = pk5Var2.d;
-                                        HashMap hashMap = pk5Var2.b;
-                                        if (i10 == i11) {
-                                            pk5Var2.d = -1;
-                                            pk5Var2.f = false;
-                                            TLRPC.messages_Messages messages_messages2 = messages_messages;
-                                            pk5Var2.g = messages_messages2.next_rate;
-                                            ArrayList arrayList3 = arrayList;
-                                            int size2 = arrayList3.size();
-                                            int i12 = 0;
-                                            while (i12 < size2) {
-                                                Object obj = arrayList3.get(i12);
-                                                i12++;
-                                                pa7 pa7Var2 = (pa7) obj;
-                                                ok5 ok5Var = new ok5(pa7Var2.k);
-                                                Integer num = (Integer) hashMap.get(ok5Var);
-                                                if (num == null) {
-                                                    int i13 = pk5Var2.j;
-                                                    pk5Var2.j = i13 - 1;
-                                                    num = Integer.valueOf(i13);
-                                                    hashMap.put(ok5Var, num);
-                                                    pk5Var2.a.add(pa7Var2);
-                                                }
-                                                TLRPC.Message message2 = pa7Var2.k;
-                                                message2.realId = message2.id;
-                                                message2.id = num.intValue();
-                                            }
-                                            if (!messages_messages2.messages.isEmpty()) {
-                                                TLRPC.Message message3 = (TLRPC.Message) k10.g(1, messages_messages2.messages);
-                                                pk5Var2.h = message3.realId;
-                                                pk5Var2.i = message3.peer_id;
-                                            }
-                                            ml7.a0(i9).o1(messages_messages2.users, messages_messages2.chats, true, true);
-                                            xi7.s1(i9).k4(messages_messages2.users, false);
-                                            xi7.s1(i9).d4(messages_messages2.chats, false);
-                                            if (messages_messages2.messages.size() < 21) {
-                                                z = true;
-                                            } else {
-                                                z = false;
-                                            }
-                                            pk5Var2.n = z;
-                                            pk5Var2.m = Math.max(messages_messages2.count, messages_messages2.messages.size());
-                                            dv7 f = dv7.f(i9);
-                                            Integer valueOf = Integer.valueOf(arrayList3.size());
-                                            int i14 = i7;
-                                            f.k(dv7.C, 0L, valueOf, arrayList3, Boolean.FALSE, 0, 0, 0, 0, 2, Boolean.TRUE, Integer.valueOf(i14), Integer.valueOf(i8), 0, 0, 7);
-                                            dv7.f(i9).k(dv7.K0, Integer.valueOf(i14), Integer.valueOf(pk5Var2.m), Boolean.valueOf(pk5Var2.n), Integer.valueOf(pk5Var2.b()), Integer.valueOf(pk5Var2.l), 0);
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                    }
-                }
-            });
-            b.d = sendRequest;
-            final int[] iArr = {sendRequest};
+        int i = this.W + 1;
+        this.W = i;
+        if (Y == null) {
+            return;
         }
+        this.V = true;
+        O(true);
+        yb5 yb5Var = new yb5(this, i, Y, (byte) 2);
+        this.d0 = yb5Var;
+        am.g3(yb5Var, 300L);
     }
 }

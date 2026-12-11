@@ -1,21 +1,10 @@
 package defpackage;
-public enum yj6 implements w49 {
-    REASON_UNKNOWN(0),
-    MESSAGE_TOO_OLD(1),
-    CACHE_FULL(2),
-    PAYLOAD_TOO_BIG(3),
-    MAX_RETRIES_REACHED(4),
-    INVALID_PAYLOD(5),
-    SERVER_ERROR(6);
-    
-    public final byte a;
+public final class yj6 {
+    public final long a;
+    public final xj6 b;
 
-    yj6(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public yj6(long j, xj6 xj6Var) {
+        this.a = j;
+        this.b = xj6Var;
     }
 }

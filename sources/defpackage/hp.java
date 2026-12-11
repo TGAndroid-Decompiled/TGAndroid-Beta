@@ -6,7 +6,7 @@ import java.util.Arrays;
 public final class hp extends c4 {
     public static final Parcelable.Creator<hp> CREATOR = p41.b;
     public static final hp d;
-    public final cs2 a;
+    public final bs2 a;
     public final boolean b;
     public boolean c;
 
@@ -16,15 +16,15 @@ public final class hp extends c4 {
         d = hpVar;
     }
 
-    public hp(cs2 cs2Var, boolean z) {
-        this.a = cs2Var;
+    public hp(bs2 bs2Var, boolean z) {
+        this.a = bs2Var;
         this.b = z;
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof hp) {
             hp hpVar = (hp) obj;
-            if (m4f.a(this.a, hpVar.a) && this.c == hpVar.c && this.b == hpVar.b) {
+            if (d4f.a(this.a, hpVar.a) && this.c == hpVar.c && this.b == hpVar.b) {
                 return true;
             }
             return false;
@@ -38,7 +38,7 @@ public final class hp extends c4 {
 
     public final String toString() {
         String valueOf = String.valueOf(this.a);
-        return j07.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+        return xz6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
     @Override
@@ -49,10 +49,10 @@ public final class hp extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.q(parcel, 2, 4);
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        r7f.s(parcel, r);
+        i7f.s(parcel, r);
     }
 }

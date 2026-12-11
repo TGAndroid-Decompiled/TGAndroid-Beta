@@ -21,13 +21,13 @@ public final class rd1 {
     public Object g;
     public Object h;
 
-    public rd1(Context context, rib ribVar) {
+    public rd1(Context context, kib kibVar) {
         this.b = new AtomicReference();
         this.c = new AtomicBoolean(false);
-        this.h = new v69(this, (byte) 0);
-        this.d = ribVar;
-        this.a = xi7.s1(njc.t0).P2;
-        Utilities.e.b(new rz8(this, context, (byte) 8));
+        this.h = new l69(this, (byte) 0);
+        this.d = kibVar;
+        this.a = li7.s1(djc.t0).P2;
+        Utilities.e.b(new iz8(this, context, (byte) 8));
     }
 
     public static void f(String str, JSONObject jSONObject) {
@@ -37,24 +37,24 @@ public final class rd1 {
         }
     }
 
-    public final void a(ljb ljbVar) {
-        this.f = ljbVar;
+    public final void a(gjb gjbVar) {
+        this.f = gjbVar;
         if (((AtomicReference) this.b).get() != null && !((AtomicBoolean) this.c).get()) {
-            Utilities.e.a((v69) this.h);
-            Utilities.e.c((v69) this.h, d());
+            Utilities.e.a((l69) this.h);
+            Utilities.e.c((l69) this.h, d());
         }
     }
 
-    public final hja b(int i) {
-        hja hjaVar = null;
+    public final aja b(int i) {
+        aja ajaVar = null;
         try {
-            if (!js8.c(2, i)) {
-                JSONObject S0 = ((a55) this.e).S0();
-                if (S0 != null) {
-                    hja b0 = ((sm9) this.d).b0(S0);
-                    f("Loaded cached settings: ", S0);
+            if (!zr8.c(2, i)) {
+                JSONObject T0 = ((no6) this.e).T0();
+                if (T0 != null) {
+                    aja X = ((q79) this.d).X(T0);
+                    f("Loaded cached settings: ", T0);
                     long currentTimeMillis = System.currentTimeMillis();
-                    if (!js8.c(3, i) && b0.c < currentTimeMillis) {
+                    if (!zr8.c(3, i) && X.c < currentTimeMillis) {
                         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                             Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
                             return null;
@@ -64,12 +64,12 @@ public final class rd1 {
                             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                                 Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
                             }
-                            return b0;
+                            return X;
                         } catch (Exception e) {
-                            hjaVar = b0;
+                            ajaVar = X;
                             e = e;
                             Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
-                            return hjaVar;
+                            return ajaVar;
                         }
                     }
                 } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
@@ -82,15 +82,15 @@ public final class rd1 {
         }
     }
 
-    public final hja c() {
-        return (hja) ((AtomicReference) this.g).get();
+    public final aja c() {
+        return (aja) ((AtomicReference) this.g).get();
     }
 
     public final long d() {
-        if (((w69) this.e) == null) {
+        if (((m69) this.e) == null) {
             return 750L;
         }
-        int o = bna.o();
+        int o = uma.o();
         if (o != 1) {
             if (o != 2) {
                 return 800L;
@@ -112,23 +112,23 @@ public final class rd1 {
     public final void g(boolean z) {
         if (((AtomicBoolean) this.c).getAndSet(z) != z) {
             if (z) {
-                Utilities.e.a((v69) this.h);
-                if (((w69) this.e) != null) {
+                Utilities.e.a((l69) this.h);
+                if (((m69) this.e) != null) {
                     this.e = null;
-                    bm.f3(new v69(this, (byte) 1));
+                    am.f3(new l69(this, (byte) 1));
                     return;
                 }
                 return;
             }
-            Utilities.e.a((v69) this.h);
-            Utilities.e.c((v69) this.h, d());
+            Utilities.e.a((l69) this.h);
+            Utilities.e.c((l69) this.h, d());
         }
     }
 
     public final void h(long j, long j2, boolean z) {
         boolean z2;
         e41 f;
-        iwb iwbVar = (iwb) this.e;
+        ewb ewbVar = (ewb) this.e;
         Context context = (Context) this.b;
         if (!z) {
             e();
@@ -140,14 +140,14 @@ public final class rd1 {
             z2 = false;
         }
         if (z2) {
-            y31 y31Var = new y31(context, iwbVar);
+            y31 y31Var = new y31(context, ewbVar);
             this.g = y31Var;
             y31Var.a.setAutoRepeat(true);
             ((y31) this.g).a.f(2131624005, 32, 32, null);
             ((y31) this.g).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            ((y31) this.g).b.setText(kh6.a0(null, null, 2131744298, (String) this.a));
-            c41 c41Var = new c41(iwbVar, context, true);
-            c41Var.b = new ct0(this, (byte) 25);
+            ((y31) this.g).b.setText(jh6.a0(null, null, 2131744284, (String) this.a));
+            c41 c41Var = new c41(ewbVar, context, true);
+            c41Var.b = new ct0(this, (byte) 24);
             ((y31) this.g).setButton(c41Var);
             e eVar = (e) this.d;
             if (eVar != null) {
@@ -158,41 +158,41 @@ public final class rd1 {
             this.h = f;
         }
         if (j2 > 0) {
-            ((y31) this.g).c.c(kh6.a0(null, null, 2131744297, bm.j0(Math.min(j, j2), false, false), bm.j0(j2, false, false)), !z2, true);
+            ((y31) this.g).c.c(jh6.a0(null, null, 2131744283, am.j0(Math.min(j, j2), false, false), am.j0(j2, false, false)), !z2, true);
         }
         if (z2) {
             ((e41) this.h).k(true);
         }
     }
 
-    public rd1(e eVar, String str, mta mtaVar) {
+    public rd1(e eVar, String str, fta ftaVar) {
         this.b = eVar.getContext();
         this.c = null;
         this.d = eVar;
         this.e = eVar.getResourceProvider();
         this.a = str;
-        this.f = mtaVar;
+        this.f = ftaVar;
     }
 
-    public rd1(Context context, FrameLayout frameLayout, iwb iwbVar, String str, Runnable runnable) {
+    public rd1(Context context, FrameLayout frameLayout, ewb ewbVar, String str, Runnable runnable) {
         this.b = context;
         this.c = frameLayout;
         this.d = null;
-        this.e = iwbVar;
+        this.e = ewbVar;
         this.a = str;
         this.f = runnable;
     }
 
-    public rd1(Context context, bka bkaVar, edf edfVar, sm9 sm9Var, a55 a55Var, cf3 cf3Var, y83 y83Var) {
+    public rd1(Context context, uja ujaVar, wcf wcfVar, q79 q79Var, no6 no6Var, af3 af3Var, w83 w83Var) {
         AtomicReference atomicReference = new AtomicReference();
         this.g = atomicReference;
         this.h = new AtomicReference(new TaskCompletionSource());
         this.b = context;
-        this.c = bkaVar;
-        this.d = sm9Var;
-        this.e = a55Var;
-        this.a = cf3Var;
-        this.f = y83Var;
-        atomicReference.set(kjf.t0(edfVar));
+        this.c = ujaVar;
+        this.d = q79Var;
+        this.e = no6Var;
+        this.a = af3Var;
+        this.f = w83Var;
+        atomicReference.set(cjf.w0(wcfVar));
     }
 }

@@ -1,85 +1,157 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-public final class am5 {
-    public static final am5 d;
-    public static final am5 e;
-    public static final am5 f;
-    public static final am5 h;
-    public static final am5 n;
-    public static final am5 r;
-    public static final am5 s;
-    public static final am5 w;
-    public static final am5 x;
-    public static final am5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.TimeZone;
+public final class am5 extends thc {
+    public final xkc e;
+    public ArrayList f = e3e.a(new fm3(this, (byte) 18));
+    public final ArrayList h = new ArrayList();
+    public boolean n;
+    public String r;
+    public xta s;
+    public gbb w;
 
-    static {
-        am5 am5Var = new am5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = am5Var;
-        am5 am5Var2 = new am5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = am5Var2;
-        am5 am5Var3 = new am5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = am5Var3;
-        am5 am5Var4 = new am5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = am5Var4;
-        am5 am5Var5 = new am5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = am5Var5;
-        am5 am5Var6 = new am5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = am5Var6;
-        am5 am5Var7 = new am5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = am5Var7;
-        am5 am5Var8 = new am5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = am5Var8;
-        am5 am5Var9 = new am5();
-        x = am5Var9;
-        y = new am5[]{am5Var, am5Var2, am5Var3, am5Var4, am5Var5, am5Var6, am5Var7, am5Var8, am5Var9};
+    public am5(wt wtVar, xkc xkcVar) {
+        this.e = xkcVar;
     }
 
-    public am5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
-    }
-
-    public static am5 valueOf(String str) {
-        return (am5) Enum.valueOf(am5.class, str);
-    }
-
-    public static am5[] values() {
-        return (am5[]) y.clone();
-    }
-
-    public final void a() {
-        xi7.e1().edit().putInt(this.a, this.b).apply();
-    }
-
-    public final void b() {
-        SharedPreferences e1 = xi7.e1();
-        String str = this.a;
-        xi7.e1().edit().putInt(str, e1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (xi7.e1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 < 1.0f) {
-                if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                    return true;
+    @Override
+    public final void a0(ArrayList arrayList, rhc rhcVar) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getDefault());
+        int i = 5;
+        int i2 = 2;
+        if (TextUtils.isEmpty(this.r)) {
+            ArrayList arrayList2 = this.f;
+            if (arrayList2 != null) {
+                int size = arrayList2.size() - 1;
+                int i3 = 0;
+                while (size >= 0) {
+                    w11 w11Var = (w11) this.f.get(size);
+                    calendar.setTimeInMillis(w11Var.b);
+                    int i4 = calendar.get(i) + (calendar.get(i2) * 100) + (calendar.get(1) * 10000);
+                    if (i3 != i4) {
+                        if (i3 != 0) {
+                            arrayList.add(ggc.D(null));
+                        }
+                        arrayList.add(ggc.v(jh6.u(w11Var.b / 1000, false)));
+                        i3 = i4;
+                    }
+                    String str = this.r;
+                    int i5 = db.b;
+                    ggc L = ggc.L(db.class);
+                    L.A = 3;
+                    L.r = false;
+                    L.I = w11Var;
+                    L.n = str;
+                    arrayList.add(L);
+                    size--;
+                    i = 5;
+                    i2 = 2;
                 }
-            } else {
-                return true;
+            }
+        } else {
+            ArrayList arrayList3 = this.h;
+            int i6 = 0;
+            for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
+                w11 w11Var2 = (w11) arrayList3.get(size2);
+                calendar.setTimeInMillis(w11Var2.b);
+                int i7 = calendar.get(5) + (calendar.get(2) * 100) + (calendar.get(1) * 10000);
+                if (i6 != i7) {
+                    if (i6 != 0) {
+                        arrayList.add(ggc.D(null));
+                    }
+                    arrayList.add(ggc.v(jh6.u(w11Var2.b / 1000, false)));
+                    i6 = i7;
+                }
+                String str2 = this.r;
+                int i8 = db.b;
+                ggc L2 = ggc.L(db.class);
+                L2.A = 3;
+                L2.r = false;
+                L2.I = w11Var2;
+                L2.n = str2;
+                arrayList.add(L2);
+            }
+            if (this.n) {
+                arrayList.add(ggc.p(32));
+                arrayList.add(ggc.p(32));
+                arrayList.add(ggc.p(32));
             }
         }
+        if (!arrayList.isEmpty()) {
+            arrayList.add(ggc.D(null));
+        }
+    }
+
+    @Override
+    public final CharSequence b0() {
+        return jh6.M0(2131742397, null);
+    }
+
+    @Override
+    public final void c0(ggc ggcVar, View view) {
+        if (ggcVar.I(db.class)) {
+            finishFragment();
+            this.e.a((w11) ggcVar.I);
+        }
+    }
+
+    @Override
+    public final View createView(Context context) {
+        int i;
+        setHasOwnBackground(true);
+        View createView = super.createView(context);
+        this.fragmentView = createView;
+        hxb.h(jwb.a7, getResourceProvider(), createView);
+        this.a.y1();
+        wta D = this.simpleActionBar.D();
+        getResourceProvider();
+        xta a = D.a(0, 2131232512);
+        a.N();
+        a.E0 = new ln0(this);
+        this.s = a;
+        a.setSearchFieldHint(jh6.M0(2131745492, null));
+        this.s.setContentDescription(jh6.M0(2131745492, null));
+        gbb gbbVar = new gbb(context, null, 1, null);
+        this.w = gbbVar;
+        if (TextUtils.isEmpty(this.r)) {
+            i = 2131742395;
+        } else {
+            i = 2131742394;
+        }
+        gbbVar.d.setText(jh6.M0(i, null));
+        this.w.e.setVisibility(8);
+        this.w.e(false, false);
+        this.w.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(this.w, b1f.c(-1.0f, -1));
+        this.a.setEmptyView(this.w);
+        this.a.j(new pq2(this, (byte) 22));
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean d0(ggc ggcVar, View view) {
         return false;
     }
 
-    public am5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    @Override
+    public final ye9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

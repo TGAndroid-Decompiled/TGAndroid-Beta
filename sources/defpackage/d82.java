@@ -1,25 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class d82 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class d82 extends AnimatorListenerAdapter {
     public final byte a;
-    public final x82 b;
+    public final v82 b;
 
-    public d82(x82 x82Var, byte b) {
+    public d82(v82 v82Var, byte b) {
         this.a = b;
-        this.b = x82Var;
+        this.b = v82Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        x82 x82Var = this.b;
+        v82 v82Var = this.b;
         switch (b) {
             case 0:
-                x82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                v82Var.Q.setTranslationY(0.0f);
+                return;
+            case 1:
+                v82Var.Q.setTranslationY(0.0f);
                 return;
             default:
-                x82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                v82Var.r1 = false;
+                v82Var.Q.setTranslationY(0.0f);
+                v82Var.o0();
                 return;
         }
     }

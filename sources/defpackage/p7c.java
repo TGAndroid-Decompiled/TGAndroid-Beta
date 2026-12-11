@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class p7c extends az5 {
-    public final long q2;
-    public final r7c r2;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class p7c extends pf9 {
+    public final byte a;
+    public final z7c b;
 
-    public p7c(r7c r7cVar, Context context, int i, wn6 wn6Var, long j, e eVar, long j2) {
-        super(context, i, wn6Var, j, eVar, null);
-        this.r2 = r7cVar;
-        this.q2 = j2;
+    public p7c(z7c z7cVar, byte b) {
+        this.a = b;
+        this.b = z7cVar;
     }
 
     @Override
-    public final boolean H0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        if (M0 != null && we2.y(3, M0)) {
-            return true;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ct3 ct3Var;
+        byte b = this.a;
+        z7c z7cVar = this.b;
+        switch (b) {
+            case 0:
+                z7cVar.A0();
+                return;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (ct3Var = z7cVar.i1) != null) {
+                    ct3Var.f(i, i2);
+                    z7cVar.z0();
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

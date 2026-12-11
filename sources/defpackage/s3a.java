@@ -1,167 +1,356 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public final class s3a implements ve9 {
-    public final byte a;
-    public final int b;
-    public final FrameLayout c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class s3a extends Drawable {
+    public final Paint b;
+    public boolean f;
+    public byte j;
+    public boolean m;
+    public cx6 o;
+    public float p;
+    public float q;
+    public float r;
+    public int a = 255;
+    private Path c = new Path();
+    public final RectF d = new RectF();
+    public long e = -1;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public final float[] i = new float[2];
+    public byte k = 0;
+    public boolean l = false;
+    public final fn n = new fn(1.0f, new mw9(this, (byte) 10), 0, 350, r63.h);
 
-    public s3a(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
+    public s3a() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(am.M(1.333f));
+    }
+
+    public final void a(int i) {
+        Paint paint = this.b;
+        paint.setColor(i);
+        this.a = paint.getAlpha();
+        paint.setAlpha(255);
+    }
+
+    public final void b(int i) {
+        c(i, true, false);
+    }
+
+    public final void c(int i, boolean z, boolean z2) {
+        if (this.k == i) {
+            if (i != 2) {
+                am.r(this.o);
+                this.o = null;
+            }
+        } else if (!z2 && i == 2) {
+            if (this.o == null) {
+                cx6 cx6Var = new cx6(this, i, z);
+                this.o = cx6Var;
+                am.g3(cx6Var, 65L);
+            }
+        } else {
+            cx6 cx6Var2 = this.o;
+            if (cx6Var2 != null) {
+                am.r(cx6Var2);
+            }
+            fn fnVar = this.n;
+            boolean z3 = false;
+            if (fnVar.c < 1.0f && z) {
+                c(this.k, false, false);
+            }
+            if (i == 2) {
+                this.g = 180.0f;
+                this.e = -1L;
+            } else if (this.k == 2) {
+                if (i == 0) {
+                    this.h = -45.0f;
+                } else {
+                    this.h = 0.0f;
+                }
+            }
+            if (z) {
+                byte b = this.k;
+                this.j = b;
+                this.k = i;
+                if (b == 2 && i != 2) {
+                    z3 = true;
+                }
+                this.l = z3;
+                fnVar.e(true, 0.0f);
+            } else {
+                this.k = i;
+                this.j = i;
+                this.l = false;
+                fnVar.e(true, 1.0f);
+            }
+            invalidateSelf();
+        }
+    }
+
+    public final float d(float f) {
+        return xz6.B(0.5f, f, this.p, this.q);
     }
 
     @Override
-    public final void d(int i, View view) {
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        ?? r19;
+        float f5;
+        float d;
+        ?? r23;
+        float d2;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
         boolean z;
-        TLRPC.Chat chat;
-        bd9 bd9Var;
-        TLRPC.Document document;
-        byte b = this.a;
-        int i2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                y3a y3aVar = (y3a) frameLayout;
-                e eVar = y3aVar.H;
-                wy0 wy0Var = y3aVar.c;
-                pa7 E = wy0Var.E(i);
-                if (E != null) {
-                    boolean z2 = false;
-                    if (y3aVar.J.x()) {
-                        y3aVar.J.n(E, view, 0);
-                        ck4 ck4Var = y3aVar.K;
-                        int f1 = E.f1();
-                        ck4Var.a = pa7.B0(E.k);
-                        ck4Var.b = f1;
-                        wy0Var.g(i);
-                        if (!y3aVar.J.x()) {
-                            wy0Var.m(0, ((y3a) wy0Var.d).r);
-                            return;
-                        }
-                        return;
-                    }
-                    if (view instanceof v3a) {
-                        dna dnaVar = ((v3a) view).a;
-                        pa7 message = dnaVar.getMessage();
-                        TLRPC.Document F0 = message.F0();
-                        if (dnaVar.H) {
-                            if (!message.h4() && !pa7.R4(message.k)) {
-                                boolean x = message.x();
-                                if (!x) {
-                                    TLRPC.Message message2 = message.k;
-                                    if (message2 != null && message2.noforwards) {
-                                        z = true;
-                                    } else {
-                                        z = false;
-                                    }
-                                    if (E.k.peer_id.channel_id != 0) {
-                                        chat = xi7.s1(njc.t0).M0(Long.valueOf(E.k.peer_id.channel_id));
-                                    } else {
-                                        chat = null;
-                                    }
-                                    if (chat == null) {
-                                        if (E.k.peer_id.chat_id != 0) {
-                                            chat = xi7.s1(njc.t0).M0(Long.valueOf(E.k.peer_id.chat_id));
-                                        } else {
-                                            chat = null;
-                                        }
-                                    }
-                                    if (chat != null) {
-                                        z = chat.noforwards;
-                                    }
-                                    if (x || z) {
-                                        z2 = true;
-                                    }
-                                    x = z2;
-                                }
-                                if (x) {
-                                    PhotoViewer.r0().T1(null, eVar, null);
-                                    ArrayList arrayList = new ArrayList();
-                                    arrayList.add(message);
-                                    PhotoViewer.r0().T1(null, eVar, null);
-                                    PhotoViewer.r0().n1(arrayList, 0, 0L, 0L, 0L, new Object());
-                                    return;
-                                }
-                                bm.t2(message, y3aVar.G, eVar);
-                            } else {
-                                MediaController.z().V(message);
-                                return;
-                            }
-                        } else if (!dnaVar.G) {
-                            E.P = true;
-                            hf4.H(k5.a(njc.t0).a).Z(F0, E, 0, 0);
-                            dnaVar.f(true);
-                            ws3.q(i2).y();
-                        } else {
-                            hf4.H(k5.a(njc.t0).a).g(F0);
-                            dnaVar.f(true);
-                        }
-                        y3aVar.d(true);
-                    }
-                    if (view instanceof yma) {
-                        ((yma) view).a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                m9a m9aVar = (m9a) frameLayout;
-                try {
-                    if (view instanceof u8a) {
-                        u8a u8aVar = (u8a) view;
-                        if (!u8aVar.s && (((bd9Var = u8aVar.y) == null || !bd9Var.a) && i2 != 13 && i2 != 14)) {
-                            if (u8aVar.R && (document = u8aVar.d) != null) {
-                                if (m9aVar.a0 == 6) {
-                                    m9aVar.o(u8aVar, Long.valueOf(document.id), document, u8aVar.w, null);
-                                } else {
-                                    m9aVar.o(u8aVar, null, document, u8aVar.w, null);
-                                }
-                            } else {
-                                m9aVar.n(u8aVar, u8aVar.e);
-                            }
-                        } else {
-                            m9aVar.k();
-                            m9aVar.q(u8aVar, u8aVar.y);
-                        }
-                        if (i2 != 1 && i2 != 11) {
-                            m9aVar.performHapticFeedback(3, 1);
-                        } else {
-                            return;
-                        }
-                    } else if (view instanceof ImageView) {
-                        m9aVar.n(view, null);
-                        if (i2 != 1 && i2 != 11) {
-                            m9aVar.performHapticFeedback(3, 1);
-                        } else {
-                            return;
-                        }
-                    } else if (view instanceof p8a) {
-                        m9aVar.h(i, (p8a) view);
-                        if (i2 != 1 && i2 != 11) {
-                            m9aVar.performHapticFeedback(3, 1);
-                        } else {
-                            return;
-                        }
-                    } else if (view != null) {
-                        view.callOnClick();
-                        return;
-                    } else {
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+        boolean z2;
+        float d3;
+        Rect bounds = getBounds();
+        this.p = Math.min(bounds.width(), bounds.height());
+        this.q = bounds.centerX();
+        this.r = bounds.centerY();
+        int i = this.a;
+        if (i < 255) {
+            float f10 = bounds.bottom;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, f10, i, 31);
+        } else {
+            canvas2 = canvas;
         }
+        if (this.l) {
+            f = 0.0f;
+        } else {
+            f = 1.0f;
+        }
+        float e = this.n.e(false, f);
+        byte b = this.k;
+        byte b2 = this.j;
+        if (b == 0) {
+            if (b2 == 0) {
+                f2 = 1.0f;
+            } else {
+                f2 = e;
+            }
+        } else if (b2 == 0) {
+            f2 = 1.0f - e;
+        } else {
+            f2 = 0.0f;
+        }
+        if (b == 1) {
+            if (b2 == 1) {
+                f3 = 1.0f;
+            } else {
+                f3 = e;
+            }
+        } else if (b2 == 1) {
+            f3 = 1.0f - e;
+        } else {
+            f3 = 0.0f;
+        }
+        if (b == 2) {
+            if (b2 == 2) {
+                f4 = 1.0f;
+            } else {
+                f4 = e;
+            }
+        } else if (b2 == 2) {
+            f4 = 1.0f - e;
+        } else {
+            f4 = 0.0f;
+        }
+        int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i2 > 0) {
+            boolean z3 = true;
+            float U1 = am.U1(d(0.25f), d(0.444f), f2);
+            float U12 = am.U1(e(0.5f), e(0.444f), f2);
+            float U13 = am.U1(0.0f, this.p * 0.208f, f2);
+            r19 = z3;
+            if (U13 >= this.p * 0.075f) {
+                canvas2.drawCircle(U1, U12, U13, paint);
+                r19 = z3;
+            }
+        } else {
+            r19 = 1;
+        }
+        if (i2 <= 0 && f3 <= 0.0f) {
+            f5 = 45.0f;
+            f7 = 0.0f;
+            r23 = 0;
+            f9 = 0.25f;
+            f6 = f4;
+            f8 = 0.5f;
+        } else {
+            canvas2.save();
+            f5 = 45.0f;
+            canvas2.rotate(f2 * 45.0f, this.q, this.r);
+            float d4 = d(0.914f);
+            float d5 = d(0.7638f);
+            if (this.j == 2) {
+                d = d(0.75f);
+            } else {
+                d = d(0.2409f);
+            }
+            float f11 = (d * f4) + (d5 * f3) + (d4 * f2);
+            float e2 = e(0.5f);
+            float d6 = d(0.658f);
+            float d7 = d(0.2409f);
+            r23 = 0;
+            if (this.j == 2) {
+                d2 = d(0.75f);
+            } else {
+                d2 = d(0.2409f);
+            }
+            float f12 = (d2 * f4) + (d7 * f3) + (d6 * f2);
+            float e3 = e(0.5f);
+            if (e2f.a(f11, e2, f12, e3) <= this.p * 0.075f) {
+                f6 = f4;
+                f7 = 0.0f;
+                f8 = 0.5f;
+                f9 = 0.25f;
+            } else {
+                f6 = f4;
+                f7 = 0.0f;
+                f8 = 0.5f;
+                f9 = 0.25f;
+                canvas2.drawLine(f11, e2, f12, e3, paint);
+            }
+            canvas2.restore();
+        }
+        if (f3 > f7) {
+            if (this.j == 2) {
+                d3 = am.U1(d(0.75f), d(0.2409f), f3);
+            } else {
+                d3 = d(0.2409f);
+            }
+            canvas2.save();
+            canvas2.rotate(f2 * f5, this.q, this.r);
+            float d8 = (d(0.2452f) * f3) + d3;
+            float U14 = am.U1(e(f8), e(f9), f3);
+            float e4 = e(f8);
+            float d9 = (d(0.2452f) * f3) + d3;
+            float U15 = am.U1(e(f8), e(0.75f), f3);
+            if (Math.max(e2f.a(d8, U14, d3, e4), e2f.a(d9, U15, d3, e4)) > this.p * 0.075f) {
+                this.c.rewind();
+                this.c.moveTo(d8, U14);
+                this.c.lineTo(d3, e4);
+                this.c.lineTo(d9, U15);
+                canvas2.drawPath(this.c, paint);
+            }
+            canvas2.restore();
+        }
+        if (f6 > f7) {
+            long j = this.e;
+            if (j < 0 && f6 > 0.8f) {
+                j = System.currentTimeMillis();
+                this.e = j;
+                this.m = this.l;
+            }
+            if (j > 0) {
+                float[] fArr = this.i;
+                bk2.a(((float) (System.currentTimeMillis() - this.e)) % 5400.0f, fArr);
+                float f13 = fArr[r23];
+                float f14 = fArr[r19];
+                if (this.k != 2 && !this.l) {
+                    float max = Math.max(f7, (((float) Math.floor((f13 - 180.0f) / 360.0f)) * 360.0f) + 180.0f);
+                    f14 = Math.min(f14, this.h + max);
+                    f13 = am.U1(f14, Math.min(f13, max + this.h), f6);
+                }
+                float f15 = this.h;
+                float f16 = this.g;
+                float f17 = f16 + f13;
+                float f18 = f16 + f14;
+                float f19 = f17 % 360.0f;
+                if (f19 < 0.0f) {
+                    f19 += 360.0f;
+                }
+                float f20 = f18 % 360.0f;
+                if (f20 < 0.0f) {
+                    f20 += 360.0f;
+                }
+                if (f19 <= f20 ? !(f15 < f19 || f15 > f20) : !(f15 < f19 && f15 > f20)) {
+                    z = r19;
+                } else {
+                    z = r23;
+                }
+                boolean z4 = this.l;
+                if (z4 && !this.m) {
+                    this.m = z4;
+                    this.f = z;
+                }
+                boolean z5 = this.f;
+                if (z5 && !z) {
+                    z2 = r23;
+                    this.f = z2;
+                    z5 = z2;
+                } else {
+                    z2 = r23;
+                }
+                if (z4 && z && !z5) {
+                    this.l = z2;
+                }
+                float d10 = d(f9);
+                float e5 = e(f9);
+                float d11 = d(0.75f);
+                float e6 = e(0.75f);
+                float f21 = f13;
+                RectF rectF = this.d;
+                rectF.set(d10, e5, d11, e6);
+                canvas2.drawArc(rectF, this.g + f21, f14 - f21, false, paint);
+                invalidateSelf();
+            }
+        }
+        if (this.a < 255) {
+            canvas.restore();
+        }
+        if (e < 1.0f) {
+            invalidateSelf();
+        }
+    }
+
+    public final float e(float f) {
+        return xz6.B(0.5f, f, this.p, this.r);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return am.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return am.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

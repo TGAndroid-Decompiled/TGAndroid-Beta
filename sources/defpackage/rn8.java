@@ -1,13 +1,22 @@
 package defpackage;
+public final class rn8 {
+    public final sn4 a;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-public abstract class rn8 {
-    public static Bundle a(PlaybackState playbackState) {
-        return playbackState.getExtras();
+    public rn8(sn4 sn4Var) {
+        this.a = sn4Var;
     }
 
-    public static void b(PlaybackState.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof rn8)) {
+            return false;
+        }
+        return this.a.equals(((rn8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

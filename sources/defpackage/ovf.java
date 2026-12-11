@@ -1,48 +1,19 @@
 package defpackage;
-public final class ovf extends etf {
-    public static final ovf r = new ovf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class ovf extends vkd {
+    public final transient Object[] e;
 
-    public ovf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+    public ovf(Object[] objArr) {
+        super((byte) 5);
+        this.e = objArr;
     }
 
     @Override
-    public final Object get(int i) {
-        nhf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ovf.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        return this.n;
+        return 1;
     }
 }

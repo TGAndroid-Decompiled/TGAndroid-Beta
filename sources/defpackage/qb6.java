@@ -1,54 +1,54 @@
 package defpackage;
-public final class qb6 implements Runnable {
+
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
+public final class qb6 implements qkc {
     public final byte a;
-    public final xb6 b;
+    public final wb6 b;
     public final String c;
 
-    public qb6(xb6 xb6Var, String str, byte b) {
+    public qb6(wb6 wb6Var, String str, byte b) {
         this.a = b;
-        this.b = xb6Var;
+        this.b = wb6Var;
         this.c = str;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
         String str = this.c;
-        xb6 xb6Var = this.b;
+        wb6 wb6Var = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    xb6Var.x("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    xb6Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    xb6Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    xb6Var.x("fingerprintRow");
-                    return;
-                }
-                return;
-            case 1:
-                xb6Var.w(str);
-                return;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    xb6Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    xb6Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    xb6Var.x("emailRow");
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                wb6Var.c();
+                if (passkeys != null) {
+                    wb6Var.v(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        wb6Var.y("addPasskeyRow");
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                if (xb6Var.a()) {
-                    xb6Var.w(str);
+                ga5 ga5Var = (ga5) obj;
+                String str2 = (String) obj2;
+                wb6Var.c();
+                if (ga5Var == null) {
+                    if (str2 == null) {
+                        str2 = jh6.M0(2131742482, null);
+                    }
+                    m41.c0(str2);
+                    return;
+                }
+                e S = LaunchActivity.S();
+                if (S != null && S.getContext() != null) {
+                    la5.D(S.getContext(), wb6Var.b, ga5Var, null, S.getResourceProvider(), null, new pb6(wb6Var, str, (byte) 3));
                     return;
                 }
                 return;

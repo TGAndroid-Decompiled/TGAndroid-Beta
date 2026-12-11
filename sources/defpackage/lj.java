@@ -1,67 +1,103 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
-public final class lj extends LinearLayout {
-    public final byte a;
-    public boolean b;
-    public final by7 c;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.Button;
+public final class lj extends io {
+    public final byte s;
 
-    public lj(Context context, by7 by7Var, byte b) {
-        super(context);
-        this.a = b;
-        this.c = by7Var;
-        this.b = false;
+    public lj(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        super(context, z, z2, z3, z4, z5);
+        this.s = (byte) 5;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        int i3 = 5;
-        by7 by7Var = this.c;
-        switch (b) {
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.s) {
             case 0:
-                kj kjVar = (kj) by7Var;
-                this.b = true;
-                Point point = bm.q;
-                if (point.x > point.y) {
-                    i3 = 3;
+                return Button.class.getName();
+            case 1:
+            default:
+                return super.getAccessibilityClassName();
+            case 2:
+                return Button.class.getName();
+        }
+    }
+
+    @Override
+    public final int getBaseline() {
+        switch (this.s) {
+            case 5:
+                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
+            default:
+                return super.getBaseline();
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                if (!do5.b(this)) {
+                    super.invalidate();
+                    return;
                 }
-                kjVar.setItemCount(i3);
-                kjVar.getLayoutParams().height = bm.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
                 return;
             default:
-                qj qjVar = (qj) by7Var;
-                this.b = true;
-                Point point2 = bm.q;
-                if (point2.x > point2.y) {
-                    i3 = 3;
-                }
-                qjVar.setItemCount(i3);
-                qjVar.getLayoutParams().height = bm.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
+                super.invalidate();
                 return;
         }
     }
 
     @Override
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
+    public final void onDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                canvas.save();
+                canvas.translate(am.M(17.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
                 return;
             default:
-                if (!this.b) {
-                    super.requestLayout();
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 1:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth());
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.q.x, Integer.MIN_VALUE), i2);
+                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public lj(Context context, boolean z, boolean z2, boolean z3, byte b) {
+        super(context, z, z2, z3);
+        this.s = b;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.s) {
+            case 3:
+                if (do5.b(this)) {
                     return;
                 }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
                 return;
         }
     }

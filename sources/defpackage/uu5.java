@@ -1,6 +1,8 @@
 package defpackage;
-public interface uu5 {
-    ku7 b();
+public final class uu5 {
+    public final tu5 a;
 
-    boolean isActive();
+    public uu5(tu5 tu5Var) {
+        this.a = tu5Var;
+    }
 }

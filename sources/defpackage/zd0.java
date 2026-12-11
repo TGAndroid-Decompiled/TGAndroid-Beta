@@ -7,9 +7,9 @@ public class zd0 {
     public int c;
 
     public zd0(String str, String str2) {
-        int l = fw9.l(35633, str);
+        int l = vv9.l(35633, str);
         this.b = l;
-        int l2 = fw9.l(35632, str2);
+        int l2 = vv9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -28,7 +28,7 @@ public class zd0 {
         }
         String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
         GLES20.glDeleteProgram(glCreateProgram);
-        bqb.d(k10.i("Unable to link program: ", glGetProgramInfoLog));
+        xpb.d(j10.i("Unable to link program: ", glGetProgramInfoLog));
         throw null;
     }
 

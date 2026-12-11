@@ -19,6 +19,6 @@ public final class y25 {
     public y25() {
         float[] fArr = new float[8];
         this.g = fArr;
-        Arrays.fill(fArr, bm.M(11.0f));
+        Arrays.fill(fArr, am.M(11.0f));
     }
 }

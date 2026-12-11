@@ -1,226 +1,155 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class oi7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final wn6 d = new wn6();
+public final class oi7 extends FrameLayout {
+    public final ewb a;
+    public final qd0 b;
+    public final TextView[] c;
+    public final TextView[] d;
+    public float e;
+    public ValueAnimator f;
 
-    public oi7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public static defpackage.oi7 b(int r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oi7.b(int, java.lang.String):oi7");
-    }
-
-    public static oi7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        boolean z;
-        try {
-            oi7 oi7Var = new oi7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                ni7 b = ni7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    if (b.c < 7 && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b.b = z;
-                    if (!b.d) {
-                        oi7Var.c.add(b);
-                    }
-                    oi7Var.d.k(b.c, b);
-                }
-            }
-            return oi7Var;
-        } catch (Exception e) {
-            mf4.g(e, true);
-            return null;
-        }
-    }
-
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                ni7 ni7Var = (ni7) arrayList.get(i2);
-                if (!ni7Var.d && i >= ni7Var.l(z)) {
-                    i3++;
-                }
-                i2++;
+    public oi7(Context context, ewb ewbVar) {
+        super(context);
+        int i;
+        this.c = new TextView[2];
+        this.d = new TextView[2];
+        this.a = ewbVar;
+        setWillNotDraw(false);
+        qd0 qd0Var = new qd0(this, false);
+        this.b = qd0Var;
+        qd0Var.l = true;
+        qd0Var.p = am.M(75.0f);
+        qd0Var.o = am.M(48.0f);
+        qd0Var.x = true;
+        qd0Var.s = am.M(22.0f);
+        for (int i2 = 0; i2 < 2; i2++) {
+            this.c[i2] = new TextView(context);
+            hxb.X(this.c[i2], jwb.G6, ewbVar);
+            this.c[i2].setTypeface(am.o());
+            this.c[i2].setTextSize(1, 14.0f);
+            TextView textView = this.c[i2];
+            int i3 = 8;
+            if (i2 == 0) {
+                i = 0;
             } else {
-                return i3;
+                i = 8;
             }
+            textView.setVisibility(i);
+            addView(this.c[i2], b1f.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
+            this.d[i2] = new TextView(context);
+            hxb.X(this.d[i2], jwb.z6, ewbVar);
+            this.d[i2].setTextSize(1, 12.0f);
+            TextView textView2 = this.d[i2];
+            if (i2 == 0) {
+                i3 = 0;
+            }
+            textView2.setVisibility(i3);
+            addView(this.d[i2], b1f.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
         }
+        ImageView k = ah4.k(context, 2131232069);
+        hxb.s(k, jwb.P5, ewbVar, PorterDuff.Mode.SRC_IN);
+        addView(k, b1f.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
     }
 
-    public final ni7 d(int i) {
-        return (ni7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
+    public final boolean a(aeb aebVar) {
+        String str;
+        qd0 qd0Var;
         int i = 0;
         int i2 = 0;
         while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                ni7 ni7Var = (ni7) arrayList.get(i);
-                if (!ni7Var.d) {
-                    i2 = Math.max(i2, ni7Var.l(z));
-                }
-                i++;
-            } else {
-                return i2;
-            }
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                ni7 ni7Var = (ni7) arrayList.get(i);
-                if (!ni7Var.d) {
-                    e = Math.min(e, ni7Var.e);
-                }
-                i++;
-            } else {
-                return e;
-            }
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
+            ArrayList arrayList = aebVar.i;
+            str = aebVar.D;
+            int size = arrayList.size();
+            qd0Var = this.b;
+            if (i >= size || i2 >= 3) {
                 break;
             }
-            if (((ni7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((ni7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
+            ca7 ca7Var = (ca7) aebVar.i.get(i);
+            long j = ca7Var.l.dialogId;
+            TextUtils.isEmpty(str);
+            qd0Var.j(i2, aebVar.c, ca7Var.l);
+            i2++;
             i++;
         }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    if (((ni7) obj).f > 0) {
-                        z = false;
-                        break;
-                    }
-                } else {
-                    z = true;
-                    break;
-                }
-            }
+        qd0Var.i(i2);
+        qd0Var.a(false, true);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        TextView[] textViewArr = this.c;
+        if (!isEmpty) {
+            textViewArr[0].setText(c(jh6.K("HashtagStoriesFoundChannel", aebVar.J, ' ', j10.i("@", str))));
+        } else {
+            textViewArr[0].setText(jh6.H(' ', "HashtagStoriesFound", aebVar.J));
         }
-        if (z || (!z3 && !z2)) {
-            return true;
+        this.d[0].setText(jh6.a0(null, null, 2131749078, aebVar.C));
+        if (i2 <= 0) {
+            return false;
         }
-        return false;
+        return true;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
+    public final void b(int i, String str, String str2) {
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TextView[] textViewArr = this.c;
+        if (!isEmpty) {
+            textViewArr[1].setText(c(jh6.K("HashtagMessagesFoundChannel", i, ' ', j10.i("@", str2))));
+        } else {
+            textViewArr[1].setText(jh6.H(' ', "HashtagMessagesFound", i));
         }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                ni7 ni7Var = (ni7) arrayList.get(i2);
-                if (i2 > 0) {
-                    sb.append(";");
-                }
-                int[] iArr = ni7Var.h;
-                int[] iArr2 = ni7Var.g;
-                sb.append("#");
-                if (ni7Var.d) {
-                    sb.append("H");
-                }
-                if (ni7Var.e != 0 || ni7Var.f != 0) {
-                    sb.append("[");
-                    sb.append(ni7Var.e);
-                    sb.append(",");
-                    sb.append(ni7Var.f);
-                    sb.append("]");
-                }
-                sb.append(ni7Var.c);
-                sb.append("{");
-                sb.append(iArr2[0]);
-                if (iArr2[1] != iArr2[0]) {
-                    sb.append(",");
-                    sb.append(iArr2[1]);
-                    int i3 = iArr2[2];
-                    int i4 = iArr2[0];
-                    if (i3 != i4 || iArr2[3] != i4) {
-                        sb.append(",");
-                        sb.append(iArr2[2]);
-                        sb.append(",");
-                        sb.append(iArr2[3]);
-                        int i5 = iArr2[4];
-                        int i6 = iArr2[0];
-                        if (i5 != i6 || iArr2[5] != i6) {
-                            sb.append(",");
-                            sb.append(iArr2[4]);
-                            sb.append(",");
-                            sb.append(iArr2[5]);
-                        }
-                    }
-                }
-                if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                    sb.append("@");
-                    sb.append(iArr[0]);
-                    if (iArr[1] != iArr[0]) {
-                        sb.append(",");
-                        sb.append(iArr[1]);
-                        int i7 = iArr[2];
-                        int i8 = iArr[0];
-                        if (i7 != i8 || iArr[3] != i8) {
-                            sb.append(",");
-                            sb.append(iArr[2]);
-                            sb.append(",");
-                            sb.append(iArr[3]);
-                            int i9 = iArr[4];
-                            int i10 = iArr[0];
-                            if (i9 != i10 || iArr[5] != i10) {
-                                sb.append(",");
-                                sb.append(iArr[4]);
-                                sb.append(",");
-                                sb.append(iArr[5]);
-                            }
-                        }
-                    }
-                }
-                sb.append("}");
-                i2++;
-            } else {
-                return sb.toString();
+        this.d[1].setText(jh6.a0(null, null, 2131749087, str));
+    }
+
+    public final SpannableStringBuilder c(String str) {
+        int i = jwb.Di;
+        ewb ewbVar = this.a;
+        SpannableStringBuilder P2 = am.P2(str, i, ewbVar, null, false);
+        try {
+            CharacterStyle[] characterStyleArr = (CharacterStyle[]) P2.getSpans(0, P2.length(), CharacterStyle.class);
+            for (int i2 = 0; i2 < characterStyleArr.length; i2++) {
+                int spanStart = P2.getSpanStart(characterStyleArr[i2]);
+                int spanEnd = P2.getSpanEnd(characterStyleArr[i2]);
+                P2.removeSpan(characterStyleArr[i2]);
+                P2.setSpan(new pr4(jwb.Di, ewbVar), spanStart, spanEnd, 0);
             }
+            return P2;
+        } catch (Exception e) {
+            lf4.g(e, true);
+            return P2;
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.e > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.e) * 255.0f), 31);
+        } else {
+            canvas.save();
+        }
+        canvas.translate(am.X1(this.e, 0, -am.M(62.0f)), 0.0f);
+        this.b.g(canvas);
+        canvas.restore();
+        super.onDraw(canvas);
+        Paint V0 = jwb.V0("paintDivider", this.a);
+        if (V0 == null) {
+            V0 = jwb.j0;
+        }
+        canvas.drawRect(0.0f, getHeight() - 1, getWidth(), getHeight(), V0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(48.0f), 1073741824));
     }
 }

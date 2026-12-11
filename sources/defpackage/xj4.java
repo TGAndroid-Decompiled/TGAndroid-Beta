@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class xj4 extends bo4 {
+public final class xj4 extends ao4 {
     public final byte V;
     public final Object W;
 

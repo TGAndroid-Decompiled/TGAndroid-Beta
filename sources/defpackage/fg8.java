@@ -1,88 +1,229 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class fg8 extends FrameLayout {
-    public final TextView a;
-    public final LinearLayout b;
-    public View.OnClickListener c;
-    public int d;
-    public final int[] e;
+import java.util.Locale;
+public final class fg8 extends View {
+    public int a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public final vd9 e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final TextPaint r;
+    private Path s;
+    public eg8 w;
+    public final ay4 x;
 
-    public fg8(Context context) {
+    public fg8(Context context, ay4 ay4Var) {
         super(context);
-        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setGravity(5);
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, k1f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        for (int i = 0; i < this.e.length; i++) {
-            RadioButton radioButton = new RadioButton(context);
-            radioButton.setSize(bm.M(20.0f));
-            radioButton.setTag(Integer.valueOf(i));
-            this.b.addView(radioButton, k1f.l(1.0f / this.e.length, 0, -1));
-            radioButton.setOnClickListener(new sc7(this, (byte) 14));
+        this.a = 0;
+        this.c = true;
+        this.e = new Object();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        Paint paint3 = new Paint(1);
+        this.n = paint3;
+        TextPaint textPaint = new TextPaint(1);
+        this.r = textPaint;
+        this.s = new Path();
+        setWillNotDraw(false);
+        this.x = ay4Var;
+        paint.setColor(-1711276033);
+        paint.setStrokeWidth(am.M(1.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setColor(-1711276033);
+        paint2.setStrokeWidth(am.M(2.0f));
+        paint2.setStyle(style);
+        paint3.setColor(-1);
+        paint3.setStrokeWidth(am.M(2.0f));
+        paint3.setStyle(style);
+        textPaint.setColor(-4210753);
+        textPaint.setTextSize(am.M(13.0f));
+    }
+
+    public final void a(int i, MotionEvent motionEvent) {
+        kg8 kg8Var;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        if (i != 1) {
+            if (i != 2) {
+                if ((i == 3 || i == 4 || i == 5) && this.a != 0) {
+                    this.a = 0;
+                    return;
+                }
+                return;
+            }
+            float min = Math.min(2.0f, (this.d - y) / 8.0f);
+            ay4 ay4Var = this.x;
+            int i2 = ay4Var.a;
+            if (i2 != 0) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            kg8Var = null;
+                        } else {
+                            kg8Var = (kg8) ay4Var.e;
+                        }
+                    } else {
+                        kg8Var = (kg8) ay4Var.d;
+                    }
+                } else {
+                    kg8Var = (kg8) ay4Var.c;
+                }
+            } else {
+                kg8Var = (kg8) ay4Var.b;
+            }
+            int i3 = this.a;
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        if (i3 != 4) {
+                            if (i3 == 5) {
+                                kg8Var.e = gwb.f(kg8Var.e, min, 100.0f, 0.0f);
+                            }
+                        } else {
+                            kg8Var.d = gwb.f(kg8Var.d, min, 100.0f, 0.0f);
+                        }
+                    } else {
+                        kg8Var.c = gwb.f(kg8Var.c, min, 100.0f, 0.0f);
+                    }
+                } else {
+                    kg8Var.b = gwb.f(kg8Var.b, min, 100.0f, 0.0f);
+                }
+            } else {
+                kg8Var.a = gwb.f(kg8Var.a, min, 100.0f, 0.0f);
+            }
+            invalidate();
+            eg8 eg8Var = this.w;
+            if (eg8Var != null) {
+                ng8 ng8Var = ((gg8) eg8Var).a;
+                ng8Var.e();
+                cj4 cj4Var = ng8Var.m0;
+                if (cj4Var != null) {
+                    cj4Var.b(false, false, false);
+                }
+            }
+            this.d = y;
+        } else if (this.a != 0) {
+        } else {
+            vd9 vd9Var = this.e;
+            this.a = (int) Math.floor(kq1.y(x, vd9Var.a, vd9Var.c / 5.0f, 1.0f));
         }
-        addView(this.b, k1f.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
     }
 
-    public final void a(int i, String str) {
-        this.d = i;
-        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        int i;
-        LinearLayout linearLayout = this.b;
-        int childCount = linearLayout.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = linearLayout.getChildAt(i2);
-            if (childAt instanceof RadioButton) {
-                RadioButton radioButton = (RadioButton) childAt;
-                int intValue = ((Integer) radioButton.getTag()).intValue();
-                int[] iArr = this.e;
-                if (this.d == iArr[intValue]) {
-                    z2 = true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        kg8 kg8Var;
+        String format;
+        vd9 vd9Var = this.e;
+        float f2 = vd9Var.c / 5.0f;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            f = vd9Var.a;
+            if (i2 >= 4) {
+                break;
+            }
+            float f3 = f + f2 + (i2 * f2);
+            float f4 = vd9Var.b;
+            canvas.drawLine(f3, f4, f3, f4 + vd9Var.d, this.f);
+            i2++;
+        }
+        float f5 = vd9Var.b;
+        canvas.drawLine(f, f5 + vd9Var.d, f + vd9Var.c, f5, this.h);
+        ay4 ay4Var = this.x;
+        int i3 = ay4Var.a;
+        int i4 = 3;
+        Paint paint = this.n;
+        if (i3 != 0) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        kg8Var = null;
+                    } else {
+                        paint.setColor(-13404165);
+                        kg8Var = (kg8) ay4Var.e;
+                    }
                 } else {
-                    z2 = false;
+                    paint.setColor(-15667555);
+                    kg8Var = (kg8) ay4Var.d;
                 }
-                radioButton.a(z2, z);
-                if (intValue == 0) {
-                    i = -1;
+            } else {
+                paint.setColor(-1229492);
+                kg8Var = (kg8) ay4Var.c;
+            }
+        } else {
+            paint.setColor(-1);
+            kg8Var = (kg8) ay4Var.b;
+        }
+        int i5 = 0;
+        while (i5 < 5) {
+            if (i5 != 0) {
+                if (i5 != 1) {
+                    if (i5 != 2) {
+                        if (i5 != i4) {
+                            if (i5 != 4) {
+                                format = "";
+                            } else {
+                                format = String.format(Locale.US, "%.2f", Float.valueOf(kg8Var.e / 100.0f));
+                            }
+                        } else {
+                            format = String.format(Locale.US, "%.2f", Float.valueOf(kg8Var.d / 100.0f));
+                        }
+                    } else {
+                        format = String.format(Locale.US, "%.2f", Float.valueOf(kg8Var.c / 100.0f));
+                    }
                 } else {
-                    i = iArr[intValue];
+                    format = String.format(Locale.US, "%.2f", Float.valueOf(kg8Var.b / 100.0f));
                 }
-                radioButton.b(i, i);
+            } else {
+                format = String.format(Locale.US, "%.2f", Float.valueOf(kg8Var.a / 100.0f));
+            }
+            TextPaint textPaint = this.r;
+            canvas.drawText(format, (i5 * f2) + kq1.y(f2, textPaint.measureText(format), 2.0f, vd9Var.a), (vd9Var.b + vd9Var.d) - am.M(4.0f), textPaint);
+            i5++;
+            i4 = 3;
+        }
+        float[] a = kg8Var.a();
+        invalidate();
+        this.s.reset();
+        while (true) {
+            int length = a.length / 2;
+            Path path = this.s;
+            if (i < length) {
+                float f6 = vd9Var.a;
+                int i6 = i << 1;
+                if (i == 0) {
+                    path.moveTo((a[i6] * vd9Var.c) + f6, ((1.0f - a[i6 + 1]) * vd9Var.d) + vd9Var.b);
+                } else {
+                    path.lineTo((a[i6] * vd9Var.c) + f6, ((1.0f - a[i6 + 1]) * vd9Var.d) + vd9Var.b);
+                }
+                i++;
+            } else {
+                canvas.drawPath(path, paint);
+                return;
             }
         }
     }
 
-    public int getCurrentColor() {
-        return this.d;
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg8.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
-    }
-
-    @Override
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.c = onClickListener;
+    public void setDelegate(eg8 eg8Var) {
+        this.w = eg8Var;
     }
 }

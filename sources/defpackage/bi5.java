@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class bi5 extends kbb {
+public final class bi5 extends gbb {
     public final byte L;
 
-    public bi5(Context context, View view, int i, iwb iwbVar, byte b) {
-        super(context, view, i, iwbVar);
+    public bi5(Context context, View view, int i, ewb ewbVar, byte b) {
+        super(context, view, i, ewbVar);
         this.L = b;
     }
 

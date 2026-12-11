@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-public final class is extends mf9 {
+public final class is extends df9 {
     public final byte c;
     public final Object d;
 
@@ -19,35 +19,35 @@ public final class is extends mf9 {
         this.d = obj;
     }
 
-    public static int D(vd2 vd2Var, int i, boolean z) {
+    public static int D(td2 td2Var, int i, boolean z) {
         int i2;
         ArrayList arrayList;
         CharSequence charSequence;
         int lineTop;
         float r;
-        na7 na7Var;
+        aa7 aa7Var;
         int lineTop2;
-        if (vd2Var != null) {
-            ce2 ce2Var = vd2Var.xb;
-            pa7 messageObject = vd2Var.getMessageObject();
+        if (td2Var != null) {
+            ae2 ae2Var = td2Var.xb;
+            ca7 messageObject = td2Var.getMessageObject();
             if (messageObject != null) {
                 if (messageObject.y2 != null) {
-                    vd2Var.T2(true);
-                    bt9 bt9Var = messageObject.y2;
-                    ArrayList arrayList2 = bt9Var.n;
+                    td2Var.X2(true);
+                    us9 us9Var = messageObject.y2;
+                    ArrayList arrayList2 = us9Var.n;
                     int size = arrayList2.size() - 1;
                     while (true) {
                         if (size < 0) {
                             break;
                         }
-                        int intValue = ((Integer) bt9Var.o.get(size)).intValue();
+                        int intValue = ((Integer) us9Var.o.get(size)).intValue();
                         if (i < intValue) {
                             size--;
                         } else {
-                            Layout a = ((zub) arrayList2.get(size)).a();
+                            Layout a = ((vub) arrayList2.get(size)).a();
                             if (a != null) {
                                 int lineForOffset = a.getLineForOffset(Math.min(i - intValue, a.getText().length()));
-                                int y = ((zub) arrayList2.get(size)).getY() + vd2Var.t0;
+                                int y = ((vub) arrayList2.get(size)).getY() + td2Var.t0;
                                 if (z) {
                                     lineTop2 = a.getLineBottom(lineForOffset);
                                 } else {
@@ -58,17 +58,17 @@ public final class is extends mf9 {
                         }
                     }
                 } else if (messageObject.d1() == 0) {
-                    if (!TextUtils.isEmpty(messageObject.z) && (na7Var = vd2Var.o3) != null) {
-                        i2 = (int) vd2Var.v3;
+                    if (!TextUtils.isEmpty(messageObject.z) && (aa7Var = td2Var.o3) != null) {
+                        i2 = (int) td2Var.v3;
                         charSequence = messageObject.z;
-                        arrayList = na7Var.f;
+                        arrayList = aa7Var.f;
                     } else {
-                        vd2Var.T2(true);
-                        int i3 = vd2Var.t0;
+                        td2Var.X2(true);
+                        int i3 = td2Var.t0;
                         CharSequence charSequence2 = messageObject.v;
                         ArrayList arrayList3 = messageObject.B2;
-                        if (vd2Var.u1) {
-                            i2 = op9.w(10.0f, vd2Var.V1, i3);
+                        if (td2Var.u1) {
+                            i2 = gp9.w(10.0f, td2Var.V1, i3);
                         } else {
                             i2 = i3;
                         }
@@ -77,21 +77,21 @@ public final class is extends mf9 {
                     }
                     if (arrayList != null && charSequence != null) {
                         for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            ma7 ma7Var = (ma7) arrayList.get(i4);
-                            StaticLayout staticLayout = ma7Var.e;
+                            z97 z97Var = (z97) arrayList.get(i4);
+                            StaticLayout staticLayout = z97Var.e;
                             String charSequence3 = staticLayout.getText().toString();
-                            int i5 = ma7Var.n;
+                            int i5 = z97Var.n;
                             if (i > i5) {
                                 if (i - i5 > charSequence3.length() - 1) {
-                                    r = i2 + ((int) (ma7Var.r(arrayList, ce2Var) + ma7Var.f + ma7Var.w));
+                                    r = i2 + ((int) (z97Var.r(arrayList, ae2Var) + z97Var.f + z97Var.w));
                                 } else {
-                                    int lineForOffset2 = staticLayout.getLineForOffset(i - ma7Var.n);
+                                    int lineForOffset2 = staticLayout.getLineForOffset(i - z97Var.n);
                                     if (z) {
                                         lineTop = staticLayout.getLineBottom(lineForOffset2);
                                     } else {
                                         lineTop = staticLayout.getLineTop(lineForOffset2);
                                     }
-                                    r = lineTop + ma7Var.r(arrayList, ce2Var) + i2 + ma7Var.f;
+                                    r = lineTop + z97Var.r(arrayList, ae2Var) + i2 + z97Var.f;
                                 }
                                 return (int) r;
                             }
@@ -118,13 +118,13 @@ public final class is extends mf9 {
             case 4:
                 return 1;
             case 5:
-                ra7 ra7Var = ((lb7) obj).r;
-                if (ra7Var == null) {
+                ea7 ea7Var = ((ya7) obj).r;
+                if (ea7Var == null) {
                     return 0;
                 }
-                return ra7Var.f.size();
+                return ea7Var.f.size();
             default:
-                return ((ac8) obj).f.size();
+                return ((rb8) obj).f.size();
         }
     }
 
@@ -163,12 +163,12 @@ public final class is extends mf9 {
     }
 
     @Override
-    public final void t(defpackage.ig9 r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.is.t(ig9, int):void");
+    public final void t(defpackage.zf9 r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.is.t(zf9, int):void");
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
+    public final zf9 x(ViewGroup viewGroup, int i) {
         byte b = this.c;
         Object obj = this.d;
         switch (b) {
@@ -183,53 +183,53 @@ public final class is extends mf9 {
                 linearLayout.setWillNotDraw(false);
                 ls lsVar = new ls(context);
                 linearLayout.c = lsVar;
-                lsVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                linearLayout.addView(lsVar, k1f.r(58, 58, 1));
+                lsVar.setPadding(am.M(8.0f), am.M(8.0f), am.M(8.0f), am.M(8.0f));
+                linearLayout.addView(lsVar, b1f.r(58, 58, 1));
                 TextView textView = new TextView(context);
                 linearLayout.d = textView;
                 textView.setSingleLine();
                 textView.setTextSize(1, 13.0f);
-                textView.setTextColor(nwb.x0(null, nwb.G6, false));
-                linearLayout.addView(textView, k1f.t(-2, -2, 1, 0, 4, 0, 0));
+                textView.setTextColor(jwb.x0(null, jwb.G6, false));
+                linearLayout.addView(textView, b1f.t(-2, -2, 1, 0, 4, 0, 0));
                 paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(Math.max(2, bm.M(0.5f)));
+                paint.setStrokeWidth(Math.max(2, am.M(0.5f)));
                 paint2.setColor(-1);
-                return new ig9(linearLayout);
+                return new zf9(linearLayout);
             case 1:
                 sc0 sc0Var = (sc0) obj;
-                return new ig9(new tc0(sc0Var.l3, sc0Var.getContext()));
+                return new zf9(new tc0(sc0Var.l3, sc0Var.getContext()));
             case 2:
-                return new ig9(new s91((v91) obj, viewGroup.getContext()));
+                return new zf9(new s91((v91) obj, viewGroup.getContext()));
             case 3:
-                return new ig9(((y72) obj).M);
+                return new zf9(((v72) obj).M);
             case 4:
-                return new ig9(new wb((byte) 7, ((t92) obj).getContext(), this));
+                return new zf9(new vb((byte) 7, ((r92) obj).getContext(), this));
             case 5:
                 Context context2 = viewGroup.getContext();
-                lb7 lb7Var = (lb7) obj;
-                rb7 rb7Var = lb7Var.d0;
-                jb7 jb7Var = new jb7(this, context2, rb7Var.x, lb7Var.K, rb7Var.G);
-                jb7Var.setClipChildren(false);
-                jb7Var.setClipToPadding(false);
-                jb7Var.setDelegate(new kb7(this));
-                return new ig9(jb7Var);
+                ya7 ya7Var = (ya7) obj;
+                eb7 eb7Var = ya7Var.d0;
+                wa7 wa7Var = new wa7(this, context2, eb7Var.x, ya7Var.K, eb7Var.G);
+                wa7Var.setClipChildren(false);
+                wa7Var.setClipToPadding(false);
+                wa7Var.setDelegate(new xa7(this));
+                return new zf9(wa7Var);
             default:
-                ic6 ic6Var = new ic6(viewGroup.getContext(), null);
-                ic6Var.setGravity(17);
-                ic6Var.setTypeface(bm.o());
-                ic6Var.setTextSize(1, 14.0f);
-                ic6Var.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-                ic6Var.setEllipsize(TextUtils.TruncateAt.END);
-                ic6Var.setSingleLine();
-                ic6Var.setMaxLines(1);
-                ic6Var.setLayoutParams(new uf9(-2, bm.M(28.0f)));
-                w7f.b(ic6Var, 0.075f, 1.4f);
-                return new ig9(ic6Var);
+                hc6 hc6Var = new hc6(viewGroup.getContext(), null);
+                hc6Var.setGravity(17);
+                hc6Var.setTypeface(am.o());
+                hc6Var.setTextSize(1, 14.0f);
+                hc6Var.setPadding(am.M(12.0f), 0, am.M(12.0f), 0);
+                hc6Var.setEllipsize(TextUtils.TruncateAt.END);
+                hc6Var.setSingleLine();
+                hc6Var.setMaxLines(1);
+                hc6Var.setLayoutParams(new lf9(-2, am.M(28.0f)));
+                n7f.b(hc6Var, 0.075f, 1.4f);
+                return new zf9(hc6Var);
         }
     }
 
     @Override
-    public final void y(ig9 ig9Var) {
+    public final void y(zf9 zf9Var) {
         int i;
         boolean z;
         boolean z2;
@@ -237,65 +237,65 @@ public final class is extends mf9 {
         int[] f;
         switch (this.c) {
             case 5:
-                lb7 lb7Var = (lb7) this.d;
-                fb7 fb7Var = lb7Var.e;
-                rb7 rb7Var = lb7Var.d0;
-                if (lb7Var.r != null && (i = lb7Var.a) != 1) {
-                    View view = ig9Var.a;
-                    if (view instanceof vd2) {
-                        vd2 vd2Var = (vd2) view;
+                ya7 ya7Var = (ya7) this.d;
+                sa7 sa7Var = ya7Var.e;
+                eb7 eb7Var = ya7Var.d0;
+                if (ya7Var.r != null && (i = ya7Var.a) != 1) {
+                    View view = zf9Var.a;
+                    if (view instanceof td2) {
+                        td2 td2Var = (td2) view;
                         if (i == 0) {
-                            ka7 c = lb7Var.c(vd2Var.getMessageObject());
+                            x97 c = ya7Var.c(td2Var.getMessageObject());
                             if (c == null) {
                                 z = true;
                             } else {
                                 z = false;
                             }
-                            vd2Var.setDrawSelectionBackground(z);
+                            td2Var.setDrawSelectionBackground(z);
                             if (c == null) {
                                 z2 = true;
                             } else {
                                 z2 = false;
                             }
-                            vd2Var.l3(true, z2, false);
-                            ta7 ta7Var = rb7Var.d;
-                            if (!ta7Var.i && ta7Var.d != null && lb7Var.d(vd2Var)) {
-                                pa7 messageObject = vd2Var.getMessageObject();
-                                ta7 ta7Var2 = rb7Var.d;
-                                zv1 zv1Var = ta7Var2.d;
-                                if (zv1Var.m && messageObject != null && messageObject.y2 != null && ((i2 = ta7Var2.e) < 0 || ta7Var2.f <= i2)) {
-                                    String str = zv1Var.i;
+                            td2Var.p3(true, z2, false);
+                            ga7 ga7Var = eb7Var.d;
+                            if (!ga7Var.i && ga7Var.d != null && ya7Var.d(td2Var)) {
+                                ca7 messageObject = td2Var.getMessageObject();
+                                ga7 ga7Var2 = eb7Var.d;
+                                wv1 wv1Var = ga7Var2.d;
+                                if (wv1Var.m && messageObject != null && messageObject.y2 != null && ((i2 = ga7Var2.e) < 0 || ga7Var2.f <= i2)) {
+                                    String str = wv1Var.i;
                                     if (str == null) {
                                         f = null;
                                     } else {
-                                        f = ft9.f(messageObject, str, zv1Var.o);
+                                        f = ys9.f(messageObject, str, wv1Var.o);
                                     }
-                                    ta7 ta7Var3 = rb7Var.d;
+                                    ga7 ga7Var3 = eb7Var.d;
                                     if (f != null) {
-                                        ta7Var3.e = f[0];
-                                        ta7Var3.f = f[1];
+                                        ga7Var3.e = f[0];
+                                        ga7Var3.f = f[1];
                                     } else {
-                                        ta7Var3.e = 0;
-                                        ta7Var3.f = Math.min(xi7.s1(rb7Var.x).n4.Y1.f(), zv1.d(messageObject));
+                                        ga7Var3.e = 0;
+                                        ga7Var3.f = Math.min(li7.s1(eb7Var.x).n4.X1.f(), wv1.d(messageObject));
                                     }
                                 }
                             }
-                            ta7 ta7Var4 = rb7Var.d;
-                            if (!ta7Var4.i && ta7Var4.d != null && ta7Var4.e >= 0 && lb7Var.d(vd2Var) && !fb7Var.w()) {
-                                ta7 ta7Var5 = rb7Var.d;
-                                fb7Var.Z(vd2Var, ta7Var5.e, ta7Var5.f);
-                                if (lb7Var.c0) {
-                                    lb7Var.M = D(vd2Var, rb7Var.d.e, false);
-                                    lb7Var.N = D(vd2Var, rb7Var.d.f, true);
-                                    lb7Var.O = true;
-                                    lb7Var.c0 = false;
+                            ga7 ga7Var4 = eb7Var.d;
+                            if (!ga7Var4.i && ga7Var4.d != null && ga7Var4.e >= 0 && ya7Var.d(td2Var) && !sa7Var.w()) {
+                                ga7 ga7Var5 = eb7Var.d;
+                                sa7Var.Z(td2Var, ga7Var5.e, ga7Var5.f);
+                                if (ya7Var.c0) {
+                                    ya7Var.M = D(td2Var, eb7Var.d.e, false);
+                                    ya7Var.N = D(td2Var, eb7Var.d.f, true);
+                                    ya7Var.O = true;
+                                    ya7Var.c0 = false;
                                     return;
                                 }
                                 return;
                             }
                             return;
                         }
-                        vd2Var.setDrawSelectionBackground(false);
+                        td2Var.setDrawSelectionBackground(false);
                         return;
                     }
                     return;
@@ -306,9 +306,9 @@ public final class is extends mf9 {
         }
     }
 
-    private final void E(ig9 ig9Var, int i) {
+    private final void E(zf9 zf9Var, int i) {
     }
 
-    private final void F(ig9 ig9Var, int i) {
+    private final void F(zf9 zf9Var, int i) {
     }
 }

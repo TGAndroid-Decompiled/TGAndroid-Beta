@@ -28,7 +28,7 @@ public class ho extends Drawable {
     public boolean G;
     public boolean H;
     public boolean I;
-    public c1 J;
+    public yn J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -71,7 +71,7 @@ public class ho extends Drawable {
     public CharSequence u;
     public boolean v;
     public short w;
-    public t63 x;
+    public r63 x;
     public float y;
     public float z;
 
@@ -84,7 +84,7 @@ public class ho extends Drawable {
         this.r = 0.0f;
         this.s = true;
         this.w = (short) 320;
-        this.x = t63.h;
+        this.x = r63.h;
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
@@ -122,7 +122,7 @@ public class ho extends Drawable {
                 eo eoVar = eoVarArr[i];
                 ho hoVar = eoVar.i;
                 if (hoVar.getCallback() instanceof View) {
-                    bn.release((View) hoVar.getCallback(), eoVar.a);
+                    an.release((View) hoVar.getCallback(), eoVar.a);
                 }
                 i++;
             }
@@ -132,7 +132,7 @@ public class ho extends Drawable {
 
     public final float c() {
         if (this.h != null && this.n != null) {
-            return bm.U1(this.j, this.d, this.r);
+            return am.U1(this.j, this.d, this.r);
         }
         return this.d;
     }
@@ -199,12 +199,12 @@ public class ho extends Drawable {
         if (this.o != null) {
             f3 = this.r;
         }
-        return bm.U1(f, f2, f3);
+        return am.U1(f, f2, f3);
     }
 
     public final StaticLayout j(int i, CharSequence charSequence) {
         if (i <= 0) {
-            Point point = bm.q;
+            Point point = am.q;
             i = Math.min(point.x, point.y);
         }
         return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, i).setMaxLines(1).setLineSpacing(0.0f, 1.0f).setAlignment(Layout.Alignment.ALIGN_NORMAL).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setIncludePad(this.T).build();
@@ -223,15 +223,15 @@ public class ho extends Drawable {
         foVar.c(charSequence);
     }
 
-    public final void m(float f, long j, float f2, t63 t63Var) {
+    public final void m(float f, long j, float f2, r63 r63Var) {
         this.z = f;
         this.w = (int) j;
         this.y = f2;
-        this.x = t63Var;
+        this.x = r63Var;
     }
 
-    public final void n(float f, long j, t63 t63Var) {
-        m(f, j, 1.0f, t63Var);
+    public final void n(float f, long j, r63 r63Var) {
+        m(f, j, 1.0f, r63Var);
     }
 
     public final void o(float f, float f2, float f3, float f4) {
@@ -309,7 +309,7 @@ public class ho extends Drawable {
         ofFloat.addUpdateListener(new bo(this, color, i, (byte) 0));
         this.Z.addListener(new co(this, i, (byte) 0));
         this.Z.setDuration(240L);
-        this.Z.setInterpolator(t63.h);
+        this.Z.setInterpolator(r63.h);
         this.Z.start();
     }
 

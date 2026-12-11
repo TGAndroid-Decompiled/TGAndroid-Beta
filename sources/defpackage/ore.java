@@ -1,15 +1,15 @@
 package defpackage;
-public final class ore implements sy7 {
+public final class ore implements fy7 {
     public static final ore a = new Object();
 
     static {
-        kwb.y(kwb.q(hyd.class, new zwd(1)));
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
+            gy7 gy7Var = (gy7) obj2;
             throw null;
         }
         throw new ClassCastException();

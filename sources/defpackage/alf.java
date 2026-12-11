@@ -1,35 +1,50 @@
 package defpackage;
-public final class alf extends qsf {
-    private static final alf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
 
-    static {
-        ?? qsfVar = new qsf();
-        zzb = qsfVar;
-        qsf.e(alf.class, qsfVar);
+import android.os.Parcel;
+public final class alf extends tcd {
+    public final mq5 Z(hy7 hy7Var, String str, int i) {
+        Parcel R = R();
+        cud.b(R, hy7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        mq5 T = hy7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new psf(zzb);
-                }
-                return new qsf();
-            }
-            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", egf.s, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final mq5 a0(hy7 hy7Var, String str, int i) {
+        Parcel R = R();
+        cud.b(R, hy7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        mq5 T = hy7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final mq5 b0(hy7 hy7Var, String str, boolean z, long j) {
+        Parcel R = R();
+        cud.b(R, hy7Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        mq5 T = hy7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final mq5 c0(hy7 hy7Var, String str, int i, hy7 hy7Var2) {
+        Parcel R = R();
+        cud.b(R, hy7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        cud.b(R, hy7Var2);
+        Parcel P = P(R, 8);
+        mq5 T = hy7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

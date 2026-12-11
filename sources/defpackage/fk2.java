@@ -1,17 +1,17 @@
 package defpackage;
 
 import android.content.Context;
-public abstract class fk2 extends wqc {
+public abstract class fk2 extends mqc {
     public ek2 x0;
 
     public fk2(Context context) {
         super(context);
-        b(new dk2((p19) this, (byte) 0));
+        b(new dk2((e19) this, (byte) 0));
     }
 
     public void setAdapter(ek2 ek2Var) {
         this.x0 = ek2Var;
-        super.setAdapter((m28) ek2Var);
+        super.setAdapter((b28) ek2Var);
         if (ek2Var != null) {
             x(ek2Var.j(), false);
         }
@@ -19,11 +19,11 @@ public abstract class fk2 extends wqc {
 
     @Override
     @Deprecated
-    public void setAdapter(m28 m28Var) {
-        if (m28Var instanceof ek2) {
-            setAdapter((ek2) m28Var);
+    public void setAdapter(b28 b28Var) {
+        if (b28Var instanceof ek2) {
+            setAdapter((ek2) b28Var);
         } else {
-            mc8.i();
+            dc8.i();
         }
     }
 }

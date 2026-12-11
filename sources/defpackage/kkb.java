@@ -1,30 +1,11 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class kkb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nkb b;
+import android.content.Context;
+public final class kkb extends fo5 {
+    public final ukb S0;
 
-    public kkb(nkb nkbVar, byte b) {
-        this.a = b;
-        this.b = nkbVar;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nkb nkbVar = this.b;
-        switch (b) {
-            case 0:
-                zkb zkbVar = nkbVar.i0;
-                zkbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar.V();
-                return;
-            default:
-                zkb zkbVar2 = nkbVar.i0;
-                zkbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar2.V();
-                return;
-        }
+    public kkb(ukb ukbVar, int i, Context context, ukb ukbVar2, e83 e83Var) {
+        super(i, context, ukbVar2, e83Var);
+        this.S0 = ukbVar;
     }
 }

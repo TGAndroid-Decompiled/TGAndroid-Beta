@@ -1,129 +1,109 @@
 package defpackage;
+public final class b6a implements uec {
+    public final a6a a;
+    public final o58 b = new o58(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
-public final class b6a extends FrameLayout {
-    public float a;
-    public final boolean b;
-    public final boolean c;
-    public boolean d;
-    public int e;
-    public final fo4 f;
-    public final fya h;
-    public final pn n;
-    public final SecretMediaViewer r;
-
-    public b6a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.r = secretMediaViewer;
-        this.a = 1.0f;
-        this.b = true;
-        this.c = true;
-        fo4 fo4Var = new fo4(0.0f);
-        this.f = fo4Var;
-        fya fyaVar = new fya(fo4Var);
-        fyaVar.m = nq1.l(0.0f, 750.0f, 1.0f);
-        fyaVar.b(new q20(this, (byte) 15));
-        this.h = fyaVar;
-        this.n = new pn("progress", (byte) 16);
-        setWillNotDraw(false);
+    public b6a(a6a a6aVar) {
+        this.a = a6aVar;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a = 0.0f;
-        this.e = 0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float f;
-        super.onLayout(z, i, i2, i3, i4);
-        SecretMediaViewer secretMediaViewer = this.r;
-        xj8 xj8Var = secretMediaViewer.E;
-        if (xj8Var != null) {
-            f = ((float) xj8Var.S()) / ((float) secretMediaViewer.E.U());
+    public final void a(int i, o58 o58Var) {
+        boolean z;
+        int i2;
+        boolean z2;
+        if ((i & 1) != 0) {
+            z = true;
         } else {
-            f = 0.0f;
+            z = false;
         }
-        secretMediaViewer.P.h(false, f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        Locale locale;
-        String format;
-        this.d = true;
-        SecretMediaViewer secretMediaViewer = this.r;
-        ((FrameLayout.LayoutParams) secretMediaViewer.R.getLayoutParams()).rightMargin = bm.M(12.0f);
-        this.d = false;
-        super.onMeasure(i, i2);
-        xj8 xj8Var = secretMediaViewer.E;
-        long j = 0;
-        if (xj8Var != null) {
-            long U = xj8Var.U();
-            if (U != -9223372036854775807L) {
-                j = U;
+        if (z) {
+            i2 = o58Var.b + o58Var.A();
+        } else {
+            i2 = -1;
+        }
+        if (this.f) {
+            if (z) {
+                this.f = false;
+                o58Var.N(i2);
+                this.d = 0;
+            } else {
+                return;
             }
         }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(secretMediaViewer.R.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        fya fyaVar = this.h;
-        fyaVar.d();
-        int i3 = this.e;
-        fo4 fo4Var = this.f;
-        if (i3 != 0) {
-            float f = ceil;
-            if (fo4Var.a != f) {
-                fyaVar.m.i = f;
-                fyaVar.h();
-                this.e = ceil;
+        while (o58Var.a() > 0) {
+            int i3 = this.d;
+            o58 o58Var2 = this.b;
+            if (i3 < 3) {
+                if (i3 == 0) {
+                    int A = o58Var.A();
+                    o58Var.N(o58Var.b - 1);
+                    if (A == 255) {
+                        this.f = true;
+                        return;
+                    }
+                }
+                int min = Math.min(o58Var.a(), 3 - this.d);
+                o58Var.k(this.d, min, o58Var2.a);
+                int i4 = this.d + min;
+                this.d = i4;
+                if (i4 == 3) {
+                    o58Var2.N(0);
+                    o58Var2.M(3);
+                    o58Var2.O(1);
+                    int A2 = o58Var2.A();
+                    int A3 = o58Var2.A();
+                    if ((A2 & 128) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    this.e = z2;
+                    int i5 = (((A2 & 15) << 8) | A3) + 3;
+                    this.c = i5;
+                    byte[] bArr = o58Var2.a;
+                    if (bArr.length < i5) {
+                        o58Var2.c(Math.min(4098, Math.max(i5, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(o58Var.a(), this.c - this.d);
+                o58Var.k(this.d, min2, o58Var2.a);
+                int i6 = this.d + min2;
+                this.d = i6;
+                int i7 = this.c;
+                if (i6 != i7) {
+                    continue;
+                } else {
+                    if (this.e) {
+                        if (nkc.p(0, i7, -1, o58Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        o58Var2.M(this.c - 4);
+                    } else {
+                        o58Var2.M(i7);
+                    }
+                    o58Var2.N(0);
+                    this.a.b(o58Var2);
+                    this.d = 0;
+                }
             }
         }
-        loc locVar = secretMediaViewer.P;
-        int x = j07.x(16.0f, getMeasuredWidth(), ceil);
-        int measuredHeight = getMeasuredHeight();
-        locVar.h = x;
-        locVar.i = measuredHeight;
-        View view = locVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        fo4Var.a = ceil;
-        this.e = ceil;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        SecretMediaViewer secretMediaViewer = this.r;
-        if (secretMediaViewer.P.e(motionEvent.getX() - bm.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            secretMediaViewer.Q.invalidate();
-        }
-        return true;
+    public final void c(d1c d1cVar, na4 na4Var, tec tecVar) {
+        this.a.c(d1cVar, na4Var, tecVar);
+        this.f = true;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    public final void d() {
+        this.f = true;
     }
 }

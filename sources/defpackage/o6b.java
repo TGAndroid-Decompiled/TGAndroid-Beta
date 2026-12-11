@@ -1,31 +1,29 @@
 package defpackage;
-public final class o6b implements Runnable {
-    public final byte a;
-    public final Runnable b;
-    public final Runnable c;
 
-    public o6b(Runnable runnable, Runnable runnable2, byte b) {
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+public final class o6b implements usa {
+    public final byte a;
+    public final o65 b;
+
+    public o6b(o65 o65Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+        this.b = o65Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
+        o65 o65Var = this.b;
         switch (b) {
             case 0:
-                runnable2.run();
-                runnable.run();
+                ye9 ye9Var = (ye9) recyclerView;
+                em0.a(ye9Var, canvas, rectF, ye9Var, o65Var);
                 return;
             default:
-                vvb.b(runnable2);
-                if (runnable != null) {
-                    bm.f3(runnable);
-                    return;
-                }
+                ye9 ye9Var2 = (ye9) recyclerView;
+                em0.a(ye9Var2, canvas, rectF, ye9Var2, o65Var);
                 return;
         }
     }

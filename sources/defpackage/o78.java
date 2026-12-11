@@ -1,101 +1,86 @@
 package defpackage;
 
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class o78 implements View.OnClickListener {
-    public final byte a;
-    public final w88 b;
+import java.io.Serializable;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class o78 implements TextWatcher {
+    public final byte a = 1;
+    public final EditTextBoldCursor b;
+    public final Serializable c;
+    public final Object d;
+    public final nu7 e;
 
-    public o78(w88 w88Var, byte b) {
-        this.a = b;
-        this.b = w88Var;
+    public o78(adb adbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
+        this.e = adbVar;
+        this.c = iArr;
+        this.d = textView;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        w88 w88Var = this.b;
-        switch (b) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                w88Var.T0 = (byte) 2;
-                w88Var.G1();
-                return;
-            case 1:
-                w88Var.W0();
-                return;
-            case 2:
-                w88Var.T0 = (byte) 3;
-                w88Var.G1();
-                return;
-            case 3:
-                w88Var.T0 = (byte) 1;
-                w88Var.G1();
-                return;
-            case 4:
-                w88Var.T0 = (byte) 4;
-                w88Var.G1();
-                return;
-            case 5:
-                if (w88Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                    w88Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
+                m88 m88Var = (m88) this.e;
+                String str = (String) this.c;
+                if (((HashMap) this.d) == m88Var.u1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                EditTextBoldCursor editTextBoldCursor = this.b;
+                m88Var.Q0(editTextBoldCursor, str, editable, z);
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                EditTextBoldCursor editTextBoldCursor2 = m88Var.Z[intValue];
+                if (intValue == 6) {
+                    m88Var.S0(true);
                     return;
                 }
-                wb1 wb1Var = new wb1(0);
-                wb1Var.O = new so4(w88Var, (byte) 22);
-                w88Var.presentFragment(wb1Var);
-                return;
-            case 6:
-                w88Var.f = true;
-                w88Var.M.callOnClick();
-                w88Var.f = false;
-                return;
-            case 7:
-                w88Var.T0 = (byte) 0;
-                w88Var.G1();
-                return;
-            case 8:
-                w88Var.T0 = (byte) 4;
-                w88Var.G1();
-                return;
-            case 9:
-                w88Var.W0();
-                return;
-            case 10:
-                w88Var.t1();
-                return;
-            case 11:
-                w88Var.s1();
-                return;
-            case 12:
-                w88Var.F1();
-                return;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(w88Var.getParentActivity());
-                String M0 = kh6.M0(2131743818, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = kh6.M0(2131743819, null);
-                alertDialog$Builder.j(kh6.M0(2131751556, null), new q78(w88Var, (byte) 5));
-                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-                w88Var.showDialog(deVar);
-                TextView textView = (TextView) deVar.d(-1);
-                if (textView != null) {
-                    lxb.X(textView, nwb.q7, null);
-                    return;
-                }
-                return;
-            case 14:
-                w88Var.F1();
-                return;
-            case 15:
-                w88Var.v1();
                 return;
             default:
-                w88Var.f = true;
-                w88Var.M.callOnClick();
-                w88Var.f = false;
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                if (((int[]) this.c)[0] == 2) {
+                    ((adb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public o78(m88 m88Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
+        this.e = m88Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+        this.d = hashMap;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

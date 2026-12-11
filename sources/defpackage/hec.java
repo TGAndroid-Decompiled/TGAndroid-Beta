@@ -1,30 +1,38 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
-public final class hec extends xp {
-    public final pec c;
+public abstract class hec {
+    public String[] a = new String[0];
 
-    public hec(pec pecVar) {
-        this.c = pecVar;
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final int i(int i) {
-        pec pecVar = this.c;
-        mf9 adapter = pecVar.n.getAdapter();
-        oec oecVar = pecVar.s;
-        if (adapter == oecVar) {
-            if ((oecVar.d.get(i) instanceof Integer) || i >= oecVar.x) {
-                return oecVar.w;
-            }
-            return 1;
-        }
-        mdb mdbVar = pecVar.w;
-        SparseArray sparseArray = mdbVar.s;
-        if (i != mdbVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return 1;
-        }
-        return mdbVar.e.a();
+    public String[] b() {
+        return this.a;
+    }
+
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(aec aecVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(aec aecVar, cb9 cb9Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

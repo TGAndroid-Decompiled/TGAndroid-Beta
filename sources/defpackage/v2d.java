@@ -1,69 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class v2d extends EditTextBoldCursor {
-    public final gn N1;
-    public final gn O1;
-    public float P1;
-    public float Q1;
-    public final z2d R1;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class v2d implements wn3, ud {
+    public final x2d a;
 
-    public v2d(z2d z2dVar, Context context) {
-        super(context);
-        this.R1 = z2dVar;
-        this.N1 = new gn(180L, this, t63.h);
-        this.O1 = new gn(320L, this, z2d.T);
-        this.P1 = 1.0f;
+    public v2d(x2d x2dVar) {
+        this.a = x2dVar;
     }
 
     @Override
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(bm.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.Q1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
-        }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2d.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.R1.b();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        if (motionEvent.getActionMasked() == 0) {
-            this.R1.b();
-            if (length() == 0) {
-                z = true;
-            } else {
-                z = false;
+    public final void a(vn6 vn6Var, ArrayList arrayList) {
+        x2d x2dVar = this.a;
+        ArrayList arrayList2 = x2dVar.s;
+        if (!x2dVar.r) {
+            arrayList2.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                xn3 xn3Var = (xn3) obj;
+                TLObject tLObject = xn3Var.a;
+                if ((tLObject instanceof TLRPC.User) && x2d.f0((TLRPC.User) tLObject)) {
+                    arrayList2.add((TLRPC.User) xn3Var.a);
+                }
             }
-            this.O1.a(z);
+            ya yaVar = x2dVar.a;
+            if (yaVar != null) {
+                yaVar.h3.O(true);
+            }
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void p(ce ceVar, int i) {
+        x2d x2dVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            x2dVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
     }
 }

@@ -2,18 +2,18 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class lh2 implements mf2 {
+public final class lh2 implements lf2 {
     public final TLObject a;
-    public final ai2 b;
+    public final zh2 b;
 
-    public lh2(ai2 ai2Var, TLObject tLObject) {
-        this.b = ai2Var;
+    public lh2(zh2 zh2Var, TLObject tLObject) {
+        this.b = zh2Var;
         this.a = tLObject;
     }
 
     @Override
     public final void a(TLRPC.User user) {
-        this.b.w0(user);
+        this.b.x0(user);
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class lh2 implements mf2 {
             channelParticipant.admin_rights = tL_chatAdminRights;
             channelParticipant.banned_rights = tL_chatBannedRights;
             channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
     }
 }

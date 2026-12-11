@@ -21,27 +21,27 @@ public final class yl4 {
     public static final Pattern d = Pattern.compile("[0-9]+s");
     public static final Charset e = Charset.forName("UTF-8");
     public final Context a;
-    public final g59 b;
-    public final df1 c;
+    public final v49 b;
+    public final cf1 c;
 
-    public yl4(Context context, g59 g59Var) {
+    public yl4(Context context, v49 v49Var) {
         this.a = context;
-        this.b = g59Var;
+        this.b = v49Var;
         ?? obj = new Object();
-        yje yjeVar = yje.E;
-        yje yjeVar2 = yjeVar;
-        if (yjeVar == null) {
-            Pattern pattern = klc.b;
+        rje rjeVar = rje.E;
+        rje rjeVar2 = rjeVar;
+        if (rjeVar == null) {
+            Pattern pattern = blc.b;
             ?? obj2 = new Object();
-            yje.E = obj2;
-            yjeVar2 = obj2;
+            rje.E = obj2;
+            rjeVar2 = obj2;
         }
-        klc klcVar = klc.c;
-        if (klcVar == null) {
-            klcVar = new klc(yjeVar2);
-            klc.c = klcVar;
+        blc blcVar = blc.c;
+        if (blcVar == null) {
+            blcVar = new blc(rjeVar2);
+            blc.c = blcVar;
         }
-        obj.c = klcVar;
+        obj.c = blcVar;
         this.c = obj;
     }
 
@@ -88,14 +88,14 @@ public final class yl4 {
             if (TextUtils.isEmpty(str)) {
                 i = "";
             } else {
-                i = k10.i(", ", str);
+                i = j10.i(", ", str);
             }
-            Log.w("Firebase-Installations", k10.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, i));
+            Log.w("Firebase-Installations", j10.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, i));
         }
     }
 
     public static long d(String str) {
-        o5f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        f5f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str != null && str.length() != 0) {
             return Long.parseLong(str.substring(0, str.length() - 1));
         }
@@ -138,7 +138,7 @@ public final class yl4 {
                     ac0Var = new ac0(str, j, 0);
                     jsonReader.endObject();
                 } else {
-                    bqb.d("Missing required properties: tokenExpirationTimestamp");
+                    xpb.d("Missing required properties: tokenExpirationTimestamp");
                     return null;
                 }
             } else {
@@ -175,7 +175,7 @@ public final class yl4 {
         if (b == 1) {
             return new ac0(str, j, 1);
         }
-        bqb.d("Missing required properties: tokenExpirationTimestamp");
+        xpb.d("Missing required properties: tokenExpirationTimestamp");
         return null;
     }
 
@@ -188,7 +188,7 @@ public final class yl4 {
             jSONObject.put("sdkVersion", "a:19.1.2");
             i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            zma.k(e2);
+            sma.l(e2);
         }
     }
 
@@ -200,7 +200,7 @@ public final class yl4 {
             jSONObject2.put("installation", jSONObject);
             i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            zma.k(e2);
+            sma.l(e2);
         }
     }
 
@@ -223,7 +223,7 @@ public final class yl4 {
                 }
             }
         }
-        hu3.d("Cannot send request to FIS servers. No OutputStream available.");
+        fu3.d("Cannot send request to FIS servers. No OutputStream available.");
     }
 
     public final java.net.HttpURLConnection c(java.net.URL r9, java.lang.String r10) {

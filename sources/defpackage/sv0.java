@@ -17,9 +17,9 @@ public final class sv0 implements Runnable {
         zw0 zw0Var = this.b;
         switch (b) {
             case 0:
-                vw0 vw0Var = zw0Var.a;
-                if (vw0Var != null) {
-                    vw0Var.c(str);
+                uw0 uw0Var = zw0Var.a;
+                if (uw0Var != null) {
+                    uw0Var.c(str);
                     return;
                 }
                 return;
@@ -29,9 +29,9 @@ public final class sv0 implements Runnable {
                 zw0Var.U = false;
                 zw0Var.b = str;
                 zw0Var.a();
-                vw0 vw0Var2 = zw0Var.a;
-                if (vw0Var2 != null) {
-                    vw0Var2.onResume();
+                uw0 uw0Var2 = zw0Var.a;
+                if (uw0Var2 != null) {
+                    uw0Var2.onResume();
                     zw0Var.a.loadUrl(str);
                     return;
                 }

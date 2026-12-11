@@ -1,12 +1,5 @@
 package defpackage;
-
-import android.view.View;
-public interface y2a {
-    boolean U(int i, View view);
-
-    void a(float f);
-
-    void c(int i, boolean z);
-
-    void d();
+public final class y2a {
+    public String a;
+    public mx2 b;
 }

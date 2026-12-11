@@ -21,7 +21,7 @@ public abstract class rg0 extends ViewGroup {
         setHapticFeedbackEnabled(true);
     }
 
-    public static float q(Drawable drawable, float f, float f2, float f3) {
+    public static float r(Drawable drawable, float f, float f2, float f3) {
         float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
         int i = (int) f;
         int i2 = (int) f2;
@@ -29,11 +29,11 @@ public abstract class rg0 extends ViewGroup {
         return intrinsicWidth;
     }
 
-    public static void r(int i, int i2, Drawable drawable) {
+    public static void s(int i, int i2, Drawable drawable) {
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
     }
 
-    public static void s(Drawable drawable, float f, float f2) {
+    public static void t(Drawable drawable, float f, float f2) {
         int i = (int) f;
         int i2 = (int) f2;
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);

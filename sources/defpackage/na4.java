@@ -1,22 +1,10 @@
 package defpackage;
-public interface na4 extends i93 {
-    void b(int i, int i2, byte[] bArr);
+public interface na4 {
+    public static final wff v = new wff((byte) 19);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+    void B();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    void Q0(q6a q6aVar);
 
-    long f();
-
-    void g(int i);
-
-    long getLength();
-
-    long getPosition();
-
-    void i();
-
-    void m(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    dac o0(int i, int i2);
 }

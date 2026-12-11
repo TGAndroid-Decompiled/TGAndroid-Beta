@@ -1,90 +1,52 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class y59 implements TextWatcher {
-    public final byte a;
-    public final z59 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class y59 extends c4 {
+    public static final Parcelable.Creator<y59> CREATOR = new jid((byte) 28);
+    public final b69 a;
+    public final c71 b;
 
-    public y59(z59 z59Var, byte b) {
-        this.a = b;
-        this.b = z59Var;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        z59 z59Var = this.b;
-        switch (b) {
-            case 0:
-                z59Var.Z(true);
-                return;
-            case 1:
-                if (!z59Var.L) {
-                    EditTextBoldCursor editTextBoldCursor = z59Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    z59Var.L = true;
-                    int intValue = Utilities.z(sb.toString()).intValue();
-                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
-                        if (selectionStart >= 0) {
-                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                        }
-                    } else if (intValue < 0) {
-                        editTextBoldCursor.setText("0");
-                    } else if (intValue > 65535) {
-                        editTextBoldCursor.setText("65535");
-                    } else {
-                        editTextBoldCursor.setText(sb.toString());
-                    }
-                    z59Var.L = false;
-                    z59Var.Z(true);
-                    return;
-                }
-                return;
-            default:
-                z59Var.Z(true);
-                return;
+    public y59(String str, int i) {
+        f5f.h(str);
+        try {
+            this.a = b69.a(str);
+            try {
+                this.b = c71.a(i);
+            } catch (b71 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (a69 e2) {
+            throw new IllegalArgumentException(e2);
         }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final boolean equals(Object obj) {
+        if (obj instanceof y59) {
+            y59 y59Var = (y59) obj;
+            if (this.a.equals(y59Var.a) && this.b.equals(y59Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return j10.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        this.a.getClass();
+        i7f.l(parcel, 2, "public-key");
+        i7f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        i7f.s(parcel, r);
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
+public final class bu7 extends xc9 {
+    public static final bu7 c;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class bu7 {
-    public final ArrayList a;
-    public final String[] b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public boolean e;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(xc9.b);
+    }
 
-    public bu7(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = new String[arrayList.size()];
-        for (int i = 0; i < arrayList.size(); i++) {
-            HashSet hashSet = this.c;
-            String[] strArr = this.b;
-            String a = fu7.a((TLRPC.Message) arrayList.get(i), str);
-            strArr[i] = a;
-            hashSet.add(a);
+    public static bu7 a() {
+        if (xc9.a) {
+            return new Exception();
         }
+        return c;
     }
 }

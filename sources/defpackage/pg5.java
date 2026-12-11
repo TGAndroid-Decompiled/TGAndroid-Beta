@@ -11,43 +11,43 @@ import java.util.Arrays;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-public final class pg5 implements km8 {
+public final class pg5 implements am8 {
     public static pg5 e;
-    public nm8 a;
+    public dm8 a;
     public mg5 b;
     public float c;
     public String d;
 
-    public static ArrayList a(long j, ue2 ue2Var) {
+    public static ArrayList a(long j, te2 te2Var) {
         tc5 tc5Var;
-        ArrayList arrayList = ue2Var.f;
+        ArrayList arrayList = te2Var.f;
         ArrayList arrayList2 = new ArrayList();
         xe5 xe5Var = xe5.o5;
-        ve2 ve2Var = null;
+        ue2 ue2Var = null;
         if (xe5Var != null && (tc5Var = xe5Var.P3) != null && tc5Var.b) {
-            ve2Var = tc5Var.e;
+            ue2Var = tc5Var.e;
         }
-        if (ve2Var != null && c(ue2Var, ve2Var, j)) {
-            arrayList2.add(ve2Var);
+        if (ue2Var != null && c(te2Var, ue2Var, j)) {
+            arrayList2.add(ue2Var);
         }
         for (int i = 0; i < arrayList.size(); i++) {
-            ve2 ve2Var2 = (ve2) arrayList.get(i);
-            if (ve2Var2 != ve2Var && c(ue2Var, ve2Var2, j)) {
-                arrayList2.add(ve2Var2);
+            ue2 ue2Var2 = (ue2) arrayList.get(i);
+            if (ue2Var2 != ue2Var && c(te2Var, ue2Var2, j)) {
+                arrayList2.add(ue2Var2);
             }
         }
         return arrayList2;
     }
 
-    public static boolean c(ue2 ue2Var, ve2 ve2Var, long j) {
+    public static boolean c(te2 te2Var, ue2 ue2Var, long j) {
         TLRPC.GroupCallParticipant groupCallParticipant;
         TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
         String str;
-        if (ve2Var != ue2Var.z && (groupCallParticipant = ve2Var.a) != null && !groupCallParticipant.self) {
-            long C1 = pa7.C1(groupCallParticipant.peer);
-            if (C1 != j && ue2Var.d.f(C1) != null) {
-                boolean z = ve2Var.b;
-                TLRPC.GroupCallParticipant groupCallParticipant2 = ve2Var.a;
+        if (ue2Var != te2Var.z && (groupCallParticipant = ue2Var.a) != null && !groupCallParticipant.self) {
+            long C1 = ca7.C1(groupCallParticipant.peer);
+            if (C1 != j && te2Var.d.f(C1) != null) {
+                boolean z = ue2Var.b;
+                TLRPC.GroupCallParticipant groupCallParticipant2 = ue2Var.a;
                 if (z) {
                     tL_groupCallParticipantVideo = groupCallParticipant2.presentation;
                 } else {
@@ -72,12 +72,12 @@ public final class pg5 implements km8 {
     }
 
     public static void d() {
-        nm8 nm8Var;
+        dm8 dm8Var;
         ?? r4;
         pg5 pg5Var = e;
-        if (pg5Var != null && (nm8Var = pg5Var.a) != null && nm8Var.f()) {
+        if (pg5Var != null && (dm8Var = pg5Var.a) != null && dm8Var.f()) {
             fg5 fg5Var = fg5.f0;
-            nm8 nm8Var2 = e.a;
+            dm8 dm8Var2 = e.a;
             boolean z = false;
             if (fg5Var != null) {
                 r4 = 1;
@@ -87,26 +87,26 @@ public final class pg5 implements km8 {
             if (fg5Var != null && fg5Var.r) {
                 z = true;
             }
-            byte b = nm8Var2.c;
+            byte b = dm8Var2.c;
             if (b != 3) {
-                nm8Var2.g = r4;
-                nm8Var2.h = z;
+                dm8Var2.g = r4;
+                dm8Var2.h = z;
                 if (b == 2) {
-                    nm8Var2.d = r4;
+                    dm8Var2.d = r4;
                 } else {
-                    nm8Var2.c = r4;
+                    dm8Var2.c = r4;
                 }
-                nm8Var2.b.d();
+                dm8Var2.b.d();
             }
         }
     }
 
-    public static void e() {
+    public static void g() {
         float f;
         String str;
-        hz9.m();
+        yy9.m();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ue2 ue2Var = null;
+        te2 te2Var = null;
         if (sharedInstance != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp()) {
             pg5 pg5Var = e;
             pg5 pg5Var2 = pg5Var;
@@ -116,9 +116,9 @@ public final class pg5 implements km8 {
                 e = obj;
                 pg5Var2 = obj;
             }
-            nm8 nm8Var = pg5Var2.a;
-            if (nm8Var == null || !nm8Var.f()) {
-                e.a = pe3.b().h(e);
+            dm8 dm8Var = pg5Var2.a;
+            if (dm8Var == null || !dm8Var.f()) {
+                e.a = ne3.b().h(e);
                 d();
             }
             pg5 pg5Var3 = e;
@@ -126,30 +126,30 @@ public final class pg5 implements km8 {
                 VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                 VoIPService sharedInstance3 = VoIPService.getSharedInstance();
                 if (sharedInstance3 != null) {
-                    ue2Var = sharedInstance3.groupCall;
+                    te2Var = sharedInstance3.groupCall;
                 }
-                if (sharedInstance2 != null && ue2Var != null) {
-                    ArrayList a = a(sharedInstance2.getSelfId(), ue2Var);
+                if (sharedInstance2 != null && te2Var != null) {
+                    ArrayList a = a(sharedInstance2.getSelfId(), te2Var);
                     int max = Math.max(1, a.size());
                     float[] fArr = new float[max];
                     float[] fArr2 = new float[max];
                     Arrays.fill(fArr2, 1.0f);
                     StringBuilder sb = new StringBuilder();
                     for (int i = 0; i < a.size(); i++) {
-                        ve2 ve2Var = (ve2) a.get(i);
-                        float f2 = ve2Var.c;
+                        ue2 ue2Var = (ue2) a.get(i);
+                        float f2 = ue2Var.c;
                         if (f2 <= 0.0f) {
                             f2 = 0.0f;
                         }
                         fArr[i] = f2;
-                        boolean z = ve2Var.b;
+                        boolean z = ue2Var.b;
                         if (z) {
                             f = 2.0f;
                         } else {
                             f = 1.0f;
                         }
                         fArr2[i] = f;
-                        TLRPC.GroupCallParticipant groupCallParticipant = ve2Var.a;
+                        TLRPC.GroupCallParticipant groupCallParticipant = ue2Var.a;
                         if (z) {
                             str = groupCallParticipant.presentationEndpoint;
                         } else {
@@ -163,7 +163,7 @@ public final class pg5 implements km8 {
                     String sb2 = sb.toString();
                     if (!sb2.equals(pg5Var3.d)) {
                         pg5Var3.d = sb2;
-                        pg5Var3.c = n3f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
+                        pg5Var3.c = e3f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
                     }
                 }
             }
@@ -173,22 +173,27 @@ public final class pg5 implements km8 {
         pg5 pg5Var4 = e;
         if (pg5Var4 != null) {
             e = null;
-            nm8 nm8Var2 = pg5Var4.a;
-            if (nm8Var2 != null) {
+            dm8 dm8Var2 = pg5Var4.a;
+            if (dm8Var2 != null) {
                 pg5Var4.a = null;
-                nm8Var2.h();
+                dm8Var2.h();
             }
         }
     }
 
     @Override
-    public final boolean B() {
-        return false;
+    public final void B0(int i, ArrayList arrayList) {
+        va1.a(i, arrayList, true);
     }
 
     @Override
-    public final void B0(int i, ArrayList arrayList) {
-        va1.a(i, arrayList, true);
+    public final boolean G() {
+        return true;
+    }
+
+    @Override
+    public final boolean H(boolean z, float f, t6a t6aVar) {
+        return false;
     }
 
     @Override
@@ -198,16 +203,6 @@ public final class pg5 implements km8 {
 
     @Override
     public final boolean I() {
-        return true;
-    }
-
-    @Override
-    public final boolean J(boolean z, float f, z6a z6aVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean K() {
         return false;
     }
 
@@ -217,23 +212,23 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final void L0(int i) {
-        va1.b(i, true);
-        bm.g3(new qo3((byte) 16), 300L);
-    }
-
-    @Override
-    public final void N(Rect rect) {
+    public final void L(Rect rect) {
         rect.setEmpty();
     }
 
     @Override
-    public final View O(LaunchActivity launchActivity) {
+    public final void L0(int i) {
+        va1.b(i, true);
+        am.g3(new po3((byte) 16), 300L);
+    }
+
+    @Override
+    public final View M(LaunchActivity launchActivity) {
         return new mg5(this, launchActivity);
     }
 
     @Override
-    public final void P(View view) {
+    public final void N(View view) {
         ((mg5) view).h();
         if (this.b == view) {
             this.b = null;
@@ -241,12 +236,12 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final View T() {
+    public final View R() {
         return null;
     }
 
     @Override
-    public final boolean U() {
+    public final boolean S() {
         if (xe5.o5 != null && xe5.p5) {
             return true;
         }
@@ -254,12 +249,12 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final int W() {
+    public final int U() {
         return 0;
     }
 
     @Override
-    public final int Z() {
+    public final int X() {
         float f;
         mg5 mg5Var = this.b;
         if (mg5Var != null) {
@@ -271,17 +266,17 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final boolean d0() {
-        ue2 ue2Var;
+    public final boolean a0() {
+        te2 te2Var;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         VoIPService sharedInstance2 = VoIPService.getSharedInstance();
         if (sharedInstance2 != null) {
-            ue2Var = sharedInstance2.groupCall;
+            te2Var = sharedInstance2.groupCall;
         } else {
-            ue2Var = null;
+            te2Var = null;
         }
-        if (sharedInstance != null && ue2Var != null && !sharedInstance.isHangingUp() && !ue2Var.k()) {
-            TLRPC.GroupCall groupCall = ue2Var.b;
+        if (sharedInstance != null && te2Var != null && !sharedInstance.isHangingUp() && !te2Var.k()) {
+            TLRPC.GroupCall groupCall = te2Var.b;
             if (groupCall == null || !groupCall.rtmp_stream) {
                 return true;
             }
@@ -291,12 +286,17 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final boolean e0() {
+    public final boolean b0() {
         return false;
     }
 
     @Override
-    public final boolean g() {
+    public final un8 e0() {
+        return null;
+    }
+
+    @Override
+    public final boolean f() {
         return true;
     }
 
@@ -306,18 +306,13 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final eo8 h0() {
-        return null;
+    public final boolean j0() {
+        return true;
     }
 
     @Override
     public final long k() {
         return 0L;
-    }
-
-    @Override
-    public final boolean k0() {
-        return true;
     }
 
     @Override
@@ -340,27 +335,27 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final void m0() {
+    public final void l0() {
         this.a = null;
         xe5 xe5Var = xe5.o5;
         if (xe5Var != null && xe5Var.getWindow() != null) {
             xe5Var.getWindow().getDecorView().setVisibility(0);
         }
-        bm.f3(new qo3((byte) 16));
+        am.f3(new po3((byte) 16));
     }
 
     @Override
-    public final int q() {
+    public final int p() {
         return 10;
     }
 
     @Override
-    public final void t(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+    public final void s(SurfaceTexture surfaceTexture, Bitmap bitmap) {
         surfaceTexture.release();
     }
 
     @Override
-    public final void t0(View view) {
+    public final void s0(View view) {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         boolean z = false;
         if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
@@ -383,35 +378,40 @@ public final class pg5 implements km8 {
             mg5Var.H = va1.c();
             mg5Var.f.a();
             mg5Var.i(true);
-            bm.g3(mg5Var.J, 250L);
+            am.g3(mg5Var.J, 250L);
         }
         fg5.k(view.getContext());
     }
 
     @Override
-    public final int x0() {
+    public final int v0() {
         return 1000;
     }
 
     @Override
-    public final float y0() {
+    public final float x0() {
         return 0.0f;
     }
 
     @Override
-    public final void S(View view) {
+    public final boolean z() {
+        return false;
     }
 
     @Override
-    public final void V(om8 om8Var) {
+    public final void Q(View view) {
     }
 
     @Override
-    public final void Y() {
+    public final void T(em8 em8Var) {
     }
 
     @Override
-    public final void a0(float f) {
+    public final void W() {
+    }
+
+    @Override
+    public final void Y(float f) {
     }
 
     @Override
@@ -419,7 +419,7 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final void f(long j) {
+    public final void e(long j) {
     }
 
     @Override
@@ -427,10 +427,10 @@ public final class pg5 implements km8 {
     }
 
     @Override
-    public final void v0() {
+    public final void t0() {
     }
 
     @Override
-    public final void D0(Canvas canvas, int i, int i2) {
+    public final void E0(Canvas canvas, int i, int i2) {
     }
 }

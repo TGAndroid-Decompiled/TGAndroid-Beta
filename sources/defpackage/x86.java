@@ -1,6 +1,13 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class x86 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+import android.app.Activity;
+import android.content.Intent;
+public interface x86 {
+    void a(String str, t86 t86Var);
+
+    t86 b(Class cls, String str);
+
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

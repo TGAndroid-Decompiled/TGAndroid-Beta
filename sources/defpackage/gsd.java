@@ -1,26 +1,76 @@
 package defpackage;
-public final class gsd extends znd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public gsd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import java.util.List;
+import java.util.Map;
+public abstract class gsd {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                uqd uqdVar = uqd.c;
+                sb.append(kff.a(new uqd(((String) obj).getBytes(uwd.a))));
+                sb.append('\"');
+            } else if (obj instanceof uqd) {
+                sb.append(": \"");
+                sb.append(kff.a((uqd) obj));
+                sb.append('\"');
+            } else {
+                if (obj instanceof lwd) {
+                    sb.append(" {");
+                    b((lwd) obj, sb, i + 2);
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else if (obj instanceof Map.Entry) {
+                    sb.append(" {");
+                    Map.Entry entry2 = (Map.Entry) obj;
+                    int i4 = i + 2;
+                    a(sb, i4, "key", entry2.getKey());
+                    a(sb, i4, "value", entry2.getValue());
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else {
+                    sb.append(": ");
+                    sb.append(obj.toString());
+                    return;
+                }
+                sb.append("}");
+            }
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        ygf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public static void b(defpackage.lwd r17, java.lang.StringBuilder r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsd.b(lwd, java.lang.StringBuilder, int):void");
     }
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

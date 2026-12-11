@@ -1,37 +1,100 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLRPC;
-public final class vn0 implements glc {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final u11 c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class vn0 extends View {
+    public final ho a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public vn0(AtomicBoolean atomicBoolean, u11 u11Var, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = u11Var;
+    public vn0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        ho hoVar = new ho(false, false, true);
+        this.a = hoVar;
+        hoVar.n(0.3f, 250L, r63.h);
+        hoVar.setCallback(this);
+        hoVar.w(am.M(11.5f));
+        hoVar.x(am.o());
+        hoVar.u(-1);
+        hoVar.t("", true, true);
+        hoVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
+    }
+
+    public final void a(int i, boolean z) {
+        if (!xo0.k()) {
+            i = 0;
+        }
+        if (i > 0) {
+            setVisibility(0);
+        }
+        ho hoVar = this.a;
+        if (z) {
+            hoVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 16));
+                this.c.addListener(new h0(this, (byte) 22));
+                j10.o(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
+        }
+        this.d = i;
+        int length = hoVar.i.length();
+        hoVar.t("x" + i, z, true);
+        int length2 = hoVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        u11 u11Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-        switch (b) {
-            case 0:
-                if (!atomicBoolean.get()) {
-                    u11Var.b();
-                    return;
-                }
-                return;
-            default:
-                if (!atomicBoolean.get() && u11Var != null) {
-                    u11Var.b();
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(am.M(3.0f), am.M(3.0f));
+        Rect rect = am.Q;
+        int M = am.M(8.0f);
+        ho hoVar = this.a;
+        rect.set(0, 0, M + ((int) hoVar.c()), am.M(20.0f));
+        RectF rectF = am.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
+        canvas.drawRoundRect(rectF, am.M(10.0f), am.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), am.M(19.0f));
+        hoVar.setBounds(rect);
+        hoVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + am.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(26.0f), 1073741824));
     }
 }

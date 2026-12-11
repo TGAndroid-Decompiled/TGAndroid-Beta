@@ -1,11 +1,3 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class idc {
-    public ydb a;
-    public String d;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public int e = 80;
-    public int f = -1;
+public final class idc extends Exception {
 }

@@ -1,46 +1,43 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class agd {
-    static {
-        agd.class.getClassLoader();
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class agd extends vg9 {
+    public final Context a;
+    public final l55 b;
+
+    public agd(defpackage.l55 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.agd.<init>(l55, android.content.Context):void");
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
+    @Override
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
             return;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
+        int i2 = m55.a;
+        l55 l55Var = this.b;
+        Context context = this.a;
+        int c = l55Var.c(context, i2);
+        int i3 = f65.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
+        }
+        Intent a = l55Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
         } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
         }
-    }
-
-    public static void d(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
+        l55Var.g(context, c, activity);
     }
 }

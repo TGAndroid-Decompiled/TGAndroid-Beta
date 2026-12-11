@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class xve {
-    public static final java.lang.Object a(defpackage.wzb r4, defpackage.ga3 r5, java.lang.Throwable r6, defpackage.gz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xve.a(wzb, ga3, java.lang.Throwable, gz2):java.lang.Object");
+public final class xve implements fy7 {
+    public static final xve a = new Object();
+
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

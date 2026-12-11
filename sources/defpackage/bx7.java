@@ -1,30 +1,60 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class bx7 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class bx7 implements Runnable {
+    public final NotificationsSettingsActivity a;
+    public final byte b;
+    public final boolean c;
+    public final cw7 d;
+    public final int e;
 
-    public bx7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+    public bx7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, cw7 cw7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = cw7Var;
+        this.e = i2;
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
+    @Override
+    public final void run() {
+        int i;
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
             }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b != 4 && b != 5) {
+            pw7 notificationsController = notificationsSettingsActivity.getNotificationsController();
+            if (!z) {
+                i = 0;
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            notificationsController.U(b, i);
+        } else {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
         }
-        return j;
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

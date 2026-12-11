@@ -1,57 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class p5a implements Runnable {
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class p5a extends Fade {
     public final byte a;
-    public final t5a b;
-    public final Activity c;
-    public final de d;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public p5a(t5a t5aVar, Activity activity, de deVar, byte b) {
+    public p5a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = t5aVar;
-        this.c = activity;
-        this.d = deVar;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        de deVar = this.d;
-        Activity activity = this.c;
-        t5a t5aVar = this.b;
-        switch (b) {
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
             case 0:
-                t5aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        deVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        return;
-                    }
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new w29(this, (byte) 12));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new e39(this, (byte) 23));
                 }
-                return;
+                return onAppear;
             default:
-                if (!activity.isFinishing()) {
-                    t5aVar.n = false;
-                    try {
-                        deVar.dismiss();
-                    } catch (Exception e2) {
-                        mf4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = kh6.M0(2131689472, null);
-                    de deVar2 = alertDialog$Builder.a;
-                    deVar2.S = M0;
-                    deVar2.U = kh6.M0(2131751708, null);
-                    alertDialog$Builder.j(kh6.M0(2131747497, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    return;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new w29(this, (byte) 13));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new e39(this, (byte) 24));
                 }
-                return;
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

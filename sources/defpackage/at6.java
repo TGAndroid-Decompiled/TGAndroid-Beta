@@ -1,134 +1,94 @@
 package defpackage;
 
 import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.Set;
+import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class at6 implements Runnable {
-    public final byte a = 0;
-    public final MediaController b;
+import org.telegram.tgnet.tl.TL_update;
+public final class at6 implements RequestDelegate {
+    public final byte a;
+    public final int b;
     public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final bd7 h;
-    public final pa7 n;
-    public final pa7 r;
-    public final TL_stories.StoryItem s;
-    public final Object w;
+    public final nu7 d;
 
-    public at6(MediaController mediaController, int i, int i2, long j, long j2, bd7 bd7Var, pa7 pa7Var, pa7 pa7Var2, TL_stories.StoryItem storyItem, ada adaVar) {
-        this.b = mediaController;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = bd7Var;
-        this.n = pa7Var;
-        this.r = pa7Var2;
-        this.s = storyItem;
-        this.w = adaVar;
+    public at6(nu7 nu7Var, int i, int i2, byte b) {
+        this.a = b;
+        this.d = nu7Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void run() {
-        long c2;
-        String absolutePath;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.w;
+        nu7 nu7Var = this.d;
         switch (b) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, (ada) obj);
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                am.f3(new q01((MediaController) nu7Var, this.b, tL_error, tLObject, this.c));
+                return;
+            case 1:
+                li7 li7Var = (li7) nu7Var;
+                LongSparseIntArray longSparseIntArray = li7Var.R0;
+                int i = 0;
+                if (tL_error == null) {
+                    TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) tLObject;
+                    if (updates_difference instanceof TLRPC.TL_updates_differenceTooLong) {
+                        am.f3(new kr1(li7Var, updates_difference, this.b, this.c, (byte) 7));
+                        return;
+                    }
+                    if (updates_difference instanceof TLRPC.TL_updates_differenceSlice) {
+                        TLRPC.TL_updates_state tL_updates_state = updates_difference.intermediate_state;
+                        li7Var.Y0(tL_updates_state.pts, tL_updates_state.date, tL_updates_state.qts, true);
+                    }
+                    vn6 vn6Var = new vn6();
+                    vn6 vn6Var2 = new vn6();
+                    for (int i2 = 0; i2 < updates_difference.users.size(); i2++) {
+                        TLRPC.User user = updates_difference.users.get(i2);
+                        vn6Var.k(user.id, user);
+                    }
+                    for (int i3 = 0; i3 < updates_difference.chats.size(); i3++) {
+                        TLRPC.Chat chat = updates_difference.chats.get(i3);
+                        vn6Var2.k(chat.id, chat);
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    if (!updates_difference.other_updates.isEmpty()) {
+                        while (i < updates_difference.other_updates.size()) {
+                            TLRPC.Update update = updates_difference.other_updates.get(i);
+                            if (update instanceof TL_update.TL_updateMessageID) {
+                                arrayList.add((TL_update.TL_updateMessageID) update);
+                                updates_difference.other_updates.remove(i);
+                            } else {
+                                if (li7.V1(update) == 2) {
+                                    long S1 = li7.S1(update);
+                                    int i4 = longSparseIntArray.get(S1);
+                                    if (i4 == 0 && (i4 = li7Var.getMessagesStorage().O(S1)) != 0) {
+                                        longSparseIntArray.put(S1, i4);
+                                    }
+                                    if (i4 != 0 && li7.T1(update) <= i4) {
+                                        updates_difference.other_updates.remove(i);
+                                    }
+                                }
+                                i++;
+                            }
+                            i--;
+                            i++;
+                        }
+                    }
+                    am.f3(new zd7(li7Var, updates_difference, (byte) 16));
+                    li7Var.getMessagesStorage().a.b(new v15(li7Var, updates_difference, arrayList, vn6Var, vn6Var2, (byte) 23));
+                    return;
+                }
+                li7Var.a2 = false;
+                li7Var.getConnectionsManager().setIsUpdating(false);
+                lf4.b("received: isUpdating = false");
                 return;
             default:
-                yx6 yx6Var = (yx6) obj;
-                long j = this.e;
-                long j2 = this.f;
-                bd7 bd7Var = this.h;
-                pa7 pa7Var = this.r;
-                TL_stories.StoryItem storyItem = this.s;
-                MediaController.l0(true);
-                MediaController mediaController = this.b;
-                mediaController.C1 = (byte) 0;
-                TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                mediaController.g1 = tL_document;
-                mediaController.h1 = this.c;
-                tL_document.dc_id = Integer.MIN_VALUE;
-                tL_document.id = yx6Var.e;
-                int i = this.d;
-                tL_document.user_id = njc.h(i).e();
-                TLRPC.TL_document tL_document2 = mediaController.g1;
-                tL_document2.mime_type = "audio/ogg";
-                tL_document2.file_reference = new byte[0];
-                bna.x();
-                mediaController.k1 = new File(yx6Var.a);
-                hf4.A(4).mkdirs();
-                File file = mediaController.k1;
-                Set set = b80.a;
-                if (file != null && (absolutePath = file.getAbsolutePath()) != null) {
-                    b80.a.add(absolutePath);
-                }
-                byte[] bArr = null;
-                try {
-                    mediaController.e1 = true;
-                    mediaController.l1 = yx6Var.d;
-                    mediaController.m1 = yx6Var.c;
-                    mediaController.w1 = yx6Var.b;
-                    mediaController.v1 = yx6Var.f;
-                    mediaController.n1 = j;
-                    mediaController.p1 = j2;
-                    mediaController.q1 = bd7Var;
-                    pa7 pa7Var2 = this.n;
-                    if (pa7Var2 == null) {
-                        c2 = 0;
-                    } else {
-                        c2 = pa7.c2(mediaController.i1, pa7Var2.k, false, false);
-                    }
-                    mediaController.o1 = c2;
-                    mediaController.i1 = i;
-                    mediaController.r1 = pa7Var;
-                    mediaController.s1 = pa7Var2;
-                    mediaController.t1 = storyItem;
-                    mediaController.u1 = mediaController.u1;
-                    TLRPC.TL_document tL_document3 = mediaController.g1;
-                    File file2 = mediaController.k1;
-                    if (file2.exists()) {
-                        bArr = MediaController.getWaveform(file2.getAbsolutePath());
-                    }
-                    bm.f3(new v15(mediaController, file2, tL_document3, bArr, yx6Var, (byte) 20));
-                    return;
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    mediaController.g1 = null;
-                    b80.b(mediaController.k1);
-                    mediaController.k1.delete();
-                    mediaController.k1 = null;
-                    try {
-                        mediaController.f1.release();
-                        mediaController.f1 = null;
-                    } catch (Exception e2) {
-                        mf4.g(e2, true);
-                    }
-                    MediaController.l0(false);
-                    bm.f3(new id2(mediaController, i, j, (byte) 2));
-                    return;
-                }
+                am.f3(new fna((era) nu7Var, tL_error, this.b, this.c, tLObject, (byte) 0));
+                return;
         }
-    }
-
-    public at6(MediaController mediaController, int i, yx6 yx6Var, int i2, long j, long j2, bd7 bd7Var, pa7 pa7Var, pa7 pa7Var2, TL_stories.StoryItem storyItem) {
-        this.b = mediaController;
-        this.c = i;
-        this.w = yx6Var;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = bd7Var;
-        this.n = pa7Var;
-        this.r = pa7Var2;
-        this.s = storyItem;
     }
 }

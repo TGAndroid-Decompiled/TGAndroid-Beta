@@ -1,67 +1,45 @@
 package defpackage;
-public final class vlc implements b7a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+public abstract class vlc extends ulc {
+    public b98[] a;
+    public String b;
+    public int c;
 
-    public vlc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = o3f.a(j3 - j2, j);
+    public vlc(vlc vlcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = vlcVar.b;
+        this.a = o4f.e(vlcVar.a);
     }
 
-    @Override
-    public final long a() {
-        return this.e;
+    public b98[] getPathData() {
+        return this.a;
     }
 
-    @Override
-    public final long b() {
-        return this.d;
+    public String getPathName() {
+        return this.b;
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final long e(long j) {
-        return this.a[wkc.f(this.b, j, true)];
-    }
-
-    @Override
-    public final v6a f(long j) {
-        long[] jArr = this.a;
-        int f = wkc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        y6a y6aVar = new y6a(j2, jArr2[f]);
-        if (j2 < j && f != jArr.length - 1) {
-            int i = f + 1;
-            return new v6a(y6aVar, new y6a(jArr[i], jArr2[i]));
+    public void setPathData(b98[] b98VarArr) {
+        if (!o4f.a(this.a, b98VarArr)) {
+            this.a = o4f.e(b98VarArr);
+            return;
         }
-        return new v6a(y6aVar, y6aVar);
+        b98[] b98VarArr2 = this.a;
+        for (int i = 0; i < b98VarArr.length; i++) {
+            b98VarArr2[i].a = b98VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = b98VarArr[i].b;
+                if (i2 < fArr.length) {
+                    b98VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
     }
 
-    @Override
-    public final int g() {
-        return this.f;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public vlc() {
+        this.a = null;
+        this.c = 0;
     }
 }

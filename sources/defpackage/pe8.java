@@ -1,18 +1,12 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
 public final class pe8 {
-    public final String a;
-    public final long b;
-    public final List c;
-    public final List d;
-
-    public pe8(String str, long j, ArrayList arrayList, List list) {
-        this.a = str;
-        this.b = j;
-        this.c = DesugarCollections.unmodifiableList(arrayList);
-        this.d = DesugarCollections.unmodifiableList(list);
-    }
+    public final o58 a = new o58();
+    public final int[] b = new int[256];
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
 }

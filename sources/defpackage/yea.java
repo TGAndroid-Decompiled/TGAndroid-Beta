@@ -1,36 +1,19 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yea implements Runnable {
-    public final byte a;
-    public final qfa b;
-    public final TLRPC.TL_error c;
-    public final e d;
-    public final TLRPC.TL_messages_editMessage e;
+public final class yea implements RequestDelegate {
+    public final TLRPC.TL_messages_startHistoryImport a;
+    public final zea b;
 
-    public yea(qfa qfaVar, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, byte b) {
-        this.a = b;
-        this.b = qfaVar;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = tL_messages_editMessage;
+    public yea(zea zeaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
+        this.b = zeaVar;
+        this.a = tL_messages_startHistoryImport;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_editMessage tL_messages_editMessage = this.e;
-        e eVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        qfa qfaVar = this.b;
-        switch (b) {
-            case 0:
-                dk.c0(qfaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
-                return;
-            default:
-                dk.c0(qfaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
-                return;
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        am.f3(new ep9(this, tL_error, this.a, (byte) 16));
     }
 }

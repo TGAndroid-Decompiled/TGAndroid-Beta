@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.TextPaint;
-public final class od1 implements a0d {
+public final class od1 implements szc {
     public final byte a;
     public final TextPaint b;
 

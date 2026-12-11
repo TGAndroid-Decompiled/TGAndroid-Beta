@@ -1,4 +1,6 @@
 package defpackage;
 public interface hlc {
-    Object a(Object obj);
+    hlc b(String str);
+
+    hlc c(boolean z);
 }

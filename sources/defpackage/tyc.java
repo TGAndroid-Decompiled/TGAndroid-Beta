@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class tyc implements TextWatcher {
-    public final String[] a;
-    public final gwc b;
-    public final Runnable[] c;
-    public final jl0 d;
+import android.content.Context;
+import android.view.View;
+public final class tyc extends View {
+    public final byte a;
+    public final hzc b;
 
-    public tyc(String[] strArr, gwc gwcVar, Runnable[] runnableArr, jl0 jl0Var) {
-        this.a = strArr;
-        this.b = gwcVar;
-        this.c = runnableArr;
-        this.d = jl0Var;
+    public tyc(hzc hzcVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = hzcVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        hzc hzcVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                hzcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - am.M(24.0f)), 1073741824), 0);
+                setMeasuredDimension(size, am.M(36.0f) + hzcVar.f0.getMeasuredHeight());
+                return;
+            default:
+                hzcVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), hzcVar.e.getMeasuredHeight());
+                return;
         }
-        jl0 jl0Var = this.d;
-        bm.r(jl0Var);
-        bm.g3(jl0Var, 1000L);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

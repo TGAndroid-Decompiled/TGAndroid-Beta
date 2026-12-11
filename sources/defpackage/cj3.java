@@ -1,26 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-public final class cj3 implements glc {
+import android.content.DialogInterface;
+public final class cj3 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final bm3 b;
+    public final am3 b;
 
-    public cj3(bm3 bm3Var, byte b) {
+    public cj3(am3 am3Var, byte b) {
         this.a = b;
-        this.b = bm3Var;
+        this.b = am3Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        bm3 bm3Var = this.b;
+        am3 am3Var = this.b;
         switch (b) {
             case 0:
-                bm3Var.Q1 = (Long) obj;
-                bm3Var.q5();
+                am3Var.Y3();
+                return;
+            case 1:
+                if (am3Var.Y3 != null) {
+                    am3Var.getMessagesController().w4(0L, am3Var.Y3);
+                    am3Var.Y3 = null;
+                    am3Var.h5();
+                    return;
+                }
+                return;
+            case 2:
+                am3Var.A3(true);
                 return;
             default:
-                bm3Var.q4((TL_account.TL_birthday) obj);
+                am3Var.A3(true);
                 return;
         }
     }

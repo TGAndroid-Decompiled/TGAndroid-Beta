@@ -1,27 +1,56 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class dx4 extends yf9 {
+public final class dx4 implements Runnable {
     public final byte a;
-    public final mx4 b;
+    public final ex4 b;
+    public final gx4 c;
 
-    public dx4(mx4 mx4Var, byte b) {
+    public dx4(ex4 ex4Var, gx4 gx4Var, byte b) {
         this.a = b;
-        this.b = mx4Var;
+        this.b = ex4Var;
+        this.c = gx4Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void run() {
         byte b = this.a;
-        mx4 mx4Var = this.b;
+        gx4 gx4Var = this.c;
+        ex4 ex4Var = this.b;
         switch (b) {
             case 0:
-                mx4Var.invalidate();
+                bv bvVar = ex4Var.c.d;
+                bvVar.getClass();
+                int S = RecyclerView.S(gx4Var);
+                if (S != -1) {
+                    me9 me9Var = bvVar.U0;
+                    if (me9Var != null) {
+                        me9Var.d(S, gx4Var);
+                        return;
+                    }
+                    ne9 ne9Var = bvVar.V0;
+                    if (ne9Var != null) {
+                        ne9Var.c(0.0f, 0.0f, S, gx4Var);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                t7 t7Var = mx4Var.H;
-                if (mx4Var.n.J1 && t7Var != null && t7Var.getSearchField() != null) {
-                    bm.w1(t7Var.getSearchContainer());
+                bv bvVar2 = ex4Var.c.d;
+                bvVar2.getClass();
+                int S2 = RecyclerView.S(gx4Var);
+                if (S2 != -1) {
+                    oe9 oe9Var = bvVar2.W0;
+                    if (oe9Var != null) {
+                        oe9Var.d(S2, gx4Var);
+                        return;
+                    }
+                    pe9 pe9Var = bvVar2.X0;
+                    if (pe9Var != null) {
+                        pe9Var.mo14c(0.0f, 0.0f, S2, gx4Var);
+                        return;
+                    }
                     return;
                 }
                 return;

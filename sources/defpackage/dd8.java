@@ -1,31 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
-public final class dd8 extends u77 {
-    public final ie8 W;
+import android.graphics.Bitmap;
+public final class dd8 extends chb {
+    public final ukb I;
+    public final zd8 J;
 
-    public dd8(ie8 ie8Var, Context context, long j, e eVar, g83 g83Var) {
-        super(context, j, 0L, eVar, g83Var);
-        this.W = ie8Var;
+    public dd8(zd8 zd8Var, Context context, fd8 fd8Var, e83 e83Var, ukb ukbVar) {
+        super(context, fd8Var, e83Var);
+        this.J = zd8Var;
+        this.I = ukbVar;
     }
 
     @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        ie8 ie8Var = this.W;
-        dq dqVar = ie8Var.p1;
-        dqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
-        RectF rectF = bm.P;
-        rectF.set(rect);
-        rectF.offset(0.0f, 0.0f);
-        canvas.drawRoundRect(rectF, f, f, (Paint) dqVar.a);
-        canvas.drawRoundRect(rectF, f, f, ie8Var.N1);
-        if (rectF.top < getMeasuredHeight() - 1) {
-            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ie8Var.b0.e("paintDivider"));
+    public final void b(boolean z) {
+        vd8 vd8Var = this.J.q1;
+        if (vd8Var != null) {
+            ukb ukbVar = ((lkb) vd8Var).d;
+            ukbVar.i1 = z;
+            ukbVar.U();
         }
+    }
+
+    @Override
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

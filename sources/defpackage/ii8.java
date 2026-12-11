@@ -1,18 +1,33 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.Canvas;
 import org.telegram.ui.PhotoViewer;
-public final class ii8 implements View.OnClickListener {
-    public final byte a;
+public final class ii8 implements q45, sm0 {
+    public final gn0 a;
     public final PhotoViewer b;
 
-    public ii8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
+    public ii8(PhotoViewer photoViewer) {
         this.b = photoViewer;
+        this.a = new gn0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii8.onClick(android.view.View):void");
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override
+    public final rm0 b() {
+        rm0 rm0Var = new rm0(this, this, this);
+        this.b.a0.add(rm0Var);
+        return rm0Var;
+    }
+
+    @Override
+    public final void c(rm0 rm0Var) {
     }
 }

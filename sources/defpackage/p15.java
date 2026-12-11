@@ -12,7 +12,7 @@ public final class p15 implements TextWatcher {
     @Override
     public final void afterTextChanged(Editable editable) {
         boolean z;
-        ik j;
+        hk j;
         String obj;
         int indexOf;
         if (editable != null && !editable.toString().isEmpty() && !".".equals(editable.toString())) {
@@ -25,9 +25,9 @@ public final class p15 implements TextWatcher {
         }
         q15 q15Var = this.a;
         if (!z) {
-            j = ik.i(editable.toString(), q15Var.w1.a);
+            j = hk.i(editable.toString(), q15Var.w1.a);
         } else {
-            j = ik.j(0L, q15Var.w1.a);
+            j = hk.j(0L, q15Var.w1.a);
         }
         q15Var.z0(j, false, false, true);
     }

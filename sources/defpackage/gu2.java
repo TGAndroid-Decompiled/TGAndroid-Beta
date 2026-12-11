@@ -1,49 +1,96 @@
 package defpackage;
 
+import android.content.SharedPreferences;
 import java.util.function.IntSupplier;
-public final class gu2 extends au2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import org.telegram.tgnet.TLRPC;
+public final class gu2 extends cu2 {
+    public final IntSupplier d;
+    public final int e;
+    public final int f;
+    public final Integer g;
+    public final int h;
+    public volatile boolean i;
+    public volatile int j;
 
-    public final void u() {
-        this.h = 25;
+    public gu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
+        super(str);
+        this.d = intSupplier;
+        this.e = i;
+        this.f = i2;
+        this.g = num;
+        this.h = i3;
     }
 
-    public final hu2 v(ou2 ou2Var) {
-        boolean z;
-        ny9 ny9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            ny9Var = intSupplier;
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        double d;
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
         } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
+            Integer num = this.g;
+            if (num != null) {
+                if (jSONValue instanceof TLRPC.TL_jsonBool) {
+                    if (((TLRPC.TL_jsonBool) jSONValue).value) {
+                        d = num.intValue();
+                    } else {
+                        d = 0.0d;
+                    }
+                } else {
+                    return c(editor);
+                }
             } else {
-                z = false;
+                return false;
             }
-            r(z, Integer.valueOf(i));
-            ny9Var = new ny9(this.d);
         }
-        hu2 hu2Var = new hu2(s(), ny9Var, this.f, this.g, this.h, this.a);
-        q(ou2Var, hu2Var);
-        return hu2Var;
+        if (d == Math.rint(d) && d >= -2.147483648E9d && d <= 2.147483647E9d) {
+            int max = Math.max(this.e, Math.min(this.f, (int) d));
+            if (max != f()) {
+                this.j = max;
+                this.i = true;
+                editor.putInt(e(), max);
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h == 2 && this.i) {
+            int i = this.j;
+            this.i = false;
+            editor.remove(e());
+            if (i != f()) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
+                this.i = true;
+                return;
+            }
+            this.i = false;
+        } catch (ClassCastException e) {
+            lf4.g(e, true);
+            this.i = false;
         }
-        jh6.j(k10.h(i, i2, "range ", ".."));
+    }
+
+    public final int f() {
+        if (this.i) {
+            return this.j;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
+    }
+
+    public final String toString() {
+        return this.a + "=" + f();
     }
 }

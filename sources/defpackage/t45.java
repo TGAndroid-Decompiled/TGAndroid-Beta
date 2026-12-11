@@ -3,10 +3,10 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import java.util.Iterator;
-public final class t45 implements q45, rm0, z35 {
+public final class t45 implements q45, sm0, z35 {
     public final q45 a;
     public final q45 b;
-    public final ug9 c = new ug9(0, false);
+    public final lg9 c = new lg9(0, false);
     public float d;
 
     public t45(q45 q45Var, q45 q45Var2) {
@@ -25,14 +25,14 @@ public final class t45 implements q45, rm0, z35 {
     }
 
     @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
         float f5;
         float f6;
         float f7;
         float f8;
         Canvas canvas2;
         if (this.d < 1.0f) {
-            this.a.J(f, f2, f3, f4, canvas);
+            this.a.P(f, f2, f3, f4, canvas);
             f5 = f;
             canvas2 = canvas;
             f8 = f4;
@@ -51,7 +51,7 @@ public final class t45 implements q45, rm0, z35 {
                 canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
             }
             Canvas canvas3 = canvas2;
-            this.b.J(f5, f6, f7, f8, canvas3);
+            this.b.P(f5, f6, f7, f8, canvas3);
             if (this.d < 1.0f) {
                 canvas3.restore();
             }
@@ -64,15 +64,15 @@ public final class t45 implements q45, rm0, z35 {
     }
 
     @Override
-    public final qm0 b() {
-        qm0 qm0Var = new qm0(this, this, this);
-        c(qm0Var);
-        return qm0Var;
+    public final rm0 b() {
+        rm0 rm0Var = new rm0(this, this, this);
+        c(rm0Var);
+        return rm0Var;
     }
 
     @Override
-    public final void c(qm0 qm0Var) {
-        this.c.add(qm0Var);
+    public final void c(rm0 rm0Var) {
+        this.c.add(rm0Var);
     }
 
     @Override
@@ -143,9 +143,9 @@ public final class t45 implements q45, rm0, z35 {
             this.d = f;
             Iterator it = this.c.iterator();
             while (it.hasNext()) {
-                qm0 qm0Var = (qm0) it.next();
-                qm0Var.updateColors();
-                qm0Var.invalidateSelf();
+                rm0 rm0Var = (rm0) it.next();
+                rm0Var.updateColors();
+                rm0Var.invalidateSelf();
             }
         }
     }

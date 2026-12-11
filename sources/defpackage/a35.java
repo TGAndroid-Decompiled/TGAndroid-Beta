@@ -16,10 +16,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class a35 extends wz0 implements zu7 {
-    public boolean A2;
+public final class a35 extends wz0 implements nu7 {
+    public h45 A2;
+    public boolean B2;
     public final int O1;
-    public bic P1;
+    public rhc P1;
     public List Q1;
     public TLRPC.DisallowedGiftsSettings R1;
     public final long S1;
@@ -28,12 +29,12 @@ public final class a35 extends wz0 implements zu7 {
     public final b6 V1;
     public final FrameLayout W1;
     public final LinearLayout X1;
-    public final z94 Y1;
+    public final y94 Y1;
     public final m25 Z1;
     public final k31 a2;
     public final k31 b2;
     public final ArrayList c2;
-    public final j5b d2;
+    public final f5b d2;
     public int e2;
     public int f2;
     public int g2;
@@ -41,40 +42,40 @@ public final class a35 extends wz0 implements zu7 {
     public boolean i2;
     public boolean j2;
     public boolean k2;
-    public d7b l2;
-    public final ic6 m2;
-    public final TextView n2;
+    public boolean l2;
+    public z6b m2;
+    public final hc6 n2;
     public final TextView o2;
-    public boolean p2;
-    public final xta q2;
-    public final nn0 r2;
-    public final View s2;
+    public final TextView p2;
+    public boolean q2;
+    public final qta r2;
+    public final on0 s2;
     public final View t2;
-    public final pu u2;
-    public final lrc v2;
-    public final ArrayList w2;
-    public boolean x2;
-    public int y2;
-    public h45 z2;
+    public final View u2;
+    public final f6a v2;
+    public final brc w2;
+    public final ArrayList x2;
+    public boolean y2;
+    public int z2;
 
-    public a35(final android.content.Context r34, final int r35, final long r36, java.util.List r38, final defpackage.glc r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a35.<init>(android.content.Context, int, long, java.util.List, glc):void");
+    public a35(final android.content.Context r34, final int r35, final long r36, java.util.List r38, final defpackage.xkc r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a35.<init>(android.content.Context, int, long, java.util.List, xkc):void");
     }
 
     @Override
-    public final gf9 B0(hf9 hf9Var) {
-        bic bicVar = new bic(this.j1, getContext(), this.O1, 0, true, new sx4(this, (byte) 3), this.H0);
-        this.P1 = bicVar;
-        bicVar.r = false;
-        return bicVar;
+    public final xe9 B0(ye9 ye9Var) {
+        rhc rhcVar = new rhc(this.j1, getContext(), this.O1, 0, true, new qx4(this, (byte) 3), this.H0);
+        this.P1 = rhcVar;
+        rhcVar.r = false;
+        return rhcVar;
     }
 
     @Override
     public final CharSequence E0() {
         if (this.T1) {
-            return kh6.M0(2131749879, null);
+            return jh6.M0(2131749880, null);
         }
-        return dy3.m(kh6.a0(null, null, 2131749788, this.U1), null, false, null, 0);
+        return ay3.m(jh6.a0(null, null, 2131749789, this.U1), null, false, null, 0);
     }
 
     @Override
@@ -85,13 +86,13 @@ public final class a35 extends wz0 implements zu7 {
     @Override
     public final void R0() {
         super.R0();
-        xta xtaVar = this.q2;
-        if (xtaVar != null) {
-            xtaVar.setTitle(E0());
+        qta qtaVar = this.r2;
+        if (qtaVar != null) {
+            qtaVar.setTitle(E0());
         }
     }
 
-    public final void T0(ArrayList arrayList, bic bicVar) {
+    public final void T0(ArrayList arrayList, rhc rhcVar) {
         boolean z;
         ArrayList arrayList2;
         boolean z2;
@@ -101,7 +102,7 @@ public final class a35 extends wz0 implements zu7 {
         float f3;
         long j;
         float f4;
-        j5b j5bVar;
+        f5b f5bVar;
         TL_stars.StarGift starGift;
         boolean z4;
         boolean z5;
@@ -109,17 +110,17 @@ public final class a35 extends wz0 implements zu7 {
         boolean z6;
         boolean z7;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings2;
-        lrc lrcVar;
+        brc brcVar;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings3;
-        j5b j5bVar2;
-        j5b j5bVar3;
+        f5b f5bVar2;
+        f5b f5bVar3;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings4;
-        this.x2 = false;
-        this.p2 = false;
+        this.y2 = false;
+        this.q2 = false;
         if (!this.T1 && this.S1 >= 0 && ((disallowedGiftsSettings4 = this.R1) == null || !disallowedGiftsSettings4.disallow_premium_gifts)) {
-            arrayList.add(sgc.k(this.V1));
-            this.p2 = true;
-            arrayList.add(sgc.k(this.W1));
+            arrayList.add(ggc.k(this.V1));
+            this.q2 = true;
+            arrayList.add(ggc.k(this.W1));
             ArrayList arrayList3 = this.c2;
             if (arrayList3 != null && !arrayList3.isEmpty()) {
                 ArrayList arrayList4 = this.c2;
@@ -129,19 +130,19 @@ public final class a35 extends wz0 implements zu7 {
                     Object obj = arrayList4.get(i);
                     i++;
                     int i2 = t25.b;
-                    sgc L = sgc.L(t25.class);
+                    ggc L = ggc.L(t25.class);
                     L.v = 1;
                     L.H = (r15) obj;
                     arrayList.add(L);
                 }
             } else {
-                sgc q = sgc.q(1, 34);
+                ggc q = ggc.q(1, 34);
                 q.v = 1;
                 arrayList.add(q);
-                sgc q2 = sgc.q(2, 34);
+                ggc q2 = ggc.q(2, 34);
                 q2.v = 1;
                 arrayList.add(q2);
-                sgc q3 = sgc.q(3, 34);
+                ggc q3 = ggc.q(3, 34);
                 q3.v = 1;
                 arrayList.add(q3);
             }
@@ -149,27 +150,27 @@ public final class a35 extends wz0 implements zu7 {
         } else {
             z = false;
         }
-        s5b v = s5b.v(this.O1, false);
+        o5b v = o5b.v(this.O1, false);
         if (this.i2) {
             arrayList2 = v.J;
         } else {
             arrayList2 = v.I;
         }
         if (this.R1 != null) {
-            arrayList2 = (ArrayList) Collection.EL.stream(arrayList2).filter(new kn1(this, (byte) 3)).collect(Collectors.toCollection(new ln1((byte) 0)));
+            arrayList2 = (ArrayList) Collection.EL.stream(arrayList2).filter(new hn1(this, (byte) 3)).collect(Collectors.toCollection(new in1((byte) 0)));
         }
         if (this.S1 < 0) {
-            arrayList2 = (ArrayList) Collection.EL.stream(arrayList2).filter(new yh((byte) 5)).collect(Collectors.toCollection(new ln1((byte) 0)));
+            arrayList2 = (ArrayList) Collection.EL.stream(arrayList2).filter(new xh((byte) 5)).collect(Collectors.toCollection(new in1((byte) 0)));
         }
-        if (this.S1 != njc.h(this.O1).e() && (j5bVar3 = this.d2) != null) {
-            ArrayList arrayList5 = j5bVar3.l;
+        if (this.S1 != djc.h(this.O1).e() && (f5bVar3 = this.d2) != null) {
+            ArrayList arrayList5 = f5bVar3.l;
             int size2 = arrayList5.size();
             int i3 = 0;
             while (i3 < size2) {
                 Object obj2 = arrayList5.get(i3);
                 i3++;
                 TL_stars.StarGift starGift2 = ((TL_stars.SavedStarGift) obj2).gift;
-                if ((starGift2 instanceof TL_stars.TL_starGiftUnique) && !b18.o(starGift2)) {
+                if ((starGift2 instanceof TL_stars.TL_starGiftUnique) && !q08.p(starGift2)) {
                     z2 = true;
                     break;
                 }
@@ -177,13 +178,13 @@ public final class a35 extends wz0 implements zu7 {
         }
         z2 = false;
         float f5 = 300.0f;
-        if (!xi7.s1(this.O1).n4.I2.f && (!arrayList2.isEmpty() || ((disallowedGiftsSettings3 = this.R1) != null && !disallowedGiftsSettings3.disallow_unique_stargifts && (j5bVar2 = this.d2) != null && !j5bVar2.l.isEmpty()))) {
+        if (!li7.s1(this.O1).n4.H2.f && (!arrayList2.isEmpty() || ((disallowedGiftsSettings3 = this.R1) != null && !disallowedGiftsSettings3.disallow_unique_stargifts && (f5bVar2 = this.d2) != null && !f5bVar2.l.isEmpty()))) {
             if (!z) {
-                arrayList.add(sgc.k(this.V1));
+                arrayList.add(ggc.k(this.V1));
             } else {
-                arrayList.add(sgc.E(bm.M(16.0f)));
+                arrayList.add(ggc.E(am.M(16.0f)));
             }
-            arrayList.add(sgc.k(this.X1));
+            arrayList.add(ggc.k(this.X1));
             TreeSet treeSet = new TreeSet();
             TLRPC.DisallowedGiftsSettings disallowedGiftsSettings5 = this.R1;
             if (disallowedGiftsSettings5 == null || !disallowedGiftsSettings5.disallow_unique_stargifts) {
@@ -196,45 +197,44 @@ public final class a35 extends wz0 implements zu7 {
             this.e2 = -1;
             if (!arrayList2.isEmpty()) {
                 this.e2 = arrayList6.size();
-                arrayList6.add(kh6.M0(2131749890, null));
+                arrayList6.add(jh6.M0(2131749891, null));
             }
             TLRPC.DisallowedGiftsSettings disallowedGiftsSettings6 = this.R1;
             if ((disallowedGiftsSettings6 == null || !disallowedGiftsSettings6.disallow_unique_stargifts) && z2) {
                 this.f2 = arrayList6.size();
-                arrayList6.add(kh6.M0(2131749886, null));
+                arrayList6.add(jh6.M0(2131749887, null));
             }
             this.g2 = arrayList6.size();
-            arrayList6.add(kh6.M0(2131749889, null));
-            if (this.j2 && !this.k2) {
-                this.k2 = true;
+            arrayList6.add(jh6.M0(2131749890, null));
+            if ((this.j2 || this.l2) && !this.k2) {
                 this.h2 = this.g2;
             }
-            arrayList.add(sgc.n(this.t2, 52));
-            this.x2 = true;
-            ArrayList arrayList7 = this.w2;
+            arrayList.add(ggc.n(this.u2, 52));
+            this.y2 = true;
+            ArrayList arrayList7 = this.x2;
             float f6 = 1.0f;
-            if (this.v2 != null) {
+            if (this.w2 != null) {
                 if (!arrayList7.equals(arrayList6)) {
                     arrayList7.clear();
                     arrayList7.addAll(arrayList6);
-                    this.v2.c();
+                    this.w2.d();
                     int i5 = 0;
                     while (true) {
                         int size3 = arrayList6.size();
-                        lrcVar = this.v2;
+                        brcVar = this.w2;
                         if (i5 >= size3) {
                             break;
                         }
-                        lrcVar.a(i5, (CharSequence) arrayList6.get(i5));
+                        brcVar.a(i5, (CharSequence) arrayList6.get(i5));
                         i5++;
                     }
-                    lrcVar.y.f();
-                    this.u2.requestLayout();
+                    brcVar.b();
+                    this.v2.requestLayout();
                 }
-                int currentTabId = this.v2.getCurrentTabId();
+                int currentTabId = this.w2.getCurrentTabId();
                 int i6 = this.h2;
                 if (currentTabId != i6) {
-                    this.v2.g(1.0f, i6);
+                    this.w2.h(1.0f, i6);
                 }
             }
             if (this.h2 == this.g2 && !this.T1 && this.S1 >= 0) {
@@ -242,10 +242,10 @@ public final class a35 extends wz0 implements zu7 {
             } else {
                 z3 = false;
             }
-            if (z3 == this.A2) {
+            if (z3 == this.B2) {
                 j = 0;
             } else {
-                this.A2 = z3;
+                this.B2 = z3;
                 ViewPropertyAnimator animate = this.a2.animate();
                 float f7 = 0.0f;
                 if (!z3) {
@@ -267,8 +267,8 @@ public final class a35 extends wz0 implements zu7 {
                 }
                 j = 0;
                 ViewPropertyAnimator duration = scaleX.scaleY(f3).setDuration(380L);
-                t63 t63Var = t63.h;
-                duration.setInterpolator(t63Var).start();
+                r63 r63Var = r63.h;
+                duration.setInterpolator(r63Var).start();
                 ViewPropertyAnimator animate2 = this.b2.animate();
                 if (z3) {
                     f7 = 1.0f;
@@ -283,7 +283,7 @@ public final class a35 extends wz0 implements zu7 {
                 if (!z3) {
                     f6 = 0.85f;
                 }
-                scaleX2.scaleY(f6).setDuration(380L).setInterpolator(t63Var).start();
+                scaleX2.scaleY(f6).setDuration(380L).setInterpolator(r63Var).start();
             }
             if (this.d2 != null && this.h2 == this.f2) {
                 arrayList2 = new ArrayList();
@@ -295,7 +295,7 @@ public final class a35 extends wz0 implements zu7 {
                     i7++;
                     TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj3;
                     TL_stars.StarGift starGift3 = savedStarGift.gift;
-                    if ((starGift3 instanceof TL_stars.TL_starGiftUnique) && !b18.o(starGift3)) {
+                    if ((starGift3 instanceof TL_stars.TL_starGiftUnique) && !q08.p(starGift3)) {
                         arrayList2.add(savedStarGift.gift);
                     }
                 }
@@ -316,7 +316,7 @@ public final class a35 extends wz0 implements zu7 {
                         } else {
                             z7 = false;
                         }
-                        sgc i11 = t25.i(i10, starGift4, z6, z7, false, false, false);
+                        ggc i11 = t25.i(i10, starGift4, z6, z7, false, false, false);
                         starGift = starGift4;
                         arrayList.add(i11);
                         i8++;
@@ -340,37 +340,37 @@ public final class a35 extends wz0 implements zu7 {
             }
             int i13 = this.h2;
             int i14 = this.f2;
-            if (i13 == i14 && (j5bVar = this.d2) != null && !j5bVar.j) {
-                j5bVar.a();
-                sgc q4 = sgc.q(4, 34);
+            if (i13 == i14 && (f5bVar = this.d2) != null && !f5bVar.j) {
+                f5bVar.a();
+                ggc q4 = ggc.q(4, 34);
                 q4.v = 1;
                 arrayList.add(q4);
-                sgc q5 = sgc.q(5, 34);
+                ggc q5 = ggc.q(5, 34);
                 q5.v = 1;
                 arrayList.add(q5);
-                sgc q6 = sgc.q(6, 34);
+                ggc q6 = ggc.q(6, 34);
                 q6.v = 1;
                 arrayList.add(q6);
             } else if (i13 != i14 && v.C) {
-                sgc q7 = sgc.q(4, 34);
+                ggc q7 = ggc.q(4, 34);
                 q7.v = 1;
                 arrayList.add(q7);
-                sgc q8 = sgc.q(5, 34);
+                ggc q8 = ggc.q(5, 34);
                 q8.v = 1;
                 arrayList.add(q8);
-                sgc q9 = sgc.q(6, 34);
+                ggc q9 = ggc.q(6, 34);
                 q9.v = 1;
                 arrayList.add(q9);
             }
             if (i8 >= 9) {
                 f5 = 40.0f;
             }
-            arrayList.add(sgc.E(bm.M(f5)));
+            arrayList.add(ggc.E(am.M(f5)));
             return;
         }
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings7 = this.R1;
         if (disallowedGiftsSettings7 != null && !disallowedGiftsSettings7.disallow_unique_stargifts && arrayList2.isEmpty()) {
-            arrayList.add(sgc.E(bm.M(300.0f)));
+            arrayList.add(ggc.E(am.M(300.0f)));
         }
     }
 
@@ -378,19 +378,19 @@ public final class a35 extends wz0 implements zu7 {
         int i = 0;
         float f = Float.MAX_VALUE;
         while (true) {
-            hf9 hf9Var = this.j1;
-            if (i < hf9Var.getChildCount()) {
-                View childAt = hf9Var.getChildAt(i);
+            ye9 ye9Var = this.j1;
+            if (i < ye9Var.getChildCount()) {
+                View childAt = ye9Var.getChildAt(i);
                 int S = RecyclerView.S(childAt);
                 if (S == 1) {
-                    return hf9Var.getY() + childAt.getY();
+                    return ye9Var.getY() + childAt.getY();
                 }
                 if (S > 1) {
                     f = -3.4028235E38f;
                 }
                 i++;
             } else if (f == Float.MAX_VALUE) {
-                return hf9Var.getHeight();
+                return ye9Var.getHeight();
             } else {
                 return f;
             }
@@ -431,7 +431,7 @@ public final class a35 extends wz0 implements zu7 {
                         if (r15Var.f() > j) {
                             j = r15Var.f();
                         }
-                    } else if (r15Var.h() != null && lj0.h().j()) {
+                    } else if (r15Var.h() != null && mj0.h().j()) {
                         ?? obj = new Object();
                         obj.b = "inapp";
                         obj.a = r15Var.h();
@@ -449,33 +449,33 @@ public final class a35 extends wz0 implements zu7 {
                 }
             } else if (!arrayList2.isEmpty()) {
                 System.currentTimeMillis();
-                lj0.h().o(arrayList2, new e25(this));
+                mj0.h().o(arrayList2, new e25(this));
             }
         }
         if (arrayList.isEmpty()) {
-            wo0.l(this.O1, null, new f25(this, (byte) 1));
+            xo0.l(this.O1, null, new f25(this, (byte) 1));
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        bic bicVar;
+        rhc rhcVar;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
-        if (i == dv7.o5) {
+        if (i == ru7.o5) {
             W0();
-        } else if (i == dv7.I3) {
-            bic bicVar2 = this.P1;
-            if (bicVar2 != null) {
-                bicVar2.O(true);
+        } else if (i == ru7.I3) {
+            rhc rhcVar2 = this.P1;
+            if (rhcVar2 != null) {
+                rhcVar2.O(true);
             }
-        } else if (i == dv7.G0) {
+        } else if (i == ru7.G0) {
             if (!this.I) {
                 long longValue = ((Long) objArr[0]).longValue();
                 long j = this.S1;
                 if (longValue == j && j > 0) {
                     int i3 = this.O1;
-                    TLRPC.UserFull Y1 = xi7.s1(i3).Y1(j);
-                    if (j != njc.h(i3).e() && Y1 != null) {
+                    TLRPC.UserFull Y1 = li7.s1(i3).Y1(j);
+                    if (j != djc.h(i3).e() && Y1 != null) {
                         disallowedGiftsSettings = Y1.disallowed_stargifts;
                     } else {
                         disallowedGiftsSettings = null;
@@ -485,36 +485,36 @@ public final class a35 extends wz0 implements zu7 {
                         dismiss();
                         e S = LaunchActivity.S();
                         if (S != null) {
-                            k10.v(kh6.a0(null, null, 2131743330, gi3.s(j)), m41.b0(S), 2131624012, 36);
+                            j10.v(jh6.a0(null, null, 2131743316, fi3.s(j)), m41.b0(S), 2131624012, 36);
                             return;
                         }
                         return;
                     }
-                    bic bicVar3 = this.P1;
-                    if (bicVar3 != null) {
-                        bicVar3.O(true);
+                    rhc rhcVar3 = this.P1;
+                    if (rhcVar3 != null) {
+                        rhcVar3.O(true);
                     }
                 }
                 ArrayList arrayList = this.c2;
                 if (arrayList == null || arrayList.isEmpty()) {
                     W0();
-                    bic bicVar4 = this.P1;
-                    if (bicVar4 != null) {
-                        bicVar4.O(true);
+                    rhc rhcVar4 = this.P1;
+                    if (rhcVar4 != null) {
+                        rhcVar4.O(true);
                     }
                 }
             }
-        } else if (i == dv7.L3) {
+        } else if (i == ru7.L3) {
             if (!this.I) {
                 TL_stars.StarGift starGift = (TL_stars.StarGift) objArr[0];
-                new m41(this.c, this.H0).s(starGift.sticker, kh6.M0(2131749907, null), bm.V2(kh6.H(',', "Gift2SoldOutCount", starGift.availability_total))).j();
-                bic bicVar5 = this.P1;
-                if (bicVar5 != null) {
-                    bicVar5.O(true);
+                new m41(this.c, this.H0).s(starGift.sticker, jh6.M0(2131749908, null), am.V2(jh6.H(',', "Gift2SoldOutCount", starGift.availability_total))).j();
+                rhc rhcVar5 = this.P1;
+                if (rhcVar5 != null) {
+                    rhcVar5.O(true);
                 }
             }
-        } else if (i == dv7.J3 && objArr[1] == this.d2 && (bicVar = this.P1) != null) {
-            bicVar.O(true);
+        } else if (i == ru7.J3 && objArr[1] == this.d2 && (rhcVar = this.P1) != null) {
+            rhcVar.O(true);
         }
     }
 
@@ -522,11 +522,11 @@ public final class a35 extends wz0 implements zu7 {
     public final void dismiss() {
         super.dismiss();
         int i = this.O1;
-        dv7.f(i).n(this, dv7.o5);
-        dv7.f(i).n(this, dv7.I3);
-        dv7.f(i).n(this, dv7.G0);
-        dv7.f(i).n(this, dv7.L3);
-        dv7.f(i).n(this, dv7.J3);
+        ru7.f(i).n(this, ru7.o5);
+        ru7.f(i).n(this, ru7.I3);
+        ru7.f(i).n(this, ru7.G0);
+        ru7.f(i).n(this, ru7.L3);
+        ru7.f(i).n(this, ru7.J3);
     }
 
     @Override
@@ -534,14 +534,14 @@ public final class a35 extends wz0 implements zu7 {
         try {
             super.l0();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
     @Override
     public final void show() {
         int i = this.O1;
-        if (xi7.s1(i).x2()) {
+        if (li7.s1(i).x2()) {
             i5.b(i);
             return;
         }
@@ -549,7 +549,7 @@ public final class a35 extends wz0 implements zu7 {
         if (disallowedGiftsSettings != null && disallowedGiftsSettings.disallow_premium_gifts && disallowedGiftsSettings.disallow_unique_stargifts && disallowedGiftsSettings.disallow_limited_stargifts && disallowedGiftsSettings.disallow_unlimited_stargifts) {
             e S = LaunchActivity.S();
             if (S != null) {
-                k10.v(kh6.a0(null, null, 2131743330, gi3.s(this.S1)), m41.b0(S), 2131624012, 36);
+                j10.v(jh6.a0(null, null, 2131743316, fi3.s(this.S1)), m41.b0(S), 2131624012, 36);
                 return;
             }
             return;

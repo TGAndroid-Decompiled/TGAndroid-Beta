@@ -1,11 +1,6 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class kq5 implements mq5 {
-    public IBinder a;
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+import android.os.Binder;
+public abstract class kq5 extends Binder implements lq5 {
+    public static final int a = 0;
 }

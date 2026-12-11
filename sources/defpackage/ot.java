@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-public final class ot extends hua implements Map, j$.util.Map {
+public final class ot extends aua implements Map, j$.util.Map {
     public kt d;
     public mt e;
     public ht f;
@@ -95,7 +95,7 @@ public final class ot extends hua implements Map, j$.util.Map {
             }
             return;
         }
-        vg.b();
+        ug.b();
     }
 
     @Override

@@ -1,14 +1,24 @@
 package defpackage;
 public final class h94 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final vsa d;
+    public boolean a;
+    public en8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public h94(int i, int i2, int i3, vsa vsaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = vsaVar;
+    public h94(en8 en8Var) {
+        this.b = en8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z2 | z;
+        this.c += i;
     }
 }

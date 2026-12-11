@@ -1,12 +1,11 @@
 package defpackage;
+public abstract class buf {
+    public static final int a = 0;
 
-import java.util.concurrent.Executor;
-public final class buf {
-    public final Executor a;
-    public final Runnable b;
-
-    public buf(Runnable runnable, Executor executor) {
-        this.a = executor;
-        this.b = runnable;
+    static {
+        try {
+            auf aufVar = (auf) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
     }
 }

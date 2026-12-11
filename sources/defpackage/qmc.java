@@ -1,87 +1,169 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
-public final class qmc extends pmc {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+public final class qmc extends View {
+    public final ho a;
+    public final ho b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public boolean f;
+    public final fn h;
+    public final int[] n;
 
-    public qmc(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new hua(0), new hua(0), new hua(0));
+    public qmc(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        r63 r63Var = r63.h;
+        this.h = new fn(this, 0L, 300L, r63Var);
+        this.n = new int[]{144, 240, 360, 480, 720, 1080, 1440, 2160};
+        ho hoVar = new ho(true, false, false);
+        this.a = hoVar;
+        hoVar.n(0.4f, 360L, r63Var);
+        hoVar.x(am.q1("fonts/num.otf"));
+        hoVar.u(-1);
+        hoVar.w(am.O(10.6f));
+        hoVar.setCallback(this);
+        hoVar.b = 17;
+        ho hoVar2 = new ho(true, false, false);
+        this.b = hoVar2;
+        hoVar2.n(0.2f, 360L, r63Var);
+        hoVar2.x(am.q1("fonts/num.otf"));
+        hoVar2.u(-1);
+        hoVar2.w(am.O(8.6f));
+        hoVar2.setCallback(this);
+        hoVar2.b = 5;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        hoVar2.a.setXfermode(new PorterDuffXfermode(mode));
+        hoVar2.N = am.q.x;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setColor(-1);
+        paint3.setXfermode(new PorterDuffXfermode(mode));
     }
 
-    @Override
-    public final qmc a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
+    public final void a(int i, boolean z, boolean z2) {
+        boolean z3;
+        String str;
+        if (z && !z2) {
+            z3 = false;
+        } else {
+            z3 = true;
         }
-        return new qmc(parcel, dataPosition, i, k10.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
-    }
-
-    @Override
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 < this.g) {
-                if (i3 != i) {
-                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
-                        int i4 = this.j;
-                        Parcel parcel = this.e;
-                        parcel.setDataPosition(i4);
-                        int readInt = parcel.readInt();
-                        this.k = parcel.readInt();
-                        this.j += readInt;
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return true;
-                }
-            } else if (i3 == i) {
-                return true;
+        this.f = z3;
+        ho hoVar = this.b;
+        ho hoVar2 = this.a;
+        if (z2) {
+            hoVar2.t("GIF", true, true);
+            hoVar.t("", true, true);
+        } else {
+            if (i >= 720) {
+                str = "HD";
             } else {
-                return false;
+                str = "SD";
+            }
+            hoVar2.t(str, true, true);
+            int[] iArr = this.n;
+            int length = iArr.length - 1;
+            while (true) {
+                if (length >= 0) {
+                    if (i >= iArr[length]) {
+                        break;
+                    }
+                    length--;
+                } else {
+                    length = -1;
+                    break;
+                }
+            }
+            if (length < 0) {
+                hoVar.t("", true, true);
+            } else if (length == 6) {
+                hoVar.t("2K", TextUtils.isEmpty(hoVar.i), true);
+            } else if (length == 7) {
+                hoVar.t("4K", TextUtils.isEmpty(hoVar.i), true);
+            } else {
+                hoVar.t(String.valueOf(iArr[length]), TextUtils.isEmpty(hoVar.i), true);
             }
         }
+        setClickable(!this.f);
+        invalidate();
     }
 
     @Override
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
-        }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float B = gwb.B(this.h.d(this.f), 0.35f, 1.0f, 255.0f);
+        int i = (int) B;
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        paint.setStrokeWidth(am.O(1.33f));
+        float O = am.O(21.33f);
+        float O2 = am.O(6.0f);
+        ho hoVar = this.a;
+        float max = Math.max(O, hoVar.c() + O2);
+        float O3 = am.O(17.33f);
+        RectF rectF = am.P;
+        rectF.set((getWidth() - max) / 2.0f, (getHeight() - O3) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + O3) / 2.0f);
+        canvas.drawRoundRect(rectF, am.O(4.0f), am.O(4.0f), paint);
+        Rect rect = am.Q;
+        rect.set(0, (int) ((getHeight() - O3) / 2.0f), getWidth(), (int) ((getHeight() + O3) / 2.0f));
+        hoVar.setBounds(rect);
+        hoVar.C = i;
+        hoVar.draw(canvas);
+        ho hoVar2 = this.b;
+        float c = hoVar2.c() + (am.O(2.0f) * hoVar2.i());
+        float O4 = am.O(8.33f);
+        rect.set((int) ((am.O(16.0f) + (getWidth() / 2.0f)) - c), (int) ((getHeight() / 2.0f) - am.O(14.0f)), (int) (am.O(16.0f) + (getWidth() / 2.0f)), (int) (((getHeight() / 2.0f) - am.O(14.0f)) + O4));
+        rectF.set(rect);
+        rectF.inset(-am.O(1.33f), -am.O(1.33f));
+        canvas.drawRoundRect(rectF, am.O(1.66f), am.O(1.66f), this.e);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        rectF.set(rect);
+        Paint paint2 = this.d;
+        paint2.setAlpha((int) (hoVar2.i() * B));
+        canvas.drawRoundRect(rectF, am.O(1.66f), am.O(1.66f), paint2);
+        rect.offset((int) (-am.O(1.33f)), 0);
+        canvas.save();
+        hoVar2.setBounds(rect);
+        hoVar2.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
     }
 
-    public qmc(Parcel parcel, int i, int i2, String str, ot otVar, ot otVar2, ot otVar3) {
-        super(otVar, otVar2, otVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
+    public void setPhotoState(boolean z) {
+        String str;
+        this.f = false;
+        if (z) {
+            str = "HD";
+        } else {
+            str = "SD";
+        }
+        this.a.t(str, true, true);
+        this.b.t("", false, true);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.a != drawable && this.b != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

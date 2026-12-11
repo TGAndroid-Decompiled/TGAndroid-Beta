@@ -2,35 +2,35 @@ package defpackage;
 public final class g25 implements Runnable {
     public final byte a;
     public final a35 b;
-    public final glc c;
+    public final xkc c;
 
-    public g25(a35 a35Var, glc glcVar, byte b) {
+    public g25(a35 a35Var, xkc xkcVar, byte b) {
         this.a = b;
         this.b = a35Var;
-        this.c = glcVar;
+        this.c = xkcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        glc glcVar = this.c;
+        xkc xkcVar = this.c;
         a35 a35Var = this.b;
         switch (b) {
             case 0:
-                if (glcVar != null) {
-                    glcVar.a(Boolean.FALSE);
+                if (xkcVar != null) {
+                    xkcVar.a(Boolean.FALSE);
                 }
                 a35Var.dismiss();
                 return;
             case 1:
-                if (glcVar != null) {
-                    glcVar.a(Boolean.FALSE);
+                if (xkcVar != null) {
+                    xkcVar.a(Boolean.FALSE);
                 }
                 a35Var.dismiss();
                 return;
             default:
-                if (glcVar != null) {
-                    glcVar.a(Boolean.FALSE);
+                if (xkcVar != null) {
+                    xkcVar.a(Boolean.FALSE);
                 }
                 a35Var.dismiss();
                 return;

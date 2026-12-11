@@ -1,9 +1,15 @@
 package defpackage;
+public final class ek0 implements iy7 {
+    public final byte a;
+    public final lk0 b;
 
-import android.app.KeyguardManager;
-import android.content.Intent;
-public abstract class ek0 {
-    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
-        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
+    public ek0(lk0 lk0Var, byte b) {
+        this.a = b;
+        this.b = lk0Var;
+    }
+
+    @Override
+    public final void W(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek0.W(java.lang.Object):void");
     }
 }

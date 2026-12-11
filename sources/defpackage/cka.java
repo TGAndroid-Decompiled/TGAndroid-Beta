@@ -1,27 +1,45 @@
 package defpackage;
+public final class cka implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-import android.content.Context;
-import android.view.View;
-public final class cka extends rgc {
-    public static final int b = 0;
-
-    static {
-        rgc.h(new rgc());
+    public cka(int i, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        Object obj = sgcVar.H;
-        if (obj instanceof n09) {
-            n09 n09Var = (n09) obj;
-            ((eka) view).b(sgcVar.m, n09Var.d, n09Var.e, z);
-        } else if (obj instanceof ki7) {
-            ((eka) view).a(sgcVar.m, ((ki7) obj).b, true, z);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cka.run():void");
     }
 
-    @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        return new eka(context);
+    public cka(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public cka(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public cka(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

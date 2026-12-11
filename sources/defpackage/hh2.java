@@ -1,30 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class hh2 implements mf2 {
-    public final TLObject a;
-    public final ai2 b;
+public final class hh2 extends of2 {
+    public final boolean[] d1;
+    public final long e1;
+    public final zh2 f1;
 
-    public hh2(ai2 ai2Var, TLObject tLObject) {
-        this.b = ai2Var;
-        this.a = tLObject;
+    public hh2(zh2 zh2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.f1 = zh2Var;
+        this.d1 = zArr;
+        this.e1 = j3;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            zh2 zh2Var = this.f1;
+            if (m41.a(zh2Var)) {
+                long j = this.e1;
+                if (j > 0) {
+                    TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
+                    if (X1 != null) {
+                        m41.C(X1.first_name, zh2Var).j();
+                        return;
+                    }
+                    return;
+                }
+                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
+                if (M0 != null) {
+                    m41.C(M0.title, zh2Var).j();
+                }
+            }
         }
     }
 }

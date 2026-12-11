@@ -1,12 +1,8 @@
 package defpackage;
 
 import android.app.Notification;
-import android.app.PendingIntent;
 public abstract class hv7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
-        }
-        return mediaStyle;
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addHistoricMessage(message);
     }
 }

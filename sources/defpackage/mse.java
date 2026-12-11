@@ -1,40 +1,121 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
-public abstract class mse {
-    public static float[] a;
+import sun.misc.Unsafe;
+public final class mse extends iic {
+    public final byte b;
 
-    public static int a(int i, boolean z) {
-        float f;
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        float f2 = fArr2[2];
-        if (z) {
-            f = -0.05f;
-        } else {
-            f = 0.07f;
-        }
-        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f3 = fArr3[1];
-        if (f3 > 0.1f && f3 <= 0.95f) {
-            if (f3 <= 0.5f) {
-                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
-            } else if (f3 > 0.8f) {
-                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
-            }
-        }
-        return Color.HSVToColor(a);
+    public mse(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (ate.g) {
+                    ate.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ate.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (ate.g) {
+                    ate.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ate.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (ate.g) {
+                    ate.c(obj, j, b);
+                    return;
+                } else {
+                    ate.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (ate.g) {
+                    ate.c(obj, j, b);
+                    return;
+                } else {
+                    ate.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (ate.g) {
+                    return ate.j(obj, j);
+                }
+                return ate.k(obj, j);
+            default:
+                if (ate.g) {
+                    return ate.j(obj, j);
+                }
+                return ate.k(obj, j);
+        }
     }
 }

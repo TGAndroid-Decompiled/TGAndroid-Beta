@@ -23,7 +23,7 @@ public final class ym6 implements View.OnClickListener {
         }
     }
 
-    public ym6(bn6 bn6Var, tm4 tm4Var) {
+    public ym6(bn6 bn6Var, w64 w64Var) {
         this.b = bn6Var;
     }
 }

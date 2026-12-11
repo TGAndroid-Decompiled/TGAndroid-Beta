@@ -32,7 +32,7 @@ public class TimestampAligner {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new bqb((byte) 18));
+        this.lifecycleLock.dispose(new xpb((byte) 19));
     }
 
     public long translateTimestamp(long j) {

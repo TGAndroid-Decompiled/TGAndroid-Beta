@@ -1,43 +1,61 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class tw5 {
-    public static final int[] a;
+import java.util.Iterator;
+public final class tw5 implements Iterable {
+    public static final tw5 d = new tw5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public tw5(int i, int i2, int i3) {
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = v5f.a(i, i2, i3);
+                this.c = i3;
+                return;
+            }
+            ih6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        ih6.i("Step must be non-zero.");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof tw5) {
+            if (!isEmpty() || !((tw5) obj).isEmpty()) {
+                tw5 tw5Var = (tw5) obj;
+                if (this.a == tw5Var.a && this.b == tw5Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        return false;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
         }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new sw5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

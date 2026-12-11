@@ -1,157 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
 import java.util.ArrayList;
-public final class uk8 extends dya {
-    public final yub V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public xm c0;
-    public boolean d0;
-    public qg6 e0;
-    public Layout f0;
-    private Path g0;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public interface uk8 {
+    void A(int i);
 
-    public uk8(Context context, sk8 sk8Var, yub yubVar, final zkc zkcVar, final blc blcVar) {
-        super(context);
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new hc6(this) {
-            public final uk8 b;
+    CharSequence B(int i);
 
-            {
-                this.b = this;
-            }
+    void C();
 
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = zkcVar;
-                uk8 uk8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((zkc) obj).a(clickableSpan, uk8Var);
-                        return;
-                    default:
-                        ((blc) obj).a(clickableSpan, uk8Var, new mk8(uk8Var, (byte) 1));
-                        return;
-                }
-            }
-        };
-        this.H = new hc6(this) {
-            public final uk8 b;
+    int D(int i, wmc wmcVar);
 
-            {
-                this.b = this;
-            }
+    void E(boolean z);
 
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = blcVar;
-                uk8 uk8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((zkc) obj).a(clickableSpan, uk8Var);
-                        return;
-                    default:
-                        ((blc) obj).a(clickableSpan, uk8Var, new mk8(uk8Var, (byte) 1));
-                        return;
-                }
-            }
-        };
-        this.V = yubVar;
-        acf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(k1f.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new sc7(sk8Var, (byte) 18));
-    }
+    void F();
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk8.dispatchDraw(android.graphics.Canvas):void");
-    }
+    int G();
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bn.release(this, this.c0);
-        this.W = y99.g(null, this.W);
-    }
+    boolean H();
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        yub yubVar = this.V;
-        if (yubVar != null && yubVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && yubVar.p0 == this) {
-                yubVar.V(canvas);
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            boolean z = true;
-            int i = 0;
-            this.c0 = bn.update(0, this, this.c0, getLayout());
-            this.W = y99.g(getLayout(), this.W);
-            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((x99[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), x99.class)).length <= 0) {
-                z = false;
-            }
-            this.a0 = z;
-            if (z) {
-                i = 32;
-            }
-            acf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
-            this.b0 = getLayout();
-        }
-    }
+    void I();
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = bn.update(0, this, this.c0, getLayout());
-        this.W = y99.g(getLayout(), this.W);
-    }
+    boolean J();
 
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
-        invalidate();
-    }
+    boolean K();
 
-    @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        if (z != isPressed()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
-        }
-    }
+    void L(int i, wmc wmcVar, boolean z, int i2, int i3, boolean z2);
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
+    vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    ca7 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(hw1 hw1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(wmc wmcVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    ys5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

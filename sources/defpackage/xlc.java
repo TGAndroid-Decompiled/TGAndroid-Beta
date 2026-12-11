@@ -1,32 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class xlc implements glc {
-    public final byte a;
-    public final OutputSerializedData b;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+public final class xlc extends Drawable.ConstantState {
+    public int a;
+    public wlc b;
+    public ColorStateList c;
+    public PorterDuff.Mode d;
+    public boolean e;
+    public Bitmap f;
+    public ColorStateList g;
+    public PorterDuff.Mode h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public Paint l;
 
-    public xlc(OutputSerializedData outputSerializedData, byte b) {
-        this.a = b;
-        this.b = outputSerializedData;
+    @Override
+    public int getChangingConfigurations() {
+        return this.a;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
-        switch (b) {
-            case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                return;
-            case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                return;
-            case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                return;
-            default:
-                outputSerializedData.writeString((String) obj);
-                return;
-        }
+    public final Drawable newDrawable() {
+        return new zlc(this);
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        return new zlc(this);
     }
 }

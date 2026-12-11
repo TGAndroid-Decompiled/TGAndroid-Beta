@@ -19,8 +19,8 @@ public final class rb5 implements DialogInterface.OnDismissListener {
         switch (b) {
             case 0:
                 e S = LaunchActivity.S();
-                if (xe5Var.n2 && (S instanceof kw1)) {
-                    ((kw1) S).ia(true, true);
+                if (xe5Var.n2 && (S instanceof hw1)) {
+                    ((hw1) S).ja(true, true);
                     return;
                 }
                 return;

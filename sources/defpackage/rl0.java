@@ -1,10 +1,11 @@
 package defpackage;
-public final class rl0 {
-    public final byte[] a;
-    public final byte[] b;
-
-    public rl0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+public abstract class rl0 extends uo6 {
+    @Override
+    public final void e(uo6 uo6Var) {
+        if (uo6Var instanceof rl0) {
+            this.b = uo6Var;
+        } else {
+            ih6.i("Parent of block must also be block (can not be inline)");
+        }
     }
 }

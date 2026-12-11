@@ -1,106 +1,127 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class oc9 extends gf9 {
-    public final Context c;
-    public final sc9 d;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class oc9 {
+    public static oc9 B;
+    public static oc9 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final mc9 b;
+    public final mc9 c;
+    public final mc9 d;
+    public final FrameLayout e;
+    public final oc9 f;
+    public float g;
+    public float h;
+    public final lc9 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final sc9 p;
+    public float q;
+    public float r;
+    public boolean s;
+    public final cc9 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public oc9(sc9 sc9Var, Context context) {
-        this.d = sc9Var;
-        this.c = context;
+    public oc9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.ec9 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.sc9 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, ec9, android.view.View, android.view.View, float, float, sc9, int, int, boolean):void");
     }
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
-        if (i != 3 && i != 2) {
-            return false;
-        }
-        return true;
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
     }
 
-    @Override
-    public final int b() {
-        int i;
-        sc9 sc9Var = this.d;
-        int i2 = sc9Var.f;
-        if (sc9Var.e < 0) {
-            i = sc9Var.getMediaDataController().h.size();
-        } else {
-            i = 0;
+    public static void b(boolean z) {
+        oc9 oc9Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                oc9Var = B;
+            } else {
+                oc9Var = C;
+            }
+            if (oc9Var != null) {
+                if (z) {
+                    oc9Var.c();
+                } else {
+                    oc9Var.l = true;
+                }
+            }
         }
-        return i2 + i + 1;
+        C = null;
+        B = null;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        sc9 sc9Var = this.d;
-        if (i == sc9Var.c) {
-            return 2;
-        }
-        if (i == sc9Var.e) {
-            return 3;
-        }
-        if (i != b() - 1) {
-            return 1;
-        }
-        return 4;
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.ec9 r15, defpackage.rg0 r16, android.view.View r17, float r18, float r19, defpackage.sc9 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc9.d(org.telegram.ui.ActionBar.e, ec9, rg0, android.view.View, float, float, sc9, int, int):void");
     }
 
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        int i2;
-        int i3;
-        if (d(i) != 1) {
+    public static int e() {
+        return (int) ((am.M(40.0f) * 2.0f) / am.p);
+    }
+
+    public static void f() {
+        oc9 oc9Var = B;
+        if (oc9Var != null) {
+            oc9Var.s = true;
+            oc9Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
+                return;
+            }
             return;
         }
-        sc9 sc9Var = this.d;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) sc9Var.getMediaDataController().h.get(i - sc9Var.d);
-        String str = tL_availableReaction.reaction;
-        i2 = ((e) sc9Var).currentAccount;
-        boolean contains = str.contains(dy6.d0(i2).S());
-        i3 = ((e) sc9Var).currentAccount;
-        ((fc0) ig9Var.a).a(tL_availableReaction, contains, i3);
+        g();
+        oc9 oc9Var2 = C;
+        if (oc9Var2 != null) {
+            View view = oc9Var2.v;
+            if (view instanceof td2) {
+                ((td2) view).N.b(oc9Var2.p);
+            } else if (view instanceof mm1) {
+                ((mm1) view).E0.b(oc9Var2.p);
+            }
+        }
     }
 
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        jq5 jq5Var;
-        rc9 rc9Var;
-        sc9 sc9Var = this.d;
-        Context context = this.c;
-        if (i == 0) {
-            jq5Var = ((e) sc9Var).parentLayout;
-            gzb gzbVar = new gzb(context, jq5Var, 2);
-            gzbVar.setImportantForAccessibility(4);
-            gzbVar.x = sc9Var;
-            rc9Var = gzbVar;
-        } else if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    rc9Var = new fc0(context, true, true);
-                } else {
-                    View q82Var = new q82(context, (byte) 22);
-                    q82Var.setTag(-33024);
-                    rc9Var = q82Var;
+    public static void g() {
+        oc9 oc9Var = C;
+        if (oc9Var != null && !oc9Var.s) {
+            oc9Var.s = true;
+            oc9Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
                 }
-            } else {
-                rc9 rc9Var2 = new rc9(sc9Var, context);
-                rc9Var2.a(false);
-                rc9Var = rc9Var2;
             }
-        } else {
-            wtb wtbVar = new wtb(context);
-            wtbVar.setText(kh6.M0(2131751310, null));
-            rc9Var = wtbVar;
         }
-        return new ig9(rc9Var);
+    }
+
+    public final void c() {
+        try {
+            boolean z = this.w;
+            lc9 lc9Var = this.i;
+            if (z) {
+                this.k.removeView(lc9Var);
+            } else {
+                am.E2(lc9Var);
+            }
+        } catch (Exception unused) {
+        }
     }
 }

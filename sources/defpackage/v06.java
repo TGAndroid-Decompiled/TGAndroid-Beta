@@ -1,24 +1,49 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public interface v06 extends rz2 {
-    vi2 attachChild(yi2 yi2Var);
+import sun.misc.Unsafe;
+public class v06 extends h16 {
+    public final boolean d;
 
-    void cancel(CancellationException cancellationException);
+    public v06() {
+        super(true);
+        wi2 wi2Var;
+        wi2 wi2Var2;
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = ay.a;
+        long j = h16.a;
+        vi2 vi2Var = (vi2) unsafe.getObjectVolatile(this, j);
+        if (vi2Var instanceof wi2) {
+            wi2Var = (wi2) vi2Var;
+        } else {
+            wi2Var = null;
+        }
+        if (wi2Var != null) {
+            h16 j2 = wi2Var.j();
+            while (!j2.s()) {
+                vi2 vi2Var2 = (vi2) ay.a.getObjectVolatile(j2, j);
+                if (vi2Var2 instanceof wi2) {
+                    wi2Var2 = (wi2) vi2Var2;
+                } else {
+                    wi2Var2 = null;
+                }
+                if (wi2Var2 != null) {
+                    j2 = wi2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
+    }
 
-    CancellationException getCancellationException();
+    @Override
+    public final boolean s() {
+        return this.d;
+    }
 
-    fga getChildren();
-
-    or3 invokeOnCompletion(fv4 fv4Var);
-
-    or3 invokeOnCompletion(boolean z, boolean z2, fv4 fv4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(gz2 gz2Var);
-
-    boolean start();
+    @Override
+    public final boolean t() {
+        return true;
+    }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class fnd {
-    private static boolean zzey = false;
-    protected int zzex;
+
+import android.os.IInterface;
+public interface fnd extends IInterface {
 }

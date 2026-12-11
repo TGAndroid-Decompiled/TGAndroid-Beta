@@ -1,52 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.o;
-public final class kw extends m28 {
-    public final mw c;
+public final class kw extends View {
+    public final lw a;
 
-    public kw(mw mwVar) {
-        this.c = mwVar;
+    public kw(lw lwVar, Activity activity) {
+        super(activity);
+        this.a = lwVar;
     }
 
     @Override
-    public final int b() {
-        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
-        if (pageblockslideshow == null) {
-            return 0;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        lw lwVar = this.a;
+        if (lwVar.e == null) {
+            return;
         }
-        return pageblockslideshow.items.size();
-    }
-
-    @Override
-    public final int c(Object obj) {
-        if (this.c.e.items.contains(((jw) obj).a)) {
-            return -1;
-        }
-        return -2;
-    }
-
-    @Override
-    public final Object e(wqc wqcVar, int i) {
-        uw uwVar;
-        mw mwVar = this.c;
-        ay ayVar = mwVar.y;
-        o oVar = mwVar.E;
-        TL_iv.PageBlock pageBlock = mwVar.e.items.get(i);
-        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-            zv zvVar = new zv(mwVar.getContext(), oVar, ayVar, 1);
-            zvVar.a((TL_iv.pageBlockPhoto) pageBlock, ayVar.F.cached_page, false, true);
-            uwVar = zvVar;
+        int b = lwVar.c.b();
+        int M2 = am.M(4.0f) + gp9.y(6.0f, b - 1, am.M(7.0f) * b);
+        float f = lwVar.x + lwVar.w;
+        if (M2 < getMeasuredWidth()) {
+            M = (getMeasuredWidth() - M2) / 2.0f;
         } else {
-            uw uwVar2 = new uw(mwVar.getContext(), oVar, ayVar, 1);
-            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
-            uwVar2.b(pageblockvideo, (vw) oVar.E.f(pageblockvideo.video_id), false, true);
-            uwVar = uwVar2;
+            int M3 = am.M(13.0f);
+            int measuredWidth = ((getMeasuredWidth() - am.M(8.0f)) / 2) / M3;
+            M = am.M(4.0f) - (Utilities.i(f - measuredWidth, Math.max(0, (b - (measuredWidth << 1)) - 1), 0.0f) * M3);
         }
-        wqcVar.addView(uwVar);
-        ?? obj = new Object();
-        obj.b = uwVar;
-        obj.a = pageBlock;
-        return obj;
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        for (int i = 0; i < lwVar.e.items.size(); i++) {
+            float max = Math.max(0.0f, 1.0f - Math.abs(i - f));
+            float M4 = (am.M(1.0f) * max) + am.M(2.0f);
+            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
+            canvas.drawCircle(am.M(4.0f) + M + (am.M(13.0f) * i), getMeasuredHeight() / 2.0f, M4, o.D1);
+        }
+        canvas.restore();
     }
 }

@@ -1,50 +1,64 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class cgc extends d6 {
-    public final fgc a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class cgc extends ReplacementSpan {
+    public final a04 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public cgc(fgc fgcVar) {
-        this.a = fgcVar;
+    public cgc(a04 a04Var) {
+        i5f.a(a04Var, "metadata cannot be null");
+        this.b = a04Var;
     }
 
     @Override
-    public final void b(int i) {
-        String M0;
-        jq5 jq5Var;
-        fgc fgcVar = this.a;
-        if (i == -1) {
-            if (fgcVar.H >= 0) {
-                jq5Var = ((e) fgcVar).parentLayout;
-                if (jq5Var.getFragmentStack().size() == 1) {
-                    fgcVar.N0();
-                    return;
-                }
-            }
-            fgcVar.finishFragment();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(fgcVar.getParentActivity());
-            TL_account.Password password = fgcVar.V;
-            if (password != null && password.has_password) {
-                M0 = kh6.M0(2131752560, null);
-            } else {
-                M0 = kh6.M0(2131752552, null);
-            }
-            String M02 = kh6.M0(2131752559, null);
-            String M03 = kh6.M0(2131754946, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.U = M0;
-            deVar.S = M02;
-            alertDialog$Builder.j(M03, new j1c(this, (byte) 4));
-            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-            fgcVar.showDialog(deVar);
-            TextView textView = (TextView) deVar.d(-1);
-            if (textView != null) {
-                lxb.X(textView, nwb.q7, null);
-            }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        rz3.a().getClass();
+        a04 a04Var = this.b;
+        k7d k7dVar = a04Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) k7dVar.d);
+        int i6 = a04Var.a << 1;
+        canvas.drawText((char[]) k7dVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        a04 a04Var = this.b;
+        nl7 b = a04Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
+        } else {
+            s = 0;
         }
+        this.c = abs / s;
+        nl7 b2 = a04Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
+        }
+        nl7 b3 = a04Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
+        }
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

@@ -1,48 +1,16 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class qy4 extends kr5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import android.view.MotionEvent;
+public interface qy4 {
+    void C();
 
-    public qy4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
-    }
+    boolean onDown(MotionEvent motionEvent);
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qy4.class == obj.getClass()) {
-                qy4 qy4Var = (qy4) obj;
-                if (Objects.equals(this.b, qy4Var.b) && this.c.equals(qy4Var.c) && this.d.equals(qy4Var.d) && Arrays.equals(this.e, qy4Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
+    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
 
-    public final int hashCode() {
-        int i;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return Arrays.hashCode(this.e) + lu2.i(lu2.i((527 + i) * 31, 31, this.c), 31, this.d);
-    }
+    void onLongPress(MotionEvent motionEvent);
 
-    @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
-    }
+    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    boolean onSingleTapUp(MotionEvent motionEvent);
 }

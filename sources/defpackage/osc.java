@@ -1,88 +1,100 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.KeyEvent;
+import org.telegram.messenger.voip.OrientationHelper;
 import org.telegram.messenger.voip.VoIPService;
-public final class osc implements vd, lsc, gz7, uvc {
-    public final byte a;
-    public final etc b;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class osc extends yuc {
+    private final Path s;
+    public final RectF w;
+    public tp x;
+    public final vsc y;
 
-    public osc(etc etcVar, byte b) {
-        this.a = b;
-        this.b = etcVar;
+    public osc(Activity activity, boolean z, vsc vscVar) {
+        super(activity);
+        this.y = vscVar;
+        this.c = new po((int[]) null);
+        this.a = activity;
+        setSystemUiVisibility(1792);
+        am.h2(activity);
+        OrientationHelper.cameraRotationDisabled = true;
+        if (!z) {
+            this.e = true;
+        }
+        this.s = new Path();
+        this.w = new RectF();
     }
 
     @Override
-    public final void c(vvc vvcVar) {
-        int i;
-        byte b = this.a;
-        etc etcVar = this.b;
-        switch (b) {
-            case 4:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    bm.r(etcVar.S0);
-                    etcVar.R0 = false;
-                    boolean isMicMute = sharedInstance.isMicMute();
-                    boolean z = !isMicMute;
-                    if (etcVar.w0.isTouchExplorationEnabled()) {
-                        if (!isMicMute) {
-                            i = 2131754724;
-                        } else {
-                            i = 2131754723;
-                        }
-                        vvcVar.announceForAccessibility(kh6.M0(i, null));
-                    }
-                    sharedInstance.setMicMute(z, false, true);
-                    etcVar.q0 = etcVar.p0;
-                    etcVar.y();
-                    return;
-                }
-                return;
-            default:
-                bm.r(etcVar.S0);
-                etcVar.R0 = false;
-                if (etcVar.b.checkSelfPermission("android.permission.CAMERA") != 0) {
-                    etcVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, 102);
-                    return;
-                } else {
-                    etcVar.t();
-                    return;
-                }
+    public final void dispatchDraw(Canvas canvas) {
+        vsc vscVar = this.y;
+        if (vscVar.E0 && getAlpha() != 0.0f) {
+            float scaleX = vscVar.d0.getScaleX() * vscVar.d0.getWidth();
+            float scaleY = vscVar.d0.getScaleY() * vscVar.d0.getHeight();
+            float x = vscVar.d0.getX() + ((vscVar.d0.getWidth() - scaleX) / 2.0f);
+            float y = vscVar.d0.getY() + ((vscVar.d0.getHeight() - scaleY) / 2.0f);
+            canvas.save();
+            this.s.rewind();
+            RectF rectF = this.w;
+            rectF.set(x, y, scaleX + x, scaleY + y);
+            float M = am.M(4.0f);
+            this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
+            this.s.close();
+            canvas.clipPath(this.s);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        VoIPServiceState sharedState;
+        vsc vscVar = this.y;
+        if (!vscVar.G0 && !vscVar.E0) {
+            int keyCode = keyEvent.getKeyCode();
+            if (keyCode == 4 && keyEvent.getAction() == 1) {
+                vscVar.g();
+                return true;
+            } else if ((keyCode == 25 || keyCode == 24) && vscVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
+                sharedState.stopRinging();
+                return true;
+            } else {
+                return super.dispatchKeyEvent(keyEvent);
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.y.l1) {
+            return;
+        }
+        super.draw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
+            this.x = t4.k(this, new gsc(this.y, (byte) 14));
         }
     }
 
     @Override
-    public final sbd f0(View view, sbd sbdVar) {
-        WindowInsets g = sbdVar.g();
-        etc etcVar = this.b;
-        etcVar.r0 = g;
-        ((FrameLayout.LayoutParams) etcVar.j0.getLayoutParams()).bottomMargin = etcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) etcVar.f0.getLayoutParams()).bottomMargin = etcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) etcVar.I.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) etcVar.J.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) etcVar.L.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop() + bm.M(56.0f);
-        ((FrameLayout.LayoutParams) etcVar.Y.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop() + bm.M(135.0f);
-        ((FrameLayout.LayoutParams) etcVar.O.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop() + bm.M(17.0f);
-        ((FrameLayout.LayoutParams) etcVar.E.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop() + bm.M(93.0f);
-        ((FrameLayout.LayoutParams) etcVar.P.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) etcVar.S.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop() + bm.M(118.0f);
-        ((FrameLayout.LayoutParams) etcVar.R.getLayoutParams()).topMargin = etcVar.r0.getSystemWindowInsetTop() + bm.M(380.0f);
-        ((FrameLayout.LayoutParams) etcVar.a0.getLayoutParams()).bottomMargin = etcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) etcVar.M0.getLayoutParams()).bottomMargin = etcVar.r0.getSystemWindowInsetBottom();
-        etcVar.Z.setInsets(etcVar.r0);
-        etcVar.a0.setInsets(etcVar.r0);
-        etcVar.s.requestLayout();
-        ysc yscVar = etcVar.o0;
-        if (yscVar != null) {
-            yscVar.setBottomPadding(etcVar.r0.getSystemWindowInsetBottom());
+    public final void onDetachedFromWindow() {
+        tp tpVar;
+        if (Build.VERSION.SDK_INT >= 33 && (tpVar = this.x) != null) {
+            t4.m(this, tpVar);
+            this.x = null;
         }
-        return sbd.b;
-    }
-
-    @Override
-    public final void m(de deVar, int i) {
-        this.b.u0.b();
+        super.onDetachedFromWindow();
     }
 }

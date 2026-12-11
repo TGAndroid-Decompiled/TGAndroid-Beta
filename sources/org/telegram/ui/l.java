@@ -19,42 +19,42 @@ public final class l extends zw0 {
         m mVar = this.U0;
         if (z) {
             if (mVar.r == null) {
-                fx fxVar = mVar.e;
-                zw zwVar = new zw(mVar.getContext());
-                mVar.r = zwVar;
-                fxVar.addView(zwVar, k1f.c(-1.0f, -1));
+                ex exVar = mVar.e;
+                yw ywVar = new yw(mVar.getContext());
+                mVar.r = ywVar;
+                exVar.addView(ywVar, b1f.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 12));
-                bm.W3(mVar.r, mVar.n, 1.0f, true, false);
+                am.W3(mVar.r, mVar.n, 1.0f, true, false);
             }
-            zw zwVar2 = mVar.r;
+            yw ywVar2 = mVar.r;
             if (getWebView() != null) {
                 str2 = getWebView().getUrl();
             } else {
                 str2 = null;
             }
-            TextView textView = zwVar2.e;
-            zwVar2.d.setText(kh6.M0(2131742413, null));
+            TextView textView = ywVar2.e;
+            ywVar2.d.setText(jh6.M0(2131742399, null));
             String r = zw0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = kh6.a0(null, null, 2131742414, Uri.parse(r).getAuthority());
+                M0 = jh6.a0(null, null, 2131742400, Uri.parse(r).getAuthority());
             } else {
-                M0 = kh6.M0(2131742416, null);
+                M0 = jh6.M0(2131742402, null);
             }
-            textView.setText(dy3.m(bm.V2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
-            zwVar2.f.setText(str);
-            zw zwVar3 = mVar.r;
-            int i = nwb.El;
-            if (bm.B(nwb.x0(null, i, false)) <= 0.721f) {
+            textView.setText(ay3.m(am.V2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            ywVar2.f.setText(str);
+            yw ywVar3 = mVar.r;
+            int i = jwb.El;
+            if (am.B(jwb.x0(null, i, false)) <= 0.721f) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            zwVar3.b(z2, false);
-            lxb.h(i, null, mVar.r);
+            ywVar3.b(z2, false);
+            hxb.h(i, null, mVar.r);
         }
-        zw zwVar4 = mVar.r;
+        yw ywVar4 = mVar.r;
         mVar.n = z;
-        bm.W3(zwVar4, z, 1.0f, true, false);
+        am.W3(ywVar4, z, 1.0f, true, false);
         invalidate();
     }
 
@@ -75,8 +75,8 @@ public final class l extends zw0 {
         o oVar = mVar.M;
         oVar.g0(true);
         if (mVar == oVar.v0[0]) {
-            tu tuVar = oVar.i0;
-            if (!tuVar.a0 && !tuVar.U) {
+            su suVar = oVar.i0;
+            if (!suVar.a0 && !suVar.U) {
                 ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
                 if (!articleViewer$WindowView.e && !articleViewer$WindowView.f) {
                     if (!oVar.G() && oVar.e0.size() <= 1) {
@@ -90,46 +90,46 @@ public final class l extends zw0 {
                             f = 0.0f;
                         }
                         oe0Var.c(true, f);
-                        tu tuVar2 = oVar.i0;
+                        su suVar2 = oVar.i0;
                         if (!mVar.s && oVar.e0.size() <= 1) {
                             z3 = false;
                         } else {
                             z3 = true;
                         }
-                        tuVar2.setBackButtonCached(z3);
+                        suVar2.setBackButtonCached(z3);
                         oVar.i0.Q.a();
                     }
                     oVar.i0.setHasForward(mVar.w);
-                    tu tuVar3 = oVar.i0;
+                    su suVar3 = oVar.i0;
                     m mVar2 = oVar.v0[0];
                     if (mVar2 != null && mVar2.d()) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    tuVar3.setIsTonsite(z4);
-                    tu tuVar4 = oVar.i0;
+                    suVar3.setIsTonsite(z4);
+                    su suVar4 = oVar.i0;
                     m mVar3 = oVar.v0[0];
                     if (mVar3 == null || !mVar3.c()) {
                         z5 = false;
                     }
-                    tuVar4.setIsLocal(z5);
+                    suVar4.setIsLocal(z5);
                 }
             }
         }
     }
 
     @Override
-    public final void H(vw0 vw0Var) {
-        this.U0.e.setWebView(vw0Var);
+    public final void H(uw0 uw0Var) {
+        this.U0.e.setWebView(uw0Var);
     }
 
     @Override
     public final void S(String str, boolean z) {
-        x6d x6dVar;
+        n6d n6dVar;
         m mVar = this.U0;
         o oVar = mVar.M;
-        if (oVar.i0 != null && mVar == oVar.v0[0] && (x6dVar = mVar.F) != null && x6dVar.b() == null) {
+        if (oVar.i0 != null && mVar == oVar.v0[0] && (n6dVar = mVar.F) != null && n6dVar.b() == null) {
             mVar.F.d(getWebView());
         }
         super.S(str, z);

@@ -1,52 +1,70 @@
 package defpackage;
 
-import android.media.AudioRecord;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 public final class zs6 implements Runnable {
     public final byte a;
-    public final MediaController b;
-    public final boolean c;
+    public final boolean[] b;
+    public final ce c;
 
-    public zs6(MediaController mediaController, boolean z, byte b) {
+    public zs6(ce ceVar, boolean[] zArr, byte b) {
         this.a = b;
-        this.b = mediaController;
-        this.c = z;
+        this.c = ceVar;
+        this.b = zArr;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
+        boolean[] zArr = this.b;
+        ce ceVar = this.c;
         switch (b) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                dr3 dr3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            dr3Var.b(new zs6(mediaController, z, (byte) 1));
-                            return;
-                        }
-                        return;
-                    }
-                    dr3Var.a(mediaController.P1);
-                    dr3Var.b(new ys6(mediaController, (byte) 5));
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                if (!zArr[0]) {
+                    ceVar.show();
                     return;
                 }
                 return;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mediaController.P(z);
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.J1;
+                if (!zArr[0]) {
+                    ceVar.show();
+                    return;
+                }
                 return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.J1;
+                try {
+                    if (ceVar.isShowing()) {
+                        ceVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.J1;
+                try {
+                    if (ceVar.isShowing()) {
+                        ceVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    lf4.g(e2, true);
+                    return;
+                }
         }
+    }
+
+    public zs6(boolean[] zArr, ce ceVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = ceVar;
     }
 }

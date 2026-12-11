@@ -1,3 +1,3 @@
 package defpackage;
-public interface apb {
+public final class apb extends RuntimeException {
 }

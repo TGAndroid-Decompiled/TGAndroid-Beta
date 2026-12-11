@@ -1,427 +1,358 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Point;
-import android.graphics.Shader;
-import android.net.Uri;
-import android.opengl.GLES20;
-import android.os.Looper;
 import android.text.TextUtils;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
-import java.io.File;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.webrtc.EglBase;
-import org.webrtc.VideoFileRenderer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSource;
-public final class rjc implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public rjc(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+import org.telegram.tgnet.tl.TL_account;
+public abstract class rjc {
+    public static boolean A(long j) {
+        if (j != 708513 && j != 1271266957) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void run() {
-        TLObject b2;
-        TLObject b22;
-        egb egbVar;
-        xo3 xo3Var;
-        int i;
-        float[] fArr;
-        ArrayList arrayList = null;
-        int i2 = 0;
-        switch (this.a) {
-            case 0:
-                sjc sjcVar = (sjc) this.c;
-                TLObject tLObject = (TLObject) this.b;
-                ArrayList arrayList2 = sjcVar.e;
-                ArrayList arrayList3 = sjcVar.d;
-                if (tLObject instanceof TLRPC.messages_Chats) {
-                    arrayList3.clear();
-                    arrayList3.addAll(((TLRPC.messages_Chats) tLObject).chats);
-                }
-                xi7.s1(sjcVar.a).d4(arrayList3, false);
-                sjcVar.c = false;
-                sjcVar.b = true;
-                int size = arrayList2.size();
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    ((Runnable) obj).run();
-                }
-                arrayList2.clear();
-                return;
-            case 1:
-                ikc ikcVar = (ikc) this.c;
-                TLObject tLObject2 = (TLObject) this.b;
-                ArrayList arrayList4 = ikcVar.a2;
-                arrayList4.clear();
-                ikcVar.m2 = -1;
-                if (tLObject2 instanceof TLRPC.TL_contacts_found) {
-                    TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject2;
-                    xi7 s1 = xi7.s1(ikcVar.a);
-                    s1.k4(tL_contacts_found.users, false);
-                    s1.d4(tL_contacts_found.chats, false);
-                    HashSet hashSet = new HashSet();
-                    ArrayList<TLRPC.Peer> arrayList5 = tL_contacts_found.my_results;
-                    int size2 = arrayList5.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        TLRPC.Peer peer = arrayList5.get(i3);
-                        i3++;
-                        long n = gi3.n(peer);
-                        if (!hashSet.contains(Long.valueOf(n)) && (b22 = s1.b2(n)) != null) {
-                            arrayList4.add(b22);
-                            hashSet.add(Long.valueOf(n));
-                        }
-                    }
-                    ArrayList<TLRPC.Peer> arrayList6 = tL_contacts_found.results;
-                    int size3 = arrayList6.size();
-                    while (i2 < size3) {
-                        TLRPC.Peer peer2 = arrayList6.get(i2);
-                        i2++;
-                        long n2 = gi3.n(peer2);
-                        if (!hashSet.contains(Long.valueOf(n2)) && (b2 = s1.b2(n2)) != null) {
-                            arrayList4.add(b2);
-                            hashSet.add(Long.valueOf(n2));
-                        }
-                    }
-                }
-                ikcVar.b1(true, true);
-                return;
-            case 2:
-                qd6 qd6Var = (qd6) this.b;
-                if (((gja) this.c).a instanceof i2) {
-                    qd6Var.cancel(false);
-                    return;
-                }
-                return;
-            case 3:
-                ((VideoAds) this.c).lambda$showPremium$19((ys8) this.b);
-                return;
-            case 4:
-                ((VideoAds) this.c).lambda$load$0((TLObject) this.b);
-                return;
-            case 5:
-                ((VideoAds) this.c).lambda$show$16((glc) this.b);
-                return;
-            case 6:
-                kj5.U0((Context) this.c, null, (f83) this.b, null);
-                return;
-            case 7:
-                VideoCapturerDevice.lambda$checkScreenCapturerSize$1((VideoCapturerDevice) this.c, (Point) this.b);
-                return;
-            case 8:
-                VideoFileRenderer.a((VideoFileRenderer) this.c, (VideoFrame) this.b);
-                return;
-            case 9:
-                VideoFileRenderer.c((VideoFileRenderer) this.c, (CountDownLatch) this.b);
-                return;
-            case 10:
-                doc docVar = (doc) this.c;
-                n84 n84Var = (n84) this.b;
-                Throwable cause = n84Var.getCause();
-                if ((cause instanceof is6) && (cause.toString().contains("av1") || cause.toString().contains("av01"))) {
-                    mf4.g(n84Var, true);
-                    mf4.d("av1 codec failed, we think this codec is not supported");
-                    xi7.e1().edit().putBoolean("unsupport_video/av01", true).commit();
-                    HashMap hashMap = doc.o0;
-                    if (hashMap != null) {
-                        hashMap.clear();
-                    }
-                    ArrayList arrayList7 = docVar.O;
-                    if (arrayList7 != null) {
-                        int i4 = 0;
-                        while (i4 < arrayList7.size()) {
-                            aoc aocVar = (aoc) arrayList7.get(i4);
-                            int i5 = 0;
-                            while (true) {
-                                ArrayList arrayList8 = aocVar.d;
-                                if (i5 < arrayList8.size()) {
-                                    coc cocVar = (coc) arrayList8.get(i5);
-                                    if (!TextUtils.isEmpty(cocVar.m) && !doc.C0(cocVar.m)) {
-                                        arrayList8.remove(i5);
-                                        i5--;
-                                    }
-                                    i5++;
-                                } else {
-                                    if (arrayList8.isEmpty()) {
-                                        arrayList7.remove(i4);
-                                        i4--;
-                                    }
-                                    i4++;
-                                }
-                            }
-                        }
-                        arrayList = arrayList7;
-                    }
-                    docVar.O = arrayList;
-                    if (arrayList != null) {
-                        docVar.j0(arrayList, docVar.P);
-                        return;
-                    }
-                    return;
-                }
-                TextureView textureView = docVar.n;
-                if (textureView != null && ((!docVar.F && (cause instanceof ks6)) || (cause instanceof job))) {
-                    docVar.F = true;
-                    if (docVar.d != null) {
-                        ViewGroup viewGroup = (ViewGroup) textureView.getParent();
-                        if (viewGroup != null) {
-                            int indexOfChild = viewGroup.indexOfChild(docVar.n);
-                            viewGroup.removeView(docVar.n);
-                            viewGroup.addView(docVar.n, indexOfChild);
-                        }
-                        er3 er3Var = docVar.b;
-                        if (er3Var != null) {
-                            er3Var.postRunnable(new inc(docVar, (byte) 3));
-                            return;
-                        }
-                        b94 b94Var = docVar.d;
-                        TextureView textureView2 = docVar.n;
-                        b94Var.y1();
-                        if (textureView2 != null && textureView2 == b94Var.X) {
-                            b94Var.y1();
-                            b94Var.i1();
-                            b94Var.q1(null);
-                            b94Var.f1(0, 0);
-                        }
-                        docVar.d.s1(docVar.n);
-                        ArrayList arrayList9 = docVar.O;
-                        if (arrayList9 != null) {
-                            docVar.j0(arrayList9, docVar.P);
-                        } else {
-                            boolean z = docVar.W;
-                            Uri uri = docVar.S;
-                            String str = docVar.U;
-                            if (z) {
-                                docVar.k0(uri, str, docVar.T, docVar.V);
-                            } else {
-                                docVar.i0(uri, str);
-                            }
-                        }
-                        docVar.g0();
-                        return;
-                    }
-                    return;
-                }
-                docVar.K.onError(docVar, n84Var);
-                return;
-            case 11:
-                ((doc) ((gu9) this.c).f).L.r(true, (float[]) this.b);
-                return;
-            case 12:
-                eoc eocVar = (eoc) this.c;
-                if (eocVar.b == ((egb[]) this.b)[0]) {
-                    if (xi7.e1().getBoolean("asr_video_captions", false) && (xo3Var = (egbVar = eocVar.b).f) != null && (DictationAsr.F((vo3) xo3Var.b) || DictationAsr.B((vo3) egbVar.f.b))) {
-                        eocVar.b();
-                    }
-                    eocVar.a.a();
-                    return;
-                }
-                return;
-            case 13:
-                eoc eocVar2 = (eoc) this.c;
-                if (eocVar2.b == ((egb) this.b) && eocVar2.d) {
-                    eocVar2.d();
-                    return;
-                }
-                return;
-            case 14:
-                String str2 = wkc.a;
-                ((w84) ((ooc) ((vec) this.c).c)).a.G.K((pm2) this.b);
-                return;
-            case 15:
-                zoc zocVar = (zoc) this.b;
-                String str3 = wkc.a;
-                b94 b94Var2 = ((w84) ((ooc) ((vec) this.c).c)).a;
-                b94Var2.k0 = zocVar;
-                b94Var2.m.e(25, new lc3(zocVar));
-                return;
-            case 16:
-                String str4 = wkc.a;
-                nc3 nc3Var = ((w84) ((ooc) ((vec) this.c).c)).a.s;
-                ok U = nc3Var.U();
-                nc3Var.V(U, 1030, new nw2(U, (Exception) this.b, (byte) 18));
-                return;
-            case 17:
-                String str5 = wkc.a;
-                nc3 nc3Var2 = ((w84) ((ooc) ((vec) this.c).c)).a.s;
-                ok U2 = nc3Var2.U();
-                nc3Var2.V(U2, 1019, new nw2(U2, (String) this.b, (byte) 25));
-                return;
-            case 18:
-                roc rocVar = (roc) this.c;
-                hf4.H(rocVar.s);
-                bm.f3(new rjc(rocVar, hf4.K((TLRPC.Document) this.b), (byte) 19));
-                return;
-            case 19:
-                roc rocVar2 = (roc) this.c;
-                rocVar2.e = (File) this.b;
-                rocVar2.a();
-                return;
-            case 20:
-                voc vocVar = (voc) this.c;
-                Bitmap bitmap = (Bitmap) this.b;
-                if (bitmap != null) {
-                    if (vocVar.x != null) {
-                        Bitmap bitmap2 = vocVar.w;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                        }
-                        vocVar.w = vocVar.x;
-                    }
-                    vocVar.x = bitmap;
-                    Bitmap bitmap3 = vocVar.x;
-                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                    BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
-                    vocVar.H = bitmapShader;
-                    bitmapShader.setLocalMatrix(vocVar.M);
-                    vocVar.K.setShader(vocVar.H);
-                    vocVar.invalidate();
-                    int M = bm.M(150.0f);
-                    float width = bitmap.getWidth() / bitmap.getHeight();
-                    if (width > 1.0f) {
-                        i = (int) (M / width);
-                    } else {
-                        M = (int) (M * width);
-                        i = M;
-                    }
-                    ViewGroup.LayoutParams layoutParams = vocVar.getLayoutParams();
-                    if (vocVar.getVisibility() != 0 || layoutParams.width != M || layoutParams.height != i) {
-                        layoutParams.width = M;
-                        layoutParams.height = i;
-                        vocVar.setVisibility(0);
-                        vocVar.requestLayout();
-                    }
-                }
-                vocVar.f = null;
-                return;
-            case 21:
-                ((VideoSource) this.c).lambda$setVideoProcessor$2((VideoFrame) this.b);
-                return;
-            case 22:
-                isc iscVar = (isc) this.c;
-                CountDownLatch countDownLatch = (CountDownLatch) this.b;
-                iscVar.getClass();
-                synchronized (EglBase.lock) {
-                    GLES20.glUseProgram(0);
-                }
-                ftc ftcVar = iscVar.w;
-                if (ftcVar != null) {
-                    ftcVar.d();
-                    iscVar.w = null;
-                }
-                evc evcVar = iscVar.s;
-                dvc dvcVar = evcVar.d;
-                dvcVar.a = null;
-                int[] iArr = dvcVar.b;
-                if (iArr != null) {
-                    GLES20.glDeleteTextures(3, iArr, 0);
-                    dvcVar.b = null;
-                }
-                evcVar.e = null;
-                iscVar.J.release();
-                if (iscVar.r != null) {
-                    iscVar.c("eglBase detach and release.");
-                    iscVar.r.detachCurrent();
-                    iscVar.r.release();
-                    iscVar.r = null;
-                }
-                iscVar.e.clear();
-                countDownLatch.countDown();
-                return;
-            case 23:
-                ((isc) this.c).c("Quitting render thread.");
-                ((Looper) this.b).quit();
-                return;
-            case 24:
-                isc iscVar2 = (isc) this.c;
-                c35 c35Var = (c35) this.b;
-                evc evcVar2 = iscVar2.s;
-                ftc ftcVar2 = iscVar2.w;
-                if (js8.A(ftcVar2) && ftcVar2.g != null && (fArr = ftcVar2.k) != null) {
-                    double asin = Math.asin(fArr[2]);
-                    if (asin < 1.5707963267948966d && asin > -1.5707963267948966d) {
-                        float[] fArr2 = ftcVar2.k;
-                        float f = fArr2[1];
-                        float f2 = fArr2[0];
-                    }
-                    float f3 = ftcVar2.l;
-                    int i6 = (int) (ftcVar2.i[0] / f3);
-                    int i7 = (int) (ftcVar2.j[0] / f3);
-                    GLES20.glBindFramebuffer(36160, ftcVar2.g[0]);
-                    GLES20.glFramebufferTexture2D(36160, 36064, 3553, ftcVar2.f[0], 0);
-                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect((i6 * i7) << 2);
-                    GLES20.glReadPixels(0, 0, i6, i7, 6408, 5121, allocateDirect);
-                    Bitmap createBitmap = Bitmap.createBitmap(i6, i7, Bitmap.Config.ARGB_8888);
-                    createBitmap.copyPixelsFromBuffer(allocateDirect);
-                    GLES20.glBindFramebuffer(36160, 0);
-                    yf5 yf5Var = (yf5) c35Var.b;
-                    if (createBitmap != null && createBitmap.getPixel(0, 0) != 0) {
-                        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(createBitmap.getWidth(), createBitmap.getHeight()) / 180));
-                        bm.f3(new di4(yf5Var, createBitmap, (byte) 28));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 25:
-                etc etcVar = (etc) this.c;
-                etcVar.V.a(new nsc(etcVar, (VoIPService) this.b, (byte) 1), true);
-                return;
-            case 26:
-                etc etcVar2 = (etc) this.c;
-                ValueAnimator valueAnimator = (ValueAnimator) this.b;
-                vtc.T = false;
-                vtc.b();
-                ViewPropertyAnimator duration = etcVar2.L.animate().setDuration(150L);
-                t63 t63Var = t63.f;
-                duration.setInterpolator(t63Var).start();
-                etcVar2.I.animate().alpha(1.0f).setDuration(150L).setInterpolator(t63Var).start();
-                etcVar2.J.animate().alpha(1.0f).setDuration(150L).setInterpolator(t63Var).start();
-                etcVar2.O.animate().alpha(1.0f).setDuration(150L).setInterpolator(t63Var).start();
-                etcVar2.Y.animate().alpha(1.0f).setDuration(150L).setInterpolator(t63Var).start();
-                etcVar2.j0.animate().alpha(1.0f).setDuration(150L).setInterpolator(t63Var).start();
-                etcVar2.h0.animate().alpha(1.0f).setDuration(350L).setInterpolator(t63Var).start();
-                etcVar2.i0.animate().alpha(1.0f).setDuration(350L).setInterpolator(t63Var).start();
-                etcVar2.M0.animate().alpha(1.0f).setDuration(350L).setInterpolator(t63Var).start();
-                valueAnimator.addListener(new usc(etcVar2, (byte) 2));
-                valueAnimator.setDuration(350L);
-                valueAnimator.setInterpolator(t63Var);
-                valueAnimator.start();
-                return;
-            case 27:
-                ((VoIPService) this.c).lambda$startScreenCapture$61((TLRPC.Updates) this.b);
-                return;
-            case 28:
-                ((VoIPService) this.c).lambda$startGroupCall$24((TL_update.TL_updateGroupCall) this.b);
-                return;
-            default:
-                ((VoIPService) this.c).lambda$startConferenceGroupCall$59((zt1) this.b);
-                return;
+    public static boolean B(TLRPC.User user) {
+        if (user != null) {
+            long j = user.id;
+            if (j == 708513 || j == 1271266957) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public static boolean C(long j) {
+        if (j != 333000 && j != 777000 && j != 42777) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean D(TLRPC.User user) {
+        if (user != null) {
+            if ((user instanceof TLRPC.TL_userSelf_old3) || user.self) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean a(TLRPC.UserFull userFull, TL_account.RequirementToContact requirementToContact) {
+        if (requirementToContact instanceof TL_account.requirementToContactEmpty) {
+            if (userFull.contact_require_premium || userFull.send_paid_messages_stars != 0) {
+                userFull.contact_require_premium = false;
+                userFull.flags2 &= -16385;
+                userFull.send_paid_messages_stars = 0L;
+                return true;
+            }
+        } else if (requirementToContact instanceof TL_account.requirementToContactPremium) {
+            if (!userFull.contact_require_premium || userFull.send_paid_messages_stars != 0) {
+                userFull.contact_require_premium = true;
+                userFull.flags2 &= -16385;
+                userFull.send_paid_messages_stars = 0L;
+                return true;
+            }
+        } else if (requirementToContact instanceof TL_account.requirementToContactPaidMessages) {
+            long j = ((TL_account.requirementToContactPaidMessages) requirementToContact).stars_amount;
+            if (userFull.contact_require_premium || userFull.send_paid_messages_stars != j) {
+                userFull.contact_require_premium = false;
+                userFull.flags2 |= 16384;
+                userFull.send_paid_messages_stars = j;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean b(long j) {
+        return c(li7.s1(djc.t0).Y1(j));
+    }
+
+    public static boolean c(TLRPC.UserFull userFull) {
+        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
+        if (userFull == null || userFull.id == djc.h(djc.t0).e() || (disallowedGiftsSettings = userFull.disallowed_stargifts) == null || !disallowedGiftsSettings.disallow_limited_stargifts || !disallowedGiftsSettings.disallow_unlimited_stargifts || !disallowedGiftsSettings.disallow_unique_stargifts || !disallowedGiftsSettings.disallow_premium_gifts) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean d(TL_account.RequirementToContact requirementToContact, TL_account.RequirementToContact requirementToContact2) {
+        if (requirementToContact instanceof TL_account.requirementToContactEmpty) {
+            requirementToContact = null;
+        }
+        if (requirementToContact2 instanceof TL_account.requirementToContactEmpty) {
+            requirementToContact2 = null;
+        }
+        if (requirementToContact == null) {
+            if (requirementToContact2 == null) {
+                return true;
+            }
+        } else if (requirementToContact2 != null) {
+            if ((requirementToContact instanceof TL_account.requirementToContactPremium) && (requirementToContact2 instanceof TL_account.requirementToContactPremium)) {
+                return true;
+            }
+            if (!(requirementToContact instanceof TL_account.requirementToContactPaidMessages) || !(requirementToContact2 instanceof TL_account.requirementToContactPaidMessages) || ((TL_account.requirementToContactPaidMessages) requirementToContact).stars_amount != ((TL_account.requirementToContactPaidMessages) requirementToContact2).stars_amount) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static String e(TLRPC.User user) {
+        String p = p(user);
+        if (p != null) {
+            String lowerCase = p.toLowerCase(Locale.ROOT);
+            if (lowerCase.endsWith("agent")) {
+                return jh6.M0(2131752919, null);
+            }
+            if (lowerCase.endsWith("game")) {
+                return jh6.M0(2131752917, null);
+            }
+            if (lowerCase.endsWith("app")) {
+                return jh6.M0(2131752918, null);
+            }
+            if (lowerCase.endsWith("ai")) {
+                return jh6.M0(2131752920, null);
+            }
+            if (lowerCase.endsWith("gay")) {
+                return jh6.M0(2131752916, null);
+            }
+        }
+        return jh6.M0(2131753143, null);
+    }
+
+    public static int f(TLRPC.User user) {
+        if (user == null) {
+            return 0;
+        }
+        TLRPC.PeerColor peerColor = user.color;
+        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 1) != 0) {
+            return peerColor.color;
+        }
+        return (int) (user.id % 7);
+    }
+
+    public static long g(TLRPC.User user) {
+        if (user != null) {
+            TLRPC.PeerColor peerColor = user.color;
+            if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 2) != 0) {
+                return peerColor.background_emoji_id;
+            }
+            return 0L;
+        }
+        return 0L;
+    }
+
+    public static Long h(TLRPC.EmojiStatus emojiStatus) {
+        if (emojiStatus == null) {
+            return null;
+        }
+        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
+            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
+            if ((tL_emojiStatus.flags & 1) != 0 && tL_emojiStatus.until <= ((int) (System.currentTimeMillis() / 1000))) {
+                return null;
+            }
+            return Long.valueOf(tL_emojiStatus.document_id);
+        } else if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
+        } else {
+            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+            if ((tL_emojiStatusCollectible.flags & 1) != 0 && tL_emojiStatusCollectible.until <= ((int) (System.currentTimeMillis() / 1000))) {
+                return null;
+            }
+            return Long.valueOf(tL_emojiStatusCollectible.document_id);
+        }
+    }
+
+    public static Long i(TLRPC.User user) {
+        if (user == null) {
+            return null;
+        }
+        return h(user.emoji_status);
+    }
+
+    public static String j(TLRPC.User user) {
+        return k(user, true);
+    }
+
+    public static String k(TLRPC.User user, boolean z) {
+        if (user != null && !z(user)) {
+            String str = user.first_name;
+            if (TextUtils.isEmpty(str)) {
+                str = user.last_name;
+            } else if (!z && str.length() <= 2) {
+                return px2.m(0, user.first_name, user.last_name);
+            }
+            if (!TextUtils.isEmpty(str)) {
+                return str;
+            }
+            return jh6.M0(2131749058, null);
+        }
+        return "DELETED";
+    }
+
+    public static String l(TLRPC.User user) {
+        if (user != null && !z(user)) {
+            String str = user.first_name;
+            if (TextUtils.isEmpty(str)) {
+                str = user.last_name;
+            }
+            if (str == null) {
+                return jh6.M0(2131749058, null);
+            }
+            int indexOf = str.indexOf(" ", 2);
+            if (indexOf >= 0) {
+                return str.substring(0, indexOf);
+            }
+            return str;
+        }
+        return jh6.M0(2131749058, null);
+    }
+
+    public static long m(TLRPC.User user) {
+        TLRPC.PeerColor peerColor = user.profile_color;
+        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 2) != 0) {
+            return peerColor.background_emoji_id;
+        }
+        return 0L;
+    }
+
+    public static int n(TLRPC.User user) {
+        if (user == null) {
+            return 0;
+        }
+        TLRPC.PeerColor peerColor = user.profile_color;
+        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 1) != 0) {
+            return peerColor.color;
+        }
+        return -1;
+    }
+
+    public static long o(TLRPC.User user) {
+        if (user != null) {
+            TLRPC.EmojiStatus emojiStatus = user.emoji_status;
+            if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
+                return ((TLRPC.TL_emojiStatusCollectible) emojiStatus).pattern_document_id;
+            }
+            TLRPC.PeerColor peerColor = user.profile_color;
+            if (peerColor != null && (peerColor.flags & 2) != 0) {
+                return peerColor.background_emoji_id;
+            }
+            return 0L;
+        }
+        return 0L;
+    }
+
+    public static String p(TLRPC.User user) {
+        if (user != null) {
+            if (!TextUtils.isEmpty(user.username)) {
+                return user.username;
+            }
+            if (user.usernames != null) {
+                for (int i = 0; i < user.usernames.size(); i++) {
+                    TLRPC.TL_username tL_username = user.usernames.get(i);
+                    if (tL_username != null && ((tL_username.active || tL_username.editable) && !TextUtils.isEmpty(tL_username.username))) {
+                        return tL_username.username;
+                    }
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static TL_account.RequirementToContact q(TLRPC.UserFull userFull) {
+        if (userFull.send_paid_messages_stars != 0) {
+            TL_account.requirementToContactPaidMessages requirementtocontactpaidmessages = new TL_account.requirementToContactPaidMessages();
+            requirementtocontactpaidmessages.stars_amount = userFull.send_paid_messages_stars;
+            return requirementtocontactpaidmessages;
+        } else if (userFull.contact_require_premium) {
+            return new TL_account.requirementToContactPremium();
+        } else {
+            return null;
+        }
+    }
+
+    public static String r(TLRPC.User user) {
+        if (user != null && !z(user)) {
+            String F2 = am.F2(am.D2(px2.m(0, user.first_name, user.last_name)));
+            if (F2.length() == 0 && !TextUtils.isEmpty(user.phone)) {
+                return gwb.k(new StringBuilder("+"), user.phone, qe8.g());
+            }
+            return F2;
+        }
+        return jh6.M0(2131749058, null);
+    }
+
+    public static boolean s(TLRPC.UserFull userFull) {
+        TLRPC.Photo photo;
+        if (userFull != null && (photo = userFull.fallback_photo) != null && !(photo instanceof TLRPC.TL_photoEmpty)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean t(String str, TLRPC.User user) {
+        if (user != null && str != null) {
+            if (str.equalsIgnoreCase(user.username)) {
+                return true;
+            }
+            if (user.usernames != null) {
+                for (int i = 0; i < user.usernames.size(); i++) {
+                    TLRPC.TL_username tL_username = user.usernames.get(i);
+                    if (tL_username != null && tL_username.active && str.equalsIgnoreCase(tL_username.username)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean u(TLRPC.User user) {
+        if (user != null && user.id == 2666000) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean v(TLRPC.User user) {
+        if (user != null && user.bot) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean w(TLRPC.User user) {
+        if (user != null && user.bot_forum_view) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean x(TLRPC.User user) {
+        if (user != null && user.bot_forum_view && user.bot_forum_can_manage_topics) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean y(TLRPC.User user) {
+        if (!(user instanceof TLRPC.TL_userContact_old2) && !user.contact && !user.mutual_contact) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean z(TLRPC.User user) {
+        if (user != null && !(user instanceof TLRPC.TL_userDeleted_old2) && !(user instanceof TLRPC.TL_userEmpty) && !user.deleted) {
+            return false;
+        }
+        return true;
     }
 }

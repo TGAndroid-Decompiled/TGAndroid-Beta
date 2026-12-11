@@ -2,17 +2,17 @@ package defpackage;
 
 import android.net.Uri;
 import org.telegram.ui.o;
-public final class mu implements ykc {
+public final class mu implements pkc {
     public final o a;
     public final String b;
     public final boolean[] c;
-    public final su d;
+    public final ru d;
 
-    public mu(o oVar, String str, boolean[] zArr, su suVar) {
+    public mu(o oVar, String str, boolean[] zArr, ru ruVar) {
         this.a = oVar;
         this.b = str;
         this.c = zArr;
-        this.d = suVar;
+        this.d = ruVar;
     }
 
     @Override
@@ -22,16 +22,16 @@ public final class mu implements ykc {
             return Boolean.FALSE;
         }
         o oVar = this.a;
-        su suVar = this.d;
-        if (suVar != null) {
-            suVar.c = new ug2(oVar, suVar, (byte) 26);
+        ru ruVar = this.d;
+        if (ruVar != null) {
+            ruVar.c = new tg2(oVar, ruVar, (byte) 26);
         } else {
-            px pxVar = oVar.L;
-            if (pxVar != null) {
-                pxVar.a(true);
+            ox oxVar = oVar.L;
+            if (oxVar != null) {
+                oxVar.a(true);
             }
         }
-        v11.t(oVar.M, Uri.parse(str), true, true, false, suVar, null, true, true, false, false);
+        v11.t(oVar.M, Uri.parse(str), true, true, false, ruVar, null, true, true, false, false);
         return Boolean.TRUE;
     }
 }

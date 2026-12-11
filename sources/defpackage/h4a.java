@@ -1,48 +1,30 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class h4a implements TextView.OnEditorActionListener {
-    public final g4a a;
-    public final int b;
-    public final TLRPC.Reaction c;
-    public final de[] d;
-    public final View e;
+import androidx.appcompat.widget.SearchView;
+public final class h4a implements Runnable {
+    public final byte a;
+    public final SearchView b;
 
-    public h4a(g4a g4aVar, int i, TLRPC.Reaction reaction, de[] deVarArr, View view) {
-        this.a = g4aVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = deVarArr;
-        this.e = view;
+    public h4a(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                return;
+            default:
+                c73 c73Var = searchView.i0;
+                if (c73Var instanceof pnb) {
+                    c73Var.b(null);
+                    return;
+                }
+                return;
         }
-        g4a g4aVar = this.a;
-        String obj = g4aVar.getText().toString();
-        if (obj.length() > 12) {
-            bm.C3(g4aVar);
-            return true;
-        }
-        xi7.s1(this.b).x4(bd9.d(this.c), obj);
-        de[] deVarArr = this.d;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == m4a.I) {
-            m4a.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
     }
 }

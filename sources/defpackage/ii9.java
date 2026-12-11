@@ -1,12 +1,14 @@
 package defpackage;
-public final class ii9 {
-    public final rj6 a;
+public interface ii9 {
+    boolean A();
 
-    public ii9(rj6 rj6Var) {
-        this.a = rj6Var;
-    }
+    void K();
 
-    public final String toString() {
-        return "Removed[" + this.a + ']';
-    }
+    void L();
+
+    void t();
+
+    void u();
+
+    void v();
 }

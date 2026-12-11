@@ -1,5 +1,5 @@
 package defpackage;
-public final class sq extends es4 {
+public final class sq extends cs4 {
     public final br s;
     public final er w;
 
@@ -10,7 +10,7 @@ public final class sq extends es4 {
     }
 
     @Override
-    public final usa b() {
+    public final msa b() {
         return this.s;
     }
 

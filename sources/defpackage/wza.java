@@ -1,74 +1,76 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
 import org.telegram.tgnet.tl.TL_stars;
-public final class wza implements glc {
+public final class wza implements xkc {
     public final byte a;
-    public final h3b b;
+    public final d3b b;
+    public final w08[] c;
+    public final TL_stars.TL_starGiftUnique d;
 
-    public wza(h3b h3bVar, byte b) {
+    public wza(d3b d3bVar, w08[] w08VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = h3bVar;
+        this.b = d3bVar;
+        this.c = w08VarArr;
+        this.d = tL_starGiftUnique;
     }
 
     @Override
     public final void a(Object obj) {
-        TLRPC.Message message;
+        Boolean bool;
         byte b = this.a;
-        h3b h3bVar = this.b;
+        w08[] w08VarArr = this.c;
+        d3b d3bVar = this.b;
+        Long l = (Long) obj;
         switch (b) {
             case 0:
-                ((Boolean) obj).booleanValue();
-                h3bVar.dismiss();
-                return;
-            case 1:
-                if (((Boolean) obj).booleanValue()) {
-                    h3bVar.M0 = true;
-                }
-                h3bVar.dismiss();
-                return;
-            case 2:
-                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
-                if (stargiftupgradepreview == null) {
-                    h3bVar.getClass();
+                w08VarArr[0].dismiss();
+                Context context = d3bVar.getContext();
+                int i = d3bVar.a;
+                long longValue = l.longValue();
+                ewb ewbVar = d3bVar.H0;
+                l61 l61Var = d3bVar.b2;
+                Objects.requireNonNull(l61Var);
+                vn7 vn7Var = new vn7(l61Var, (byte) 6);
+                m41 j = d3bVar.j();
+                nza nzaVar = new nza(d3bVar, (byte) 9);
+                HashMap hashMap = q08.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
+                    updatestargiftonchainprice.amount = longValue;
+                    String j2 = q08.j(tL_starGiftUnique);
+                    if (tL_starGiftUnique.onchain_sale) {
+                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
+                    } else {
+                        bool = null;
+                    }
+                    q08.s(context, i, updatestargiftonchainprice, bool, ewbVar, vn7Var, j, new f08(longValue, tL_starGiftUnique, context, i, ewbVar, j2, nzaVar), null);
                     return;
                 }
-                h3bVar.j3 = stargiftupgradepreview.sample_attributes;
-                h3bVar.k3 = stargiftupgradepreview.prices;
-                h3bVar.l3 = stargiftupgradepreview.next_prices;
-                h3bVar.Z1();
                 return;
             default:
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                h3bVar.E2 = false;
-                h3bVar.F2 = true;
-                if (savedStarGift != null) {
-                    h3bVar.h3 = Boolean.valueOf(savedStarGift.unsaved);
-                    pa7 pa7Var = h3bVar.y2;
-                    if (pa7Var != null && (message = pa7Var.k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                            boolean z = tL_messageActionStarGiftUnique.saved;
-                            boolean z2 = !savedStarGift.unsaved;
-                            if (z != z2) {
-                                tL_messageActionStarGiftUnique.saved = z2;
-                            } else {
-                                return;
-                            }
-                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                            boolean z3 = tL_messageActionStarGift.saved;
-                            boolean z4 = !savedStarGift.unsaved;
-                            if (z3 != z4) {
-                                tL_messageActionStarGift.saved = z4;
-                            } else {
-                                return;
-                            }
-                        }
-                        h3bVar.g2(pa7Var, null);
-                        return;
-                    }
+                w08VarArr[0].dismiss();
+                Context context2 = d3bVar.getContext();
+                int i2 = d3bVar.a;
+                long longValue2 = l.longValue();
+                ewb ewbVar2 = d3bVar.H0;
+                l61 l61Var2 = d3bVar.b2;
+                Objects.requireNonNull(l61Var2);
+                vn7 vn7Var2 = new vn7(l61Var2, (byte) 6);
+                m41 j3 = d3bVar.j();
+                nza nzaVar2 = new nza(d3bVar, (byte) 10);
+                HashMap hashMap2 = q08.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
+                    updatestargiftonchainprice2.amount = longValue2;
+                    q08.s(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, ewbVar2, vn7Var2, j3, new f08(tL_starGiftUnique2, longValue2, context2, i2, ewbVar2, q08.j(tL_starGiftUnique2), nzaVar2), null);
                     return;
                 }
                 return;

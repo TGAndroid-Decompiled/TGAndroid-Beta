@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(hbc hbcVar) {
+    public EncryptedFileDataSource(bbc bbcVar) {
         this();
-        if (hbcVar != null) {
-            addTransferListener(hbcVar);
+        if (bbcVar != null) {
+            addTransferListener(bbcVar);
         }
     }
 
@@ -53,34 +53,34 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Override
-    public long open(w93 w93Var) {
-        this.uri = w93Var.a;
-        File file = new File(w93Var.a.getPath());
+    public long open(u93 u93Var) {
+        this.uri = u93Var.a;
+        File file = new File(u93Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = hf4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), bh4.o(name, ".key")));
+        Pattern pattern = gf4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), ah4.o(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
-        encryptedFileInputStream.skip(w93Var.e);
+        encryptedFileInputStream.skip(u93Var.e);
         int length = (int) file.length();
-        transferInitializing(w93Var);
-        long j = w93Var.e;
+        transferInitializing(u93Var);
+        long j = u93Var.e;
         long j2 = length;
         if (j <= j2) {
             int i = (int) (j2 - j);
             this.bytesRemaining = i;
-            long j3 = w93Var.f;
+            long j3 = u93Var.f;
             if (j3 != -1) {
                 this.bytesRemaining = (int) Math.min(i, j3);
             }
             this.opened = true;
-            transferStarted(w93Var);
-            long j4 = w93Var.f;
+            transferStarted(u93Var);
+            long j4 = u93Var.f;
             if (j4 != -1) {
                 return j4;
             }
             return this.bytesRemaining;
         }
-        throw new t93(2008);
+        throw new r93(2008);
     }
 
     @Override

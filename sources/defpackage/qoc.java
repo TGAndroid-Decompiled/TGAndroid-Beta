@@ -1,23 +1,15 @@
 package defpackage;
+public final class qoc extends k43 {
+    public final o58 b;
+    public final o58 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-import android.graphics.drawable.Drawable;
-public final class qoc extends zo2 {
-    public final roc E;
-
-    public qoc(roc rocVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.E = rocVar;
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        roc rocVar = this.E;
-        boolean z = rocVar.d;
-        float f = rocVar.N;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
-        } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
-        }
+    public qoc(dac dacVar) {
+        super(dacVar);
+        this.b = new o58(rod.a);
+        this.c = new o58(4);
     }
 }

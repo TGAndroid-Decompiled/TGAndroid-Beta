@@ -1,28 +1,35 @@
 package defpackage;
+public final class mcb implements Runnable {
+    public final byte a;
+    public final adb b;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class mcb implements elc, flc {
-    public final StickersActivity a;
-
-    @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.l0((sgc) obj, (View) obj2);
+    public mcb(adb adbVar, byte b) {
+        this.a = b;
+        this.b = adbVar;
     }
 
     @Override
-    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (sgcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.r0((bcb) view);
-            z = true;
+    public final void run() {
+        byte b = this.a;
+        adb adbVar = this.b;
+        switch (b) {
+            case 0:
+                adbVar.j1.f();
+                return;
+            case 1:
+                adbVar.j1.f();
+                return;
+            case 2:
+                adbVar.dismiss();
+                rx6.d0(adbVar.a).i2(adbVar.getContext(), adbVar.I1, 1, adbVar.B1, false, false);
+                return;
+            case 3:
+                li7.s1(adbVar.a).I3("stickers", adbVar.B1, 1, null);
+                return;
+            default:
+                adbVar.dismiss();
+                rx6.d0(adbVar.a).i2(adbVar.getContext(), adbVar.I1, 1, adbVar.B1, false, false);
+                return;
         }
-        return Boolean.valueOf(z);
     }
 }

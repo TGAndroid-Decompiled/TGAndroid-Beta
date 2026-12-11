@@ -12,32 +12,32 @@ public final class id1 extends Drawable {
     public boolean e;
     public boolean f;
     public boolean g;
-    public final ia9 h;
-    public final wjb i;
-    public final wjb j;
+    public final z99 h;
+    public final rjb i;
+    public final rjb j;
 
-    public id1(wjb wjbVar, wjb wjbVar2) {
-        this.j = wjbVar;
+    public id1(rjb rjbVar, rjb rjbVar2) {
+        this.j = rjbVar;
         Paint paint = new Paint(1);
         this.a = paint;
         this.c = 1.0f;
-        this.i = wjbVar2;
-        ia9 ia9Var = new ia9(2131623976, bm.M(28.0f), bm.M(28.0f), false, null);
-        this.h = ia9Var;
-        ia9Var.p0 = true;
+        this.i = rjbVar2;
+        z99 z99Var = new z99(2131623976, am.M(28.0f), am.M(28.0f), false, null);
+        this.h = z99Var;
+        z99Var.p0 = true;
         paint.setColor(-2406842);
-        ia9Var.a0 = true;
-        ia9Var.M(-2406842, "Cup Red");
-        ia9Var.M(-2406842, "Box");
-        ia9Var.j();
+        z99Var.a0 = true;
+        z99Var.M(-2406842, "Cup Red");
+        z99Var.M(-2406842, "Box");
+        z99Var.j();
     }
 
     @Override
     public final void draw(Canvas canvas) {
         boolean z = this.g;
-        ia9 ia9Var = this.h;
+        z99 z99Var = this.h;
         if (z) {
-            ia9Var.setAlpha((int) (this.b * 255.0f * this.c));
+            z99Var.setAlpha((int) (this.b * 255.0f * this.c));
         }
         Paint paint = this.a;
         paint.setAlpha((int) (this.b * 255.0f * this.c));
@@ -58,12 +58,12 @@ public final class id1 extends Drawable {
             }
         }
         this.d = System.currentTimeMillis();
-        ia9Var.setBounds(getBounds());
+        z99Var.setBounds(getBounds());
         if (this.g) {
-            ia9Var.draw(canvas);
+            z99Var.draw(canvas);
         }
-        if (!this.g || !ia9Var.q()) {
-            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), bm.M(5.0f), paint);
+        if (!this.g || !z99Var.q()) {
+            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), am.M(5.0f), paint);
         }
         this.j.invalidate();
     }

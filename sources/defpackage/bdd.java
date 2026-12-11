@@ -1,38 +1,46 @@
 package defpackage;
+public final class bdd extends cdd {
+    public final transient int r;
+    public final transient int s;
+    public final cdd w;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-public final class bdd extends oed {
-    public final IBinder h;
-    public final tga n;
-
-    public bdd(tga tgaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = tgaVar;
+    public bdd(cdd cddVar, int i, int i2) {
+        super((byte) 0);
+        this.w = cddVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void b() {
-        ddd dddVar = (ddd) this.n.b;
-        dddVar.n = (IInterface) dddVar.i.a(this.h);
-        med medVar = dddVar.b;
-        int i = 0;
-        medVar.b("linkToDeath", new Object[0]);
-        try {
-            dddVar.n.asBinder().linkToDeath(dddVar.k, 0);
-        } catch (RemoteException e) {
-            medVar.a(e, "linkToDeath failed", new Object[0]);
-        }
-        dddVar.g = false;
-        ArrayList arrayList = dddVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        dddVar.d.clear();
+    public final Object get(int i) {
+        qcf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int i() {
+        return this.w.j() + this.r + this.s;
+    }
+
+    @Override
+    public final int j() {
+        return this.w.j() + this.r;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.w.k();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final cdd subList(int i, int i2) {
+        qcf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,31 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class g82 extends AnimatorListenerAdapter {
+import org.telegram.tgnet.tl.TL_stars;
+public final class g82 implements xkc {
     public final byte a;
-    public final x82 b;
+    public final xkc b;
 
-    public g82(x82 x82Var, byte b) {
+    public g82(xkc xkcVar, byte b) {
         this.a = b;
-        this.b = x82Var;
+        this.b = xkcVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        x82 x82Var = this.b;
+        xkc xkcVar = this.b;
         switch (b) {
             case 0:
-                x82Var.Q.setTranslationY(0.0f);
+                xkcVar.a(new vo8((String) obj));
                 return;
             case 1:
-                x82Var.Q.setTranslationY(0.0f);
+                u3d u3dVar = (u3d) obj;
+                if (u3dVar != null) {
+                    xkcVar.a(u3dVar);
+                    return;
+                }
+                return;
+            case 2:
+                String str = (String) obj;
+                la5.m("disconnect session", str);
+                xkcVar.a(str);
+                return;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                xkcVar.a(Boolean.valueOf(z));
+                return;
+            case 4:
+                xkcVar.a((TL_stars.StarGift) obj);
                 return;
             default:
-                x82Var.r1 = false;
-                x82Var.Q.setTranslationY(0.0f);
-                x82Var.o0();
+                xkcVar.a((Boolean) obj);
                 return;
         }
     }

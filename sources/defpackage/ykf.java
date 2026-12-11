@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ykf {
+public final class ykf extends tcd implements oof {
 }

@@ -1,50 +1,31 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-public abstract class hcf {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+import android.content.Context;
+public final class hcf implements dbf {
+    public final z76 a;
+    public final u9f b;
+
+    public hcf(Context context, u9f u9fVar) {
+        this.b = u9fVar;
+        z61 z61Var = z61.e;
+        pdc.b(context);
+        mdc c = pdc.a().c(z61Var);
+        if (z61.d.contains(new x54("json"))) {
+            new z76(new xbf(c, (byte) 0));
         }
-        return i2;
+        this.a = new z76(new xbf(c, (byte) 1));
     }
 
-    public static wl8 b(z58 z58Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, z58Var, false);
-        }
-        z58Var.y((int) z58Var.r(), StandardCharsets.UTF_8);
-        long r = z58Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = z58Var.y((int) z58Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (z58Var.A() & 1) == 0) {
-            throw c68.a("framing bit expected to be set", null);
-        }
-        return new wl8(strArr, (byte) 26);
-    }
-
-    public static boolean c(int i, z58 z58Var, boolean z) {
-        if (z58Var.a() < 7) {
-            if (!z) {
-                throw c68.a("too short header: " + z58Var.a(), null);
-            }
-            return false;
-        } else if (z58Var.A() != i) {
-            if (!z) {
-                throw c68.a("expected header type " + Integer.toHexString(i), null);
-            }
-            return false;
-        } else if (z58Var.A() == 118 && z58Var.A() == 111 && z58Var.A() == 114 && z58Var.A() == 98 && z58Var.A() == 105 && z58Var.A() == 115) {
-            return true;
+    @Override
+    public final void a(ny nyVar) {
+        xa0 xa0Var;
+        this.b.getClass();
+        ndc ndcVar = (ndc) this.a.get();
+        if (nyVar.b) {
+            xa0Var = xa0.a(nyVar.k());
         } else {
-            if (z) {
-                return false;
-            }
-            throw c68.a("expected characters 'vorbis'", null);
+            xa0Var = new xa0(null, nyVar.k(), ju8.b, null);
         }
+        ndcVar.a(xa0Var, new xpb((byte) 27));
     }
 }

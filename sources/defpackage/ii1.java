@@ -1,30 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ii1 {
-    public final xi7 a;
-    public final ConnectionsManager b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ii1 implements skc {
+    public final fj1 a;
+    public final int b;
+    public final View c;
 
-    public ii1(int i) {
-        this.a = xi7.s1(i);
-        this.b = ConnectionsManager.getInstance(i);
+    public ii1(fj1 fj1Var, int i, View view) {
+        this.a = fj1Var;
+        this.b = i;
+        this.c = view;
     }
 
-    public final void a(long j, glc glcVar) {
-        TL_stories.TL_premium_getBoostsStatus tL_premium_getBoostsStatus = new TL_stories.TL_premium_getBoostsStatus();
-        tL_premium_getBoostsStatus.peer = this.a.j1(j);
-        this.b.sendRequest(tL_premium_getBoostsStatus, new fi1(glcVar, (byte) 0));
-    }
-
-    public final void b(long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, glc glcVar) {
-        hi1 hi1Var = new hi1();
-        xi7 xi7Var = this.a;
-        xi7Var.y1(j);
-        hi1Var.j = j;
-        hi1Var.k = xi7Var.M0(Long.valueOf(-j));
-        rd rdVar = new rd(hi1Var, tL_premium_boostsStatus, glcVar, (byte) 7);
-        y0 y0Var = new y0(hi1Var, glcVar, (byte) 14);
-        ConnectionsManager.getInstance(njc.t0).sendRequest(new TL_stories.TL_premium_getMyBoosts(), new no0((glc) y0Var, xi7.s1(njc.t0), (glc) rdVar, (byte) 1));
+    @Override
+    public final void a(Object obj, Object obj2, Object obj3) {
+        boolean z;
+        Long l = (Long) obj;
+        Integer num = (Integer) obj2;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+        fj1 fj1Var = this.a;
+        int i = fj1Var.V;
+        int i2 = this.b;
+        if (i2 == i) {
+            fj1Var.n = l.longValue();
+            fj1Var.i1(true);
+        } else if (i2 == fj1Var.d0) {
+            fj1Var.x = l.longValue();
+            fj1Var.j1();
+        } else if (i2 == fj1Var.g0) {
+            if (l.longValue() == 0) {
+                fj1Var.E = null;
+            } else if (tL_starGiftUnique != null) {
+                TLRPC.TL_emojiStatusCollectible p0 = li7.p0(tL_starGiftUnique);
+                if (num != null) {
+                    p0.flags |= 1;
+                    p0.until = num.intValue();
+                }
+                fj1Var.E = p0;
+                fj1Var.s = -1;
+                fj1Var.x = 0L;
+            } else {
+                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                tL_emojiStatus.document_id = l.longValue();
+                if (num != null) {
+                    tL_emojiStatus.flags |= 1;
+                    tL_emojiStatus.until = num.intValue();
+                }
+                fj1Var.E = tL_emojiStatus;
+            }
+            fj1Var.j1();
+        }
+        fj1Var.f1(true);
+        ti1 ti1Var = (ti1) this.c;
+        long longValue = l.longValue();
+        if (tL_starGiftUnique != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ti1Var.c(longValue, z, true);
+        fj1Var.h1(true);
     }
 }

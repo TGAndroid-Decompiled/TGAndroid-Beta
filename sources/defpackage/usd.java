@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class usd {
-    public static final ib4[] a = {new ib4("app_client", 4), new ib4("carrier_auth", 1), new ib4("wear3_oem_companion", 1), new ib4("wear_consent", 2), new ib4("wear_consent_recordoptin", 1), new ib4("wear_consent_supervised", 1), new ib4("wear_fast_pair_account_key_sync", 1), new ib4("wear_get_related_configs", 1), new ib4("wear_get_node_id", 1), new ib4("wear_retry_connection", 1), new ib4("wear_set_cloud_sync_setting_by_node", 1), new ib4("wear_update_config", 1), new ib4("wear_update_connection_retry_strategy", 1), new ib4("wearable_services", 1)};
+public final class usd implements fy7 {
+    public static final usd a = new Object();
+
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

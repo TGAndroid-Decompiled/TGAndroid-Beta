@@ -1,44 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class q7a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final m9a b;
-    public final boolean c;
+import java.util.ArrayList;
+public final class q7a extends xp {
+    public final byte c;
+    public final e9a d;
 
-    public q7a(m9a m9aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = m9aVar;
-        this.c = z;
+    public q7a(e9a e9aVar, byte b) {
+        this.c = b;
+        this.d = e9aVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        m9a m9aVar = this.b;
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        e9a e9aVar = this.d;
         switch (b) {
             case 0:
-                i8a i8aVar = m9aVar.i0;
-                y7a y7aVar = m9aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
+                if (e9aVar.x0.indexOfKey(i) < 0 && e9aVar.A0.indexOfKey(i) < 0 && i != e9aVar.f && i != e9aVar.E && i != e9aVar.n && i != e9aVar.h && i != e9aVar.w && i != e9aVar.a && i != e9aVar.y) {
+                    if ((i >= e9aVar.F && i < e9aVar.G) || e9aVar.R) {
+                        return 8;
+                    }
+                    return 5;
                 }
-                float f = 1.0f - floatValue;
-                i8aVar.setAlpha(f);
-                i8aVar.setTranslationY(bm.M(8.0f) * floatValue);
-                y7aVar.setAlpha(floatValue);
-                y7aVar.setTranslationY(bm.M(8.0f) * f);
-                m9aVar.k0.setAlpha(y7aVar.getAlpha() * floatValue);
-                return;
+                return e9aVar.s0.J;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
+                o8a o8aVar = e9aVar.r0;
+                int d = o8aVar.d(i);
+                if (d == 6) {
+                    return e9aVar.s0.J;
                 }
-                m9aVar.k0.setAlpha(m9aVar.j0.getAlpha() * floatValue2);
-                return;
+                if (d == 5) {
+                    return 8;
+                }
+                e9a e9aVar2 = o8aVar.s;
+                if (e9aVar2.a0 == 14) {
+                    ArrayList arrayList = e9aVar2.D1;
+                    if (arrayList != null && i >= (i2 = o8aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    int i3 = o8aVar.c;
+                    if (i > i3 && (i - i3) - 1 < e9aVar2.E1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
     }
 }

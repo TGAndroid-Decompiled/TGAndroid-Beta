@@ -1,45 +1,39 @@
 package defpackage;
+public final class dn1 implements Runnable {
+    public final byte a = 1;
+    public final hw1 b;
+    public final int c;
+    public final ca7 d;
 
-import android.animation.ValueAnimator;
-public final class dn1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final kw1 b;
-
-    public dn1(kw1 kw1Var, byte b) {
-        this.a = b;
-        this.b = kw1Var;
+    public dn1(hw1 hw1Var, int i, ca7 ca7Var) {
+        this.b = hw1Var;
+        this.c = i;
+        this.d = ca7Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        kw1 kw1Var = this.b;
+        ca7 ca7Var = this.d;
+        int i = this.c;
+        hw1 hw1Var = this.b;
         switch (b) {
             case 0:
-                kw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kw1Var.Vc();
-                return;
-            case 1:
-                kw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kw1Var.N7();
-                return;
-            case 2:
-                kw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kw1Var.N7();
-                return;
-            case 3:
-                kw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kw1Var.Vc();
+                hw1Var.D4 = null;
+                ca7Var.k.replies.read_max_id = i;
                 return;
             default:
-                kw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yu1 yu1Var = kw1Var.m1;
-                if (yu1Var != null) {
-                    yu1Var.invalidate();
-                    kw1Var.A0.invalidate();
-                    return;
-                }
+                m41.b0(hw1Var).c(jh6.M0(2131754481, null)).j();
+                li7.s1(i).n0(false);
+                hw1Var.bb(ca7Var);
+                hw1Var.db(ca7Var);
                 return;
         }
+    }
+
+    public dn1(hw1 hw1Var, ca7 ca7Var, int i) {
+        this.b = hw1Var;
+        this.d = ca7Var;
+        this.c = i;
     }
 }

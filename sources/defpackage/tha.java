@@ -1,63 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 public final class tha {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+    public static final dk6 c = new dk6("SessionManager", null);
+    public final fod a;
+    public final Context b;
 
-    static {
-        String str = wkc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public tha(fod fodVar, Context context) {
+        this.a = fodVar;
+        this.b = context;
     }
 
-    public tha(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    public final void a(uha uhaVar) {
+        f5f.e("Must be called from the main thread.");
+        try {
+            fod fodVar = this.a;
+            zqd zqdVar = new zqd(uhaVar);
+            Parcel R = fodVar.R();
+            ztd.d(R, zqdVar);
+            fodVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", fod.class.getSimpleName());
         }
-        p5f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
+    public final void b(boolean z) {
+        dk6 dk6Var = c;
+        f5f.e("Must be called from the main thread.");
+        try {
+            Log.i(dk6Var.a, dk6Var.d("End session for %s", this.b.getPackageName()));
+            fod fodVar = this.a;
+            Parcel R = fodVar.R();
+            int i = ztd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            fodVar.V(R, 6);
+        } catch (RemoteException e) {
+            dk6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", fod.class.getSimpleName());
         }
-        return bundle;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final we1 c() {
+        f5f.e("Must be called from the main thread.");
+        nga d = d();
+        if (d != null && (d instanceof we1)) {
+            return (we1) d;
         }
-        if (!(obj instanceof tha)) {
-            return false;
-        }
-        tha thaVar = (tha) obj;
-        if (this.a == thaVar.a && Objects.equals(this.b, thaVar.b)) {
-            return true;
-        }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public tha(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final nga d() {
+        f5f.e("Must be called from the main thread.");
+        try {
+            fod fodVar = this.a;
+            Parcel T = fodVar.T(fodVar.R(), 1);
+            mq5 T2 = hy7.T(T.readStrongBinder());
+            T.recycle();
+            return (nga) hy7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", fod.class.getSimpleName());
+            return null;
+        }
     }
 }

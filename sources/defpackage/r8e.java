@@ -1,16 +1,17 @@
 package defpackage;
-public interface r8e {
-    Object a();
+public final class r8e implements fy7 {
+    public static final r8e a = new Object();
 
-    void b(Object obj);
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, rod rodVar);
-
-    void d(swd swdVar, swd swdVar2);
-
-    int e(swd swdVar);
-
-    boolean f(swd swdVar, swd swdVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,79 +1,34 @@
 package defpackage;
 
-import android.app.ApplicationExitInfo;
-import android.system.OsConstants;
-import j$.util.Objects;
-import j$.util.function.Predicate$CC;
-import java.io.File;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yh implements Predicate {
+import java.util.function.ToLongFunction;
+public final class yh implements ToLongFunction {
     public final byte a;
 
     public yh(byte b) {
         this.a = b;
     }
 
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
-    }
-
     @Override
-    public final boolean test(Object obj) {
-        boolean z;
-        boolean z2;
+    public final long applyAsLong(Object obj) {
         switch (this.a) {
             case 0:
-                return !pa7.d3(((pa7) obj).k);
+                return ((ca7) obj).a1();
             case 1:
-                return Objects.nonNull((TLObject) obj);
+                return Long.parseLong((String) obj);
             case 2:
-                if (((String) obj) == null) {
-                    return false;
-                }
-                return true;
+                return ((ow7) obj).e;
             case 3:
-                if (((Integer) obj).intValue() == 0) {
-                    return false;
-                }
-                return true;
+                return ((ow7) obj).e;
             case 4:
-                return ((File) obj).exists();
+                ca7 ca7Var = ((z9b) obj).b;
+                if (ca7Var == null) {
+                    return 0L;
+                }
+                return ca7Var.k.date;
             case 5:
-                return !((TL_stars.StarGift) obj).auction;
-            case 6:
-                if (((ApplicationExitInfo) obj).getReason() != 6) {
-                    return false;
-                }
-                return true;
+                return ((j1d) obj).I;
             default:
-                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
-                if (applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM")) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!z && !z2) {
-                    return false;
-                }
-                return true;
+                return ((j1d) obj).J;
         }
     }
 }

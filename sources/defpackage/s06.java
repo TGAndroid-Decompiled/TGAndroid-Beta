@@ -1,28 +1,21 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.YuvConverter;
-public final class s06 implements Runnable {
-    public final byte a;
-    public final ByteBuffer b;
+import java.io.Serializable;
+public enum s06 {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(w61.class, w61.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    public s06(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JavaI420Buffer.a(byteBuffer);
-                return;
-            default:
-                YuvConverter.a(byteBuffer);
-                return;
-        }
+    s06(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

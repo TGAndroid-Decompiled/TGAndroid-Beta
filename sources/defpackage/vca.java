@@ -1,24 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vca extends View {
-    public final TL_stars.StarGift a;
-    public final float b;
+import org.telegram.tgnet.TLRPC;
+public final class vca implements Runnable {
+    public final byte a;
+    public final ifa b;
+    public final TLRPC.Updates c;
+    public final TLRPC.Message d;
+    public final boolean e;
 
-    public vca(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    public vca(ifa ifaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = ifaVar;
+        this.c = updates;
+        this.d = message;
+        this.e = z;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        TLRPC.Updates updates = this.c;
+        ifa ifaVar = this.b;
+        switch (b) {
+            case 0:
+                ifaVar.getMessagesController().Z3(updates, false);
+                am.f3(new jda(ifaVar, message, z, (byte) 1));
+                return;
+            default:
+                ifaVar.getMessagesController().Z3(updates, false);
+                am.f3(new jda(ifaVar, message, z, (byte) 0));
+                return;
         }
     }
 }

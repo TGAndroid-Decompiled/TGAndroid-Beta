@@ -1,10 +1,30 @@
 package defpackage;
-public interface aka {
-    Object a(gz2 gz2Var);
 
-    Boolean b();
+import org.telegram.tgnet.TLRPC;
+public final class aka implements xkc {
+    public final byte a;
+    public final hv0 b;
+    public final TLRPC.Document c;
 
-    nu3 c();
+    public aka(hv0 hv0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = hv0Var;
+        this.c = document;
+    }
 
-    Double d();
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        hv0 hv0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                hv0Var.a(str, document);
+                return;
+            default:
+                hv0Var.a(str, document);
+                return;
+        }
+    }
 }

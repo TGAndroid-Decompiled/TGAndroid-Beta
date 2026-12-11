@@ -1,42 +1,19 @@
 package defpackage;
-public final class fic extends je3 {
-    public final gic F;
+public final class fic extends r58 {
+    public final bu5 c;
 
-    public fic(gic gicVar) {
-        this.F = gicVar;
+    public fic(String str, dh9 dh9Var) {
+        super(str, null, false, 1);
+        this.c = bu5.q(dh9Var);
     }
 
     @Override
-    public final void M() {
-        gic gicVar = this.F;
-        if (gicVar.g1()) {
-            gicVar.invalidate();
+    public final String getMessage() {
+        String message = super.getMessage();
+        bu5 bu5Var = this.c;
+        if (bu5Var.isEmpty()) {
+            return message;
         }
-        gicVar.M1();
-    }
-
-    @Override
-    public final void O() {
-        gic gicVar = this.F;
-        if (gicVar.g1()) {
-            gicVar.invalidate();
-        }
-        gicVar.M1();
-    }
-
-    @Override
-    public final void P(ig9 ig9Var) {
-        gic gicVar = this.F;
-        gicVar.invalidate();
-        gicVar.M1();
-    }
-
-    @Override
-    public final void Q() {
-        gic gicVar = this.F;
-        if (gicVar.g1()) {
-            gicVar.invalidate();
-        }
-        gicVar.M1();
+        return message + "\nsniff failures: " + bu5Var;
     }
 }

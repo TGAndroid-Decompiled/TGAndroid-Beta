@@ -1,30 +1,17 @@
 package defpackage;
+public final class p4f implements fy7 {
+    public static final p4f a = new Object();
 
-import java.util.Arrays;
-public final class p4f {
-    public final f4f a;
-    public final Integer b;
-
-    public p4f(yxa yxaVar) {
-        this.a = (f4f) yxaVar.b;
-        this.b = (Integer) yxaVar.c;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        if (!(obj instanceof p4f)) {
-            return false;
-        }
-        p4f p4fVar = (p4f) obj;
-        if (m4f.a(this.a, p4fVar.a) && m4f.a(this.b, p4fVar.b) && m4f.a(null, null) && m4f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw new ClassCastException();
     }
 }

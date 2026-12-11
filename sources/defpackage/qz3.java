@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class qz3 {
-    public abstract void a();
+public interface qz3 {
+    void c(bte bteVar);
 }

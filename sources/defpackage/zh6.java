@@ -1,62 +1,48 @@
 package defpackage;
+
+import org.telegram.messenger.a;
 public final class zh6 implements Runnable {
     public final byte a;
-    public final qi6 b;
+    public final pi6 b;
+    public final jp5 c;
 
-    public zh6(qi6 qi6Var, byte b) {
+    public zh6(pi6 pi6Var, jp5 jp5Var, byte b) {
         this.a = b;
-        this.b = qi6Var;
+        this.b = pi6Var;
+        this.c = jp5Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        qi6 qi6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                qi6Var.u0();
-                return;
-            case 1:
-                fp5 fp5Var = qi6Var.G;
-                if (fp5Var != null) {
-                    qi6Var.F.h(fp5Var);
-                    qi6Var.G = null;
-                    return;
-                }
-                return;
-            case 2:
-                qi6Var.x0();
-                return;
-            case 3:
-                qi6Var.getLocationController().o(0, qi6Var.m0, true);
-                qi6Var.y = false;
-                return;
-            case 4:
-                a65 a65Var = qi6Var.F;
-                if (a65Var != null) {
-                    a65Var.n(bm.M(70.0f), 0, bm.M(70.0f), qi6Var.o0());
-                }
-                if (!qi6Var.O.getRadiusSet()) {
-                    double d = qi6Var.M;
-                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
-                    dq4 dq4Var = qi6Var.L;
-                    if (i > 0) {
-                        dq4Var.F(d);
-                    } else if (dq4Var != null) {
-                        dq4Var.B();
-                        qi6Var.L = null;
+                pi6 pi6Var = this.b;
+                jp5 jp5Var = this.c;
+                if (pi6Var.H != null && pi6Var.getParentActivity() != null) {
+                    try {
+                        ((ao2) jp5Var).y();
+                        ((wcf) a.j()).initializeMaps(a.b);
+                        ((ao2) pi6Var.H).o(new cx(pi6Var, (byte) 9));
+                        pi6Var.x0 = true;
+                        if (pi6Var.y0) {
+                            ((ao2) pi6Var.H).B();
+                            return;
+                        }
+                        return;
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                        return;
                     }
                 }
-                qi6Var.O = null;
-                return;
-            case 5:
-                qi6Var.D0();
-                return;
-            case 6:
-                qi6Var.D0();
                 return;
             default:
-                bm.f3(new zh6(qi6Var, (byte) 1));
+                pi6 pi6Var2 = this.b;
+                jp5 jp5Var2 = this.c;
+                try {
+                    ((ao2) jp5Var2).y();
+                } catch (Exception unused) {
+                }
+                am.f3(new zh6(pi6Var2, jp5Var2, (byte) 0));
                 return;
         }
     }

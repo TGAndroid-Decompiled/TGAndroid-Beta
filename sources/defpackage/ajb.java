@@ -1,29 +1,50 @@
 package defpackage;
 public final class ajb implements Runnable {
-    public final byte a;
-    public final gkb b;
+    public final byte a = 1;
+    public final bjb b;
+    public final Runnable c;
+    public final boolean d;
 
-    public ajb(gkb gkbVar, byte b) {
-        this.a = b;
-        this.b = gkbVar;
+    public ajb(bjb bjbVar, Runnable runnable, boolean z) {
+        this.b = bjbVar;
+        this.c = runnable;
+        this.d = z;
     }
 
     @Override
     public final void run() {
+        int i;
         byte b = this.a;
-        gkb gkbVar = this.b;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        bjb bjbVar = this.b;
         switch (b) {
             case 0:
-                gkbVar.j0(false);
-                gkbVar.f2 = null;
-                return;
-            case 1:
-                gkbVar.j0(false);
-                gkbVar.f2 = null;
+                bjbVar.g(runnable, z);
                 return;
             default:
-                gkbVar.T();
+                runnable.run();
+                bkb bkbVar = bjbVar.a;
+                tl5 tl5Var = bkbVar.U0;
+                if (z) {
+                    i = 2131744233;
+                } else {
+                    i = 2131744234;
+                }
+                tl5Var.a.t(jh6.M0(i, null), false, true);
+                tl5Var.invalidate();
+                bkbVar.f(true, true);
+                bkbVar.d0(true);
+                bkbVar.J0.a(false, true);
+                bkbVar.K0.b(true, true);
+                bkbVar.i0(true, true);
                 return;
         }
+    }
+
+    public ajb(bjb bjbVar, boolean z, Runnable runnable) {
+        this.b = bjbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

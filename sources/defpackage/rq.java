@@ -24,7 +24,47 @@ public final class rq extends jj2 {
         this.r = qqVar;
     }
 
-    public final void S() {
+    @Override
+    public final void B(AttributeSet attributeSet, int i) {
+        super.B(attributeSet, 2130968924);
+        qq qqVar = this.r;
+        Context context = qqVar.getContext();
+        int[] iArr = u99.g;
+        op9 v = op9.v(context, attributeSet, iArr, 2130968924);
+        TypedArray typedArray = (TypedArray) v.c;
+        qpc.k(qqVar, qqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
+        Drawable o = v.o(0);
+        if (o != null) {
+            qqVar.setThumb(o);
+        }
+        Drawable m = v.m(1);
+        Drawable drawable = this.s;
+        if (drawable != null) {
+            drawable.setCallback(null);
+        }
+        this.s = m;
+        if (m != null) {
+            m.setCallback(qqVar);
+            m.setLayoutDirection(qqVar.getLayoutDirection());
+            if (m.isStateful()) {
+                m.setState(qqVar.getDrawableState());
+            }
+            T();
+        }
+        qqVar.invalidate();
+        if (typedArray.hasValue(3)) {
+            this.x = lt3.b(typedArray.getInt(3, -1), this.x);
+            this.E = true;
+        }
+        if (typedArray.hasValue(2)) {
+            this.w = v.l(2);
+            this.y = true;
+        }
+        v.y();
+        T();
+    }
+
+    public final void T() {
         Drawable drawable = this.s;
         if (drawable != null) {
             if (this.y || this.E) {
@@ -43,7 +83,7 @@ public final class rq extends jj2 {
         }
     }
 
-    public final void T(Canvas canvas) {
+    public final void U(Canvas canvas) {
         qq qqVar;
         int i;
         if (this.s != null) {
@@ -71,45 +111,5 @@ public final class rq extends jj2 {
                 canvas.restoreToCount(save);
             }
         }
-    }
-
-    @Override
-    public final void v(AttributeSet attributeSet, int i) {
-        super.v(attributeSet, 2130968924);
-        qq qqVar = this.r;
-        Context context = qqVar.getContext();
-        int[] iArr = da9.g;
-        kv9 v = kv9.v(context, attributeSet, iArr, 2130968924);
-        TypedArray typedArray = (TypedArray) v.c;
-        aqc.k(qqVar, qqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
-        Drawable p = v.p(0);
-        if (p != null) {
-            qqVar.setThumb(p);
-        }
-        Drawable n = v.n(1);
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            drawable.setCallback(null);
-        }
-        this.s = n;
-        if (n != null) {
-            n.setCallback(qqVar);
-            n.setLayoutDirection(qqVar.getLayoutDirection());
-            if (n.isStateful()) {
-                n.setState(qqVar.getDrawableState());
-            }
-            S();
-        }
-        qqVar.invalidate();
-        if (typedArray.hasValue(3)) {
-            this.x = nt3.b(typedArray.getInt(3, -1), this.x);
-            this.E = true;
-        }
-        if (typedArray.hasValue(2)) {
-            this.w = v.l(2);
-            this.y = true;
-        }
-        v.y();
-        S();
     }
 }

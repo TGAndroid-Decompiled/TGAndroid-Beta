@@ -1,12 +1,12 @@
 package defpackage;
 public final class c55 implements Runnable {
     public final byte a;
-    public final b14 b;
+    public final z04 b;
     public final int c;
 
-    public c55(b14 b14Var, int i, byte b) {
+    public c55(z04 z04Var, int i, byte b) {
         this.a = b;
-        this.b = b14Var;
+        this.b = z04Var;
         this.c = i;
     }
 
@@ -14,19 +14,19 @@ public final class c55 implements Runnable {
     public final void run() {
         byte b = this.a;
         int i = this.c;
-        b14 b14Var = this.b;
+        z04 z04Var = this.b;
         switch (b) {
             case 0:
-                b27 b27Var = ((e55) ((xo3) b14Var.f).d).d;
-                if (b27Var != null) {
-                    b27Var.j(i);
+                p17 p17Var = ((e55) ((wo3) z04Var.f).d).d;
+                if (p17Var != null) {
+                    p17Var.j(i);
                     return;
                 }
                 return;
             default:
-                b27 b27Var2 = ((e55) ((xo3) b14Var.f).d).d;
-                if (b27Var2 != null) {
-                    b27Var2.k(i);
+                p17 p17Var2 = ((e55) ((wo3) z04Var.f).d).d;
+                if (p17Var2 != null) {
+                    p17Var2.k(i);
                     return;
                 }
                 return;

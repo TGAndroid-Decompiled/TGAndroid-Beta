@@ -1,54 +1,104 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class uhc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class uhc extends y94 {
+    public final byte X;
+    public final Object Y;
 
-    public uhc(String str) {
-        int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
-        } else {
-            i = 0;
-        }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
-        } else {
-            jh6.j("Product type cannot be empty.");
-            throw null;
+    public uhc() {
+        super(100, false);
+        this.X = (byte) 2;
+        this.Y = new Object();
+    }
+
+    @Override
+    public final wua B1(int i) {
+        switch (this.X) {
+            case 2:
+                wua wuaVar = (wua) this.Y;
+                wuaVar.b = 100.0f;
+                wuaVar.a = 100.0f;
+                return wuaVar;
+            default:
+                return super.B1(i);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void S(mj2 mj2Var, wf9 wf9Var, View view, v4 v4Var) {
+        a55 a55Var;
+        switch (this.X) {
+            case 2:
+                super.S(mj2Var, wf9Var, view, v4Var);
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+                if (collectionItemInfo != null) {
+                    a55Var = new a55(collectionItemInfo);
+                } else {
+                    a55Var = null;
+                }
+                if (a55Var != null) {
+                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) a55Var.a;
+                    if (collectionItemInfo2.isHeading()) {
+                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.S(mj2Var, wf9Var, view, v4Var);
+                return;
         }
-        if (!(obj instanceof uhc)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((uhc) obj).a);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final int V0(wf9 wf9Var) {
+        byte b = this.X;
+        Object obj = this.Y;
+        switch (b) {
+            case 0:
+                if (((whc) obj).j3) {
+                    return am.q.y;
+                }
+                return super.V0(wf9Var);
+            case 1:
+                if (((whc) obj).j3) {
+                    return am.q.y;
+                }
+                return super.V0(wf9Var);
+            default:
+                return super.V0(wf9Var);
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return op9.l(sb, this.d, "}");
+    @Override
+    public final void y0(wf9 wf9Var, int[] iArr) {
+        switch (this.X) {
+            case 2:
+                super.y0(wf9Var, iArr);
+                iArr[1] = Math.max(iArr[1], ira.a(1) << 1);
+                return;
+            default:
+                super.y0(wf9Var, iArr);
+                return;
+        }
+    }
+
+    @Override
+    public final int z() {
+        switch (this.X) {
+            case 2:
+                return 0;
+            default:
+                return super.z();
+        }
+    }
+
+    public uhc(whc whcVar, int i, byte b) {
+        super(i, false);
+        this.X = b;
+        this.Y = whcVar;
     }
 }

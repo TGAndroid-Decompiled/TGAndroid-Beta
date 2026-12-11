@@ -19,10 +19,10 @@ public final class bc1 implements cc1 {
                 ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                ((fv4) obj).invoke(th);
+                ((dv4) obj).invoke(th);
                 return;
             default:
-                ((or3) obj).dispose();
+                ((nr3) obj).dispose();
                 return;
         }
     }
@@ -34,9 +34,9 @@ public final class bc1 implements cc1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((fv4) obj).getClass().getSimpleName() + '@' + ub3.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((dv4) obj).getClass().getSimpleName() + '@' + sb3.a(this) + ']';
             default:
-                return "DisposeOnCancel[" + ((or3) obj) + ']';
+                return "DisposeOnCancel[" + ((nr3) obj) + ']';
         }
     }
 }

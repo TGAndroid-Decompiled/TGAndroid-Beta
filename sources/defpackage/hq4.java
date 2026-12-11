@@ -1,23 +1,24 @@
 package defpackage;
+public final class hq4 implements vp4 {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final hob d;
 
-import java.io.Serializable;
-public final class hq4 implements xp4 {
-    public final byte a = 1;
-    public final xp4 b;
-    public final Serializable c;
-
-    public hq4(xp4 xp4Var, sg9 sg9Var) {
-        this.b = xp4Var;
-        this.c = sg9Var;
+    public hq4(vp4 vp4Var, qz2 qz2Var) {
+        this.b = qz2Var;
+        this.c = crd.b(qz2Var);
+        this.d = new rj1(vp4Var, null, (byte) 8);
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r10, defpackage.gz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hq4.c(java.lang.Object, gz2):java.lang.Object");
+    public final java.lang.Object c(java.lang.Object r12, defpackage.dz2 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hq4.c(java.lang.Object, dz2):java.lang.Object");
     }
 
-    public hq4(ea3 ea3Var, xp4 xp4Var) {
-        this.c = ea3Var;
-        this.b = xp4Var;
+    public hq4(gg9 gg9Var, vp4 vp4Var, da3 da3Var) {
+        this.b = gg9Var;
+        this.c = vp4Var;
+        this.d = da3Var;
     }
 }

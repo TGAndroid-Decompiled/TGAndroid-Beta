@@ -1,4 +1,4 @@
 package defpackage;
 public interface gv5 {
-    void a(String str, vo6 vo6Var);
+    fv5 Y1(it4 it4Var);
 }

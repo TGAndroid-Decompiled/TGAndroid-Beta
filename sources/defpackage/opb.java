@@ -1,69 +1,81 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.LaunchActivity;
-public final class opb extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_communities;
+public final class opb implements Vector.TLDeserializer {
+    public final byte a;
 
-    public opb(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
-    }
-
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            bm.E2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
+    public opb(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c != null && this.f) {
-            canvas.drawColor(-16777216);
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_username.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.Chat.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_sendAsPeer.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_sponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.Reaction.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.ThemeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_communities.CommunityPeer.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_dcOption.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.TL_peerBlocked.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.TL_contact.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_contactStatus.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_importedContact.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_popularContact.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.TL_topPeerCategoryPeers.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.InputPeer.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.EmojiKeyword.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.TL_factCheck.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_groupCallParticipantVideoSourceGroup.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_help_country.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_help_countryCode.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_help_peerColorOption.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
-            }
-        }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
-    }
-
-    @Override
-    public final void onMeasure(int r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.opb.onMeasure(int, int):void");
     }
 }

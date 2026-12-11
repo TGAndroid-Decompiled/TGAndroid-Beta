@@ -1,5 +1,8 @@
 package defpackage;
+public final class ug1 {
+    public final fh1 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class ug1 extends TLRPC.ChannelParticipant {
+    public ug1(fh1 fh1Var) {
+        this.a = fh1Var;
+    }
 }

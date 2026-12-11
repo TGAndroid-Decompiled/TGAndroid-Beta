@@ -1,24 +1,43 @@
 package defpackage;
-public final class nw0 implements glc {
-    public final byte a;
-    public final jw3 b;
 
-    public nw0(jw3 jw3Var, byte b) {
+import android.webkit.JsResult;
+public final class nw0 implements ud {
+    public final byte a;
+    public final boolean[] b;
+    public final JsResult c;
+
+    public nw0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = jw3Var;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void p(ce ceVar, int i) {
         byte b = this.a;
-        jw3 jw3Var = this.b;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                bm.w1(jw3Var);
-                bm.g3((Runnable) obj, 80L);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
                 return;
             default:
-                jw3Var.I(((Integer) obj).intValue());
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
                 return;
         }
     }

@@ -1,12 +1,8 @@
 package defpackage;
 public final class el7 {
-    public int a;
-    public int b;
-    public final int c;
+    public final dl7 a;
 
-    public el7(int i, int i2, int i3) {
-        this.c = i;
-        this.a = i2;
-        this.b = i3;
+    public el7(dl7 dl7Var) {
+        this.a = dl7Var;
     }
 }

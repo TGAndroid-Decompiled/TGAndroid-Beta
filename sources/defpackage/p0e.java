@@ -1,23 +1,42 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class p0e {
-    public static final s1e a = new Object();
-    public static final t1e b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) qde.l(j, obj);
-        if (list instanceof k0e) {
-            unmodifiableList = ((k0e) list).g();
-        } else if (s1e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class p0e extends h55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        qde.d(j, obj, unmodifiableList);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        if (queryLocalInterface instanceof r6e) {
+            return (r6e) queryLocalInterface;
+        }
+        return new r6e(iBinder);
     }
 
-    public abstract void b(swd swdVar, swd swdVar2, long j);
+    @Override
+    public final hb4[] f() {
+        return vxd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 261200000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
+    }
 }

@@ -1,192 +1,231 @@
 package defpackage;
+public abstract class ei0 implements co8 {
+    public boolean E;
+    public boolean F;
+    public b57 H;
+    public uf3 J;
+    public final byte b;
+    public ki9 d;
+    public int e;
+    public zn8 f;
+    public epb h;
+    public byte n;
+    public o0a r;
+    public sr4[] s;
+    public long w;
+    public long x;
+    public final Object a = new Object();
+    public final bq4 c = new bq4((byte) 2);
+    public long y = Long.MIN_VALUE;
+    public j0c G = j0c.a;
+    public long I = -9223372036854775807L;
 
-import android.os.SystemClock;
-import java.util.Arrays;
-import java.util.List;
-public abstract class ei0 implements n94 {
-    public static final wa g = new wa((byte) 7);
-    public final fac a;
-    public final int b;
-    public final int[] c;
-    public final ur4[] d;
-    public final long[] e;
-    public int f;
+    public ei0(int i) {
+        this.b = i;
+    }
 
-    public ei0(int i, fac facVar, int[] iArr) {
+    public final int A(bq4 bq4Var, zb3 zb3Var, int i) {
         boolean z;
-        ur4[] ur4VarArr;
-        int i2 = 0;
-        if (iArr.length > 0) {
+        if ((i & 1) != 0) {
             z = true;
         } else {
             z = false;
         }
-        p5f.p(z);
-        facVar.getClass();
-        this.a = facVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new ur4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            ur4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
+        o0a o0aVar = this.r;
+        o0aVar.getClass();
+        int r = o0aVar.r(bq4Var, zb3Var, i);
+        if (r == -4) {
+            if (zb3Var.isEndOfStream()) {
+                if (!z) {
+                    this.y = Long.MIN_VALUE;
+                }
+                if (this.E) {
+                    return -4;
+                }
+                return -3;
             }
-            ur4VarArr[i3] = facVar.d[iArr[i3]];
-            i3++;
+            long j = zb3Var.e + this.w;
+            zb3Var.e = j;
+            if (!z) {
+                this.y = Math.max(this.y, j);
+                return r;
+            }
+        } else if (r == -5) {
+            sr4 sr4Var = (sr4) bq4Var.c;
+            sr4Var.getClass();
+            long j2 = sr4Var.y;
+            if (j2 != Long.MAX_VALUE) {
+                rr4 a = sr4Var.a();
+                a.x = j2 + this.w;
+                bq4Var.c = new sr4(a);
+            }
         }
-        Arrays.sort(ur4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 < i4) {
-                this.c[i2] = facVar.a(this.d[i2]);
-                i2++;
+        return r;
+    }
+
+    public abstract void B(long j, long j2);
+
+    public final void C(sr4[] sr4VarArr, o0a o0aVar, long j, long j2, b57 b57Var) {
+        g5f.p(!this.E);
+        this.r = o0aVar;
+        this.H = b57Var;
+        J();
+        if (this.y == Long.MIN_VALUE) {
+            this.y = j;
+        }
+        this.s = sr4VarArr;
+        this.w = j2;
+        y(sr4VarArr, j, j2, b57Var);
+    }
+
+    public final void D(long j, boolean z, boolean z2) {
+        this.E = false;
+        this.x = j;
+        this.y = j;
+        if (!z2) {
+            if (F(j) != 0) {
+                z2 = true;
             } else {
-                this.e = new long[i4];
+                z2 = false;
+            }
+        }
+        s(j, z, z2);
+    }
+
+    public final int F(long j) {
+        o0a o0aVar = this.r;
+        o0aVar.getClass();
+        return o0aVar.n(j - this.w);
+    }
+
+    public int G(sr4 sr4Var) {
+        if ("application/x-camera-motion".equals(sr4Var.t)) {
+            return xz6.a(4, 0, 0, 0);
+        }
+        return xz6.a(0, 0, 0, 0);
+    }
+
+    public int H() {
+        return 0;
+    }
+
+    public boolean I(long j) {
+        return false;
+    }
+
+    public final void J() {
+        b57 b57Var;
+        if (!this.G.p() && (b57Var = this.H) != null) {
+            int b = this.G.b(b57Var.a);
+            if (b == -1) {
+                this.I = -9223372036854775807L;
                 return;
             }
+            this.I = this.G.f(b, new g0c(), false).d;
+            int i = b57Var.b;
+            if (i != -1) {
+                this.I = ga.c.a(i).e[b57Var.c];
+                return;
+            }
+            int i2 = b57Var.e;
+            if (i2 != -1) {
+                ga.c.a(i2).getClass();
+                this.I = 0L;
+                return;
+            }
+            return;
         }
+        this.I = -9223372036854775807L;
     }
 
-    @Override
-    public final boolean a(int i, long j) {
-        if (this.e[i] > j) {
+    public final defpackage.m84 e(java.lang.Throwable r11, defpackage.sr4 r12, boolean r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ei0.e(java.lang.Throwable, sr4, boolean, int):m84");
+    }
+
+    public long g(long j, long j2) {
+        if (this.n == 1) {
+            if (o() || n()) {
+                return 1000000L;
+            }
+            return 10000L;
+        }
+        return 10000L;
+    }
+
+    public cs6 h() {
+        return null;
+    }
+
+    public String i() {
+        return "CameraMotionRenderer";
+    }
+
+    public final boolean m() {
+        if (this.y == Long.MIN_VALUE) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final fac c() {
-        return this.a;
+    public boolean n() {
+        return m();
     }
 
-    @Override
-    public final int e(ur4 ur4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == ur4Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            ei0 ei0Var = (ei0) obj;
-            if (this.a.equals(ei0Var.a) && Arrays.equals(this.c, ei0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override
-    public final boolean g(long j, pj2 pj2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i == 0) {
-            int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-            this.f = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    @Override
-    public final ur4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override
-    public final ur4 n() {
-        return this.d[d()];
-    }
-
-    @Override
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        for (int i2 = 0; i2 < this.b && !a; i2++) {
-            if (i2 != i && !a(i2, elapsedRealtime)) {
-                a = true;
-            } else {
-                a = false;
-            }
-        }
-        if (!a) {
-            return false;
-        }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], wkc.a(elapsedRealtime, j));
+    public boolean o() {
         return true;
     }
 
-    @Override
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
-            }
+    public final boolean p() {
+        if (m()) {
+            return this.E;
         }
-        return -1;
+        o0a o0aVar = this.r;
+        o0aVar.getClass();
+        return o0aVar.j();
+    }
+
+    public abstract void q();
+
+    public abstract void s(long j, boolean z, boolean z2);
+
+    public final void u() {
+        uf3 uf3Var;
+        synchronized (this.a) {
+            uf3Var = this.J;
+        }
+        if (uf3Var != null) {
+            uf3Var.g.getClass();
+        }
+    }
+
+    public void f() {
+    }
+
+    public void t() {
+    }
+
+    public void v() {
+    }
+
+    public void w() {
+    }
+
+    public void x() {
+    }
+
+    public void z() {
+    }
+
+    public void E(float f, float f2) {
     }
 
     @Override
-    public void enable() {
+    public void d(int i, Object obj) {
     }
 
-    @Override
-    public void l() {
+    public void r(boolean z, boolean z2) {
     }
 
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void h(boolean z) {
-    }
-
-    @Override
-    public void q(float f) {
+    public void y(sr4[] sr4VarArr, long j, long j2, b57 b57Var) {
     }
 }

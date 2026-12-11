@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class s6f {
-    public static vw5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            vw5 vw5Var = vw5.d;
-            return vw5.d;
+public final class s6f implements fy7 {
+    public static final s6f a = new Object();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return new vw5(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

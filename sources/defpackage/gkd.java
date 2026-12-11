@@ -1,37 +1,58 @@
 package defpackage;
+public final class gkd extends qkd {
+    public final transient qkd r;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class gkd extends h55 {
+    public gkd(qkd qkdVar) {
+        super((byte) 3);
+        this.r = qkdVar;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        qkd qkdVar = this.r;
+        cif.a(i, qkdVar.size());
+        return qkdVar.get((qkdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        qkd qkdVar = this.r;
+        int lastIndexOf = qkdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof fjd) {
-            return (fjd) queryLocalInterface;
+        return (qkdVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        qkd qkdVar = this.r;
+        int indexOf = qkdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
         }
-        return new fjd(iBinder);
+        return (qkdVar.size() - 1) - indexOf;
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final int size() {
+        return this.r.size();
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    public final qkd y() {
+        return this.r;
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final qkd subList(int i, int i2) {
+        qkd qkdVar = this.r;
+        cif.b(i, i2, qkdVar.size());
+        return qkdVar.subList(qkdVar.size() - i2, qkdVar.size() - i).y();
     }
 }

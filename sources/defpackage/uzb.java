@@ -1,73 +1,40 @@
 package defpackage;
+public final class uzb implements il7 {
+    public final long a;
 
-import sun.misc.Unsafe;
-public final class uzb extends z06 {
-    public static final long h = cy.a.objectFieldOffset(uzb.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public or3 f;
-
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    public uzb(long j) {
+        this.a = j;
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final sr4 a() {
+        return null;
     }
 
     @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
-                return;
-            }
-            uzb uzbVar = this;
-            if (unsafe.compareAndSwapInt(uzbVar, h, intVolatile, 2)) {
-                uzbVar.e.interrupt();
-                unsafe.putIntVolatile(uzbVar, j, 3);
-                return;
-            }
-            this = uzbVar;
-        }
+    public final byte[] c() {
+        return null;
     }
 
-    public final void m() {
-        uzb uzbVar;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                uzbVar = this;
-            } else {
-                uzbVar = this;
-                if (unsafe.compareAndSwapInt(uzbVar, j, intVolatile, 1)) {
-                    or3 or3Var = uzbVar.f;
-                    if (or3Var != null) {
-                        or3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            }
-            this = uzbVar;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && uzb.class == obj.getClass() && this.a == ((uzb) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return z1f.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override
+    public final void b(sy6 sy6Var) {
     }
 }

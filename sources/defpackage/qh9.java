@@ -1,32 +1,21 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qh9 extends cu5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qh9 extends c4 {
+    public static final Parcelable.Creator<qh9> CREATOR = new s27((byte) 17);
+    public final Bundle a;
+    public ot b;
 
-    public qh9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public qh9(Bundle bundle) {
+        this.a = bundle;
     }
 
     @Override
-    public final Object get(int i) {
-        p5f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.b(parcel, 2, this.a);
+        i7f.s(parcel, r);
     }
 }

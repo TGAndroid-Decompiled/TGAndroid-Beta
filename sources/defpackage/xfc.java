@@ -1,70 +1,98 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xfc implements RequestDelegate {
-    public final byte a;
-    public final fgc b;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.util.Log;
+import java.io.File;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public class xfc extends bbf {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    public xfc(fgc fgcVar, byte b) {
-        this.a = b;
-        this.b = fgcVar;
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            xpb.f(e2);
+            return false;
+        }
+    }
+
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final fgc fgcVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        fgc fgcVar2 = fgcVar;
-                        switch (b2) {
-                            case 0:
-                                fgcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                fgcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
+    public Typeface a(Context context, kr4 kr4Var, Resources resources, int i) {
+        lr4[] lr4VarArr;
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (lr4 lr4Var : kr4Var.a) {
+                File c2 = ebf.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (ebf.a(c2, resources, lr4Var.f) && f(newInstance, c2.getPath(), lr4Var.b, lr4Var.c)) {
+                        c2.delete();
                     }
-                });
-                return;
-            case 1:
-                bm.f3(new agc(fgcVar, tL_error, (byte) 0));
-                return;
-            case 2:
-                bm.f3(new agc(fgcVar, tL_error, (byte) 1));
-                return;
-            case 3:
-                bm.f3(new agc(fgcVar, tL_error, (byte) 2));
-                return;
-            default:
-                fgcVar.getClass();
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        fgc fgcVar2 = fgcVar;
-                        switch (b2) {
-                            case 0:
-                                fgcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                fgcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance(a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                xpb.f(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            xpb.f(e3);
+            return null;
         }
+    }
+
+    @Override
+    public android.graphics.Typeface b(android.content.Context r3, defpackage.or4[] r4, int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xfc.b(android.content.Context, or4[], int):android.graphics.Typeface");
     }
 }

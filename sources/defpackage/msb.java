@@ -1,197 +1,155 @@
 package defpackage;
 
-import android.os.Handler;
-import java.nio.ByteBuffer;
-public final class msb extends mg0 {
-    public final gu9 i;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.ui.LaunchActivity;
+public final class msb {
+    public static volatile msb p;
+    public final Context a;
+    public final x27 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final vn6 h = new vn6();
+    public final vn6 i = new vn6();
+    public final vn6 j = new vn6();
+    public final vn6 k = new vn6();
+    public final vn6 l = new vn6();
+    public final ArrayList o = new ArrayList();
 
-    public msb(gu9 gu9Var) {
-        this.i = gu9Var;
-    }
-
-    @Override
-    public final void d(ByteBuffer byteBuffer) {
-        float f;
-        float f2;
-        float[] fArr;
-        int remaining = byteBuffer.remaining();
-        if (remaining == 0) {
-            return;
-        }
-        String str = wkc.a;
-        ByteBuffer order = byteBuffer.asReadOnlyBuffer().order(byteBuffer.order());
-        gu9 gu9Var = this.i;
-        float[] fArr2 = (float[]) gu9Var.d;
-        ms4 ms4Var = (ms4) gu9Var.c;
-        ByteBuffer byteBuffer2 = (ByteBuffer) gu9Var.e;
-        doc docVar = (doc) gu9Var.f;
-        xnc xncVar = docVar.L;
-        Handler handler = docVar.c0;
-        if (xncVar != null) {
-            if (order != x30.a && docVar.J) {
-                if (xncVar.l()) {
-                    int limit = order.limit();
-                    int i = 0;
-                    if (limit > 8192) {
-                        handler.removeCallbacksAndMessages(null);
-                        docVar.L.r(false, null);
-                    } else {
-                        byteBuffer2.put(order);
-                        int i2 = gu9Var.a + limit;
-                        gu9Var.a = i2;
-                        if (i2 >= 1024) {
-                            byteBuffer2.position(0);
-                            for (int i3 = 0; i3 < 1024; i3++) {
-                                fArr2[i3] = byteBuffer2.getShort() / 32768.0f;
-                            }
-                            byteBuffer2.rewind();
-                            gu9Var.a = 0;
-                            float f3 = 0.0f;
-                            if (fArr2.length != 1024) {
-                                f = 0.0f;
-                                f2 = 1.0f;
-                            } else {
-                                for (int i4 = 0; i4 < 1024; i4++) {
-                                    ms4Var.a[i4] = fArr2[ms4Var.f[i4]];
-                                    ms4Var.b[i4] = 0.0f;
-                                }
-                                int i5 = 1;
-                                while (i5 < ms4Var.a.length) {
-                                    float f4 = ms4Var.h[i5];
-                                    float f5 = ms4Var.g[i5];
-                                    float f6 = f3;
-                                    int i6 = i;
-                                    float f7 = 1.0f;
-                                    while (i6 < i5) {
-                                        float f8 = f3;
-                                        int i7 = i6;
-                                        while (true) {
-                                            float[] fArr3 = ms4Var.a;
-                                            if (i7 < fArr3.length) {
-                                                int i8 = i7 + i5;
-                                                float f9 = fArr3[i8];
-                                                float[] fArr4 = ms4Var.b;
-                                                float f10 = fArr4[i8];
-                                                float f11 = (f7 * f9) - (f6 * f10);
-                                                float f12 = (f9 * f6) + (f10 * f7);
-                                                fArr3[i8] = fArr3[i7] - f11;
-                                                fArr4[i8] = fArr4[i7] - f12;
-                                                fArr3[i7] = fArr3[i7] + f11;
-                                                fArr4[i7] = fArr4[i7] + f12;
-                                                i7 += i5 << 1;
-                                            }
-                                        }
-                                        f6 = (f6 * f4) + (f7 * f5);
-                                        i6++;
-                                        f7 = (f7 * f4) - (f6 * f5);
-                                        f3 = f8;
-                                    }
-                                    i5 <<= 1;
-                                    i = 0;
-                                }
-                                f = f3;
-                                f2 = 1.0f;
-                                int i9 = 0;
-                                while (true) {
-                                    fArr = ms4Var.c;
-                                    if (i9 >= fArr.length) {
-                                        break;
-                                    }
-                                    float f13 = ms4Var.a[i9];
-                                    float f14 = ms4Var.b[i9];
-                                    fArr[i9] = (float) Math.sqrt((f14 * f14) + (f13 * f13));
-                                    i9++;
-                                }
-                                if (ms4Var.e == 1) {
-                                    int length = fArr.length / ms4Var.d.length;
-                                    for (int i10 = 0; i10 < ms4Var.d.length; i10++) {
-                                        float f15 = f;
-                                        int i11 = 0;
-                                        while (i11 < length) {
-                                            int i12 = (i10 * length) + i11;
-                                            float[] fArr5 = ms4Var.c;
-                                            if (i12 < fArr5.length) {
-                                                f15 += fArr5[i12];
-                                                i11++;
-                                            }
-                                        }
-                                        ms4Var.d[i10] = f15 / (i11 + 1);
-                                    }
-                                }
-                            }
-                            float f16 = f;
-                            for (int i13 = 0; i13 < 1024; i13++) {
-                                float f17 = ms4Var.a[i13];
-                                float f18 = ms4Var.b[i13];
-                                float sqrt = ((float) Math.sqrt((f18 * f18) + (f17 * f17))) / 30.0f;
-                                if (sqrt > f2) {
-                                    sqrt = f2;
-                                } else if (sqrt < f) {
-                                    sqrt = f;
-                                }
-                                f16 += sqrt * sqrt;
-                            }
-                            float sqrt2 = (float) Math.sqrt(f16 / 1024.0f);
-                            float[] fArr6 = new float[7];
-                            fArr6[6] = sqrt2;
-                            int i14 = 0;
-                            if (sqrt2 < 0.4f) {
-                                while (i14 < 7) {
-                                    fArr6[i14] = f;
-                                    i14++;
-                                }
-                            } else {
-                                while (i14 < 6) {
-                                    int i15 = 170 * i14;
-                                    float f19 = ms4Var.a[i15];
-                                    float f20 = ms4Var.b[i15];
-                                    float sqrt3 = (float) (Math.sqrt((f20 * f20) + (f19 * f19)) / 30.0d);
-                                    fArr6[i14] = sqrt3;
-                                    if (sqrt3 > f2) {
-                                        fArr6[i14] = f2;
-                                    } else if (sqrt3 < f) {
-                                        fArr6[i14] = f;
-                                    }
-                                    i14++;
-                                }
-                            }
-                            if (System.currentTimeMillis() - gu9Var.b >= 64) {
-                                gu9Var.b = System.currentTimeMillis();
-                                handler.postDelayed(new rjc(gu9Var, fArr6, (byte) 11), 130L);
-                            }
-                        }
-                    }
-                }
-            } else {
-                handler.postDelayed(new inc(gu9Var, (byte) 4), 80L);
+    public msb(Context context) {
+        this.a = context;
+        int i = djc.t0;
+        this.c = i;
+        this.d = am.d1(li7.s1(i).Z3, "auto_lastSelectedDialog", 0L);
+        x27 x27Var = new x27(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = x27Var;
+        k27 k27Var = (k27) x27Var.b;
+        k27Var.a.setFlags(3);
+        x27Var.n0(new lsb(this), null);
+        k27Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        k27Var.a.setExtras(bundle);
+        x27Var.l0(true);
+        ArrayList arrayList = new ArrayList();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        ca7 ca7Var = MediaController.y().v0;
+        if (ca7Var != null) {
+            r3 = MediaController.y().H() ? 2477828L : 2477830L;
+            if (ca7Var.J3()) {
+                r3 |= 48;
             }
         }
-        l(remaining).put(byteBuffer).flip();
+        x27Var.r0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        x27Var.u0(uma.I0 ? 1 : 0);
+        ru7.e().a(new rx2(this, (byte) 4), ru7.h4);
     }
 
-    @Override
-    public final void i() {
-        m();
-    }
-
-    @Override
-    public final void j() {
-        m();
-    }
-
-    @Override
-    public final void k() {
-        m();
-    }
-
-    public final void m() {
-        if (isActive()) {
-            int i = this.b.a;
+    public static msb a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (msb.class) {
+                if (p == null) {
+                    p = new msb(musicBrowserService.getApplicationContext());
+                }
+            }
         }
+        return p;
     }
 
-    @Override
-    public final t30 h(t30 t30Var) {
-        return t30Var;
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (uma.r.length() > 0) {
+            if (!uma.w) {
+                if ((uma.x != 0 && (i = uma.A) != 0 && i + uma.x <= elapsedRealtime) || elapsedRealtime + 5 < uma.A) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(String str, cp6 cp6Var) {
+        long j;
+        if (!this.e) {
+            this.o.add(new ksb(str, cp6Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            zk7 a0 = zk7.a0(i);
+            a0.a.b(new hz8(this, a0, i, (byte) 26));
+            return;
+        }
+        if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                lf4.g(e, true);
+            }
+            if (j == 0 && this.j.f(j) == null) {
+                e(new j0b(this, cp6Var, str, (byte) 27), j);
+                return;
+            }
+            ((MediaBrowserService.Result) cp6Var.b).sendResult(d(str));
+        }
+        j = 0;
+        if (j == 0) {
+        }
+        ((MediaBrowserService.Result) cp6Var.b).sendResult(d(str));
+    }
+
+    public final java.util.ArrayList d(java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.msb.d(java.lang.String):java.util.ArrayList");
+    }
+
+    public final void e(Runnable runnable, long j) {
+        vn6 vn6Var = this.l;
+        ArrayList arrayList = (ArrayList) vn6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        vn6Var.k(j, arrayList2);
+        int i = this.c;
+        zk7 a0 = zk7.a0(i);
+        a0.a.b(new gd7(this, a0, j, i, (byte) 19));
+    }
+
+    public final void f() {
+        int i = uma.N0;
+        int i2 = 2;
+        if (i != 1) {
+            if (i != 2) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+        }
+        this.b.t0(i2);
     }
 }

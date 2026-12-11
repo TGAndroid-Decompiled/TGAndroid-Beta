@@ -1,8 +1,9 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class u00 extends View {
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class u00 extends FrameLayout {
     public final float a;
 
     public u00(Context context, float f) {
@@ -11,7 +12,10 @@ public final class u00 extends View {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), 1073741824), i2);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

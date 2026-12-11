@@ -1,84 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
 public final class oj0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public byte a;
+    public Object b;
 
-    public oj0(Context context, lj0 lj0Var, vec vecVar) {
-        this.a = context;
-        this.c = lj0Var;
-        this.d = vecVar;
-        this.e = new cpf(this, true);
-        this.f = new cpf(this, false);
+    public oj0(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    public final void a() {
-        this.a = null;
-        if (((jda) this.f) != null) {
-            Utilities.e.a((jda) this.f);
-        }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
-    }
-
-    public final Bitmap b(zs5 zs5Var) {
-        if (zs5Var == null) {
-            return null;
-        }
-        return c(zs5Var.c, zs5Var.a, zs5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap != null && !bitmap.isRecycled()) {
-            if (TextUtils.equals((String) this.a, str)) {
-                Bitmap bitmap2 = (Bitmap) this.c;
-                if (bitmap2 != null) {
-                    return bitmap2;
+    public final String a(vkf vkfVar) {
+        String str;
+        bwd bwdVar = (bwd) this.b;
+        byte b = this.a;
+        try {
+            if (bwdVar.E != null) {
+                rnd rndVar = bwdVar.E;
+                String packageName = bwdVar.C.getPackageName();
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b != 4) {
+                            if (b != 5) {
+                                if (b != 6) {
+                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
+                                } else {
+                                    str = "START_CONNECTION";
+                                }
+                            } else {
+                                str = "IS_FEATURE_SUPPORTED";
+                            }
+                        } else {
+                            str = "CONSUME_ASYNC";
+                        }
+                    } else {
+                        str = "ACKNOWLEDGE_PURCHASE";
+                    }
+                } else {
+                    str = "LAUNCH_BILLING_FLOW";
                 }
-                if (((jda) this.f) != null) {
-                    return null;
-                }
+                lvd lvdVar = new lvd(vkfVar);
+                vmd vmdVar = (vmd) rndVar;
+                Parcel X = vmdVar.X();
+                X.writeString(packageName);
+                X.writeString(str);
+                int i = tmd.a;
+                X.writeStrongBinder(lvdVar);
+                vmdVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
             }
-            if (((jda) this.f) != null) {
-                Utilities.e.a((jda) this.f);
-            }
-            this.a = str;
-            dr3 dr3Var = Utilities.e;
-            jda jdaVar = new jda(this, bitmap, i, i2, str, z);
-            this.f = jdaVar;
-            dr3Var.b(jdaVar);
-            return (Bitmap) this.c;
+            throw null;
+        } catch (Exception e) {
+            bwdVar.F(95, 28, gxd.p);
+            nud.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            vkfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        return null;
-    }
-
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
-        }
-        return c(imageReceiver.n(), imageReceiver.R, imageReceiver.V, imageReceiver.W, false);
-    }
-
-    public oj0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

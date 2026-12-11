@@ -1,28 +1,37 @@
 package defpackage;
+public final class hz8 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class hz8 implements mf2 {
-    public final bm3 a;
-    public final iz8 b;
+    public hz8(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+    }
 
-    public hz8(iz8 iz8Var, bm3 bm3Var) {
-        this.b = iz8Var;
-        this.a = bm3Var;
+    private final void a() {
+        am.f3(new cka((jzb) this.c, (lg2) this.d, this.b, qob.c(am.p, 2131623998, am.M(120.0f), am.M(140.0f), -16777216, 1), (byte) 14));
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        ProfileActivity profileActivity = this.b.b;
-        profileActivity.N1 = true;
-        this.a.removeSelfFromStack();
-        dv7 notificationCenter = profileActivity.getNotificationCenter();
-        int i2 = dv7.s;
-        notificationCenter.n(profileActivity, i2);
-        profileActivity.getNotificationCenter().k(i2, new Object[0]);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hz8.run():void");
     }
 
-    @Override
-    public final void a(TLRPC.User user) {
+    public hz8(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public hz8(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

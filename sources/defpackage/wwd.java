@@ -1,22 +1,17 @@
 package defpackage;
+public final class wwd implements fy7 {
+    public static final wwd a = new Object();
 
-import java.util.AbstractMap;
-public final class wwd extends tvd {
-    public final cxd r;
-
-    public wwd(cxd cxdVar) {
-        super((byte) 4);
-        this.r = cxdVar;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        kxd kxdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(kxdVar.c.x.get(i), kxdVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

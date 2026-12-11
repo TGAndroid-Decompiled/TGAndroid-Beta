@@ -1,31 +1,60 @@
 package defpackage;
-public final class t37 implements h47 {
-    public final byte a;
-    public final i47 b;
-    public final long c;
 
-    public t37(i47 i47Var, long j, byte b) {
-        this.a = b;
-        this.b = i47Var;
-        this.c = j;
+import j$.util.Objects;
+public final class t37 implements c27 {
+    public final x37 a;
+
+    public t37(x37 x37Var) {
+        this.a = x37Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && obj.getClass() == t37.class) {
+            return Objects.equals(this.a, ((t37) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 
     @Override
-    public final void a(p27 p27Var) {
-        byte b = this.a;
-        long j = this.c;
-        i47 i47Var = this.b;
-        switch (b) {
-            case 0:
-                q37 q37Var = i47Var.j;
-                q37Var.t();
-                q37Var.t.W((int) j);
-                return;
-            default:
-                q37 q37Var2 = i47Var.j;
-                q37Var2.t();
-                q37Var2.t.f(j);
-                return;
-        }
+    public final void e() {
+    }
+
+    @Override
+    public final void b(int i) {
+    }
+
+    @Override
+    public final void a(int i, zga zgaVar) {
+    }
+
+    @Override
+    public final void d(int i, l86 l86Var) {
+    }
+
+    @Override
+    public final void f(int i, qn8 qn8Var) {
+    }
+
+    @Override
+    public final void g(int i, yha yhaVar) {
+    }
+
+    @Override
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void h(int i, bo8 bo8Var, qn8 qn8Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void i(int i, vha vhaVar, boolean z, boolean z2, int i2) {
     }
 }

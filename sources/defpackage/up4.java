@@ -1,8 +1,4 @@
 package defpackage;
 public interface up4 {
-    void a(int i, int i2, int i3);
-
-    void b(int i, int i2, int i3);
-
-    int c(int i, int i2);
+    Object i(vp4 vp4Var, dz2 dz2Var);
 }

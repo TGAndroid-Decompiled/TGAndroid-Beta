@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
 public abstract class sn2 extends yn2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, fv4 fv4Var) {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, dv4 dv4Var) {
         iterable.getClass();
         sb.append(charSequence2);
         int i = 0;
@@ -19,12 +19,12 @@ public abstract class sn2 extends yn2 {
             if (i > 1) {
                 sb.append(charSequence);
             }
-            slb.a(sb, obj, fv4Var);
+            nlb.a(sb, obj, dv4Var);
         }
         sb.append(charSequence3);
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, fv4 fv4Var, int i) {
+    public static String f(Iterable iterable, String str, String str2, String str3, dv4 dv4Var, int i) {
         String str4;
         String str5;
         if ((i & 1) != 0) {
@@ -42,11 +42,11 @@ public abstract class sn2 extends yn2 {
             str5 = str3;
         }
         if ((i & 32) != 0) {
-            fv4Var = null;
+            dv4Var = null;
         }
         iterable.getClass();
         StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str6, str4, str5, "...", fv4Var);
+        e(iterable, sb, str6, str4, str5, "...", dv4Var);
         return sb.toString();
     }
 
@@ -54,9 +54,9 @@ public abstract class sn2 extends yn2 {
         Object next;
         iterable.getClass();
         if (i >= 0) {
-            j54 j54Var = j54.a;
+            h54 h54Var = h54.a;
             if (i == 0) {
-                return j54Var;
+                return h54Var;
             }
             if (iterable instanceof Collection) {
                 if (i >= ((Collection) iterable).size()) {
@@ -97,9 +97,9 @@ public abstract class sn2 extends yn2 {
                 }
                 return tn2.a(arrayList.get(0));
             }
-            return j54Var;
+            return h54Var;
         }
-        zma.i(bh4.n(i, "Requested element count ", " is less than zero."));
+        sma.i(ah4.n(i, "Requested element count ", " is less than zero."));
         return null;
     }
 
@@ -143,7 +143,7 @@ public abstract class sn2 extends yn2 {
         Object next;
         iterable.getClass();
         boolean z = iterable instanceof Collection;
-        j54 j54Var = j54.a;
+        h54 h54Var = h54.a;
         if (z) {
             Collection collection = (Collection) iterable;
             int size = collection.size();
@@ -158,7 +158,7 @@ public abstract class sn2 extends yn2 {
                 }
                 return tn2.a(next);
             }
-            return j54Var;
+            return h54Var;
         }
         if (z) {
             arrayList = new ArrayList((Collection) iterable);
@@ -173,7 +173,7 @@ public abstract class sn2 extends yn2 {
             }
             return tn2.a(arrayList.get(0));
         }
-        return j54Var;
+        return h54Var;
     }
 
     public static long[] l(Collection collection) {
@@ -196,7 +196,7 @@ public abstract class sn2 extends yn2 {
             int size = collection.size();
             if (size != 0) {
                 if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(sq6.b(collection.size()));
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(rq6.b(collection.size()));
                     i(iterable, linkedHashSet);
                     return linkedHashSet;
                 }
@@ -222,6 +222,6 @@ public abstract class sn2 extends yn2 {
                 return singleton2;
             }
         }
-        return m54.a;
+        return k54.a;
     }
 }

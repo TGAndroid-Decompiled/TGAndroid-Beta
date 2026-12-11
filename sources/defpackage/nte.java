@@ -1,38 +1,17 @@
 package defpackage;
+public final class nte implements fy7 {
+    public static final nte a = new Object();
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class nte implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
     }
 
-    public static nte d(byte... bArr) {
-        bArr.getClass();
-        cue cueVar = new cue(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return wgf.a(cueVar);
-        } finally {
-            try {
-                cueVar.close();
-            } catch (IOException unused) {
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final nte b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (nte) cls.cast(this);
-        }
-        throw new Exception(bh4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw new ClassCastException();
     }
 }

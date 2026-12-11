@@ -1,23 +1,29 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.util.SparseArray;
-import java.util.WeakHashMap;
-public abstract class ul9 {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final WeakHashMap b = new WeakHashMap(0);
-    public static final Object c = new Object();
+import java.io.Serializable;
+public final class ul9 implements Serializable {
+    public final Throwable a;
 
-    public static void a(tl9 tl9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
-        synchronized (c) {
-            WeakHashMap weakHashMap = b;
-            SparseArray sparseArray = (SparseArray) weakHashMap.get(tl9Var);
-            if (sparseArray == null) {
-                sparseArray = new SparseArray();
-                weakHashMap.put(tl9Var, sparseArray);
+    public ul9(Throwable th) {
+        th.getClass();
+        this.a = th;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ul9) {
+            if (fx5.a(this.a, ((ul9) obj).a)) {
+                return true;
             }
-            sparseArray.append(i, new sl9(colorStateList, tl9Var.a.getConfiguration(), theme));
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "Failure(" + this.a + ')';
     }
 }

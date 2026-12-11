@@ -1,52 +1,85 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-public final class q7c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final f8c c;
+import android.view.View;
+import java.util.HashMap;
+public final class q7c extends View {
+    public final HashMap a;
+    public final r7c b;
 
-    public q7c(f8c f8cVar, boolean z, byte b) {
-        this.a = b;
-        this.c = f8cVar;
-        this.b = z;
+    public q7c(r7c r7cVar, Activity activity) {
+        super(activity);
+        this.b = r7cVar;
+        this.a = new HashMap();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
         float f;
-        int i;
-        byte b = this.a;
-        f8c f8cVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (z) {
-                    f = 1.0f;
+        int M;
+        boolean z;
+        int i5;
+        z7c z7cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M2 = am.M(64.0f);
+        int i6 = 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < z7cVar.b.size(); i8++) {
+            if (z7cVar.b.get(i8) != null && ((s7c) z7cVar.b.get(i8)).c != null) {
+                String str = ((s7c) z7cVar.b.get(i8)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    int i9 = 50;
+                    if (!jh6.a0) {
+                        if (z7cVar.isInPreviewMode()) {
+                            i5 = 11;
+                        } else {
+                            i5 = 50;
+                        }
+                        f = i5 + 4;
+                    } else {
+                        f = 18.0f;
+                    }
+                    int M3 = size - am.M(f);
+                    if (!jh6.a0) {
+                        M = am.M(22.0f);
+                    } else {
+                        if (z7cVar.isInPreviewMode()) {
+                            i9 = 11;
+                        }
+                        M = am.M(i9 + 13);
+                    }
+                    if (jwb.A0[0].measureText(str) <= (M3 - M) - ((int) Math.ceil(jwb.H0.measureText("00:00")))) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    hashMap.put(str, bool);
+                }
+                if (!bool.booleanValue()) {
+                    i4 = 20;
                 } else {
-                    f = 0.0f;
+                    i4 = 0;
                 }
-                f8cVar.W0(f);
-                if (z) {
-                    f8cVar.r0.setVisibility(8);
-                    return;
+                int M4 = am.M(i4 + 64);
+                if (((s7c) z7cVar.b.get(i8)).c.id == 1) {
+                    M2 = M4;
                 }
-                Activity parentActivity = f8cVar.getParentActivity();
-                i = ((e) f8cVar).classGuid;
-                bm.j3(parentActivity, i);
-                f8cVar.s0.setVisibility(8);
-                f8cVar.U0(true);
-                return;
-            default:
-                if (!z) {
-                    f8cVar.p0.setVisibility(8);
-                    return;
+                if (((s7c) z7cVar.b.get(i8)).c.hidden) {
+                    i6++;
                 }
-                return;
+                i7 += M4;
+            }
         }
+        if (i6 > 0) {
+            i3 = (((z7cVar.O.getMeasuredHeight() - z7cVar.O.getPaddingTop()) - z7cVar.O.getPaddingBottom()) - i7) + M2;
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
     }
 }

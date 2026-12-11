@@ -1,26 +1,31 @@
 package defpackage;
-public enum f5c extends g5c {
-    public f5c() {
-        super("EndTagOpen", 8);
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class f5c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final j5c b;
+
+    public f5c(j5c j5cVar, byte b) {
+        this.a = b;
+        this.b = j5cVar;
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        boolean j = ul1Var.j();
-        b3c b3cVar = g5c.a;
-        if (j) {
-            q2cVar.l(this);
-            q2cVar.h("</");
-            q2cVar.c = b3cVar;
-        } else if (ul1Var.o()) {
-            q2cVar.d(false);
-            q2cVar.c = g5c.r;
-        } else if (ul1Var.m('>')) {
-            q2cVar.m(this);
-            q2cVar.a(b3cVar);
-        } else {
-            q2cVar.m(this);
-            q2cVar.a(g5c.g0);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j5c j5cVar = this.b;
+        switch (b) {
+            case 0:
+                j5cVar.w = 0;
+                j5cVar.n.setVisibility(8);
+                return;
+            case 1:
+                j5cVar.w = 0;
+                return;
+            default:
+                j5cVar.G.setVisibility(8);
+                return;
         }
     }
 }

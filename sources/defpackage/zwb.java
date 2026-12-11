@@ -1,53 +1,159 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-public final class zwb extends View {
-    public static final int c = 0;
-    public final Paint a;
-    public int[] b;
+import android.view.ViewParent;
+public final class zwb extends ye9 {
+    public final byte g3;
 
     public zwb(Context context) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
+        this.g3 = (byte) 12;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = bm.M(5.0f);
-        float M2 = bm.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
-            d += 1.0471975511965976d;
+    public final Integer b1(int i) {
+        switch (this.g3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.b1(i);
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(kh6.M0(2131751973, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 0:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    parent.requestDisallowInterceptTouchEvent(z);
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
+                    }
+                    parent2.requestDisallowInterceptTouchEvent(z2);
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824));
+        switch (this.g3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * am.M(50.0f)) + am.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * am.M(50.0f)) + am.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.g3) {
+            case 3:
+                rect.bottom = am.M(60.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            case 10:
+                rect.bottom = am.M(60.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            default:
+                return super.requestChildRectangleOnScreen(view, rect, z);
+        }
+    }
+
+    @Override
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.g3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override
+    public final void v0(View view, View view2) {
+        switch (this.g3) {
+            case 3:
+                if (view instanceof qp8) {
+                    super.v0(view, view2);
+                    return;
+                }
+                return;
+            case 10:
+                if (view instanceof qp8) {
+                    super.v0(view, view2);
+                    return;
+                }
+                return;
+            default:
+                super.v0(view, view2);
+                return;
+        }
+    }
+
+    public zwb(Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
+        this.g3 = b;
     }
 }

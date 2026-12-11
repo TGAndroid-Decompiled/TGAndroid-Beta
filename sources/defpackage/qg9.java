@@ -1,10 +1,13 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class qg9 implements Serializable {
-    public int a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qg9 extends c4 {
+    public static final Parcelable.Creator<qg9> CREATOR = new s27((byte) 15);
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        i7f.s(parcel, i7f.r(parcel, 20293));
     }
 }

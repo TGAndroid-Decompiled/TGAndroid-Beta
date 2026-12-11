@@ -1,51 +1,31 @@
 package defpackage;
+public final class ew7 implements Runnable {
+    public final byte a;
+    public final pw7 b;
+    public final long c;
+    public final long d;
 
-import android.app.Notification;
-import android.os.Parcel;
-public final class ew7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
-
-    public ew7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
+    public ew7(pw7 pw7Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = pw7Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final void a(mq5 mq5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        kq5 kq5Var = (kq5) mq5Var;
-        kq5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(mq5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            kq5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        pw7 pw7Var = this.b;
+        switch (b) {
+            case 0:
+                pw7Var.G = j2;
+                pw7Var.H = j;
+                return;
+            default:
+                pw7Var.i(j2, j);
+                return;
         }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return k10.k(sb, this.c, "]");
     }
 }

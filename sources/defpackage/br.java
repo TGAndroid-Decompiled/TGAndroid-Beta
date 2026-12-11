@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
-public final class br extends ld6 implements dr {
+public final class br extends kd6 implements dr {
     public CharSequence T;
     public yq U;
     public final Rect V;
@@ -24,7 +24,7 @@ public final class br extends ld6 implements dr {
     }
 
     @Override
-    public final CharSequence f() {
+    public final CharSequence e() {
         return this.T;
     }
 
@@ -45,19 +45,19 @@ public final class br extends ld6 implements dr {
         boolean isShowing = mqVar.isShowing();
         s();
         mqVar.setInputMethodMode(2);
-        g();
-        gu3 gu3Var = this.c;
-        gu3Var.setChoiceMode(1);
-        vq.d(gu3Var, i);
-        vq.c(gu3Var, i2);
+        f();
+        eu3 eu3Var = this.c;
+        eu3Var.setChoiceMode(1);
+        vq.d(eu3Var, i);
+        vq.c(eu3Var, i2);
         er erVar = this.X;
         int selectedItemPosition = erVar.getSelectedItemPosition();
-        gu3 gu3Var2 = this.c;
-        if (mqVar.isShowing() && gu3Var2 != null) {
-            gu3Var2.setListSelectionHidden(false);
-            gu3Var2.setSelection(selectedItemPosition);
-            if (gu3Var2.getChoiceMode() != 0) {
-                gu3Var2.setItemChecked(selectedItemPosition, true);
+        eu3 eu3Var2 = this.c;
+        if (mqVar.isShowing() && eu3Var2 != null) {
+            eu3Var2.setListSelectionHidden(false);
+            eu3Var2.setSelection(selectedItemPosition);
+            if (eu3Var2.getChoiceMode() != 0) {
+                eu3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (!isShowing && (viewTreeObserver = erVar.getViewTreeObserver()) != null) {
@@ -82,7 +82,7 @@ public final class br extends ld6 implements dr {
         Rect rect = erVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (wrc.a(erVar)) {
+            if (mrc.a(erVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class br extends ld6 implements dr {
         } else {
             r(i3);
         }
-        if (wrc.a(erVar)) {
+        if (mrc.a(erVar)) {
             i2 = (((width - paddingRight) - this.e) - this.W) + i;
         } else {
             i2 = paddingLeft + this.W + i;

@@ -1,5 +1,18 @@
 package defpackage;
 public abstract class ird {
-    public static final sv2 a = new sv2("NONE", (byte) 3);
-    public static final sv2 b = new sv2("PENDING", (byte) 3);
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
+
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new fta((byte) 25), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
+    }
 }

@@ -22,7 +22,7 @@ public final class te5 extends Drawable {
         this.d = 1.0f;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.5f));
+        paint.setStrokeWidth(am.M(1.5f));
     }
 
     @Override
@@ -30,7 +30,7 @@ public final class te5 extends Drawable {
         int i;
         float centerX = getBounds().centerX();
         float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, bm.M(10.0f), this.a);
+        canvas.drawCircle(centerX, centerY, am.M(10.0f), this.a);
         if (this.f) {
             i = -1147527;
         } else {
@@ -39,7 +39,7 @@ public final class te5 extends Drawable {
         Paint paint = this.b;
         paint.setColor(i);
         paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, bm.M(5.0f), paint);
+        canvas.drawCircle(centerX, centerY, am.M(5.0f), paint);
         if (this.f) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             long j = elapsedRealtime - this.c;
@@ -69,12 +69,12 @@ public final class te5 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override

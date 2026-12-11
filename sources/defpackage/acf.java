@@ -1,8 +1,17 @@
 package defpackage;
+public final class acf implements fy7 {
+    public static final acf a = new Object();
 
-import android.view.View;
-public abstract class acf {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

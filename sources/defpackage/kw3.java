@@ -1,87 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class kw3 extends jw3 {
-    public final int f2;
-    public final iwb g2;
-    public final boolean h2;
-    public final lw3 i2;
+import java.util.ArrayList;
+public final class kw3 implements Runnable {
+    public final byte a;
+    public final mw3 b;
 
-    public kw3(lw3 lw3Var, Context context, iwb iwbVar, int i, iwb iwbVar2, boolean z) {
-        super(context, iwbVar);
-        this.i2 = lw3Var;
-        this.f2 = i;
-        this.g2 = iwbVar2;
-        this.h2 = z;
+    public kw3(mw3 mw3Var, byte b) {
+        this.a = b;
+        this.b = mw3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        lw3 lw3Var = this.i2;
-        ho hoVar = lw3Var.y;
-        fm fmVar = lw3Var.w;
-        if (lw3Var.x <= 0) {
-            i = nwb.p7;
-        } else {
-            i = nwb.P5;
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        mw3 mw3Var = this.b;
+        switch (b) {
+            case 0:
+                mw3Var.post(new kw3(mw3Var, (byte) 1));
+                return;
+            case 1:
+                mw3Var.h();
+                mw3Var.d();
+                return;
+            case 2:
+                mw3Var.y = false;
+                mw3Var.d = false;
+                mw3Var.h();
+                ArrayList arrayList = mw3Var.a;
+                if (!arrayList.isEmpty()) {
+                    ((qxa) arrayList.get(0)).q = new kw3(mw3Var, (byte) 3);
+                    float sqrt = (float) Math.sqrt(Math.pow(mw3Var.getHeight(), 2.0d) + Math.pow(mw3Var.getWidth(), 2.0d));
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((qxa) obj).j(mw3Var.w, mw3Var.x, sqrt, true);
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                mw3Var.post(new kw3(mw3Var, (byte) 4));
+                return;
+            default:
+                mw3Var.j(false, true);
+                return;
         }
-        hoVar.u(fmVar.a(nwb.w0(i, this.g2), false));
-        int min = Math.min(bm.M(52.0f), getHeight());
-        hoVar.setBounds(getScrollX(), getHeight() - min, bm.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
-        hoVar.draw(canvas);
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (!this.h2 || menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(kh6.M0(2131753657, null));
-        spannableStringBuilder.setSpan(new pgc(bm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(kh6.M0(2131748825, null));
-        spannableStringBuilder2.setSpan(new pgc(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(kh6.M0(2131744023, null));
-        ?? obj = new Object();
-        obj.a |= 8;
-        spannableStringBuilder3.setSpan(new gvb(obj, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(2131296498, 2131296511, 8, spannableStringBuilder3);
-        menu.add(2131296498, 2131296505, 9, kh6.M0(2131746003, null));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        lw3 lw3Var = this.i2;
-        ho hoVar = lw3Var.y;
-        if (hoVar != null && this.f2 > 0) {
-            hoVar.a();
-            lw3Var.c();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.i2.y && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

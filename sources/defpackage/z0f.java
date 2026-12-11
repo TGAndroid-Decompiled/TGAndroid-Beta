@@ -1,33 +1,17 @@
 package defpackage;
+public final class z0f implements fy7 {
+    public static final z0f a = new Object();
 
-import org.telegram.messenger.a;
-public abstract class z0f {
-    public static void a(String str, w46 w46Var, v46 v46Var) {
-        b(str, w46Var, v46Var, false);
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
     }
 
-    public static void b(String str, w46 w46Var, v46 v46Var, boolean z) {
-        if (z) {
-            try {
-                mm7.d(a.b);
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    b(str, w46Var, v46Var, true);
-                    return;
-                }
-                v46Var.l(e);
-                mf4.g(e, false);
-                return;
-            } catch (Exception e2) {
-                v46Var.l(e2);
-                mf4.g(e2, true);
-                return;
-            } catch (Throwable th) {
-                v46Var.l(null);
-                mf4.g(th, false);
-                return;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        g1f.a().c(str).addOnSuccessListener(new c35(w46Var, (byte) 21)).addOnFailureListener(new c35(v46Var, (byte) 22));
+        throw new ClassCastException();
     }
 }

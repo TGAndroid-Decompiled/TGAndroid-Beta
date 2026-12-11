@@ -1,85 +1,156 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class x8c extends FrameLayout {
-    public final lf0 a;
-    public final Paint b;
-    public final RectF c;
-    public final gn d;
-    public w8c e;
-    public String f;
-    public qm h;
-    public int n;
-    public boolean r;
-    public final z8c s;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
+public final class x8c implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final jl7 b;
+    public final PowerManager.WakeLock c;
+    public final v8c d;
+    public final long e;
 
-    public x8c(z8c z8cVar, Context context) {
-        super(context);
-        this.s = z8cVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new gn(this, 0L, 260L, t63.h);
-        setWillNotDraw(false);
-        w7f.a(this);
-        lf0 lf0Var = new lf0(context);
-        this.a = lf0Var;
-        addView(lf0Var, k1f.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    public x8c(v8c v8cVar, Context context, jl7 jl7Var, long j) {
+        this.d = v8cVar;
+        this.a = context;
+        this.e = j;
+        this.b = jl7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
     }
 
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x8c.a(boolean):void");
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        boolean booleanValue2;
+        synchronized (f) {
+            Boolean bool = n;
+            if (bool == null) {
+                booleanValue = b(context, "android.permission.ACCESS_NETWORK_STATE", bool);
+            } else {
+                booleanValue = bool.booleanValue();
+            }
+            Boolean valueOf = Boolean.valueOf(booleanValue);
+            n = valueOf;
+            booleanValue2 = valueOf.booleanValue();
+        }
+        return booleanValue2;
+    }
+
+    public static boolean b(Context context, String str, Boolean bool) {
+        boolean z;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        if (context.checkCallingOrSelfPermission(str) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
+    }
+
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        boolean booleanValue2;
+        synchronized (f) {
+            Boolean bool = h;
+            if (bool == null) {
+                booleanValue = b(context, "android.permission.WAKE_LOCK", bool);
+            } else {
+                booleanValue = bool.booleanValue();
+            }
+            Boolean valueOf = Boolean.valueOf(booleanValue);
+            h = valueOf;
+            booleanValue2 = valueOf.booleanValue();
+        }
+        return booleanValue2;
+    }
+
+    public final synchronized boolean d() {
+        NetworkInfo networkInfo;
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null) {
+            if (networkInfo.isConnected()) {
+                z = true;
+            }
+        }
+        z = false;
+        return z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        z8c z8cVar = this.s;
-        TextPaint textPaint = z8cVar.l0;
-        iwb iwbVar = z8cVar.e;
-        if (this.r) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final void run() {
+        v8c v8cVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
         }
-        float e = this.d.e(false, f);
-        int w0 = nwb.w0(nwb.rk, iwbVar);
-        float width = getWidth() - bm.M(3.0f);
-        int height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(bm.M(3.0f), (getHeight() - bm.M(28.0f)) / 2.0f, width, (bm.M(28.0f) + height) / 2.0f);
-        int f2 = vo2.f(e, nwb.w0(nwb.O5, iwbVar), w0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
-        int f3 = vo2.f(e, nwb.w0(nwb.G6, iwbVar), nwb.w0(nwb.uk, iwbVar));
-        qm qmVar = this.h;
-        if (qmVar != null && this.n != f3) {
-            this.n = f3;
-            qmVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
+        try {
+            try {
+                try {
+                    v8cVar.c(true);
+                    if (!this.b.e()) {
+                        v8cVar.c(false);
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else if (a(context) && !d()) {
+                        new w8c(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (v8cVar.d()) {
+                            v8cVar.c(false);
+                        } else {
+                            v8cVar.e(this.e);
+                        }
+                        if (c(context)) {
+                            wakeLock.release();
+                            return;
+                        }
+                        return;
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    v8cVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
+                }
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                }
+                throw th;
+            }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, bm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = bm.M(44.0f);
-        } else {
-            M = bm.M(15.0f) + bm.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
     }
 }

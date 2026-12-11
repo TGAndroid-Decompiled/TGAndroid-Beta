@@ -1,4 +1,4 @@
 package defpackage;
 public interface ud6 {
-    void invoke(Object obj);
+    void f(Object obj, sn4 sn4Var);
 }

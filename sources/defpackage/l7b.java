@@ -1,139 +1,85 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.SpannableString;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class l7b extends LinearLayout implements zu7 {
-    public long a;
-    public final int b;
-    public final pi2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+public final class l7b extends LinearLayout {
+    public final int a;
+    public final ewb b;
+    public final lf0 c;
+    public final kua d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public final TextView n;
+    public boolean r;
+    public boolean s;
 
-    public l7b(int i, iwb iwbVar, Context context) {
+    public l7b(int i, ewb ewbVar, Context context) {
         super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = njc.h(i).e();
-        setOrientation(1);
-        setGravity(21);
+        this.a = i;
+        this.b = ewbVar;
+        setOrientation(0);
+        lf0 lf0Var = new lf0(context);
+        this.c = lf0Var;
+        lf0Var.setRoundRadius(am.M(46.0f));
+        addView(lf0Var, b1f.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, b1f.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
+        kua kuaVar = new kua(context);
+        this.d = kuaVar;
+        int i2 = jwb.G6;
+        hxb.W(kuaVar, i2, ewbVar);
+        kuaVar.setTextSize(16);
+        kuaVar.setTypeface(am.o());
+        ru7.i(kuaVar);
+        linearLayout.addView(kuaVar, b1f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
         TextView textView = new TextView(context);
-        int i2 = nwb.G6;
-        lxb.X(textView, i2, iwbVar);
-        lu2.q(13.0f, 1, 2131744745, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(bm.o());
-        addView(textView, k1f.r(-2, -2, 5));
-        pi2 pi2Var = new pi2(this, context, context.getResources().getDrawable(2131232786).mutate());
-        this.c = pi2Var;
-        pi2Var.n = true;
-        pi2Var.getDrawable().r(false, true);
-        pi2Var.setTypeface(bm.o());
-        lxb.U(pi2Var, i2, iwbVar);
-        pi2Var.setTextSize(bm.M(13.0f));
-        pi2Var.setGravity(5);
-        pi2Var.setPadding(bm.M(19.0f), 0, 0, 0);
-        addView(pi2Var, k1f.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(bm.M(15.0f), bm.M(4.0f), bm.M(15.0f), bm.M(4.0f));
-    }
-
-    public final void a(boolean z) {
-        boolean z2;
-        long j;
-        boolean z3;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        s5b v = s5b.v(i, false);
-        pi2 pi2Var = this.c;
-        pi2Var.a();
-        if (this.a == njc.h(i).e()) {
-            z3 = !v.e;
-            j = v.m().amount;
-        } else {
-            TLRPC.TL_payments_starsRevenueStats h = tu0.g(i).h(this.a, false);
-            if (h != null && h.status != null) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
-                j = tL_starsRevenueStatus.current_balance.amount;
-            } else {
-                j = 0;
-            }
-            z3 = z2;
-        }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new y8a(this, (byte) 19));
-            this.f.addListener(new h39(this, (byte) 27));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
-        }
-        if (z3) {
-            if (this.d == null) {
-                SpannableString spannableString = new SpannableString("x");
-                this.d = spannableString;
-                spannableString.setSpan(new tg6(bm.M(48.0f), pi2Var), 0, this.d.length(), 33);
-            }
-            pi2Var.c(this.d, z, true);
-            this.e = -1L;
-            return;
-        }
-        pi2Var.setText(kh6.E(j, ' '));
-        this.e = j;
+        this.e = textView;
+        hxb.X(textView, i2, ewbVar);
+        textView.setTextSize(1, 13.0f);
+        textView.setVisibility(8);
+        TextView m = zr8.m(linearLayout, textView, b1f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
+        this.f = m;
+        int i3 = jwb.z6;
+        hxb.X(m, i3, ewbVar);
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, b1f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        addView(linearLayout2, b1f.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
+        TextView textView2 = new TextView(context);
+        this.h = textView2;
+        ah4.w(textView2, i2, ewbVar, 1, 16.0f);
+        textView2.setGravity(5);
+        TextView m2 = zr8.m(linearLayout2, textView2, b1f.t(-1, -2, 5, 0, 0, 0, 1), context);
+        this.n = m2;
+        hxb.X(m2, i3, ewbVar);
+        m2.setTextSize(1, 13.0f);
+        m2.setGravity(5);
+        linearLayout2.addView(m2, b1f.t(-1, -2, 5, 0, 0, 0, 0));
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.B3) {
-            a(true);
-        } else if (i == dv7.F3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            canvas.drawRect(am.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), jwb.j0);
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        dv7.f(i).b(this, dv7.B3);
-        dv7.f(i).b(this, dv7.F3);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        dv7.f(i).n(this, dv7.B3);
-        dv7.f(i).n(this, dv7.F3);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r) {
+            f = 68.0f;
+        } else {
+            f = 58.0f;
         }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(am.M(f), 1073741824));
     }
 }

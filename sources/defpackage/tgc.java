@@ -1,48 +1,37 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class tgc extends wgc {
-    public static boolean h = true;
-    public final int e;
-    public final fvb f;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class tgc extends OutputStream {
+    public final FileOutputStream a;
 
-    public tgc(String str, int i, fvb fvbVar) {
-        super(str, (fvb) null);
-        this.e = i;
-        this.f = fvbVar;
+    public tgc(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = nwb.Yc;
-                } else {
-                    i2 = nwb.Wc;
-                }
-                textPaint.setColor(nwb.x0(null, i2, false));
-            } else {
-                if (z) {
-                    i = nwb.Xc;
-                } else {
-                    i = nwb.Vc;
-                }
-                textPaint.setColor(nwb.x0(null, i, false));
-            }
-        }
-        fvb fvbVar = this.f;
-        if (fvbVar != null) {
-            fvbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

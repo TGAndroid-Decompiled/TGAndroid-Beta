@@ -1,21 +1,12 @@
 package defpackage;
-public enum iv3 implements ek {
-    ED256(-260),
-    ED512(-261),
-    ED25519(-8),
-    ES256(-7),
-    ECDH_HKDF_256(-25),
-    ES384(-35),
-    ES512(-36);
-    
-    public final short a;
+public interface iv3 {
+    char charAt(int i);
 
-    iv3(int i) {
-        this.a = i;
-    }
+    int f(int i);
 
-    @Override
-    public final int a() {
-        return this.a;
-    }
+    int length();
+
+    boolean s(int i);
+
+    CharSequence subSequence(int i, int i2);
 }

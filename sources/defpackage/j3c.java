@@ -1,11 +1,17 @@
 package defpackage;
-public enum j3c extends g5c {
+public enum j3c extends a5c {
     public j3c() {
-        super("ScriptDataEscapedEndTagName", 26);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        g5c.b(q2cVar, ul1Var, g5c.L);
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (rl1Var.m('/')) {
+            k2cVar.f('/');
+            k2cVar.e();
+            k2cVar.a(a5c.W);
+            return;
+        }
+        k2cVar.c = a5c.S;
     }
 }

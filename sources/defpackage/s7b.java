@@ -1,149 +1,183 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashMap;
-public final class s7b extends LinearLayout {
-    public static HashMap F;
-    public boolean E;
+import java.util.ArrayList;
+public final class s7b extends LinearLayout implements nu7 {
     public final int a;
-    public final zc0 b;
-    public final lf0 c;
-    public final lf0 d;
-    public int e;
-    public final TextView f;
-    public final LinearLayout.LayoutParams h;
-    public final ic6 n;
-    public final TextView r;
-    public final TextView s;
-    public final SpannableString w;
-    public final SpannableString x;
-    public boolean y;
+    public final crc b;
+    public final r7b c;
+    public final FrameLayout d;
+    public final vsa e;
+    public final long f;
 
-    public s7b(int i, iwb iwbVar, Context context) {
+    public s7b(Context context, int i, boolean z, long j, int i2, ewb ewbVar, vsa vsaVar) {
         super(context);
-        this.e = 1;
+        crc bf9Var;
+        bf9 bf9Var2;
+        int i3;
+        this.e = vsaVar;
         this.a = i;
-        setOrientation(0);
-        m91 m91Var = new m91(this, context, iwbVar);
-        addView(m91Var, k1f.p(72, -1, 0.0f, 115));
-        lf0 lf0Var = new lf0(context);
-        this.d = lf0Var;
-        lf0Var.setRoundRadius(bm.M(46.0f));
-        m91Var.addView(lf0Var, k1f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        this.b = new zc0((iwb) null);
-        lf0 lf0Var2 = new lf0(context);
-        this.c = lf0Var2;
-        lf0Var2.setRoundRadius(bm.M(46.0f));
-        m91Var.addView(lf0Var2, k1f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(19);
-        addView(linearLayout, k1f.p(-2, -1, 1.0f, 119));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTypeface(bm.o());
-        int i2 = nwb.G6;
-        lxb.X(textView, i2, iwbVar);
-        textView.setTextSize(1, 16.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        LinearLayout.LayoutParams k = k1f.k(0.0f, 0.0f, 0.0f, 4.33f, -1, -2);
-        this.h = k;
-        linearLayout.addView(textView, k);
-        ic6 ic6Var = new ic6(context, null);
-        this.n = ic6Var;
-        lxb.X(ic6Var, i2, iwbVar);
-        ic6Var.setTextSize(1, 13.0f);
-        ic6Var.setEllipsize(truncateAt);
-        ic6Var.setSingleLine(true);
-        linearLayout.addView(ic6Var, k1f.k(0.0f, 0.0f, 0.0f, 0.33f, -1, -2));
-        TextView textView2 = new TextView(context);
-        this.r = textView2;
-        lxb.X(textView2, nwb.z6, iwbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        linearLayout.addView(textView2, k1f.o(-1, -2));
-        TextView textView3 = new TextView(context);
-        this.s = textView3;
-        textView3.setTypeface(bm.o());
-        textView3.setTextSize(1, 15.3f);
-        textView3.setGravity(5);
-        addView(textView3, k1f.q(-2, -2, 0.0f, 21, 8, 0, 20, 0));
-        SpannableString spannableString = new SpannableString("⭐️");
-        this.w = spannableString;
-        Drawable e = k10.e(context, 2131232786);
-        e.setBounds(0, 0, bm.M(21.0f), bm.M(21.0f));
-        spannableString.setSpan(new ImageSpan(e), 0, spannableString.length(), 33);
-        SpannableString spannableString2 = new SpannableString("TON");
-        this.x = spannableString2;
-        wo2 wo2Var = new wo2(0, k10.e(context, 2131231966));
-        wo2Var.d = false;
-        wo2Var.c(bm.M(18.0f));
-        wo2Var.s = bm.M(0.5f);
-        spannableString2.setSpan(wo2Var, 0, spannableString2.length(), 33);
-    }
-
-    public static zo2 a(int i, String str) {
-        if (i != 44) {
-            return gha.a(i, str);
-        }
-        HashMap hashMap = F;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            F = hashMap;
-        }
-        zo2 zo2Var = (zo2) hashMap.get(str);
-        if (zo2Var == null) {
-            HashMap hashMap2 = F;
-            zo2 a = gha.a(44, str);
-            hashMap2.put(str, a);
-            return a;
-        }
-        return zo2Var;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (kh6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(72.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(72.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), nwb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.y) {
-            f = 71.0f;
+        this.f = j;
+        setOrientation(1);
+        if (vsaVar == null) {
+            bf9Var = new crc(context, null);
         } else {
-            f = 58.0f;
+            bf9Var = new bf9(context, ewbVar, vsaVar);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
+        crc crcVar = bf9Var;
+        this.b = crcVar;
+        r7b r7bVar = new r7b(context, i, z, j, i2, ewbVar);
+        this.c = r7bVar;
+        if (vsaVar == null) {
+            bf9Var2 = null;
+        } else {
+            bf9Var2 = (bf9) crcVar;
+        }
+        r7bVar.g = bf9Var2;
+        crcVar.setAdapter(r7bVar);
+        if (vsaVar == null) {
+            i3 = 3;
+        } else {
+            i3 = -2;
+        }
+        View k = crcVar.k(i3, true);
+        View view = new View(context);
+        hxb.h(jwb.d7, ewbVar, view);
+        if (vsaVar == null) {
+            this.d = null;
+            addView(k, b1f.o(-1, 48));
+            addView(view, new LinearLayout.LayoutParams(b1f.z(-1.0f), b1f.z(1.0f / am.p)));
+            setBackgroundColor(jwb.w0(jwb.h5, ewbVar));
+        } else {
+            setClipChildren(false);
+            setClipToPadding(false);
+            FrameLayout frameLayout = new FrameLayout(context);
+            this.d = frameLayout;
+            frameLayout.setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
+            frameLayout.addView(k, b1f.e(-1, 48, 48));
+        }
+        addView(crcVar, b1f.o(-1, -1));
+    }
+
+    public final void a(boolean z) {
+        int i;
+        crc crcVar = this.b;
+        vsa vsaVar = this.e;
+        r7b r7bVar = this.c;
+        if (vsaVar == null) {
+            r7bVar.i();
+            crcVar.l(z);
+            return;
+        }
+        ArrayList arrayList = r7bVar.i;
+        ArrayList arrayList2 = r7bVar.i;
+        int i2 = 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            i2 |= 1 << ((ggc) arrayList.get(i3)).A;
+        }
+        View currentView = crcVar.getCurrentView();
+        if (currentView instanceof q7b) {
+            i = ((q7b) currentView).d;
+        } else {
+            i = 0;
+        }
+        r7bVar.i();
+        int i4 = 0;
+        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+            i4 |= 1 << ((ggc) arrayList2.get(i5)).A;
+        }
+        if (i2 != i4) {
+            crcVar.onTouchEvent(null);
+            int i6 = 0;
+            while (true) {
+                if (i6 < arrayList2.size()) {
+                    if (((ggc) arrayList2.get(i6)).A == i) {
+                        break;
+                    }
+                    i6++;
+                } else {
+                    i6 = 0;
+                    break;
+                }
+            }
+            crcVar.setPosition(i6);
+            crcVar.I();
+            crcVar.l(false);
+            vsaVar.s();
+        } else if (!z) {
+            crcVar.l(false);
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ru7.C3;
+        long j = this.f;
+        if ((i == i3 && j == 0) || (i == ru7.G3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
+            a(true);
+        }
+    }
+
+    public ye9 getCurrentListView() {
+        View currentView = this.b.getCurrentView();
+        if (!(currentView instanceof q7b)) {
+            return null;
+        }
+        return ((q7b) currentView).a;
+    }
+
+    public FrameLayout getTabsContainer() {
+        return this.d;
+    }
+
+    public crc getViewPager() {
+        return this.b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        int i;
+        a(false);
+        ru7 f = ru7.f(this.a);
+        if (this.f == 0) {
+            i = ru7.C3;
+        } else {
+            i = ru7.G3;
+        }
+        f.b(this, i);
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        int i;
+        ru7 f = ru7.f(this.a);
+        if (this.f == 0) {
+            i = ru7.C3;
+        } else {
+            i = ru7.G3;
+        }
+        f.n(this, i);
+        super.onDetachedFromWindow();
+    }
+
+    public void setGlassEngine(y35 y35Var) {
+        View[] viewPages;
+        if (y35Var != null) {
+            r7b r7bVar = this.c;
+            if (r7bVar.h != y35Var) {
+                r7bVar.h = y35Var;
+                crc crcVar = this.b;
+                y35Var.c(crcVar);
+                for (View view : crcVar.getViewPages()) {
+                    if (view instanceof q7b) {
+                        y35Var.b(((q7b) view).a);
+                    }
+                }
+            }
+        }
     }
 }

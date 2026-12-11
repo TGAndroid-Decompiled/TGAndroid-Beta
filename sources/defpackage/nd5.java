@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.ViewGroup;
-public final class nd5 extends em8 {
+public final class nd5 extends ul8 {
     public final xe5 T;
 
     public nd5(xe5 xe5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
@@ -19,7 +19,7 @@ public final class nd5 extends em8 {
         if (f > 0.0f) {
             float x = xe5Var.b.getX() + xc5Var.getX();
             float y = xe5Var.b.getY() + xc5Var.getY();
-            RectF rectF = bm.P;
+            RectF rectF = am.P;
             rectF.set(x, y, vc5Var.getMeasuredWidth() + x, vc5Var.getMeasuredHeight() + y);
             canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
             canvas.translate(x, y);

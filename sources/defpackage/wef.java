@@ -1,13 +1,13 @@
 package defpackage;
+
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class wef {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, qxd qxdVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(qxdVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(qxdVar) != obj && atomicReferenceFieldUpdater.get(qxdVar) != obj) {
+                return false;
             }
-            c9d.i(bh4.y("null value in entry: ", obj.toString(), "=null"));
-            return;
         }
-        c9d.i("null key in entry: null=".concat(String.valueOf(obj2)));
+        return true;
     }
 }

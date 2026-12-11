@@ -1,71 +1,135 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-public final class mi0 extends c4 {
-    public static final Parcelable.Creator<mi0> CREATOR = new xed((byte) 19);
-    public final boolean a;
-    public final String b;
-    public final String c;
-    public final boolean d;
-    public final String e;
-    public final ArrayList f;
-    public final boolean h;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class mi0 extends Drawable {
+    public TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final float e;
+    public float f;
+    public float g;
+    public final RectF h;
+    public ValueAnimator i;
 
-    public mi0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
-        boolean z4 = true;
-        if (z2 && z3) {
-            z4 = false;
-        }
-        o5f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
-        this.a = z;
-        if (z) {
-            o5f.i(str, "serverClientId must be provided if Google ID tokens are requested");
-        }
-        this.b = str;
-        this.c = str2;
-        this.d = z2;
-        ArrayList arrayList2 = null;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            arrayList2 = new ArrayList(arrayList);
-            Collections.sort(arrayList2);
-        }
-        this.f = arrayList2;
-        this.e = str3;
-        this.h = z3;
+    public mi0() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = 1.0f;
+        this.f = 0.0f;
+        this.g = 1.0f;
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof mi0) {
-            mi0 mi0Var = (mi0) obj;
-            if (this.a == mi0Var.a && m4f.a(this.b, mi0Var.b) && m4f.a(this.c, mi0Var.c) && this.d == mi0Var.d && m4f.a(this.e, mi0Var.e) && m4f.a(this.f, mi0Var.f) && this.h == mi0Var.h) {
-                return true;
-            }
-            return false;
+    public final void a(boolean z, float f) {
+        float max = Math.max(Math.min(f, 1.0f), 0.0f);
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
+        if (!z) {
+            this.g = max;
+            invalidateSelf();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new g0(this, (byte) 14));
+        this.i.addListener(new v7(this, max, (byte) 1));
+        this.i.setInterpolator(r63.h);
+        this.i.setDuration(200L);
+        this.i.start();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        r7f.l(parcel, 2, this.b);
-        r7f.l(parcel, 3, this.c);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        r7f.l(parcel, 5, this.e);
-        r7f.n(parcel, 6, this.f);
-        r7f.q(parcel, 7, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        r7f.s(parcel, r);
+    public final void draw(Canvas canvas) {
+        if (getBounds() != null) {
+            int i = getBounds().left;
+            int i2 = getBounds().top + ((int) this.f);
+            int width = getBounds().width();
+            int height = getBounds().height();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY() + ((int) this.f);
+            TextPaint textPaint = this.a;
+            Paint paint = this.d;
+            Paint paint2 = this.c;
+            Paint paint3 = this.b;
+            if (textPaint != null) {
+                int color = textPaint.getColor();
+                paint3.setColor(color);
+                paint2.setColor(color);
+                paint.setColor(color);
+            }
+            float f = this.e;
+            if (f != 1.0f) {
+                canvas.save();
+                canvas.scale(f, f, centerX, centerY);
+            }
+            paint3.setStrokeWidth(am.O(1.1f));
+            float f2 = i;
+            float f3 = width;
+            float f4 = i2;
+            float f5 = height;
+            RectF rectF = this.h;
+            rectF.set((((f3 - am.O(16.33f)) / 2.0f) + f2) - am.O(1.33f), ((f5 - am.O(10.33f)) / 2.0f) + f4, (((am.O(16.33f) + f3) / 2.0f) + f2) - am.O(1.33f), ((am.O(10.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, am.O(2.33f), am.O(2.33f), paint3);
+            rectF.set((((f3 - am.O(13.0f)) / 2.0f) + f2) - am.O(1.66f), ((f5 - am.O(7.33f)) / 2.0f) + f4, Math.max(am.O(1.1f), am.O(13.0f) * this.g) + ((((f3 - am.O(13.0f)) / 2.0f) + f2) - am.O(1.66f)), ((am.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, am.O(0.83f), am.O(0.83f), paint);
+            float f6 = centerY;
+            rectF.set((((am.O(17.5f) + f3) - am.O(4.66f)) / 2.0f) + f2, f6 - am.O(2.65f), ((am.O(4.66f) + (am.O(17.5f) + f3)) / 2.0f) + f2, am.O(2.65f) + f6);
+            canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
+            if (f != 1.0f) {
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return am.M(this.e * 24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return am.M(this.e * 24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+        this.d.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public mi0(float f, int i) {
+        this();
+        a(false, f);
+        this.b.setColor(-1);
+        this.c.setColor(-1);
+        this.d.setColor(i);
+        this.e = 1.3f;
+        invalidateSelf();
     }
 }

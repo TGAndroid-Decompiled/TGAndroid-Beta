@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class czd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return jl1.b[c];
+public final class czd implements fy7 {
+    public static final czd a = new Object();
+
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return (byte) 0;
+        throw new ClassCastException();
     }
 }

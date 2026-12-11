@@ -1,36 +1,35 @@
 package defpackage;
-public final class u74 {
-    public final double a;
-    public final t74 b = new t74(9.0d);
-    public final t74 c = new t74(3.0d);
-    public final t74 d = new t74(9.0d);
 
-    public u74(double d) {
-        this.a = d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class u74 extends c4 {
+    public static final Parcelable.Creator<u74> CREATOR = new bnd((byte) 12);
+    public String a;
+    public String b;
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof u74) {
+            u74 u74Var = (u74) obj;
+            if (d4f.a(this.a, u74Var.a) && d4f.a(this.b, u74Var.b)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final double a() {
-        t74 t74Var = this.c;
-        if (t74Var.c >= 0.001d) {
-            return Math.min(t74Var.a(), this.b.a());
-        }
-        return this.a;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    public final double b() {
-        t74 t74Var = this.d;
-        if (t74Var.c >= 0.001d) {
-            return t74Var.a();
-        }
-        return 100.0d;
-    }
-
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.l(parcel, 1, this.a);
+        i7f.l(parcel, 2, this.b);
+        i7f.s(parcel, r);
     }
 }

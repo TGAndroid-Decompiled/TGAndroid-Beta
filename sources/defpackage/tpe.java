@@ -1,17 +1,14 @@
 package defpackage;
-public final class tpe implements sy7 {
-    public static final tpe a = new Object();
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)));
-    }
+import java.util.concurrent.Executor;
+public final class tpe {
+    public static final tpe d = new tpe(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public tpe c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public tpe(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

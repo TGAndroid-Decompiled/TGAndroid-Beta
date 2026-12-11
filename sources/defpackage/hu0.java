@@ -2,21 +2,21 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class hu0 extends erc {
+public final class hu0 extends uqc {
     public final iu0[] a = new iu0[3];
     public final Context b;
-    public final kf9 c;
+    public final bf9 c;
     public final ju0 d;
 
-    public hu0(ju0 ju0Var, Context context, kf9 kf9Var) {
+    public hu0(ju0 ju0Var, Context context, bf9 bf9Var) {
         this.d = ju0Var;
         this.b = context;
-        this.c = kf9Var;
+        this.c = bf9Var;
     }
 
     @Override
     public final void b(View view, int i, int i2) {
-        this.c.L(view);
+        this.c.K(view);
     }
 
     @Override
@@ -37,13 +37,13 @@ public final class hu0 extends erc {
     public final CharSequence g(int i) {
         int i2;
         if (i == 1) {
-            i2 = 2131744509;
+            i2 = 2131744495;
         } else if (i == 2) {
-            i2 = 2131744508;
+            i2 = 2131744494;
         } else {
-            i2 = 2131744510;
+            i2 = 2131744496;
         }
-        return kh6.M0(i2, null);
+        return jh6.M0(i2, null);
     }
 
     @Override

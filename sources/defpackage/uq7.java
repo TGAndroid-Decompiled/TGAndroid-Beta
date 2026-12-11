@@ -1,113 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class uq7 extends vy0 {
-    public final ts1 h1;
-    public final ArrayList i1;
-    public boolean j1;
-    public FrameLayout k1;
-    public Integer l1;
+import android.util.SparseArray;
+public final class uq7 {
+    public static final SparseArray a;
+    public static final uq7[] b;
+    uq7 EF0;
 
-    public uq7(Context context, iwb iwbVar, View... viewArr) {
-        super(1, iwbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.i1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        sq7 sq7Var = new sq7(this, context);
-        this.b = sq7Var;
-        ts1 ts1Var = new ts1((byte) 3, context, this);
-        this.h1 = ts1Var;
-        int i = this.s0;
-        ts1Var.setPadding(i, 0, i, bm.n);
-        sq7Var.addView(ts1Var, k1f.e(-1, -1, 119));
+    static {
+        Enum r0 = new Enum("MOBILE", 0);
+        Enum r1 = new Enum("WIFI", 1);
+        Enum r3 = new Enum("MOBILE_MMS", 2);
+        Enum r5 = new Enum("MOBILE_SUPL", 3);
+        Enum r7 = new Enum("MOBILE_DUN", 4);
+        Enum r9 = new Enum("MOBILE_HIPRI", 5);
+        Enum r11 = new Enum("WIMAX", 6);
+        Enum r13 = new Enum("BLUETOOTH", 7);
+        Enum r15 = new Enum("DUMMY", 8);
+        Enum r14 = new Enum("ETHERNET", 9);
+        Enum r12 = new Enum("MOBILE_FOTA", 10);
+        Enum r10 = new Enum("MOBILE_IMS", 11);
+        Enum r8 = new Enum("MOBILE_CBS", 12);
+        Enum r6 = new Enum("WIFI_P2P", 13);
+        Enum r4 = new Enum("MOBILE_IA", 14);
+        Enum r2 = new Enum("MOBILE_EMERGENCY", 15);
+        Enum r62 = new Enum("PROXY", 16);
+        Enum r42 = new Enum("VPN", 17);
+        Enum r22 = new Enum("NONE", 18);
+        b = new uq7[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r14, r12, r10, r8, r6, r4, r2, r62, r42, r22};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r62);
+        sparseArray.put(17, r42);
+        sparseArray.put(-1, r22);
     }
 
-    @Override
-    public final boolean A() {
-        if (this.h1.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
+    public static uq7 valueOf(String str) {
+        return (uq7) Enum.valueOf(uq7.class, str);
     }
 
-    public final void A0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.k1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.k1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, k1f.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.k1.addView(linearLayout, k1f.e(-1, -2, 80));
-        ts1 ts1Var = this.h1;
-        int i = this.s0;
-        ts1Var.setPadding(i, 0, i, 0);
-        ((sq7) this.b).requestLayout();
-    }
-
-    @Override
-    public final boolean E(MotionEvent motionEvent) {
-        if (this.h1.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onBackPressed() {
-        View[] viewPages;
-        ts1 ts1Var = this.h1;
-        if (ts1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : ts1Var.getViewPages()) {
-            if (view != null) {
-                bm.w1(view);
-            }
-        }
-        ts1Var.E(ts1Var.getCurrentPosition() - 1);
-    }
-
-    @Override
-    public final void show() {
-        if (!this.j1) {
-            this.j1 = true;
-            this.h1.setAdapter(new mo2(this, (byte) 3));
-        }
-        super.show();
-        Integer num = this.l1;
-        if (num != null) {
-            t0(num.intValue());
-        }
-    }
-
-    public final void y0(tq7 tq7Var) {
-        this.i1.add(tq7Var);
-        if (this.j1) {
-            ts1 ts1Var = this.h1;
-            ts1Var.D(false);
-            ts1Var.l(false);
-        }
-    }
-
-    public final void z0(int i) {
-        this.l1 = Integer.valueOf(i);
-        o0(i);
-        H(i);
-        ((sq7) this.b).invalidate();
+    public static uq7[] values() {
+        return (uq7[]) b.clone();
     }
 }

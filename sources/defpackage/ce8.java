@@ -1,12 +1,6 @@
 package defpackage;
-public final class ce8 extends zc7 {
-    @Override
-    public final iwb getResourceProvider() {
-        return new g83();
-    }
 
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
-    }
+import com.google.android.gms.common.api.Status;
+public interface ce8 {
+    void a(Status status);
 }

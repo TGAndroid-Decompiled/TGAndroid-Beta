@@ -1,26 +1,33 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class sa3 extends hz2 {
-    public Object a;
-    public Object b;
-    public Serializable c;
-    public sg9 d;
-    public boolean e;
-    public int f;
-    public Object h;
-    public final xa3 n;
-    public int r;
+import java.io.File;
+public final class sa3 extends p46 implements dv4 {
+    public final byte b;
+    public final Object c;
 
-    public sa3(xa3 xa3Var, hz2 hz2Var) {
-        super(hz2Var);
-        this.n = xa3Var;
+    public sa3(Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= Integer.MIN_VALUE;
-        return this.n.h(false, this);
+    public final Object invoke(Object obj) {
+        switch (this.b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                va3 va3Var = (va3) this.c;
+                if (th != null) {
+                    va3Var.h.I(new el4(th));
+                }
+                if (va3Var.j.b != cl5.d) {
+                    ((og4) va3Var.j.getValue()).close();
+                }
+                return mhc.a;
+            default:
+                File file = (File) obj;
+                file.getClass();
+                return new no7(((bz2) this.c).a, file);
+        }
     }
 }

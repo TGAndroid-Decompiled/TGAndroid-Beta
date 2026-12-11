@@ -1,201 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class k28 extends of9 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.view.ViewGroup;
+public final class k28 extends df9 {
+    public final Context c;
+    public final m28 d;
 
-    public k28(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public k28(m28 m28Var, Context context) {
+        this.d = m28Var;
+        this.c = context;
     }
 
     @Override
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((l28) obj).f();
-                return;
-            case 1:
-                hf9 hf9Var = (hf9) obj;
-                hf9Var.P0(true);
-                if (hf9Var.r2) {
-                    hf9Var.r1 = -1;
-                    if (hf9Var.U1 == null) {
-                        hf9Var.F1.setEmpty();
-                    }
-                }
-                hf9Var.invalidate();
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                recyclerView.v0.f = true;
-                boolean z = o21.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.q0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
-                    return;
-                }
-                return;
+    public final void t(zf9 zf9Var, int i) {
+        float f;
+        l28 l28Var = (l28) zf9Var.a;
+        ViewGroup.LayoutParams layoutParams = l28Var.getLayoutParams();
+        m28 m28Var = this.d;
+        layoutParams.height = ((m28Var.getHeight() - m28Var.getPaddingTop()) - m28Var.getPaddingBottom()) / 2;
+        le8 le8Var = m28Var.j3;
+        if (le8Var != null) {
+            l28Var.a = le8Var.b(i);
+            l28Var.invalidate();
+            if (m28Var.i3 == i) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            l28Var.b = f;
+            l28Var.invalidate();
         }
     }
 
     @Override
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((l28) this.b).m(i + 1, i2);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.l(null);
-                ka kaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) kaVar.d;
-                if (i2 >= 1) {
-                    boolean z = o21.a;
-                    StringBuilder o = lu2.o("onItemRangeChanged(", i, ", ", i2, ", ");
-                    o.append(obj);
-                    o.append(")");
-                    kaVar.h(o.toString());
-                    arrayList.add(kaVar.i(obj, 4, i, i2));
-                    kaVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.c(i, i2, obj);
-                return;
-        }
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((l28) obj).p(i + 1, i2);
-                return;
-            case 1:
-                hf9 hf9Var = (hf9) obj;
-                hf9Var.P0(true);
-                View view = hf9Var.q1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    hf9Var.r1 = -1;
-                    hf9Var.m1();
-                    return;
-                }
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ka kaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) kaVar.d;
-                if (i2 >= 1) {
-                    boolean z = o21.a;
-                    kaVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(kaVar.i(null, 1, i, i2));
-                    kaVar.b = kaVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((l28) obj).m(i + 1, i2 + 2);
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ka kaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) kaVar.d;
-                if (i != i2) {
-                    boolean z = o21.a;
-                    kaVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(kaVar.i(null, 8, i, i2));
-                    kaVar.b = kaVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((l28) obj).q(i + 1, i2);
-                return;
-            case 1:
-                ((hf9) obj).P0(true);
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ka kaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) kaVar.d;
-                if (i2 >= 1) {
-                    boolean z = o21.a;
-                    kaVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(kaVar.i(null, 2, i, i2));
-                    kaVar.b = kaVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.R0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (recyclerView.I && recyclerView.H) {
-            lf9 lf9Var = recyclerView.n;
-            WeakHashMap weakHashMap = aqc.a;
-            recyclerView.postOnAnimation(lf9Var);
-            return;
-        }
-        recyclerView.requestLayout();
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        return new zf9(new l28(this.d, this.c));
     }
 }

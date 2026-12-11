@@ -1,37 +1,101 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class e1b implements vd {
-    public final byte a;
-    public final h3b b;
-    public final TL_stars.TL_starGiftUnique c;
+import org.telegram.ui.LaunchActivity;
+public final class e1b extends gma {
+    public final d3b Q2;
 
-    public e1b(h3b h3bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = h3bVar;
-        this.c = tL_starGiftUnique;
+    public e1b(d3b d3bVar, Context context, String str, String str2, ewb ewbVar) {
+        super(context, null, null, str, null, false, str2, null, false, false, true, null, ewbVar);
+        this.Q2 = d3bVar;
+        this.R1 = true;
     }
 
     @Override
-    public final void m(de deVar, int i) {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        h3b h3bVar = this.b;
-        switch (b) {
-            case 0:
-                u11 h = deVar.h(-1, true, true);
-                h.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = h3bVar.p1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(h3bVar.a).sendRequest(updatestargiftprice, new ov8(h3bVar, h, tL_starGiftUnique, (byte) 18));
+    public final void G0(vn6 vn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (z) {
+            m41 j = j();
+            if (vn6Var.m() == 1) {
+                long j2 = vn6Var.j(0);
+                if (j2 == djc.h(this.a).n) {
+                    e41 G = j.G(2131624188, 5000, am.V2(jh6.a0(null, null, 2131748613, new Object[0])));
+                    G.s = false;
+                    G.u = true;
+                    G.j();
+                } else {
+                    int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+                    int i3 = this.a;
+                    if (i2 < 0) {
+                        TLRPC.Chat M0 = li7.s1(i3).M0(Long.valueOf(-j2));
+                        if (tL_forumTopic != null) {
+                            str = tL_forumTopic.title;
+                        } else {
+                            str = M0.title;
+                        }
+                        e41 G2 = j.G(2131624029, 5000, am.V2(jh6.a0(null, null, 2131748617, str)));
+                        G2.s = false;
+                        G2.u = true;
+                        G2.j();
+                    } else {
+                        e41 G3 = j.G(2131624029, 5000, am.V2(jh6.a0(null, null, 2131748617, li7.s1(i3).X1(Long.valueOf(j2)).first_name)));
+                        G3.s = false;
+                        G3.u = true;
+                        G3.j();
+                    }
+                }
+            } else {
+                e41 Q = j.Q(2131624029, 36, am.V2(jh6.G(vn6Var.m(), "LinkSharedToManyChats", Integer.valueOf(vn6Var.m()))));
+                Q.s = false;
+                Q.u = true;
+                Q.j();
+            }
+            try {
+                this.c.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final void H0(View view) {
+        ujb ujbVar;
+        LaunchActivity launchActivity = LaunchActivity.I1;
+        if (launchActivity != null) {
+            if (view instanceof jma) {
+                ujbVar = wjb.b((jma) view);
+            } else {
+                ujbVar = null;
+            }
+            ArrayList arrayList = new ArrayList();
+            d3b d3bVar = this.Q2;
+            ca7 ca7Var = d3bVar.B2;
+            if (ca7Var != null) {
+                arrayList.add(ca7Var);
+            } else if (d3bVar.n1() instanceof TL_stars.TL_starGiftUnique) {
+                long e = djc.h(d3bVar.a).e();
+                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                tL_messageService.peer_id = li7.s1(d3bVar.a).y1(e);
+                tL_messageService.from_id = li7.s1(d3bVar.a).y1(e);
+                tL_messageService.date = ConnectionsManager.getInstance(d3bVar.a).getCurrentTime();
+                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
+                tL_messageActionStarGiftUnique.gift = (TL_stars.TL_starGiftUnique) d3bVar.n1();
+                tL_messageActionStarGiftUnique.upgrade = true;
+                tL_messageService.action = tL_messageActionStarGiftUnique;
+                ca7 ca7Var2 = new ca7(d3bVar.a, tL_messageService, false, false);
+                ca7Var2.N5();
+                arrayList.add(ca7Var2);
+            } else {
                 return;
-            default:
-                Context context = h3bVar.getContext();
-                v11.w(context, "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
-                return;
+            }
+            bkb D = bkb.D(launchActivity, d3bVar.a);
+            D.S = new gv1(d3bVar, D, view, (byte) 1);
+            D.U(ujbVar, kgb.x(arrayList));
         }
     }
 }

@@ -1,25 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class sje extends c4 implements em9 {
-    public static final Parcelable.Creator<sje> CREATOR = new mce((byte) 20);
-    public final Status a;
+import android.content.Context;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class sje extends ys2 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final jhd f;
 
-    public sje(Status status) {
-        this.a = status;
+    public sje(Context context, jhd jhdVar) {
+        super((byte) 1);
+        this.e = context;
+        this.f = jhdVar;
+        jhdVar.getClass();
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void d() {
+        f5f.k(Thread.currentThread().equals(((AtomicReference) ((hl4) this.a).d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.s(parcel, r);
+    public final void e() {
+        f5f.k(Thread.currentThread().equals(((AtomicReference) ((hl4) this.a).d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String h(String str) {
+        String str2;
+        if (this.d == null) {
+            d();
+        }
+        if (!str.isEmpty()) {
+            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+            f5f.h(thickLanguageIdentifier);
+            ArrayList a = thickLanguageIdentifier.a(str);
+            int size = a.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = a.get(i);
+                    i++;
+                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+                    if (!"unknown".equals(identifiedLanguage.a)) {
+                        str2 = identifiedLanguage.a;
+                        break;
+                    }
+                } else {
+                    str2 = "";
+                    break;
+                }
+            }
+            if (str2.isEmpty()) {
+                return "und";
+            }
+            if ("iw".equals(str2)) {
+                return "he";
+            }
+            return str2;
+        }
+        return "und";
     }
 }

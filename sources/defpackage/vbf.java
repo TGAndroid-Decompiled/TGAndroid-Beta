@@ -1,17 +1,11 @@
 package defpackage;
-public final class vbf implements sy7 {
-    public static final vbf a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class vbf {
+    public static boolean a() {
+        if (li7.e1().getBoolean("asr_live_text", true) && DictationAsr.N()) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

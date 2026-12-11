@@ -1,5 +1,5 @@
 package defpackage;
-public final class ka0 extends u13 {
+public final class ka0 extends s13 {
     public final long a;
     public final String b;
     public final String c;
@@ -18,8 +18,8 @@ public final class ka0 extends u13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof u13) {
-            ka0 ka0Var = (ka0) ((u13) obj);
+        if (obj instanceof s13) {
+            ka0 ka0Var = (ka0) ((s13) obj);
             if (this.a == ka0Var.a && this.b.equals(ka0Var.b)) {
                 String str = ka0Var.c;
                 String str2 = this.c;
@@ -57,6 +57,6 @@ public final class ka0 extends u13 {
         sb.append(", offset=");
         sb.append(this.d);
         sb.append(", importance=");
-        return op9.l(sb, this.e, "}");
+        return gp9.l(sb, this.e, "}");
     }
 }

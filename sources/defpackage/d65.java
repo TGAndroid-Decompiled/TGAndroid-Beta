@@ -3,21 +3,21 @@ package defpackage;
 import android.view.MotionEvent;
 public final class d65 {
     public final byte a;
-    public final pu b;
+    public final f6a b;
 
-    public d65(pu puVar, byte b) {
+    public d65(f6a f6aVar, byte b) {
         this.a = b;
-        this.b = puVar;
+        this.b = f6aVar;
     }
 
     public final Boolean a(MotionEvent motionEvent) {
         byte b = this.a;
-        pu puVar = this.b;
+        f6a f6aVar = this.b;
         switch (b) {
             case 0:
-                return puVar.c(motionEvent);
+                return f6aVar.c(motionEvent);
             default:
-                return puVar.d(motionEvent);
+                return f6aVar.d(motionEvent);
         }
     }
 }

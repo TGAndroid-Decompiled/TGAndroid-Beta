@@ -8,9 +8,9 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-public final class h81 extends FrameLayout implements zu7 {
+public final class h81 extends FrameLayout implements nu7 {
     public c81 a;
-    public final iwb b;
+    public final ewb b;
     public final TextView c;
     public final io d;
     public final lf0 e;
@@ -18,7 +18,7 @@ public final class h81 extends FrameLayout implements zu7 {
     public boolean h;
     public mi2 n;
 
-    public h81(Context context, iwb iwbVar) {
+    public h81(Context context, ewb ewbVar) {
         super(context);
         int i;
         int i2;
@@ -28,7 +28,7 @@ public final class h81 extends FrameLayout implements zu7 {
         int i4;
         float f3;
         float f4;
-        this.b = iwbVar;
+        this.b = ewbVar;
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setSingleLine();
@@ -36,14 +36,14 @@ public final class h81 extends FrameLayout implements zu7 {
         textView.setMaxLines(1);
         textView.setTextSize(1, 16.0f);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (kh6.a0) {
+        if (jh6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         textView.setGravity(i | 16);
-        lxb.X(textView, nwb.G6, iwbVar);
-        boolean z = kh6.a0;
+        hxb.X(textView, jwb.G6, ewbVar);
+        boolean z = jh6.a0;
         if (z) {
             i2 = 5;
         } else {
@@ -60,19 +60,19 @@ public final class h81 extends FrameLayout implements zu7 {
         } else {
             f2 = 21.0f;
         }
-        addView(textView, k1f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
-        io ioVar = new io(context, true, true, !kh6.a0);
+        addView(textView, b1f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        io ioVar = new io(context, true, true, !jh6.a0);
         this.d = ioVar;
-        ioVar.b(0.55f, 320L, t63.h);
-        ioVar.setTextSize(bm.M(16.0f));
-        if (kh6.a0) {
+        ioVar.b(0.55f, 320L, r63.h);
+        ioVar.setTextSize(am.M(16.0f));
+        if (jh6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
         ioVar.setGravity(i3 | 16);
-        lxb.U(ioVar, nwb.I6, iwbVar);
-        boolean z2 = kh6.a0;
+        hxb.U(ioVar, jwb.I6, ewbVar);
+        boolean z2 = jh6.a0;
         if (z2) {
             i4 = 3;
         } else {
@@ -89,17 +89,17 @@ public final class h81 extends FrameLayout implements zu7 {
         } else {
             f4 = 21.0f;
         }
-        addView(ioVar, k1f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        addView(ioVar, b1f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
         lf0 lf0Var = new lf0(context);
         this.e = lf0Var;
         lf0Var.getAvatarDrawable().p = 0.8f;
-        addView(lf0Var, k1f.d(38, 38.0f, (kh6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(lf0Var, b1f.d(38, 38.0f, (jh6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TextView textView;
-        if (i == dv7.n4 && (textView = this.c) != null) {
+        if (i == ru7.n4 && (textView = this.c) != null) {
             textView.invalidate();
         }
     }
@@ -110,20 +110,20 @@ public final class h81 extends FrameLayout implements zu7 {
         int i;
         super.dispatchDraw(canvas);
         if (this.f) {
-            if (kh6.a0) {
+            if (jh6.a0) {
                 M = 0.0f;
             } else {
-                M = bm.M(72.0f);
+                M = am.M(72.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(72.0f);
+            if (jh6.a0) {
+                i = am.M(72.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, jwb.j0);
         }
     }
 
@@ -142,13 +142,13 @@ public final class h81 extends FrameLayout implements zu7 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        dv7.e().b(this, dv7.n4);
+        ru7.e().b(this, ru7.n4);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        dv7.e().n(this, dv7.n4);
+        ru7.e().n(this, ru7.n4);
     }
 
     @Override
@@ -170,20 +170,20 @@ public final class h81 extends FrameLayout implements zu7 {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f) + (this.f ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(34.0f);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - am.M(34.0f);
         int i3 = measuredWidth / 2;
         lf0 lf0Var = this.e;
         if (lf0Var.getVisibility() == 0) {
-            lf0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), 1073741824));
+            lf0Var.measure(View.MeasureSpec.makeMeasureSpec(am.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(38.0f), 1073741824));
         }
         io ioVar = this.d;
         if (ioVar.getVisibility() == 0) {
             ioVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-            measuredWidth = (measuredWidth - ioVar.getMeasuredWidth()) - bm.M(8.0f);
+            measuredWidth = (measuredWidth - ioVar.getMeasuredWidth()) - am.M(8.0f);
         }
-        int M = bm.M(12.0f) + ioVar.getMeasuredWidth();
-        boolean z = kh6.a0;
+        int M = am.M(12.0f) + ioVar.getMeasuredWidth();
+        boolean z = jh6.a0;
         TextView textView = this.c;
         if (z) {
             ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
@@ -193,7 +193,7 @@ public final class h81 extends FrameLayout implements zu7 {
         textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
         mi2 mi2Var = this.n;
         if (mi2Var != null) {
-            mi2Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824));
+            mi2Var.measure(View.MeasureSpec.makeMeasureSpec(am.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(24.0f), 1073741824));
         }
     }
 

@@ -1,4 +1,3 @@
 package defpackage;
-public interface cv3 {
-    void a(fya fyaVar, float f, float f2);
+public final class cv3 extends Exception {
 }

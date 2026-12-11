@@ -1,36 +1,30 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.SessionsActivity;
-public final class mia implements glc {
-    public final byte a;
-    public final SessionsActivity b;
+public final class mia extends UndoView {
+    public final SessionsActivity k0;
 
-    public mia(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public mia(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.k0 = sessionsActivity;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.r0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                sessionsActivity.n0((Boolean) obj);
-                return;
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+            resetauthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.k0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new dr7(this, tL_authorization, (byte) 21));
         }
+        super.d(i, z);
     }
 }

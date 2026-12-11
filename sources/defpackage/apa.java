@@ -1,17 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class apa extends kbb {
-    public final kra L;
+import android.view.View;
+public final class apa implements View.OnLayoutChangeListener {
+    public final era a;
 
-    public apa(kra kraVar, Context context, yoa yoaVar, iwb iwbVar) {
-        super(context, yoaVar, 1, iwbVar);
-        this.L = kraVar;
+    public apa(era eraVar) {
+        this.a = eraVar;
     }
 
     @Override
-    public final void a() {
-        invalidate();
-        this.L.O0();
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        t7 t7Var = this.a.q0;
+        if (t7Var == null) {
+            return;
+        }
+        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
     }
 }

@@ -236,7 +236,7 @@ public class TL_stats {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.transactions = Vector.deserialize(inputSerializedData, new aqb((byte) 14), z);
+            this.transactions = Vector.deserialize(inputSerializedData, new wpb((byte) 15), z);
         }
 
         @Override
@@ -331,7 +331,7 @@ public class TL_stats {
             this.reactions_by_emotion_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.story_interactions_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.story_reactions_by_emotion_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.recent_posts_interactions = Vector.deserialize(inputSerializedData, new aqb((byte) 15), z);
+            this.recent_posts_interactions = Vector.deserialize(inputSerializedData, new wpb((byte) 16), z);
         }
 
         @Override
@@ -559,10 +559,10 @@ public class TL_stats {
             this.actions_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.top_hours_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.weekdays_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.top_posters = Vector.deserialize(inputSerializedData, new aqb((byte) 16), z);
-            this.top_admins = Vector.deserialize(inputSerializedData, new aqb((byte) 17), z);
-            this.top_inviters = Vector.deserialize(inputSerializedData, new aqb((byte) 18), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.top_posters = Vector.deserialize(inputSerializedData, new wpb((byte) 17), z);
+            this.top_admins = Vector.deserialize(inputSerializedData, new wpb((byte) 18), z);
+            this.top_inviters = Vector.deserialize(inputSerializedData, new wpb((byte) 19), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
         }
 
         @Override
@@ -706,12 +706,12 @@ public class TL_stats {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.forwards = Vector.deserialize(inputSerializedData, new aqb((byte) 19), z);
+            this.forwards = Vector.deserialize(inputSerializedData, new wpb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new spb((byte) 3), z);
-            this.users = Vector.deserialize(inputSerializedData, new zma((byte) 27), z);
+            this.chats = Vector.deserialize(inputSerializedData, new opb((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new sma((byte) 28), z);
         }
 
         @Override

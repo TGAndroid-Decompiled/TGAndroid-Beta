@@ -1,15 +1,12 @@
 package defpackage;
+public interface sub {
+    int getBottom();
 
-import android.graphics.Path;
-public class sub extends Path {
-    private Path a;
+    int getTop();
 
-    public sub(Path path) {
-        this.a = path;
-    }
+    float getX();
 
-    @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
-    }
+    float getY();
+
+    void invalidate();
 }

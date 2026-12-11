@@ -1,15 +1,29 @@
 package defpackage;
-public final class amd {
-    public static final amd a;
-    public static final amd[] b;
+public final class amd extends ir2 {
+    public final byte f;
+    public final kr2 h;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new amd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    public amd(kr2 kr2Var, byte b) {
+        super(kr2Var, (char) 0);
+        this.f = b;
+        this.h = kr2Var;
     }
 
-    public static amd[] values() {
-        return (amd[]) b.clone();
+    @Override
+    public final Object b(int i) {
+        byte b = this.f;
+        kr2 kr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = kr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new and(kr2Var, i);
+            default:
+                Object[] objArr2 = kr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

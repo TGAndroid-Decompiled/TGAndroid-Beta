@@ -1,92 +1,15 @@
 package defpackage;
+public final class d06 extends v2 {
+    public static final d06 e = new d06(new Object[0]);
+    public final Object[] d;
 
-import java.util.Iterator;
-public final class d06 extends lic {
-    public int b;
-    public Object c;
-    public final byte d;
-    public final Iterator e;
-    public final Object f;
-
-    public d06(cja cjaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = cjaVar;
-        this.e = cjaVar.a.iterator();
+    public d06(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
     @Override
-    public final boolean hasNext() {
-        boolean z;
-        Object next;
-        if (this.b != 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        p5f.p(z);
-        int F = js8.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((qr8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((cja) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = 2;
-            Object obj = this.c;
-            this.c = null;
-            return obj;
-        }
-        pb5.o();
-        return null;
-    }
-
-    public d06(Iterator it, qr8 qr8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = qr8Var;
-    }
-
-    public d06() {
-        super((byte) 0);
-        this.b = 2;
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

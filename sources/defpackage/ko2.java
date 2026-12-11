@@ -23,7 +23,7 @@ public final class ko2 extends View {
         this.b = paint;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeWidth(am.M(3.0f));
     }
 
     public final void a() {
@@ -31,8 +31,8 @@ public final class ko2 extends View {
     }
 
     public final void b(float f) {
-        float M = bm.M(6.0f);
-        float a = r2f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float M = am.M(6.0f);
+        float a = i2f.a(((f - M) + (am.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         this.c = a;
         to2 to2Var = this.d;
         to2Var.z0(vo2.o(to2Var.l1, (int) (a * 255.0f)), 1);
@@ -46,8 +46,8 @@ public final class ko2 extends View {
         Path path3;
         super.onDraw(canvas);
         float height = getHeight() / 2.0f;
-        float M = bm.M(6.0f);
-        RectF rectF = bm.P;
+        float M = am.M(6.0f);
+        RectF rectF = am.P;
         float f = height - M;
         float f2 = height + M;
         rectF.set(M, f, getWidth() - M, f2);
@@ -56,19 +56,19 @@ public final class ko2 extends View {
         path = to2Var.k1;
         path.rewind();
         path2 = to2Var.k1;
-        path2.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        path2.addRoundRect(rectF, am.M(16.0f), am.M(16.0f), Path.Direction.CW);
         path3 = to2Var.k1;
         canvas.clipPath(path3);
-        y28.G1(canvas, rectF, bm.M(6.0f));
+        m28.G1(canvas, rectF, am.M(6.0f));
         canvas.restore();
         rectF.set(M, f, getWidth() - M, f2);
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
-        float M2 = bm.M(13.0f);
+        canvas.drawRoundRect(rectF, am.M(16.0f), am.M(16.0f), this.a);
+        float M2 = am.M(13.0f);
         Paint paint = this.b;
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        y28.H1(max, height, strokeWidth, vo2.o(to2Var.l1, (int) (this.c * 255.0f)), canvas);
+        m28.H1(max, height, strokeWidth, vo2.o(to2Var.l1, (int) (this.c * 255.0f)), canvas);
     }
 
     @Override

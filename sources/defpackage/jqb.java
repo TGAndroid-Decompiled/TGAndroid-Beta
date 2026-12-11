@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class jqb {
+public final class jqb extends uc6 {
 }

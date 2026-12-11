@@ -1,21 +1,8 @@
 package defpackage;
+public interface b5d {
+    boolean a(kd3 kd3Var, long j);
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
-public final class b5d implements vd, czb {
-    public final WallpapersListActivity a;
+    void b(long j);
 
-    public b5d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
-    }
-
-    @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
-    }
-
-    @Override
-    public final void m(de deVar, int i) {
-        this.a.C0();
-    }
+    void c(int i, long j);
 }

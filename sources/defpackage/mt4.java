@@ -1,45 +1,51 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.lang.reflect.InvocationTargetException;
 public final class mt4 {
-    public boolean a = false;
-    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
-    public dv4 c;
-    public final ut4 d;
+    public static final aua b = new aua(0);
+    public final st4 a;
 
-    public mt4(ut4 ut4Var) {
-        this.d = ut4Var;
+    public mt4(st4 st4Var) {
+        this.a = st4Var;
     }
 
-    public final void a() {
-        boolean K = ut4.K(3);
-        ut4 ut4Var = this.d;
-        if (K) {
-            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + ut4Var);
+    public static Class b(ClassLoader classLoader, String str) {
+        aua auaVar = b;
+        aua auaVar2 = (aua) auaVar.get(classLoader);
+        if (auaVar2 == null) {
+            auaVar2 = new aua(0);
+            auaVar.put(classLoader, auaVar2);
         }
-        if (ut4.K(3)) {
-            Log.d("FragmentManager", "cancelBackStackTransition for transition " + ut4Var.h);
+        Class cls = (Class) auaVar2.get(str);
+        if (cls == null) {
+            Class<?> cls2 = Class.forName(str, false, classLoader);
+            auaVar2.put(str, cls2);
+            return cls2;
         }
-        se0 se0Var = ut4Var.h;
-        if (se0Var != null) {
-            se0Var.r = false;
-            se0Var.d();
-            se0 se0Var2 = ut4Var.h;
-            ok4 ok4Var = new ok4(ut4Var, (byte) 12);
-            ArrayList arrayList = se0Var2.p;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                se0Var2.p = arrayList;
-            }
-            arrayList.add(ok4Var);
-            ut4Var.h.e(false, true);
-            ut4Var.i = true;
-            ut4Var.A(true);
-            ut4Var.E();
-            ut4Var.i = false;
-            ut4Var.h = null;
+        return cls;
+    }
+
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new RuntimeException(ah4.y("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new RuntimeException(ah4.y("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final os4 a(String str) {
+        try {
+            return (os4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(ah4.y("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(ah4.y("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new RuntimeException(ah4.y("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new RuntimeException(ah4.y("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
         }
     }
 }

@@ -25,11 +25,11 @@ public final class nj4 {
         int i2;
         CharSequence charSequence = this.b;
         rj4 rj4Var = this.h;
-        int ceil = (int) Math.ceil(yl5.h(charSequence, rj4Var.b));
+        int ceil = (int) Math.ceil(xl5.h(charSequence, rj4Var.b));
         this.c = ceil;
         int i3 = 0;
         if (z) {
-            i = rj4Var.K.E(this.a);
+            i = rj4Var.K.n(this.a);
             if (i < 0) {
                 i = 0;
             }
@@ -40,14 +40,14 @@ public final class nj4 {
             i = this.d;
         }
         if (i > 0) {
-            i2 = bm.M(-2.0f) + bm.M(10.0f) + Math.max(bm.M(7.333f), (int) Math.ceil(rj4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
+            i2 = am.M(-2.0f) + am.M(10.0f) + Math.max(am.M(7.333f), (int) Math.ceil(rj4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
         } else {
             if (!this.e && rj4Var.n) {
-                i3 = bm.M(12.333f);
+                i3 = am.M(12.333f);
             }
             i2 = i3;
         }
-        return Math.max(bm.M(16.0f), ceil + i2);
+        return Math.max(am.M(16.0f), ceil + i2);
     }
 
     public final void b(String str) {
@@ -57,9 +57,9 @@ public final class nj4 {
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
         this.b = spannableStringBuilder;
-        CharSequence m = dy3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
+        CharSequence m = ay3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
         this.b = m;
-        this.b = pa7.C5(m, null, textPaint.getFontMetricsInt(), false);
+        this.b = ca7.D5(m, null, textPaint.getFontMetricsInt(), false);
         this.g = false;
     }
 }

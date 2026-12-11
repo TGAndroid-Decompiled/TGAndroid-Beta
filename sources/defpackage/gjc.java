@@ -1,17 +1,39 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gjc extends c4 {
-    public static final Parcelable.Creator<gjc> CREATOR = new mve((byte) 29);
-    public String a;
-    public String b;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class gjc extends jw3 {
+    public final byte F;
+    public final UserInfoActivity G;
+
+    public gjc(UserInfoActivity userInfoActivity, Context context, String str, int i, ewb ewbVar) {
+        super(context, str, true, false, i, ewbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 2, this.a);
-        r7f.l(parcel, 3, this.b);
-        r7f.s(parcel, r);
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.g0(true);
+                return;
+            case 1:
+                userInfoActivity.g0(true);
+                return;
+            default:
+                userInfoActivity.g0(true);
+                userInfoActivity.k0();
+                return;
+        }
+    }
+
+    public gjc(UserInfoActivity userInfoActivity, Context context, String str, ewb ewbVar, byte b) {
+        super(context, str, false, false, -1, ewbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

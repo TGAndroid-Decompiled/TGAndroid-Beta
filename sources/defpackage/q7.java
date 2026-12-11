@@ -1,6 +1,6 @@
 package defpackage;
 public interface q7 {
-    void X();
+    void V();
 
-    void r();
+    void u();
 }

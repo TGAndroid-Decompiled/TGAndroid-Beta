@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class p98 extends c4 {
-    public static final Parcelable.Creator<p98> CREATOR = new rid((byte) 4);
-    public String a;
-    public me1 b;
-    public UserAddress c;
-    public wa8 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class p98 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public p98(he8 he8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        this.a = (byte) 4;
+        this.b = he8Var;
+        this.c = tL_error;
+        this.d = tLObject;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 1, this.a);
-        r7f.k(parcel, 2, this.b, i);
-        r7f.k(parcel, 3, this.c, i);
-        r7f.k(parcel, 4, this.d, i);
-        r7f.l(parcel, 5, this.e);
-        r7f.b(parcel, 6, this.f);
-        r7f.l(parcel, 7, this.h);
-        r7f.b(parcel, 8, this.n);
-        r7f.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p98.run():void");
+    }
+
+    public p98(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

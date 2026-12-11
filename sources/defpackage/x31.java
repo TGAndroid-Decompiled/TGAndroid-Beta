@@ -22,20 +22,20 @@ public class x31 extends View {
     public long w;
     public final RectF x;
 
-    public x31(Context context, iwb iwbVar) {
+    public x31(Context context, ewb ewbVar) {
         super(context);
         this.r = 1.0f;
         this.x = new RectF();
         TextPaint textPaint = new TextPaint(1);
         this.s = textPaint;
-        textPaint.setTextSize(bm.M(12.0f));
-        textPaint.setTypeface(bm.q1("fonts/num.otf"));
+        textPaint.setTextSize(am.M(12.0f));
+        textPaint.setTypeface(am.q1("fonts/num.otf"));
         Paint paint = new Paint(1);
         this.a = paint;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeWidth(am.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(nwb.w0(nwb.wj, iwbVar));
+        setColor(jwb.w0(jwb.wj, ewbVar));
     }
 
     @Override
@@ -50,7 +50,7 @@ public class x31 extends View {
             i = 0;
         }
         RectF rectF = this.x;
-        rectF.set(bm.M(1.0f), bm.M(1.0f), getMeasuredWidth() - bm.M(1.0f), getMeasuredHeight() - bm.M(1.0f));
+        rectF.set(am.M(1.0f), am.M(1.0f), getMeasuredWidth() - am.M(1.0f), getMeasuredHeight() - am.M(1.0f));
         int i2 = this.c;
         TextPaint textPaint = this.s;
         if (i2 != i) {
@@ -81,7 +81,7 @@ public class x31 extends View {
             if (f3 < 1.0f) {
                 textPaint.setAlpha((int) ((1.0f - f3) * alpha));
                 canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((bm.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - bm.M(0.5f));
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((am.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - am.M(0.5f));
                 this.h.draw(canvas);
                 textPaint.setAlpha(alpha);
                 canvas.restore();
@@ -93,7 +93,7 @@ public class x31 extends View {
                 textPaint.setAlpha((int) (alpha * f4));
             }
             canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), j07.B(1.0f, this.r, bm.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - bm.M(0.5f));
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), xz6.B(1.0f, this.r, am.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - am.M(0.5f));
             this.f.draw(canvas);
             if (this.r != 1.0f) {
                 textPaint.setAlpha(alpha);

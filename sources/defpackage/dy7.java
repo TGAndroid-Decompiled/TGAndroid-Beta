@@ -1,4 +1,3 @@
 package defpackage;
-public interface dy7 {
-    int a();
+public abstract class dy7 extends bh0 {
 }

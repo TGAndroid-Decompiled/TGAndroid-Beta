@@ -1,6 +1,8 @@
 package defpackage;
-public interface b87 {
-    void e(y77 y77Var, c87 c87Var);
 
-    void q(y77 y77Var, c87 c87Var);
+import android.widget.PopupWindow;
+public abstract class b87 {
+    public static void a(PopupWindow popupWindow, boolean z) {
+        popupWindow.setTouchModal(z);
+    }
 }

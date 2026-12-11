@@ -1,13 +1,65 @@
 package defpackage;
-public final class st1 implements fl7 {
-    public final kw1 a;
 
-    public st1(kw1 kw1Var) {
-        this.a = kw1Var;
+import android.app.Activity;
+import android.text.style.CharacterStyle;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+public final class st1 extends UndoView {
+    public final byte k0 = 0;
+    public final Object l0;
+
+    public st1(hw1 hw1Var, Activity activity, hw1 hw1Var2, ewb ewbVar) {
+        super(activity, hw1Var2, true, ewbVar);
+        this.l0 = hw1Var;
     }
 
     @Override
-    public final void a(int i) {
-        this.a.l8(i);
+    public final void b(CharacterStyle characterStyle) {
+        switch (this.k0) {
+            case 0:
+                ((hw1) this.l0).n6(characterStyle, false, null, null);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.k0) {
+            case 1:
+                super.invalidate();
+                ((tc5) this.l0).invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        float f;
+        int i2;
+        switch (this.k0) {
+            case 0:
+                qs1 qs1Var = ((hw1) this.l0).m2;
+                if (qs1Var != null && (((i2 = qs1Var.U) == 1 || i2 == 3) && qs1Var.T)) {
+                    f = am.M(qs1Var.getStyleHeight());
+                } else {
+                    f = 0.0f;
+                }
+                setAdditionalTranslationY(f);
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                return;
+            default:
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                return;
+        }
+    }
+
+    public st1(tc5 tc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.l0 = tc5Var;
     }
 }

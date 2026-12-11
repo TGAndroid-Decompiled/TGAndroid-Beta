@@ -1,20 +1,42 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 public abstract class eze {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, tv5 tv5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new rv5(inputConnection, tv5Var);
-            }
-            if (gx3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new sv5(inputConnection, tv5Var);
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
         }
-        c9d.i("editorInfo must be non-null");
-        return null;
+        return str;
+    }
+
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return kq1.o(1, list);
+            }
+            pb5.n();
+            return null;
+        }
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
+    }
+
+    public static void c(List list, gr8 gr8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (gr8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

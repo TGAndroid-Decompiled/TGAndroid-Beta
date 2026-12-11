@@ -18,7 +18,7 @@ public final class bo2 {
     public int g;
 
     static {
-        String str = wkc.a;
+        String str = nkc.a;
         i = "0";
         j = "1";
         k = "2";
@@ -40,7 +40,7 @@ public final class bo2 {
         if (i2 != -1) {
             if (i2 != 1) {
                 if (i2 != 2) {
-                    return op9.k(i2, "Undefined color range ");
+                    return gp9.k(i2, "Undefined color range ");
                 }
                 return "Limited range";
             }
@@ -54,7 +54,7 @@ public final class bo2 {
             if (i2 != 6) {
                 if (i2 != 1) {
                     if (i2 != 2) {
-                        return op9.k(i2, "Undefined color space ");
+                        return gp9.k(i2, "Undefined color space ");
                     }
                     return "BT601";
                 }
@@ -73,7 +73,7 @@ public final class bo2 {
                         if (i2 != 3) {
                             if (i2 != 6) {
                                 if (i2 != 7) {
-                                    return op9.k(i2, "Undefined color transfer ");
+                                    return gp9.k(i2, "Undefined color transfer ");
                                 }
                                 return "HLG";
                             }
@@ -204,14 +204,14 @@ public final class bo2 {
         if (i2 == -1) {
             str = "NA";
         } else {
-            str = nq1.p(i2, "bit Luma");
+            str = kq1.p(i2, "bit Luma");
         }
         sb.append(str);
         sb.append(", ");
         int i3 = this.f;
         if (i3 != -1) {
-            str2 = nq1.p(i3, "bit Chroma");
+            str2 = kq1.p(i3, "bit Chroma");
         }
-        return k10.k(sb, str2, ")");
+        return j10.k(sb, str2, ")");
     }
 }

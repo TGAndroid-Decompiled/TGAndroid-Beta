@@ -1,4 +1,9 @@
 package defpackage;
-public interface rz7 {
-    boolean isParkedOnly();
+
+import android.view.MotionEvent;
+public final class rz7 extends u25 {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
 }

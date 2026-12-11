@@ -1,4 +1,6 @@
 package defpackage;
-public interface s2a {
-    void a(int i);
+
+import android.widget.AdapterView;
+import android.widget.HorizontalScrollView;
+public abstract class s2a extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
 }

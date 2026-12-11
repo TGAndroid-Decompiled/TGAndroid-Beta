@@ -1,113 +1,61 @@
 package defpackage;
+public final class gj1 implements Runnable {
+    public final byte a;
+    public final pj1 b;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-public final class gj1 implements iwb {
-    public final hj1 a;
-
-    public gj1(hj1 hj1Var) {
-        this.a = hj1Var;
+    public gj1(pj1 pj1Var, byte b) {
+        this.a = b;
+        this.b = pj1Var;
     }
 
     @Override
-    public final boolean b() {
-        return this.a.K;
-    }
-
-    @Override
-    public final void c(float f, float f2, int i, int i2) {
-        nwb.q(f, f2, i, i2);
-    }
-
-    @Override
-    public final ColorFilter d() {
-        return nwb.v3;
-    }
-
-    @Override
-    public final Paint e(String str) {
-        if (str.equals("paintDivider")) {
-            return this.a.z0;
+    public final void run() {
+        byte b = this.a;
+        pj1 pj1Var = this.b;
+        switch (b) {
+            case 0:
+                pj1Var.m0(true);
+                return;
+            case 1:
+                pj1Var.y = null;
+                pj1Var.E = null;
+                pj1Var.m0 = null;
+                pj1Var.n0 = null;
+                pj1Var.p0 = null;
+                pj1Var.o0 = null;
+                pj1Var.q0 = 0.0d;
+                pj1Var.j0(false, true);
+                pj1Var.e.n(null, null, pj1Var.s, null);
+                pj1Var.h.setAnimation(pj1Var.K);
+                pj1Var.K.I(0);
+                return;
+            case 2:
+                pj1Var.k0 = true;
+                pj1Var.n0();
+                return;
+            case 3:
+                pj1Var.m0(false);
+                qkc qkcVar = pj1Var.u0;
+                if (qkcVar != null) {
+                    qkcVar.a(pj1Var, Long.valueOf(pj1Var.j0));
+                    return;
+                }
+                return;
+            case 4:
+                pj1Var.m0(false);
+                qkc qkcVar2 = pj1Var.u0;
+                if (qkcVar2 != null) {
+                    qkcVar2.a(pj1Var, Long.valueOf(pj1Var.j0));
+                    return;
+                }
+                return;
+            default:
+                pj1Var.k0 = true;
+                if (pj1Var.x.length() > 0) {
+                    pj1Var.d0(pj1Var.x.getText().toString());
+                }
+                pj1Var.n0();
+                return;
         }
-        return nwb.U0(str);
-    }
-
-    @Override
-    public final boolean f() {
-        return bna.C0;
-    }
-
-    @Override
-    public final int g(int i) {
-        return j(i);
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        hj1 hj1Var = this.a;
-        Drawable drawable = hj1Var.y0;
-        Drawable drawable2 = hj1Var.x0;
-        if (str.equals("drawableMsgIn")) {
-            return hj1Var.t0;
-        }
-        if (str.equals("drawableMsgInSelected")) {
-            return hj1Var.u0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return hj1Var.v0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return hj1Var.w0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(j(nwb.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(j(nwb.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        } else {
-            iwb iwbVar = hj1Var.r0;
-            if (iwbVar != null) {
-                return iwbVar.getDrawable(str);
-            }
-            return nwb.Q0(str);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final int j(int i) {
-        hj1 hj1Var = this.a;
-        SparseIntArray sparseIntArray = hj1Var.s0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        iwb iwbVar = hj1Var.r0;
-        if (iwbVar != null) {
-            return iwbVar.j(i);
-        }
-        return nwb.x0(null, i, false);
-    }
-
-    @Override
-    public final int l(int i) {
-        return j(i);
-    }
-
-    @Override
-    public final iwb i() {
-        return this;
-    }
-
-    @Override
-    public final void k(int i, int i2) {
     }
 }

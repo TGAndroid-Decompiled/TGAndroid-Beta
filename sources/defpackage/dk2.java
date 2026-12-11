@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class dk2 implements uqc {
+public final class dk2 implements kqc {
     public final byte a;
     public int b;
     public final View c;
@@ -20,22 +20,22 @@ public final class dk2 implements uqc {
             case 0:
                 return;
             default:
-                g09 g09Var = (g09) this.c;
-                ProfileActivity profileActivity = g09Var.n;
+                wz8 wz8Var = (wz8) this.c;
+                ProfileActivity profileActivity = wz8Var.n;
                 int k = profileActivity.o0.E0.k(i);
                 if (this.b != k) {
                     z = true;
                 } else {
                     z = false;
                 }
-                g09Var.a(z);
+                wz8Var.a(z);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        bm.g3(new mk8(g09Var, (byte) 24), 500L);
+                        am.g3(new ok8(wz8Var, (byte) 22), 500L);
                         return;
                     } else {
-                        g09Var.c();
+                        wz8Var.c();
                         return;
                     }
                 }
@@ -50,13 +50,13 @@ public final class dk2 implements uqc {
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((p19) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((e19) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     return;
                 }
                 return;
             default:
-                y35Var = ((e) ((g09) view).n).glassEngine;
+                y35Var = ((e) ((wz8) view).n).glassEngine;
                 y35Var.g();
                 return;
         }
@@ -77,12 +77,12 @@ public final class dk2 implements uqc {
     }
 
     public final void d() {
-        p19 p19Var = (p19) this.c;
-        if (p19Var.x0 != null) {
-            int currentItem = p19Var.getCurrentItem();
-            int k = p19Var.x0.k(currentItem) + p19Var.x0.j();
+        e19 e19Var = (e19) this.c;
+        if (e19Var.x0 != null) {
+            int currentItem = e19Var.getCurrentItem();
+            int k = e19Var.x0.k(currentItem) + e19Var.x0.j();
             if (currentItem != k) {
-                p19Var.x(k, false);
+                e19Var.x(k, false);
             }
         }
     }

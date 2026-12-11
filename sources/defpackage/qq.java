@@ -10,10 +10,10 @@ public class qq extends SeekBar {
 
     public qq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        qzb.a(getContext(), this);
+        lzb.a(getContext(), this);
         rq rqVar = new rq(this);
         this.a = rqVar;
-        rqVar.v(attributeSet, 2130968924);
+        rqVar.B(attributeSet, 2130968924);
     }
 
     @Override
@@ -39,6 +39,6 @@ public class qq extends SeekBar {
     @Override
     public final synchronized void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        this.a.T(canvas);
+        this.a.U(canvas);
     }
 }

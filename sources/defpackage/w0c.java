@@ -1,106 +1,20 @@
 package defpackage;
+public final class w0c extends x1a implements Runnable {
+    public final long f;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class w0c {
-    public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public boolean i;
-    public long j;
-    private Path m;
-    public final y0c n;
-    public final ArrayList d = new ArrayList();
-    public boolean k = false;
-    public final Paint l = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
-
-    public w0c(y0c y0cVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.n = y0cVar;
-        this.h = z;
-        Utilities.i.b(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.u0c.run():void");
-            }
-        });
+    public w0c(long j, dz2 dz2Var) {
+        super(dz2Var, dz2Var.getContext());
+        this.f = j;
     }
 
-    public final void a() {
-        this.i = true;
-        Utilities.i.a(new psb(this, (byte) 12));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((v0c) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                mf4.g(e, true);
-            }
-        }
+    @Override
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
     }
 
-    public final void b() {
-        if (!this.k && this.e != null && this.d.size() < this.c) {
-            this.k = true;
-            this.j += this.b;
-            Utilities.i.a(new psb(this, (byte) 12));
-            Utilities.i.b(new psb(this, (byte) 12));
-        }
-    }
-
-    public final void c() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever == null) {
-            return;
-        }
-        Bitmap bitmap = null;
-        try {
-            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
-            if (bitmap != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
-                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                if (this.h) {
-                    Path path = this.m;
-                    if (path == null) {
-                        path = new Path();
-                        this.m = path;
-                    }
-                    path.rewind();
-                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.m);
-                }
-                canvas.drawBitmap(bitmap, rect, rect2, this.l);
-                bitmap.recycle();
-                bitmap = createBitmap;
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-        bm.f3(new rqb(this, bitmap, (byte) 8));
+    @Override
+    public final void run() {
+        ere.b(this.d);
+        i(new v0c("Timed out waiting for " + this.f + " ms", this));
     }
 }

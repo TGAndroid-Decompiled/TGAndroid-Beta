@@ -1,62 +1,52 @@
 package defpackage;
-public final class zjb extends bkb {
-    public final byte g;
-    public final Object h;
 
-    public zjb(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+import android.view.ScaleGestureDetector;
+import org.telegram.messenger.Utilities;
+public final class zjb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
+    public final akb a;
+
+    public zjb(akb akbVar) {
+        this.a = akbVar;
     }
 
     @Override
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                my8 my8Var = (my8) obj;
-                my8Var.R = false;
-                my8Var.invalidate();
-                return;
-            case 1:
-                ie8 w = ((zkb) obj).w();
-                if (w != null) {
-                    w.W(true);
-                    return;
-                }
-                return;
-            default:
-                lf0 lf0Var = (lf0) obj;
-                lf0Var.post(new n7b(lf0Var, (byte) 22));
-                return;
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        gjb gjbVar;
+        akb akbVar = this.a;
+        bkb bkbVar = akbVar.e0;
+        if (!akbVar.a0 || (gjbVar = bkbVar.C0) == null || bkbVar.g0 != 0 || gjbVar.s || bkbVar.B0.getFilledProgress() >= 1.0f) {
+            return false;
         }
+        float scaleFactor = bkbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+        bkbVar.U1 = scaleFactor;
+        bkbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+        bkbVar.C0.setZoom(bkbVar.U1);
+        ocd ocdVar = bkbVar.W0;
+        if (ocdVar != null) {
+            ocdVar.b(false, bkbVar.U1);
+        }
+        bkbVar.j0(true);
+        return true;
     }
 
     @Override
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                my8 my8Var = (my8) obj;
-                my8Var.R = true;
-                my8Var.invalidate();
-                return;
-            case 1:
-                ie8 w = ((zkb) obj).w();
-                if (w != null) {
-                    w.W(false);
-                }
-                od8 od8Var = this.f;
-                if (od8Var != null) {
-                    od8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                ((lf0) obj).setVisibility(0);
-                return;
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        akb akbVar = this.a;
+        bkb bkbVar = akbVar.e0;
+        if (bkbVar.C0 != null && bkbVar.g0 == 0 && !bkbVar.L0) {
+            akbVar.a0 = true;
+            return super.onScaleBegin(scaleGestureDetector);
         }
+        return false;
+    }
+
+    @Override
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        akb akbVar = this.a;
+        akbVar.a0 = false;
+        bkb bkbVar = akbVar.e0;
+        bkbVar.d(false);
+        bkbVar.c();
+        super.onScaleEnd(scaleGestureDetector);
     }
 }

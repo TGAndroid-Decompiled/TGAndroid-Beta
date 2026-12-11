@@ -23,15 +23,15 @@ public final class of0 {
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (tqe.a == null) {
-            synchronized (fje.a) {
-                if (tqe.a == null) {
-                    tqe.a = new tqe[0];
+        if (lqe.a == null) {
+            synchronized (yie.a) {
+                if (lqe.a == null) {
+                    lqe.a = new lqe[0];
                 }
             }
         }
-        obj.d = tqe.a;
-        byte[] bArr2 = kvd.b;
+        obj.d = lqe.a;
+        byte[] bArr2 = evd.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -40,11 +40,11 @@ public final class of0 {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = kvd.a;
+        obj.y = evd.a;
         obj.E = false;
         this.e = obj;
         this.b = false;
-        obj.E = ejd.a(zk2Var.a);
+        obj.E = wid.a(zk2Var.a);
         zk2Var.h.getClass();
         obj.a = System.currentTimeMillis();
         zk2Var.h.getClass();

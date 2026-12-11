@@ -2,73 +2,52 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
-public final class ef6 extends LinearLayout {
-    public j8b a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final gn e;
-    public final hf6 f;
+import android.view.View;
+import android.widget.TextView;
+public final class ef6 extends TextView {
+    public int a;
+    public final wo3 b;
 
-    public ef6(hf6 hf6Var, Context context) {
+    public ef6(Context context) {
         super(context);
-        this.f = hf6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new gn(this, 0L, 1000L, new LinearInterpolator());
+        this.a = -1;
+        this.b = new wo3((byte) 8);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        hf6 hf6Var = this.f;
-        jf6 jf6Var = hf6Var.f;
-        if (jf6Var != null) {
-            int b = rl5.b(jf6Var.a, jf6Var.b(), 3);
-            jf6 jf6Var2 = hf6Var.f;
-            int b2 = rl5.b(jf6Var2.a, jf6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            jf6 jf6Var3 = hf6Var.f;
-            int i = (j > jf6Var3.b ? 1 : (j == jf6Var3.b ? 0 : -1));
-            gn gnVar = this.e;
-            if (i != 0) {
-                gnVar.e(true, jf6Var3.a());
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            if (getLayout() == null) {
+                i = 0;
+            } else {
+                i = (int) getLayout().getLineWidth(0);
             }
-            float e = gnVar.e(false, hf6Var.f.a());
-            this.d = hf6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(127);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * e, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+            this.a = i;
         }
-        j8b j8bVar = this.a;
-        if (j8bVar == null) {
-            j8bVar = new j8b(1, 250);
-            this.a = j8bVar;
+        if (i > am.M(100.0f)) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            super.onDraw(canvas);
+            canvas.save();
+            RectF rectF = am.P;
+            rectF.set(getWidth() - am.M(15.0f), 0.0f, getWidth(), getHeight());
+            this.b.r(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return;
         }
-        j8bVar.f(0, 0, getWidth(), getHeight());
-        j8b j8bVar2 = this.a;
-        j8bVar2.h = 30.0f;
-        j8bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(100.0f), Integer.MIN_VALUE), i2);
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

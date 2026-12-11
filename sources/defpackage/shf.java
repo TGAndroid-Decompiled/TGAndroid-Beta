@@ -1,21 +1,50 @@
 package defpackage;
-public final class shf extends qsf {
+public final class shf extends isf {
     private static final shf zzb;
     private int zzd;
     private int zze;
     private int zzf;
     private int zzg;
-    private boolean zzh;
+    private int zzh;
     private int zzi;
 
     static {
-        ?? qsfVar = new qsf();
-        zzb = qsfVar;
-        qsf.e(shf.class, qsfVar);
+        ?? isfVar = new isf();
+        zzb = isfVar;
+        isf.e(shf.class, isfVar);
+    }
+
+    public static qhf l() {
+        return (qhf) zzb.j();
+    }
+
+    public static void m(shf shfVar, int i) {
+        shfVar.zzd |= 2;
+        shfVar.zzf = i;
+    }
+
+    public static void n(shf shfVar, int i) {
+        shfVar.zzd |= 4;
+        shfVar.zzg = i;
+    }
+
+    public static void o(shf shfVar, int i) {
+        shfVar.zzd |= 8;
+        shfVar.zzh = i;
+    }
+
+    public static void p(shf shfVar, int i) {
+        shfVar.zzd |= 16;
+        shfVar.zzi = i;
+    }
+
+    public static void q(shf shfVar, int i) {
+        shfVar.zze = i - 1;
+        shfVar.zzd |= 1;
     }
 
     @Override
-    public final Object h(int i, qsf qsfVar) {
+    public final Object h(int i, isf isfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -26,11 +55,11 @@ public final class shf extends qsf {
                         }
                         return zzb;
                     }
-                    return new psf(zzb);
+                    return new hsf(zzb);
                 }
-                return new qsf();
+                return new isf();
             }
-            return new nuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", dl5.w, "zzf", xsf.x, "zzg", pl2.w, "zzh", "zzi"});
+            return new fuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", psf.y, "zzf", "zzg", "zzh", "zzi"});
         }
         return (byte) 1;
     }

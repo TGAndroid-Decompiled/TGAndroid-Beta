@@ -14,10 +14,10 @@ public final class x91 implements Runnable {
         ta1 ta1Var = this.b;
         switch (b) {
             case 0:
-                ta1Var.l0(false);
+                ta1Var.m0(false);
                 return;
             default:
-                ta1Var.c0();
+                ta1Var.d0();
                 return;
         }
     }

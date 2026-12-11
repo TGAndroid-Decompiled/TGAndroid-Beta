@@ -15,11 +15,11 @@ public final class oh5 implements ViewTreeObserver.OnGlobalLayoutListener {
     public final void onGlobalLayout() {
         this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
         qh5 qh5Var = this.b;
-        aj1 aj1Var = qh5Var.A0;
-        if (aj1Var == null) {
-            aj1Var = (aj1) qh5Var.C0(qh5Var.a0);
-            qh5Var.A0 = aj1Var;
+        yi1 yi1Var = qh5Var.A0;
+        if (yi1Var == null) {
+            yi1Var = (yi1) qh5Var.D0(qh5Var.a0);
+            qh5Var.A0 = yi1Var;
         }
-        aj1Var.f.setOnClickListener(new tf5(this, (byte) 6));
+        yi1Var.f.setOnClickListener(new tf5(this, (byte) 6));
     }
 }

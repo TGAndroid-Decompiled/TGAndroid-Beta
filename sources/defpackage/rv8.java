@@ -1,39 +1,12 @@
 package defpackage;
 
-import org.telegram.ui.PrivacySettingsActivity;
-public final class rv8 implements Runnable {
-    public final byte a;
-    public final PrivacySettingsActivity b;
-
-    public rv8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+import org.webrtc.RendererCommon;
+public final class rv8 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.a.f();
-                privacySettingsActivity.S = true;
-                return;
-            case 1:
-                privacySettingsActivity.c.dismiss();
-                return;
-            default:
-                privacySettingsActivity.getClass();
-                l31 l31Var = new l31(privacySettingsActivity.getParentActivity(), null);
-                l31Var.h(2131624009, new String[0]);
-                l31Var.b.setText(kh6.M0(2131742302, null));
-                e41.g(privacySettingsActivity, l31Var, 1500).j();
-                try {
-                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                privacySettingsActivity.E0();
-                return;
-        }
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

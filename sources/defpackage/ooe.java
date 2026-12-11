@@ -1,17 +1,20 @@
 package defpackage;
-public final class ooe implements sy7 {
-    public static final ooe a = new Object();
+public interface ooe {
+    void a(Object obj, r6d r6dVar);
 
-    static {
-        kwb.y(kwb.q(hyd.class, new zwd(1)));
-    }
+    void b(Object obj, byte[] bArr, int i, int i2, lr6 lr6Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    boolean c(rfe rfeVar, rfe rfeVar2);
+
+    int d(rfe rfeVar);
+
+    boolean e(Object obj);
+
+    int f(rfe rfeVar);
+
+    rfe zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

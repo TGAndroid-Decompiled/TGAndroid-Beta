@@ -1,52 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-public final class t0d extends tw4 {
-    public final v0d j0;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class t0d implements Runnable {
+    public final byte a = 0;
+    public final WalletEngine2 b;
+    public final xkc c;
+    public final String d;
 
-    public t0d(v0d v0dVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = v0dVar;
+    public t0d(WalletEngine2 walletEngine2, xkc xkcVar, String str) {
+        this.b = walletEngine2;
+        this.c = xkcVar;
+        this.d = str;
     }
 
     @Override
-    public final void h() {
-        v0d v0dVar = this.j0;
-        if (v0dVar.e == this) {
-            v0dVar.h();
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        xkc xkcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$getTransactionByHash$42(str, xkcVar);
+                return;
+            default:
+                walletEngine2.lambda$previewSignMessage$10(xkcVar, str);
+                return;
         }
     }
 
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.j0.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public t0d(WalletEngine2 walletEngine2, String str, xkc xkcVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = xkcVar;
     }
 }

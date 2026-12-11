@@ -1,20 +1,20 @@
 package defpackage;
-public final class ma3 extends hz2 {
-    public xa3 a;
-    public xp7 b;
+public final class ma3 extends ez2 {
+    public va3 a;
+    public int b;
     public Object c;
-    public final xa3 d;
+    public final va3 d;
     public int e;
 
-    public ma3(xa3 xa3Var, hz2 hz2Var) {
-        super(hz2Var);
-        this.d = xa3Var;
+    public ma3(va3 va3Var, ez2 ez2Var) {
+        super(ez2Var);
+        this.d = va3Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+        return this.d.f(this);
     }
 }

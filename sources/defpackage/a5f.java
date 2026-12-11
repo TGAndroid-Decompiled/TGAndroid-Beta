@@ -1,12 +1,11 @@
 package defpackage;
 
-import java.util.List;
-public interface a5f extends List {
-    Object d(int i);
-
-    void e(nwe nweVar);
-
-    List zzd();
-
-    a5f zze();
+import android.os.Build;
+public abstract class a5f {
+    public static boolean a() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return true;
+        }
+        return false;
+    }
 }

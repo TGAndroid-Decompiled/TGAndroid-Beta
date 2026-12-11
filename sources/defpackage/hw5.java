@@ -1,88 +1,16 @@
 package defpackage;
+public final class hw5 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.r;
-public final class hw5 extends TextureView {
-    public final byte a;
-    public final Object b;
-
-    public hw5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void invalidate() {
-        ex9 ex9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (ex9Var = rVar.S) != null && ex9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                vxa vxaVar = (vxa) this.b;
-                setMeasuredDimension(vxaVar.g, vxaVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                dj4 dj4Var = ((wg8) this.b).m0;
-                if (dj4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    gn0 gn0Var = dj4Var.J;
-                    if (gn0Var != null) {
-                        Matrix matrix2 = gn0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        gn0Var.c(matrix2);
-                        dj4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
-        }
+    public hw5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

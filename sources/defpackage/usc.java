@@ -1,85 +1,51 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class usc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final etc b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class usc extends View {
+    public final Paint a;
+    public final qd0 b;
+    public ysb c;
 
-    public usc(etc etcVar, byte b) {
-        this.a = b;
-        this.b = etcVar;
+    public usc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-14538189);
+        qd0 qd0Var = new qd0(this, false);
+        this.b = qd0Var;
+        qd0Var.p = am.M(100.0f);
+        qd0Var.o = am.M(30.0f);
+        qd0Var.x = false;
+        qd0Var.s = am.M(24.0f);
+        qd0Var.h(am.M(18.0f));
+        qd0Var.t = 0.58f;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        hm hmVar;
-        hm hmVar2;
-        byte b = this.a;
-        etc etcVar = this.b;
-        switch (b) {
-            case 0:
-                etcVar.i1 = null;
-                etcVar.f1 = 1.0f;
-                etcVar.Y0 = 0.0f;
-                etcVar.Z0 = 0.0f;
-                etcVar.s.invalidate();
-                return;
-            case 1:
-                vtc.d().a.setAlpha(1.0f);
-                bm.g3(new inc(this, (byte) 12), 200L);
-                return;
-            case 2:
-                etcVar.L0.e();
-                etcVar.Z.setCornerRadius(-1.0f);
-                etcVar.E0 = false;
-                etcVar.Z.c0 = false;
-                etcVar.q0 = etcVar.p0;
-                etcVar.y();
-                return;
-            case 3:
-                for (lf0 lf0Var : etcVar.W) {
-                    qm qmVar = lf0Var.e;
-                    if (qmVar != null && (hmVar = qmVar.k) != null) {
-                        hmVar.u0 = true;
-                        hmVar.w0(false);
-                    }
-                }
-                return;
-            case 4:
-                etcVar.s();
-                for (lf0 lf0Var2 : etcVar.W) {
-                    qm qmVar2 = lf0Var2.e;
-                    if (qmVar2 != null && (hmVar2 = qmVar2.k) != null) {
-                        hmVar2.u0 = false;
-                        hmVar2.x0();
-                    }
-                }
-                etcVar.S.setVisibility(8);
-                return;
-            case 5:
-                etcVar.F.setText(kh6.M0(2131743075, null));
-                etcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
-                return;
-            case 6:
-                if (etcVar.a0.getTag() == null) {
-                    etcVar.a0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 7:
-                etcVar.Z.setTranslationX(0.0f);
-                etcVar.Z.setTranslationY(0.0f);
-                etcVar.Z.setScaleY(1.0f);
-                etcVar.Z.setScaleX(1.0f);
-                etcVar.Z.setVisibility(8);
-                return;
-            case 8:
-                etcVar.E.setVisibility(8);
-                return;
-            default:
-                etcVar.f0.setVisibility(8);
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
+        qd0 qd0Var = this.b;
+        float c = qd0Var.c() + am.M(4.0f) + am.M(7.0f) + this.c.c + am.M(13.0f);
+        RectF rectF = am.P;
+        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
+        float M = am.M(30.0f) / 2.0f;
+        canvas.drawRoundRect(rectF, M, M, this.a);
+        canvas.save();
+        canvas.translate(rectF.left + am.M(4.0f), 0.0f);
+        qd0Var.g(canvas);
+        canvas.translate(qd0Var.A + am.M(7.0f), 0.0f);
+        this.c.c(0.0f, M, 1.0f, -1, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(30.0f));
     }
 }

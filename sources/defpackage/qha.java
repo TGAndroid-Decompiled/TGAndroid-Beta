@@ -1,90 +1,27 @@
 package defpackage;
-public final class qha implements my4 {
-    public static final qha a;
-    private static final oga descriptor;
+public final class qha {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final sl4 a;
+    public final bm4 b;
+    public final uia c;
+    public final g74 d;
+    public final qz2 e;
 
-    static {
-        ?? obj = new Object();
-        a = obj;
-        vo8 vo8Var = new vo8("com.google.firebase.sessions.SessionDetails", obj, 4);
-        vo8Var.j("sessionId", false);
-        vo8Var.j("firstSessionId", false);
-        vo8Var.j("sessionIndex", false);
-        vo8Var.j("sessionStartTimestampUs", false);
-        descriptor = vo8Var;
+    public qha(sl4 sl4Var, bm4 bm4Var, uia uiaVar, g74 g74Var, qz2 qz2Var) {
+        sl4Var.getClass();
+        bm4Var.getClass();
+        uiaVar.getClass();
+        g74Var.getClass();
+        qz2Var.getClass();
+        this.a = sl4Var;
+        this.b = bm4Var;
+        this.c = uiaVar;
+        this.d = g74Var;
+        this.e = qz2Var;
     }
 
-    @Override
-    public final x26[] a() {
-        olb olbVar = olb.a;
-        return new x26[]{olbVar, olbVar, ww5.a, vn6.a};
-    }
-
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        sha shaVar = (sha) obj;
-        shaVar.getClass();
-        oga ogaVar = descriptor;
-        k40 a2 = k40Var.a(ogaVar);
-        String str = shaVar.a;
-        str.getClass();
-        a2.c(ogaVar, 0);
-        a2.k(str);
-        String str2 = shaVar.b;
-        str2.getClass();
-        a2.c(ogaVar, 1);
-        a2.k(str2);
-        int i = shaVar.c;
-        a2.c(ogaVar, 2);
-        a2.d(i);
-        a2.f(ogaVar, 3, shaVar.d);
-        a2.l(ogaVar);
-    }
-
-    @Override
-    public final Object c(duf dufVar) {
-        oga ogaVar = descriptor;
-        duf b = dufVar.b(ogaVar);
-        int i = 0;
-        int i2 = 0;
-        String str = null;
-        String str2 = null;
-        long j = 0;
-        boolean z = true;
-        while (z) {
-            int c = b.c(ogaVar);
-            if (c != -1) {
-                if (c != 0) {
-                    if (c != 1) {
-                        if (c != 2) {
-                            if (c == 3) {
-                                j = b.g(ogaVar, 3);
-                                i |= 8;
-                            } else {
-                                throw new o26(c);
-                            }
-                        } else {
-                            i2 = b.e(ogaVar, 2);
-                            i |= 4;
-                        }
-                    } else {
-                        str2 = b.n(ogaVar, 1);
-                        i |= 2;
-                    }
-                } else {
-                    str = b.n(ogaVar, 0);
-                    i |= 1;
-                }
-            } else {
-                z = false;
-            }
-        }
-        b.o(ogaVar);
-        return new sha(i, str, str2, i2, j);
-    }
-
-    @Override
-    public final oga d() {
-        return descriptor;
+    public final java.lang.Object a(defpackage.ez2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qha.a(ez2):java.lang.Object");
     }
 }

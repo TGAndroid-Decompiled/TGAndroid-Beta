@@ -1,28 +1,16 @@
 package defpackage;
-public enum mqe implements x1f {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
 
-    mqe(int i) {
-        this.a = i;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class mqe {
+    public static final byte[] a;
 
-    @Override
-    public final String toString() {
-        return "<" + mqe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

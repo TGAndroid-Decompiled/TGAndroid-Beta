@@ -1,35 +1,15 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class irb extends ViewGroup.MarginLayoutParams {
-    public krb a;
-    public krb b;
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface irb {
+    brb c(TL_iv.pageTableCell pagetablecell, int i);
 
-    public irb() {
-        super(-2, -2);
-        krb krbVar = krb.e;
-        this.a = krbVar;
-        this.b = krbVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = krbVar;
-        this.b = krbVar;
-    }
+    Paint getHeaderPaint();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || irb.class != obj.getClass()) {
-            return false;
-        }
-        irb irbVar = (irb) obj;
-        if (this.b.equals(irbVar.b) && this.a.equals(irbVar.a)) {
-            return true;
-        }
-        return false;
-    }
+    Paint getLinePaint();
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
+    Paint getStripPaint();
+
+    void k(brb brbVar, int i);
 }

@@ -1,235 +1,395 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public final class lab extends zg0 {
-    public final byte[] a;
-    public long b;
-    public final long[][] c;
-    public final long[][] d;
-    public final int[][] e;
-    public final int[][] f;
-    public final long[] h;
-    public final int[] n;
-    public final RandomAccessFile r;
-    public final tt5 s;
-    public final fsa w;
-    public static final dr3 x = new dr3("statsSaveQueue");
-    public static final db4 y = new db4((byte) 2);
-    public static volatile lab[] E = new lab[4];
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.text.Spanned;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.tl.TL_stories;
+public final class lab implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public lab(int i) {
-        super(i);
-        SharedPreferences sharedPreferences;
-        RandomAccessFile randomAccessFile;
-        byte[] bArr;
-        this.a = new byte[8];
-        Class cls = Long.TYPE;
-        this.c = (long[][]) Array.newInstance(cls, 3, 8);
-        this.d = (long[][]) Array.newInstance(cls, 3, 8);
-        Class cls2 = Integer.TYPE;
-        this.e = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.f = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.h = new long[3];
-        this.n = new int[3];
-        this.s = new tt5(32);
-        this.w = new fsa(this, (byte) 4);
-        File h = a.h();
-        if (i != 0) {
-            h = new File(a.h(), bh4.n(i, "account", "/"));
-            h.mkdirs();
-        }
-        try {
-            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
-            this.r = randomAccessFile2;
-            if (randomAccessFile2.length() > 0) {
-                boolean z = false;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    int i3 = 0;
-                    while (true) {
-                        randomAccessFile = this.r;
-                        bArr = this.a;
-                        if (i3 >= 7) {
-                            break;
-                        }
-                        randomAccessFile.readFully(bArr, 0, 8);
-                        this.c[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 8);
-                        this.d[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.e[i2][i3] = a(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.f[i2][i3] = a(this.a);
-                        i3++;
-                    }
-                    randomAccessFile.readFully(bArr, 0, 4);
-                    this.n[i2] = a(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.h[i2] = b(this.a);
-                    long[] jArr = this.h;
-                    if (jArr[i2] == 0) {
-                        jArr[i2] = System.currentTimeMillis();
-                        z = true;
-                    }
-                }
-                for (int i4 = 0; i4 < 3; i4++) {
-                    this.r.readFully(this.a, 0, 8);
-                    this.c[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.d[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.e[i4][7] = a(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.f[i4][7] = a(this.a);
-                }
-                if (z) {
-                    m();
+    public lab(cz3 cz3Var, int i) {
+        this.a = (byte) 1;
+        this.b = cz3Var;
+    }
+
+    @Override
+    public final void run() {
+        int i;
+        xx3[] xx3VarArr;
+        an[] anVarArr;
+        String[] G0;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                mab mabVar = (mab) obj;
+                if (mabVar.isShowing()) {
+                    mabVar.z0(true);
                     return;
                 }
                 return;
-            }
-        } catch (Exception unused) {
-        }
-        if (i == 0) {
-            sharedPreferences = a.b.getSharedPreferences("stats", 0);
-        } else {
-            sharedPreferences = a.b.getSharedPreferences("stats" + i, 0);
-        }
-        boolean z2 = false;
-        for (int i5 = 0; i5 < 3; i5++) {
-            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
-            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
-            for (int i6 = 0; i6 < 8; i6++) {
-                this.c[i5][i6] = sharedPreferences.getLong(k10.h(i5, i6, "sentBytes", "_"), 0L);
-                this.d[i5][i6] = sharedPreferences.getLong(k10.h(i5, i6, "receivedBytes", "_"), 0L);
-                this.e[i5][i6] = sharedPreferences.getInt(k10.h(i5, i6, "sentItems", "_"), 0);
-                this.f[i5][i6] = sharedPreferences.getInt(k10.h(i5, i6, "receivedItems", "_"), 0);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2[i5] == 0) {
-                jArr2[i5] = System.currentTimeMillis();
-                z2 = true;
-            }
-        }
-        if (z2) {
-            m();
-        }
-    }
-
-    public static int a(byte[] bArr) {
-        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
-    }
-
-    public static long b(byte[] bArr) {
-        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
-    }
-
-    public static lab c(int i) {
-        lab labVar;
-        lab labVar2 = E[i];
-        if (labVar2 == null) {
-            synchronized (lab.class) {
-                labVar = E[i];
-                if (labVar == null) {
-                    lab[] labVarArr = E;
-                    lab labVar3 = new lab(i);
-                    labVarArr[i] = labVar3;
-                    labVar = labVar3;
+            case 1:
+                ((cz3) obj).o0(0);
+                return;
+            case 2:
+                wab wabVar = (wab) obj;
+                if (!wabVar.x) {
+                    wabVar.E = 0.0f;
+                    return;
                 }
-            }
-            return labVar;
+                return;
+            case 3:
+                rx6.d0(djc.t0).d(2, null, ((qbb) obj).f.document, (int) (System.currentTimeMillis() / 1000), false);
+                return;
+            case 4:
+                ((kdb) obj).b();
+                return;
+            case 5:
+                jt3 jt3Var = (jt3) obj;
+                jt3Var.c(jt3Var.b);
+                jt3Var.c = false;
+                return;
+            case 6:
+                ((qhb) obj).run();
+                return;
+            case 7:
+                fm9 fm9Var = (fm9) obj;
+                fm9Var.c();
+                fm9Var.a(true);
+                return;
+            case 8:
+                ((qdb) obj).a(null);
+                return;
+            case 9:
+                ((yeb) obj).K();
+                return;
+            case 10:
+                ffb ffbVar = (ffb) obj;
+                ArrayList arrayList3 = ffbVar.c;
+                if (arrayList3 != null) {
+                    ffbVar.a.Z0 = arrayList3;
+                }
+                zd8 zd8Var = ffbVar.a;
+                long j = ffbVar.b;
+                if (zd8Var.b1 != j || zd8Var.Z0 != null) {
+                    zd8Var.b1 = j;
+                    zd8Var.b1();
+                    zd8Var.Z0();
+                    zd8Var.W0(true);
+                    TL_stories.PeerStories peerStories = zd8Var.j0.Q0;
+                    meb mebVar = zd8Var.s1;
+                    if (peerStories != null) {
+                        mebVar.U(peerStories, true);
+                        return;
+                    }
+                    TL_stories.PeerStories x = mebVar.x(j);
+                    if (x == null) {
+                        x = mebVar.y(j);
+                        z = true;
+                    }
+                    mebVar.U(x, z);
+                    return;
+                }
+                return;
+            case 11:
+                ((ec6) obj).e(true);
+                return;
+            case 12:
+                ((cgb) obj).requestLayout();
+                return;
+            case 13:
+                chb chbVar = (chb) obj;
+                xl5 xl5Var = chbVar.c;
+                if (xl5Var != null) {
+                    xl5Var.f(true);
+                    chbVar.c = null;
+                }
+                chbVar.b(false);
+                return;
+            case 14:
+                ahb ahbVar = (ahb) obj;
+                if (ahbVar.w) {
+                    ahbVar.F = true;
+                    ahbVar.G = System.currentTimeMillis();
+                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                    ahbVar.e = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 771751935, 771751935, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
+                    ahbVar.f = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 553648127, 553648127, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
+                    ahbVar.invalidate();
+                    return;
+                }
+                return;
+            case 15:
+                l61 l61Var = (l61) obj;
+                if (l61Var != null) {
+                    l61Var.setLoading(false);
+                    return;
+                }
+                return;
+            case 16:
+                ((bib) ((raa) obj).n).fullScroll(130);
+                return;
+            case 17:
+                akb akbVar = (akb) obj;
+                akbVar.U.onTouchEvent(am.S());
+                akbVar.T.U(am.S());
+                return;
+            case 18:
+                bkb bkbVar = (bkb) ((rx4) obj).o0;
+                bkbVar.u(true);
+                bkbVar.B0.setCameraThumb(bkbVar.z());
+                return;
+            case 19:
+                gjb gjbVar = (gjb) obj;
+                bkb bkbVar2 = gjbVar.c0;
+                if (!bkbVar2.R1 && !bkbVar2.Q1 && bkbVar2.C0 != null && bkbVar2.g0 == 0 && bkbVar2.n1 != null) {
+                    if (gjbVar.isFrontface()) {
+                        i = 2131744286;
+                    } else {
+                        i = 2131744285;
+                    }
+                    String M0 = jh6.M0(i, null);
+                    xl5 xl5Var2 = bkbVar2.n1;
+                    xl5Var2.h = xl5.a(M0, xl5Var2.getTextPaint());
+                    bkbVar2.n1.u(M0);
+                    bkbVar2.n1.w();
+                    li7.e1().edit().putInt("storysvddualhint", li7.e1().getInt("storysvddualhint", 0) + 1).apply();
+                    return;
+                }
+                return;
+            case 20:
+                ((lf0) obj).setVisibility(8);
+                return;
+            case 21:
+                ukb ukbVar = ((dkb) obj).b;
+                try {
+                    ikb ikbVar = ukbVar.s;
+                    if (ikbVar != null) {
+                        if (ukbVar.b) {
+                            am.E2(ikbVar);
+                        } else {
+                            ukbVar.n.removeView(ikbVar);
+                        }
+                        ukbVar.s = null;
+                        ukbVar.q();
+                        return;
+                    }
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 22:
+                ((ikb) obj).i0.O(true);
+                return;
+            case 23:
+                jnb jnbVar = (jnb) obj;
+                int i2 = jnbVar.a;
+                jnbVar.I = null;
+                hnb hnbVar = jnbVar.c;
+                if (hnbVar != null && hnbVar.getEditField() != null && jnbVar.c.getFieldText() != null) {
+                    if (jnbVar.c.a()) {
+                        jnbVar.s = false;
+                        pgb pgbVar = jnbVar.d;
+                        if (pgbVar != null) {
+                            pgbVar.invalidate();
+                            return;
+                        }
+                        return;
+                    }
+                    int selectionStart = jnbVar.c.getEditField().getSelectionStart();
+                    int selectionEnd = jnbVar.c.getEditField().getSelectionEnd();
+                    if (selectionStart != selectionEnd) {
+                        jnbVar.s = false;
+                        pgb pgbVar2 = jnbVar.d;
+                        if (pgbVar2 != null) {
+                            pgbVar2.invalidate();
+                            return;
+                        }
+                        return;
+                    }
+                    CharSequence fieldText = jnbVar.c.getFieldText();
+                    boolean z2 = fieldText instanceof Spanned;
+                    if (z2) {
+                        xx3VarArr = (xx3[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd - 24), selectionEnd, xx3.class);
+                    } else {
+                        xx3VarArr = null;
+                    }
+                    if (xx3VarArr != null && xx3VarArr.length > 0 && uma.E && djc.h(i2).p()) {
+                        xx3 xx3Var = xx3VarArr[xx3VarArr.length - 1];
+                        if (xx3Var != null) {
+                            Spanned spanned = (Spanned) fieldText;
+                            int spanStart = spanned.getSpanStart(xx3Var);
+                            int spanEnd = spanned.getSpanEnd(xx3Var);
+                            if (selectionStart == spanEnd) {
+                                String substring = fieldText.toString().substring(spanStart, spanEnd);
+                                jnbVar.s = true;
+                                jnbVar.b();
+                                jnbVar.W = xx3Var;
+                                jnbVar.c0 = null;
+                                jnbVar.b0 = null;
+                                String str = jnbVar.K;
+                                if (str != null && jnbVar.J == 2 && str.equals(substring) && !jnbVar.y && (arrayList2 = jnbVar.x) != null && !arrayList2.isEmpty()) {
+                                    jnbVar.w = false;
+                                    jnbVar.b();
+                                    pgb pgbVar3 = jnbVar.d;
+                                    if (pgbVar3 != null) {
+                                        pgbVar3.setVisibility(0);
+                                        jnbVar.d.invalidate();
+                                    }
+                                } else {
+                                    int i3 = jnbVar.L + 1;
+                                    jnbVar.L = i3;
+                                    Runnable runnable = jnbVar.N;
+                                    if (runnable != null) {
+                                        am.r(runnable);
+                                    }
+                                    jnbVar.N = new hz8(jnbVar, substring, i3, (byte) 25);
+                                    ArrayList arrayList4 = jnbVar.x;
+                                    if (arrayList4 != null && !arrayList4.isEmpty()) {
+                                        jnbVar.N.run();
+                                    } else {
+                                        am.g3(jnbVar.N, 600L);
+                                    }
+                                }
+                                pgb pgbVar4 = jnbVar.d;
+                                if (pgbVar4 != null) {
+                                    pgbVar4.invalidate();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                    } else {
+                        if (z2) {
+                            anVarArr = (an[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd), selectionEnd, an.class);
+                        } else {
+                            anVarArr = null;
+                        }
+                        if ((anVarArr == null || anVarArr.length == 0) && selectionEnd < 52) {
+                            jnbVar.s = true;
+                            jnbVar.b();
+                            jnbVar.W = null;
+                            String substring2 = fieldText.toString().substring(0, selectionEnd);
+                            String str2 = jnbVar.K;
+                            if (str2 != null && jnbVar.J == 1 && str2.equals(substring2) && !jnbVar.y && (arrayList = jnbVar.x) != null && !arrayList.isEmpty()) {
+                                jnbVar.w = false;
+                                jnbVar.b();
+                                jnbVar.d.setVisibility(0);
+                                jnbVar.a0 = am.M(10.0f);
+                                jnbVar.d.invalidate();
+                            } else {
+                                int i4 = jnbVar.L + 1;
+                                jnbVar.L = i4;
+                                long currentTimeMillis = System.currentTimeMillis();
+                                if (jnbVar.M != null && Math.abs(currentTimeMillis - jnbVar.O) <= 360) {
+                                    jnbVar.O = currentTimeMillis;
+                                    G0 = jnbVar.M;
+                                } else {
+                                    jnbVar.O = currentTimeMillis;
+                                    G0 = am.G0();
+                                }
+                                String[] strArr = G0;
+                                String[] strArr2 = jnbVar.M;
+                                if (strArr2 == null || !Arrays.equals(strArr, strArr2)) {
+                                    rx6.d0(i2).O(strArr, false);
+                                }
+                                jnbVar.M = strArr;
+                                Runnable runnable2 = jnbVar.N;
+                                if (runnable2 != null) {
+                                    am.r(runnable2);
+                                    jnbVar.N = null;
+                                }
+                                jnbVar.N = new cka(jnbVar, strArr, substring2, i4, (byte) 10);
+                                ArrayList arrayList5 = jnbVar.x;
+                                if (arrayList5 != null && !arrayList5.isEmpty()) {
+                                    jnbVar.N.run();
+                                } else {
+                                    am.g3(jnbVar.N, 600L);
+                                }
+                            }
+                            pgb pgbVar5 = jnbVar.d;
+                            if (pgbVar5 != null) {
+                                pgbVar5.invalidate();
+                                return;
+                            }
+                            return;
+                        }
+                    }
+                    Runnable runnable3 = jnbVar.N;
+                    if (runnable3 != null) {
+                        am.r(runnable3);
+                        jnbVar.N = null;
+                    }
+                    jnbVar.s = false;
+                    pgb pgbVar6 = jnbVar.d;
+                    if (pgbVar6 != null) {
+                        pgbVar6.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                jnbVar.s = false;
+                jnbVar.w = true;
+                pgb pgbVar7 = jnbVar.d;
+                if (pgbVar7 != null) {
+                    pgbVar7.invalidate();
+                    return;
+                }
+                return;
+            case 24:
+                uob uobVar = (uob) obj;
+                uobVar.L = null;
+                uobVar.b();
+                return;
+            case 25:
+                TLParseException.lambda$doThrowOrLog$0((TLParseException) obj);
+                return;
+            case 26:
+                cqb cqbVar = (cqb) obj;
+                vsa vsaVar = cqbVar.V;
+                if (vsaVar != null && cqbVar.b0 != -1) {
+                    vsaVar.a();
+                    return;
+                }
+                return;
+            case 27:
+                msb msbVar = (msb) obj;
+                x27 x27Var = msbVar.b;
+                int i5 = djc.t0;
+                msbVar.c = i5;
+                msbVar.d = am.d1(li7.s1(i5).Z3, "auto_lastSelectedDialog", 0L);
+                msbVar.e = false;
+                msbVar.f = false;
+                msbVar.g.clear();
+                msbVar.h.b();
+                msbVar.i.b();
+                msbVar.j.b();
+                msbVar.k.b();
+                msbVar.l.b();
+                try {
+                    x27Var.s0(null);
+                    ((k27) x27Var.b).a.setQueueTitle(null);
+                    return;
+                } catch (Throwable unused2) {
+                    return;
+                }
+            case 28:
+                ru7.f(((lsb) obj).g.c).k(153, 0);
+                return;
+            default:
+                am.H3(((bub) obj).s0);
+                return;
         }
-        return labVar2;
     }
 
-    public final long d(int i, int i2) {
-        long[][] jArr = this.d;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
-        }
-        return jArr[i][i2];
-    }
-
-    public final long e(int i, int i2) {
-        long[][] jArr = this.c;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
-        }
-        return jArr[i][i2];
-    }
-
-    public final void f(int i, int i2, long j) {
-        long[] jArr = this.d[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
-    }
-
-    public final void g(int i, int i2, int i3) {
-        int[] iArr = this.f[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final void h(int i, int i2, long j) {
-        long[] jArr = this.c[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
-    }
-
-    public final void i(int i, int i2, int i3) {
-        int[] iArr = this.e[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final byte[] j(int i) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (i >>> 24);
-        bArr[1] = (byte) (i >>> 16);
-        bArr[2] = (byte) (i >>> 8);
-        bArr[3] = (byte) i;
-        return bArr;
-    }
-
-    public final byte[] k(long j) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (j >>> 56);
-        bArr[1] = (byte) (j >>> 48);
-        bArr[2] = (byte) (j >>> 40);
-        bArr[3] = (byte) (j >>> 32);
-        bArr[4] = (byte) (j >>> 24);
-        bArr[5] = (byte) (j >>> 16);
-        bArr[6] = (byte) (j >>> 8);
-        bArr[7] = (byte) j;
-        return bArr;
-    }
-
-    public final void l(int i) {
-        this.h[i] = System.currentTimeMillis();
-        for (int i2 = 0; i2 < 8; i2++) {
-            this.c[i][i2] = 0;
-            this.d[i][i2] = 0;
-            this.e[i][i2] = 0;
-            this.f[i][i2] = 0;
-        }
-        this.n[i] = 0;
-        m();
-    }
-
-    public final void m() {
-        long currentTimeMillis = System.currentTimeMillis();
-        db4 db4Var = y;
-        if (Math.abs(currentTimeMillis - ((Long) db4Var.get()).longValue()) >= 2000) {
-            db4Var.set(Long.valueOf(currentTimeMillis));
-            dr3 dr3Var = x;
-            fsa fsaVar = this.w;
-            dr3Var.a(fsaVar);
-            dr3Var.b(fsaVar);
-        }
+    public lab(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

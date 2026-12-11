@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class dj3 implements DialogInterface.OnDismissListener {
+import android.animation.ValueAnimator;
+public final class dj3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final bm3 b;
+    public final am3 b;
 
-    public dj3(bm3 bm3Var, byte b) {
+    public dj3(am3 am3Var, byte b) {
         this.a = b;
-        this.b = bm3Var;
+        this.b = am3Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        bm3 bm3Var = this.b;
+        am3 am3Var = this.b;
         switch (b) {
             case 0:
-                bm3Var.X3();
+                am3Var.U4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 1:
-                if (bm3Var.Y3 != null) {
-                    bm3Var.getMessagesController().w4(0L, bm3Var.Y3);
-                    bm3Var.Y3 = null;
-                    bm3Var.g5();
-                    return;
-                }
-                return;
-            case 2:
-                bm3Var.z3(true);
+                am3Var.a5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                bm3Var.z3(true);
+                am3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

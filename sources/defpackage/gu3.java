@@ -1,240 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import java.lang.reflect.InvocationTargetException;
-public class gu3 extends ListView {
-    public final Rect a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public eu3 h;
-    public boolean n;
-    public final boolean r;
-    public boolean s;
-    public pd6 w;
-    public p1 x;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.webrtc.DtmfSender;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class gu3 implements NativeLifecycleLock.NativePointerCallable, ud, NativeLifecycleLock.NativeCallable {
+    public final int a;
+    public final int b;
+    public final Object c;
 
-    public gu3(Context context, boolean z) {
-        super(context, null, 2130968772);
-        this.a = new Rect();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = 0;
-        this.r = z;
-        setCacheColorHint(0);
-    }
-
-    public final int a(int i, int i2) {
-        int i3;
-        int listPaddingTop = getListPaddingTop();
-        int listPaddingBottom = getListPaddingBottom();
-        int dividerHeight = getDividerHeight();
-        Drawable divider = getDivider();
-        ListAdapter adapter = getAdapter();
-        int i4 = listPaddingTop + listPaddingBottom;
-        if (adapter == null) {
-            return i4;
-        }
-        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
-        int count = adapter.getCount();
-        int i5 = 0;
-        View view = null;
-        for (int i6 = 0; i6 < count; i6++) {
-            int itemViewType = adapter.getItemViewType(i6);
-            if (itemViewType != i5) {
-                view = null;
-                i5 = itemViewType;
-            }
-            view = adapter.getView(i6, view, this);
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (layoutParams == null) {
-                layoutParams = generateDefaultLayoutParams();
-                view.setLayoutParams(layoutParams);
-            }
-            int i7 = layoutParams.height;
-            if (i7 > 0) {
-                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
-            } else {
-                i3 = 0;
-            }
-            view.measure(i, i3);
-            view.forceLayout();
-            if (i6 > 0) {
-                i4 += dividerHeight;
-            }
-            i4 += view.getMeasuredHeight();
-            if (i4 >= i2) {
-                return i2;
-            }
-        }
-        return i4;
-    }
-
-    public final boolean b(int r18, android.view.MotionEvent r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gu3.b(int, android.view.MotionEvent):boolean");
+    public gu3(int i, int i2, Object obj) {
+        this.c = obj;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable selector;
-        Rect rect = this.a;
-        if (!rect.isEmpty() && (selector = getSelector()) != null) {
-            selector.setBounds(rect);
-            selector.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    public final Object call() {
+        Boolean lambda$startRtcEventLog$39;
+        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
+        return lambda$startRtcEventLog$39;
     }
 
     @Override
-    public final void drawableStateChanged() {
-        if (this.x == null) {
-            super.drawableStateChanged();
-            eu3 eu3Var = this.h;
-            if (eu3Var != null) {
-                eu3Var.b = true;
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
-        }
+    public final void p(ce ceVar, int i) {
+        u11 h = ceVar.h(-1, true, true);
+        h.d();
+        TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
+        tL_resolveStarGiftOffer.offer_msg_id = this.a;
+        int i2 = this.b;
+        ConnectionsManager.getInstance(i2).sendRequestTyped(tL_resolveStarGiftOffer, new f(i2, (e) this.c, h, ceVar));
+    }
+
+    public gu3(int i, int i2, e eVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = eVar;
     }
 
     @Override
-    public final boolean hasFocus() {
-        if (!this.r && !super.hasFocus()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean hasWindowFocus() {
-        if (!this.r && !super.hasWindowFocus()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isFocused() {
-        if (!this.r && !super.isFocused()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isInTouchMode() {
-        if ((this.r && this.n) || super.isInTouchMode()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.x = null;
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 26) {
-            return super.onHoverEvent(motionEvent);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 10 && this.x == null) {
-            p1 p1Var = new p1(this, (byte) 29);
-            this.x = p1Var;
-            post(p1Var);
-        }
-        boolean onHoverEvent = super.onHoverEvent(motionEvent);
-        if (actionMasked != 9 && actionMasked != 7) {
-            setSelection(-1);
-            return onHoverEvent;
-        }
-        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
-            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-            if (childAt.isEnabled()) {
-                requestFocus();
-                if (i >= 30 && cu3.d) {
-                    try {
-                        cu3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
-                        cu3.b.invoke(this, Integer.valueOf(pointToPosition));
-                        cu3.c.invoke(this, Integer.valueOf(pointToPosition));
-                    } catch (IllegalAccessException e) {
-                        e.printStackTrace();
-                    } catch (InvocationTargetException e2) {
-                        e2.printStackTrace();
-                    }
-                } else {
-                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
-                }
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
-        }
-        return onHoverEvent;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        p1 p1Var = this.x;
-        if (p1Var != null) {
-            gu3 gu3Var = (gu3) p1Var.b;
-            gu3Var.x = null;
-            gu3Var.removeCallbacks(p1Var);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setListSelectionHidden(boolean z) {
-        this.n = z;
-    }
-
-    @Override
-    public void setSelector(Drawable drawable) {
-        eu3 eu3Var = null;
-        if (drawable != 0) {
-            ?? drawable2 = new Drawable();
-            Drawable drawable3 = drawable2.a;
-            if (drawable3 != null) {
-                drawable3.setCallback(null);
-            }
-            drawable2.a = drawable;
-            drawable.setCallback(drawable2);
-            drawable2.b = true;
-            eu3Var = drawable2;
-        }
-        this.h = eu3Var;
-        super.setSelector(eu3Var);
-        Rect rect = new Rect();
-        if (drawable != 0) {
-            drawable.getPadding(rect);
-        }
-        this.b = rect.left;
-        this.c = rect.top;
-        this.d = rect.right;
-        this.e = rect.bottom;
+    public final Object call(long j) {
+        Boolean lambda$insertDtmf$1;
+        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
+        return lambda$insertDtmf$1;
     }
 }

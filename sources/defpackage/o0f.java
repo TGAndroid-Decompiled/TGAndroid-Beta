@@ -1,44 +1,20 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class o0f extends zcd {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class o0f extends c4 {
+    public static final Parcelable.Creator<o0f> CREATOR = new eve((byte) 19);
+    public final boolean a;
 
-    public o0f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public o0f(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void P(Status status, dv5 dv5Var) {
-        switch (this.b) {
-            case 0:
-                return;
-            default:
-                status.getClass();
-                i9f.a(status, dv5Var, this.c);
-                return;
-        }
-    }
-
-    @Override
-    public final void f(Status status, w74 w74Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                i9f.a(status, w74Var, this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void T(Status status, w74 w74Var) {
-    }
-
-    private final void U(Status status, dv5 dv5Var) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

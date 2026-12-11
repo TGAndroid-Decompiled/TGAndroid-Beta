@@ -1,30 +1,26 @@
 package defpackage;
 public final class ep9 implements Runnable {
     public final byte a;
-    public final jq9 b;
-    public final rf9 c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public ep9(jq9 jq9Var, rf9 rf9Var, byte b) {
+    public ep9(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = jq9Var;
-        this.c = rf9Var;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        rf9 rf9Var = this.c;
-        jq9 jq9Var = this.b;
-        switch (b) {
-            case 0:
-                jq9Var.setItemAnimator(rf9Var);
-                return;
-            case 1:
-                jq9Var.setItemAnimator(rf9Var);
-                return;
-            default:
-                jq9Var.setItemAnimator(rf9Var);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ep9.run():void");
+    }
+
+    public ep9(Object obj, String str, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = str;
+        this.b = obj2;
     }
 }

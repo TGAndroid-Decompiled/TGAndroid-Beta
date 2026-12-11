@@ -1,9 +1,11 @@
 package defpackage;
+public abstract class s2e implements qy0 {
+    @Override
+    public boolean b() {
+        return true;
+    }
 
-import android.graphics.Canvas;
-public abstract class s2e {
-    public abstract void b(Canvas canvas, q45 q45Var);
-
+    @Override
     public void a() {
     }
 }

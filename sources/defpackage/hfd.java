@@ -1,19 +1,17 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class hfd extends cdf {
-    public final WeakReference a;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class hfd {
+    public static final ExecutorService a;
 
-    public hfd(ifd ifdVar) {
-        this.a = new WeakReference(ifdVar);
-    }
-
-    @Override
-    public final void a() {
-        ifd ifdVar = (ifd) this.a.get();
-        if (ifdVar == null) {
-            return;
-        }
-        ifdVar.g();
+    static {
+        rx7 rx7Var = new rx7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), rx7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

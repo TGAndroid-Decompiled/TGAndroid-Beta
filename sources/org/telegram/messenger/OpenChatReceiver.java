@@ -25,7 +25,7 @@ public class OpenChatReceiver extends Activity {
                 startActivity(intent2);
                 finish();
             } catch (Throwable th) {
-                mf4.g(th, true);
+                lf4.g(th, true);
             }
         } else {
             finish();

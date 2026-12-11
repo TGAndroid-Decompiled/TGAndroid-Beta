@@ -1,35 +1,35 @@
 package defpackage;
 
 import org.json.JSONObject;
-public final class iv0 implements glc {
+public final class iv0 implements xkc {
     public final byte a;
     public final zw0 b;
-    public final xw0 c;
+    public final ww0 c;
 
-    public iv0(zw0 zw0Var, xw0 xw0Var, byte b) {
+    public iv0(zw0 zw0Var, ww0 ww0Var, byte b) {
         this.a = b;
         this.b = zw0Var;
-        this.c = xw0Var;
+        this.c = ww0Var;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        xw0 xw0Var = this.c;
+        ww0 ww0Var = this.c;
         zw0 zw0Var = this.b;
         switch (b) {
             case 0:
-                zw0Var.u(xw0Var, "location_requested", (JSONObject) obj);
+                zw0Var.u(ww0Var, "location_requested", (JSONObject) obj);
                 return;
             case 1:
-                zw0Var.u(xw0Var, "location_requested", (JSONObject) obj);
+                zw0Var.u(ww0Var, "location_requested", (JSONObject) obj);
                 return;
             default:
                 if (((Boolean) obj).booleanValue()) {
-                    zw0Var.u(xw0Var, "home_screen_added", null);
+                    zw0Var.u(ww0Var, "home_screen_added", null);
                     return;
                 } else {
-                    zw0Var.u(xw0Var, "home_screen_failed", zw0.x("UNSUPPORTED", "error"));
+                    zw0Var.u(ww0Var, "home_screen_failed", zw0.x("UNSUPPORTED", "error"));
                     return;
                 }
         }

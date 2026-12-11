@@ -6,24 +6,24 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 public final class jm4 implements OnSuccessListener, OnFailureListener {
-    public final gm3 a;
+    public final fm3 a;
 
-    public jm4(gm3 gm3Var) {
-        this.a = gm3Var;
+    public jm4(fm3 fm3Var) {
+        this.a = fm3Var;
     }
 
     @Override
     public final void onFailure(Exception exc) {
-        mf4.g(exc, true);
+        lf4.g(exc, true);
         this.a.a(Collections.EMPTY_LIST);
     }
 
     @Override
     public final void onSuccess(Object obj) {
         ArrayList arrayList = new ArrayList();
-        for (mmc mmcVar : (List) obj) {
-            if (mmcVar.c == 1) {
-                arrayList.add(mmcVar);
+        for (dmc dmcVar : (List) obj) {
+            if (dmcVar.c == 1) {
+                arrayList.add(dmcVar);
             }
         }
         this.a.a(arrayList);

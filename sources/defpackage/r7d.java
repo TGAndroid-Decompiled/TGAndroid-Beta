@@ -1,17 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class r7d implements RequestTimeDelegate {
-    public final t7d a;
-    public final s7d b;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class r7d {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public r7d(t7d t7dVar, s7d s7dVar) {
-        this.a = t7dVar;
-        this.b = s7dVar;
+    public r7d(String str) {
+        if (n9f.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
+        }
+        ih6.i("'name' is not a valid token.");
+        throw null;
     }
 
-    @Override
-    public final void run(long j) {
-        bm.f3(new ydb(this.a, this.b, j, (byte) 15));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.LaunchActivity;
-public final class pc5 extends hf9 {
+public final class pc5 extends ye9 {
     public final xe5 g3;
 
     public pc5(xe5 xe5Var, LaunchActivity launchActivity) {

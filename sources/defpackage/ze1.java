@@ -1,15 +1,24 @@
 package defpackage;
 
-import com.google.android.gms.cast.MediaError;
-public final class ze1 extends xh9 {
-    @Override
-    public final void b(MediaError mediaError) {
-        mf4.d("Chromecast Media Error: " + mediaError);
+import android.database.ContentObserver;
+import android.os.Handler;
+public final class ze1 extends ContentObserver {
+    public final byte a;
+
+    public ze1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
     }
 
     @Override
-    public final void g() {
-        mf4.b("onStatusUpdated");
-        fp.E();
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                fp.C(fp.g());
+                return;
+            default:
+                evf.e.set(true);
+                return;
+        }
     }
 }

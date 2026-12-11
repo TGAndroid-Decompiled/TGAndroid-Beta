@@ -1,17 +1,33 @@
 package defpackage;
-public final class c4e implements sy7 {
-    public static final c4e a = new Object();
+public final class c4e extends rfe {
+    private static final c4e zzb;
+    private int zzd;
+    private String zze = "";
 
     static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
+        c4e c4eVar = new c4e();
+        zzb = c4eVar;
+        rfe.k(c4e.class, c4eVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new tde(zzb);
+                }
+                return new c4e();
+            }
+            return new ioe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

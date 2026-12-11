@@ -1,11 +1,40 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
-public interface bq5 extends IInterface {
-    void C(xp5 xp5Var);
+import org.telegram.tgnet.TLRPC;
+public interface bq5 {
+    boolean a();
 
-    void F(xp5 xp5Var);
+    void b(boolean z, boolean z2);
 
-    PlaybackStateCompat h();
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    ca7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean i();
+
+    boolean k();
+
+    boolean l();
 }

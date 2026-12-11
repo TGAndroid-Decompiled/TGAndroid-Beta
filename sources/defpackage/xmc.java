@@ -1,37 +1,35 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 public final class xmc implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
+    public final byte a;
+    public final VideoEncodingService b;
 
-    public xmc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public xmc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        VideoEncodingService videoEncodingService = this.b;
         switch (b) {
             case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
                 return;
             default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                au6 au6Var = MediaController.y().b0;
+                if (au6Var != null) {
+                    videoEncodingService.a(au6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
         }
-    }
-
-    public xmc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
     }
 }

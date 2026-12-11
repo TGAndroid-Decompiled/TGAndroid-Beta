@@ -1,30 +1,38 @@
 package defpackage;
+public final class icd {
+    public static final icd c;
+    public static final icd d;
+    public static final icd e;
+    public static final icd f;
+    public static final icd[] h;
+    public static final r64 n;
+    public final char a;
+    public final char b;
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-public final class icd extends Binder {
-    public final a55 a;
-
-    public icd(a55 a55Var) {
-        this.a = a55Var;
+    static {
+        icd icdVar = new icd("OBJ", 0, '{', '}');
+        c = icdVar;
+        icd icdVar2 = new icd("LIST", 1, '[', ']');
+        d = icdVar2;
+        icd icdVar3 = new icd("MAP", 2, '{', '}');
+        e = icdVar3;
+        icd icdVar4 = new icd("POLY_OBJ", 3, '[', ']');
+        f = icdVar4;
+        icd[] icdVarArr = {icdVar, icdVar2, icdVar3, icdVar4};
+        h = icdVarArr;
+        n = new r64(icdVarArr);
     }
 
-    public final void a(jcd jcdVar) {
-        if (Binder.getCallingUid() == Process.myUid()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-            }
-            Intent intent = jcdVar.a;
-            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-            firebaseMessagingService.a.execute(new nx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
-            taskCompletionSource.getTask().addOnCompleteListener(new tc((byte) 1), new j1c(jcdVar, (byte) 26));
-            return;
-        }
-        throw new SecurityException("Binding only allowed within app");
+    public icd(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
+    }
+
+    public static icd valueOf(String str) {
+        return (icd) Enum.valueOf(icd.class, str);
+    }
+
+    public static icd[] values() {
+        return (icd[]) h.clone();
     }
 }

@@ -1,17 +1,32 @@
 package defpackage;
-public final class m2e implements sy7 {
-    public static final m2e a = new Object();
+public final class m2e implements e4e {
+    public e4e[] a;
 
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (e4e e4eVar : this.a) {
+            if (e4eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public final u7e zzb(Class cls) {
+        e4e[] e4eVarArr;
+        String str;
+        for (e4e e4eVar : this.a) {
+            if (e4eVar.zza(cls)) {
+                return e4eVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

@@ -1,30 +1,15 @@
 package defpackage;
+public final class r44 implements xkc {
+    public final byte a;
+    public final s44 b;
 
-import android.content.Context;
-import android.view.View;
-public final class r44 extends ibb {
-    public final byte P;
-
-    public r44(Context context, boolean z, iwb iwbVar, byte b) {
-        super(iwbVar, context, z);
-        this.P = b;
+    public r44(s44 s44Var, byte b) {
+        this.a = b;
+        this.b = s44Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.P) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-        }
+    public final void a(java.lang.Object r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r44.a(java.lang.Object):void");
     }
 }

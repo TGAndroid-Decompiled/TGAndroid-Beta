@@ -1,121 +1,50 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class use extends sic {
-    public final byte b;
+import java.util.Arrays;
+public final class use extends fte {
+    public final String a;
 
-    public use(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public use(String str) {
+        this.a = str;
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final int compareTo(Object obj) {
+        fte fteVar = (fte) obj;
+        int zza = fteVar.zza();
+        int c = fte.c((byte) 96);
+        if (c != zza) {
+            return c - fteVar.zza();
         }
+        String str = ((use) fteVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() != length) {
+            return str2.length() - str.length();
+        }
+        return str2.compareTo(str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || use.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((use) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(fte.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return j10.k(new StringBuilder("\""), this.a, "\"");
     }
 
     @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (ite.g) {
-                    ite.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    ite.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (ite.g) {
-                    ite.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    ite.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (ite.g) {
-                    ite.c(obj, j, b);
-                    return;
-                } else {
-                    ite.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (ite.g) {
-                    ite.c(obj, j, b);
-                    return;
-                } else {
-                    ite.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (ite.g) {
-                    return ite.j(obj, j);
-                }
-                return ite.k(obj, j);
-            default:
-                if (ite.g) {
-                    return ite.j(obj, j);
-                }
-                return ite.k(obj, j);
-        }
+    public final int zza() {
+        return fte.c((byte) 96);
     }
 }

@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class ns7 extends rj4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class ns7 {
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        nj4 nj4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                nj4Var = (nj4) this.h.get(i5);
-            } else {
-                nj4Var = null;
-            }
-            i4 = op9.w(24.0f, nj4Var.a(false), i4);
-        }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
-        }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
+    public ns7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = tod.d;
+        tod.d = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
     }
 }

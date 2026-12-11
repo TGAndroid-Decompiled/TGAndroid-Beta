@@ -1,82 +1,121 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class awb extends n97 {
-    public final byte U;
-    public final Object V;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
+public abstract class awb {
+    public static final int a = jwb.d6;
+    public static float[] b;
 
-    public awb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
+    public static float[] a(float... fArr) {
+        if (fArr.length == 0) {
+            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+        }
+        return fArr.length == 1 ? new float[]{am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0])} : fArr.length == 2 ? new float[]{am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[1]), am.M(fArr[1]), am.M(fArr[1]), am.M(fArr[1])} : fArr.length == 3 ? new float[]{am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[1]), am.M(fArr[1]), am.M(fArr[2]), am.M(fArr[2]), am.M(fArr[2]), am.M(fArr[2])} : fArr.length < 8 ? new float[]{am.M(fArr[0]), am.M(fArr[0]), am.M(fArr[1]), am.M(fArr[1]), am.M(fArr[2]), am.M(fArr[2]), am.M(fArr[3]), am.M(fArr[3])} : new float[]{am.M(fArr[0]), am.M(fArr[1]), am.M(fArr[2]), am.M(fArr[3]), am.M(fArr[4]), am.M(fArr[5]), am.M(fArr[6]), am.M(fArr[7])};
     }
 
-    @Override
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey > 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
+    public static int b(int i) {
+        float f;
+        float f2;
+        float f3;
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f4 = fArr2[1];
+        if (f4 > 0.01f) {
+            if (jwb.I.o()) {
+                f2 = 0.25f;
+            } else {
+                f2 = -0.25f;
+            }
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
+            float[] fArr3 = b;
+            float f5 = fArr3[2];
+            if (jwb.I.o()) {
+                f3 = 0.05f;
+            } else {
+                f3 = -0.05f;
+            }
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
+        } else {
+            float f6 = fArr2[2];
+            if (jwb.I.o()) {
+                f = 0.1f;
+            } else {
+                f = -0.1f;
+            }
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
+        }
+        return Color.HSVToColor(127, b);
+    }
+
+    public static pg0 c(ax9 ax9Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        ax9 ax9Var2 = new ax9((byte) 1);
+        if (ax9.c == null) {
+            Paint paint = new Paint(1);
+            ax9.c = paint;
+            paint.setColor(-1);
+        }
+        ax9Var2.b = ax9.c;
+        return new RippleDrawable(colorStateList, ax9Var, ax9Var2);
+    }
+
+    public static pg0 d(int i, int i2, float... fArr) {
+        ShapeDrawable shapeDrawable;
+        ShapeDrawable shapeDrawable2;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 < Math.min(8, fArr.length)) {
+                    if (fArr[i3] > 0.0f) {
+                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                        shapeDrawable3.getPaint().setColor(i);
+                        shapeDrawable = shapeDrawable3;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    shapeDrawable = new ColorDrawable(i);
+                    break;
                 }
-                return nwb.fm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
+            }
+        } else {
+            shapeDrawable = null;
         }
-    }
-
-    @Override
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
-        }
-    }
-
-    @Override
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((dzb) this.V).f2) {
-                    super.o(i, i2, i3);
-                    return;
+        int i4 = 0;
+        while (true) {
+            if (i4 < Math.min(8, fArr.length)) {
+                if (fArr[i4] > 0.0f) {
+                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(-1);
+                    break;
                 }
-                return;
-            default:
-                super.o(i, i2, i3);
-                return;
+                i4++;
+            } else {
+                shapeDrawable2 = new ShapeDrawable(new RectShape());
+                shapeDrawable2.getPaint().setColor(-1);
+                break;
+            }
         }
+        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
     }
 
-    @Override
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((dzb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    return;
-                }
-                return;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                return;
-        }
+    public static pg0 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
     }
 
-    public awb(dzb dzbVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = dzbVar;
+    public static pg0 f(int i, float... fArr) {
+        return e(jwb.x0(null, i, false), fArr);
     }
 }

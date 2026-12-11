@@ -1,43 +1,43 @@
 package defpackage;
+
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
 public abstract class jrd {
-    public static final sv2 a = new sv2("NO_THREAD_ELEMENTS", (byte) 3);
-    public static final xo2 b = new xo2((byte) 6);
-    public static final xo2 c = new xo2((byte) 7);
-    public static final xo2 d = new xo2((byte) 8);
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
 
-    public static final void a(tz2 tz2Var, Object obj) {
-        if (obj != a) {
-            if (obj instanceof tzb) {
-                pz2[] pz2VarArr = ((tzb) obj).b;
-                int length = pz2VarArr.length - 1;
-                if (length < 0) {
-                    return;
-                }
-                pz2 pz2Var = pz2VarArr[length];
-                throw null;
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
+    }
+
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
             }
-            tz2Var.fold(null, c).getClass();
-            ffc.d();
         }
+        return true;
     }
 
-    public static final Object b(tz2 tz2Var) {
-        Object fold = tz2Var.fold(0, b);
-        fold.getClass();
-        return fold;
-    }
-
-    public static final Object c(tz2 tz2Var, Object obj) {
-        if (obj == null) {
-            obj = b(tz2Var);
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
         }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return tz2Var.fold(new tzb(((Number) obj).intValue(), tz2Var), d);
-        }
-        ffc.d();
-        return null;
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

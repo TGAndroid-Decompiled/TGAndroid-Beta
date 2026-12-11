@@ -6,7 +6,7 @@ import android.widget.Button;
 import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
-public final class hc5 extends la9 {
+public final class hc5 extends ca9 {
     public final xe5 r;
 
     public hc5(xe5 xe5Var, LaunchActivity launchActivity) {
@@ -28,7 +28,7 @@ public final class hc5 extends la9 {
         }
         accessibilityNodeInfo.setEnabled(z);
         if (xe5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(2131742878, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, jh6.M0(2131742864, null)));
         }
     }
 
@@ -38,14 +38,14 @@ public final class hc5 extends la9 {
         lb5 lb5Var = xe5Var.m4;
         ArrayList arrayList = xe5Var.O3;
         if (motionEvent.getAction() == 0 && xe5Var.v3 == 0 && xe5Var.P2 != null) {
-            bm.g3(lb5Var, 300L);
+            am.g3(lb5Var, 300L);
             xe5Var.G3 = true;
         } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
             if (xe5Var.G3) {
-                bm.r(lb5Var);
+                am.r(lb5Var);
                 xe5Var.G3 = false;
             } else if (xe5Var.H3) {
-                bm.r(xe5Var.l4);
+                am.r(xe5Var.l4);
                 xe5Var.C1(0, true);
                 if (VoIPService.getSharedInstance() != null) {
                     VoIPService.getSharedInstance().setMicMute(true, true, false);

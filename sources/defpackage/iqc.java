@@ -1,6 +1,8 @@
 package defpackage;
-public interface iqc {
-    fqc e(Class cls, m43 m43Var);
-
-    fqc i(ik2 ik2Var, m43 m43Var);
+public final class iqc {
+    public Object a;
+    public int b;
+    public boolean c;
+    public float d;
+    public float e;
 }

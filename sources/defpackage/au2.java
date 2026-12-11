@@ -1,85 +1,34 @@
 package defpackage;
+public final class au2 extends zt2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-import android.view.View;
-import java.util.HashMap;
-public abstract class au2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
-
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
-    }
-
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(ou2 ou2Var, du2 du2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            du2Var.b = (String) this.c;
+    public final bu2 u(nu2 nu2Var) {
+        boolean z;
+        double d = this.d;
+        if (d >= this.e && d <= this.f) {
+            z = true;
+        } else {
+            z = false;
         }
-        HashMap hashMap = ou2Var.a;
-        String str2 = du2Var.a;
-        if (!hashMap.containsKey(str2)) {
-            if (ou2Var.b.add(du2Var.e())) {
-                hashMap.put(str2, du2Var);
-                return;
-            } else {
-                pb5.p(du2Var.e(), "Config storage key used twice: ");
-                return;
-            }
-        }
-        bqb.d(k10.i("Config key registered twice: ", str2));
+        r(z, Double.valueOf(d));
+        bu2 bu2Var = new bu2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(nu2Var, bu2Var);
+        return bu2Var;
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
             return;
         }
-        String s = s();
-        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
+        throw new IllegalArgumentException("precision " + d);
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        bqb.d("Config key without a name");
-        return null;
-    }
-
-    public final void t(String str) {
-        this.c = str;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

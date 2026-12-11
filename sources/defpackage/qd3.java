@@ -1,71 +1,71 @@
 package defpackage;
 
-import android.util.Base64OutputStream;
-import java.io.ByteArrayOutputStream;
+import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.Callable;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class qd3 implements Callable {
-    public final byte a;
-    public final rd3 b;
+public final class qd3 implements jrc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public qd3(rd3 rd3Var, byte b) {
-        this.a = b;
-        this.b = rd3Var;
-    }
-
-    private final Object a() {
-        String byteArrayOutputStream;
-        rd3 rd3Var = this.b;
-        synchronized (rd3Var) {
-            hl5 hl5Var = (hl5) rd3Var.a.get();
-            ArrayList b = hl5Var.b();
-            hl5Var.a();
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < b.size(); i++) {
-                eb0 eb0Var = (eb0) b.get(i);
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("agent", eb0Var.a);
-                jSONObject.put("dates", new JSONArray((Collection) eb0Var.b));
-                jSONArray.put(jSONObject);
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("heartbeats", jSONArray);
-            jSONObject2.put("version", "2");
-            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
-            try {
-                gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
-                gZIPOutputStream.close();
-                base64OutputStream.close();
-                byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
-            } catch (Throwable th) {
-                try {
-                    gZIPOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < 7) {
+                if (d[i2] == i) {
+                    break;
                 }
-                throw th;
+                i2++;
+            } else {
+                i2 = -1;
+                break;
             }
         }
-        return byteArrayOutputStream;
+        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
+            arrayList.add(Integer.valueOf(i));
+        }
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return a();
-            default:
-                rd3 rd3Var = this.b;
-                synchronized (rd3Var) {
-                    ((hl5) rd3Var.a.get()).i(System.currentTimeMillis(), ((wf3) rd3Var.c.get()).a());
-                }
-                return null;
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final sr4 e(sr4 sr4Var) {
+        String str;
+        if (this.a && ((rrf) this.c).j(sr4Var)) {
+            rr4 a = sr4Var.a();
+            String str2 = sr4Var.l;
+            a.s = tl7.n("application/x-media3-cues");
+            a.T = ((rrf) this.c).A(sr4Var);
+            StringBuilder sb = new StringBuilder();
+            sb.append(sr4Var.t);
+            if (str2 != null) {
+                str = " ".concat(str2);
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            a.k = sb.toString();
+            a.x = Long.MAX_VALUE;
+            return new sr4(a);
+        }
+        return sr4Var;
     }
 }

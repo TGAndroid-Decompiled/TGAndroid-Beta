@@ -1,22 +1,40 @@
 package defpackage;
-public final class poa extends gb5 {
-    public final kra Q;
 
-    public poa(kra kraVar) {
-        super(3);
-        this.Q = kraVar;
+import android.graphics.Point;
+import org.telegram.ui.ActionBar.e;
+public final class poa implements pe9 {
+    public final eoa a;
+    public final era b;
+
+    public poa(era eraVar, eoa eoaVar) {
+        this.b = eraVar;
+        this.a = eoaVar;
     }
 
     @Override
-    public final int n0(int i, mj2 mj2Var, fg9 fg9Var) {
-        if (this.Q.r1) {
-            i = 0;
+    public final boolean mo14c(float r17, float r18, int r19, android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.poa.mo14c(float, float, int, android.view.View):boolean");
+    }
+
+    @Override
+    public final void g() {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = am.q;
+            if (point.x > point.y) {
+                eVar.finishPreviewFragment();
+            }
         }
-        return super.n0(i, mj2Var, fg9Var);
     }
 
     @Override
-    public final boolean x0() {
-        return false;
+    public final void n(float f) {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = am.q;
+            if (point.x > point.y) {
+                eVar.movePreviewFragment(f);
+            }
+        }
     }
 }

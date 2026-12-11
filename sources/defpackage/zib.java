@@ -1,30 +1,40 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class zib implements DialogInterface.OnDismissListener {
+import org.telegram.messenger.camera.CameraController;
+public final class zib implements Runnable {
     public final byte a;
-    public final gkb b;
+    public final bjb b;
 
-    public zib(gkb gkbVar, byte b) {
+    public zib(bjb bjbVar, byte b) {
         this.a = b;
-        this.b = gkbVar;
+        this.b = bjbVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        gkb gkbVar = this.b;
+        bjb bjbVar = this.b;
         switch (b) {
             case 0:
-                gkbVar.Y0.x(3, false);
-                gkbVar.r0 = null;
-                return;
-            default:
-                vjb vjbVar = gkbVar.Y0;
-                if (vjbVar != null) {
-                    vjbVar.x(4, false);
+                bkb bkbVar = bjbVar.a;
+                rd1 rd1Var = bkbVar.D0;
+                if (rd1Var != null) {
+                    rd1Var.g(false);
+                }
+                if (bkbVar.R1 && bkbVar.S1 && bkbVar.C0 != null) {
+                    bkbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(bkbVar.C0.getCameraSessionRecording(), false, false);
                     return;
                 }
+                return;
+            case 1:
+                bjbVar.a.J(1, true);
+                return;
+            case 2:
+                bjbVar.a.J(1, true);
+                return;
+            default:
+                bjbVar.a.J(1, true);
                 return;
         }
     }

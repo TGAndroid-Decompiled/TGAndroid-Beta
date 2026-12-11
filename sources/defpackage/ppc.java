@@ -1,45 +1,36 @@
 package defpackage;
 
-import android.os.Build;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.WeakHashMap;
-public final class ppc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+public final class ppc {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    @Override
-    public final void onGlobalLayout() {
-        boolean z;
-        int i;
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                if (view.isShown() && view.getWindowVisibility() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (booleanValue != z) {
-                    if (z) {
-                        i = 16;
-                    } else {
-                        i = 32;
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
                     }
-                    aqc.h(i, view);
-                    entry.setValue(Boolean.valueOf(z));
                 }
             }
+            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                odc.d();
+            }
         }
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
+        return null;
     }
 }

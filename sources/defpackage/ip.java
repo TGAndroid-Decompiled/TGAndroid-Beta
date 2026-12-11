@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.Arrays;
-public final class ip extends kr5 {
+public final class ip extends jr5 {
     public final String b;
     public final String c;
     public final short d;
@@ -17,8 +17,8 @@ public final class ip extends kr5 {
     }
 
     @Override
-    public final void b(ez6 ez6Var) {
-        ez6Var.a(this.d, this.e);
+    public final void b(sy6 sy6Var) {
+        sy6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -37,7 +37,7 @@ public final class ip extends kr5 {
 
     public final int hashCode() {
         int i;
-        int i2 = lu2.i((527 + this.d) * 31, 31, this.b);
+        int i2 = ku2.i((527 + this.d) * 31, 31, this.b);
         String str = this.c;
         if (str != null) {
             i = str.hashCode();

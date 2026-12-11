@@ -1,14 +1,28 @@
 package defpackage;
-public final class mg1 implements ke9, u35 {
-    public final hh1 a;
 
-    @Override
-    public final void e() {
-        this.a.h1();
+import android.view.View;
+import java.util.ArrayList;
+public final class mg1 implements Runnable {
+    public final fh1 a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final View e;
+    public final float f;
+    public final float h;
+
+    public mg1(fh1 fh1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        this.a = fh1Var;
+        this.b = arrayList;
+        this.c = arrayList2;
+        this.d = arrayList3;
+        this.e = view;
+        this.f = f;
+        this.h = f2;
     }
 
     @Override
-    public final void p(int i) {
-        this.a.R0(i);
+    public final void run() {
+        this.a.U0(this.b, this.c, this.d, this.e, this.f, this.h);
     }
 }

@@ -1,296 +1,140 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.ArrayList;
-public final class id implements View.OnAttachStateChangeListener {
+import android.widget.ScrollView;
+import org.telegram.ui.UsersSelectActivity;
+public final class id extends ScrollView {
     public final byte a;
-    public Object b;
+    public final Object b;
 
-    public id() {
-        this.a = (byte) 8;
+    public id(Context context, ae5 ae5Var) {
+        super(context, null, 0, 2131755436);
+        this.a = (byte) 2;
+        this.b = ae5Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        int i = 0;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 0:
-                ((kz) this.b).c(null);
-                return;
-            case 1:
-                ((i29) this.b).b(view);
-                return;
+                boolean drawChild = super.drawChild(canvas, view, j);
+                BitmapDrawable[] bitmapDrawableArr = ((ce) this.b).E;
+                if (bitmapDrawableArr[0].getPaint().getAlpha() != 0) {
+                    bitmapDrawableArr[0].setBounds(0, getScrollY(), getMeasuredWidth(), am.M(3.0f) + getScrollY());
+                    bitmapDrawableArr[0].draw(canvas);
+                }
+                if (bitmapDrawableArr[1].getPaint().getAlpha() != 0) {
+                    bitmapDrawableArr[1].setBounds(0, (getMeasuredHeight() + getScrollY()) - am.M(3.0f), getMeasuredWidth(), getMeasuredHeight() + getScrollY());
+                    bitmapDrawableArr[1].draw(canvas);
+                }
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 2:
-                ((od0) this.b).b.I();
+                super.onMeasure(i, i2);
+                setMeasuredDimension(((ae5) obj).getMeasuredWidth(), getMeasuredHeight());
                 return;
             case 3:
-                bn0 bn0Var = (bn0) this.b;
-                ArrayList arrayList = bn0Var.c;
-                arrayList.clear();
-                for (View view2 = bn0Var.b; view2 != null; view2 = (View) view2.getParent()) {
-                    arrayList.add(0, view2);
-                    if (!(view2.getParent() instanceof View)) {
-                        return;
-                    }
+                yy5 yy5Var = (yy5) obj;
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (!am.R1() && size2 <= size) {
+                    M = am.M(56.0f);
+                    yy5Var.i2 = M;
+                } else {
+                    M = am.M(144.0f);
+                    yy5Var.i2 = M;
                 }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
                 return;
             case 4:
-            case 5:
-                return;
-            case 6:
-                ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-                f32 f32Var = (f32) this.b;
-                viewTreeObserver.addOnPreDrawListener(f32Var.a4);
-                f32Var.S0(true);
-                return;
-            case 7:
-                ((rr2) this.b).a();
-                return;
-            case 8:
-                dv7.e().b((ux2) this.b, 265);
-                return;
-            case 9:
-                ((gg7) this.b).run();
-                return;
-            case 10:
-                ((r25) this.b).l.a();
-                return;
-            case 11:
-                ((et5) this.b).b.I();
-                return;
-            case 12:
-                ((s28) this.b).f.I();
-                return;
-            case 13:
-                om omVar = ((vb8) this.b).i;
-                if (omVar != null) {
-                    omVar.a();
-                    return;
-                }
-                return;
-            case 14:
-                dj9 dj9Var = (dj9) this.b;
-                om omVar2 = dj9Var.t;
-                if (omVar2 != null) {
-                    omVar2.a();
-                }
-                om omVar3 = dj9Var.u;
-                if (omVar3 != null) {
-                    omVar3.a();
-                    return;
-                }
-                return;
-            case 15:
-                vk9 vk9Var = (vk9) this.b;
-                tk9 tk9Var = vk9Var.d0;
-                if (tk9Var != null) {
-                    tk9Var.b(vk9Var.c);
-                    return;
-                }
-                return;
-            case 16:
-                yk9 yk9Var = (yk9) this.b;
-                wk9 wk9Var = yk9Var.d0;
-                if (wk9Var != null) {
-                    wk9Var.b(yk9Var.c);
-                    return;
-                }
-                return;
-            case 17:
-                return;
-            case 18:
-                oja ojaVar = (oja) this.b;
-                ojaVar.h.a();
-                ojaVar.n.a();
-                return;
-            case 19:
-                return;
-            case 20:
-                ArrayList arrayList2 = ((t2b) this.b).e;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    r2b r2bVar = (r2b) obj;
-                    if (r2bVar.c) {
-                        r2bVar.d.I();
-                    }
-                }
-                return;
             default:
-                kv9 kv9Var = (kv9) this.b;
-                prc prcVar = (prc) kv9Var.c;
-                ViewTreeObserver viewTreeObserver2 = ((View) kv9Var.b).getViewTreeObserver();
-                ViewTreeObserver viewTreeObserver3 = (ViewTreeObserver) kv9Var.d;
-                if (viewTreeObserver3 != viewTreeObserver2) {
-                    if (viewTreeObserver3 != null) {
-                        if (viewTreeObserver3.isAlive()) {
-                            ((ViewTreeObserver) kv9Var.d).removeOnPreDrawListener(prcVar);
-                        }
-                        kv9Var.d = null;
-                    }
-                    kv9Var.d = viewTreeObserver2;
-                    if (viewTreeObserver2.isAlive()) {
-                        viewTreeObserver2.addOnPreDrawListener(prcVar);
-                        return;
-                    }
-                    return;
-                }
+                super.onMeasure(i, i2);
+                return;
+            case 5:
+                ((m88) obj).t0 = View.MeasureSpec.getSize(i2) - am.M(30.0f);
+                super.onMeasure(i, i2);
                 return;
         }
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        int i = 0;
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
         switch (this.a) {
-            case 0:
-                ((kz) this.b).b(null);
-                return;
-            case 1:
-                ((i29) this.b).o(view);
-                return;
-            case 2:
-                ((od0) this.b).b.K();
-                return;
-            case 3:
-                ((bn0) this.b).c.clear();
-                return;
-            case 4:
-                e41 e41Var = (e41) this.b;
-                e41Var.e.removeOnAttachStateChangeListener(this);
-                e41Var.c(0L, false);
-                return;
             case 5:
-                qe1 qe1Var = (qe1) this.b;
-                ViewTreeObserver viewTreeObserver = qe1Var.O;
-                if (viewTreeObserver != null) {
-                    if (!viewTreeObserver.isAlive()) {
-                        qe1Var.O = view.getViewTreeObserver();
-                    }
-                    qe1Var.O.removeGlobalOnLayoutListener(qe1Var.r);
-                }
-                view.removeOnAttachStateChangeListener(this);
-                return;
-            case 6:
-                ViewTreeObserver viewTreeObserver2 = view.getViewTreeObserver();
-                f32 f32Var = (f32) this.b;
-                viewTreeObserver2.removeOnPreDrawListener(f32Var.a4);
-                f32Var.S0(false);
-                return;
-            case 7:
-                ((rr2) this.b).b();
-                return;
-            case 8:
-                dv7.e().n((ux2) this.b, 265);
-                return;
-            case 9:
-                return;
-            case 10:
-                ((r25) this.b).l.b();
-                return;
-            case 11:
-                ((et5) this.b).b.K();
-                return;
-            case 12:
-                ((s28) this.b).f.K();
-                return;
-            case 13:
-                om omVar = ((vb8) this.b).i;
-                if (omVar != null) {
-                    omVar.b();
-                    return;
-                }
-                return;
-            case 14:
-                dj9 dj9Var = (dj9) this.b;
-                om omVar2 = dj9Var.t;
-                if (omVar2 != null) {
-                    omVar2.b();
-                }
-                om omVar3 = dj9Var.u;
-                if (omVar3 != null) {
-                    omVar3.a();
-                    return;
-                }
-                return;
-            case 15:
-                vk9 vk9Var = (vk9) this.b;
-                tk9 tk9Var = vk9Var.d0;
-                if (tk9Var != null) {
-                    tk9Var.o(vk9Var.c);
-                    return;
-                }
-                return;
-            case 16:
-                yk9 yk9Var = (yk9) this.b;
-                wk9 wk9Var = yk9Var.d0;
-                if (wk9Var != null) {
-                    wk9Var.o(yk9Var.c);
-                    return;
-                }
-                return;
-            case 17:
-                view.removeCallbacks((Runnable) ((p6a) this.b).a.remove(view));
-                view.removeOnAttachStateChangeListener(this);
-                return;
-            case 18:
-                oja ojaVar = (oja) this.b;
-                ojaVar.h.b();
-                ojaVar.n.b();
-                return;
-            case 19:
-                fza fzaVar = (fza) this.b;
-                ViewTreeObserver viewTreeObserver3 = fzaVar.F;
-                if (viewTreeObserver3 != null) {
-                    if (!viewTreeObserver3.isAlive()) {
-                        fzaVar.F = view.getViewTreeObserver();
-                    }
-                    fzaVar.F.removeGlobalOnLayoutListener(fzaVar.r);
-                }
-                view.removeOnAttachStateChangeListener(this);
-                return;
-            case 20:
-                ArrayList arrayList = ((t2b) this.b).e;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((r2b) obj).a();
-                }
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                ((ws0) this.b).a();
                 return;
             default:
-                kv9 kv9Var = (kv9) this.b;
-                ViewTreeObserver viewTreeObserver4 = (ViewTreeObserver) kv9Var.d;
-                if (viewTreeObserver4 != null) {
-                    if (viewTreeObserver4.isAlive()) {
-                        ((ViewTreeObserver) kv9Var.d).removeOnPreDrawListener((prc) kv9Var.c);
-                    }
-                    kv9Var.d = null;
-                    return;
-                }
+                super.onScrollChanged(i, i2, i3, i4);
                 return;
         }
     }
 
-    public id(Object obj, byte b) {
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 4:
+                int i = ((nn6) obj).a;
+                if (i == 1 || i == 2 || i == 4) {
+                    rect.bottom = am.M(40.0f) + rect.bottom;
+                }
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            case 5:
+                byte b2 = ((m88) obj).J1;
+                if (b2 == 1 || b2 == 2 || b2 == 4) {
+                    rect.bottom = am.M(40.0f) + rect.bottom;
+                }
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            case 6:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
+                if (usersSelectActivity.w) {
+                    usersSelectActivity.w = false;
+                    return false;
+                }
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = gp9.w(20.0f, usersSelectActivity.S, rect.top);
+                rect.bottom = gp9.w(50.0f, usersSelectActivity.S, rect.bottom);
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            default:
+                return super.requestChildRectangleOnScreen(view, rect, z);
+        }
+    }
+
+    public id(Context context, ws0 ws0Var) {
+        super(context);
+        this.a = (byte) 1;
+        this.b = ws0Var;
+    }
+
+    public id(nu7 nu7Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(View view) {
-    }
-
-    private final void c(View view) {
-    }
-
-    private final void d(View view) {
-    }
-
-    private final void e(View view) {
+        this.b = nu7Var;
     }
 }

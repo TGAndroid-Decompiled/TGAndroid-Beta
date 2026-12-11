@@ -1,67 +1,85 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.text.Editable;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class n78 implements Runnable {
+public final class n78 implements TextWatcher {
     public final byte a;
-    public final w88 b;
+    public final EditTextBoldCursor b;
+    public final String c;
+    public final m88 d;
 
-    public n78(w88 w88Var, byte b) {
+    public n78(m88 m88Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
         this.a = b;
-        this.b = w88Var;
+        this.d = m88Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
         byte b = this.a;
-        int i = 0;
-        w88 w88Var = this.b;
+        String str = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        m88 m88Var = this.d;
         switch (b) {
             case 0:
-                ViewGroup[] viewGroupArr = w88Var.a0;
-                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
-                    w88Var.Z[0].requestFocus();
-                    bm.H3(w88Var.Z[0]);
-                    return;
-                }
+                m88Var.Q0(editTextBoldCursor, str, editable, false);
                 return;
             case 1:
-                w88Var.presentFragment(w88Var.i1, true);
-                w88Var.i1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = w88Var.b0;
-                if (editTextBoldCursorArr != null) {
-                    w88Var.L1(editTextBoldCursorArr[0]);
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    if (i < editable.length()) {
+                        char charAt = editable.charAt(i);
+                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (z && !m88Var.v0) {
+                    editTextBoldCursor.setErrorText(jh6.M0(2131747107, null));
                     return;
                 }
+                m88Var.u0[intValue] = z;
+                m88Var.Q0(editTextBoldCursor, str, editable, false);
                 return;
-            case 3:
-                bm.H3(w88Var.Z[2]);
-                return;
-            case 4:
-                w88Var.A1();
-                return;
-            case 5:
-                break;
             default:
-                w88Var.finishFragment();
+                m88Var.Q0(editTextBoldCursor, str, editable, false);
                 return;
         }
-        while (i < w88Var.d0.getChildCount()) {
-            View childAt = w88Var.d0.getChildAt(i);
-            if (childAt instanceof v88) {
-                w88Var.d0.removeView(childAt);
-                i--;
-            }
-            i++;
-        }
-        w88Var.A1();
-        w88Var.r1.clear();
-        w88Var.q1.clear();
-        w88Var.E.values.clear();
-        w88Var.U1();
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

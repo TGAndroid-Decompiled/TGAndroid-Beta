@@ -20,15 +20,15 @@ public final class fa1 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public fa1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, ic6 ic6Var, vy0 vy0Var, iwb iwbVar) {
+    public fa1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, hc6 hc6Var, vy0 vy0Var, ewb ewbVar) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
         this.d = strArr;
         this.e = frameLayout;
-        this.f = ic6Var;
+        this.f = hc6Var;
         this.g = vy0Var;
-        this.h = iwbVar;
+        this.h = ewbVar;
     }
 
     @Override
@@ -45,22 +45,22 @@ public final class fa1 implements RequestDelegate {
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
                 String[] strArr = (String[]) obj5;
                 FrameLayout frameLayout = (FrameLayout) obj4;
-                ic6 ic6Var = (ic6) obj3;
+                hc6 hc6Var = (hc6) obj3;
                 vy0 vy0Var = (vy0) obj2;
-                iwb iwbVar = (iwb) obj;
+                ewb ewbVar = (ewb) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 int i = this.b;
                 if (z) {
-                    xi7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                    li7.s1(i).Z3((TLRPC.Updates) tLObject, false);
                 }
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
                 exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new qo0(strArr, frameLayout, ic6Var, vy0Var, iwbVar, (byte) 2));
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new ro0(strArr, frameLayout, hc6Var, vy0Var, ewbVar, (byte) 2));
                 return;
             case 1:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
                 int[] iArr = (int[]) obj5;
-                de deVar = (de) obj4;
+                ce ceVar = (ce) obj4;
                 TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
                 String str = (String) obj2;
                 String str2 = (String) obj;
@@ -69,19 +69,19 @@ public final class fa1 implements RequestDelegate {
                 if (authorizationform != null) {
                     TL_account.getPassword getpassword = new TL_account.getPassword();
                     int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new fa1(externalActionActivity, deVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new fa1(externalActionActivity, ceVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
                     return;
                 }
-                bm.f3(new nx2(externalActionActivity, deVar, tL_error, (byte) 22));
+                am.f3(new d13(externalActionActivity, ceVar, tL_error, (byte) 21));
                 return;
             case 2:
                 String str3 = (String) obj2;
                 String str4 = (String) obj;
                 ArrayList arrayList2 = ExternalActionActivity.y;
-                bm.f3(new jl0((ExternalActionActivity) obj6, (de) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                am.f3(new kl0((ExternalActionActivity) obj6, (ce) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 return;
             default:
-                bm.f3(new lz1((wm6) obj6, tLObject, tL_error, (uw8) obj5, this.b, (xw8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                am.f3(new hz1((wm6) obj6, tLObject, tL_error, (lw8) obj5, this.b, (ow8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
                 return;
         }
     }

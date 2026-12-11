@@ -1,27 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-public final class ko7 extends uaa {
-    public final byte n;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
+public final class ko7 extends p46 implements bv4 {
+    public final byte b;
+    public final no7 c;
 
-    public ko7(Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
-        this.n = b;
+    public ko7(no7 no7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = no7Var;
     }
 
     @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        no7 no7Var = this.c;
+        switch (b) {
             case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return bm.M(48.0f);
+                System.loadLibrary("datastore_shared_counter");
+                String str = no7Var.e;
+                File file = new File(no7Var.b.getAbsolutePath() + str);
+                no7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = vma.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
+                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                            if (nativeCreateSharedCounter >= 0) {
+                                vma vmaVar = new vma(nativeCreateSharedCounter);
+                                parcelFileDescriptor.close();
+                                return vmaVar;
+                            }
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        throw new IOException("Failed to truncate counter file");
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
                 }
-                return bm.M(54.0f);
             default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return bm.M(48.0f);
-                }
-                return bm.M(54.0f);
+                String str2 = no7Var.d;
+                File file2 = new File(no7Var.b.getAbsolutePath() + str2);
+                no7.f(file2);
+                return file2;
         }
     }
 }

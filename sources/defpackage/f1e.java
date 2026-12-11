@@ -1,15 +1,16 @@
 package defpackage;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class f1e extends PhantomReference {
-    public final Set a;
-    public final pw b;
-
-    public f1e(nk2 nk2Var, ReferenceQueue referenceQueue, Set set, pw pwVar) {
-        super(nk2Var, referenceQueue);
-        this.a = set;
-        this.b = pwVar;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class f1e extends vod implements q6e {
+    public static q6e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof q6e) {
+            return (q6e) queryLocalInterface;
+        }
+        return new yud(iBinder);
     }
 }

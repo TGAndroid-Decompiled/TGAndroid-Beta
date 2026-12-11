@@ -1,77 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ScrollView;
-public final class bl3 extends ScrollView {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bl3 extends AnimatorListenerAdapter {
     public final byte a;
+    public final float b;
+    public final am3 c;
 
-    public bl3(Context context, byte b) {
-        super(context);
+    public bl3(am3 am3Var, float f, byte b) {
         this.a = b;
+        this.c = am3Var;
+        this.b = f;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        int i = 81;
+        int i2 = 0;
+        am3 am3Var = this.c;
+        switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(bm.q.y * 0.35f, bm.M(400.0f))), View.MeasureSpec.getMode(i2)));
-                return;
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(320.0f)), Integer.MIN_VALUE));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(360.0f)), Integer.MIN_VALUE));
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            case 4:
-            case 5:
+                super.onAnimationEnd(animator);
+                am3Var.x3 = null;
+                am3Var.P = false;
+                am3Var.R = true;
+                am3Var.S = true;
+                am3Var.fragmentView.invalidate();
+                if (!am3Var.L) {
+                    i = 0;
+                }
+                am3Var.A3 = -(am.M(i + 48) - f);
+                am3Var.f0[0].setTranslationY(0.0f);
+                while (true) {
+                    zl3[] zl3VarArr = am3Var.f0;
+                    if (i2 < zl3VarArr.length) {
+                        zl3 zl3Var = zl3VarArr[i2];
+                        if (zl3Var != null) {
+                            zl3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        am3Var.fragmentView.requestLayout();
+                        nl3 nl3Var = am3Var.Y;
+                        if (nl3Var != null && am3Var.b.f) {
+                            nl3Var.r.requestFocus();
+                            am.H3(am3Var.Y.r);
+                            return;
+                        }
+                        return;
+                    }
+                }
+                break;
             default:
-                super.onMeasure(i, i2);
-                return;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return super.onRequestFocusInDescendants(i, rect);
-        }
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.a) {
-            case 5:
-                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                rect.top = bm.M(20.0f) + rect.top;
-                rect.bottom = bm.M(50.0f) + rect.bottom;
-                return super.requestChildRectangleOnScreen(view, rect, z);
-            default:
-                return super.requestChildRectangleOnScreen(view, rect, z);
+                super.onAnimationEnd(animator);
+                am3Var.x3 = null;
+                am3Var.Q = 0;
+                am3Var.P = true;
+                if (!am3Var.L) {
+                    i = 0;
+                }
+                am3Var.A3 = am.M(i + 48) - f;
+                am3Var.f0[0].setTranslationY(0.0f);
+                int i3 = 0;
+                while (true) {
+                    zl3[] zl3VarArr2 = am3Var.f0;
+                    if (i3 < zl3VarArr2.length) {
+                        zl3 zl3Var2 = zl3VarArr2[i3];
+                        if (zl3Var2 != null) {
+                            zl3Var2.a.requestLayout();
+                        }
+                        i3++;
+                    } else {
+                        am3Var.F0.l(false, 1.0f);
+                        am3Var.fragmentView.requestLayout();
+                        return;
+                    }
+                }
         }
     }
 }

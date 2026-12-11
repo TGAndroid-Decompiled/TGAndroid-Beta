@@ -9,7 +9,7 @@ public final class d35 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(80.0f), 1073741824));
     }
 
     public void setText(CharSequence charSequence) {

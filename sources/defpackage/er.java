@@ -17,7 +17,7 @@ import android.widget.SpinnerAdapter;
 import android.widget.ThemedSpinnerAdapter;
 public final class er extends Spinner {
     public static final int[] r = {16843505};
-    public final cy4 a;
+    public final ay4 a;
     public final Context b;
     public final sq c;
     public SpinnerAdapter d;
@@ -65,9 +65,9 @@ public final class er extends Spinner {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.b();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.b();
         }
     }
 
@@ -119,23 +119,23 @@ public final class er extends Spinner {
     public CharSequence getPrompt() {
         dr drVar = this.f;
         if (drVar != null) {
-            return drVar.f();
+            return drVar.e();
         }
         return super.getPrompt();
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            return cy4Var.f();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            return ay4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            return cy4Var.g();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            return ay4Var.g();
         }
         return null;
     }
@@ -232,18 +232,18 @@ public final class er extends Spinner {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.i();
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.j(i);
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.j(i);
         }
     }
 
@@ -289,7 +289,7 @@ public final class er extends Spinner {
 
     @Override
     public void setPopupBackgroundResource(int i) {
-        setPopupBackgroundDrawable(i0e.a(getPopupContext(), i));
+        setPopupBackgroundDrawable(b0e.a(getPopupContext(), i));
     }
 
     @Override
@@ -303,16 +303,16 @@ public final class er extends Spinner {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.p(colorStateList);
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        cy4 cy4Var = this.a;
-        if (cy4Var != null) {
-            cy4Var.q(mode);
+        ay4 ay4Var = this.a;
+        if (ay4Var != null) {
+            ay4Var.q(mode);
         }
     }
 }

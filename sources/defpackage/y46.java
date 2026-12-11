@@ -1,8 +1,29 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface y46 extends Closeable, a96, q18 {
+import org.telegram.ui.LanguageSelectActivity;
+public final class y46 implements Runnable {
+    public final byte a;
+    public final LanguageSelectActivity b;
+
+    public y46(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
+    }
+
     @Override
-    @xz7(r86.ON_DESTROY)
-    void close();
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.m0();
+                return;
+            case 1:
+                languageSelectActivity.a.f();
+                return;
+            default:
+                languageSelectActivity.i0();
+                return;
+        }
+    }
 }

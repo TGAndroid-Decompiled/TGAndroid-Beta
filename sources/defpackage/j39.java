@@ -1,6 +1,10 @@
 package defpackage;
-public interface j39 {
-    void f(px7 px7Var);
 
-    void k();
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+public abstract class j39 {
+    public static PackageInfo a(PackageManager packageManager, Context context) {
+        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
+    }
 }

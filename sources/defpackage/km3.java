@@ -1,174 +1,147 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class km3 extends na {
-    public final TLRPC.Dialog c;
-    public final TLRPC.RecentMeUrl d;
-    public final TLRPC.TL_contact e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
-    public final int j;
-    public final int k;
-    public final String l;
-    public final TLRPC.Chat m;
-    public final TLRPC.User n;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+public final class km3 extends FrameLayout {
+    public boolean a;
+    public final lm3 b;
 
-    public km3(mm3 mm3Var, int i, TLRPC.Dialog dialog) {
-        super(i, true);
-        char c;
-        LongSparseIntArray longSparseIntArray = mm3Var.Y;
-        boolean z = true;
-        this.c = dialog;
-        if (dialog != null) {
-            int i2 = longSparseIntArray.get(dialog.id, -1);
-            if (i2 >= 0) {
-                this.k = i2;
-            } else {
-                int i3 = mm3Var.X;
-                mm3Var.X = i3 + 1;
-                this.k = i3;
-                longSparseIntArray.put(dialog.id, i3);
-            }
-        } else if (i == 19) {
-            this.k = 5;
+    public km3(lm3 lm3Var, Context context) {
+        super(context);
+        this.b = lm3Var;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int i3;
+        int i4;
+        float f;
+        int i5;
+        int i6;
+        float f2;
+        lm3 lm3Var = this.b;
+        int size = lm3Var.N.size();
+        int i7 = lm3Var.r;
+        int i8 = 0;
+        if (i7 == 0 && lm3Var.h == 0 && li7.s1(lm3Var.G).T.f(2305843009213693953L) != null) {
+            z = true;
         } else {
-            int i4 = mm3Var.X;
-            mm3Var.X = i4 + 1;
-            this.k = i4;
+            z = false;
         }
-        if (dialog != null) {
-            int i5 = mm3Var.h;
-            int i6 = mm3Var.G;
-            if (i5 != 7 && i5 != 8) {
-                this.g = dialog.pinned;
-            } else {
-                di7[] di7VarArr = xi7.s1(i6).N;
-                if (mm3Var.h == 8) {
-                    c = 1;
-                } else {
-                    c = 0;
+        View view = (View) getParent();
+        if (view instanceof bn0) {
+            i3 = ((bn0) view).g3;
+        } else {
+            i3 = 0;
+        }
+        boolean z2 = lm3Var.K;
+        int paddingTop = view.getPaddingTop();
+        int paddingBottom = view.getPaddingBottom();
+        int i9 = paddingTop - i3;
+        if (i7 == 1 && size == 1 && ((jm3) lm3Var.N.get(0)).a == 19) {
+            i4 = View.MeasureSpec.getSize(i2);
+            if (i4 == 0) {
+                i4 = view.getMeasuredHeight();
+            }
+            if (i4 == 0) {
+                i4 = (am.q.y - a.getCurrentActionBarHeight()) - am.m;
+            }
+            if (lm3Var.S.L) {
+                i4 += am.M(81.0f);
+            }
+        } else {
+            if (size != 0 && (i9 != 0 || z)) {
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (size2 == 0) {
+                    size2 = view.getMeasuredHeight();
                 }
-                di7 di7Var = di7VarArr[c];
-                this.g = (di7Var == null || di7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
+                if (size2 == 0) {
+                    size2 = (am.q.y - a.getCurrentActionBarHeight()) - am.m;
+                }
+                int i10 = size2 - i3;
+                if (uma.k1) {
+                    f = 76.0f;
+                } else {
+                    f = 70.0f;
+                }
+                int M = am.M(f);
+                int i11 = 0;
+                for (int i12 = 0; i12 < size; i12++) {
+                    int i13 = ((jm3) lm3Var.N.get(i12)).a;
+                    ArrayList arrayList = lm3Var.N;
+                    if (i13 == 0) {
+                        if (((jm3) arrayList.get(i12)).f && !z2) {
+                            if (uma.k1) {
+                                f2 = 86.0f;
+                            } else {
+                                f2 = 91.0f;
+                            }
+                            i11 += am.M(f2);
+                        }
+                        i11 += M;
+                    } else {
+                        if (((jm3) arrayList.get(i12)).a != 1) {
+                        }
+                        i11 += M;
+                    }
+                }
+                int i14 = (size - 1) + i11;
+                ArrayList arrayList2 = lm3Var.d;
+                if (arrayList2 != null) {
+                    i14 = gp9.w(52.0f, (lm3Var.d.size() - 1) + (am.M(58.0f) * arrayList2.size()), i14);
+                }
+                if (z) {
+                    i5 = M + 1;
+                } else {
+                    i5 = 0;
+                }
+                if (i14 < i10) {
+                    i4 = ((i10 - i14) + i5) - paddingBottom;
+                    if (i9 != 0) {
+                        i4 -= am.m;
+                        if (!z2) {
+                            if (!lm3Var.T) {
+                                i4 -= a.getCurrentActionBarHeight();
+                                if (getParent() instanceof wl3) {
+                                    i6 = ((wl3) getParent()).B3;
+                                    i4 -= i6;
+                                }
+                            }
+                        }
+                        i4 -= i9;
+                    }
+                } else {
+                    int i15 = i14 - i10;
+                    if (i15 < i5) {
+                        i4 = (i5 - i15) - paddingBottom;
+                        if (i9 != 0) {
+                            i4 -= am.m;
+                            if (!z2) {
+                                if (!lm3Var.T) {
+                                    i4 -= a.getCurrentActionBarHeight();
+                                    if (getParent() instanceof wl3) {
+                                        i6 = ((wl3) getParent()).B3;
+                                        i4 -= i6;
+                                    }
+                                }
+                            }
+                            i4 -= i9;
+                        }
+                    }
+                }
             }
-            this.h = dialog.isFolder;
-            this.f = xi7.s1(i6).v2(dialog.id);
+            i4 = 0;
         }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
-    }
-
-    public km3(mm3 mm3Var, String str) {
-        super(22, false);
-        HashMap hashMap = mm3Var.Z;
-        Integer num = (Integer) hashMap.get(str);
-        if (num != null) {
-            this.k = num.intValue();
-        } else {
-            int i = mm3Var.X;
-            mm3Var.X = i + 1;
-            this.k = i;
-            hashMap.put(str, Integer.valueOf(i));
+        if (i4 >= 0) {
+            i8 = i4;
         }
-        this.l = str;
-    }
-
-    public km3(mm3 mm3Var, TLRPC.User user) {
-        super(23, false);
-        this.n = user;
-        long j = user.id;
-        LongSparseIntArray longSparseIntArray = mm3Var.Y;
-        int i = longSparseIntArray.get(j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
+        if (lm3Var.T) {
+            i8 += am.M(1000.0f);
         }
-        int i2 = mm3Var.X;
-        mm3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(user.id, i2);
-    }
-
-    public km3(mm3 mm3Var, TLRPC.Chat chat) {
-        super(23, false);
-        this.m = chat;
-        long j = chat.id;
-        LongSparseIntArray longSparseIntArray = mm3Var.Y;
-        int i = longSparseIntArray.get(-j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = mm3Var.X;
-        mm3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(-chat.id, i2);
-    }
-
-    public km3(mm3 mm3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
-        super(17, true);
-        this.i = tL_chatlists_chatlistUpdates;
-        int i = mm3Var.X;
-        mm3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public km3(mm3 mm3Var, TLRPC.RecentMeUrl recentMeUrl) {
-        super(4, true);
-        this.d = recentMeUrl;
-        int i = mm3Var.X;
-        mm3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public km3(mm3 mm3Var, int i) {
-        super(i, true);
-        this.j = i;
-        if (i == 10) {
-            this.k = 1;
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i2 = mm3Var.X;
-            mm3Var.X = i2 + 1;
-            this.k = i2;
-        }
-    }
-
-    public km3(mm3 mm3Var, int i, int i2) {
-        super(5, true);
-        this.j = i;
-        int i3 = mm3Var.X;
-        mm3Var.X = i3 + 1;
-        this.k = i3;
-    }
-
-    public km3(mm3 mm3Var, TLRPC.TL_contact tL_contact) {
-        super(6, true);
-        LongSparseIntArray longSparseIntArray = mm3Var.Y;
-        this.e = tL_contact;
-        if (tL_contact != null) {
-            int i = longSparseIntArray.get(tL_contact.user_id, -1);
-            if (i > 0) {
-                this.k = i;
-                return;
-            }
-            int i2 = mm3Var.X;
-            mm3Var.X = i2 + 1;
-            this.k = i2;
-            longSparseIntArray.put(tL_contact.user_id, i2);
-            return;
-        }
-        int i3 = mm3Var.X;
-        mm3Var.X = i3 + 1;
-        this.k = i3;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i8, 1073741824));
     }
 }

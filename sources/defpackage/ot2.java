@@ -1,67 +1,47 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.util.Pair;
+import java.io.Serializable;
 import java.util.Arrays;
-import java.util.List;
-public abstract class ot2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+import java.util.Comparator;
+public final class ot2 extends l18 implements Serializable {
+    public final Comparator[] a;
 
-    public static mt2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            nt2 nt2Var = new nt2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            nt2 nt2Var2 = new nt2(num2.intValue(), 1);
-            ?? zx3Var = new zx3();
-            zx3Var.c = nt2Var;
-            zx3Var.d = nt2Var2;
-            return zx3Var;
-        }
-        return null;
+    public ot2(m61 m61Var, m61 m61Var2) {
+        this.a = new Comparator[]{m61Var, m61Var2};
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
-        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
-                    }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
-                            }
-                            return null;
-                        }
-                        return null;
-                    }
-                    return null;
-                }
-            }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
+        if (obj instanceof ot2) {
+            return Arrays.equals(this.a, ((ot2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return j10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

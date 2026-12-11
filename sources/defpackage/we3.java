@@ -1,77 +1,43 @@
 package defpackage;
-public final class we3 {
-    public final String a;
-    public int b;
-    public long c;
-    public final n57 d;
-    public boolean e;
-    public boolean f;
-    public final xe3 g;
 
-    public we3(xe3 xe3Var, String str, int i, n57 n57Var) {
-        long j;
-        this.g = xe3Var;
-        this.a = str;
-        this.b = i;
-        if (n57Var == null) {
-            j = -1;
-        } else {
-            j = n57Var.d;
-        }
-        this.c = j;
-        if (n57Var != null && n57Var.c()) {
-            this.d = n57Var;
-        }
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
+public class we3 {
+    public final Context a;
+    public final ok0 b;
+    public boolean c = false;
+
+    public we3(Context context) {
+        this.a = context;
+        this.b = new ok0(context, 0);
     }
 
-    public final boolean a(ok okVar) {
-        n57 n57Var = okVar.d;
-        o0c o0cVar = okVar.b;
-        if (n57Var == null) {
-            if (this.b != okVar.c) {
-                return true;
-            }
-            return false;
-        }
-        long j = this.c;
-        if (j != -1) {
-            if (n57Var.d <= j) {
-                n57 n57Var2 = this.d;
-                if (n57Var2 != null) {
-                    int i = n57Var2.b;
-                    int b = o0cVar.b(n57Var.a);
-                    int b2 = o0cVar.b(n57Var2.a);
-                    if (n57Var.d >= n57Var2.d && b >= b2) {
-                        if (b <= b2) {
-                            if (n57Var.c()) {
-                                int i2 = n57Var.b;
-                                int i3 = n57Var.c;
-                                if (i2 <= i) {
-                                    if (i2 == i && i3 > n57Var2.c) {
-                                        return true;
-                                    }
-                                    return false;
-                                }
-                                return true;
-                            }
-                            int i4 = n57Var.e;
-                            if (i4 == -1 || i4 > i) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
+    public void a(android.content.Context r14, int r15, defpackage.f50 r16, android.os.Handler r17, defpackage.v84 r18, java.util.ArrayList r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.we3.a(android.content.Context, int, f50, android.os.Handler, v84, java.util.ArrayList):void");
     }
 
-    public final boolean b(defpackage.o0c r7, defpackage.o0c r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.we3.b(o0c, o0c):boolean");
+    public qc3 b(Context context) {
+        return new k40(context, (byte) 2).b();
+    }
+
+    public void c(android.content.Context r18, int r19, android.os.Handler r20, defpackage.v84 r21, java.util.ArrayList r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.we3.c(android.content.Context, int, android.os.Handler, v84, java.util.ArrayList):void");
+    }
+
+    public final ei0[] d(Handler handler, v84 v84Var, v84 v84Var2, v84 v84Var3, v84 v84Var4) {
+        ArrayList arrayList = new ArrayList();
+        c(this.a, this.c ? 1 : 0, handler, v84Var, arrayList);
+        Context context = this.a;
+        a(this.a, this.c ? 1 : 0, b(context), handler, v84Var2, arrayList);
+        arrayList.add(new fub(v84Var3, handler.getLooper()));
+        Looper looper = handler.getLooper();
+        for (int i = 0; i < 4; i++) {
+            arrayList.add(new pl7(v84Var4, looper));
+        }
+        arrayList.add(new nb1());
+        arrayList.add(new ft5(new gl0(context, (byte) 0)));
+        return (ei0[]) arrayList.toArray(new ei0[0]);
     }
 }

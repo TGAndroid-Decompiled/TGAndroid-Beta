@@ -1,7 +1,7 @@
 package defpackage;
 
 import com.google.android.gms.location.LocationRequest;
-public final class w55 implements dp5 {
+public final class w55 implements cp5 {
     public LocationRequest a;
 
     public final void a() {

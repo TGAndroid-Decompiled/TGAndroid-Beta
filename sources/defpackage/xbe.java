@@ -1,8 +1,10 @@
 package defpackage;
+
+import java.util.logging.Logger;
 public abstract class xbe {
-    public static final fqd a = new Object();
+    public static final int a = 0;
 
     static {
-        eoe eoeVar = eoe.c;
+        Logger.getLogger(xbe.class.getName());
     }
 }

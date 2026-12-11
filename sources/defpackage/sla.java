@@ -1,77 +1,47 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class sla implements TextWatcher {
-    public final byte a;
-    public final nma b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class sla extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final gma c;
 
-    public sla(nma nmaVar, byte b) {
-        this.a = b;
-        this.b = nmaVar;
+    public sla(gma gmaVar) {
+        this.c = gmaVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                bm.f3(new jea(this, (byte) 3));
-                return;
-            default:
-                nma nmaVar = this.b;
-                fma fmaVar = nmaVar.B1;
-                kbb kbbVar = nmaVar.H1;
-                bu4 bu4Var = nmaVar.p2;
-                if (!TextUtils.isEmpty(bu4Var.r.getText())) {
-                    nmaVar.y0(false);
-                }
-                if (nmaVar.r2) {
-                    String obj = bu4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (kbbVar != null) {
-                            kbbVar.d.setText(kh6.M0(2131747837, null));
-                        }
-                    } else if (nmaVar.w1.getAdapter() != fmaVar) {
-                        int C0 = nmaVar.C0();
-                        kbbVar.d.setText(kh6.M0(2131747837, null));
-                        kbbVar.e(false, true);
-                        nmaVar.y0(false);
-                        fmaVar.f();
-                        if (C0 > 0) {
-                            nmaVar.y1.g1(0, -C0);
-                        }
-                    }
-                    kma kmaVar = nmaVar.D1;
-                    if (kmaVar != null) {
-                        kmaVar.E(obj);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = am.M(25.0f);
+        gma gmaVar = this.c;
+        float min = Math.min(bounds.top, gmaVar.n1 - gmaVar.h1.getY());
+        int w0 = jwb.w0(jwb.h5, gmaVar.H0);
+        Paint paint = this.a;
+        paint.setColor(w0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void setAlpha(int i) {
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

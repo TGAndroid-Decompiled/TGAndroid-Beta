@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class s7c extends d8c {
-    public final f8c q3;
+import org.telegram.tgnet.TLRPC;
+public final class s7c extends ma {
+    public final TLRPC.TL_forumTopic c;
 
-    public s7c(f8c f8cVar, Context context) {
-        super(f8cVar, context);
-        this.q3 = f8cVar;
+    public s7c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final boolean X0() {
-        ArrayList arrayList = this.q3.b;
-        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((y7c) arrayList.get(0)).c == null || ((y7c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
-            return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.q3.z0();
+        if (obj != null && s7c.class == obj.getClass()) {
+            s7c s7cVar = (s7c) obj;
+            int i = this.a;
+            if (i == s7cVar.a && i == 0 && this.c.id == s7cVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

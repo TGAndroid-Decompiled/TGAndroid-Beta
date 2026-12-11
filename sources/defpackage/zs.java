@@ -4,20 +4,11 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class zs extends oa {
+public final class zs extends na {
     public final at d;
 
     public zs(at atVar) {
         this.d = atVar;
-    }
-
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
-        if (i != 2 && i != 0) {
-            return true;
-        }
-        return false;
     }
 
     @Override
@@ -35,7 +26,7 @@ public final class zs extends oa {
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         boolean z;
         boolean z2;
         if (i >= 0 && i < this.d.h.size()) {
@@ -47,54 +38,54 @@ public final class zs extends oa {
             } else {
                 z = false;
             }
-            int i4 = ig9Var.f;
+            int i4 = zf9Var.f;
             if (i4 == 0) {
-                ((zk5) ig9Var.a).setText(ysVar.c);
+                ((yk5) zf9Var.a).setText(ysVar.c);
             } else if (i4 == 2) {
-                wtb wtbVar = (wtb) ig9Var.a;
+                rtb rtbVar = (rtb) zf9Var.a;
                 if (TextUtils.isEmpty(ysVar.c)) {
-                    wtbVar.setFixedSize(12);
-                    wtbVar.setText(null);
+                    rtbVar.setFixedSize(12);
+                    rtbVar.setText(null);
                     return;
                 }
-                wtbVar.setFixedSize(0);
-                wtbVar.setText(ysVar.c);
+                rtbVar.setFixedSize(0);
+                rtbVar.setText(ysVar.c);
             } else if (i4 == 1) {
-                ktb ktbVar = (ktb) ig9Var.a;
+                ftb ftbVar = (ftb) zf9Var.a;
                 byte b = ysVar.d;
                 if (b == 1) {
                     z2 = this.d.d.keep_archived_unmuted;
-                    ktbVar.setCheckBoxIcon(0);
+                    ftbVar.setCheckBoxIcon(0);
                 } else if (b == 4) {
                     z2 = this.d.d.keep_archived_folders;
-                    ktbVar.setCheckBoxIcon(0);
+                    ftbVar.setCheckBoxIcon(0);
                 } else if (b == 7) {
                     at atVar = this.d;
                     boolean z3 = atVar.d.archive_and_mute_new_noncontact_peers;
-                    if (!atVar.getUserConfig().p() && !this.d.getMessagesController().n4.W0.f) {
+                    if (!atVar.getUserConfig().p() && !this.d.getMessagesController().n4.V0.f) {
                         i3 = 2131232539;
                     }
-                    ktbVar.setCheckBoxIcon(i3);
+                    ftbVar.setCheckBoxIcon(i3);
                     z2 = z3;
                 } else {
                     return;
                 }
-                ktbVar.f(ysVar.c, z2, z);
+                ftbVar.f(ysVar.c, z2, z);
             }
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View wtbVar;
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        View rtbVar;
         at atVar = this.d;
         if (i == 0) {
-            wtbVar = new zk5(atVar.getParentActivity());
+            rtbVar = new yk5(atVar.getParentActivity());
         } else if (i == 1) {
-            wtbVar = new ktb(atVar.getParentActivity());
+            rtbVar = new ftb(atVar.getParentActivity());
         } else {
-            wtbVar = new wtb(atVar.getParentActivity());
+            rtbVar = new rtb(atVar.getParentActivity());
         }
-        return new ig9(wtbVar);
+        return new zf9(rtbVar);
     }
 }

@@ -1,7 +1,13 @@
 package defpackage;
-public final class npc implements yz7 {
-    @Override
-    public final iy2 a(iy2 iy2Var) {
-        return iy2Var;
+
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class npc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
     }
 }

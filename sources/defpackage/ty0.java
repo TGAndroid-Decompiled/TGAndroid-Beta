@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class ty0 extends FrameLayout implements fwb {
+public abstract class ty0 extends FrameLayout implements bwb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -28,7 +28,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final t89 n;
+    public final k89 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new t89((byte) 3);
+        this.n = new k89((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -69,16 +69,16 @@ public abstract class ty0 extends FrameLayout implements fwb {
     public final void b(float f, float f2) {
         vy0 vy0Var = this.H;
         float translationY = vy0Var.b.getTranslationY();
-        if ((translationY < bm.c1(false, 0.8f) && (f2 < 3500.0f || Math.abs(f2) < Math.abs(f))) || (f2 < 0.0f && Math.abs(f2) >= 3500.0f)) {
+        if ((translationY < am.c1(false, 0.8f) && (f2 < 3500.0f || Math.abs(f2) < Math.abs(f))) || (f2 < 0.0f && Math.abs(f2) >= 3500.0f)) {
             this.e = false;
             this.h = new AnimatorSet();
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             ofFloat.addUpdateListener(new ry0(this, (byte) 4));
             this.h.playTogether(ObjectAnimator.ofFloat(vy0Var.b, "translationY", 0.0f), ofFloat);
-            this.h.setDuration((int) ((Math.max(0.0f, translationY) / bm.c1(false, 0.8f)) * 250.0f));
-            this.h.setInterpolator(t63.f);
+            this.h.setDuration((int) ((Math.max(0.0f, translationY) / am.c1(false, 0.8f)) * 250.0f));
+            this.h.setInterpolator(r63.f);
             this.h.addListener(new sy0(this, (byte) 0));
-            dv7.e().k(dv7.l1, 512);
+            ru7.e().k(ru7.l1, 512);
             this.h.start();
             return;
         }
@@ -95,7 +95,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
         if (i2 >= 26) {
             int i3 = vy0Var.E0;
             if (i3 >= 0) {
-                paint.setColor(nwb.w0(i3, vy0Var.H0));
+                paint.setColor(jwb.w0(i3, vy0Var.H0));
             } else {
                 paint.setColor(vy0Var.F0);
             }
@@ -140,7 +140,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
                 if (i6 != 0) {
                     paint.setColor(i6);
                     int alpha2 = paint.getAlpha();
-                    float S0 = bm.S0(i);
+                    float S0 = am.S0(i);
                     if (i5 < 0) {
                         paint.setAlpha((int) (alpha2 * f * S0));
                     } else {
@@ -161,7 +161,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
         int i = vy0Var.h0;
         if (!vy0Var.I) {
             if (!vy0Var.Z(motionEvent)) {
-                if (!vy0Var.E(motionEvent) && !this.F) {
+                if (!vy0Var.D(motionEvent) && !this.F) {
                     if (vy0Var.B() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
                         this.b = (int) motionEvent.getX();
                         int y = (int) motionEvent.getY();
@@ -260,20 +260,20 @@ public abstract class ty0 extends FrameLayout implements fwb {
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 0.0f);
                         ofFloat.addUpdateListener(new ry0(this, (byte) 1));
                         ofFloat.addListener(new sy0(this, (byte) 1));
-                        ofFloat.setInterpolator(t63.f);
+                        ofFloat.setInterpolator(r63.f);
                         ofFloat.setDuration(220L);
                         ofFloat.start();
                     } else {
                         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.E, getMeasuredWidth());
                         ofFloat2.addUpdateListener(new ry0(this, (byte) 2));
                         ofFloat2.addListener(new sy0(this, (byte) 2));
-                        t63 t63Var = t63.h;
-                        ofFloat2.setInterpolator(t63Var);
+                        r63 r63Var = r63.h;
+                        ofFloat2.setInterpolator(r63Var);
                         ofFloat2.setDuration(320L);
                         ofFloat2.start();
                         ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
                         ofFloat3.addUpdateListener(new ry0(this, (byte) 3));
-                        ofFloat3.setInterpolator(t63Var);
+                        ofFloat3.setInterpolator(r63Var);
                         ofFloat3.setDuration(320L);
                         ofFloat3.start();
                     }
@@ -282,7 +282,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
                     this.d = -1;
                     this.F = false;
                 }
-                if ((z || !this.e) && !this.f && (vy0Var.A() || vy0Var.E(motionEvent))) {
+                if ((z || !this.e) && !this.f && (vy0Var.A() || vy0Var.D(motionEvent))) {
                 }
             }
             return true;
@@ -346,7 +346,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
         if (vy0Var.h && vy0Var.f != null && vy0Var.e != 0) {
             int i5 = vy0Var.a0;
             if (i5 >= 0) {
-                i = nwb.w0(i5, vy0Var.H0);
+                i = jwb.w0(i5, vy0Var.H0);
             } else {
                 i = 0;
             }
@@ -375,7 +375,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         vy0 vy0Var = this.H;
-        if (!vy0Var.A() && !vy0Var.E(motionEvent)) {
+        if (!vy0Var.A() && !vy0Var.D(motionEvent)) {
             return super.onInterceptTouchEvent(motionEvent);
         }
         return d(motionEvent, true);
@@ -485,7 +485,7 @@ public abstract class ty0 extends FrameLayout implements fwb {
             int i = vy0.g1;
             vy0Var.x0();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
         vy0Var.l0();
     }

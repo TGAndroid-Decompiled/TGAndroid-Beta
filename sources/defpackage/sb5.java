@@ -11,9 +11,9 @@ public final class sb5 implements RequestDelegate {
     public final int c;
     public final Object d;
 
-    public sb5(kh6 kh6Var, boolean z, int i) {
+    public sb5(jh6 jh6Var, boolean z, int i) {
         this.a = (byte) 1;
-        this.d = kh6Var;
+        this.d = jh6Var;
         this.b = z;
         this.c = i;
     }
@@ -24,12 +24,12 @@ public final class sb5 implements RequestDelegate {
         Object obj = this.d;
         switch (b) {
             case 0:
-                bm.f3(new zt1((xe5) obj, tLObject, this.c, this.b, (byte) 5));
+                am.f3(new wt1((xe5) obj, tLObject, this.c, this.b, (byte) 5));
                 return;
             case 1:
-                kh6 kh6Var = (kh6) obj;
+                jh6 jh6Var = (jh6) obj;
                 if (tLObject instanceof Vector) {
-                    bm.f3(new zt1(kh6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
+                    am.f3(new wt1(jh6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
                     return;
                 }
                 return;
@@ -39,9 +39,9 @@ public final class sb5 implements RequestDelegate {
         }
     }
 
-    public sb5(zu7 zu7Var, int i, boolean z, byte b) {
+    public sb5(nu7 nu7Var, int i, boolean z, byte b) {
         this.a = b;
-        this.d = zu7Var;
+        this.d = nu7Var;
         this.c = i;
         this.b = z;
     }

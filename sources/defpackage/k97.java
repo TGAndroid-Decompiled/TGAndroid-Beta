@@ -1,291 +1,207 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class k97 extends TLObject {
-    public final TLRPC.Message a;
-    public int b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class k97 implements ewb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final c48 f;
 
-    public k97(TLRPC.Message message) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        this.b = 0;
-        this.a = message;
-        if (message.voiceTranscription != null) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        this.b = i;
-        if (message.voiceTranscriptionForce) {
-            i2 = 2;
-        } else {
-            i2 = 0;
-        }
-        int i10 = i | i2;
-        this.b = i10;
-        if (message.originalLanguage != null) {
-            i3 = 4;
-        } else {
-            i3 = 0;
-        }
-        int i11 = i10 | i3;
-        this.b = i11;
-        if (message.translatedToLanguage != null) {
-            i4 = 8;
-        } else {
-            i4 = 0;
-        }
-        int i12 = i11 | i4;
-        this.b = i12;
-        if (message.translatedText != null) {
-            i5 = 16;
-        } else {
-            i5 = 0;
-        }
-        int i13 = i12 | i5;
-        this.b = i13;
-        if (message.translatedPoll != null) {
-            i6 = 32;
-        } else {
-            i6 = 0;
-        }
-        int i14 = i13 | i6;
-        this.b = i14;
-        if (message.errorAllowedPriceStars != 0) {
-            i7 = 64;
-        } else {
-            i7 = 0;
-        }
-        int i15 = i14 | i7;
-        this.b = i15;
-        if (message.errorNewPriceStars != 0) {
-            i8 = 128;
-        } else {
-            i8 = 0;
-        }
-        int i16 = i15 | i8;
-        this.b = i16;
-        if (message.translatedVoiceTranscription != null) {
-            i9 = 256;
-        } else {
-            i9 = 0;
-        }
-        int i17 = i16 | i9;
-        this.b = i17;
-        if (message.summaryText != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i17, 1024, z);
-        this.b = flag;
-        if (message.translatedSummaryText != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2048, z2);
-        this.b = flag2;
-        if (message.translatedSummaryLanguage != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 4096, z3);
-        this.b = flag3;
-        if (message.translatedRichMessage != null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 8192, z4);
-        this.b = flag4;
-        TLRPC.MessageAction messageAction = message.action;
-        if ((messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        int flag5 = TLObject.setFlag(flag4, 16384, z5);
-        this.b = flag5;
-        int flag6 = TLObject.setFlag(flag5, 32768, message.voiceTranscriptionLocal);
-        this.b = flag6;
-        this.b = TLObject.setFlag(flag6, 65536, message.voiceTranscriptionWords != null);
+    public k97(c48 c48Var) {
+        this.f = c48Var;
+        TextPaint textPaint = new TextPaint();
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.b = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.c = textPaint3;
+        new Paint(3);
+        this.d = new Paint(3);
+        Paint paint = new Paint(3);
+        this.e = paint;
+        textPaint.setTextSize(am.M(Math.max(16, uma.R0) - 2));
+        textPaint2.setTextSize(am.M(Math.max(16, uma.R0) - 2));
+        textPaint3.setTextSize(am.M(15.0f));
+        textPaint3.setTypeface(am.o());
+        paint.setColor(352321536);
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        kdc kdcVar;
-        boolean z3;
-        boolean z4 = true;
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        TLRPC.Message message = this.a;
-        TLRPC.MessageAction messageAction = message.action;
-        if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-            TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
-            if (!tL_messageActionGramTransfer.comment_encrypted && TLObject.hasFlag(readInt32, 16384)) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            tL_messageActionGramTransfer.comment_encrypted_preparing = z3;
-        }
-        if ((this.b & 1) != 0) {
-            message.voiceTranscription = inputSerializedData.readString(z);
-        }
-        int i = this.b;
-        if ((i & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        message.voiceTranscriptionForce = z2;
-        if ((i & 512) == 0) {
-            z4 = false;
-        }
-        message.summarizedOpen = z4;
-        message.voiceTranscriptionOpen = inputSerializedData.readBool(z);
-        message.voiceTranscriptionFinal = inputSerializedData.readBool(z);
-        message.voiceTranscriptionRated = inputSerializedData.readBool(z);
-        message.voiceTranscriptionId = inputSerializedData.readInt64(z);
-        message.premiumEffectWasPlayed = inputSerializedData.readBool(z);
-        if ((this.b & 4) != 0) {
-            message.originalLanguage = inputSerializedData.readString(z);
-        }
-        if ((this.b & 8) != 0) {
-            message.translatedToLanguage = inputSerializedData.readString(z);
-        }
-        if ((this.b & 16) != 0) {
-            message.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 32) != 0) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            if (613759672 != readInt322) {
-                kdcVar = null;
-            } else {
-                kdcVar = new kdc();
-            }
-            message.translatedPoll = (kdc) TLObject.TLdeserialize(kdc.class, kdcVar, inputSerializedData, readInt322, z);
-        }
-        if ((this.b & 64) != 0) {
-            message.errorAllowedPriceStars = inputSerializedData.readInt64(z);
-        }
-        if ((this.b & 128) != 0) {
-            message.errorNewPriceStars = inputSerializedData.readInt64(z);
-        }
-        if ((this.b & 256) != 0) {
-            message.translatedVoiceTranscription = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.b, 1024)) {
-            message.summaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.b, 2048)) {
-            message.translatedSummaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.b, 4096)) {
-            message.translatedSummaryLanguage = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.b, 8192)) {
-            message.translatedRichMessage = TL_iv.RichMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        message.voiceTranscriptionLocal = TLObject.hasFlag(this.b, 32768);
-        if (TLObject.hasFlag(this.b, 65536)) {
-            int readInt323 = inputSerializedData.readInt32(z);
-            message.voiceTranscriptionWords = new int[readInt323];
-            for (int i2 = 0; i2 < readInt323; i2++) {
-                message.voiceTranscriptionWords[i2] = inputSerializedData.readInt32(z);
-            }
-            return;
-        }
-        message.voiceTranscriptionWords = null;
+    public final boolean b() {
+        return this.f.D0;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        outputSerializedData.writeInt32(1);
-        TLRPC.Message message = this.a;
-        boolean z = message.voiceTranscriptionForce;
-        int i3 = this.b;
-        if (z) {
-            i = i3 | 2;
-        } else {
-            i = i3 & (-3);
+    public final void c(float f, float f2, int i, int i2) {
+        jwb.q(f, f2, i, i2);
+    }
+
+    @Override
+    public final ColorFilter d() {
+        return jwb.v3;
+    }
+
+    @Override
+    public final Paint e(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1790254137:
+                if (str.equals("paintChatActionBackgroundDarken")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 4;
+                    break;
+                }
+                break;
         }
-        this.b = i;
-        if (message.summarizedOpen) {
-            i2 = i | 512;
-        } else {
-            i2 = i & (-513);
+        switch (c) {
+            case 0:
+                return this.b;
+            case 1:
+                return this.c;
+            case 2:
+                return this.e;
+            case 3:
+                return this.d;
+            case 4:
+                return this.a;
+            default:
+                return jwb.U0(str);
         }
-        this.b = i2;
-        outputSerializedData.writeInt32(i2);
-        if ((this.b & 1) != 0) {
-            outputSerializedData.writeString(message.voiceTranscription);
-        }
-        outputSerializedData.writeBool(message.voiceTranscriptionOpen);
-        outputSerializedData.writeBool(message.voiceTranscriptionFinal);
-        outputSerializedData.writeBool(message.voiceTranscriptionRated);
-        outputSerializedData.writeInt64(message.voiceTranscriptionId);
-        outputSerializedData.writeBool(message.premiumEffectWasPlayed);
-        if ((this.b & 4) != 0) {
-            outputSerializedData.writeString(message.originalLanguage);
-        }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(message.translatedToLanguage);
-        }
-        if ((this.b & 16) != 0) {
-            message.translatedText.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 32) != 0) {
-            message.translatedPoll.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 64) != 0) {
-            outputSerializedData.writeInt64(message.errorAllowedPriceStars);
-        }
-        if ((this.b & 128) != 0) {
-            outputSerializedData.writeInt64(message.errorNewPriceStars);
-        }
-        if ((this.b & 256) != 0) {
-            message.translatedVoiceTranscription.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 1024)) {
-            message.summaryText.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 2048)) {
-            message.translatedSummaryText.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 4096)) {
-            outputSerializedData.writeString(message.translatedSummaryLanguage);
-        }
-        if (TLObject.hasFlag(this.b, 8192)) {
-            message.translatedRichMessage.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 65536)) {
-            outputSerializedData.writeInt32(message.voiceTranscriptionWords.length);
-            int[] iArr = message.voiceTranscriptionWords;
-            for (int i4 : iArr) {
-                outputSerializedData.writeInt32(i4);
+    }
+
+    @Override
+    public final boolean f() {
+        return uma.C0;
+    }
+
+    @Override
+    public final int g(int i) {
+        return j(i);
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        c48 c48Var = this.f;
+        k97 k97Var = c48Var.F0;
+        if (str.equals("drawableMsgIn")) {
+            b97 b97Var = c48Var.G0;
+            if (b97Var == null) {
+                b97 b97Var2 = new b97(0, false, false, k97Var);
+                c48Var.G0 = b97Var2;
+                return b97Var2;
             }
+            return b97Var;
+        } else if (str.equals("drawableMsgInSelected")) {
+            b97 b97Var3 = c48Var.H0;
+            if (b97Var3 == null) {
+                b97 b97Var4 = new b97(0, false, true, k97Var);
+                c48Var.H0 = b97Var4;
+                return b97Var4;
+            }
+            return b97Var3;
+        } else if (str.equals("drawableMsgOut")) {
+            b97 b97Var5 = c48Var.I0;
+            if (b97Var5 == null) {
+                b97 b97Var6 = new b97(0, true, false, k97Var);
+                c48Var.I0 = b97Var6;
+                return b97Var6;
+            }
+            return b97Var5;
+        } else if (str.equals("drawableMsgOutSelected")) {
+            b97 b97Var7 = c48Var.J0;
+            if (b97Var7 == null) {
+                b97 b97Var8 = new b97(0, true, true, k97Var);
+                c48Var.J0 = b97Var8;
+                return b97Var8;
+            }
+            return b97Var7;
+        } else if (str.equals("drawableMsgInMedia")) {
+            b97 b97Var9 = c48Var.K0;
+            if (b97Var9 == null) {
+                b97Var9 = new b97(1, false, false, k97Var);
+                c48Var.K0 = b97Var9;
+            }
+            b97Var9.invalidateSelf();
+            return c48Var.K0;
+        } else if (str.equals("drawableMsgInMediaSelected")) {
+            b97 b97Var10 = c48Var.L0;
+            if (b97Var10 == null) {
+                b97 b97Var11 = new b97(1, false, true, k97Var);
+                c48Var.L0 = b97Var11;
+                return b97Var11;
+            }
+            return b97Var10;
+        } else if (str.equals("drawableMsgOutMedia")) {
+            b97 b97Var12 = c48Var.M0;
+            if (b97Var12 == null) {
+                b97 b97Var13 = new b97(1, true, false, k97Var);
+                c48Var.M0 = b97Var13;
+                return b97Var13;
+            }
+            return b97Var12;
+        } else if (str.equals("drawableMsgOutMediaSelected")) {
+            b97 b97Var14 = c48Var.N0;
+            if (b97Var14 == null) {
+                b97 b97Var15 = new b97(1, true, true, k97Var);
+                c48Var.N0 = b97Var15;
+                return b97Var15;
+            }
+            return b97Var14;
+        } else {
+            return jwb.Q0(str);
         }
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.f.E0.get(i, jwb.x0(null, i, false));
+    }
+
+    @Override
+    public final int l(int i) {
+        return j(i);
+    }
+
+    @Override
+    public final ewb i() {
+        return this;
+    }
+
+    @Override
+    public final void k(int i, int i2) {
     }
 }

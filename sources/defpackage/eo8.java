@@ -1,198 +1,61 @@
 package defpackage;
-
-import android.os.Looper;
-import android.view.SurfaceHolder;
-import java.util.List;
-public interface eo8 {
-    int A();
-
-    void A0(int i, yy6 yy6Var);
-
-    zoc B();
-
-    Looper B0();
-
-    void C();
-
-    void C0();
-
-    float D();
-
-    void D0(yy6 yy6Var);
-
-    void E();
-
-    void E0();
-
-    y00 F();
-
-    boolean F0();
-
-    void G(int i, boolean z);
-
-    oac G0();
-
-    gh3 H();
-
-    long H0();
-
-    void I();
-
-    void I0(int i);
-
-    void J(int i, int i2);
-
-    void J0();
-
-    void K(int i);
-
-    void K0();
-
-    int L();
-
-    void L0();
-
-    void M(oac oacVar);
-
-    gz6 M0();
-
-    boolean N();
-
-    void N0(List list);
-
-    void O(int i);
-
-    long O0();
-
-    void P(int i, int i2);
-
-    boolean P0();
-
-    void Q(SurfaceHolder surfaceHolder);
-
-    void R(float f);
-
-    void S();
-
-    void T(List list, int i, long j);
-
-    n84 U();
-
-    void V(boolean z);
-
-    void W(int i);
-
-    long X();
-
-    long Y();
-
-    void Z(int i, List list);
-
-    void a();
-
-    void a0();
-
-    void b();
-
-    long b0();
-
-    void c(pn8 pn8Var);
-
-    boolean c0();
-
-    void d(float f);
-
-    void d0();
-
-    boolean e();
-
-    void e0(int i);
-
-    void f(long j);
-
-    rac f0();
-
-    boolean g();
-
-    gz6 g0();
-
-    long getDuration();
-
-    int h();
-
-    w63 h0();
-
-    void i();
-
-    void i0(y00 y00Var, boolean z);
-
-    pn8 j();
-
-    void j0(gz6 gz6Var);
-
-    long k();
-
-    int k0();
-
-    int l();
-
-    int l0();
-
-    boolean m();
-
-    boolean m0(int i);
-
-    long n();
-
-    void n0(int i);
-
-    long o();
-
-    void o0(boolean z);
-
-    void p(int i, long j);
-
-    void p0(co8 co8Var);
-
-    ao8 q();
-
-    void q0(yy6 yy6Var);
-
-    void r(yy6 yy6Var, long j);
-
-    void r0(List list, int i, int i2);
-
-    boolean s();
-
-    void s0(int i, int i2);
-
-    void stop();
-
-    void t();
-
-    void t0(int i, int i2, int i3);
-
-    yy6 u();
-
-    boolean u0();
-
-    void v(boolean z);
-
-    int v0();
-
-    int w();
-
-    void w0(List list);
-
-    long x();
-
-    int x0();
-
-    void y(co8 co8Var);
-
-    o0c y0();
-
-    long z();
-
-    boolean z0();
+public final class eo8 extends j0c {
+    public static final Object j = new Object();
+    public final my6 e;
+    public final boolean f;
+    public final boolean g;
+    public final gy6 h;
+    public final long i;
+
+    public eo8(fo8 fo8Var) {
+        gy6 gy6Var;
+        this.e = fo8Var.u();
+        this.f = fo8Var.c0();
+        this.g = fo8Var.u0();
+        if (fo8Var.P0()) {
+            gy6Var = gy6.f;
+        } else {
+            gy6Var = null;
+        }
+        this.h = gy6Var;
+        this.i = nkc.T(fo8Var.z());
+    }
+
+    @Override
+    public final int b(Object obj) {
+        if (j != obj) {
+            return -1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final g0c f(int i, g0c g0cVar, boolean z) {
+        ga gaVar = ga.c;
+        Object obj = j;
+        g0cVar.h(obj, obj, 0, this.i, 0L, false);
+        return g0cVar;
+    }
+
+    @Override
+    public final int h() {
+        return 1;
+    }
+
+    @Override
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override
+    public final i0c m(int i, i0c i0cVar, long j2) {
+        i0cVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        i0cVar.j = false;
+        return i0cVar;
+    }
+
+    @Override
+    public final int o() {
+        return 1;
+    }
 }

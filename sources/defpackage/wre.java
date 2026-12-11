@@ -1,17 +1,34 @@
 package defpackage;
-public final class wre implements sy7 {
-    public static final wre a = new Object();
+public abstract class wre {
+    public static final Class a;
+    public static final boolean b;
 
     static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

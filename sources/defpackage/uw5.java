@@ -1,49 +1,20 @@
 package defpackage;
+public final class uw5 implements v26 {
+    public static final uw5 a = new Object();
+    public static final iu8 b = new iu8("kotlin.Int", hu8.d);
 
-import java.util.Iterator;
-public final class uw5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
-
-    public uw5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        k40Var.d(((Number) obj).intValue());
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.c;
+    public final Object c(vtf vtfVar) {
+        return Integer.valueOf(vtfVar.d());
     }
 
     @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
-            }
-            pb5.o();
-            return 0;
-        }
-        this.d = this.a + i;
-        return i;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final gga d() {
+        return b;
     }
 }

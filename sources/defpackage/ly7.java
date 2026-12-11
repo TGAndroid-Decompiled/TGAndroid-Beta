@@ -1,136 +1,179 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ly7 implements Runnable {
-    public final iwb E;
-    public final boolean F;
-    public final String G;
-    public final zw0 H;
-    public final l61 a;
-    public final l61 b;
-    public final TLRPC.TL_urlAuthResultRequest c;
-    public final TL_wallet.inputTonConnectOauthSession[] d;
-    public final TLRPC.TL_messages_requestUrlAuth e;
-    public final String[] f;
-    public final ktb h;
-    public final boolean[] n;
-    public final boolean[] r;
-    public final int[] s;
-    public final boolean[] w;
-    public final vy0 x;
-    public final String y;
+import java.nio.ByteBuffer;
+public final class ly7 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final boolean h;
 
-    public ly7(l61 l61Var, l61 l61Var2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String[] strArr, ktb ktbVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, vy0 vy0Var, String str, iwb iwbVar, boolean z, String str2, zw0 zw0Var) {
-        this.a = l61Var;
-        this.b = l61Var2;
-        this.c = tL_urlAuthResultRequest;
-        this.d = inputtonconnectoauthsessionArr;
-        this.e = tL_messages_requestUrlAuth;
-        this.f = strArr;
-        this.h = ktbVar;
-        this.n = zArr;
-        this.r = zArr2;
-        this.s = iArr;
-        this.w = zArr3;
-        this.x = vy0Var;
-        this.y = str;
-        this.E = iwbVar;
-        this.F = z;
-        this.G = str2;
-        this.H = zw0Var;
-    }
-
-    @Override
-    public final void run() {
-        final l61 l61Var = this.a;
-        if (!l61Var.R && !this.b.R) {
-            final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = this.c;
-            boolean z = tL_urlAuthResultRequest.request_wallet;
-            TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = this.d;
-            if (!z || inputtonconnectoauthsessionArr[0] != null) {
-                boolean z2 = true;
-                l61Var.setLoading(true);
-                final TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth = new TLRPC.TL_messages_acceptUrlAuth();
-                final TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = this.e;
-                if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 2)) {
-                    tL_messages_acceptUrlAuth.flags |= 2;
-                    tL_messages_acceptUrlAuth.peer = tL_messages_requestUrlAuth.peer;
-                    tL_messages_acceptUrlAuth.msg_id = tL_messages_requestUrlAuth.msg_id;
-                    tL_messages_acceptUrlAuth.button_id = tL_messages_requestUrlAuth.button_id;
-                }
-                if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 4)) {
-                    tL_messages_acceptUrlAuth.flags |= 4;
-                    tL_messages_acceptUrlAuth.url = tL_messages_requestUrlAuth.url;
-                }
-                String str = this.f[0];
-                if (str != null) {
-                    tL_messages_acceptUrlAuth.match_code = str;
-                }
-                ktb ktbVar = this.h;
-                if (ktbVar == null || !ktbVar.e.h) {
-                    z2 = false;
-                }
-                tL_messages_acceptUrlAuth.write_allowed = z2;
-                tL_messages_acceptUrlAuth.share_phone_number = this.n[0];
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
-                tL_messages_acceptUrlAuth.tonconnect_session = inputtonconnectoauthsession;
-                inputtonconnectoauthsessionArr[0] = null;
-                if (this.r[0]) {
-                    if (inputtonconnectoauthsession != null) {
-                        Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                        return;
+    public ly7(ky7 ky7Var) {
+        boolean z;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = ky7Var.a;
+        ByteBuffer byteBuffer = ky7Var.b;
+        boolean z5 = true;
+        if (b4 == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        g5f.f(z);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        jf1 jf1Var = new jf1(remaining, bArr);
+        this.g = jf1Var.f(3);
+        jf1Var.m();
+        boolean e2 = jf1Var.e();
+        this.a = e2;
+        if (e2) {
+            jf1Var.f(5);
+            this.b = false;
+            this.h = false;
+        } else {
+            if (jf1Var.e()) {
+                jf1Var.n(64);
+                if (jf1Var.e()) {
+                    int i = 0;
+                    while (!jf1Var.e()) {
+                        i++;
                     }
-                    return;
-                }
-                final int[] iArr = this.s;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
-                tc tcVar = new tc((byte) 0);
-                final boolean[] zArr = this.w;
-                final vy0 vy0Var = this.x;
-                final String str2 = this.y;
-                final iwb iwbVar = this.E;
-                final boolean z3 = this.F;
-                final String str3 = this.G;
-                final zw0 zw0Var = this.H;
-                connectionsManager.sendRequestTyped(tL_messages_acceptUrlAuth, tcVar, new zkc() {
-                    @Override
-                    public final void a(Object obj, Object obj2) {
-                        CharSequence O2;
-                        TLRPC.UrlAuthResult urlAuthResult = (TLRPC.UrlAuthResult) obj;
-                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                        l61.this.setLoading(false);
-                        TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth2 = tL_messages_acceptUrlAuth;
-                        TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession2 = tL_messages_acceptUrlAuth2.tonconnect_session;
-                        if (inputtonconnectoauthsession2 != null) {
-                            Arrays.fill(inputtonconnectoauthsession2.challenge_answer, (byte) 0);
-                        }
-                        zArr[0] = true;
-                        vy0Var.dismiss();
-                        if (tL_error != null) {
-                            if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                                m41 a = ny7.a();
-                                String M0 = kh6.M0(2131753114, null);
-                                String str4 = str2;
-                                if (TextUtils.isEmpty(str4)) {
-                                    O2 = kh6.M0(2131753115, null);
-                                } else {
-                                    O2 = bm.O2(nwb.w0(nwb.vj, iwbVar), kh6.a0(null, null, 2131753116, str4));
-                                }
-                                a.I(2131624012, M0, O2).j();
-                                return;
-                            }
-                            ny7.a().g0(tL_error, false);
-                            return;
-                        }
-                        ny7.b(z3, iArr[0], tL_messages_requestUrlAuth, urlAuthResult, str3, tL_urlAuthResultRequest, null, tL_messages_acceptUrlAuth2.share_phone_number, zw0Var);
+                    if (i < 32) {
+                        jf1Var.n(i);
                     }
-                });
+                }
+                boolean e3 = jf1Var.e();
+                this.b = e3;
+                if (e3) {
+                    jf1Var.n(47);
+                }
+            } else {
+                this.b = false;
+            }
+            this.h = jf1Var.e();
+            int f = jf1Var.f(5);
+            for (int i2 = 0; i2 <= f; i2++) {
+                jf1Var.n(12);
+                if (i2 == 0) {
+                    if (jf1Var.f(5) > 7) {
+                        jf1Var.e();
+                    }
+                } else if (jf1Var.f(5) > 7) {
+                    jf1Var.m();
+                }
+                if (this.b) {
+                    jf1Var.m();
+                }
+                if (this.h && jf1Var.e()) {
+                    if (i2 == 0) {
+                        jf1Var.f(4);
+                    } else {
+                        jf1Var.n(4);
+                    }
+                }
             }
         }
+        int f2 = jf1Var.f(4);
+        int f3 = jf1Var.f(4);
+        jf1Var.n(f2 + 1);
+        jf1Var.n(f3 + 1);
+        if (!this.a) {
+            z2 = jf1Var.e();
+            this.c = z2;
+        } else {
+            this.c = false;
+            z2 = false;
+        }
+        if (z2) {
+            jf1Var.n(4);
+            jf1Var.n(3);
+        }
+        jf1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            jf1Var.n(4);
+            boolean e4 = jf1Var.e();
+            if (e4) {
+                jf1Var.n(2);
+            }
+            if (jf1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = jf1Var.e();
+                this.d = e;
+            }
+            if (e) {
+                if (jf1Var.e()) {
+                    this.e = true;
+                } else {
+                    this.e = jf1Var.e();
+                }
+            } else {
+                this.e = true;
+            }
+            if (e4) {
+                this.f = jf1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        jf1Var.n(3);
+        boolean e5 = jf1Var.e();
+        if (this.g == 2 && e5) {
+            z3 = jf1Var.e();
+        } else {
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = jf1Var.e();
+        } else {
+            z4 = false;
+        }
+        if (jf1Var.e()) {
+            b2 = (byte) jf1Var.f(8);
+            b3 = (byte) jf1Var.f(8);
+            b = (byte) jf1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z4) {
+            jf1Var.m();
+        } else if (b2 != 1 || b3 != 13 || b != 0) {
+            jf1Var.m();
+            int i3 = this.g;
+            if (i3 == 0) {
+                r1 = true;
+            } else if (i3 == 1) {
+                z5 = false;
+            } else if (z3) {
+                boolean e6 = jf1Var.e();
+                z5 = e6 ? jf1Var.e() : false;
+                r1 = e6;
+            } else {
+                z5 = false;
+                r1 = true;
+            }
+            if (r1 && z5) {
+                jf1Var.f(2);
+            }
+        }
+        jf1Var.m();
     }
 }

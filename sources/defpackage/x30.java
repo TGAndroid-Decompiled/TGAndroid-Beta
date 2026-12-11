@@ -1,25 +1,22 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public interface x30 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
+public final class x30 {
+    public static final AtomicLong d = new AtomicLong(1);
+    public final long a = d.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+    public final l40 c;
 
-    boolean a();
+    public x30(l40 l40Var) {
+        this.c = l40Var;
+    }
 
-    ByteBuffer b();
+    public final void a(String str, Throwable th) {
+        this.c.r("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+    }
 
-    void c(v30 v30Var);
-
-    void d(ByteBuffer byteBuffer);
-
-    t30 e(t30 t30Var);
-
-    void f();
-
-    long g(long j);
-
-    boolean isActive();
-
-    void reset();
+    public final void b(String str) {
+        this.c.a("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
+    }
 }

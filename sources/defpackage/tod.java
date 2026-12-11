@@ -1,5 +1,11 @@
 package defpackage;
 public abstract class tod {
-    public static final an7 a = new an7(null, null, null);
-    public static an7 b;
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
+
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tod.a():java.lang.ClassLoader");
+    }
 }

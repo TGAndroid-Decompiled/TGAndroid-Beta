@@ -1,41 +1,24 @@
 package defpackage;
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-public final class j1b implements View.OnClickListener {
-    public final byte a;
-    public final h3b b;
+public final class j1b extends ClickableSpan {
+    public final long a;
+    public final d3b b;
 
-    public j1b(h3b h3bVar, byte b) {
-        this.a = b;
-        this.b = h3bVar;
+    public j1b(d3b d3bVar, long j) {
+        this.b = d3bVar;
+        this.a = j;
     }
 
     @Override
     public final void onClick(View view) {
-        byte b = this.a;
-        h3b h3bVar = this.b;
-        switch (b) {
-            case 0:
-                h3bVar.Y1();
-                return;
-            case 1:
-                h3bVar.Y1();
-                return;
-            case 2:
-                h3bVar.onBackPressed();
-                return;
-            case 3:
-                h3bVar.O1(false);
-                return;
-            case 4:
-                h3bVar.a2();
-                return;
-            case 5:
-                h3bVar.onBackPressed();
-                return;
-            default:
-                h3bVar.S1();
-                return;
-        }
+        this.b.V1(this.a);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

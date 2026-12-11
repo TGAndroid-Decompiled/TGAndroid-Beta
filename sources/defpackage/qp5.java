@@ -1,3 +1,3 @@
 package defpackage;
-public final class qp5 extends rp5 {
+public abstract class qp5 {
 }

@@ -1,97 +1,81 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class jid extends Fragment implements z86 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final qm8 a = new qm8();
+import android.os.Parcelable;
+public final class jid implements Parcelable.Creator {
+    public final byte a;
 
-    @Override
-    public final void a(String str, v86 v86Var) {
-        this.a.a(str, v86Var);
+    public jid(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final v86 b(Class cls, String str) {
-        return (v86) cls.cast(((Map) this.a.b).get(str));
+    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jid.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
     @Override
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        for (v86 v86Var : ((Map) this.a.b).values()) {
-            v86Var.dump(str, fileDescriptor, printWriter, strArr);
-        }
-    }
-
-    @Override
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        for (v86 v86Var : ((Map) this.a.b).values()) {
-            v86Var.onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        qm8 qm8Var = this.a;
-        qm8Var.a = (byte) 5;
-        for (v86 v86Var : ((Map) qm8Var.b).values()) {
-            v86Var.onDestroy();
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        qm8 qm8Var = this.a;
-        qm8Var.a = (byte) 3;
-        for (v86 v86Var : ((Map) qm8Var.b).values()) {
-            v86Var.onResume();
-        }
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        qm8 qm8Var = this.a;
-        qm8Var.a = (byte) 2;
-        for (v86 v86Var : ((Map) qm8Var.b).values()) {
-            v86Var.onStart();
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        qm8 qm8Var = this.a;
-        qm8Var.a = (byte) 4;
-        for (v86 v86Var : ((Map) qm8Var.b).values()) {
-            v86Var.onStop();
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new vf0[i];
+            case 1:
+                return new ul2[i];
+            case 2:
+                return new av2[i];
+            case 3:
+                return new kj6[i];
+            case 4:
+                return new f98[i];
+            case 5:
+                return new xv7[i];
+            case 6:
+                return new pvf[i];
+            case 7:
+                return new kvf[i];
+            case 8:
+                return new lj6[i];
+            case 9:
+                return new g98[i];
+            case 10:
+                return new cjd[i];
+            case 11:
+                return new djd[i];
+            case 12:
+                return new ljd[i];
+            case 13:
+                return new na8[i];
+            case 14:
+                return new pjd[i];
+            case 15:
+                return new oa8[i];
+            case 16:
+                return new k65[i];
+            case 17:
+                return new pu9[i];
+            case 18:
+                return new ikd[i];
+            case 19:
+                return new tkd[i];
+            case 20:
+                return new cld[i];
+            case 21:
+                return new nld[i];
+            case 22:
+                return new csa[i];
+            case 23:
+                return new w59[i];
+            case 24:
+                return new u59[i];
+            case 25:
+                return new sac[i];
+            case 26:
+                return new gmd[i];
+            case 27:
+                return new x59[i];
+            case 28:
+                return new y59[i];
+            default:
+                return new z59[i];
         }
     }
 }

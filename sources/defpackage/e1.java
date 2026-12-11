@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.os.Looper;
-public final class e1 implements sr4 {
+public final class e1 implements qr4 {
     public final Thread c;
-    public final vc d;
+    public final uc d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -12,9 +12,9 @@ public final class e1 implements sr4 {
     public volatile int h = -1;
     public final d1 b = new d1(this, Looper.getMainLooper(), (byte) 0);
 
-    public e1(vc vcVar) {
+    public e1(uc ucVar) {
         boolean z;
-        this.d = vcVar;
+        this.d = ucVar;
         ss ssVar = ss.f;
         if (ssVar.a > 0) {
             z = true;

@@ -16,7 +16,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class o65 extends fr7 {
+public final class o65 extends sq7 {
     public boolean c0;
     public boolean d0;
     public boolean e0;
@@ -34,7 +34,7 @@ public final class o65 extends fr7 {
 
     private void setLightStatusBar(int i) {
         boolean z;
-        if (bm.B(i) >= 0.721f) {
+        if (am.B(i) >= 0.721f) {
             z = true;
         } else {
             z = false;
@@ -45,7 +45,7 @@ public final class o65 extends fr7 {
         }
         View view = this.i0.fragmentView;
         this.h0 = Boolean.valueOf(z);
-        bm.p3(view, z);
+        am.p3(view, z);
     }
 
     @Override
@@ -57,13 +57,13 @@ public final class o65 extends fr7 {
         int i;
         a aVar;
         boolean z;
-        iwb iwbVar;
-        jq5 jq5Var;
+        ewb ewbVar;
+        iq5 iq5Var;
         a aVar2;
         int i2;
         p65 p65Var = this.i0;
         Paint paint = p65Var.L;
-        ls0 ls0Var = p65Var.E;
+        ms0 ms0Var = p65Var.E;
         if (!p65Var.f) {
             boolean z2 = p65Var.h;
             float f3 = p65Var.n;
@@ -89,16 +89,16 @@ public final class o65 extends fr7 {
         if (view == null) {
             round = 0;
         } else {
-            round = Math.round(p65Var.q0() + view.getBottom());
+            round = Math.round(p65Var.r0() + view.getBottom());
         }
         p65Var.r = round;
-        FrameLayout p0 = p65Var.p0();
-        int M = bm.M(16.0f) + p0.getBottom();
+        FrameLayout q0 = p65Var.q0();
+        int M = am.M(16.0f) + q0.getBottom();
         float f6 = 1.0f - ((p65Var.r - M) / (p65Var.K - M));
         p65Var.w = f6;
         float f7 = 0.0f;
         p65Var.w = Utilities.i(f6, 1.0f, 0.0f);
-        int M2 = bm.M(16.0f) + p0.getBottom();
+        int M2 = am.M(16.0f) + q0.getBottom();
         int i3 = p65Var.r;
         if (i3 < M2) {
             p65Var.r = M2;
@@ -106,8 +106,8 @@ public final class o65 extends fr7 {
         }
         float f8 = p65Var.y;
         p65Var.y = 0.0f;
-        if (i3 < bm.M(30.0f) + M2) {
-            p65Var.y = ((bm.M(30.0f) + M2) - p65Var.r) / bm.M(30.0f);
+        if (i3 < am.M(30.0f) + M2) {
+            p65Var.y = ((am.M(30.0f) + M2) - p65Var.r) / am.M(30.0f);
         }
         if (p65Var.I) {
             p65Var.y = 1.0f;
@@ -116,20 +116,20 @@ public final class o65 extends fr7 {
         if (f8 != p65Var.y) {
             p65Var.c.invalidate();
         }
-        p65Var.t0(p65Var.w);
-        int measuredHeight = p0.getMeasuredHeight();
+        p65Var.u0(p65Var.w);
+        int measuredHeight = q0.getMeasuredHeight();
         int i4 = p65Var.r;
-        int measuredHeight2 = ls0Var.getMeasuredHeight();
-        ic6 ic6Var = (ic6) ls0Var.c;
-        FrameLayout frameLayout = (FrameLayout) ls0Var.e;
-        TextView textView = (TextView) ls0Var.b;
-        FrameLayout frameLayout2 = (FrameLayout) ls0Var.d;
-        int M3 = bm.M(16.0f);
-        float max = Math.max((((((measuredHeight - p65Var.J) - textView.getMeasuredHeight()) / 2.0f) + p65Var.J) - ls0Var.getTop()) - textView.getTop(), M3 + (i4 - ((measuredHeight2 + measuredHeight) - p65Var.J)));
-        ls0Var.setTranslationY(max);
-        frameLayout2.setTranslationY(((-max) / 4.0f) + bm.M(16.0f) + bm.M(16.0f));
+        int measuredHeight2 = ms0Var.getMeasuredHeight();
+        hc6 hc6Var = (hc6) ms0Var.c;
+        FrameLayout frameLayout = (FrameLayout) ms0Var.e;
+        TextView textView = (TextView) ms0Var.b;
+        FrameLayout frameLayout2 = (FrameLayout) ms0Var.d;
+        int M3 = am.M(16.0f);
+        float max = Math.max((((((measuredHeight - p65Var.J) - textView.getMeasuredHeight()) / 2.0f) + p65Var.J) - ms0Var.getTop()) - textView.getTop(), M3 + (i4 - ((measuredHeight2 + measuredHeight) - p65Var.J)));
+        ms0Var.setTranslationY(max);
+        frameLayout2.setTranslationY(((-max) / 4.0f) + am.M(16.0f) + am.M(16.0f));
         float f9 = p65Var.w;
-        float A = bh4.A(1.0f, f9, 0.4f, 0.6f);
+        float A = ah4.A(1.0f, f9, 0.4f, 0.6f);
         if (f9 > 0.5f) {
             f = (f9 - 0.5f) / 0.5f;
         } else {
@@ -140,8 +140,8 @@ public final class o65 extends fr7 {
         frameLayout2.setScaleY(A);
         frameLayout2.setAlpha(f10);
         frameLayout.setAlpha(f10);
-        ic6Var.setAlpha(f10);
-        if (p65Var.z0()) {
+        hc6Var.setAlpha(f10);
+        if (p65Var.A0()) {
             if (f10 > 0.0f) {
                 i2 = 0;
             } else {
@@ -149,19 +149,19 @@ public final class o65 extends fr7 {
             }
             frameLayout2.setVisibility(i2);
             frameLayout.setVisibility(i2);
-            ic6Var.setVisibility(i2);
+            hc6Var.setVisibility(i2);
         }
         p65Var.e.setAlpha(1.0f - p65Var.w);
-        p65Var.e.setTranslationY((frameLayout2.getY() + ls0Var.getY()) - bm.M(30.0f));
-        float M4 = bm.M(72.0f) - textView.getLeft();
+        p65Var.e.setTranslationY((frameLayout2.getY() + ms0Var.getY()) - am.M(30.0f));
+        float M4 = am.M(72.0f) - textView.getLeft();
         float f11 = p65Var.w;
         if (f11 > 0.3f) {
             f2 = (f11 - 0.3f) / 0.7f;
         } else {
             f2 = 0.0f;
         }
-        if (!p65Var.z0()) {
-            f7 = (1.0f - t63.h.getInterpolation(1.0f - f2)) * M4;
+        if (!p65Var.A0()) {
+            f7 = (1.0f - r63.h.getInterpolation(1.0f - f2)) * M4;
         }
         textView.setTranslationX(f7);
         if (!p65Var.f) {
@@ -169,18 +169,18 @@ public final class o65 extends fr7 {
         }
         p65Var.a.d(0, (-getMeasuredWidth()) * 0.1f * p65Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
         if (p65Var.N) {
-            int themedColor = p65Var.getThemedColor(nwb.a7);
+            int themedColor = p65Var.getThemedColor(jwb.a7);
             Paint paint2 = this.g0;
             paint2.setColor(themedColor);
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
         } else {
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), p65Var.a.f);
         }
-        int themedColor2 = p65Var.getThemedColor(nwb.j5);
+        int themedColor2 = p65Var.getThemedColor(jwb.j5);
         if (p65Var.N) {
-            i = nwb.G6;
+            i = jwb.G6;
         } else {
-            i = nwb.Ik;
+            i = jwb.Ik;
         }
         int f12 = vo2.f(f10, themedColor2, p65Var.getThemedColor(i));
         aVar = ((e) p65Var).actionBar;
@@ -195,17 +195,17 @@ public final class o65 extends fr7 {
         } else {
             z = false;
         }
-        p65Var.s0(z);
-        int i5 = nwb.Hk;
-        iwbVar = ((e) p65Var).resourceProvider;
-        setLightStatusBar(nwb.v(nwb.w0(i5, iwbVar), paint.getColor()));
-        if (!p65Var.z0()) {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), p0.getMeasuredHeight(), paint);
+        p65Var.t0(z);
+        int i5 = jwb.Hk;
+        ewbVar = ((e) p65Var).resourceProvider;
+        setLightStatusBar(jwb.v(jwb.w0(i5, ewbVar), paint.getColor()));
+        if (!p65Var.A0()) {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), q0.getMeasuredHeight(), paint);
         }
         super.dispatchDraw(canvas);
-        if (f10 <= 0.01f && p65Var.n0()) {
-            jq5Var = ((e) p65Var).parentLayout;
-            ((ActionBarLayout) jq5Var).n(canvas, 255, p0.getMeasuredHeight());
+        if (f10 <= 0.01f && p65Var.o0()) {
+            iq5Var = ((e) p65Var).parentLayout;
+            ((ActionBarLayout) iq5Var).n(canvas, 255, q0.getMeasuredHeight());
         }
     }
 
@@ -216,15 +216,15 @@ public final class o65 extends fr7 {
         float f;
         a aVar2;
         p65 p65Var = this.i0;
-        if (!p65Var.z0()) {
+        if (!p65Var.A0()) {
             aVar = ((e) p65Var).actionBar;
             if (aVar != null) {
                 aVar2 = ((e) p65Var).actionBar;
                 ImageView backButton = aVar2.getBackButton();
                 if (backButton != null && backButton.getVisibility() == 0) {
                     if (motionEvent.getAction() == 0) {
-                        RectF rectF = bm.P;
-                        if (prc.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                        RectF rectF = am.P;
+                        if (frc.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
                             this.f0 = true;
                         }
                     }
@@ -238,16 +238,16 @@ public final class o65 extends fr7 {
                     }
                 }
             }
-            ls0 ls0Var = p65Var.E;
-            float x = ls0Var.getX();
-            FrameLayout frameLayout = (FrameLayout) ls0Var.e;
-            FrameLayout frameLayout2 = (FrameLayout) ls0Var.d;
-            ic6 ic6Var = (ic6) ls0Var.c;
-            float x2 = ic6Var.getX() + x;
-            float y = ic6Var.getY() + ls0Var.getY();
-            RectF rectF2 = bm.P;
-            rectF2.set(x2, y, ic6Var.getMeasuredWidth() + x2, ic6Var.getMeasuredHeight() + y);
-            if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.d0) && !p65Var.c.J1 && (layout = ic6Var.getLayout()) != null) {
+            ms0 ms0Var = p65Var.E;
+            float x = ms0Var.getX();
+            FrameLayout frameLayout = (FrameLayout) ms0Var.e;
+            FrameLayout frameLayout2 = (FrameLayout) ms0Var.d;
+            hc6 hc6Var = (hc6) ms0Var.c;
+            float x2 = hc6Var.getX() + x;
+            float y = hc6Var.getY() + ms0Var.getY();
+            RectF rectF2 = am.P;
+            rectF2.set(x2, y, hc6Var.getMeasuredWidth() + x2, hc6Var.getMeasuredHeight() + y);
+            if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.d0) && !p65Var.c.J1 && (layout = hc6Var.getLayout()) != null) {
                 CharSequence text = layout.getText();
                 f = 1.0f;
                 if (text instanceof Spanned) {
@@ -262,15 +262,15 @@ public final class o65 extends fr7 {
                         } else {
                             this.d0 = true;
                         }
-                        ic6Var.dispatchTouchEvent(motionEvent);
+                        hc6Var.dispatchTouchEvent(motionEvent);
                         return true;
                     }
                 }
             } else {
                 f = 1.0f;
             }
-            float x3 = frameLayout2.getX() + ls0Var.getX();
-            float y2 = frameLayout2.getY() + ls0Var.getY();
+            float x3 = frameLayout2.getX() + ms0Var.getX();
+            float y2 = frameLayout2.getY() + ms0Var.getY();
             boolean isClickable = frameLayout2.isClickable();
             rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
             if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.c0) && !p65Var.c.J1 && isClickable && p65Var.y < f) {
@@ -285,8 +285,8 @@ public final class o65 extends fr7 {
                 frameLayout2.dispatchTouchEvent(motionEvent);
                 return true;
             }
-            float x4 = frameLayout.getX() + ls0Var.getX();
-            float y3 = frameLayout.getY() + ls0Var.getY();
+            float x4 = frameLayout.getX() + ms0Var.getX();
+            float y3 = frameLayout.getY() + ms0Var.getY();
             rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
             if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.e0) && !p65Var.c.J1 && p65Var.y < f) {
                 motionEvent.offsetLocation(-x4, -y3);
@@ -308,9 +308,9 @@ public final class o65 extends fr7 {
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
         p65 p65Var = this.i0;
-        if (view == p65Var.r0() && !p65Var.z0()) {
+        if (view == p65Var.s0() && !p65Var.A0()) {
             canvas.save();
-            canvas.clipRect(0, p65Var.p0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
+            canvas.clipRect(0, p65Var.q0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
             super.drawChild(canvas, view, j);
             canvas.restore();
             return true;

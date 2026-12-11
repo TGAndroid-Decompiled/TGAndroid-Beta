@@ -5,21 +5,21 @@ import android.os.Parcelable;
 import android.os.RemoteException;
 import com.google.android.gms.maps.model.LatLng;
 public final class z55 {
-    public final ar6 a;
+    public final zq6 a;
 
-    public z55(ar6 ar6Var) {
-        this.a = ar6Var;
+    public z55(zq6 zq6Var) {
+        this.a = zq6Var;
     }
 
-    public final np5 a() {
+    public final mp5 a() {
         LatLng createFromParcel;
-        ar6 ar6Var = this.a;
-        ar6Var.getClass();
+        zq6 zq6Var = this.a;
+        zq6Var.getClass();
         try {
-            nvf nvfVar = (nvf) ar6Var.a;
-            Parcel Q = nvfVar.Q(nvfVar.R(), 4);
+            fvf fvfVar = (fvf) zq6Var.a;
+            Parcel Q = fvfVar.Q(fvfVar.R(), 4);
             Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
-            int i = oud.a;
+            int i = iud.a;
             if (Q.readInt() == 0) {
                 createFromParcel = null;
             } else {
@@ -27,37 +27,37 @@ public final class z55 {
             }
             LatLng latLng = createFromParcel;
             Q.recycle();
-            return new np5(latLng.a, latLng.b);
+            return new mp5(latLng.a, latLng.b);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
             return null;
         }
     }
 
-    public final void b(np5 np5Var) {
-        LatLng latLng = new LatLng(np5Var.a, np5Var.b);
-        ar6 ar6Var = this.a;
-        ar6Var.getClass();
+    public final void b(mp5 mp5Var) {
+        LatLng latLng = new LatLng(mp5Var.a, mp5Var.b);
+        zq6 zq6Var = this.a;
+        zq6Var.getClass();
         try {
-            nvf nvfVar = (nvf) ar6Var.a;
-            Parcel R = nvfVar.R();
-            oud.b(R, latLng);
-            nvfVar.V(R, 3);
+            fvf fvfVar = (fvf) zq6Var.a;
+            Parcel R = fvfVar.R();
+            iud.b(R, latLng);
+            fvfVar.V(R, 3);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 
     public final void c(float f) {
-        ar6 ar6Var = this.a;
-        ar6Var.getClass();
+        zq6 zq6Var = this.a;
+        zq6Var.getClass();
         try {
-            nvf nvfVar = (nvf) ar6Var.a;
-            Parcel R = nvfVar.R();
+            fvf fvfVar = (fvf) zq6Var.a;
+            Parcel R = fvfVar.R();
             R.writeFloat(f);
-            nvfVar.V(R, 22);
+            fvfVar.V(R, 22);
         } catch (RemoteException e) {
-            c9d.j(e);
+            t8d.j(e);
         }
     }
 }

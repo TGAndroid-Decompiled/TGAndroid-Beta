@@ -7,7 +7,7 @@ public abstract class ef5 extends FrameLayout {
     public int a;
     public fh5 b;
     public yf5 c;
-    public ve2 d;
+    public ue2 d;
     public boolean e;
     public final boolean f;
 
@@ -27,7 +27,7 @@ public abstract class ef5 extends FrameLayout {
         return measuredHeight;
     }
 
-    public ve2 getParticipant() {
+    public ue2 getParticipant() {
         return this.d;
     }
 
@@ -62,9 +62,9 @@ public abstract class ef5 extends FrameLayout {
         } else {
             f = 2.0f;
         }
-        int M = bm.q.x - (bm.M(14.0f) << 1);
+        int M = am.q.x - (am.M(14.0f) << 1);
         if (xe5.q5) {
-            i3 = -bm.M(90.0f);
+            i3 = -am.M(90.0f);
         } else {
             i3 = 0;
         }
@@ -74,7 +74,7 @@ public abstract class ef5 extends FrameLayout {
         } else {
             f2 = f3 / f;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + bm.M(4.0f)), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + am.M(4.0f)), 1073741824));
     }
 
     public void setRenderer(yf5 yf5Var) {

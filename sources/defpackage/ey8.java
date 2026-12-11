@@ -1,45 +1,20 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
-public final class ey8 extends je3 {
-    public int F = -1;
-    public final ProfileActivity G;
+public final class ey8 extends e19 {
+    public final ProfileActivity t1;
 
-    public ey8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+    public ey8(ProfileActivity profileActivity, Context context, long j, a aVar, ux8 ux8Var, dy8 dy8Var, a19 a19Var, w09 w09Var) {
+        super(context, j, aVar, ux8Var, dy8Var, a19Var, w09Var);
+        this.t1 = profileActivity;
     }
 
     @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        bm.f3(new mk8(this, (byte) 21));
-    }
-
-    @Override
-    public final void P(ig9 ig9Var) {
-        RectF rectF = ProfileActivity.s7;
-        this.G.T3();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new oe6(this, (byte) 28));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
-        }
-        super.m();
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.t1;
+        profileActivity.t5 = f;
+        profileActivity.O1();
     }
 }

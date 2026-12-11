@@ -22,9 +22,9 @@ public final class nf0 extends Drawable implements Drawable.Callback {
         this.a = context;
         ho hoVar = new ho(false, false, false);
         this.b = hoVar;
-        hoVar.x(bm.q1("fonts/rcondensedbold.ttf"));
-        hoVar.n(0.2f, 160L, t63.h);
-        hoVar.w(bm.M(10.0f));
+        hoVar.x(am.q1("fonts/rcondensedbold.ttf"));
+        hoVar.n(0.2f, 160L, r63.h);
+        hoVar.w(am.M(10.0f));
         hoVar.b = 17;
         hoVar.setCallback(this);
         hoVar.U = true;
@@ -49,12 +49,12 @@ public final class nf0 extends Drawable implements Drawable.Callback {
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override

@@ -36,9 +36,9 @@ public final class sx0 implements ValueAnimator.AnimatorUpdateListener {
         float f = this.b;
         float f2 = fy0Var.i0;
         float f3 = this.c;
-        wx0Var.setTranslationY(bm.U1(f, f3, f2));
-        wx0Var.setTranslationX(bm.U1(this.d, 0.0f, fy0Var.i0));
-        fy0Var.n0.setTranslationX(bm.U1(this.e, 0.0f, fy0Var.i0));
+        wx0Var.setTranslationY(am.U1(f, f3, f2));
+        wx0Var.setTranslationX(am.U1(this.d, 0.0f, fy0Var.i0));
+        fy0Var.n0.setTranslationX(am.U1(this.e, 0.0f, fy0Var.i0));
         fy0Var.o0.setAlpha(fy0Var.h0);
         fy0Var.f.invalidate();
         xx0Var.setViewPortHeightOffset(wx0Var.getTranslationY() - f3);

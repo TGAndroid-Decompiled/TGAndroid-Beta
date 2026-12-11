@@ -1,22 +1,25 @@
 package defpackage;
+
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 public final class yta {
-    public static final yta a;
-    public static final yta b;
-    public static final yta[] c;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final Drawable b;
+    public final Drawable c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    static {
-        ?? r0 = new Enum("ICON", 0);
-        a = r0;
-        ?? r1 = new Enum("TEXT", 1);
-        b = r1;
-        c = new yta[]{r0, r1};
-    }
-
-    public static yta valueOf(String str) {
-        return (yta) Enum.valueOf(yta.class, str);
-    }
-
-    public static yta[] values() {
-        return (yta[]) c.clone();
+    public yta(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
+        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
+        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
     }
 }

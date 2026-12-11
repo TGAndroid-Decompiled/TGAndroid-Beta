@@ -1,10 +1,18 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public final class ov7 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
+public abstract class ov7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
+    }
+
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
+
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
+    }
 }

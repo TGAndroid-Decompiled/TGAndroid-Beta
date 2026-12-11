@@ -1,93 +1,68 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.graphics.fonts.Font;
-import java.io.RandomAccessFile;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import org.telegram.messenger.Utilities;
-public final class o38 {
-    public static final o38 e;
-    public static final List f;
-    public static final List g;
-    public static ArrayList h;
-    public static boolean i;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final kt4 d;
+import org.telegram.ui.ActionBar.e;
+public final class o38 implements Runnable {
+    public final byte a;
+    public final m48 b;
 
-    static {
-        o38 o38Var = new o38("roboto", "PhotoEditorTypefaceRoboto", new kt4((m38) new yt7((byte) 16)));
-        e = o38Var;
-        f = Arrays.asList(o38Var, new o38("italic", "PhotoEditorTypefaceItalic", new kt4((m38) new yt7((byte) 17))), new o38("serif", "PhotoEditorTypefaceSerif", new kt4((m38) new yt7((byte) 18))), new o38("condensed", "PhotoEditorTypefaceCondensed", new kt4((m38) new yt7((byte) 19))), new o38("mono", "PhotoEditorTypefaceMono", new kt4((m38) new yt7((byte) 20))), new o38("mw_bold", "PhotoEditorTypefaceMerriweather", new kt4((m38) new yt7((byte) 21))));
-        g = Arrays.asList("Google Sans", "Dancing Script", "Carrois Gothic SC", "Cutive Mono", "Droid Sans Mono", "Coming Soon");
+    public o38(m48 m48Var, byte b) {
+        this.a = b;
+        this.b = m48Var;
     }
 
-    public o38(final Font font, String str) {
-        this.a = str;
-        this.c = str;
-        this.b = null;
-        this.d = new kt4(new m38() {
-            @Override
-            public final Typeface a() {
-                Typeface createFromFile;
-                createFromFile = Typeface.createFromFile(font.getFile());
-                return createFromFile;
-            }
-        });
-    }
-
-    public static List a() {
-        ArrayList arrayList = h;
-        if (arrayList == null) {
-            if (arrayList == null && !i) {
-                i = true;
-                Utilities.i.b(new lm6((byte) 12));
-            }
-            return f;
+    @Override
+    public final void run() {
+        int d;
+        byte b = this.a;
+        m48 m48Var = this.b;
+        switch (b) {
+            case 0:
+                p48 p48Var = m48Var.D0;
+                if (p48Var != null) {
+                    p48Var.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                new os8((e) new zv0(m48Var, (byte) 8), 14, true).show();
+                return;
+            case 2:
+                p48 p48Var2 = m48Var.D0;
+                if (p48Var2 != null) {
+                    p48Var2.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                m48Var.s0(false);
+                return;
+            default:
+                boolean z = le8.e(m48Var.f1).k;
+                int i = 0;
+                while (true) {
+                    List list = d21.c;
+                    if (i < list.size()) {
+                        d21 d21Var = (d21) list.get(i);
+                        if (z) {
+                            d = d21Var.l();
+                        } else {
+                            d = d21Var.d();
+                        }
+                        String m = d21Var.m();
+                        yb5 yb5Var = new yb5(m48Var, d21Var, d, (byte) 23);
+                        k48 k48Var = new k48(m48Var, m48Var.getContext());
+                        k48Var.setIcon(d);
+                        k48Var.setText(m);
+                        k48Var.setSelected(false);
+                        k48Var.setOnClickListener(new fb7(yb5Var, (byte) 6));
+                        k48Var.setOnLongClickListener(new xt(m48Var, (byte) 6));
+                        m48Var.i1.a(k48Var, b1f.o(-1, 48));
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
         }
-        return arrayList;
-    }
-
-    public static void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o38.c():void");
-    }
-
-    public static String e(RandomAccessFile randomAccessFile, int i2, n38 n38Var) {
-        Charset charset;
-        if (n38Var == null) {
-            return null;
-        }
-        randomAccessFile.seek(i2 + n38Var.d);
-        byte[] bArr = new byte[n38Var.c];
-        randomAccessFile.read(bArr);
-        if (n38Var.a == 1) {
-            charset = StandardCharsets.UTF_16BE;
-        } else {
-            charset = StandardCharsets.UTF_8;
-        }
-        return new String(bArr, charset);
-    }
-
-    public final Typeface b() {
-        kt4 kt4Var = this.d;
-        Typeface typeface = (Typeface) kt4Var.c;
-        if (typeface == null) {
-            Typeface a = ((m38) kt4Var.b).a();
-            kt4Var.c = a;
-            return a;
-        }
-        return typeface;
-    }
-
-    public o38(String str, String str2, kt4 kt4Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = null;
-        this.d = kt4Var;
     }
 }

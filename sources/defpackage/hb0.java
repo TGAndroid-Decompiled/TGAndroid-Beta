@@ -35,6 +35,6 @@ public final class hb0 {
         sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
         sb.append(", tokenCreationTimestamp=");
-        return j07.p(sb, this.c, "}");
+        return xz6.p(sb, this.c, "}");
     }
 }

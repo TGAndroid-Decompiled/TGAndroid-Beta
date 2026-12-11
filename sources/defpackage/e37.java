@@ -1,378 +1,415 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.media.session.MediaSession;
+import android.content.Context;
+import android.net.Uri;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.support.v4.media.RatingCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.view.View;
-import androidx.versionedparcelable.ParcelImpl;
-import java.util.ArrayList;
-public final class e37 implements Parcelable.Creator {
-    public final byte a;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.RemoteException;
+import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class e37 {
+    public static final yha B = new yha(1);
+    public static final vnb C = s8f.a(new t50((byte) 5));
+    public final Bundle A;
+    public final Object a = new Object();
+    public final Uri b;
+    public final c37 c;
+    public final b37 d;
+    public final psf e;
+    public final Context f;
+    public final y47 g;
+    public final w37 h;
+    public final String i;
+    public final cia j;
+    public final f27 k;
+    public final Handler l;
+    public final il0 m;
+    public final y27 n;
+    public final Handler o;
+    public final boolean p;
+    public final boolean q;
+    public final dh9 r;
+    public bo8 s;
+    public fo8 t;
+    public st6 u;
+    public boolean v;
+    public final short w;
+    public boolean x;
+    public final dh9 y;
+    public final dh9 z;
 
-    public e37(byte b) {
-        this.a = b;
+    public e37(f27 f27Var, Context context, String str, un8 un8Var, dh9 dh9Var, dh9 dh9Var2, dh9 dh9Var3, psf psfVar, Bundle bundle, Bundle bundle2, il0 il0Var) {
+        hod.e("MediaSessionImpl", "Init " + Integer.toHexString(System.identityHashCode(this)) + " [AndroidXMedia3/1.11.1] [" + nkc.a + "]");
+        this.k = f27Var;
+        this.f = context;
+        this.i = str;
+        this.y = dh9Var;
+        this.z = dh9Var2;
+        this.r = dh9Var3;
+        this.e = psfVar;
+        this.A = bundle2;
+        this.m = il0Var;
+        this.p = true;
+        this.q = true;
+        y47 y47Var = new y47(this);
+        this.g = y47Var;
+        this.o = new Handler(Looper.getMainLooper());
+        Looper B0 = un8Var.B0();
+        Handler handler = new Handler(B0);
+        this.l = handler;
+        this.s = bo8.H;
+        this.c = new c37(this, B0);
+        this.d = new b37(this, B0);
+        Uri build = new Uri.Builder().scheme("androidx").authority("media3.session").appendPath(str).build();
+        this.b = build;
+        w37 w37Var = new w37(this, build, handler, bundle, dh9Var, dh9Var2, b27.f, b27.h, bundle2);
+        this.h = w37Var;
+        this.j = new cia(Process.myUid(), context.getPackageName(), y47Var, bundle, ((m27) w37Var.p.b).c.b);
+        fo8 fo8Var = new fo8(un8Var);
+        this.t = fo8Var;
+        nkc.X(handler, new jn6(this, fo8Var, (byte) 17));
+        this.w = (short) 3000;
+        this.n = new y27(this, (byte) 1);
+        nkc.X(handler, new y27(this, (byte) 2));
     }
 
-    @Override
-    public final Object createFromParcel(Parcel parcel) {
-        int i = 0;
-        boolean z = false;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        PendingIntent pendingIntent = null;
-        String str = null;
-        ArrayList arrayList = null;
-        String str2 = null;
-        ArrayList arrayList2 = null;
-        String str3 = null;
-        pq5 pq5Var = null;
-        Bundle bundle = null;
-        PendingIntent pendingIntent2 = null;
-        switch (this.a) {
-            case 0:
-                return new g37(parcel);
-            case 1:
-                return new MediaSessionCompat$QueueItem(parcel);
-            case 2:
-                MediaSession.Token token = (MediaSession.Token) parcel.readParcelable(null);
-                token.getClass();
-                return new h37(token, null);
-            case 3:
-                return new MediaSessionCompat$Token(parcel.readParcelable(null), null);
-            case 4:
-                ?? baseSavedState = new View.BaseSavedState(parcel);
-                baseSavedState.a = parcel.readInt();
-                return baseSavedState;
-            case 5:
-                return new ParcelImpl(parcel);
-            case 6:
-                ?? obj = new Object();
-                obj.a = parcel.readInt();
-                obj.c = parcel.readInt();
-                obj.d = parcel.readInt();
-                obj.e = parcel.readInt();
-                obj.b = parcel.readInt();
-                return obj;
-            case 7:
-                int z2 = o7f.z(parcel);
-                while (parcel.dataPosition() < z2) {
-                    int readInt = parcel.readInt();
-                    if (((char) readInt) != 1) {
-                        o7f.y(parcel, readInt);
-                    } else {
-                        pendingIntent = (PendingIntent) o7f.g(parcel, readInt, PendingIntent.CREATOR);
-                    }
-                }
-                o7f.m(parcel, z2);
-                return new je8(pendingIntent);
-            case 8:
-                int z3 = o7f.z(parcel);
-                while (parcel.dataPosition() < z3) {
-                    int readInt2 = parcel.readInt();
-                    if (((char) readInt2) != 1) {
-                        o7f.y(parcel, readInt2);
-                    } else {
-                        pendingIntent2 = (PendingIntent) o7f.g(parcel, readInt2, PendingIntent.CREATOR);
-                    }
-                }
-                o7f.m(parcel, z3);
-                return new ke8(pendingIntent2);
-            case 9:
-                return new tn8(parcel);
-            case 10:
-                return new PlaybackStateCompat(parcel);
-            case 11:
-                return new sn8(parcel);
-            case 12:
-                return new bb9(parcel.readInt(), parcel.readFloat());
-            case 13:
-                return new RatingCompat(parcel.readInt(), parcel.readFloat());
-            case 14:
-                int z4 = o7f.z(parcel);
-                while (parcel.dataPosition() < z4) {
-                    o7f.y(parcel, parcel.readInt());
-                }
-                o7f.m(parcel, z4);
-                return new Object();
-            case 15:
-                int z5 = o7f.z(parcel);
-                while (parcel.dataPosition() < z5) {
-                    o7f.y(parcel, parcel.readInt());
-                }
-                o7f.m(parcel, z5);
-                return new Object();
-            case 16:
-                int z6 = o7f.z(parcel);
-                while (parcel.dataPosition() < z6) {
-                    o7f.y(parcel, parcel.readInt());
-                }
-                o7f.m(parcel, z6);
-                return new Object();
-            case 17:
-                int z7 = o7f.z(parcel);
-                while (parcel.dataPosition() < z7) {
-                    int readInt3 = parcel.readInt();
-                    if (((char) readInt3) != 2) {
-                        o7f.y(parcel, readInt3);
-                    } else {
-                        bundle = o7f.a(parcel, readInt3);
-                    }
-                }
-                o7f.m(parcel, z7);
-                return new zh9(bundle);
-            case 18:
-                ?? obj2 = new Object();
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                int i5 = hm9.b;
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface(pq5.h);
-                    if (queryLocalInterface != null && (queryLocalInterface instanceof pq5)) {
-                        pq5Var = (pq5) queryLocalInterface;
-                    } else {
-                        ?? obj3 = new Object();
-                        obj3.a = readStrongBinder;
-                        pq5Var = obj3;
-                    }
-                }
-                obj2.a = pq5Var;
-                return obj2;
-            case 19:
-                int z8 = o7f.z(parcel);
-                while (parcel.dataPosition() < z8) {
-                    o7f.y(parcel, parcel.readInt());
-                }
-                o7f.m(parcel, z8);
-                return new Object();
-            case 20:
-                return new glb(parcel);
-            case 21:
-                int z9 = o7f.z(parcel);
-                while (parcel.dataPosition() < z9) {
-                    int readInt4 = parcel.readInt();
-                    if (((char) readInt4) != 1) {
-                        o7f.y(parcel, readInt4);
-                    } else {
-                        str3 = o7f.h(parcel, readInt4);
-                    }
-                }
-                o7f.m(parcel, z9);
-                return new tdd(str3);
-            case 22:
-                int z10 = o7f.z(parcel);
-                String str4 = null;
-                int i6 = 0;
-                while (parcel.dataPosition() < z10) {
-                    int readInt5 = parcel.readInt();
-                    char c = (char) readInt5;
-                    if (c != 1) {
-                        if (c != 2) {
-                            if (c != 3) {
-                                o7f.y(parcel, readInt5);
-                            } else {
-                                i6 = o7f.u(parcel, readInt5);
-                            }
-                        } else {
-                            str4 = o7f.h(parcel, readInt5);
-                        }
-                    } else {
-                        i = o7f.u(parcel, readInt5);
-                    }
-                }
-                o7f.m(parcel, z10);
-                return new xdd(i, i6, str4);
-            case 23:
-                int z11 = o7f.z(parcel);
-                String str5 = null;
-                int i7 = 0;
-                while (parcel.dataPosition() < z11) {
-                    int readInt6 = parcel.readInt();
-                    char c2 = (char) readInt6;
-                    if (c2 != 1) {
-                        if (c2 != 2) {
-                            if (c2 != 3) {
-                                o7f.y(parcel, readInt6);
-                            } else {
-                                i7 = o7f.u(parcel, readInt6);
-                            }
-                        } else {
-                            str5 = o7f.h(parcel, readInt6);
-                        }
-                    } else {
-                        i4 = o7f.u(parcel, readInt6);
-                    }
-                }
-                o7f.m(parcel, z11);
-                return new mmc(i4, i7, str5);
-            case 24:
-                int z12 = o7f.z(parcel);
-                while (parcel.dataPosition() < z12) {
-                    int readInt7 = parcel.readInt();
-                    if (((char) readInt7) != 1) {
-                        o7f.y(parcel, readInt7);
-                    } else {
-                        arrayList2 = o7f.l(parcel, readInt7, xdd.CREATOR);
-                    }
-                }
-                o7f.m(parcel, z12);
-                return new bed(arrayList2);
-            case 25:
-                int z13 = o7f.z(parcel);
-                while (parcel.dataPosition() < z13) {
-                    int readInt8 = parcel.readInt();
-                    if (((char) readInt8) != 1) {
-                        o7f.y(parcel, readInt8);
-                    } else {
-                        str2 = o7f.h(parcel, readInt8);
-                    }
-                }
-                o7f.m(parcel, z13);
-                return new fed(str2);
-            case 26:
-                int z14 = o7f.z(parcel);
-                while (parcel.dataPosition() < z14) {
-                    int readInt9 = parcel.readInt();
-                    if (((char) readInt9) != 1) {
-                        o7f.y(parcel, readInt9);
-                    } else {
-                        arrayList = o7f.e(parcel, readInt9);
-                    }
-                }
-                o7f.m(parcel, z14);
-                return new ked(arrayList);
-            case 27:
-                int z15 = o7f.z(parcel);
-                Bundle bundle2 = null;
-                int i8 = 0;
-                while (parcel.dataPosition() < z15) {
-                    int readInt10 = parcel.readInt();
-                    char c3 = (char) readInt10;
-                    if (c3 != 1) {
-                        if (c3 != 2) {
-                            if (c3 != 3) {
-                                o7f.y(parcel, readInt10);
-                            } else {
-                                bundle2 = o7f.a(parcel, readInt10);
-                            }
-                        } else {
-                            i8 = o7f.u(parcel, readInt10);
-                        }
-                    } else {
-                        i3 = o7f.u(parcel, readInt10);
-                    }
-                }
-                o7f.m(parcel, z15);
-                return new h65(i3, i8, bundle2);
-            case 28:
-                int z16 = o7f.z(parcel);
-                while (parcel.dataPosition() < z16) {
-                    int readInt11 = parcel.readInt();
-                    char c4 = (char) readInt11;
-                    if (c4 != 1) {
-                        if (c4 != 2) {
-                            o7f.y(parcel, readInt11);
-                        } else {
-                            str = o7f.h(parcel, readInt11);
-                        }
-                    } else {
-                        i2 = o7f.u(parcel, readInt11);
-                    }
-                }
-                o7f.m(parcel, z16);
-                return new dl2(i2, str);
-            default:
-                int z17 = o7f.z(parcel);
-                int i9 = 0;
-                while (parcel.dataPosition() < z17) {
-                    int readInt12 = parcel.readInt();
-                    char c5 = (char) readInt12;
-                    if (c5 != 1) {
-                        if (c5 != 2) {
-                            o7f.y(parcel, readInt12);
-                        } else {
-                            i9 = o7f.u(parcel, readInt12);
-                        }
-                    } else {
-                        z = o7f.n(parcel, readInt12);
-                    }
-                }
-                o7f.m(parcel, z17);
-                return new xm7(i9, z);
+    public static boolean j(d27 d27Var) {
+        if (d27Var != null && Objects.equals(d27Var.a.a.a, "com.android.systemui")) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean a(android.view.KeyEvent r8, boolean r9, boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e37.a(android.view.KeyEvent, boolean, boolean):boolean");
+    }
+
+    public final pd6 b(d27 d27Var, cp6 cp6Var) {
+        int i;
+        pd6 pd6Var;
+        y47 y47Var = this.g;
+        try {
+            e01 R = y47Var.b.R(d27Var);
+            if (R != null) {
+                bga a = R.a(B);
+                i = a.n;
+                pd6Var = a;
+            } else if (!g(d27Var)) {
+                return jwe.c(new yha(-100));
+            } else {
+                i = 0;
+                pd6Var = jwe.c(new yha(0));
+            }
+            c27 c27Var = d27Var.e;
+            if (c27Var != null) {
+                Bundle bundle = Bundle.EMPTY;
+                c27Var.a(i, (zga) cp6Var.b);
+            }
+            return pd6Var;
+        } catch (DeadObjectException unused) {
+            y47Var.b.i0(d27Var);
+            return jwe.c(new yha(-100));
+        } catch (RemoteException e) {
+            hod.g("MediaSessionImpl", "Exception in " + d27Var, e);
+            return jwe.c(new yha(-1));
         }
     }
 
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new g37[i];
-            case 1:
-                return new MediaSessionCompat$QueueItem[i];
-            case 2:
-                return new h37[i];
-            case 3:
-                return new MediaSessionCompat$Token[i];
-            case 4:
-                return new ar7[i];
-            case 5:
-                return new ParcelImpl[i];
-            case 6:
-                return new ParcelableVolumeInfo[i];
-            case 7:
-                return new je8[i];
-            case 8:
-                return new ke8[i];
-            case 9:
-                return new tn8[i];
-            case 10:
-                return new PlaybackStateCompat[i];
-            case 11:
-                return new sn8[i];
-            case 12:
-                return new bb9[i];
-            case 13:
-                return new RatingCompat[i];
-            case 14:
-                return new yg9[i];
-            case 15:
-                return new zg9[i];
-            case 16:
-                return new kh9[i];
-            case 17:
-                return new zh9[i];
-            case 18:
-                return new im9[i];
-            case 19:
-                return new jta[i];
-            case 20:
-                return new glb[i];
-            case 21:
-                return new tdd[i];
-            case 22:
-                return new xdd[i];
-            case 23:
-                return new mmc[i];
-            case 24:
-                return new bed[i];
-            case 25:
-                return new fed[i];
-            case 26:
-                return new ked[i];
-            case 27:
-                return new h65[i];
-            case 28:
-                return new dl2[i];
-            default:
-                return new xm7[i];
+    public final void c(d27 d27Var, d37 d37Var) {
+        int i;
+        y47 y47Var = this.g;
+        try {
+            e01 R = y47Var.b.R(d27Var);
+            if (R != null) {
+                i = R.d();
+            } else if (g(d27Var)) {
+                i = 0;
+            } else {
+                return;
+            }
+            c27 c27Var = d27Var.e;
+            if (c27Var != null) {
+                d37Var.e(c27Var, i);
+            }
+        } catch (DeadObjectException unused) {
+            y47Var.b.i0(d27Var);
+        } catch (RemoteException e) {
+            hod.g("MediaSessionImpl", "Exception in " + d27Var, e);
         }
+    }
+
+    public final void d(d37 d37Var) {
+        bu5 M = this.g.b.M();
+        for (int i = 0; i < M.size(); i++) {
+            c((d27) M.get(i), d37Var);
+        }
+        try {
+            d37Var.e(this.h.l, 0);
+        } catch (RemoteException e) {
+            hod.d("MediaSessionImpl", "Exception in using media1 API", e);
+        }
+    }
+
+    public final d27 e() {
+        t();
+        bu5 M = this.g.b.M();
+        for (int i = 0; i < M.size(); i++) {
+            d27 d27Var = (d27) M.get(i);
+            if (h(d27Var)) {
+                return d27Var;
+            }
+        }
+        return null;
+    }
+
+    public final void f(qn8 qn8Var) {
+        this.c.a(false, false);
+        d(new cp6(qn8Var, (byte) 5));
+        try {
+            i80 i80Var = this.h.l;
+            fh3 fh3Var = this.s.s;
+            i80Var.n();
+        } catch (RemoteException e) {
+            hod.d("MediaSessionImpl", "Exception in using media1 API", e);
+        }
+    }
+
+    public final boolean g(d27 d27Var) {
+        if (!this.g.b.X(d27Var) && !this.h.g.X(d27Var)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean h(d27 d27Var) {
+        if (!Objects.equals(d27Var.a.a.a, this.f.getPackageName()) || d27Var.b == 0 || !new Bundle(d27Var.f).getBoolean("androidx.media3.session.MediaNotificationManager", false)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean i() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.v;
+        }
+        return z;
+    }
+
+    public final pd6 k(d27 d27Var, dh9 dh9Var) {
+        q(d27Var);
+        this.e.getClass();
+        return psf.I(dh9Var);
+    }
+
+    public final pd6 l(d27 d27Var) {
+        aha ahaVar;
+        qn8 qn8Var;
+        bu5 q;
+        bu5 bu5Var;
+        bu5 bu5Var2;
+        bu5 q2;
+        if (this.x && j(d27Var)) {
+            w37 w37Var = this.h;
+            w37Var.getClass();
+            aha ahaVar2 = aha.b;
+            qn8 qn8Var2 = qn8.b;
+            aha ahaVar3 = w37Var.z;
+            ahaVar3.getClass();
+            qn8 qn8Var3 = w37Var.A;
+            qn8Var3.getClass();
+            if (!w37Var.y.isEmpty()) {
+                bu5 bu5Var3 = w37Var.y;
+                if (bu5Var3 == null) {
+                    q2 = null;
+                } else {
+                    q2 = bu5.q(bu5Var3);
+                }
+                bu5Var2 = q2;
+                bu5Var = null;
+            } else {
+                bu5 bu5Var4 = w37Var.x;
+                if (bu5Var4 == null) {
+                    q = null;
+                } else {
+                    q = bu5.q(bu5Var4);
+                }
+                bu5Var = q;
+                bu5Var2 = null;
+            }
+            return jwe.c(new b27(ahaVar3, qn8Var3, bu5Var, bu5Var2, null));
+        }
+        this.e.getClass();
+        Object obj = f27.c;
+        f27 f27Var = this.k;
+        b27 b27Var = f27Var.b;
+        if (b27Var == null) {
+            Bundle k = ku2.k("androidx.media3.session.CALLBACK_NOT_IMPLEMENTED", true);
+            aha ahaVar4 = aha.b;
+            qn8 qn8Var4 = qn8.b;
+            aha ahaVar5 = aha.b;
+            ahaVar5.getClass();
+            qn8 qn8Var5 = qn8.b;
+            qn8Var5.getClass();
+            b27 b27Var2 = new b27(ahaVar5, qn8Var5, null, null, k);
+            f27Var.b = b27Var2;
+            b27Var = b27Var2;
+        }
+        Bundle bundle = b27Var.e;
+        if (bundle != null && bundle.getBoolean("androidx.media3.session.CALLBACK_NOT_IMPLEMENTED", false)) {
+            if (d27Var.d) {
+                ahaVar = b27.f;
+                qn8Var = b27.h;
+            } else {
+                ahaVar = b27.g;
+                qn8Var = b27.i;
+            }
+            return nkc.h0(jwe.c(new b27(ahaVar, qn8Var, null, null, null)), new ms6(this, d27Var, (byte) 1));
+        }
+        s(d27Var, b27Var);
+        return jwe.c(b27Var);
+    }
+
+    public final pt5 m(d27 d27Var) {
+        q(d27Var);
+        this.e.getClass();
+        return jwe.c(new yha(-6));
+    }
+
+    public final void n(d27 d27Var) {
+        q(d27Var);
+        this.e.getClass();
+    }
+
+    public final zia o(d27 d27Var, dh9 dh9Var, final int i, final long j) {
+        q(d27Var);
+        this.e.getClass();
+        return nkc.h0(psf.I(dh9Var), new jy() {
+            @Override
+            public final pd6 apply(Object obj) {
+                return jwe.c(new e27((List) obj, i, j));
+            }
+        });
+    }
+
+    public final void p() {
+        boolean z;
+        hod.e("MediaSessionImpl", "Release " + Integer.toHexString(System.identityHashCode(this)) + " [AndroidXMedia3/1.11.1] [" + nkc.a + "] [" + ny6.b() + "]");
+        synchronized (this.a) {
+            if (this.v) {
+                return;
+            }
+            this.v = true;
+            b37 b37Var = this.d;
+            vm6 vm6Var = b37Var.a;
+            if (vm6Var != null) {
+                b37Var.removeCallbacks(vm6Var);
+                b37Var.a = null;
+            }
+            this.l.removeCallbacksAndMessages(null);
+            AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            try {
+            } catch (Exception e) {
+                hod.g("MediaSessionImpl", "Exception thrown while closing", e);
+            }
+            if (this.l.getLooper().getThread().isAlive()) {
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                nkc.X(this.l, new vm6(this, atomicBoolean, countDownLatch, (byte) 11));
+                z = countDownLatch.await(1000L, TimeUnit.MILLISECONDS);
+                if (z && atomicBoolean.compareAndSet(false, true)) {
+                    try {
+                        this.h.n0();
+                        this.g.T();
+                        return;
+                    } catch (RuntimeException e2) {
+                        hod.g("MediaSessionImpl", "Exception thrown during emergency main thread release fallback", e2);
+                        return;
+                    }
+                }
+            }
+            z = false;
+            if (z) {
+            }
+        }
+    }
+
+    public final d27 q(d27 d27Var) {
+        d27 e;
+        if (this.x && j(d27Var) && (e = e()) != null) {
+            return e;
+        }
+        return d27Var;
+    }
+
+    public final void r() {
+        long j = this.w;
+        Handler handler = this.l;
+        y27 y27Var = this.n;
+        handler.removeCallbacks(y27Var);
+        if (this.q && j > 0) {
+            if (this.t.f() || this.t.g()) {
+                handler.postDelayed(y27Var, j);
+            }
+        }
+    }
+
+    public final void s(d27 d27Var, b27 b27Var) {
+        if (h(d27Var)) {
+            b27Var.getClass();
+            boolean z = true;
+            this.x = true;
+            bu5 bu5Var = b27Var.d;
+            f27 f27Var = this.k;
+            if (bu5Var == null) {
+                e37 e37Var = f27Var.a;
+                e37Var.t();
+                bu5Var = e37Var.z;
+            }
+            boolean isEmpty = bu5Var.isEmpty();
+            w37 w37Var = this.h;
+            if (isEmpty) {
+                bu5 bu5Var2 = b27Var.c;
+                if (bu5Var2 == null) {
+                    e37 e37Var2 = f27Var.a;
+                    e37Var2.t();
+                    bu5Var2 = e37Var2.y;
+                }
+                w37Var.x = bu5Var2;
+            } else {
+                w37Var.y = bu5Var;
+                w37Var.p0();
+            }
+            aha ahaVar = b27Var.a;
+            qn8 qn8Var = b27Var.b;
+            if (w37Var.A.a(17) == qn8Var.a(17)) {
+                z = false;
+            }
+            w37Var.z = ahaVar;
+            w37Var.A = qn8Var;
+            if (!w37Var.y.isEmpty()) {
+                w37Var.p0();
+            }
+            e37 e37Var3 = w37Var.j;
+            if (z) {
+                e37Var3.t();
+                w37Var.m0(new q37(w37Var, e37Var3.t, (byte) 0));
+                return;
+            }
+            e37Var3.t();
+            w37Var.q0(e37Var3.t);
+        }
+    }
+
+    public final void t() {
+        if (Looper.myLooper() == this.l.getLooper()) {
+            return;
+        }
+        xpb.d("Player callback method is called from a wrong thread. See javadoc of MediaSession for details.");
     }
 }

@@ -7,7 +7,7 @@ public final class w50 {
     public float f;
     public boolean g;
     public final Paint h;
-    public vd2 i;
+    public td2 i;
     public int p;
     public int q;
     public float r;
@@ -16,8 +16,8 @@ public final class w50 {
     public final float[] d = new float[8];
     public final float[] e = new float[8];
     public final Random j = new Random();
-    public final float k = bm.M(6.0f) * 0.33f;
-    public final float l = bm.M(12.0f) * 0.36f;
+    public final float k = am.M(6.0f) * 0.33f;
+    public final float l = am.M(12.0f) * 0.36f;
     public final float m = 120.0f;
     public final byte n = 61;
     public final float[] o = new float[6];
@@ -28,14 +28,14 @@ public final class w50 {
             wj2[] wj2VarArr = this.a;
             wj2 wj2Var = new wj2();
             wj2VarArr[i] = wj2Var;
-            wj2Var.g = bm.M(24.0f);
+            wj2Var.g = am.M(24.0f);
             wj2Var.j = 1.0f;
         }
         this.h = new Paint(1);
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (!be6.e(32)) {
+        if (!ae6.e(32)) {
             return;
         }
         Paint paint = this.h;
@@ -48,7 +48,7 @@ public final class w50 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (be6.e(32)) {
+        if (ae6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -123,9 +123,9 @@ public final class w50 {
                 fArr5[i5] = iArr[i5 / 2];
                 fArr5[i5 + 1] = 0.0f;
             }
-            float M = (this.k * f11) + (bm.M(4.0f) * f12) + bm.M(22.0f);
-            if (M > bm.M(26.0f)) {
-                M = bm.M(26.0f);
+            float M = (this.k * f11) + (am.M(4.0f) * f12) + am.M(22.0f);
+            if (M > am.M(26.0f)) {
+                M = am.M(26.0f);
             }
             wj2 wj2Var3 = wj2VarArr[0];
             wj2VarArr[c2].g = M;
@@ -142,24 +142,24 @@ public final class w50 {
             wj2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float A = bh4.A(1.0f, this.f, 0.04f, 1.0f);
+            float A = ah4.A(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(A, A, f, f2);
             wj2VarArr[c2].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, iwb iwbVar) {
-        if (!be6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, ewb ewbVar) {
+        if (!ae6.e(32)) {
             return;
         }
         byte b = this.n;
         Paint paint = this.h;
         if (z) {
-            paint.setColor(nwb.w0(nwb.Ec, iwbVar));
+            paint.setColor(jwb.w0(jwb.Ec, ewbVar));
             paint.setAlpha((int) (b * f3));
         } else {
-            paint.setColor(nwb.w0(nwb.Ze, iwbVar));
+            paint.setColor(jwb.w0(jwb.Ze, ewbVar));
             paint.setAlpha((int) (b * f3));
         }
         b(canvas, f, f2);
@@ -172,7 +172,7 @@ public final class w50 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (!be6.e(32)) {
+        if (!ae6.e(32)) {
             return;
         }
         float f3 = 0.0f;
@@ -218,7 +218,7 @@ public final class w50 {
             }
             float f6 = f5 / 6.0f;
             if (f6 > 0.52f) {
-                f2 = j07.B(f6, 0.4f, f4, f2);
+                f2 = xz6.B(f6, 0.4f, f4, f2);
             }
         }
         while (true) {

@@ -1,10 +1,17 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.graphics.drawable.Icon;
-public abstract class bw7 {
-    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
-        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class bw7 extends Switch {
+    public final cw7 b0;
+
+    public bw7(cw7 cw7Var, Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        this.b0 = cw7Var;
+    }
+
+    @Override
+    public final int a(int i) {
+        return this.b0.a(i);
     }
 }

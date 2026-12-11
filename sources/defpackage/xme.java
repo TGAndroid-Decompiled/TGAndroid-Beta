@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class xme {
-    public static rz2 a(rz2 rz2Var, sz2 sz2Var) {
-        sz2Var.getClass();
-        if (hx5.a(rz2Var.getKey(), sz2Var)) {
-            return rz2Var;
-        }
-        return null;
+public final class xme implements fy7 {
+    public static final xme a = new Object();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static tz2 b(rz2 rz2Var, sz2 sz2Var) {
-        sz2Var.getClass();
-        if (hx5.a(rz2Var.getKey(), sz2Var)) {
-            return g54.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return rz2Var;
-    }
-
-    public static tz2 c(rz2 rz2Var, tz2 tz2Var) {
-        tz2Var.getClass();
-        if (tz2Var == g54.a) {
-            return rz2Var;
-        }
-        return (tz2) tz2Var.fold(rz2Var, new xo2((byte) 1));
+        throw new ClassCastException();
     }
 }

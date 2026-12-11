@@ -1,5 +1,5 @@
 package defpackage;
-public final class l71 extends na {
+public final class l71 extends ma {
     public final d71 c;
 
     public l71(int i, d71 d71Var) {

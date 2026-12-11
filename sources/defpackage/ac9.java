@@ -1,59 +1,32 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class ac9 implements glc {
-    public final byte a;
-    public final nc9 b;
+import org.telegram.messenger.ImageReceiver;
+public final class ac9 extends ImageReceiver {
+    public final byte K1;
 
-    public ac9(nc9 nc9Var, byte b) {
-        this.a = b;
-        this.b = nc9Var;
+    public ac9(View view, byte b) {
+        super(view);
+        this.K1 = b;
     }
 
     @Override
-    public final void a(Object obj) {
-        float f;
-        byte b = this.a;
-        nc9 nc9Var = this.b;
-        View view = (View) obj;
-        switch (b) {
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
             case 0:
-                ArrayList arrayList = nc9Var.d;
-                nc9Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof lc9)) {
-                    ((lc9) view).f(((ec9) arrayList.get(S)).c, true);
-                    return;
+                if (drawable instanceof z99) {
+                    ((z99) drawable).J(0, false, true);
                 }
-                return;
+                return super.h0(drawable, str, i, z, i2);
             default:
-                if (view instanceof lc9) {
-                    lc9 lc9Var = (lc9) view;
-                    kc9 kc9Var = lc9Var.b;
-                    lc9Var.O = false;
-                    float f2 = 1.0f;
-                    kc9Var.setAlpha(1.0f);
-                    if (nc9Var.O0) {
-                        float f3 = lc9Var.J;
-                        if (lc9Var.x) {
-                            f = 0.76f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        kc9Var.setScaleX(f3 * f);
-                        float f4 = lc9Var.J;
-                        if (lc9Var.x) {
-                            f2 = 0.76f;
-                        }
-                        kc9Var.setScaleY(f4 * f2);
-                        return;
-                    }
-                    lc9Var.c();
-                    return;
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof z99)) {
+                    z99 z99Var = (z99) drawable;
+                    z99Var.J(0, false, true);
+                    z99Var.stop();
                 }
-                return;
+                return h0;
         }
     }
 }

@@ -1,32 +1,24 @@
 package defpackage;
-public final class rvc implements Runnable {
-    public final byte a;
-    public final wvc b;
-    public final int c;
 
-    public rvc(wvc wvcVar, int i, byte b) {
-        this.a = b;
-        this.b = wvcVar;
-        this.c = i;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class rvc extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        wvc wvcVar = this.b;
-        switch (b) {
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                bm.f3(new rvc(wvcVar, i, (byte) 2));
-                return;
-            case 1:
-                bm.f3(new rvc(wvcVar, i, (byte) 3));
-                return;
-            case 2:
-                wvcVar.c(i);
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(uvc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
                 return;
             default:
-                wvcVar.a(i);
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(gwc.b2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
                 return;
         }
     }

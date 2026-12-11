@@ -1,181 +1,254 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class z3d extends dic implements zu7 {
-    @Override
-    public final void Z(ArrayList arrayList, bic bicVar) {
-        ma5 ma5Var = c.D(this.currentAccount).g;
-        if (!ma5Var.d.isEmpty()) {
-            arrayList.add(sgc.v(kh6.M0(2131742790, null)));
+public final class z3d extends View {
+    public ObjectAnimator E;
+    public final View F;
+    public int[] G;
+    public final c30 H;
+    public final Paint I;
+    public float J;
+    public final ewb a;
+    public final Paint b;
+    public final Paint c;
+    public final TextPaint d;
+    public final Paint e;
+    public String f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public boolean s;
+    public final Canvas w;
+    public final Bitmap x;
+    public float y;
+
+    public z3d(Context context, boolean z, View view, ewb ewbVar) {
+        super(context);
+        this.G = new int[4];
+        this.H = new c30(this);
+        this.I = new Paint(1);
+        this.a = ewbVar;
+        this.r = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(am.M(18.0f), am.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.x = createBitmap;
+            this.w = new Canvas(createBitmap);
         }
-        ArrayList arrayList2 = ma5Var.d;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            int i2 = x3d.b;
-            sgc L = sgc.L(x3d.class);
-            L.H = (TL_wallet.tonConnectSession) obj;
-            arrayList.add(L);
-        }
-        arrayList.add(sgc.D(kh6.M0(2131742739, null)));
+        this.F = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        textPaint.setTextSize(am.M(14.0f));
+        textPaint.setTypeface(am.o());
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(am.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.e = new Paint(1);
     }
 
-    @Override
-    public final CharSequence a0() {
-        return kh6.M0(2131742740, null);
+    private void setProgress(float f) {
+        if (this.y == f) {
+            return;
+        }
+        this.y = f;
+        invalidate();
     }
 
-    @Override
-    public final void b0(sgc sgcVar, View view) {
-        String M0;
-        String str;
-        TLRPC.WebDocument webDocument;
-        Object obj = sgcVar.H;
-        if (obj instanceof TL_wallet.tonConnectSession) {
-            TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-            Activity parentActivity = getParentActivity();
-            iwb resourceProvider = getResourceProvider();
-            jp9 jp9Var = new jp9(this, tonconnectsession, (byte) 26);
-            LinearLayout l = lu2.l(parentActivity, 1);
-            FrameLayout frameLayout = new FrameLayout(parentActivity);
-            ImageView imageView = new ImageView(parentActivity);
-            imageView.setImageResource(2131231247);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            int i = nwb.i6;
-            pg0 f0 = nwb.f0(nwb.w0(i, resourceProvider), 1, -1);
-            hxb M = lxb.M(i);
-            imageView.setBackground(f0);
-            lxb.j(imageView, f0, null, M, resourceProvider);
-            int i2 = nwb.G6;
-            lxb.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
-            w7f.a(imageView);
-            frameLayout.addView(imageView, k1f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
-            lf0 lf0Var = new lf0(parentActivity);
-            lf0Var.setRoundRadius(bm.M(38.0f));
-            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
-                lf0Var.q(ws5.p(q6d.c(webDocument)), "76_76", null, tonconnectsession.manifest);
+    public final void a(boolean z, boolean z2) {
+        if (z == this.s) {
+            return;
+        }
+        this.s = z;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
             }
-            frameLayout.addView(lf0Var, k1f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-            l.addView(frameLayout, k1f.o(-1, -2));
-            TextView textView = new TextView(parentActivity);
-            textView.setTypeface(bm.o());
-            textView.setTextSize(1, 20.0f);
-            textView.setGravity(17);
-            TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
-            if (tonconnectmanifest2 != null) {
-                M0 = tonconnectmanifest2.name;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, f);
+            this.E = ofFloat;
+            ofFloat.setDuration(300L);
+            this.E.start();
+            return;
+        }
+        ObjectAnimator objectAnimator = this.E;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.y = f;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        int[] iArr = this.G;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.G = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.d;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        boolean h;
+        float f;
+        float f2;
+        Paint paint2;
+        Canvas canvas2 = canvas;
+        RectF rectF = this.r;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        View view = this.F;
+        ewb ewbVar = this.a;
+        jwb.s(this, view, ewbVar);
+        float measuredHeight = getMeasuredHeight() / 2;
+        float measuredHeight2 = getMeasuredHeight() / 2;
+        if (ewbVar != null) {
+            paint = ewbVar.e("paintChatActionBackground");
+        } else {
+            paint = null;
+        }
+        if (paint == null) {
+            paint = jwb.U0("paintChatActionBackground");
+        }
+        canvas2.drawRoundRect(rectF, measuredHeight, measuredHeight2, paint);
+        if (ewbVar == null) {
+            h = jwb.d1();
+        } else {
+            h = ewbVar.h();
+        }
+        if (h) {
+            float measuredHeight3 = getMeasuredHeight() / 2;
+            float measuredHeight4 = getMeasuredHeight() / 2;
+            if (ewbVar != null) {
+                paint2 = ewbVar.e("paintChatActionBackgroundDarken");
             } else {
-                M0 = kh6.M0(2131742742, null);
+                paint2 = null;
             }
-            textView.setText(M0);
-            lxb.X(textView, i2, resourceProvider);
-            l.addView(textView, k1f.t(-2, -2, 49, 36, 16, 36, 0));
-            TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
-            if (tonconnectmanifest3 != null) {
-                str = tonconnectmanifest3.url;
+            if (paint2 == null) {
+                paint2 = jwb.U0("paintChatActionBackgroundDarken");
+            }
+            canvas2.drawRoundRect(rectF, measuredHeight3, measuredHeight4, paint2);
+        }
+        if (this.J > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
+        }
+        int i = jwb.Zc;
+        int w0 = jwb.w0(i, ewbVar);
+        TextPaint textPaint = this.d;
+        textPaint.setColor(w0);
+        int E = zr8.E(28.0f, getMeasuredWidth() - this.h, 2);
+        canvas2.drawText(this.f, am.M(28.0f) + E, am.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(E, am.M(7.0f));
+        Bitmap bitmap = this.x;
+        int i2 = 0;
+        Paint paint3 = this.e;
+        if (bitmap != null) {
+            float f3 = this.y;
+            int i3 = (f3 > 0.5f ? 1 : (f3 == 0.5f ? 0 : -1));
+            float f4 = f3 / 0.5f;
+            if (i3 <= 0) {
+                f = f4;
             } else {
-                str = null;
+                f4 = 2.0f - f4;
+                f = 1.0f;
             }
-            String K0 = bm.K0(str, false);
-            if (!TextUtils.isEmpty(K0)) {
-                TextView textView2 = new TextView(parentActivity);
-                js8.v(textView2, 1, 14.0f);
-                lxb.X(textView2, nwb.Di, resourceProvider);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) K0);
-                textView2.setText(spannableStringBuilder);
-                l.addView(textView2, k1f.t(-2, -2, 49, 36, 6, 36, 0));
+            float M = am.M(1.0f) * f4;
+            rectF.set(M, M, am.M(18.0f) - M, am.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint3.setColor(jwb.w0(i, ewbVar));
+            Canvas canvas3 = this.w;
+            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint3);
+            if (f != 1.0f) {
+                float min = Math.min(am.M(7.0f), (am.M(7.0f) * f) + M);
+                rectF.set(am.M(2.0f) + min, am.M(2.0f) + min, am.M(16.0f) - min, am.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
             }
-            TextView textView3 = new TextView(parentActivity);
-            textView3.setTextSize(1, 14.0f);
-            textView3.setGravity(17);
-            textView3.setText(kh6.M0(2131742741, null));
-            lxb.X(textView3, i2, resourceProvider);
-            l.addView(textView3, k1f.t(-2, -2, 49, 36, 16, 36, 28));
-            l61 l61Var = new l61(resourceProvider, parentActivity, true);
-            l61Var.setRoundRadius(24);
-            l61Var.setText(kh6.M0(2131742714, null));
-            int i3 = nwb.q7;
-            l61Var.setColor(nwb.w0(i3, resourceProvider));
-            if (l61Var.getBackground() != null) {
-                Drawable background = l61Var.getBackground();
-                hxb M2 = lxb.M(i3);
-                l61Var.setBackground(background);
-                lxb.j(l61Var, background, M2, null, resourceProvider);
+            if (this.y > 0.5f) {
+                Paint paint4 = this.c;
+                canvas3.drawLine(am.M(7.3f), am.M(13.0f), (int) (am.M(7.3f) - (am.M(2.5f) * f2)), (int) (am.M(13.0f) - (am.M(2.5f) * (1.0f - f4))), paint4);
+                canvas3.drawLine(am.M(7.3f), am.M(13.0f), (int) ((am.M(6.0f) * f2) + am.M(7.3f)), (int) (am.M(13.0f) - (am.M(6.0f) * f2)), paint4);
             }
-            l.addView(l61Var, k1f.t(-1, 44, 1, 16, 0, 16, 16));
-            lr7 lr7Var = new lr7(parentActivity, l, resourceProvider);
-            lr7Var.show();
-            imageView.setOnClickListener(new q95(lr7Var, (byte) 1));
-            l61Var.setOnClickListener(new wg(l61Var, jp9Var, lr7Var, resourceProvider, (byte) 22));
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, am.M(18.0f), am.M(18.0f));
+            int[] iArr = this.G;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint3.setColor(this.G[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint3);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
+                }
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint3);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint3);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint3.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint3);
+                }
+            }
+            canvas2 = canvas;
         }
+        canvas2.restore();
     }
 
     @Override
-    public final boolean c0(sgc sgcVar, View view) {
-        return false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        this.actionBar.setAdaptiveBackground(this.a);
-        this.a.y1();
-        this.a.setClipToPadding(false);
-        return this.fragmentView;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(zr8.B(56.0f, this.n, 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(32.0f), 1073741824));
     }
 
-    public final void d0(TL_wallet.tonConnectSession tonconnectsession, glc glcVar) {
-        ma5 ma5Var = c.D(this.currentAccount).g;
-        ma5Var.getClass();
-        bm.f3(new ii4(ma5Var, tonconnectsession, glcVar, (byte) 13));
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        za zaVar;
-        if (i == dv7.e4 && (zaVar = this.a) != null) {
-            zaVar.h3.O(true);
-        }
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, dv7.e4);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, dv7.e4);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.a.setPadding(0, 0, 0, i4);
-        this.a.setClipToPadding(false);
+    public void setDimAmount(float f) {
+        this.J = f;
+        this.I.setColor(vo2.o(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

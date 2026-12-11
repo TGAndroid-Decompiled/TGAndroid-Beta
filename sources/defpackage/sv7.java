@@ -1,16 +1,51 @@
 package defpackage;
 
 import android.app.Notification;
-public abstract class sv7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+import android.os.Parcel;
+public final class sv7 {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
+
+    public sv7(String str, int i, String str2, Notification notification) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = notification;
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
+    public final void a(lq5 lq5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        jq5 jq5Var = (jq5) lq5Var;
+        jq5Var.getClass();
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken(lq5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
+            } else {
+                obtain.writeInt(0);
+            }
+            jq5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return j10.k(sb, this.c, "]");
     }
 }

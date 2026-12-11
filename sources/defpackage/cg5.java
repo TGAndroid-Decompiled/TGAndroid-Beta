@@ -14,9 +14,9 @@ public final class cg5 implements Runnable {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && sharedInstance.isMicMute()) {
             TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || we2.w(14, sharedInstance.getChat())) {
+            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ve2.w(14, sharedInstance.getChat())) {
                 dg5 dg5Var = this.a;
-                bm.g3(dg5Var.f, 90L);
+                am.g3(dg5Var.f, 90L);
                 try {
                     dg5Var.performHapticFeedback(3, 2);
                 } catch (Exception unused) {

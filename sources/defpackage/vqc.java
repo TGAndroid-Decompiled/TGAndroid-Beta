@@ -1,32 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vqc extends x1 {
-    public static final Parcelable.Creator<vqc> CREATOR = new w1((byte) 4);
-    public int c;
-    public Parcelable d;
-    public final ClassLoader e;
+import android.view.View;
+public final class vqc implements ne9, oe9 {
+    public final brc a;
 
-    public vqc(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        classLoader = classLoader == null ? vqc.class.getClassLoader() : classLoader;
-        this.c = parcel.readInt();
-        this.d = parcel.readParcelable(classLoader);
-        this.e = classLoader;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" position=");
-        return op9.l(sb, this.c, "}");
+    public vqc(brc brcVar) {
+        this.a = brcVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeParcelable(this.d, i);
+    public final void c(float f, float f2, int i, View view) {
+        brc brcVar = this.a;
+        arc arcVar = brcVar.E;
+        if (arcVar == null || arcVar.b()) {
+            zqc zqcVar = (zqc) view;
+            if (i == brcVar.G && brcVar.E != null) {
+                return;
+            }
+            rkc rkcVar = brcVar.m0;
+            if (rkcVar != null && ((Boolean) rkcVar.g(Integer.valueOf(zqcVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                return;
+            }
+            brcVar.f(zqcVar.a.a, i);
+        }
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        rkc rkcVar = this.a.b;
+        if (rkcVar == null) {
+            return false;
+        }
+        return ((Boolean) rkcVar.g(Integer.valueOf(((zqc) view).a.a), view)).booleanValue();
+    }
+
+    @Override
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void O(View view, float f, float f2) {
     }
 }

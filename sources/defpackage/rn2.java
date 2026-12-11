@@ -3,12 +3,12 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-public final class rn2 extends bo4 {
+public final class rn2 extends ao4 {
     public static int W;
     public final byte V;
 
-    public rn2(Context context, iwb iwbVar, byte b) {
-        super(context, iwbVar);
+    public rn2(Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
         this.V = b;
     }
 
@@ -44,7 +44,7 @@ public final class rn2 extends bo4 {
                     int i4 = 0;
                     while (i3 < viewGroup.getChildCount()) {
                         View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof h1d) && childAt.getMeasuredHeight() > 0) {
+                        if ((childAt instanceof y0d) && childAt.getMeasuredHeight() > 0) {
                             i4 = Math.max(i4, childAt.getMeasuredHeight());
                         }
                         i3++;
@@ -66,7 +66,7 @@ public final class rn2 extends bo4 {
                 super.onMeasure(i, i2);
                 return;
             case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(104.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(104.0f));
                 return;
         }
     }

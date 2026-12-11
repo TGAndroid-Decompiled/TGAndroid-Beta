@@ -1,45 +1,22 @@
 package defpackage;
 
-import java.io.IOException;
-public class c68 extends IOException {
-    public final boolean a;
-    public final byte b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class c68 extends FrameLayout {
+    public final ca9 a;
 
-    public c68(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static c68 a(String str, Exception exc) {
-        return new c68(str, exc, true, 1);
-    }
-
-    public static c68 b(String str, Exception exc) {
-        return new c68(str, exc, true, 4);
-    }
-
-    public static c68 c(String str) {
-        return new c68(str, null, true, 8);
-    }
-
-    public static c68 d(String str) {
-        return new c68(str, null, false, 1);
-    }
-
-    @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return op9.l(sb, this.b, "}");
+    public c68(Context context) {
+        super(context);
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setOnClickListener(new fb7(this, (byte) 9));
+        int M = am.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView((View) imageView, layoutParams);
+        setPadding(0, am.M(32.0f), 0, 0);
+        setLayoutParams(new lf9(-1, -2));
     }
 }

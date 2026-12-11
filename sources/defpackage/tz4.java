@@ -1,89 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class tz4 extends gf9 {
-    public final iwb c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public my0 n;
+import org.telegram.ui.LaunchActivity;
+public final class tz4 extends wz0 {
+    public final TLRPC.TL_payments_checkedGiftCode O1;
+    public final boolean P1;
+    public sz4 Q1;
+    public final String R1;
 
-    public tz4(iwb iwbVar) {
-        this.c = iwbVar;
+    public tz4(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
+        super(eVar, true);
+        boolean z;
+        if (tL_payments_checkedGiftCode.used_date == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.P1 = z;
+        this.O1 = tL_payments_checkedGiftCode;
+        this.R1 = str;
+        this.t0 = false;
+        this.u0 = false;
+        F();
+        R0();
+        sz4 sz4Var = this.Q1;
+        my0 my0Var = this.c;
+        sz4Var.getClass();
+        sz4Var.d = tL_payments_checkedGiftCode.used_date == 0;
+        sz4Var.e = eVar;
+        sz4Var.f = tL_payments_checkedGiftCode;
+        sz4Var.h = str;
+        sz4Var.n = my0Var;
     }
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
+    public static boolean T0(Intent intent, u11 u11Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data != null && (scheme = data.getScheme()) != null) {
+            if (!scheme.equals("http") && !scheme.equals("https")) {
+                if (scheme.equals("tg")) {
+                    String uri = data.toString();
+                    String lastPathSegment = data.getLastPathSegment();
+                    if ((uri.startsWith("tg:giftcode") || uri.startsWith("tg://giftcode")) && lastPathSegment != null) {
+                        U0(LaunchActivity.Q(), lastPathSegment, u11Var);
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            String lowerCase = data.getHost().toLowerCase();
+            if ((lowerCase.equals("telegram.me") || lowerCase.equals("t.me") || lowerCase.equals("telegram.dog")) && (path = data.getPath()) != null) {
+                String lastPathSegment2 = data.getLastPathSegment();
+                if (path.startsWith("/giftcode") && lastPathSegment2 != null) {
+                    U0(LaunchActivity.Q(), lastPathSegment2, u11Var);
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
         return false;
     }
 
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
+    public static void U0(e eVar, String str, u11 u11Var) {
+        if (eVar == null) {
+            return;
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.ig9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tz4.t(ig9, int):void");
-    }
-
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View eb6Var;
-        Context context = viewGroup.getContext();
-        iwb iwbVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            eb6Var = new yk5(context, iwbVar);
-                        } else {
-                            eb6Var = new View(context);
-                        }
-                    } else {
-                        eb6Var = new p8(context, iwbVar);
-                        eb6Var.setPadding(0, 0, 0, bm.M(14.0f));
-                    }
-                } else {
-                    eb6Var = new vtb(context, iwbVar);
-                }
-            } else {
-                eb6Var = new vqb(context, iwbVar);
-            }
-        } else {
-            eb6Var = new eb6(context, iwbVar);
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        if (u11Var != null) {
+            u11Var.d();
+            u11Var.b = new do0(atomicBoolean, (byte) 1);
         }
-        return j07.h(eb6Var, eb6Var, -1, -2);
+        tv0 tv0Var = new tv0(atomicBoolean, eVar, str, u11Var, (byte) 10);
+        wn0 wn0Var = new wn0(atomicBoolean, u11Var, (byte) 1);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(djc.t0);
+        li7 s1 = li7.s1(djc.t0);
+        TLRPC.TL_payments_checkGiftCode tL_payments_checkGiftCode = new TLRPC.TL_payments_checkGiftCode();
+        tL_payments_checkGiftCode.slug = str;
+        connectionsManager.sendRequest(tL_payments_checkGiftCode, new oo0(s1, tv0Var, wn0Var));
+    }
+
+    @Override
+    public final xe9 B0(ye9 ye9Var) {
+        sz4 sz4Var = new sz4(this, this.H0);
+        this.Q1 = sz4Var;
+        return sz4Var;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        if (this.P1) {
+            return jh6.M0(2131753487, null);
+        }
+        return jh6.M0(2131753160, null);
+    }
+
+    @Override
+    public final void K0(bva bvaVar) {
+        e41.a(this.c, new yz((byte) 8));
     }
 }

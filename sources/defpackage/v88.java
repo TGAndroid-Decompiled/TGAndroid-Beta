@@ -1,68 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class v88 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class v88 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (kh6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(20.0f);
+    public static String a(zz0 zz0Var, String str) {
+        ux2 parent = zz0Var.getParent();
+        ArrayList arrayList = ((ii0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            zz0 zz0Var2 = (zz0) obj;
+            if (zz0Var2.getType().equals(zz0Var.getType())) {
+                if (zz0Var2 == zz0Var) {
+                    break;
+                }
+                i++;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        int i;
-        ImageView imageView = this.c;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
+        String concat = String.format("/%s[%d]", zz0Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof zz0) {
+            return a((zz0) parent, concat);
         }
-        imageView.setVisibility(i);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        return concat;
     }
 }

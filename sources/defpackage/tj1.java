@@ -1,94 +1,146 @@
 package defpackage;
 
-import java.util.List;
-import org.json.JSONObject;
-public final class tj1 extends lob implements tv4 {
-    public final byte a;
-    public boolean b;
-    public Object c;
-    public final Object d;
-
-    public tj1(Object obj, Object obj2, gz2 gz2Var, byte b) {
-        super(2, gz2Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-    }
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class tj1 extends mg0 {
+    public xt5 i;
+    public xt5 j;
 
     @Override
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                tj1 tj1Var = new tj1((uj1) obj2, gz2Var, (byte) 0);
-                tj1Var.c = obj;
-                return tj1Var;
-            case 1:
-                tj1 tj1Var2 = new tj1((uj1) obj2, gz2Var, (byte) 1);
-                tj1Var2.c = obj;
-                return tj1Var2;
-            case 2:
-                tj1 tj1Var3 = new tj1((mca) obj2, gz2Var, (byte) 2);
-                tj1Var3.c = obj;
-                return tj1Var3;
-            case 3:
-                tj1 tj1Var4 = new tj1((List) obj2, gz2Var, (byte) 3);
-                tj1Var4.c = obj;
-                return tj1Var4;
-            case 4:
-                return new tj1((tv4) this.c, (t83) obj2, gz2Var, (byte) 4);
-            case 5:
-                tj1 tj1Var5 = new tj1((xa3) obj2, gz2Var, (byte) 5);
-                tj1Var5.c = obj;
-                return tj1Var5;
-            case 6:
-                return new tj1((r06) this.c, (fv4) obj2, gz2Var, (byte) 6);
-            case 7:
-                tj1 tj1Var6 = new tj1((di9) obj2, gz2Var, (byte) 7);
-                tj1Var6.c = obj;
-                return tj1Var6;
-            default:
-                tj1 tj1Var7 = new tj1((xp4) obj2, gz2Var, (byte) 8);
-                tj1Var7.c = obj;
-                return tj1Var7;
+    public final void d(ByteBuffer byteBuffer) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        xt5 xt5Var = this.j;
+        xt5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i4 = 0; i4 < xt5Var.b; i4++) {
+                int u = (nkc.u(this.b.c) * xt5Var.b(i4)) + position;
+                int i5 = this.b.c;
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 21) {
+                                if (i5 != 22) {
+                                    if (i5 != 268435456) {
+                                        if (i5 != 1342177280) {
+                                            if (i5 != 1610612736) {
+                                                if (i5 != 1879048192) {
+                                                    if (i5 != 1895825408) {
+                                                        if (i5 != 1912602624) {
+                                                            t8d.g(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(u));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(u));
+                            }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            if (order == byteOrder) {
+                                i = u;
+                            } else {
+                                i = u + 2;
+                            }
+                            byte b = byteBuffer.get(i);
+                            byte b2 = byteBuffer.get(u + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                u += 2;
+                            }
+                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
+                            boolean z2 = true;
+                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            g5f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            if (l.remaining() < 3) {
+                                z2 = false;
+                            }
+                            g5f.f(z2);
+                            if (l.order() == byteOrder) {
+                                i2 = (i6 & 16711680) >> 16;
+                            } else {
+                                i2 = i6 & 255;
+                            }
+                            byte b3 = (byte) i2;
+                            byte b4 = (byte) ((65280 & i6) >> 8);
+                            if (l.order() == byteOrder) {
+                                i3 = i6 & 255;
+                            } else {
+                                i3 = (i6 & 16711680) >> 16;
+                            }
+                            l.put(b3).put(b4).put((byte) i3);
+                        }
+                        l.putFloat(byteBuffer.getFloat(u));
+                    } else {
+                        l.put(byteBuffer.get(u));
+                    }
+                }
+                l.putShort(byteBuffer.getShort(u));
+            }
+            position += this.b.d;
         }
+        byteBuffer.position(limit);
+        l.flip();
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        whc whcVar = whc.a;
-        switch (b) {
-            case 0:
-                return ((tj1) create((tw8) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 1:
-                return ((tj1) create((xp4) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 2:
-                return ((tj1) create((b03) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 3:
-                return ((tj1) create((aa3) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 4:
-                return ((tj1) create((b03) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 5:
-                return ((tj1) create((d97) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 6:
-                return ((tj1) create((b03) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            case 7:
-                return ((tj1) create((JSONObject) obj, (gz2) obj2)).invokeSuspend(whcVar);
-            default:
-                return ((tj1) create(obj, (gz2) obj2)).invokeSuspend(whcVar);
+    public final s30 h(s30 s30Var) {
+        boolean z;
+        boolean z2;
+        int i = s30Var.c;
+        xt5 xt5Var = this.i;
+        if (xt5Var == null) {
+            return s30.e;
         }
+        int i2 = s30Var.b;
+        if (nkc.N(i)) {
+            int i3 = xt5Var.b;
+            if (i2 != i3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            for (int i4 = 0; i4 < i3; i4++) {
+                int b = xt5Var.b(i4);
+                if (b < i2) {
+                    if (b != i4) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    z |= z2;
+                } else {
+                    throw new v30("Channel map (" + xt5Var + ") trying to access non-existent input channel.", s30Var);
+                }
+            }
+            if (z) {
+                return new s30(s30Var.a, i3, i);
+            }
+            return s30.e;
+        }
+        throw new v30(s30Var);
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tj1.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final void i() {
+        this.j = this.i;
     }
 
-    public tj1(Object obj, gz2 gz2Var, byte b) {
-        super(2, gz2Var);
-        this.a = b;
-        this.d = obj;
+    @Override
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

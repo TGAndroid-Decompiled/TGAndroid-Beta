@@ -32,7 +32,7 @@ public final class y81 extends s81 {
                 } else {
                     z = false;
                 }
-                arrayList.add(new hu6(0, path, 0, z, 0, 0));
+                arrayList.add(new vt6(0, path, 0, z, 0, 0));
                 i++;
             } else {
                 return;
@@ -41,15 +41,15 @@ public final class y81 extends s81 {
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         boolean z;
         boolean z2;
         String name;
         String str;
         float f;
-        View view = ig9Var.a;
+        View view = zf9Var.a;
         x81 x81Var = (x81) view;
-        dna dnaVar = (dna) x81Var.b.getChildAt(0);
+        wma wmaVar = (wma) x81Var.b.getChildAt(0);
         ArrayList arrayList = this.e;
         l81 l81Var = ((z81) arrayList.get(i)).d;
         if (l81Var == view.getTag()) {
@@ -67,12 +67,12 @@ public final class y81 extends s81 {
         long lastModified = file.lastModified();
         String str2 = null;
         if (l81Var.h == 5) {
-            name = kh6.M0(2131753926, null);
+            name = jh6.M0(2131753926, null);
         } else {
             name = file.getName();
         }
         String str3 = name;
-        String s = kh6.s(lastModified / 1000, true);
+        String s = jh6.s(lastModified / 1000, true);
         String name2 = file.getName();
         Pattern pattern = Utilities.a;
         int lastIndexOf = name2.lastIndexOf(46);
@@ -84,27 +84,27 @@ public final class y81 extends s81 {
         if (str != null) {
             str2 = str.toUpperCase();
         }
-        dnaVar.d(str3, s, str2, null, 0, z2);
+        wmaVar.d(str3, s, str2, null, 0, z2);
         if (!z) {
-            dnaVar.setPhoto(file.getPath());
+            wmaVar.setPhoto(file.getPath());
         }
-        lf0 imageView = dnaVar.getImageView();
+        lf0 imageView = wmaVar.getImageView();
         if (l81Var.h == 5) {
             f = 20.0f;
         } else {
             f = 4.0f;
         }
-        imageView.setRoundRadius(bm.M(f));
+        imageView.setRoundRadius(am.M(f));
         x81Var.d = z2;
-        x81Var.c.setText(bm.j0(l81Var.c, false, false));
+        x81Var.c.setText(am.j0(l81Var.c, false, false));
         x81Var.a.a(this.r.h.j.contains(l81Var), z);
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
+    public final zf9 x(ViewGroup viewGroup, int i) {
         x81 x81Var = new x81(this, viewGroup.getContext(), (byte) 0);
         x81Var.e = (byte) 2;
-        x81Var.b.addView(new dna(3, null, viewGroup.getContext()));
-        return new ig9(x81Var);
+        x81Var.b.addView(new wma(3, null, viewGroup.getContext()));
+        return new zf9(x81Var);
     }
 }

@@ -1,30 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class uf8 extends FrameLayout {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class uf8 extends AnimatorListenerAdapter {
     public final byte a;
-    public RectF b;
+    public final wf8 b;
 
-    public uf8(Context context, byte b) {
-        super(context);
+    public uf8(wf8 wf8Var, byte b) {
         this.a = b;
+        this.b = wf8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wf8 wf8Var = this.b;
+        switch (b) {
             case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), nwb.i2);
+                wf8Var.s = null;
                 return;
             default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), nwb.i2);
+                wf8Var.w = null;
                 return;
         }
     }

@@ -1,19 +1,28 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public abstract class waf {
-    public static int a(xsf xsfVar) {
-        xsfVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * bm.p)) + (((int) Math.ceil(1.9f * bm.p)) << 1);
+import java.util.concurrent.Callable;
+public final class waf implements Callable {
+    public final byte a;
+    public final jra b;
+
+    public waf(jra jraVar, byte b) {
+        this.a = b;
+        this.b = jraVar;
     }
 
-    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    @Override
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
+        }
     }
 }

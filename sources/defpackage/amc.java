@@ -1,3 +1,4 @@
 package defpackage;
-public final class amc extends emc {
+public abstract class amc extends ol9 {
+    public static final int a = 0;
 }

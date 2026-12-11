@@ -29,11 +29,11 @@ public abstract class wd1 {
                 }
                 throw new IllegalStateException("Unrecognized Car API level: " + readLine);
             } catch (IOException unused) {
-                bqb.d("Unable to read Car API level file");
+                xpb.d("Unable to read Car API level file");
                 return 0;
             }
         }
-        bqb.d("Car API level file car-app-api.level not found");
+        xpb.d("Car API level file car-app-api.level not found");
         return 0;
     }
 }

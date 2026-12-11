@@ -1,65 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.ImageView;
-public final class loa extends eqa {
-    public final kra Q;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class loa extends jf9 {
+    public final eoa a;
+    public final era b;
 
-    public loa(kra kraVar, Context context) {
-        super(context);
-        this.Q = kraVar;
+    public loa(era eraVar, eoa eoaVar) {
+        this.b = eraVar;
+        this.a = eoaVar;
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        eqa eqaVar;
-        int i;
-        float translationX = getTranslationX();
-        super.setTranslationX(f);
-        kra kraVar = this.Q;
-        eqa[] eqaVarArr = kraVar.n0;
-        if (eqaVarArr[0] == this) {
-            float f2 = translationX - f;
-            y35 y35Var = kraVar.m2;
-            if (y35Var != null) {
-                float f3 = kraVar.n2 + f2;
-                kraVar.n2 = f3;
-                int i2 = (int) f3;
-                if (i2 != 0) {
-                    kraVar.n2 = f3 - i2;
-                    y35Var.h(i2, 0);
-                }
-            }
-        }
-        if (kraVar.j1 && (eqaVar = eqaVarArr[0]) == this) {
-            float abs = Math.abs(eqaVar.getTranslationX()) / eqaVarArr[0].getMeasuredWidth();
-            kraVar.k1(abs, eqaVarArr[1].F);
-            if (kraVar.s()) {
-                byte b = kraVar.A0;
-                if (b == 2) {
-                    kraVar.r0 = 1.0f - abs;
-                } else if (b == 1) {
-                    kraVar.r0 = abs;
-                }
-                kraVar.P1(abs);
-                float W = kraVar.W(abs);
-                kraVar.s0 = W;
-                ImageView imageView = kraVar.u0;
-                if (W != 0.0f && kraVar.s() && !kraVar.n0()) {
-                    i = 0;
-                } else {
-                    i = 4;
-                }
-                imageView.setVisibility(i);
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+        boolean z;
+        boolean z2;
+        eoa eoaVar = this.a;
+        int i = 0;
+        if (eoaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            foa foaVar = eoaVar.x;
+            foaVar.z1();
+            if (S <= foaVar.U) {
+                rect.top = 0;
             } else {
-                kraVar.r0 = 0.0f;
+                rect.top = am.M(2.0f);
             }
-            kraVar.L1(false);
-        }
-        kraVar.D();
-        em3 em3Var = kraVar.S0;
-        if (em3Var != null) {
-            em3Var.setTranslationY(kraVar.Q1);
+            if (!eoaVar.x.C1(S)) {
+                i = am.M(2.0f);
+            }
+            rect.right = i;
+        } else if (view instanceof hra) {
+            hra hraVar = (hra) view;
+            eoaVar.h.getClass();
+            int S2 = RecyclerView.S(hraVar);
+            int i2 = eoaVar.x.J;
+            boolean z3 = true;
+            if (S2 < i2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            hraVar.b0 = z;
+            int i3 = S2 % i2;
+            if (i3 == 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            hraVar.W = z2;
+            if (i3 != i2 - 1) {
+                z3 = false;
+            }
+            hraVar.a0 = z3;
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+        } else {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
         }
     }
 }

@@ -1,13 +1,8 @@
 package defpackage;
-
-import android.media.MediaDescription;
-import android.net.Uri;
-public abstract class fy6 {
-    public static Uri a(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaUri();
-    }
-
-    public static void b(MediaDescription.Builder builder, Uri uri) {
-        builder.setMediaUri(uri);
-    }
+public final class fy6 {
+    public long a = -9223372036854775807L;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public float d = -3.4028235E38f;
+    public float e = -3.4028235E38f;
 }

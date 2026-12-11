@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class qj2 implements w6a {
+public final class qj2 implements q6a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -35,17 +35,17 @@ public final class qj2 implements w6a {
     }
 
     @Override
-    public final v6a f(long j) {
+    public final p6a f(long j) {
         long[] jArr = this.e;
-        int f = wkc.f(jArr, j, true);
+        int f = nkc.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        y6a y6aVar = new y6a(j2, jArr2[f]);
+        s6a s6aVar = new s6a(j2, jArr2[f]);
         if (j2 < j && f != this.a - 1) {
             int i = f + 1;
-            return new v6a(y6aVar, new y6a(jArr[i], jArr2[i]));
+            return new p6a(s6aVar, new s6a(jArr[i], jArr2[i]));
         }
-        return new v6a(y6aVar, y6aVar);
+        return new p6a(s6aVar, s6aVar);
     }
 
     @Override

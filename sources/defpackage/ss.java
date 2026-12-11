@@ -31,14 +31,14 @@ public final class ss implements Application.ActivityLifecycleCallbacks {
                 this.b = false;
             }
             if (o21.a) {
-                mf4.b("switch to foreground");
+                lf4.b("switch to foreground");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((sr4) it.next()).b();
+                    ((qr4) it.next()).b();
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                 }
             }
         }
@@ -51,14 +51,14 @@ public final class ss implements Application.ActivityLifecycleCallbacks {
             this.c = SystemClock.elapsedRealtime();
             this.b = true;
             if (o21.a) {
-                mf4.b("switch to background");
+                lf4.b("switch to background");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((sr4) it.next()).a();
+                    ((qr4) it.next()).a();
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                 }
             }
         }
@@ -102,15 +102,15 @@ public final class ss implements Application.ActivityLifecycleCallbacks {
         a(activity);
         if (z) {
             a.c(true);
-            long j = ota.f;
+            long j = hta.f;
             if (j == 0) {
                 max = -1;
             } else {
                 max = (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
             }
             for (int i = 0; i < 4; i++) {
-                if (njc.h(i).o()) {
-                    Utilities.d.b(new xh7(ota.b(i), max, (byte) 22));
+                if (djc.h(i).o()) {
+                    Utilities.d.b(new jh7(hta.b(i), max, (byte) 22));
                 }
             }
         }
@@ -126,10 +126,10 @@ public final class ss implements Application.ActivityLifecycleCallbacks {
         }
         b(activity);
         if (!z && this.a == 0) {
-            ota.f = SystemClock.elapsedRealtime();
+            hta.f = SystemClock.elapsedRealtime();
             for (int i = 0; i < 4; i++) {
-                if (njc.h(i).o()) {
-                    Utilities.d.b(new lta(ota.b(i), (byte) 0));
+                if (djc.h(i).o()) {
+                    Utilities.d.b(new eta(hta.b(i), (byte) 0));
                 }
             }
         }

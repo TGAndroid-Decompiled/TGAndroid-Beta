@@ -1,39 +1,20 @@
 package defpackage;
-public abstract class w17 {
-    public abstract void e(b27 b27Var);
 
-    public void h(d27 d27Var, b27 b27Var, int i) {
-        g(b27Var);
+import android.media.MediaRouter;
+public final class w17 extends MediaRouter.VolumeCallback {
+    public final v17 a;
+
+    public w17(v17 v17Var) {
+        this.a = v17Var;
     }
 
-    public void j(d27 d27Var, b27 b27Var, int i) {
-        i();
+    @Override
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
     }
 
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(b27 b27Var) {
-    }
-
-    public void f(b27 b27Var) {
-    }
-
-    public void g(b27 b27Var) {
-    }
-
-    public void k(b27 b27Var) {
-    }
-
-    public void l(f27 f27Var) {
+    @Override
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

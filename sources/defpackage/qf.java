@@ -1,26 +1,26 @@
 package defpackage;
-public final class qf implements Runnable {
-    public final byte a;
-    public final glc b;
-    public final long c;
 
-    public qf(glc glcVar, long j, byte b) {
+import android.content.DialogInterface;
+import android.widget.EditText;
+public final class qf implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final EditText b;
+
+    public qf(EditText editText, byte b) {
         this.a = b;
-        this.b = glcVar;
-        this.c = j;
+        this.b = editText;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        long j = this.c;
-        glc glcVar = this.b;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                glcVar.a(Long.valueOf(j));
+                am.w1(editText);
                 return;
             default:
-                glcVar.a(Long.valueOf(j));
+                am.w1(editText);
                 return;
         }
     }

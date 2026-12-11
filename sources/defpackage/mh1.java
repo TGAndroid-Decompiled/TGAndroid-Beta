@@ -1,98 +1,128 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
-public final class mh1 implements glc {
-    public final byte a;
-    public final Object b;
-    public final Context c;
+import org.telegram.ui.ActionBar.e;
+public final class mh1 implements xkc {
+    public final byte a = 0;
+    public final long b;
+    public final Object c;
     public final int d;
-    public final long e;
-    public final iwb f;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public mh1(Object obj, Context context, int i, long j, iwb iwbVar, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = context;
+    public mh1(int i, long j, vy0 vy0Var, ewb ewbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.d = i;
-        this.e = j;
-        this.f = iwbVar;
+        this.f = connectedbotstarref;
+        this.g = vy0Var;
+        this.c = context;
+        this.b = j;
+        this.e = ewbVar;
     }
 
     @Override
     public final void a(Object obj) {
+        int i;
+        SpannableStringBuilder V2;
         byte b = this.a;
-        Object obj2 = this.b;
+        long j = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        Object obj4 = this.g;
+        Object obj5 = this.f;
         switch (b) {
             case 0:
-                final vy0 vy0Var = (vy0) obj2;
-                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
-                final Context context = this.c;
-                final int i = this.d;
-                final long j = this.e;
-                final iwb iwbVar = this.f;
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r8;
-                        vy0 vy0Var2 = vy0Var;
-                        TLRPC.UserFull userFull2 = userFull;
-                        switch (b2) {
-                            case 0:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    vy0Var2.dismiss();
-                                    yh1.J0(context, i, userFull2.starref_program, j, iwbVar, true);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    vy0Var2.dismiss();
-                                    yh1.J0(context, i, userFull2.starref_program, j, iwbVar, true);
-                                    return;
-                                }
-                                return;
-                        }
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj5;
+                vy0 vy0Var = (vy0) obj4;
+                Context context = (Context) obj3;
+                ewb ewbVar = (ewb) obj2;
+                TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj;
+                int i2 = this.d;
+                long j2 = this.b;
+                if (connectedbotstarref2 == null) {
+                    TLRPC.User X1 = li7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
+                    if (X1 != null) {
+                        li7.s1(i2).f3(X1, 0, true, new kh1(vy0Var, context, i2, j2, ewbVar, (byte) 1));
+                        return;
                     }
-                });
+                    return;
+                }
+                vy0Var.dismiss();
+                wh1.L0(context, i2, connectedbotstarref2, j2, ewbVar);
                 return;
             case 1:
-                final vy0 vy0Var2 = (vy0) obj2;
-                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
-                final Context context2 = this.c;
-                final int i2 = this.d;
-                final long j2 = this.e;
-                final iwb iwbVar2 = this.f;
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r8;
-                        vy0 vy0Var22 = vy0Var2;
-                        TLRPC.UserFull userFull22 = userFull2;
-                        switch (b2) {
-                            case 0:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    vy0Var22.dismiss();
-                                    yh1.J0(context2, i2, userFull22.starref_program, j2, iwbVar2, true);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    vy0Var22.dismiss();
-                                    yh1.J0(context2, i2, userFull22.starref_program, j2, iwbVar2, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                fi7 fi7Var = (fi7) obj5;
+                Context context2 = (Context) obj3;
+                ewb ewbVar2 = (ewb) obj2;
+                m41 m41Var = (m41) obj4;
+                String str = (String) obj;
+                if (str != null) {
+                    b08.g(j);
+                    fi7Var.run();
+                    q08.v(context2, this.d, ewbVar2, m41Var, str, null);
+                    return;
+                }
                 return;
             default:
-                ((vy0[]) obj2)[0].dismiss();
-                yh1.K0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj4;
+                int[] iArr = (int[]) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
+                z7c z7cVar = ((l7c) obj5).b;
+                if (tL_messages_invitedUsers2 != null) {
+                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
+                }
+                int i3 = iArr[0] + 1;
+                iArr[0] = i3;
+                if (i3 == this.d) {
+                    if (tL_messages_invitedUsers.missing_invitees.isEmpty()) {
+                        m41 b0 = m41.b0(z7cVar);
+                        TLRPC.Chat M0 = z7cVar.getMessagesController().M0(Long.valueOf(j));
+                        b0.getClass();
+                        if (arrayList.size() == 0) {
+                            V2 = null;
+                        } else if (arrayList.size() == 1) {
+                            if (ve2.V(M0)) {
+                                V2 = am.V2(jh6.a0("HasBeenAddedToChannel", null, 2131749094, "**" + rjc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                            } else {
+                                V2 = am.V2(jh6.a0("HasBeenAddedToGroup", null, 2131749093, "**" + rjc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                            }
+                        } else if (ve2.V(M0)) {
+                            V2 = am.V2(jh6.G(arrayList.size(), "AddedMembersToChannel", new Object[0]));
+                        } else {
+                            V2 = am.V2(jh6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
+                        }
+                        b0.V(arrayList, V2, null, null).j();
+                        return;
+                    }
+                    TLRPC.Chat M02 = z7cVar.getMessagesController().M0(Long.valueOf(j));
+                    i = ((e) z7cVar).currentAccount;
+                    ck.f(i, M02, tL_messages_invitedUsers);
+                    return;
+                }
                 return;
         }
+    }
+
+    public mh1(long j, fi7 fi7Var, Context context, int i, ewb ewbVar, m41 m41Var) {
+        this.b = j;
+        this.f = fi7Var;
+        this.c = context;
+        this.d = i;
+        this.e = ewbVar;
+        this.g = m41Var;
+    }
+
+    public mh1(l7c l7cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
+        this.f = l7cVar;
+        this.g = tL_messages_invitedUsers;
+        this.c = iArr;
+        this.d = i;
+        this.e = arrayList;
+        this.b = j;
     }
 }

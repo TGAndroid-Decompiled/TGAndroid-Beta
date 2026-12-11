@@ -1,29 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public class im9 implements Parcelable {
-    public static final Parcelable.Creator<im9> CREATOR = new e37((byte) 18);
-    public pq5 a;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class im9 implements TextWatcher {
+    public final jm9 a;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public im9(jm9 jm9Var) {
+        this.a = jm9Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            pq5 pq5Var = this.a;
-            if (pq5Var == null) {
-                pq5Var = new hm9(this);
-                this.a = pq5Var;
+    public final void afterTextChanged(Editable editable) {
+        jm9 jm9Var = this.a;
+        if (jm9Var.Z1 != null) {
+            jm9Var.Z1 = null;
+            jm9Var.W1.i(jh6.M0(2131754044, null), true, true);
+            rhc rhcVar = jm9Var.Q1;
+            if (rhcVar != null) {
+                rhcVar.O(true);
             }
-            parcel.writeStrongBinder(pq5Var.asBinder());
         }
+        jm9Var.T0();
     }
 
-    public void a(int i, Bundle bundle) {
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

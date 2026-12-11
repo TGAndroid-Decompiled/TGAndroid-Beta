@@ -1,4 +1,3 @@
 package defpackage;
-public interface op5 {
-    void c(int i);
+public final class op5 extends qp5 {
 }

@@ -1,39 +1,35 @@
 package defpackage;
-public final class as3 implements e59 {
-    public static final Object c = new Object();
-    public volatile e59 a;
-    public volatile Object b;
 
-    public static e59 a(e59 e59Var) {
-        if (e59Var instanceof as3) {
-            return e59Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = e59Var;
-        return obj;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+public final class as3 extends vh0 {
+    public fs3 d;
+
+    @Override
+    public final df9 a() {
+        fs3 fs3Var = new fs3(djc.t0, this.a);
+        this.d = fs3Var;
+        fs3Var.r = this;
+        return fs3Var;
     }
 
     @Override
-    public final Object mo9get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo9get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        fs3 fs3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = fs3Var.f;
+        hs3 hs3Var = new hs3(context, fs3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            hs3Var.a((gs3) arrayList.get(i4));
+            hs3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, Integer.MIN_VALUE));
+            ((gs3) arrayList.get(i4)).e = i3;
+            i3 += hs3Var.getMeasuredHeight();
         }
-        return obj2;
+        fs3Var.n = i3;
     }
 }

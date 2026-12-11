@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class q90 extends l13 {
+public final class q90 extends j13 {
     public final List a;
     public final String b;
 
@@ -12,8 +12,8 @@ public final class q90 extends l13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof l13) {
-                q90 q90Var = (q90) ((l13) obj);
+            if (obj instanceof j13) {
+                q90 q90Var = (q90) ((j13) obj);
                 if (this.a.equals(q90Var.a)) {
                     String str = q90Var.b;
                     String str2 = this.b;
@@ -51,6 +51,6 @@ public final class q90 extends l13 {
         StringBuilder sb = new StringBuilder("FilesPayload{files=");
         sb.append(this.a);
         sb.append(", orgId=");
-        return k10.k(sb, this.b, "}");
+        return j10.k(sb, this.b, "}");
     }
 }

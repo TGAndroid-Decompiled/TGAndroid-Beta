@@ -1,4 +1,4 @@
 package defpackage;
 public interface bnc {
-    void a(dj4 dj4Var);
+    public static final dh9 a = bu5.u(new rrf((byte) 28));
 }

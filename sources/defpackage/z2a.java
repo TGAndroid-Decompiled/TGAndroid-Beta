@@ -1,132 +1,180 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-public abstract class z2a extends HorizontalScrollView {
-    public boolean a;
-    public LinearLayout b;
-    public ValueAnimator c;
-    public boolean d;
-    public int e;
-    public ValueAnimator f;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Timer;
+public abstract class z2a extends xe9 {
+    public boolean E;
+    public int F;
+    public int G;
+    public ArrayList H;
+    public ArrayList I;
+    public String J;
+    public int K;
+    public Context c;
+    public ArrayList d;
+    public ArrayList e;
+    public g3a f;
+    public vn6 h;
+    public Timer n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public long y;
 
-    public z2a(Context context) {
-        super(context);
-        this.e = -1;
-    }
-
-    public final void a(int i) {
-        if (this.e != i) {
-            this.e = i;
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            if (getScrollX() == i) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new f09(this, (byte) 23));
-            this.f.setInterpolator(t63.h);
-            this.f.setDuration(250L);
-            this.f.addListener(new h39(this, (byte) 10));
-            this.f.start();
+    @Override
+    public final boolean D(zf9 zf9Var) {
+        int i = zf9Var.f;
+        if (i != 0 && i != 2 && i != 3) {
+            return false;
         }
+        return true;
     }
 
-    public final void b(int i, int i2) {
-        int measuredWidth;
-        if (getChildCount() > 0) {
-            int M = bm.M(50.0f);
-            if (i < getScrollX() + M) {
-                measuredWidth = i - M;
+    public final Object E(int i) {
+        int size = this.d.size();
+        int size2 = this.I.size();
+        g3a g3aVar = this.f;
+        int size3 = g3aVar.e.size();
+        ArrayList arrayList = g3aVar.j;
+        int size4 = arrayList.size();
+        if (i >= 0 && i < size) {
+            return this.d.get(i);
+        }
+        int i2 = i - size;
+        if (size2 > 0) {
+            if (i2 != 0) {
+                if (i2 > 0 && i2 <= size2) {
+                    return this.I.get(i2 - 1);
+                }
+                i2 -= size2 + 1;
             } else {
-                if (i2 > (getMeasuredWidth() - M) + getScrollX()) {
-                    measuredWidth = (i2 - getMeasuredWidth()) + M;
-                } else {
-                    return;
-                }
+                return null;
             }
-            a(r2f.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
+        }
+        if (i2 >= 0 && i2 < size4) {
+            return arrayList.get(i2);
+        }
+        int i3 = i2 - size4;
+        if (i3 > 0 && i3 <= size3) {
+            return g3aVar.e.get(i3 - 1);
+        }
+        return null;
+    }
+
+    public abstract void F();
+
+    public final void G(String str) {
+        try {
+            Timer timer = this.n;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+        this.d.clear();
+        this.I.clear();
+        this.e.clear();
+        if (this.r) {
+            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
+        }
+        f();
+        if (!TextUtils.isEmpty(str)) {
+            Timer timer2 = new Timer();
+            this.n = timer2;
+            timer2.schedule(new m03(this, str, (byte) 3), 200L, 300L);
         }
     }
 
-    public final void c() {
-        boolean z;
-        boolean z2;
-        qm qmVar;
-        hm hmVar;
-        ia9 ia9Var;
-        ValueAnimator valueAnimator;
-        int childCount = this.b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = this.b.getChildAt(i);
-            if (childAt instanceof h14) {
-                h14 h14Var = (h14) childAt;
-                if (childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning())) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!h14Var.E && z && (ia9Var = h14Var.e) != null && !ia9Var.l0 && !z2) {
-                    h14Var.e.P(true, 0.0f);
-                    h14Var.e.start();
-                }
-                if (h14Var.E != z) {
-                    h14Var.E = z;
-                    if (z) {
-                        h14Var.invalidate();
-                        dt8 dt8Var = h14Var.f;
-                        if (dt8Var != null) {
-                            dt8Var.invalidate();
-                        }
-                        dt8 dt8Var2 = h14Var.f;
-                        if (dt8Var2 != null && (qmVar = h14Var.x) != null && (hmVar = qmVar.k) != null) {
-                            dt8Var2.setImageReceiver(hmVar);
-                        }
-                        lf0 lf0Var = h14Var.d;
-                        if (lf0Var != null) {
-                            lf0Var.invalidate();
+    @Override
+    public final int b() {
+        g3a g3aVar = this.f;
+        this.K = -1;
+        int size = this.d.size();
+        if (!this.I.isEmpty()) {
+            this.K = size;
+            size += this.I.size() + 1;
+        }
+        int size2 = g3aVar.e.size();
+        if (size2 != 0) {
+            size += size2 + 1;
+        }
+        int size3 = g3aVar.j.size();
+        if (size3 != 0) {
+            return size + size3;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        Object E = E(i);
+        if (E == null) {
+            return 1;
+        }
+        if (E instanceof String) {
+            if ("section".equals((String) E)) {
+                return 1;
+            }
+            return 2;
+        } else if (E instanceof mx2) {
+            return 3;
+        } else {
+            return 0;
+        }
+    }
+
+    @Override
+    public final void t(defpackage.zf9 r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z2a.t(zf9, int):void");
+    }
+
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        b39 b39Var;
+        View view;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            view = new btb(16, context, false);
+                        } else {
+                            ao4 ao4Var = new ao4(context, null);
+                            ao4Var.setIsSingleCell(true);
+                            ao4Var.setViewType(29);
+                            hxb.h(jwb.d6, null, ao4Var);
+                            b39Var = ao4Var;
                         }
                     } else {
-                        h14Var.b();
+                        view = new n82(context, (byte) 23);
+                        view.setId(9);
+                        view.setTag(-33024);
                     }
-                    h14Var.c();
+                    return new zf9(view);
                 }
+                b39 b39Var2 = new b39(context, null);
+                b39Var2.N0 = true;
+                b39Var2.F0 = true;
+                b39Var = b39Var2;
+            } else {
+                ab5 ab5Var = new ab5(26, null, context);
+                ab5Var.setNoBackground(true);
+                b39Var = ab5Var;
             }
+        } else {
+            b39 b39Var3 = new b39(context, null);
+            b39Var3.N0 = true;
+            b39Var3.F0 = true;
+            b39Var = b39Var3;
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
-            requestDisallowInterceptTouchEvent(false);
-        }
-        c();
-    }
-
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
-            motionEvent.getAction();
-        }
-        return super.onTouchEvent(motionEvent);
+        view = b39Var;
+        return new zf9(view);
     }
 }

@@ -1,48 +1,36 @@
 package defpackage;
-public final class etd extends mqd {
-    public static final etd r = new etd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public etd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class etd extends azd implements Serializable {
+    public final Comparator a;
+
+    public etd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
     @Override
-    public final Object get(int i) {
-        qjf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof etd) {
+            return this.a.equals(((etd) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final int i() {
-        return this.n;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,9 +1,11 @@
 package defpackage;
 
-import android.view.View;
-public final class yt9 implements View.OnLongClickListener {
-    @Override
-    public final boolean onLongClick(View view) {
-        return true;
-    }
+import java.io.Serializable;
+public final class yt9 {
+    public int a;
+    public long b;
+    public Object c;
+    public Serializable d;
+    public Object e;
+    public Object f;
 }

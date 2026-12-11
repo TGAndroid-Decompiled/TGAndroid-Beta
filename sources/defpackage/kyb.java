@@ -1,19 +1,28 @@
 package defpackage;
+public final class kyb implements ryb {
+    public boolean a;
+    public final hw1 b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kyb extends AnimatorListenerAdapter {
-    public final dzb a;
-
-    public kyb(dzb dzbVar) {
-        this.a = dzbVar;
+    public kyb(hw1 hw1Var, boolean z) {
+        this.b = hw1Var;
+        this.a = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        dzb dzbVar = this.a;
-        if (dzbVar.Y0 == null) {
-            dzbVar.L0[0].setVisibility(4);
-        }
+    public final boolean b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final void y(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        fw1 fw1Var = this.b.Ha;
+        fw1Var.r(fw1Var.f, fw1Var.g, z, Boolean.valueOf(z2), false);
     }
 }

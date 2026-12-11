@@ -22,15 +22,15 @@ public final class we5 {
     public final void a() {
         byte b = this.i;
         if (xe5.c1(b)) {
-            this.a = j07.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.a = xz6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
             this.b = 1.0f;
         } else if (b == 1) {
             SecureRandom secureRandom = Utilities.b;
-            this.a = j07.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = j07.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+            this.a = xz6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = xz6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
         } else {
             SecureRandom secureRandom2 = Utilities.b;
-            this.a = k10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.a = j10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
             this.b = secureRandom2.nextInt(100) / 100.0f;
         }
     }
@@ -60,7 +60,7 @@ public final class we5 {
             this.f = f7;
             f6 = f7;
         }
-        float interpolation = t63.g.getInterpolation(f6 / f7);
+        float interpolation = r63.g.getInterpolation(f6 / f7);
         float f8 = i3;
         float f9 = this.c;
         float f10 = (((((this.a - f9) * interpolation) + f9) * f8) + i2) - 200.0f;
@@ -75,7 +75,7 @@ public final class we5 {
             }
             f5 = f2;
         }
-        float M = (bm.M(122.0f) / 400.0f) * f5;
+        float M = (am.M(122.0f) / 400.0f) * f5;
         Matrix matrix = this.h;
         matrix.reset();
         matrix.postTranslate(f10, f12);

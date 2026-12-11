@@ -1,32 +1,25 @@
 package defpackage;
 public final class yo9 implements Runnable {
     public final byte a;
-    public final jq9 b;
+    public final cq9 b;
     public final int c;
+    public final int d;
 
-    public yo9(jq9 jq9Var, int i, byte b) {
+    public yo9(cq9 cq9Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = jq9Var;
+        this.b = cq9Var;
         this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        jq9 jq9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                jq9Var.l4(i);
-                return;
-            case 1:
-                jq9Var.k4(i);
-                return;
-            case 2:
-                jq9Var.m4(i);
+                this.b.b2(this.c, this.d);
                 return;
             default:
-                jq9Var.scrollBy(0, i);
+                this.b.n4(this.c, this.d);
                 return;
         }
     }

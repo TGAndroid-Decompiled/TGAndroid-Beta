@@ -1,79 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class aa8 extends LinearLayout {
-    public boolean a;
-    public final int b;
-    public final int[] c;
-    public final int[] d;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
+public final class aa8 implements TextWatcher {
+    public final byte a;
+    public final p b;
 
-    public aa8(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public aa8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View childAt;
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = bm.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
-            }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) childAt.getTag(2131296741)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
-            }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt2 = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt2.getLayoutParams();
-                    if (((Integer) childAt2.getTag(2131296741)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
+                    pVar.H0(false);
+                    return;
                 }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
+                return;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.n0) {
+                    pVar.n0 = true;
+                    String i = qe8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
+                    sl5 sl5Var = (sl5) pVar.f[9];
+                    if (i.length() == 0) {
+                        sl5Var.setHintText((String) null);
+                        sl5Var.setHint(jh6.M0(2131747030, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        pVar.f[8].setText(substring);
+                                        str = i.substring(i2) + pVar.f[9].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
+                            sl5Var.setHintText(str2.replace('X', (char) 8211));
+                            sl5Var.setHint((CharSequence) null);
+                        } else {
+                            sl5Var.setHintText((String) null);
+                            sl5Var.setHint(jh6.M0(2131747030, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            sl5Var.requestFocus();
+                            sl5Var.setText(str);
+                            sl5Var.setSelection(sl5Var.length());
+                        }
+                    }
+                    pVar.n0 = false;
+                    return;
+                }
+                return;
         }
-        this.a = false;
-        super.onMeasure(i, i2);
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

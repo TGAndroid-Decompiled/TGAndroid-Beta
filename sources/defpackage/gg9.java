@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class gg9 {
+
+import java.io.Serializable;
+public final class gg9 implements Serializable {
+    public boolean a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

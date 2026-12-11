@@ -1,393 +1,180 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Looper;
-import android.util.AttributeSet;
-import android.view.View;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayDeque;
+import android.os.Trace;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.PriorityQueue;
-import java.util.WeakHashMap;
-public final class cy4 {
-    public int a;
-    public final Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+import java.util.Collections;
+import java.util.concurrent.TimeUnit;
+public final class cy4 implements Runnable {
+    public static final ThreadLocal e = new ThreadLocal();
+    public static final uz6 f = new uz6((byte) 7);
+    public ArrayList a;
+    public long b;
+    public long c;
+    public ArrayList d;
 
-    public cy4() {
-        this.b = new tg8();
-        this.c = new tg8();
-        this.d = new tg8();
-        this.e = new tg8();
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(800);
-        this.f = allocateDirect;
-        allocateDirect.order(ByteOrder.LITTLE_ENDIAN);
-    }
-
-    public final void a(long r10, defpackage.z58 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cy4.a(long, z58):void");
-    }
-
-    public final void b() {
-        View view = (View) this.b;
-        Drawable background = view.getBackground();
-        if (background != null) {
-            if (((o54) this.d) != null) {
-                o54 o54Var = (o54) this.f;
-                o54 o54Var2 = o54Var;
-                if (o54Var == null) {
-                    Object obj = new Object();
-                    this.f = obj;
-                    o54Var2 = obj;
-                }
-                o54Var2.c = null;
-                o54Var2.b = false;
-                o54Var2.d = null;
-                o54Var2.a = false;
-                WeakHashMap weakHashMap = aqc.a;
-                ColorStateList c = spc.c(view);
-                if (c != null) {
-                    o54Var2.b = true;
-                    o54Var2.c = c;
-                }
-                PorterDuff.Mode d = spc.d(view);
-                if (d != null) {
-                    o54Var2.a = true;
-                    o54Var2.d = d;
-                }
-                if (o54Var2.b || o54Var2.a) {
-                    int[] drawableState = view.getDrawableState();
-                    PorterDuff.Mode mode = eq.b;
-                    rl9.n(background, o54Var2, drawableState);
-                    return;
-                }
-            }
-            o54 o54Var3 = (o54) this.e;
-            if (o54Var3 != null) {
-                int[] drawableState2 = view.getDrawableState();
-                PorterDuff.Mode mode2 = eq.b;
-                rl9.n(background, o54Var3, drawableState2);
-                return;
-            }
-            o54 o54Var4 = (o54) this.d;
-            if (o54Var4 != null) {
-                int[] drawableState3 = view.getDrawableState();
-                PorterDuff.Mode mode3 = eq.b;
-                rl9.n(background, o54Var4, drawableState3);
+    public static zf9 c(RecyclerView recyclerView, int i, long j) {
+        int T = recyclerView.e.T();
+        for (int i2 = 0; i2 < T; i2++) {
+            zf9 V = RecyclerView.V(recyclerView.e.S(i2));
+            if (V.c == i && !V.h()) {
+                return null;
             }
         }
-    }
-
-    public final void c() {
-        ByteBuffer byteBuffer = (ByteBuffer) this.f;
-        byteBuffer.position(0);
-        tg8 tg8Var = (tg8) this.b;
-        if (tg8Var.f == null) {
-            tg8Var.a();
-        }
-        float[] fArr = tg8Var.f;
-        tg8 tg8Var2 = (tg8) this.c;
-        if (tg8Var2.f == null) {
-            tg8Var2.a();
-        }
-        float[] fArr2 = tg8Var2.f;
-        tg8 tg8Var3 = (tg8) this.d;
-        if (tg8Var3.f == null) {
-            tg8Var3.a();
-        }
-        float[] fArr3 = tg8Var3.f;
-        tg8 tg8Var4 = (tg8) this.e;
-        if (tg8Var4.f == null) {
-            tg8Var4.a();
-        }
-        float[] fArr4 = tg8Var4.f;
-        for (int i = 0; i < 200; i++) {
-            byteBuffer.put((byte) (fArr2[i] * 255.0f));
-            byteBuffer.put((byte) (fArr3[i] * 255.0f));
-            byteBuffer.put((byte) (fArr4[i] * 255.0f));
-            byteBuffer.put((byte) (fArr[i] * 255.0f));
-        }
-        byteBuffer.position(0);
-    }
-
-    public final void d(int i) {
-        ArrayList arrayList;
-        PriorityQueue priorityQueue = (PriorityQueue) this.e;
-        while (priorityQueue.size() > i) {
-            vi9 vi9Var = (vi9) priorityQueue.poll();
-            String str = wkc.a;
-            int i2 = 0;
-            while (true) {
-                arrayList = vi9Var.a;
-                if (i2 >= arrayList.size()) {
-                    break;
-                }
-                ((wi9) this.b).q(vi9Var.b, (z58) arrayList.get(i2));
-                ((ArrayDeque) this.c).push((z58) arrayList.get(i2));
-                i2++;
-            }
-            arrayList.clear();
-            vi9 vi9Var2 = (vi9) this.f;
-            if (vi9Var2 != null && vi9Var2.b == vi9Var.b) {
-                this.f = null;
-            }
-            ((ArrayDeque) this.d).push(vi9Var);
-        }
-    }
-
-    public final tlc e(wd4 wd4Var) {
-        xo3 b = ((c67) this.b).b(null, null);
-        HashMap hashMap = (HashMap) b.d;
-        xw4[] xw4VarArr = (xw4[]) b.b;
-        xw4[] l = l(xw4VarArr);
-        xw4[] xw4VarArr2 = (xw4[]) b.c;
-        xw4[] l2 = l(xw4VarArr2);
-        l23 l23Var = xw4.k;
-        Arrays.sort(l, l23Var);
-        Arrays.sort(l2, l23Var);
-        int length = xw4VarArr.length + xw4VarArr2.length;
-        this.f = wd4Var;
-        xx4 xx4Var = (xx4) this.e;
-        if (xx4Var != null && Arrays.equals(l, xx4Var.a) && Arrays.equals(l2, ((xx4) this.e).b) && hashMap.equals(((xx4) this.e).c) && ((wx4) this.c).equals(((xx4) this.e).d)) {
-            return null;
-        }
-        return k(l, l2, hashMap, true, length);
-    }
-
-    public final ColorStateList f() {
-        o54 o54Var = (o54) this.e;
-        if (o54Var != null) {
-            return (ColorStateList) o54Var.c;
-        }
-        return null;
-    }
-
-    public final PorterDuff.Mode g() {
-        o54 o54Var = (o54) this.e;
-        if (o54Var != null) {
-            return (PorterDuff.Mode) o54Var.d;
-        }
-        return null;
-    }
-
-    public final void h(AttributeSet attributeSet, int i) {
-        ColorStateList i2;
-        View view = (View) this.b;
-        Context context = view.getContext();
-        int[] iArr = da9.z;
-        kv9 v = kv9.v(context, attributeSet, iArr, i);
-        TypedArray typedArray = (TypedArray) v.c;
-        View view2 = (View) this.b;
-        aqc.k(view2, view2.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
+        mj2 mj2Var = recyclerView.b;
         try {
-            if (typedArray.hasValue(0)) {
-                this.a = typedArray.getResourceId(0, -1);
-                eq eqVar = (eq) this.c;
-                Context context2 = view.getContext();
-                int i3 = this.a;
-                synchronized (eqVar) {
-                    i2 = eqVar.a.i(context2, i3);
-                }
-                if (i2 != null) {
-                    n(i2);
+            recyclerView.k0();
+            zf9 k = mj2Var.k(i, j);
+            if (k != null) {
+                if (k.g() && !k.h()) {
+                    mj2Var.h(k.a);
+                } else {
+                    mj2Var.a(k, false);
                 }
             }
-            if (typedArray.hasValue(1)) {
-                spc.f(view, v.l(1));
-            }
-            if (typedArray.hasValue(2)) {
-                spc.g(view, nt3.b(typedArray.getInt(2, -1), null));
-            }
+            return k;
+        } catch (Exception e2) {
+            lf4.g(e2, true);
+            am.f3(new wk4(recyclerView, (byte) 15));
+            return null;
         } finally {
-            v.y();
+            recyclerView.l0(false);
         }
     }
 
-    public final void i() {
-        this.a = -1;
-        n(null);
-        b();
+    public final void a(RecyclerView recyclerView, int i, int i2) {
+        if (recyclerView.H && this.b == 0) {
+            this.b = recyclerView.getNanoTime();
+            recyclerView.post(this);
+        }
+        po poVar = recyclerView.u0;
+        poVar.c = i;
+        poVar.d = i2;
     }
 
-    public final void j(int i) {
-        ColorStateList colorStateList;
-        this.a = i;
-        eq eqVar = (eq) this.c;
-        if (eqVar != null) {
-            Context context = ((View) this.b).getContext();
-            synchronized (eqVar) {
-                colorStateList = eqVar.a.i(context, i);
+    public final void b(long j) {
+        by4 by4Var;
+        RecyclerView recyclerView;
+        long j2;
+        RecyclerView recyclerView2;
+        by4 by4Var2;
+        boolean z;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.a;
+        int size = arrayList2.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            RecyclerView recyclerView3 = (RecyclerView) arrayList2.get(i2);
+            int windowVisibility = recyclerView3.getWindowVisibility();
+            po poVar = recyclerView3.u0;
+            if (windowVisibility == 0) {
+                poVar.c(recyclerView3, false);
+                i += poVar.e;
             }
-        } else {
-            colorStateList = null;
         }
-        n(colorStateList);
-        b();
-    }
-
-    public final tlc k(xw4[] xw4VarArr, xw4[] xw4VarArr2, HashMap hashMap, boolean z, int i) {
-        HashMap hashMap2 = new HashMap();
-        for (xw4 xw4Var : xw4VarArr) {
-            hashMap2.put(Integer.valueOf(xw4Var.b), (String) hashMap.get(Integer.valueOf(xw4Var.b)));
-        }
-        for (xw4 xw4Var2 : xw4VarArr2) {
-            hashMap2.put(Integer.valueOf(xw4Var2.b), (String) hashMap.get(Integer.valueOf(xw4Var2.b)));
-        }
-        this.a++;
-        xx4 b = xx4.b(xw4VarArr, xw4VarArr2, hashMap2, (String) this.d, (wx4) this.c, (xx4) this.e);
-        this.e = b;
-        ?? obj = new Object();
-        obj.c = b;
-        obj.a = z;
-        obj.b = i;
-        return obj;
-    }
-
-    public final xw4[] l(xw4[] xw4VarArr) {
-        xw4[] xw4VarArr2 = (xw4[]) xw4VarArr.clone();
-        if (((xx4) this.e) != null) {
-            for (int i = 0; i < xw4VarArr2.length; i++) {
-                xw4 xw4Var = xw4VarArr2[i];
-                xw4 c = ((xx4) this.e).c(xw4Var.a, xw4Var.c);
-                if (c != null && c.c(xw4VarArr2[i])) {
-                    xw4VarArr2[i] = c;
+        arrayList.ensureCapacity(i);
+        int i3 = 0;
+        for (int i4 = 0; i4 < size; i4++) {
+            RecyclerView recyclerView4 = (RecyclerView) arrayList2.get(i4);
+            if (recyclerView4.getWindowVisibility() == 0) {
+                po poVar2 = recyclerView4.u0;
+                int abs = Math.abs(poVar2.d) + Math.abs(poVar2.c);
+                for (int i5 = 0; i5 < (poVar2.e << 1); i5 += 2) {
+                    if (i3 >= arrayList.size()) {
+                        Object obj = new Object();
+                        arrayList.add(obj);
+                        by4Var2 = obj;
+                    } else {
+                        by4Var2 = (by4) arrayList.get(i3);
+                    }
+                    int[] iArr = poVar2.b;
+                    int i6 = iArr[i5 + 1];
+                    if (i6 <= abs) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    by4Var2.a = z;
+                    by4Var2.b = abs;
+                    by4Var2.c = i6;
+                    by4Var2.d = recyclerView4;
+                    by4Var2.e = iArr[i5];
+                    i3++;
                 }
             }
         }
-        return xw4VarArr2;
-    }
-
-    public final void m(Runnable runnable) {
-        kpb kpbVar = (kpb) this.b;
-        if (!kpbVar.a.getLooper().getThread().isAlive()) {
-            return;
-        }
-        kpbVar.e(runnable);
-    }
-
-    public final void n(ColorStateList colorStateList) {
-        if (colorStateList != null) {
-            o54 o54Var = (o54) this.d;
-            o54 o54Var2 = o54Var;
-            if (o54Var == null) {
-                Object obj = new Object();
-                this.d = obj;
-                o54Var2 = obj;
+        Collections.sort(arrayList, f);
+        for (int i7 = 0; i7 < arrayList.size() && (recyclerView = (by4Var = (by4) arrayList.get(i7)).d) != null; i7++) {
+            if (by4Var.a) {
+                j2 = Long.MAX_VALUE;
+            } else {
+                j2 = j;
             }
-            o54Var2.c = colorStateList;
-            o54Var2.b = true;
-        } else {
-            this.d = null;
-        }
-        b();
-    }
-
-    public final void o(int i) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        p5f.p(z);
-        this.a = i;
-        d(i);
-    }
-
-    public final void p(ColorStateList colorStateList) {
-        o54 o54Var = (o54) this.e;
-        o54 o54Var2 = o54Var;
-        if (o54Var == null) {
-            Object obj = new Object();
-            this.e = obj;
-            o54Var2 = obj;
-        }
-        o54Var2.c = colorStateList;
-        o54Var2.b = true;
-        b();
-    }
-
-    public final void q(PorterDuff.Mode mode) {
-        o54 o54Var = (o54) this.e;
-        o54 o54Var2 = o54Var;
-        if (o54Var == null) {
-            Object obj = new Object();
-            this.e = obj;
-            o54Var2 = obj;
-        }
-        o54Var2.d = mode;
-        o54Var2.a = true;
-        b();
-    }
-
-    public final boolean r() {
-        if (((tg8) this.b).b() && ((tg8) this.c).b() && ((tg8) this.d).b() && ((tg8) this.e).b()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final defpackage.tlc s(int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cy4.s(int):tlc");
-    }
-
-    public final void t(Object obj) {
-        Object obj2 = this.e;
-        this.e = obj;
-        if (!obj2.equals(obj)) {
-            b94 b94Var = ((s84) this.d).b;
-            ((Integer) obj2).getClass();
-            int intValue = ((Integer) obj).intValue();
-            b94Var.y1();
-            b94Var.l.h.b(40, intValue, 0).b();
-            b94Var.m.e(21, new te(intValue, (byte) 4));
+            zf9 c = c(recyclerView, by4Var.e, j2);
+            if (c != null && c.b != null && c.g() && !c.h() && (recyclerView2 = (RecyclerView) c.b.get()) != null) {
+                if (recyclerView2.R && recyclerView2.e.T() != 0) {
+                    recyclerView2.s0();
+                }
+                po poVar3 = recyclerView2.u0;
+                poVar3.c(recyclerView2, true);
+                if (poVar3.e != 0) {
+                    try {
+                        int i8 = t9c.a;
+                        Trace.beginSection("RV Nested Prefetch");
+                        wf9 wf9Var = recyclerView2.v0;
+                        df9 df9Var = recyclerView2.x;
+                        wf9Var.d = (byte) 1;
+                        wf9Var.e = df9Var.b();
+                        wf9Var.g = false;
+                        wf9Var.h = false;
+                        wf9Var.i = false;
+                        for (int i9 = 0; i9 < (poVar3.e << 1); i9 += 2) {
+                            c(recyclerView2, poVar3.b[i9], j);
+                        }
+                        Trace.endSection();
+                    } catch (Throwable th) {
+                        int i10 = t9c.a;
+                        Trace.endSection();
+                        throw th;
+                    }
+                } else {
+                    continue;
+                }
+            }
+            by4Var.a = false;
+            by4Var.b = 0;
+            by4Var.c = 0;
+            by4Var.d = null;
+            by4Var.e = 0;
         }
     }
 
-    public cy4(c67 c67Var, wx4 wx4Var, String str) {
-        this.b = c67Var;
-        this.c = wx4Var;
-        this.d = str;
-    }
-
-    public cy4(wi9 wi9Var) {
-        this.b = wi9Var;
-        this.c = new ArrayDeque();
-        this.d = new ArrayDeque();
-        this.e = new PriorityQueue();
-        this.a = -1;
-    }
-
-    public cy4(Object obj, Looper looper, Looper looper2, ipb ipbVar, s84 s84Var) {
-        this.b = ipbVar.a(looper, null);
-        this.c = ipbVar.a(looper2, null);
-        this.e = obj;
-        this.f = obj;
-        this.d = s84Var;
-    }
-
-    public cy4(int[] iArr, gac[] gacVarArr, int[] iArr2, int[][][] iArr3, gac gacVar) {
-        this.b = iArr;
-        this.c = gacVarArr;
-        this.e = iArr3;
-        this.d = iArr2;
-        this.f = gacVar;
-        this.a = iArr.length;
-    }
-
-    public cy4(View view) {
-        this.a = -1;
-        this.b = view;
-        this.c = eq.a();
+    @Override
+    public final void run() {
+        ArrayList arrayList = this.a;
+        try {
+            int i = t9c.a;
+            Trace.beginSection("RV Prefetch");
+            if (!arrayList.isEmpty()) {
+                int size = arrayList.size();
+                long j = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    RecyclerView recyclerView = (RecyclerView) arrayList.get(i2);
+                    if (recyclerView.getWindowVisibility() == 0) {
+                        j = Math.max(recyclerView.getDrawingTime(), j);
+                    }
+                }
+                if (j != 0) {
+                    b(TimeUnit.MILLISECONDS.toNanos(j) + this.c);
+                }
+            }
+            this.b = 0L;
+            Trace.endSection();
+        } catch (Throwable th) {
+            this.b = 0L;
+            int i3 = t9c.a;
+            Trace.endSection();
+            throw th;
+        }
     }
 }

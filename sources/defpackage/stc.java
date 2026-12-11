@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
-public final class stc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.VoIPService;
+public final class stc implements Runnable {
     public final byte a;
-    public final vtc b;
+    public final VoIPService b;
+    public final int c;
 
-    public stc(vtc vtcVar, byte b) {
+    public stc(VoIPService voIPService, int i, byte b) {
         this.a = b;
-        this.b = vtcVar;
+        this.b = voIPService;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        vtc vtcVar = this.b;
+        int i = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = vtcVar.d;
-                layoutParams.x = (int) floatValue;
-                bm.Q3(vtcVar.c, vtcVar.a, layoutParams);
+                voIPService.lambda$startGroupCall$28(i);
+                return;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                return;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                return;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                return;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = vtcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                bm.Q3(vtcVar.c, vtcVar.a, layoutParams2);
+                voIPService.lambda$updateConnectionState$78(i);
                 return;
         }
     }

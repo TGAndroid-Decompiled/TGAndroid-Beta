@@ -1,53 +1,113 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class u93 extends InputStream {
-    public final q93 a;
-    public final w93 b;
-    public boolean d = false;
-    public boolean e = false;
-    public final byte[] c = new byte[1];
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+public final class u93 {
+    public static final int i = 0;
+    public final Uri a;
+    public final byte b;
+    public final byte[] c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final String g;
+    public final byte h;
 
-    public u93(q93 q93Var, w93 w93Var) {
-        this.a = q93Var;
-        this.b = w93Var;
+    static {
+        ny6.a("media3.datasource");
     }
 
-    @Override
-    public final void close() {
-        if (!this.e) {
-            this.a.close();
-            this.e = true;
+    public u93(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        g5f.f(z);
+        if (j >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        g5f.f(z2);
+        g5f.f((j2 > 0 || j2 == -1) ? true : z3);
+        uri.getClass();
+        this.a = uri;
+        this.b = i2;
+        this.c = (bArr == null || bArr.length == 0) ? null : null;
+        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
+        this.e = j;
+        this.f = j2;
+        this.g = str;
+        this.h = i3;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        p5f.p(!this.e);
-        boolean z = this.d;
-        q93 q93Var = this.a;
-        if (!z) {
-            q93Var.open(this.b);
-            this.d = true;
-        }
-        int read = q93Var.read(bArr, i, i2);
-        if (read == -1) {
-            return -1;
-        }
-        return read;
+    public final t93 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        return obj;
     }
 
-    @Override
-    public final int read(byte[] bArr) {
-        return read(bArr, 0, bArr.length);
+    public final u93 b(long j) {
+        long j2 = this.f;
+        long j3 = -1;
+        if (j2 != -1) {
+            j3 = j2 - j;
+        }
+        long j4 = j3;
+        if (j == 0 && j2 == j4) {
+            return this;
+        }
+        String str = this.g;
+        byte b = this.h;
+        return new u93(this.a, this.b, this.c, this.d, this.e + j, j4, str, b);
     }
 
-    @Override
-    public final int read() {
-        byte[] bArr = this.c;
-        if (read(bArr, 0, bArr.length) == -1) {
-            return -1;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("DataSpec[");
+        byte b = this.b;
+        if (b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    str = "HEAD";
+                } else {
+                    xpb.b();
+                    return null;
+                }
+            } else {
+                str = "POST";
+            }
+        } else {
+            str = "GET";
         }
-        return bArr[0] & 255;
+        sb.append(str);
+        sb.append(" ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.e);
+        sb.append(", ");
+        sb.append(this.f);
+        sb.append(", ");
+        sb.append(this.g);
+        sb.append(", ");
+        return gp9.l(sb, this.h, "]");
+    }
+
+    public u93(long j, Uri uri) {
+        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
     }
 }

@@ -1,8 +1,6 @@
 package defpackage;
+public interface zh7 {
+    void a();
 
-import java.util.ArrayList;
-public final class zh7 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public int c;
+    void m(boolean z);
 }

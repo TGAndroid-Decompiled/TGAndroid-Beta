@@ -1,36 +1,16 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.widget.FrameLayout;
-public final class gt1 implements Runnable {
-    public final byte a;
-    public final kw1 b;
+public final class gt1 extends ey3 {
+    public final hw1 O;
 
-    public gt1(kw1 kw1Var, byte b) {
-        this.a = b;
-        this.b = kw1Var;
+    public gt1(hw1 hw1Var, hw1 hw1Var2, FrameLayout frameLayout, fs1 fs1Var, int i, long j, long j2) {
+        super(hw1Var2, frameLayout, fs1Var, i, j, j2);
+        this.O = hw1Var;
     }
 
     @Override
-    public final void run() {
-        g12 g12Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        kw1 kw1Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = kw1Var.ua;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    kw1Var.ua.start();
-                    return;
-                }
-                return;
-            default:
-                if (kw1Var.d3 == this && (g12Var = kw1Var.b1) != null && (frameLayout = kw1Var.c3) != null) {
-                    g12Var.j(frameLayout, false, true);
-                    return;
-                }
-                return;
-        }
+    public final void h() {
+        this.O.fd();
     }
 }

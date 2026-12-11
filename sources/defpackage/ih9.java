@@ -1,222 +1,281 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public final class ih9 extends u17 implements ServiceConnection {
-    public static final int H = 0;
-    public ch9 E;
-    public boolean F;
-    public p68 G;
-    public final ComponentName r;
-    public final eh9 s;
-    public final ArrayList w;
-    public boolean x;
-    public boolean y;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class ih9 extends fu5 {
+    public static final ih9 h = new ih9(null, new Object[0], 0);
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient int f;
 
-    static {
-        Log.isLoggable("MediaRouteProviderProxy", 3);
+    public ih9(Object obj, Object[] objArr, int i) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = i;
     }
 
-    public ih9(Context context, ComponentName componentName) {
-        super(context, new so4(componentName, (byte) 17));
-        this.w = new ArrayList();
-        this.r = componentName;
-        this.s = new Handler();
-    }
-
-    @Override
-    public final s17 c(String str) {
-        if (str != null) {
-            pr4 pr4Var = (pr4) this.n;
-            if (pr4Var != null) {
-                List list = pr4Var.b;
-                int size = list.size();
-                for (int i = 0; i < size; i++) {
-                    if (((x07) list.get(i)).d().equals(str)) {
-                        gh9 gh9Var = new gh9(this, str);
-                        this.w.add(gh9Var);
-                        if (this.F) {
-                            gh9Var.b(this.E);
-                        }
-                        r();
-                        return gh9Var;
-                    }
-                }
-            }
-            return null;
+    public static ih9 g(int i, Object[] objArr, jq jqVar) {
+        if (i == 0) {
+            return h;
         }
-        jh6.j("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    @Override
-    public final t17 d(String str) {
-        if (str != null) {
-            return o(str, null);
+        if (i == 1) {
+            Objects.requireNonNull(objArr[0]);
+            Objects.requireNonNull(objArr[1]);
+            return new ih9(null, objArr, 1);
         }
-        jh6.j("routeId cannot be null");
-        return null;
-    }
-
-    @Override
-    public final t17 e(String str, String str2) {
-        if (str != null) {
-            if (str2 != null) {
-                return o(str, str2);
-            }
-            jh6.j("routeGroupId cannot be null");
-            return null;
-        }
-        jh6.j("routeId cannot be null");
-        return null;
-    }
-
-    @Override
-    public final void f(z07 z07Var) {
-        Bundle bundle;
-        if (this.F) {
-            ch9 ch9Var = this.E;
-            int i = ch9Var.d;
-            ch9Var.d = i + 1;
-            if (z07Var != null) {
-                bundle = z07Var.a;
+        g5f.m(i, objArr.length >> 1);
+        Object h2 = h(objArr, i, nu5.o(i), 0);
+        if (h2 instanceof Object[]) {
+            Object[] objArr2 = (Object[]) h2;
+            eu5 eu5Var = (eu5) objArr2[2];
+            if (jqVar != null) {
+                jqVar.d = eu5Var;
+                Object obj = objArr2[0];
+                int intValue = ((Integer) objArr2[1]).intValue();
+                objArr = Arrays.copyOf(objArr, intValue << 1);
+                h2 = obj;
+                i = intValue;
             } else {
-                bundle = null;
-            }
-            ch9Var.b(10, i, 0, bundle, null);
-        }
-        r();
-    }
-
-    public final void n() {
-        int i;
-        if (!this.y) {
-            Intent intent = new Intent("android.media.MediaRouteProviderService");
-            intent.setComponent(this.r);
-            try {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    i = 4097;
-                } else {
-                    i = 1;
-                }
-                this.y = this.a.bindService(intent, this, i);
-            } catch (SecurityException unused) {
+                throw eu5Var.a();
             }
         }
+        return new ih9(h2, objArr, i);
     }
 
-    public final hh9 o(String str, String str2) {
-        pr4 pr4Var = (pr4) this.n;
-        if (pr4Var != null) {
-            List list = pr4Var.b;
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                if (((x07) list.get(i)).d().equals(str)) {
-                    hh9 hh9Var = new hh9(this, str, str2);
-                    this.w.add(hh9Var);
-                    if (this.F) {
-                        hh9Var.b(this.E);
-                    }
-                    r();
-                    return hh9Var;
-                }
-            }
+    public static Object h(Object[] objArr, int i, int i2, int i3) {
+        int i4;
+        eu5 eu5Var = null;
+        int i5 = 1;
+        if (i == 1) {
+            Objects.requireNonNull(objArr[i3]);
+            Objects.requireNonNull(objArr[i3 ^ 1]);
             return null;
         }
-        return null;
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        Messenger messenger;
-        if (this.y) {
-            p();
-            if (iBinder != null) {
-                messenger = new Messenger(iBinder);
-            } else {
-                messenger = null;
-            }
-            if (messenger != null) {
-                try {
-                    if (messenger.getBinder() != null) {
-                        ch9 ch9Var = new ch9(this, messenger);
-                        int i = ch9Var.d;
-                        ch9Var.d = i + 1;
-                        ch9Var.h = i;
-                        if (ch9Var.b(1, i, 4, null, null)) {
-                            try {
-                                ch9Var.a.getBinder().linkToDeath(ch9Var, 0);
-                                this.E = ch9Var;
-                                return;
-                            } catch (RemoteException unused) {
-                                ch9Var.binderDied();
-                                return;
-                            }
+        int i6 = i2 - 1;
+        if (i2 <= 128) {
+            byte[] bArr = new byte[i2];
+            Arrays.fill(bArr, (byte) -1);
+            int i7 = 0;
+            for (int i8 = 0; i8 < i; i8++) {
+                int i9 = (i8 << 1) + i3;
+                int i10 = (i7 << 1) + i3;
+                Object obj = objArr[i9];
+                Objects.requireNonNull(obj);
+                Object obj2 = objArr[i9 ^ 1];
+                Objects.requireNonNull(obj2);
+                int a = fxe.a(obj.hashCode());
+                while (true) {
+                    int i11 = a & i6;
+                    int i12 = bArr[i11] & 255;
+                    if (i12 == 255) {
+                        bArr[i11] = (byte) i10;
+                        if (i7 < i8) {
+                            objArr[i10] = obj;
+                            objArr[i10 ^ 1] = obj2;
                         }
-                        return;
+                        i7++;
+                    } else if (obj.equals(objArr[i12])) {
+                        int i13 = i12 ^ 1;
+                        Object obj3 = objArr[i13];
+                        Objects.requireNonNull(obj3);
+                        eu5Var = new eu5(obj, obj2, obj3);
+                        objArr[i13] = obj2;
+                        break;
+                    } else {
+                        a = i11 + 1;
                     }
-                } catch (NullPointerException unused2) {
                 }
             }
-            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
-        }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        p();
-    }
-
-    public final void p() {
-        if (this.E != null) {
-            g(null);
-            this.F = false;
-            ArrayList arrayList = this.w;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                ((dh9) arrayList.get(i)).c();
+            if (i7 == i) {
+                return bArr;
             }
-            ch9 ch9Var = this.E;
-            ch9Var.b(2, 0, 0, null, null);
-            ch9Var.b.b.clear();
-            ch9Var.a.getBinder().unlinkToDeath(ch9Var, 0);
-            ch9Var.r.s.post(new bh9(ch9Var, (byte) 0));
-            this.E = null;
-        }
-    }
-
-    public final void q() {
-        if (this.y) {
-            this.y = false;
-            p();
-            try {
-                this.a.unbindService(this);
-            } catch (IllegalArgumentException e) {
-                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            return new Object[]{bArr, Integer.valueOf(i7), eu5Var};
+        } else if (i2 <= 32768) {
+            short[] sArr = new short[i2];
+            Arrays.fill(sArr, (short) -1);
+            int i14 = 0;
+            for (int i15 = 0; i15 < i; i15++) {
+                int i16 = (i15 << 1) + i3;
+                int i17 = (i14 << 1) + i3;
+                Object obj4 = objArr[i16];
+                Objects.requireNonNull(obj4);
+                Object obj5 = objArr[i16 ^ 1];
+                Objects.requireNonNull(obj5);
+                int a2 = fxe.a(obj4.hashCode());
+                while (true) {
+                    int i18 = a2 & i6;
+                    int i19 = sArr[i18] & 65535;
+                    if (i19 == 65535) {
+                        sArr[i18] = (short) i17;
+                        if (i14 < i15) {
+                            objArr[i17] = obj4;
+                            objArr[i17 ^ 1] = obj5;
+                        }
+                        i14++;
+                    } else if (obj4.equals(objArr[i19])) {
+                        int i20 = i19 ^ 1;
+                        Object obj6 = objArr[i20];
+                        Objects.requireNonNull(obj6);
+                        eu5Var = new eu5(obj4, obj5, obj6);
+                        objArr[i20] = obj5;
+                        break;
+                    } else {
+                        a2 = i18 + 1;
+                    }
+                }
             }
-        }
-    }
-
-    public final void r() {
-        if (this.x && (((z07) this.h) != null || !this.w.isEmpty())) {
-            n();
+            if (i14 == i) {
+                return sArr;
+            }
+            return new Object[]{sArr, Integer.valueOf(i14), eu5Var};
         } else {
-            q();
+            int[] iArr = new int[i2];
+            Arrays.fill(iArr, -1);
+            int i21 = 0;
+            int i22 = 0;
+            while (i21 < i) {
+                int i23 = (i21 << 1) + i3;
+                int i24 = (i22 << 1) + i3;
+                Object obj7 = objArr[i23];
+                Objects.requireNonNull(obj7);
+                Object obj8 = objArr[i23 ^ i5];
+                Objects.requireNonNull(obj8);
+                int a3 = fxe.a(obj7.hashCode());
+                while (true) {
+                    int i25 = a3 & i6;
+                    int i26 = iArr[i25];
+                    if (i26 == -1) {
+                        iArr[i25] = i24;
+                        if (i22 < i21) {
+                            objArr[i24] = obj7;
+                            objArr[i24 ^ 1] = obj8;
+                        }
+                        i22++;
+                        i4 = i5;
+                    } else {
+                        i4 = i5;
+                        if (obj7.equals(objArr[i26])) {
+                            int i27 = i26 ^ 1;
+                            Object obj9 = objArr[i27];
+                            Objects.requireNonNull(obj9);
+                            eu5Var = new eu5(obj7, obj8, obj9);
+                            objArr[i27] = obj8;
+                            break;
+                        }
+                        a3 = i25 + 1;
+                        i5 = i4;
+                    }
+                }
+                i21++;
+                i5 = i4;
+            }
+            int i28 = i5;
+            if (i22 == i) {
+                return iArr;
+            }
+            Integer valueOf = Integer.valueOf(i22);
+            Object[] objArr2 = new Object[3];
+            objArr2[0] = iArr;
+            objArr2[i28] = valueOf;
+            objArr2[2] = eu5Var;
+            return objArr2;
         }
     }
 
-    public final String toString() {
-        return "Service connection " + this.r.flattenToShortString();
+    public static Object i(Object obj, Object[] objArr, int i, int i2, Object obj2) {
+        if (obj2 != null) {
+            if (i == 1) {
+                Object obj3 = objArr[i2];
+                Objects.requireNonNull(obj3);
+                if (obj3.equals(obj2)) {
+                    Object obj4 = objArr[i2 ^ 1];
+                    Objects.requireNonNull(obj4);
+                    return obj4;
+                }
+                return null;
+            } else if (obj != null) {
+                if (obj instanceof byte[]) {
+                    byte[] bArr = (byte[]) obj;
+                    int length = bArr.length - 1;
+                    int a = fxe.a(obj2.hashCode());
+                    while (true) {
+                        int i3 = a & length;
+                        int i4 = bArr[i3] & 255;
+                        if (i4 != 255) {
+                            if (obj2.equals(objArr[i4])) {
+                                return objArr[i4 ^ 1];
+                            }
+                            a = i3 + 1;
+                        } else {
+                            return null;
+                        }
+                    }
+                } else if (obj instanceof short[]) {
+                    short[] sArr = (short[]) obj;
+                    int length2 = sArr.length - 1;
+                    int a2 = fxe.a(obj2.hashCode());
+                    while (true) {
+                        int i5 = a2 & length2;
+                        int i6 = sArr[i5] & 65535;
+                        if (i6 != 65535) {
+                            if (obj2.equals(objArr[i6])) {
+                                return objArr[i6 ^ 1];
+                            }
+                            a2 = i5 + 1;
+                        } else {
+                            return null;
+                        }
+                    }
+                } else {
+                    int[] iArr = (int[]) obj;
+                    int length3 = iArr.length - 1;
+                    int a3 = fxe.a(obj2.hashCode());
+                    while (true) {
+                        int i7 = a3 & length3;
+                        int i8 = iArr[i7];
+                        if (i8 == -1) {
+                            return null;
+                        }
+                        if (obj2.equals(objArr[i8])) {
+                            return objArr[i8 ^ 1];
+                        }
+                        a3 = i7 + 1;
+                    }
+                }
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
+    }
+
+    @Override
+    public final fh9 c() {
+        return new fh9(this, this.e, 0, this.f);
+    }
+
+    @Override
+    public final gh9 d() {
+        return new gh9(this, new hh9(0, this.f, this.e));
+    }
+
+    @Override
+    public final vt5 e() {
+        return new hh9(1, this.f, this.e);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Object i = i(this.d, this.e, this.f, 0, obj);
+        if (i == null) {
+            return null;
+        }
+        return i;
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

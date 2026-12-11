@@ -1,38 +1,45 @@
 package defpackage;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-public final class gf3 implements ThreadFactory {
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+public final class gf3 implements View.OnClickListener {
     public final byte a;
     public final Object b;
+    public final Object c;
 
-    public gf3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
+    public gf3(s5c s5cVar) {
+        this.a = (byte) 2;
+        this.c = s5cVar;
+        Context context = s5cVar.a.getContext();
+        CharSequence charSequence = s5cVar.h;
+        ?? obj = new Object();
+        obj.e = 4096;
+        obj.g = 4096;
+        obj.l = null;
+        obj.m = null;
+        obj.n = false;
+        obj.o = false;
+        obj.p = 16;
+        obj.i = context;
+        obj.a = charSequence;
+        this.b = obj;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new a84(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new m0a(runnable, (byte) 4));
-        }
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gf3.onClick(android.view.View):void");
     }
 
-    public gf3(Object obj, byte b) {
+    public gf3(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public gf3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

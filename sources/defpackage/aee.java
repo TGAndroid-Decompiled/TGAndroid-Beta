@@ -1,53 +1,47 @@
 package defpackage;
-public abstract class aee implements Cloneable {
-    public final yfe a;
-    public yfe b;
+public abstract class aee {
+    public static final lee a;
 
-    public aee(yfe yfeVar) {
-        this.a = yfeVar;
-        if (!yfeVar.m()) {
-            this.b = (yfe) yfeVar.d(4);
+    static {
+        lee leeVar;
+        if (jde.f && jde.e) {
+            leeVar = new lee((byte) 1);
         } else {
-            jh6.j("Default instance must be immutable.");
-            throw null;
+            leeVar = new lee((byte) 0);
         }
+        a = leeVar;
     }
 
-    public final yfe a() {
-        boolean m = this.b.m();
-        yfe yfeVar = this.b;
-        if (m) {
-            yfeVar.getClass();
-            eoe.c.a(yfeVar.getClass()).zzf(yfeVar);
-            yfeVar.j();
-            yfeVar = this.b;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
+                    }
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    pb5.h();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
         }
-        yfeVar.getClass();
-        if (yfe.c(yfeVar, true)) {
-            return yfeVar;
-        }
-        throw new qre();
-    }
-
-    public final void b() {
-        if (!this.b.m()) {
-            yfe yfeVar = (yfe) this.a.d(4);
-            eoe.c.a(yfeVar.getClass()).zzg(yfeVar, this.b);
-            this.b = yfeVar;
-        }
-    }
-
-    public final Object clone() {
-        aee aeeVar = (aee) this.a.d(5);
-        boolean m = this.b.m();
-        yfe yfeVar = this.b;
-        if (m) {
-            yfeVar.getClass();
-            eoe.c.a(yfeVar.getClass()).zzf(yfeVar);
-            yfeVar.j();
-            yfeVar = this.b;
-        }
-        aeeVar.b = yfeVar;
-        return aeeVar;
     }
 }

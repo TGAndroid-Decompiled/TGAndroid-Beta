@@ -1,8 +1,13 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class tv7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addHistoricMessage(message);
+import android.content.ComponentName;
+import android.os.IBinder;
+public final class tv7 {
+    public final ComponentName a;
+    public final IBinder b;
+
+    public tv7(ComponentName componentName, IBinder iBinder) {
+        this.a = componentName;
+        this.b = iBinder;
     }
 }

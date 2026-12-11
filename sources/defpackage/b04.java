@@ -1,56 +1,14 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.method.KeyListener;
-import android.text.method.MetaKeyKeyListener;
-import android.view.KeyEvent;
-import android.view.View;
-public final class b04 implements KeyListener {
-    public final KeyListener a;
+import java.io.IOException;
+public abstract class b04 {
+    public static final c04 a;
 
-    public b04(KeyListener keyListener) {
-        this.a = keyListener;
-    }
-
-    @Override
-    public final void clearMetaKeyState(View view, Editable editable, int i) {
-        this.a.clearMetaKeyState(view, editable, i);
-    }
-
-    @Override
-    public final int getInputType() {
-        return this.a.getInputType();
-    }
-
-    @Override
-    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
-        boolean f;
-        if (i != 67) {
-            if (i != 112) {
-                f = false;
-            } else {
-                f = jj2.f(editable, keyEvent, true);
-            }
-        } else {
-            f = jj2.f(editable, keyEvent, false);
+    static {
+        try {
+            a = new c04();
+        } catch (IOException e) {
+            fu3.e("Unable to open emoji.pack", e);
         }
-        if (f) {
-            MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
-            return true;
-        } else if (this.a.onKeyDown(view, editable, i, keyEvent)) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
-        return this.a.onKeyOther(view, editable, keyEvent);
-    }
-
-    @Override
-    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
-        return this.a.onKeyUp(view, editable, i, keyEvent);
     }
 }

@@ -2,25 +2,25 @@ package defpackage;
 
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-public final class e4 extends pq4 implements Runnable {
-    public qd6 n;
+public final class e4 extends nq4 implements Runnable {
+    public pd6 n;
     public Object r;
 
-    public static e4 o(qd6 qd6Var, pv4 pv4Var) {
+    public static e4 o(pd6 pd6Var, nv4 nv4Var) {
         ?? obj = new Object();
-        qd6Var.getClass();
-        obj.n = qd6Var;
-        obj.r = pv4Var;
-        qd6Var.b(obj, wq3.a);
+        pd6Var.getClass();
+        obj.n = pd6Var;
+        obj.r = nv4Var;
+        pd6Var.b(obj, vq3.a);
         return obj;
     }
 
     @Override
     public final void d() {
         boolean z;
-        qd6 qd6Var = this.n;
+        pd6 pd6Var = this.n;
         boolean z2 = false;
-        if (qd6Var != null) {
+        if (pd6Var != null) {
             z = true;
         } else {
             z = false;
@@ -30,7 +30,7 @@ public final class e4 extends pq4 implements Runnable {
             if ((obj instanceof i2) && ((i2) obj).a) {
                 z2 = true;
             }
-            qd6Var.cancel(z2);
+            pd6Var.cancel(z2);
         }
         this.n = null;
         this.r = null;
@@ -39,11 +39,11 @@ public final class e4 extends pq4 implements Runnable {
     @Override
     public final String j() {
         String str;
-        qd6 qd6Var = this.n;
+        pd6 pd6Var = this.n;
         Object obj = this.r;
         String j = super.j();
-        if (qd6Var != null) {
-            str = "inputFuture=[" + qd6Var + "], ";
+        if (pd6Var != null) {
+            str = "inputFuture=[" + pd6Var + "], ";
         } else {
             str = "";
         }
@@ -59,11 +59,11 @@ public final class e4 extends pq4 implements Runnable {
     @Override
     public final void run() {
         boolean z;
-        qd6 qd6Var = this.n;
+        pd6 pd6Var = this.n;
         Object obj = this.r;
         boolean z2 = this.a instanceof i2;
         boolean z3 = true;
-        if (qd6Var == null) {
+        if (pd6Var == null) {
             z = true;
         } else {
             z = false;
@@ -76,13 +76,13 @@ public final class e4 extends pq4 implements Runnable {
             return;
         }
         this.n = null;
-        if (qd6Var.isCancelled()) {
-            n(qd6Var);
+        if (pd6Var.isCancelled()) {
+            n(pd6Var);
             return;
         }
         try {
             try {
-                Object apply = ((pv4) obj).apply(rwe.a(qd6Var));
+                Object apply = ((nv4) obj).apply(jwe.a(pd6Var));
                 this.r = null;
                 l(apply);
             } catch (Throwable th) {

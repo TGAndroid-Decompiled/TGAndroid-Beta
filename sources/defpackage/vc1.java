@@ -38,10 +38,10 @@ public final class vc1 implements TextWatcher {
             i = -1;
         }
         ioVar.setTextColor(i);
-        if (ad1Var.x > captionLimit && !njc.h(ad1Var.V).p() && ad1Var.x < ad1Var.getCaptionPremiumLimit() && ad1Var.x > this.a && (ad1Var.e() || xi7.s1(ad1Var.V).N3())) {
+        if (ad1Var.x > captionLimit && !djc.h(ad1Var.V).p() && ad1Var.x < ad1Var.getCaptionPremiumLimit() && ad1Var.x > this.a && (ad1Var.e() || li7.s1(ad1Var.V).N3())) {
             int i3 = -ad1Var.O;
             ad1Var.O = i3;
-            bm.D3(i3, ioVar, null);
+            am.D3(i3, ioVar, null);
             gy0.APP_ERROR.a();
         }
         int i4 = ad1Var.x;
@@ -56,11 +56,11 @@ public final class vc1 implements TextWatcher {
         }
         this.b = z;
         if (!ad1Var.W) {
-            bm.r(sc1Var);
-            bm.g3(sc1Var, 1500L);
+            am.r(sc1Var);
+            am.g3(sc1Var, 1500L);
         }
         ad1Var.W = false;
-        bm.f3(new ct0(this, (byte) 22));
+        am.f3(new ct0(this, (byte) 21));
     }
 
     @Override
@@ -80,24 +80,24 @@ public final class vc1 implements TextWatcher {
         uc1 uc1Var = ad1Var.f;
         if (!uc1Var.getEditText().h) {
             if (ad1Var.N == null) {
-                wc1 wc1Var = new wc1(ad1Var, ad1Var.getContext(), ad1Var.y, LaunchActivity.Q(), new g83(), (byte) 0);
+                wc1 wc1Var = new wc1(ad1Var, ad1Var.getContext(), ad1Var.y, LaunchActivity.Q(), new e83(), (byte) 0);
                 ad1Var.N = wc1Var;
-                ad1Var.U = new fn0(ad1Var.P, wc1Var, 0, false);
-                ad1Var.N.p(new a55(ad1Var, (byte) 12));
-                sm0 sm0Var = ad1Var.h0;
-                if (sm0Var != null) {
+                ad1Var.U = new gn0(ad1Var.P, wc1Var, 0, false);
+                ad1Var.N.p(new no6(ad1Var));
+                tm0 tm0Var = ad1Var.h0;
+                if (tm0Var != null) {
                     wc1 wc1Var2 = ad1Var.N;
-                    qm0 c = sm0Var.c(wc1Var2, null, false);
-                    c.q(v2e.i(ad1Var.a));
+                    rm0 c = tm0Var.c(wc1Var2, null, false);
+                    c.q(o2e.i(ad1Var.a));
                     wc1Var2.setBackgroundDrawable(c);
                 }
-                ad1Var.b.addView(ad1Var.N, k1f.e(-1, -1, 83));
+                ad1Var.b.addView(ad1Var.N, b1f.e(-1, -1, 83));
                 ad1Var.w();
             }
             if (ad1Var.N.getAdapter() != null) {
-                k77 adapter = ad1Var.N.getAdapter();
-                xi7.s1(ad1Var.V).X1(Long.valueOf(ad1Var.y));
-                TLRPC.Chat M0 = xi7.s1(ad1Var.V).M0(Long.valueOf(-ad1Var.y));
+                y67 adapter = ad1Var.N.getAdapter();
+                li7.s1(ad1Var.V).X1(Long.valueOf(ad1Var.y));
+                TLRPC.Chat M0 = li7.s1(ad1Var.V).M0(Long.valueOf(-ad1Var.y));
                 adapter.getClass();
                 adapter.m0 = M0;
                 ad1Var.N.getAdapter().U(charSequence, uc1Var.getEditText().getSelectionStart(), null, false, false);

@@ -1,87 +1,30 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.a;
-public final class b62 implements o7, mp5, op5, vd, wh0 {
-    public final l62 a;
+import org.telegram.tgnet.TLRPC;
+public final class b62 implements ak {
+    public final byte a;
+    public final i62 b;
+    public final TLRPC.TL_messageMediaVenue c;
 
-    public b62(l62 l62Var) {
-        this.a = l62Var;
+    public b62(i62 i62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+        this.a = b;
+        this.b = i62Var;
+        this.c = tL_messageMediaVenue;
     }
 
     @Override
-    public final boolean a(MotionEvent motionEvent, d65 d65Var) {
-        MotionEvent motionEvent2;
-        l62 l62Var = this.a;
-        if (l62Var.b0 != 0.0f) {
-            motionEvent = MotionEvent.obtain(motionEvent);
-            motionEvent.offsetLocation(0.0f, (-l62Var.b0) / 2.0f);
-            motionEvent2 = motionEvent;
-        } else {
-            motionEvent2 = null;
+    public final void s(int i, int i2, boolean z) {
+        byte b = this.a;
+        i62 i62Var = this.b;
+        switch (b) {
+            case 0:
+                i62Var.F0.b(this.c, i62Var.G0, z, i, 0L);
+                i62Var.d.W(true);
+                return;
+            default:
+                i62Var.F0.b(this.c, i62Var.G0, z, i, 0L);
+                i62Var.d.W(true);
+                return;
         }
-        boolean booleanValue = d65Var.a(motionEvent).booleanValue();
-        if (motionEvent2 != null) {
-            motionEvent2.recycle();
-        }
-        return booleanValue;
-    }
-
-    @Override
-    public final void b() {
-        l62 l62Var = this.a;
-        l62Var.w0 = false;
-        l62Var.x0();
-    }
-
-    @Override
-    public final void c(int i) {
-        View childAt;
-        ig9 U;
-        int M;
-        l62 l62Var = this.a;
-        cv cvVar = l62Var.g0;
-        l62Var.r0();
-        if (i == 1 && !l62Var.c0 && cvVar.getChildCount() > 0 && (childAt = cvVar.getChildAt(0)) != null) {
-            View G = cvVar.G(childAt);
-            if (G == null) {
-                U = null;
-            } else {
-                U = cvVar.U(G);
-            }
-            if (U != null && U.b() == 0) {
-                if (l62Var.G0 == 0) {
-                    M = 0;
-                } else {
-                    M = bm.M(66.0f);
-                }
-                int top = childAt.getTop();
-                if (top < (-M)) {
-                    p05 d = l62Var.V.d();
-                    l62Var.a0 = ((edf) a.j()).newCameraUpdateLatLngZoom((np5) d.b, d.a);
-                    cvVar.A0(0, top + M, null);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void k(int i) {
-        a65 a65Var = this.a.V;
-        if (a65Var != null) {
-            if (i == 2) {
-                a65Var.j(0);
-            } else if (i == 3) {
-                a65Var.j(1);
-            } else if (i == 4) {
-                a65Var.j(2);
-            }
-        }
-    }
-
-    @Override
-    public final void m(de deVar, int i) {
-        this.a.p0();
     }
 }

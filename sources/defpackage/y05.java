@@ -35,7 +35,7 @@ public final class y05 extends TextView {
         if (layout != null && layout.getLineCount() > 0 && layout.getLineWidth(0) > ((getWidth() - getPaddingLeft()) - getPaddingRight()) + 0.5f) {
             int width = getWidth();
             int height = getHeight();
-            int M = bm.M(18.0f);
+            int M = am.M(18.0f);
             int i = this.e;
             Paint paint = this.d;
             if (i != width) {

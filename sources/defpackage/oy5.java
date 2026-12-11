@@ -1,30 +1,30 @@
 package defpackage;
+public final class oy5 implements Runnable {
+    public final byte a;
+    public final n7 b;
 
-import android.content.Context;
-public final class oy5 extends wtb {
-    public final py5 E;
-    public final qw3 x;
-    public boolean y;
-
-    public oy5(py5 py5Var, Context context) {
-        super(context);
-        this.E = py5Var;
-        this.x = new qw3(this, (byte) 18);
+    public oy5(n7 n7Var, byte b) {
+        this.a = b;
+        this.b = n7Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qw3 qw3Var = this.x;
-        bm.r(qw3Var);
-        if (this.y) {
-            bm.g3(qw3Var, 500L);
+    public final void run() {
+        byte b = this.a;
+        n7 n7Var = this.b;
+        switch (b) {
+            case 0:
+                am.H3(n7Var);
+                return;
+            case 1:
+                am.H3(n7Var);
+                return;
+            case 2:
+                am.H3(n7Var);
+                return;
+            default:
+                am.H3(n7Var);
+                return;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bm.r(this.x);
     }
 }

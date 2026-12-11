@@ -12,23 +12,23 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class jn0 implements glc {
+public final class jn0 implements xkc {
     public final byte a;
 
-    public jn0(hj1 hj1Var) {
+    public jn0(fj1 fj1Var) {
         this.a = (byte) 3;
     }
 
     @Override
     public final void a(Object obj) {
-        pa7 messageObject;
-        pa7 messageObject2;
+        ca7 messageObject;
+        ca7 messageObject2;
         int i;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
-                if (view instanceof fb) {
-                    ((fb) view).setChecked(false);
+                if (view instanceof eb) {
+                    ((eb) view).setChecked(false);
                     return;
                 }
                 return;
@@ -39,11 +39,11 @@ public final class jn0 implements glc {
                 Boolean bool = (Boolean) obj;
                 return;
             case 3:
-                hj1.f1((View) obj);
+                fj1.g1((View) obj);
                 return;
             case 4:
                 View view2 = (View) obj;
-                if ((view2 instanceof vd2) && (messageObject = ((vd2) view2).getMessageObject()) != null) {
+                if ((view2 instanceof td2) && (messageObject = ((td2) view2).getMessageObject()) != null) {
                     messageObject.M1 = true;
                     messageObject.H = true;
                     return;
@@ -51,15 +51,15 @@ public final class jn0 implements glc {
                 return;
             case 5:
                 View view3 = (View) obj;
-                if ((view3 instanceof vd2) && (messageObject2 = ((vd2) view3).getMessageObject()) != null) {
+                if ((view3 instanceof td2) && (messageObject2 = ((td2) view3).getMessageObject()) != null) {
                     messageObject2.M1 = true;
                     return;
                 }
                 return;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof d99) {
-                    ((d99) view4).c.invalidate();
+                if (view4 instanceof u89) {
+                    ((u89) view4).c.invalidate();
                     return;
                 }
                 return;
@@ -73,7 +73,7 @@ public final class jn0 implements glc {
                 ((View) obj).setTranslationY(0.0f);
                 return;
             case 9:
-                ((yi3) ((View) obj)).invalidate();
+                ((xi3) ((View) obj)).invalidate();
                 return;
             case 10:
                 SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
@@ -91,55 +91,48 @@ public final class jn0 implements glc {
                 ((View) obj).invalidate();
                 return;
             case 13:
-                ((ya5) obj).a();
+                ((xa5) obj).a();
                 return;
             case 14:
-                ((ya5) obj).b();
+                ((xa5) obj).b();
                 return;
             case 15:
                 ((Boolean) obj).getClass();
                 return;
             case 16:
-                View view7 = (View) obj;
-                if (view7 instanceof fb) {
-                    ((fb) view7).setChecked(false);
-                    return;
-                }
-                return;
-            case 17:
                 Integer num = (Integer) obj;
                 return;
-            case 18:
-                View view8 = (View) obj;
-                if (view8 instanceof y67) {
-                    y67 y67Var = (y67) view8;
-                    y67Var.b.invalidate();
-                    y67Var.c.invalidate();
+            case 17:
+                View view7 = (View) obj;
+                if (view7 instanceof m67) {
+                    m67 m67Var = (m67) view7;
+                    m67Var.b.invalidate();
+                    m67Var.c.invalidate();
                     return;
-                } else if (view8 instanceof d99) {
-                    ((d99) view8).c.invalidate();
+                } else if (view7 instanceof u89) {
+                    ((u89) view7).c.invalidate();
                     return;
                 } else {
-                    view8.invalidate();
+                    view7.invalidate();
                     return;
                 }
-            case 19:
+            case 18:
                 Long l = (Long) obj;
                 if (l != null && l.longValue() != Long.MAX_VALUE) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        S.presentFragment(ProfileActivity.a3(l.longValue()));
+                        S.presentFragment(ProfileActivity.b3(l.longValue()));
                         return;
                     }
                     return;
                 }
-                bm.f3(new lm6((byte) 8));
+                am.f3(new km6((byte) 8));
                 return;
-            case 20:
+            case 19:
                 SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 return;
-            case 21:
+            case 20:
                 SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
                 Drawable[] drawableArr2 = PhotoViewer.f9;
                 if (surfaceTexture3 != null) {
@@ -147,38 +140,38 @@ public final class jn0 implements glc {
                     return;
                 }
                 return;
-            case 22:
+            case 21:
                 Boolean bool2 = (Boolean) obj;
                 RectF rectF = ProfileActivity.s7;
                 return;
-            case 23:
-                View view9 = (View) obj;
-                if (view9 instanceof d99) {
-                    ((d99) view9).d.a(false, true);
+            case 22:
+                View view8 = (View) obj;
+                if (view8 instanceof u89) {
+                    ((u89) view8).d.a(false, true);
                     return;
                 }
                 return;
-            case 24:
+            case 23:
                 HashSet hashSet = (HashSet) obj;
-                String str = kh6.D0().B.f;
-                hashSet.addAll(am9.c0());
-                SharedPreferences.Editor edit = xi7.e1().edit();
+                String str = jh6.D0().B.f;
+                hashSet.addAll(sl9.d0());
+                SharedPreferences.Editor edit = li7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                am9.s = false;
+                sl9.s = false;
                 for (int i2 = 0; i2 < 4; i2++) {
                     try {
-                        xi7.s1(i2).l4.g();
+                        li7.s1(i2).l4.g();
                     } catch (Exception unused) {
                     }
                 }
                 return;
-            case 25:
-                dv7 e = dv7.e();
+            case 24:
+                ru7 e = ru7.e();
                 if (((Boolean) obj).booleanValue()) {
                     i = 101;
                 } else {
@@ -186,25 +179,25 @@ public final class jn0 implements glc {
                 }
                 e.k(i, 4);
                 return;
-            case 26:
-                View view10 = (View) obj;
-                view10.setScaleX(1.0f);
-                view10.setScaleY(1.0f);
+            case 25:
+                View view9 = (View) obj;
+                view9.setScaleX(1.0f);
+                view9.setScaleY(1.0f);
                 return;
-            case 27:
+            case 26:
                 String str2 = (String) obj;
                 return;
-            case 28:
-                View view11 = (View) obj;
-                if (view11 instanceof ibb) {
-                    ((ibb) view11).a(true);
+            case 27:
+                View view10 = (View) obj;
+                if (view10 instanceof ebb) {
+                    ((ebb) view10).a(true);
                     return;
                 }
                 return;
             default:
-                View view12 = (View) obj;
-                if (view12 instanceof ibb) {
-                    ((ibb) view12).c(true);
+                View view11 = (View) obj;
+                if (view11 instanceof ebb) {
+                    ((ebb) view11).c(true);
                     return;
                 }
                 return;

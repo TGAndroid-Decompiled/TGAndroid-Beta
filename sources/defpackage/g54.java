@@ -1,37 +1,52 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class g54 implements tz2, Serializable {
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class g54 implements ListIterator {
     public static final g54 a = new Object();
 
     @Override
-    public final rz2 get(sz2 sz2Var) {
-        sz2Var.getClass();
-        return null;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final int hashCode() {
+    @Override
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int nextIndex() {
         return 0;
     }
 
     @Override
-    public final tz2 minusKey(sz2 sz2Var) {
-        sz2Var.getClass();
-        return this;
+    public final Object previous() {
+        throw new NoSuchElementException();
     }
 
     @Override
-    public final tz2 plus(tz2 tz2Var) {
-        tz2Var.getClass();
-        return tz2Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
+    public final int previousIndex() {
+        return -1;
     }
 
     @Override
-    public final Object fold(Object obj, tv4 tv4Var) {
-        return obj;
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

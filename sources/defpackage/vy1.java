@@ -1,18 +1,18 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class vy1 implements ViewTreeObserver.OnDrawListener {
-    public final iua a;
-    public final zfa b;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class vy1 extends o8 {
+    public final ChatActivityEnterView p;
 
-    public vy1(iua iuaVar, zfa zfaVar) {
-        this.a = iuaVar;
-        this.b = zfaVar;
+    public vy1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
     @Override
-    public final void onDraw() {
-        iua iuaVar = this.a;
-        iuaVar.post(new yo1(this, iuaVar, this.b, (byte) 10));
+    public final void dismiss() {
+        d(true);
+        this.p.K0.invalidate();
     }
 }

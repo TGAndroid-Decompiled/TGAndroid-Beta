@@ -1,205 +1,165 @@
 package defpackage;
 
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class vq4 extends FrameLayout implements fwb {
-    public float E;
-    public boolean F;
-    public ValueAnimator G;
-    public bk2 H;
-    public int I;
-    public boolean J;
-    public Paint a;
-    public ho b;
-    public ho c;
-    public float d;
-    public gn e;
-    public View f;
-    public ShapeDrawable h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public float w;
-    public ValueAnimator x;
-    public int y;
+public final class vq4 extends View implements bwb {
+    public Matrix E;
+    public ho F;
+    public TextPaint a;
+    public TextPaint b;
+    public Paint c;
+    Path d;
+    public float[] e;
+    public ysb f;
+    public ysb h;
+    public ysb n;
+    public LinearGradient r;
+    public LinearGradient s;
+    public Paint w;
+    public Paint x;
+    public Matrix y;
 
-    public final void a(boolean z) {
-        float f;
-        if (this.r != z) {
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.s = null;
-            }
-            float f2 = this.n;
-            this.r = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new tq4(this, (byte) 2));
-            this.s.addListener(new si4((byte) 2, this, z));
-            this.s.setDuration(320L);
-            this.s.setInterpolator(t63.h);
-            this.s.start();
+    public static CharSequence a(CharSequence charSequence) {
+        if ("ALL_CHATS".equals(charSequence.toString())) {
+            return jh6.M0(2131750766, null);
         }
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        ho hoVar = this.b;
-        if (z) {
-            hoVar.a();
-        }
-        hoVar.t(charSequence, z, true);
-        invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return false;
+        return charSequence;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        boolean z;
-        Paint paint = this.a;
-        ho hoVar = this.c;
-        ho hoVar2 = this.b;
-        this.f.draw(canvas);
-        if (this.n > 0.0f) {
-            if (this.H == null) {
-                this.H = new bk2(hoVar2.a.getColor());
-            }
-            int M = (int) ((1.0f - this.n) * bm.M(24.0f));
-            this.H.setBounds(0, M, getWidth(), getHeight() + M);
-            this.H.setAlpha((int) (this.n * 255.0f));
-            this.H.draw(canvas);
-            invalidate();
-        }
-        float f = this.n;
-        if (f < 1.0f) {
-            if (f != 0.0f) {
-                canvas.save();
-                canvas.translate(0.0f, (int) (this.n * bm.M(-24.0f)));
-                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
-                z = true;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        Paint paint = this.c;
+        Matrix matrix = this.E;
+        Matrix matrix2 = this.y;
+        ysb ysbVar = this.n;
+        ysb ysbVar2 = this.f;
+        ho hoVar = this.F;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        ysb ysbVar3 = this.h;
+        if (ysbVar3 != null) {
+            canvas.save();
+            float f7 = ysbVar3.c;
+            CharSequence charSequence = hoVar.i;
+            if (charSequence != null && charSequence.length() != 0) {
+                f6 = hoVar.c() + am.M(15.32f);
             } else {
-                z = false;
+                f6 = 0.0f;
             }
-            float c = hoVar2.c();
-            float e = this.e.e(false, this.d);
-            float c2 = ((hoVar.c() + bm.M(15.66f)) * e) + c;
-            Rect rect = bm.Q;
-            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - hoVar2.e) / 2.0f) - bm.M(1.0f)), (int) bh4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + hoVar2.e) / 2.0f) - bm.M(1.0f)));
-            hoVar2.C = (int) (bm.U1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
-            hoVar2.setBounds(rect);
-            hoVar2.draw(canvas);
-            rect.set((int) (nq1.y(getMeasuredWidth(), c2, 2.0f, c) + bm.M(5.0f)), (int) ((getMeasuredHeight() - bm.M(18.0f)) / 2.0f), (int) (Math.max(bm.M(9.0f), hoVar.c()) + nq1.y(getMeasuredWidth(), c2, 2.0f, c) + bm.M(13.0f)), (int) ((bm.M(18.0f) + getMeasuredHeight()) / 2.0f));
-            RectF rectF = bm.P;
+            float f8 = f7 + f6;
+            f2 = measuredWidth - (f8 / 2.0f);
+            f = 15.32f;
+            canvas.translate(f2, measuredHeight - (ysbVar3.h() / 2.0f));
+            ysbVar3.d(canvas);
+            canvas.restore();
+            f3 = f8;
+        } else {
+            f = 15.32f;
+            f2 = measuredWidth;
+            f3 = 0.0f;
+        }
+        CharSequence charSequence2 = hoVar.i;
+        if (charSequence2 != null && charSequence2.length() != 0) {
+            Rect rect = am.Q;
+            f5 = 2.0f;
+            f4 = measuredHeight;
+            rect.set((int) (ysbVar3.c + f2 + am.M(4.66f)), (int) (measuredHeight - am.M(9.0f)), (int) (hoVar.c() + ysbVar3.c + f2 + am.M(f)), (int) (f4 + am.M(9.0f)));
+            RectF rectF = am.P;
             rectF.set(rect);
-            if (this.w != 1.0f) {
-                canvas.save();
-                float f2 = this.w;
-                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
-            }
-            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
-            canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
-            rect.offset(-bm.M(0.3f), -bm.M(0.4f));
-            hoVar.C = (int) bh4.z(1.0f, this.n, 255.0f, e);
+            canvas.drawRoundRect(rectF, am.M(9.0f), am.M(9.0f), paint);
+            rect.offset(-am.M(0.33f), -am.M(0.66f));
             hoVar.setBounds(rect);
             hoVar.draw(canvas);
-            if (this.w != 1.0f) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        String str;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) this.b.i);
-        if (this.y > 0) {
-            str = ", ".concat(kh6.G(this.y, "Chats", new Object[0]));
         } else {
-            str = "";
+            f4 = measuredHeight;
+            f5 = 2.0f;
         }
-        sb.append(str);
-        accessibilityNodeInfo.setContentDescription(sb.toString());
-    }
-
-    @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        if (this.F != z) {
-            ValueAnimator valueAnimator = this.G;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.G = null;
-            }
-            float f2 = this.E;
-            this.F = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new tq4(this, (byte) 0));
-            this.G.addListener(new AnimatorListenerAdapter());
-            this.G.start();
+        float M = am.M(30.0f);
+        float f9 = (f2 - M) - ysbVar2.c;
+        canvas.save();
+        canvas.translate(f9, (f4 - (ysbVar2.h() / f5)) + am.M(1.0f));
+        ysbVar2.d(canvas);
+        canvas.restore();
+        float f10 = f2 + f3;
+        if (ysbVar != null) {
+            canvas.save();
+            canvas.translate(f10 + M, (f4 - (ysbVar.h() / f5)) + am.M(1.0f));
+            ysbVar.d(canvas);
+            canvas.restore();
+            f10 += M + ysbVar.c;
         }
+        float M2 = am.M(12.0f) + (ysbVar3.h() / f5) + f4;
+        canvas.drawRect(0.0f, M2, getMeasuredWidth(), 1.0f + M2, this.a);
+        this.d.rewind();
+        RectF rectF2 = am.P;
+        float f11 = f3 / f5;
+        float f12 = measuredWidth + f11;
+        rectF2.set((measuredWidth - f11) - am.M(4.0f), M2 - am.M(4.0f), am.M(4.0f) + f12, M2);
+        this.d.addRoundRect(rectF2, this.e, Path.Direction.CW);
+        canvas.drawPath(this.d, paint);
+        canvas.save();
+        float max = Math.max(am.M(8.0f), f9);
+        matrix2.reset();
+        matrix2.postTranslate(Math.min(f2, max + am.M(8.0f)), 0.0f);
+        this.r.setLocalMatrix(matrix2);
+        float min = Math.min(getMeasuredWidth() - am.M(8.0f), f10);
+        matrix.reset();
+        matrix.postTranslate(Math.max(f12, min - am.M(88.0f)), 0.0f);
+        this.s.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.w);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
     public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.h;
-        ho hoVar = this.b;
-        Paint paint = this.a;
-        if (paint != null && hoVar != null) {
-            int i = nwb.Di;
-            int x0 = nwb.x0(null, i, false);
-            if (x0 != this.I || this.J != nwb.I.o()) {
-                this.I = x0;
-                this.J = nwb.I.o();
-                View view = this.f;
-                if (view != null) {
-                    view.setBackground(ewb.d(0, ewb.b(x0), 8.0f));
-                }
-                if (shapeDrawable != null) {
-                    shapeDrawable.getPaint().setColor(x0);
-                    shapeDrawable.invalidateSelf();
-                }
-            }
-            int i2 = nwb.Hi;
-            paint.setColor(nwb.x0(null, i2, false));
-            hoVar.u(nwb.x0(null, i2, false));
+        Paint paint = this.c;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null && textPaint != null && paint != null) {
+            int i = jwb.ti;
+            textPaint2.setColor(jwb.r1(0.8f, jwb.x0(null, i, false)));
+            int i2 = jwb.o6;
+            textPaint.setColor(jwb.x0(null, i2, false));
+            paint.setColor(jwb.x0(null, jwb.Ii, false));
             try {
-                ho hoVar2 = this.c;
-                if (hoVar2 != null) {
-                    hoVar2.u(nwb.x0(null, i, false));
+                ho hoVar = this.F;
+                if (hoVar != null) {
+                    hoVar.u(jwb.x0(null, jwb.d6, false));
+                }
+                int r1 = jwb.r1(0.8f, jwb.x0(null, i, false));
+                ysb ysbVar = this.f;
+                if (ysbVar != null) {
+                    ysbVar.m(r1);
+                }
+                ysb ysbVar2 = this.h;
+                if (ysbVar2 != null) {
+                    ysbVar2.m(jwb.x0(null, i2, false));
+                }
+                ysb ysbVar3 = this.n;
+                if (ysbVar3 != null) {
+                    ysbVar3.m(r1);
                 }
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
             invalidate();
         }
@@ -207,7 +167,7 @@ public final class vq4 extends FrameLayout implements fwb {
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
+        if (drawable != this.F && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

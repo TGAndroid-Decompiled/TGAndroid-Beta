@@ -1,26 +1,59 @@
 package defpackage;
-public final class z47 implements h57 {
-    public final byte a;
-    public final h57 b;
 
-    public z47(h57 h57Var, byte b) {
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
+public final class z47 implements Runnable {
+    public final byte a;
+    public final long b;
+
+    public z47(byte b, long j) {
         this.a = b;
-        this.b = h57Var;
+        this.b = j;
     }
 
     @Override
-    public final Object n(q37 q37Var, p27 p27Var, int i) {
+    public final void run() {
         byte b = this.a;
-        h57 h57Var = this.b;
+        long j = this.b;
         switch (b) {
             case 0:
-                if (q37Var == null) {
-                    k57.e(null, p27Var, i, h57Var, new qh(p27Var, i, (byte) 14));
-                    throw null;
+                JniCommon.nativeReleaseRef(j);
+                return;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(hw1.ha(j));
+                    return;
                 }
-                throw new ClassCastException();
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(hw1.ha(j));
+                    return;
+                }
+                return;
+            case 3:
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    S3.presentFragment(new ProfileActivity(bundle, null));
+                    return;
+                }
+                return;
             default:
-                return k57.e(q37Var, p27Var, i, h57Var, new wf(q37Var, p27Var, i, (byte) 9));
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(hw1.ha(j));
+                    return;
+                }
+                return;
         }
     }
 }

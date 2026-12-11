@@ -1,32 +1,83 @@
 package defpackage;
-public final class hrb {
-    public final int a;
-    public final int b;
 
-    public hrb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class hrb extends u94 {
+    public final Rect o;
+    public final jrb p;
+
+    public hrb(jrb jrbVar, jrb jrbVar2) {
+        super(jrbVar2);
+        this.p = jrbVar;
+        this.o = new Rect();
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override
+    public final int g(float f, float f2) {
+        int i;
+        jrb jrbVar = this.p;
+        int childCount = jrbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            crb e = jrbVar.e(i2);
+            int i3 = e.k;
+            if (i3 > 0 && (i = e.l) > 0) {
+                int i4 = e.p;
+                if (f >= i4 && f < i4 + i3) {
+                    int i5 = e.q;
+                    if (f2 >= i5 && f2 < i5 + i) {
+                        return i2;
+                    }
+                }
+            }
+        }
+        return Integer.MIN_VALUE;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void h(ArrayList arrayList) {
+        jrb jrbVar = this.p;
+        int childCount = jrbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            crb e = jrbVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
         }
-        if (obj == null || hrb.class != obj.getClass()) {
-            return false;
-        }
-        hrb hrbVar = (hrb) obj;
-        if (this.b == hrbVar.b && this.a == hrbVar.a) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override
+    public final void l(int i, v4 v4Var) {
+        String str;
+        Rect rect = this.o;
+        if (i >= 0) {
+            jrb jrbVar = this.p;
+            if (i < jrbVar.getChildCount()) {
+                crb e = jrbVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                brb brbVar = e.b;
+                if (brbVar != null) {
+                    str = brbVar.getText();
+                } else {
+                    str = null;
+                }
+                v4Var.o((str == null || str.length() == 0) ? " " : " ");
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell != null && pagetablecell.header) {
+                    v4Var.k(true);
+                    return;
+                }
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

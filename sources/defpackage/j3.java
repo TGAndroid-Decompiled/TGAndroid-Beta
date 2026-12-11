@@ -5,11 +5,11 @@ import java.util.SortedMap;
 import java.util.SortedSet;
 public class j3 extends e3 implements SortedMap {
     public SortedSet f;
-    public final fp7 h;
+    public final so7 h;
 
-    public j3(fp7 fp7Var, SortedMap sortedMap) {
-        super(fp7Var, sortedMap, (byte) 0);
-        this.h = fp7Var;
+    public j3(so7 so7Var, SortedMap sortedMap) {
+        super(so7Var, sortedMap, (byte) 0);
+        this.h = so7Var;
     }
 
     public SortedSet c() {

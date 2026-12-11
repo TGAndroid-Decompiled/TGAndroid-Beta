@@ -3,47 +3,38 @@ package defpackage;
 import java.util.ArrayList;
 public final class zi6 implements Runnable {
     public final byte a;
-    public final ej6 b;
-    public final dj6 c;
+    public final dj6 b;
+    public final ArrayList c;
 
-    public zi6(ej6 ej6Var, dj6 dj6Var, byte b) {
+    public zi6(dj6 dj6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ej6Var;
-        this.c = dj6Var;
+        this.b = dj6Var;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        dj6 dj6Var = this.c;
-        ej6 ej6Var = this.b;
+        ArrayList arrayList = this.c;
+        dj6 dj6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = ej6Var.J;
-                arrayList.remove(dj6Var);
-                ej6Var.K.l(dj6Var.a);
-                if (arrayList.isEmpty()) {
-                    ej6.s();
+                ArrayList arrayList2 = dj6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    cj6 cj6Var = (cj6) arrayList2.get(i);
+                    dj6Var.a.k(cj6Var.a, cj6Var);
                 }
-                dv7.e().k(286, new Object[0]);
-                return;
-            case 1:
-                ArrayList arrayList2 = ej6Var.J;
-                arrayList2.remove(dj6Var);
-                ej6Var.K.l(dj6Var.a);
-                if (arrayList2.isEmpty()) {
-                    ej6.s();
-                }
-                dv7.e().k(286, new Object[0]);
+                am.f3(new zi6(dj6Var, arrayList, (byte) 1));
                 return;
             default:
-                ArrayList arrayList3 = ej6Var.J;
-                arrayList3.remove(dj6Var);
-                ej6Var.K.l(dj6Var.a);
-                if (arrayList3.isEmpty()) {
-                    ej6.s();
+                dj6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    cj6 cj6Var2 = (cj6) arrayList.get(i2);
+                    dj6Var.K.k(cj6Var2.a, cj6Var2);
                 }
-                dv7.e().k(286, new Object[0]);
+                dj6.q();
+                ru7.e().k(286, new Object[0]);
                 return;
         }
     }

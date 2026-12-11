@@ -1,24 +1,21 @@
 package defpackage;
-public final class ll8 implements Runnable {
-    public final byte a;
-    public final pl8 b;
 
-    public ll8(pl8 pl8Var, byte b) {
-        this.a = b;
-        this.b = pl8Var;
+import android.widget.TextView;
+public final class ll8 extends h86 {
+    public TextView N;
+    public TextView O;
+
+    @Override
+    public final void b() {
+        TextView textView = this.N;
+        if (textView == null) {
+            return;
+        }
+        super.b();
+        hxb.X(textView, jwb.j5, null);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pl8 pl8Var = this.b;
-        switch (b) {
-            case 0:
-                pl8Var.d();
-                return;
-            default:
-                pl8Var.f();
-                return;
-        }
+    public void setSize(int i) {
     }
 }

@@ -1,107 +1,40 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class cy3 extends zx3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public yx3 c;
-    public boolean d;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class cy3 implements at5 {
+    public final dy3 a;
+    public final boolean b;
+    public final ca7 c;
+    public final ey3 d;
 
-    @Override
-    public final boolean a() {
-        Bitmap[][] bitmapArr = dy3.f;
-        yx3 yx3Var = this.c;
-        if (bitmapArr[yx3Var.a][yx3Var.b] != null) {
-            return true;
-        }
-        return false;
+    public cy3(ey3 ey3Var, dy3 dy3Var, boolean z, ca7 ca7Var) {
+        this.d = ey3Var;
+        this.a = dy3Var;
+        this.b = z;
+        this.c = ca7Var;
     }
 
     @Override
-    public final void b() {
-        if (!a()) {
-            yx3 yx3Var = this.c;
-            dy3.i(yx3Var.a, yx3Var.b);
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean z = this.d;
-        yx3 yx3Var = this.c;
-        if (!a()) {
-            dy3.i(yx3Var.a, yx3Var.b);
-            Paint paint = dy3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            if (z2) {
-                i = dy3.c;
-            } else {
-                i = dy3.b;
-            }
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            if (z2) {
-                i2 = dy3.c;
-            } else {
-                i2 = dy3.b;
-            }
-            bounds.right = (i2 / 2) + centerX;
-            if (z2) {
-                i3 = dy3.c;
-            } else {
-                i3 = dy3.b;
-            }
-            bounds.top = centerY - (i3 / 2);
-            if (z2) {
-                i4 = dy3.c;
-            } else {
-                i4 = dy3.b;
-            }
-            bounds.bottom = (i4 / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            if (z) {
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-            }
-            canvas.drawBitmap(dy3.f[yx3Var.a][yx3Var.b], (Rect) null, bounds, e);
-            if (z) {
-                canvas.restore();
+    public final void K(ImageReceiver imageReceiver) {
+        ca7 ca7Var;
+        if (this.b && (ca7Var = this.c) != null && ca7Var.G2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
             }
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void a0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.y() != null) {
+            imageReceiver2.y().J(0, false, true);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void y0(int i, Drawable drawable) {
     }
 }

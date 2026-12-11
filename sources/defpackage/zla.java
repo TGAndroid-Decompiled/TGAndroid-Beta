@@ -1,47 +1,26 @@
 package defpackage;
+public final class zla implements Runnable {
+    public final byte a;
+    public final dma b;
+    public final int c;
+    public final String d;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class zla extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final nma c;
-
-    public zla(nma nmaVar) {
-        this.c = nmaVar;
+    public zla(dma dmaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = dmaVar;
+        this.c = i;
+        this.d = str;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = bm.M(25.0f);
-        nma nmaVar = this.c;
-        float min = Math.min(bounds.top, nmaVar.n1 - nmaVar.h1.getY());
-        int w0 = nwb.w0(nwb.h5, nmaVar.H0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zla.run():void");
     }
 
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public zla(dma dmaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = dmaVar;
+        this.d = str;
+        this.c = i;
     }
 }

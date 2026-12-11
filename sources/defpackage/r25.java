@@ -25,7 +25,7 @@ public final class r25 extends Drawable {
     public Paint F;
     public int G;
     public final ViewGroup a;
-    public final iwb b;
+    public final ewb b;
     public final Paint c;
     public final Paint d;
     public final RectF e;
@@ -42,7 +42,7 @@ public final class r25 extends Drawable {
     public final Matrix p;
     public boolean q;
     public final Paint r;
-    public final gn s;
+    public final fn s;
     public float t;
     public boolean u;
     public int v;
@@ -51,7 +51,7 @@ public final class r25 extends Drawable {
     public int y;
     public int z;
 
-    public r25(ViewGroup viewGroup, iwb iwbVar, boolean z) {
+    public r25(ViewGroup viewGroup, ewb ewbVar, boolean z) {
         Paint paint = new Paint(1);
         this.c = paint;
         Paint paint2 = new Paint(1);
@@ -63,21 +63,21 @@ public final class r25 extends Drawable {
         this.p = new Matrix();
         Paint paint3 = new Paint(1);
         this.r = paint3;
-        this.s = new gn(new ok4(this, (byte) 24), 320L, t63.h);
-        this.t = bm.M(11.0f);
+        this.s = new fn(new wk4(this, (byte) 21), 320L, r63.h);
+        this.t = am.M(11.0f);
         this.w = true;
         this.x = false;
-        this.B = nwb.d6;
+        this.B = jwb.d6;
         this.a = viewGroup;
-        this.b = iwbVar;
-        q25 q25Var = new q25(this, viewGroup, bm.M(28.0f));
+        this.b = ewbVar;
+        q25 q25Var = new q25(this, viewGroup, am.M(28.0f));
         this.l = q25Var;
-        viewGroup.addOnAttachStateChangeListener(new id(this, (byte) 10));
+        viewGroup.addOnAttachStateChangeListener(new hd(this, (byte) 10));
         if (viewGroup.isAttachedToWindow()) {
             q25Var.a();
         }
         this.g = z;
-        int t0 = nwb.t0(iwbVar);
+        int t0 = jwb.t0(ewbVar);
         this.y = t0;
         paint.setColor(t0);
         a(z);
@@ -89,7 +89,7 @@ public final class r25 extends Drawable {
     public final void a(boolean z) {
         int i;
         if (z) {
-            i = nwb.w0(nwb.a6, this.b);
+            i = jwb.w0(jwb.a6, this.b);
         } else {
             i = 0;
         }
@@ -100,7 +100,7 @@ public final class r25 extends Drawable {
         Paint paint = this.c;
         if (z) {
             this.v = i;
-            paint.setShadowLayer(bm.M(1.66f), 0.0f, bm.M(0.33f), i);
+            paint.setShadowLayer(am.M(1.66f), 0.0f, am.M(0.33f), i);
             return;
         }
         paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
@@ -111,11 +111,11 @@ public final class r25 extends Drawable {
     }
 
     public final int c() {
-        int t0 = nwb.t0(this.b);
+        int t0 = jwb.t0(this.b);
         float f = this.A;
         if (f > 0.0f) {
             if (this.z == 0) {
-                return nwb.r1(1.0f - f, t0);
+                return jwb.r1(1.0f - f, t0);
             }
             if (Color.alpha(t0) != 255) {
                 return vo2.f(this.A, t0, this.z);
@@ -176,7 +176,7 @@ public final class r25 extends Drawable {
 
     @Override
     public final boolean getPadding(Rect rect) {
-        rect.set(bm.M(3.33f), bm.M(4.0f), bm.M(3.33f), bm.M(4.0f));
+        rect.set(am.M(3.33f), am.M(4.0f), am.M(3.33f), am.M(4.0f));
         return true;
     }
 

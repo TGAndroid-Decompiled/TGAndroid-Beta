@@ -22,7 +22,7 @@ public final class s extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         boolean z;
         int i;
-        dl8 dl8Var;
+        uk8 uk8Var;
         int i2;
         boolean z2;
         PhotoViewer photoViewer = this.b;
@@ -30,9 +30,9 @@ public final class s extends AnimatorListenerAdapter {
         int i3 = 8;
         if (b == 1) {
             photoViewer.D1.a();
-            k63 k63Var = photoViewer.D1.b;
-            k63Var.d = null;
-            k63Var.K = false;
+            i63 i63Var = photoViewer.D1.b;
+            i63Var.d = null;
+            i63Var.K = false;
             photoViewer.V0.setVisibility(8);
             photoViewer.D1.setVisibility(8);
             CropAreaView cropAreaView = photoViewer.D1.b.a;
@@ -45,7 +45,7 @@ public final class s extends AnimatorListenerAdapter {
             try {
                 photoViewer.f0.removeView(photoViewer.J1);
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
             photoViewer.J1 = null;
         } else if (b == 3) {
@@ -53,40 +53,40 @@ public final class s extends AnimatorListenerAdapter {
             try {
                 photoViewer.f0.removeView(photoViewer.M1.getView());
             } catch (Exception e2) {
-                mf4.g(e2, true);
+                lf4.g(e2, true);
             }
             photoViewer.M1 = null;
         } else if (b == 4) {
             photoViewer.P1 = true;
             photoViewer.f0.invalidate();
-            photoViewer.f0.post(new y38(this, photoViewer.O1, (byte) 28));
+            photoViewer.f0.post(new m38(this, photoViewer.O1, (byte) 28));
             photoViewer.O1 = null;
             photoViewer.u5.m(false, true);
             photoViewer.v5.m(false, true);
         } else if (b == 5) {
             photoViewer.p5.setVisibility(8);
-            kl8 kl8Var = photoViewer.p5;
-            kl8Var.d = null;
-            kl8Var.a.o(false, null, 0L, 0.0f);
+            bl8 bl8Var = photoViewer.p5;
+            bl8Var.d = null;
+            bl8Var.a.o(false, null, 0L, 0.0f);
         }
         photoViewer.o6 = null;
         byte b2 = photoViewer.t4;
         photoViewer.t4 = this.a;
-        h36 h36Var = photoViewer.d0().M;
+        f36 f36Var = photoViewer.d0().M;
         if (photoViewer.t4 != 0) {
             z = true;
         } else {
             z = false;
         }
-        h36Var.b(z);
-        h36 h36Var2 = photoViewer.L1;
-        if (h36Var2 != null) {
+        f36Var.b(z);
+        f36 f36Var2 = photoViewer.L1;
+        if (f36Var2 != null) {
             if (photoViewer.t4 != 3) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            h36Var2.b(z2);
+            f36Var2.b(z2);
         }
         if (photoViewer.t4 != 3) {
             photoViewer.Y5 = 0.0f;
@@ -123,29 +123,29 @@ public final class s extends AnimatorListenerAdapter {
             PhotoViewer photoViewer3 = a0Var.d;
             ArrayList arrayList = a0Var.b;
             int i4 = a0Var.a;
-            photoViewer3.d1(null, null, null, null, arrayList, null, null, i4, a0Var.c.M((pa7) arrayList.get(i4), null, a0Var.a, true, false));
+            photoViewer3.d1(null, null, null, null, arrayList, null, null, i4, a0Var.c.M((ca7) arrayList.get(i4), null, a0Var.a, true, false));
             photoViewer.i7 = null;
-            qk8 qk8Var = new qk8();
-            qk8Var.c = false;
-            photoViewer.u2(false, false, qk8Var);
-            photoViewer.u2(true, true, qk8Var);
+            gk8 gk8Var = new gk8();
+            gk8Var.c = false;
+            photoViewer.u2(false, false, gk8Var);
+            photoViewer.u2(true, true, gk8Var);
             return;
         }
         AnimatorSet animatorSet = new AnimatorSet();
         ArrayList arrayList2 = new ArrayList();
-        rp0 rp0Var = photoViewer.Q0;
+        sp0 sp0Var = photoViewer.Q0;
         Property property = View.TRANSLATION_Y;
-        arrayList2.add(ObjectAnimator.ofFloat(rp0Var, property, 0.0f));
-        rp0 rp0Var2 = photoViewer.Q0;
+        arrayList2.add(ObjectAnimator.ofFloat(sp0Var, property, 0.0f));
+        sp0 sp0Var2 = photoViewer.Q0;
         Property property2 = View.ALPHA;
-        arrayList2.add(ObjectAnimator.ofFloat(rp0Var2, property2, 1.0f));
-        wbb wbbVar = photoViewer.o5;
-        if (wbbVar != null) {
-            arrayList2.add(ObjectAnimator.ofFloat(wbbVar, property2, 1.0f));
+        arrayList2.add(ObjectAnimator.ofFloat(sp0Var2, property2, 1.0f));
+        sbb sbbVar = photoViewer.o5;
+        if (sbbVar != null) {
+            arrayList2.add(ObjectAnimator.ofFloat(sbbVar, property2, 1.0f));
         }
-        mj8 mj8Var = photoViewer.r5;
-        if (mj8Var != null) {
-            arrayList2.add(ObjectAnimator.ofFloat(mj8Var, property2, 1.0f));
+        dj8 dj8Var = photoViewer.r5;
+        if (dj8Var != null) {
+            arrayList2.add(ObjectAnimator.ofFloat(dj8Var, property2, 1.0f));
         }
         arrayList2.add(ObjectAnimator.ofFloat(photoViewer.T0, property, 0.0f));
         if (photoViewer.d2 != 1) {
@@ -174,21 +174,21 @@ public final class s extends AnimatorListenerAdapter {
             arrayList2.add(ObjectAnimator.ofFloat(photoViewer.f1, property2, 1.0f));
         }
         if (photoViewer.g1.getTag() != null) {
-            of6 of6Var = photoViewer.g1;
-            if (!photoViewer.e2 && photoViewer.I4 && ((dl8Var = photoViewer.d) == null || dl8Var.O())) {
+            nf6 nf6Var = photoViewer.g1;
+            if (!photoViewer.e2 && photoViewer.I4 && ((uk8Var = photoViewer.d) == null || uk8Var.O())) {
                 i = 0;
             } else {
                 i = 8;
             }
-            of6Var.setVisibility(i);
+            nf6Var.setVisibility(i);
             arrayList2.add(ObjectAnimator.ofFloat(photoViewer.g1, property2, 1.0f));
         }
         if (photoViewer.h1.getTag() != null) {
-            ij8 ij8Var = photoViewer.h1;
+            zi8 zi8Var = photoViewer.h1;
             if (!photoViewer.e2) {
                 i3 = 0;
             }
-            ij8Var.setVisibility(i3);
+            zi8Var.setVisibility(i3);
             arrayList2.add(ObjectAnimator.ofFloat(photoViewer.h1, property2, 1.0f));
         }
         View view = photoViewer.k0;

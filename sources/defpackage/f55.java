@@ -1,8 +1,8 @@
 package defpackage;
 public final class f55 {
-    public final qdb a;
+    public final ldb a;
 
-    public f55(qdb qdbVar) {
-        this.a = qdbVar;
+    public f55(ldb ldbVar) {
+        this.a = ldbVar;
     }
 }

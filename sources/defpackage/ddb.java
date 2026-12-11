@@ -1,4 +1,10 @@
 package defpackage;
-public interface ddb {
-    void a();
+
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ddb extends EditTextBoldCursor {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(50.0f), 1073741824));
+    }
 }

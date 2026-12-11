@@ -9,13 +9,13 @@ public final class a75 implements Runnable {
     public final int e;
     public final Object f;
 
-    public a75(int i, long j, long j2, int i2, zq2 zq2Var) {
+    public a75(int i, long j, long j2, int i2, yq2 yq2Var) {
         this.a = (byte) 0;
         this.d = i;
         this.b = j;
         this.c = j2;
         this.e = i2;
-        this.f = zq2Var;
+        this.f = yq2Var;
     }
 
     @Override
@@ -28,18 +28,18 @@ public final class a75 implements Runnable {
         Object obj = this.f;
         switch (b) {
             case 0:
-                c75.a(this.d, this.b, this.c, i2 + 1, (zq2) obj);
+                c75.a(this.d, this.b, this.c, i2 + 1, (yq2) obj);
                 return;
             case 1:
-                dy6 dy6Var = (dy6) obj;
+                rx6 rx6Var = (rx6) obj;
                 long j2 = this.c;
                 int i3 = this.d;
                 int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
                 try {
                     if (i4 != 0) {
-                        executeFast = dy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
+                        executeFast = rx6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
                     } else {
-                        executeFast = dy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
+                        executeFast = rx6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
                     }
                     executeFast.requery();
                     executeFast.bindLong(1, j2);
@@ -56,11 +56,11 @@ public final class a75 implements Runnable {
                     executeFast.dispose();
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             default:
-                ((ml7) obj).h2(this.d, this.e, -j, this.c);
+                ((zk7) obj).h2(this.d, this.e, -j, this.c);
                 return;
         }
     }

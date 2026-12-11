@@ -5,7 +5,7 @@ import java.util.List;
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLRPC;
-public abstract class kf5 extends mf9 implements GroupCallMessagesController.CallMessageListener {
+public abstract class kf5 extends df9 implements GroupCallMessagesController.CallMessageListener {
     public List c;
     public boolean d;
     public int e;
@@ -35,13 +35,13 @@ public abstract class kf5 extends mf9 implements GroupCallMessagesController.Cal
         if (list != null && !list.isEmpty()) {
             int size = this.c.size() - 1;
             this.c.remove(size);
-            s(size);
+            r(size);
         }
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
-        if5 if5Var = (if5) ig9Var;
+    public final void t(zf9 zf9Var, int i) {
+        if5 if5Var = (if5) zf9Var;
         List list = this.c;
         if (list != null && list.size() > i) {
             ((jf5) if5Var.a).set((GroupCallMessage) this.c.get(i));

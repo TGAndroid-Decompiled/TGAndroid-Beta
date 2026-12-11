@@ -1,72 +1,100 @@
 package defpackage;
-public final class p2f extends yfe {
-    private static final p2f zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private hze zzg;
-    private tze zzh;
 
-    static {
-        p2f p2fVar = new p2f();
-        zzb = p2fVar;
-        yfe.k(p2f.class, p2fVar);
-    }
-
-    public static void n(p2f p2fVar, ave aveVar) {
-        p2fVar.zzf = aveVar;
-        p2fVar.zze = 2;
-    }
-
-    public static void o(p2f p2fVar, awe aweVar) {
-        p2fVar.zzf = aweVar;
-        p2fVar.zze = 3;
-    }
-
-    public static void p(p2f p2fVar, qxe qxeVar) {
-        qxeVar.getClass();
-        p2fVar.zzf = qxeVar;
-        p2fVar.zze = 7;
-    }
-
-    public static void q(p2f p2fVar, hze hzeVar) {
-        hzeVar.getClass();
-        p2fVar.zzg = hzeVar;
-        p2fVar.zzd |= 1;
-    }
-
-    public static void r(p2f p2fVar, v3f v3fVar) {
-        p2fVar.zzf = v3fVar;
-        p2fVar.zze = 8;
-    }
-
-    public static void s(p2f p2fVar, k4f k4fVar) {
-        p2fVar.zzf = k4fVar;
-        p2fVar.zze = 4;
-    }
-
-    public static h2f t() {
-        return (h2f) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new aee(zzb);
-                }
-                return new p2f();
-            }
-            return new qoe(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", ave.class, awe.class, k4f.class, rye.class, "zzh", qxe.class, v3f.class});
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.widget.ProgressBar;
+public abstract class p2f {
+    public static ContextThemeWrapper a(Context context, boolean z) {
+        int i;
+        if (!z) {
+            i = 2130968755;
+        } else {
+            i = 2130968615;
         }
-        return (byte) 1;
+        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, i));
+        if (g(contextThemeWrapper, 2130968876) != 0) {
+            return new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper));
+        }
+        return contextThemeWrapper;
+    }
+
+    public static int b(Context context) {
+        if (vo2.g(-1, f(context, 2130968731)) >= 3.0d) {
+            return -1;
+        }
+        return -570425344;
+    }
+
+    public static float c(Context context) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(16842803, typedValue, true)) {
+            return typedValue.getFloat();
+        }
+        return 0.5f;
+    }
+
+    public static Drawable d(Context context, int i) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
+        Drawable a = b0e.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        if (h(context)) {
+            a.setTint(context.getColor(2131099765));
+        }
+        obtainStyledAttributes.recycle();
+        return a;
+    }
+
+    public static int e(Context context) {
+        if (h(context)) {
+            if (b(context) == -570425344) {
+                return 2131755314;
+            }
+            return 2131755315;
+        } else if (b(context) == -570425344) {
+            return 2131755316;
+        } else {
+            return 2131755313;
+        }
+    }
+
+    public static int f(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(i, typedValue, true);
+        if (typedValue.resourceId != 0) {
+            return context.getResources().getColor(typedValue.resourceId);
+        }
+        return typedValue.data;
+    }
+
+    public static int g(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
+            return typedValue.resourceId;
+        }
+        return 0;
+    }
+
+    public static boolean h(Context context) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(2130968817, typedValue, true) && typedValue.data != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void i(Context context, ProgressBar progressBar) {
+        int i;
+        if (!progressBar.isIndeterminate()) {
+            return;
+        }
+        if (h(context)) {
+            i = 2131099757;
+        } else {
+            i = 2131099756;
+        }
+        progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(i), PorterDuff.Mode.SRC_IN);
     }
 }

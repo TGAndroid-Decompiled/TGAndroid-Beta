@@ -1,48 +1,61 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class u8c extends gf9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final z8c e;
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class u8c implements Callable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public u8c(z8c z8cVar) {
-        this.e = z8cVar;
+    public u8c(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
-        return true;
-    }
-
-    public final void E(ArrayList arrayList, boolean z) {
-        hf9 hf9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
+    public final Object call() {
+        t8c t8cVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                jl7 jl7Var = (jl7) this.d;
+                sl4 sl4Var = (sl4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                bm4 bm4Var = (bm4) this.g;
+                synchronized (t8c.class) {
+                    WeakReference weakReference = t8c.d;
+                    if (weakReference != null) {
+                        t8cVar = (t8c) weakReference.get();
+                    } else {
+                        t8cVar = null;
+                    }
+                    if (t8cVar == null) {
+                        t8c t8cVar2 = new t8c(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        t8cVar2.b();
+                        t8c.d = new WeakReference(t8cVar2);
+                        t8cVar = t8cVar2;
+                    }
+                }
+                return new v8c(jl7Var, t8cVar, new op9(sl4Var, firebaseMessaging, bm4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (qkc) this.g);
+                return lambda$emulateSendNFT$23;
         }
-        boolean canScrollVertically = hf9Var.canScrollVertically(-1);
-        x58.a(new d72(this, arrayList, (byte) 7), true).c(this);
-        if (!canScrollVertically) {
-            hf9Var.z0(0);
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(defpackage.ig9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u8c.t(ig9, int):void");
-    }
-
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        y8c y8cVar = new y8c(this.e, viewGroup.getContext());
-        y8cVar.setLayoutParams(new uf9(-1, -2));
-        return new ig9(y8cVar);
     }
 }

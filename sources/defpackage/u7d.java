@@ -1,26 +1,82 @@
 package defpackage;
-public final class u7d implements Runnable {
-    public final byte a;
-    public final x7d b;
 
-    public u7d(x7d x7dVar, byte b) {
-        this.a = b;
-        this.b = x7dVar;
-    }
-
-    private final void a() {
-        x7d x7dVar = this.b;
-        x7dVar.g();
-        synchronized (x7dVar.a) {
-            if (x7dVar.u) {
-                return;
-            }
-            bm.g3(new u7d(x7dVar, (byte) 2), 1000L);
+import java.io.BufferedOutputStream;
+public final class u7d extends BufferedOutputStream {
+    public final void a(t7d t7dVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int length;
+        int i5;
+        int length2;
+        byte[] bArr;
+        if (t7dVar.a) {
+            i = 128;
+        } else {
+            i = 0;
         }
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u7d.run():void");
+        if (t7dVar.b) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        int i6 = i | i2;
+        if (t7dVar.c) {
+            i3 = 32;
+        } else {
+            i3 = 0;
+        }
+        int i7 = i6 | i3;
+        if (t7dVar.d) {
+            i4 = 16;
+        } else {
+            i4 = 0;
+        }
+        write(i7 | i4 | (t7dVar.e & 15));
+        byte[] bArr2 = t7dVar.g;
+        if (bArr2 == null) {
+            length = 0;
+        } else {
+            length = bArr2.length;
+        }
+        if (length <= 125) {
+            i5 = length | 128;
+        } else if (length <= 65535) {
+            i5 = 254;
+        } else {
+            i5 = 255;
+        }
+        write(i5);
+        byte[] bArr3 = t7dVar.g;
+        if (bArr3 == null) {
+            length2 = 0;
+        } else {
+            length2 = bArr3.length;
+        }
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+            } else {
+                bArr = new byte[8];
+                for (int i8 = 7; i8 >= 0; i8--) {
+                    bArr[i8] = (byte) (length2 & 255);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
+        }
+        byte[] bArr4 = new byte[4];
+        xl7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = t7dVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i9 = 0; i9 < bArr5.length; i9++) {
+            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        }
+        write(bArr6);
     }
 }

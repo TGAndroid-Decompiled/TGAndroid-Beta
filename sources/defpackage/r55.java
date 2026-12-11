@@ -1,3 +1,3 @@
 package defpackage;
-public final class r55 extends g73 {
+public final class r55 extends e73 {
 }

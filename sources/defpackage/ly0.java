@@ -25,15 +25,15 @@ public final class ly0 implements ValueAnimator.AnimatorUpdateListener {
                 ((vy0) obj).s0(i2, intValue, intValue);
                 return;
             case 1:
-                xw3 xw3Var = (xw3) obj;
+                vw3 vw3Var = (vw3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw3Var.d.setTranslationY(floatValue);
+                vw3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                xw3Var.V = f;
-                if (i2 > 0 && ((i = xw3Var.L) == 2 || i == 3)) {
-                    xw3Var.d.setAlpha(f);
+                vw3Var.V = f;
+                if (i2 > 0 && ((i = vw3Var.L) == 2 || i == 3)) {
+                    vw3Var.d.setAlpha(f);
                 }
-                xw3Var.c();
+                vw3Var.c();
                 return;
             case 2:
                 r rVar = (r) obj;
@@ -47,24 +47,24 @@ public final class ly0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 3:
-                le9 le9Var = (le9) ((i52) obj).d;
-                le9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                le9Var.d = true;
-                le9Var.a.invalidate();
+                ce9 ce9Var = (ce9) ((e52) obj).d;
+                ce9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                ce9Var.d = true;
+                ce9Var.a.invalidate();
                 return;
             case 4:
-                wxa wxaVar = (wxa) obj;
+                qxa qxaVar = (qxa) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wxaVar.n = floatValue3;
-                wxaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                wxaVar.p = true;
-                wxaVar.invalidateSelf();
+                qxaVar.n = floatValue3;
+                qxaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                qxaVar.p = true;
+                qxaVar.invalidateSelf();
                 return;
             default:
-                vd2 vd2Var = (vd2) obj;
+                td2 td2Var = (td2) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (vd2Var.getMessageObject() != null && vd2Var.getMessageObject().f1() == i2) {
-                    vd2Var.setSelectedBackgroundProgress(floatValue4);
+                if (td2Var.getMessageObject() != null && td2Var.getMessageObject().f1() == i2) {
+                    td2Var.setSelectedBackgroundProgress(floatValue4);
                     return;
                 }
                 return;

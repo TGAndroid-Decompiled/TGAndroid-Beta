@@ -1,98 +1,146 @@
 package defpackage;
 
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class kj3 implements View.OnLongClickListener {
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.ThemeActivity;
+public final class kj3 implements Runnable {
     public final byte a;
-    public final bm3 b;
+    public final am3 b;
 
-    public kj3(bm3 bm3Var, byte b) {
+    public kj3(am3 am3Var, byte b) {
         this.a = b;
-        this.b = bm3Var;
+        this.b = am3Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        boolean z;
-        boolean z2;
-        int i;
-        int i2;
+    public final void run() {
+        z7c z7cVar;
         byte b = this.a;
-        bm3 bm3Var = this.b;
+        am3 am3Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = bm3Var.K2;
-                if (bm3Var.getParentActivity() == null) {
-                    return false;
-                }
-                boolean z3 = !arrayList.isEmpty();
-                boolean z4 = true;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    long longValue = ((Long) arrayList.get(i3)).longValue();
-                    if (z3 && longValue != bm3Var.getUserConfig().e()) {
-                        z3 = false;
-                    }
-                    if (gi3.B(longValue)) {
-                        z4 = false;
-                    }
-                    TLRPC.Chat M0 = bm3Var.getMessagesController().M0(Long.valueOf(-longValue));
-                    if (M0 != null && !we2.B(M0)) {
-                        z4 = false;
-                    }
-                }
-                if (bm3Var.y3() && bm3Var.F2()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    ArrayList arrayList2 = bm3Var.F2;
-                    int size = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size) {
-                            Object obj = arrayList2.get(i4);
-                            i4++;
-                            if (((hu6) obj).b()) {
-                                z = false;
-                            }
-                        }
-                    }
-                }
-                ArrayList arrayList3 = bm3Var.F2;
-                if (arrayList3 != null && arrayList3.size() > 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                wz5 K = wz5.K(bm3Var, view);
-                if (z2) {
-                    i = 2131745299;
-                } else {
-                    i = 2131745300;
-                }
-                K.l(2131232369, kh6.M0(i, null), new bj3(bm3Var, (byte) 22), z);
-                K.b(2131231515, kh6.M0(2131745247, null), new bj3(bm3Var, (byte) 23), false);
-                if (z3) {
-                    i2 = 2131745178;
-                } else {
-                    i2 = 2131745523;
-                }
-                K.l(2131232087, kh6.M0(i2, null), new mjc((byte) 15, bm3Var, z3), z4);
-                K.c0();
-                return true;
+                am3Var.fragmentView.dispatchTouchEvent(am.S());
+                return;
             case 1:
-                bm3 bm3Var2 = this.b;
-                bm3Var2.K4(bm3Var2.K2, 104, true, true, null);
-                return true;
+                am3Var.presentFragment(new ThemeActivity(1));
+                return;
             case 2:
-                bm3Var.E4(view);
-                return true;
+                am3Var.getMessagesController().X4(am3Var.x3(), false);
+                return;
+            case 3:
+                if (LaunchActivity.Q() != null) {
+                    am3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                    return;
+                }
+                return;
+            case 4:
+                zl3[] zl3VarArr = am3Var.f0;
+                if (zl3VarArr != null) {
+                    for (zl3 zl3Var : zl3VarArr) {
+                        zl3Var.a.requestLayout();
+                    }
+                }
+                am3Var.p5();
+                View view = am3Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                hl3 hl3Var = am3Var.D0;
+                if (hl3Var != null && hl3Var.B0) {
+                    hl3Var.Q(false);
+                    return;
+                }
+                am3Var.Y.r.getText().clear();
+                am.w1(am3Var.Y.r);
+                am3Var.Y.r.clearFocus();
+                am3Var.Z.b(false);
+                return;
+            case 6:
+                if (am3Var.T0 != 10) {
+                    am3Var.B3(false);
+                }
+                if (am3Var.M && am3Var.v3().H()) {
+                    am3Var.F0.h();
+                    return;
+                } else {
+                    am3Var.S4(true, true);
+                    return;
+                }
+            case 7:
+                wb2 wb2Var = am3Var.A1;
+                if (wb2Var != null) {
+                    wb2Var.d();
+                }
+                am3Var.O2();
+                am3Var.P2();
+                kk3 kk3Var = am3Var.E1;
+                if (kk3Var != null) {
+                    kk3Var.setTranslationY(-am3Var.w.d());
+                    return;
+                }
+                return;
+            case 8:
+                am3Var.x4();
+                return;
+            case 9:
+                am3Var.V3();
+                return;
+            case 10:
+                am3Var.getNotificationCenter().k(24, new Object[0]);
+                return;
+            case 11:
+                am3Var.i3();
+                return;
+            case 12:
+                am3Var.r5();
+                return;
+            case 13:
+                am3Var.R3();
+                return;
+            case 14:
+                am3Var.M3();
+                return;
+            case 15:
+                am3Var.getMessagesController().w4(0L, "SETUP_LOGIN_EMAIL");
+                return;
+            case 16:
+                xl5 xl5Var = am3Var.r0;
+                if (xl5Var != null) {
+                    xl5Var.f(true);
+                }
+                am3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                return;
+            case 17:
+                am3Var.f0[0].a.requestLayout();
+                sk3 sk3Var = am3Var.H3;
+                if (sk3Var != null && (sk3Var.getFragment() instanceof z7c)) {
+                    z7cVar = (z7c) am3Var.H3.getFragment();
+                } else {
+                    z7cVar = null;
+                }
+                if (z7cVar != null) {
+                    z7cVar.D0();
+                }
+                am3Var.c3(false);
+                am3Var.p5();
+                hl3 hl3Var2 = am3Var.D0;
+                if (hl3Var2 != null) {
+                    hl3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 18:
+                am3Var.z5();
+                return;
             default:
-                bm3Var.getContactsController().B();
-                bm3Var.f5();
-                return true;
+                e41.e();
+                am3Var.presentFragment(new SessionsActivity(0));
+                return;
         }
     }
 }

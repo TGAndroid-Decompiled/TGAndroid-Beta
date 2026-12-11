@@ -1,37 +1,48 @@
 package defpackage;
+public final class gvf extends wsf {
+    public static final gvf r = new gvf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import java.util.Iterator;
-public final class gvf extends oqf {
-    public final transient wvf h;
-    public final transient pvf n;
-
-    public gvf(wvf wvfVar, pvf pvfVar) {
-        super((byte) 2);
-        this.h = wvfVar;
-        this.n = pvfVar;
+    public gvf(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
+    public final Object get(int i) {
+        fhf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
     @Override
     public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
     }
 
     @Override
     public final int size() {
-        this.h.getClass();
-        return 1;
+        return this.n;
     }
 }

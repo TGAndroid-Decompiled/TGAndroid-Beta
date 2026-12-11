@@ -1,73 +1,38 @@
 package defpackage;
 
-import java.util.Random;
-public final class ucd extends Random {
-    public long a;
-    public long b;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class ucd extends hed {
+    public final IBinder h;
+    public final lga n;
 
-    @Override
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    public ucd(lga lgaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = lgaVar;
     }
 
     @Override
-    public final boolean nextBoolean() {
-        if (nextLong() >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
+    public final void b() {
+        wcd wcdVar = (wcd) this.n.b;
+        wcdVar.n = (IInterface) wcdVar.i.a(this.h);
+        fed fedVar = wcdVar.b;
         int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
-            }
+        fedVar.b("linkToDeath", new Object[0]);
+        try {
+            wcdVar.n.asBinder().linkToDeath(wcdVar.k, 0);
+        } catch (RemoteException e) {
+            fedVar.a(e, "linkToDeath failed", new Object[0]);
         }
-    }
-
-    @Override
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
-    }
-
-    @Override
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
+        wcdVar.g = false;
+        ArrayList arrayList = wcdVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        ul4.j("No seed set");
+        wcdVar.d.clear();
     }
 }

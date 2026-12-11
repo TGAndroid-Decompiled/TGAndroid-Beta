@@ -1,13 +1,17 @@
 package defpackage;
+public final class h6f implements fy7 {
+    public static final h6f a = new Object();
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class h6f {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+        throw new ClassCastException();
     }
 }

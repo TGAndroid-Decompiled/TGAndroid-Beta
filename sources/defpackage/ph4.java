@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ph4 implements TextView.OnEditorActionListener {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ph4 implements DialogInterface.OnShowListener {
     public final byte a;
-    public final AlertDialog$Builder b;
+    public final EditTextBoldCursor b;
 
-    public ph4(AlertDialog$Builder alertDialog$Builder, byte b) {
+    public ph4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = alertDialog$Builder;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                bm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
+                am.f3(new l(editTextBoldCursor, (byte) 1));
+                return;
             case 1:
-                bm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
+                editTextBoldCursor.requestFocus();
+                am.H3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                return;
             case 2:
-                bm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
+                editTextBoldCursor.requestFocus();
+                am.H3(editTextBoldCursor);
+                return;
             default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return true;
+                am.f3(new l(editTextBoldCursor, (byte) 7));
+                return;
         }
     }
 }

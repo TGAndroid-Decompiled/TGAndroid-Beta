@@ -1,37 +1,72 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class b7b implements TextWatcher {
-    public boolean a;
-    public int b = 2;
-    public final EditTextBoldCursor c;
-    public final c28 d;
-    public final long e;
-    public final boolean f;
-    public final l61 h;
-    public final TextView n;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+public final class b7b extends fgc {
+    public static final int b = 0;
 
-    public b7b(EditTextBoldCursor editTextBoldCursor, c28 c28Var, long j, boolean z, l61 l61Var, TextView textView) {
-        this.c = editTextBoldCursor;
-        this.d = c28Var;
-        this.e = j;
-        this.f = z;
-        this.h = l61Var;
-        this.n = textView;
+    static {
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b7b.afterTextChanged(android.text.Editable):void");
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        boolean z2;
+        int i;
+        int i2;
+        int i3;
+        c7b c7bVar = (c7b) view;
+        ImageView imageView = c7bVar.b;
+        io ioVar = c7bVar.a;
+        int i4 = c7bVar.c;
+        int i5 = ggcVar.d;
+        if (i4 == i5) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        c7bVar.c = i5;
+        ioVar.c(ggcVar.m, z2, true);
+        if (ggcVar.r) {
+            i = jwb.o6;
+        } else {
+            i = jwb.G6;
+        }
+        jwb.v0(i);
+        if (ggcVar.r) {
+            i2 = jwb.o6;
+        } else {
+            i2 = jwb.G6;
+        }
+        hxb.U(ioVar, i2, null);
+        if (ggcVar.r) {
+            i3 = jwb.o6;
+        } else {
+            i3 = jwb.G6;
+        }
+        hxb.s(imageView, i3, null, PorterDuff.Mode.SRC_IN);
+        float f = 180.0f;
+        if (z2) {
+            ViewPropertyAnimator animate = imageView.animate();
+            if (ggcVar.f) {
+                f = 0.0f;
+            }
+            animate.rotation(f).setDuration(340L).setInterpolator(r63.h);
+        } else {
+            if (ggcVar.f) {
+                f = 0.0f;
+            }
+            imageView.setRotation(f);
+        }
+        c7bVar.d = z;
+        c7bVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new c7b(context);
     }
 }

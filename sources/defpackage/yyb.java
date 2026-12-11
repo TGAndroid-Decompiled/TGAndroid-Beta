@@ -1,7 +1,6 @@
 package defpackage;
-public final class yyb extends pa7 {
-    @Override
-    public final boolean l5() {
-        return false;
-    }
+
+import org.telegram.tgnet.TLRPC;
+public interface yyb {
+    void a(TLRPC.WallPaper wallPaper);
 }

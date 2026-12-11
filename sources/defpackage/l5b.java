@@ -1,42 +1,26 @@
 package defpackage;
+public final class l5b implements Runnable {
+    public final byte a;
+    public final m5b b;
+    public final long c;
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class l5b {
-    public final long a;
-    public final int b;
-
-    public l5b(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public l5b(m5b m5bVar, long j, byte b) {
+        this.a = b;
+        this.b = m5bVar;
+        this.c = j;
     }
 
-    public static l5b a(int i, long j) {
-        return new l5b(j, i);
-    }
-
-    public static l5b b(pa7 pa7Var) {
-        if (pa7Var == null) {
-            return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        m5b m5bVar = this.b;
+        switch (b) {
+            case 0:
+                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                return;
+            default:
+                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                return;
         }
-        TLRPC.Message message = pa7Var.k;
-        if (message != null && ((message.isThreadMessage || pa7Var.l3()) && pa7Var.k.fwd_from != null)) {
-            return new l5b(pa7Var.a1(), pa7Var.k.fwd_from.saved_from_msg_id);
-        }
-        return new l5b(pa7.B0(pa7Var.k), pa7Var.f1());
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof l5b) {
-            l5b l5bVar = (l5b) obj;
-            if (l5bVar.a == this.a && l5bVar.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

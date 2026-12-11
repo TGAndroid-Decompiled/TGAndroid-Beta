@@ -1,92 +1,66 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class rf2 extends LinearLayout {
-    public nc9 a;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public FrameLayout c;
-    public int d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+public abstract class rf2 extends FrameLayout {
+    public brc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public final void a() {
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY(this.h + this.n + this.r);
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
         }
+        if (z) {
+            setVisibility(0);
+        }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new h02(this, (byte) 10));
+        this.e.setInterpolator(r63.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 19, this, z));
+        this.e.start();
     }
 
-    public final void b() {
-        float f = (1.0f - this.f) * this.e;
-        this.b.setTranslationX(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationX(f);
-        }
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
+    public final boolean isShown() {
+        return this.c;
     }
 
-    @Override
-    public final void onMeasure(int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rf2.onMeasure(int, int):void");
-    }
-
-    public void setExpandSize(float f) {
-        this.b.setTranslationY(f);
-        this.n = f;
-        a();
-    }
-
-    public void setMaxHeight(int i) {
-        this.d = i;
-    }
-
-    public void setPopupAlpha(float f) {
-        this.b.setAlpha(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
+    public void setShown(float f) {
+        this.b = f;
+        brc brcVar = this.a;
+        if (brcVar != null) {
+            brcVar.setPivotX(brcVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(am.U1(0.8f, 1.0f, f));
+            this.a.setScaleY(am.U1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
     }
 
-    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new n92(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            hr8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            swipeBack.y.add(new qf2(this, (byte) 0));
-        }
-    }
-
-    public void setReactionsLayout(nc9 nc9Var) {
-        this.a = nc9Var;
-        if (nc9Var != null) {
-            nc9Var.setChatScrimView(this);
-        }
-    }
-
-    public void setReactionsTransitionProgress(float f) {
-        this.b.setReactionsTransitionProgress(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-            float f2 = (f * 0.5f) + 0.5f;
-            FrameLayout frameLayout2 = this.c;
-            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
-            this.c.setPivotY(0.0f);
-            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
-            a();
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
-        }
+    public void setTabs(brc brcVar) {
+        this.a = brcVar;
+        addView(brcVar, b1f.c(-1.0f, -1));
     }
 }

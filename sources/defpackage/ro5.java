@@ -1,3 +1,4 @@
 package defpackage;
-public final class ro5 extends Exception {
+public final class ro5 {
+    public byte[] a;
 }

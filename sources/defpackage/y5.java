@@ -12,9 +12,9 @@ public final class y5 extends AnimatorListenerAdapter {
     public final boolean c;
     public final Object d;
 
-    public y5(fdb fdbVar, int i, boolean z) {
+    public y5(adb adbVar, int i, boolean z) {
         this.a = (byte) 5;
-        this.d = fdbVar;
+        this.d = adbVar;
         this.b = i;
         this.c = z;
     }
@@ -29,7 +29,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
                 actionBarLayout.k1 = false;
                 actionBarLayout.s.setAlpha(1.0f);
-                actionBarLayout.O(true);
+                actionBarLayout.N(true);
                 actionBarLayout.o1 = null;
                 return;
             case 2:
@@ -37,9 +37,9 @@ public final class y5 extends AnimatorListenerAdapter {
                 super.onAnimationCancel(animator);
                 return;
             case 3:
-                f32 f32Var = (f32) obj;
-                if (animator.equals(f32Var.V1)) {
-                    f32Var.V1 = null;
+                b32 b32Var = (b32) obj;
+                if (animator.equals(b32Var.V1)) {
+                    b32Var.V1 = null;
                     return;
                 }
                 return;
@@ -53,7 +53,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 5:
-                AnimatorSet[] animatorSetArr2 = ((fdb) obj).y1;
+                AnimatorSet[] animatorSetArr2 = ((adb) obj).y1;
                 boolean z = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
@@ -66,7 +66,7 @@ public final class y5 extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        t22 t22Var;
+        p22 p22Var;
         byte b = this.a;
         int i = 8;
         float f = 1.0f;
@@ -75,12 +75,12 @@ public final class y5 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 a aVar = (a) obj;
-                qua[] quaVarArr = aVar.n;
-                qua quaVar = quaVarArr[1];
-                if (quaVar != null && quaVar.getParent() != null) {
-                    ((ViewGroup) quaVarArr[1].getParent()).removeView(quaVarArr[1]);
+                kua[] kuaVarArr = aVar.n;
+                kua kuaVar = kuaVarArr[1];
+                if (kuaVar != null && kuaVar.getParent() != null) {
+                    ((ViewGroup) kuaVarArr[1].getParent()).removeView(kuaVarArr[1]);
                 }
-                quaVarArr[1] = null;
+                kuaVarArr[1] = null;
                 aVar.y0 = false;
                 if (this.b && z) {
                     aVar.r.setVisibility(8);
@@ -92,7 +92,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 if (!this.b) {
                     actionBarLayout.k1 = false;
                     actionBarLayout.s.setAlpha(1.0f);
-                    actionBarLayout.O(z);
+                    actionBarLayout.N(z);
                     actionBarLayout.o1 = null;
                     return;
                 }
@@ -104,7 +104,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 if (!z2) {
                     f = 0.0f;
                 }
-                wc0Var.n0(false, f);
+                wc0Var.q0(false, f);
                 if (z) {
                     nc0 nc0Var = wc0Var.a;
                     nc0Var.x = -1.0f;
@@ -114,25 +114,25 @@ public final class y5 extends AnimatorListenerAdapter {
                 return;
             case 3:
                 boolean z3 = this.b;
-                f32 f32Var = (f32) obj;
-                if (animator.equals(f32Var.V1)) {
+                b32 b32Var = (b32) obj;
+                if (animator.equals(b32Var.V1)) {
                     if (!z3) {
-                        if (!f32Var.O0) {
-                            f32Var.M1.setVisibility(4);
+                        if (!b32Var.O0) {
+                            b32Var.M1.setVisibility(4);
                         }
-                        f32Var.Q1.setVisibility(4);
-                    } else if (f32Var.b2 && ((t22Var = f32Var.H1) == null || t22Var.X())) {
-                        f32Var.B2.setVisibility(4);
+                        b32Var.Q1.setVisibility(4);
+                    } else if (b32Var.b2 && ((p22Var = b32Var.H1) == null || p22Var.X())) {
+                        b32Var.B2.setVisibility(4);
                     }
                     if (z) {
-                        f32Var.w1();
-                        y12 y12Var = f32Var.X1;
+                        b32Var.w1();
+                        u12 u12Var = b32Var.X1;
                         if (z3) {
                             i = 0;
                         }
-                        y12Var.setVisibility(i);
+                        u12Var.setVisibility(i);
                     }
-                    f32Var.V1 = null;
+                    b32Var.V1 = null;
                     return;
                 }
                 return;
@@ -150,13 +150,13 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             default:
-                fdb fdbVar = (fdb) obj;
-                AnimatorSet[] animatorSetArr2 = fdbVar.y1;
+                adb adbVar = (adb) obj;
+                AnimatorSet[] animatorSetArr2 = adbVar.y1;
                 boolean z5 = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z5 ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        fdbVar.z1[z5 ? 1 : 0].setVisibility(4);
+                        adbVar.z1[z5 ? 1 : 0].setVisibility(4);
                     }
                     animatorSetArr2[z5 ? 1 : 0] = null;
                     return;

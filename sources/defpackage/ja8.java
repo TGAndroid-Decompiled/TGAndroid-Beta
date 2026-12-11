@@ -1,116 +1,25 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 import org.telegram.ui.p;
-public final class ja8 implements TextWatcher {
-    public final byte a;
-    public final p b;
+public final class ja8 extends ClickableSpan {
+    public final p a;
 
-    public ja8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public ja8(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        String str2;
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
-                    pVar.G0(false);
-                    return;
-                }
-                return;
-            default:
-                HashMap hashMap = pVar.c;
-                if (!pVar.n0) {
-                    pVar.n0 = true;
-                    String i = ze8.i(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(i);
-                    tl5 tl5Var = (tl5) pVar.f[9];
-                    if (i.length() == 0) {
-                        tl5Var.setHintText((String) null);
-                        tl5Var.setHint(kh6.M0(2131747038, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        pVar.f[8].setText(substring);
-                                        str = i.substring(i2) + pVar.f[9].getText().toString();
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + pVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str3 = (String) hashMap.get(i);
-                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
-                            tl5Var.setHintText(str2.replace('X', (char) 8211));
-                            tl5Var.setHint((CharSequence) null);
-                        } else {
-                            tl5Var.setHintText((String) null);
-                            tl5Var.setHint(kh6.M0(2131747038, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            tl5Var.requestFocus();
-                            tl5Var.setText(str);
-                            tl5Var.setSelection(tl5Var.length());
-                        }
-                    }
-                    pVar.n0 = false;
-                    return;
-                }
-                return;
-        }
+    public final void onClick(View view) {
+        p pVar = this.a;
+        pVar.presentFragment(new tfc(6, pVar.b0));
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
     }
 }

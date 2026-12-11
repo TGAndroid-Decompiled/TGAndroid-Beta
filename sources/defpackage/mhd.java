@@ -1,16 +1,37 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mhd extends tq5 {
-    public final TaskCompletionSource b;
+import java.util.Arrays;
+public final class mhd implements wo {
+    public static final mhd c;
+    public final boolean a;
+    public final String b;
 
-    public mhd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    static {
+        qec qecVar = new qec((byte) 10, false);
+        qecVar.b = Boolean.FALSE;
+        c = new mhd(qecVar);
     }
 
-    @Override
-    public final void T(Status status) {
-        i9f.a(status, null, this.b);
+    public mhd(qec qecVar) {
+        this.a = ((Boolean) qecVar.b).booleanValue();
+        this.b = (String) qecVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof mhd)) {
+            return false;
+        }
+        mhd mhdVar = (mhd) obj;
+        if (d4f.a(null, null) && this.a == mhdVar.a && d4f.a(this.b, mhdVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

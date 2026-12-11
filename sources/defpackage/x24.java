@@ -1,36 +1,12 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class x24 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final a54 c;
-
-    public x24(a54 a54Var, boolean z, byte b) {
-        this.a = b;
-        this.c = a54Var;
-        this.b = z;
-    }
-
+public final class x24 extends hw1 {
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a54 a54Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    a54Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    a54Var.E.setVisibility(4);
-                    return;
-                }
-                return;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ws1 ws1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && (ws1Var = this.a0) != null) {
+            ws1Var.g2();
+            this.a0.postDelayed(new fy3(this, (byte) 6), 100L);
         }
     }
 }

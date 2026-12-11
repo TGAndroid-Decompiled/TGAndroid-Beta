@@ -1,41 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class nwc extends View {
-    public final byte a;
-    public final pwc b;
-
-    public nwc(pwc pwcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = pwcVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        int i = -1;
-        pwc pwcVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = bm.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!pwcVar.j0) {
-                    i = pwcVar.k0;
+import java.util.Random;
+public final class nwc extends ql0 {
+    public final void g(float f, float f2) {
+        if (ae6.e(this.r)) {
+            int i = 0;
+            while (true) {
+                float f3 = i;
+                float f4 = this.n;
+                if (f3 < f4) {
+                    float[] fArr = this.i;
+                    float f5 = fArr[i];
+                    float[] fArr2 = this.j;
+                    float f6 = fArr2[i];
+                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+                    fArr[i] = f7;
+                    if (f7 >= 1.0f) {
+                        fArr[i] = 0.0f;
+                        float[] fArr3 = this.g;
+                        this.e[i] = fArr3[i];
+                        float[] fArr4 = this.h;
+                        this.f[i] = fArr4[i];
+                        if (f2 < 1.0f) {
+                            float f8 = 360.0f / f4;
+                            float f9 = this.b;
+                            float f10 = this.a;
+                            Random random = this.m;
+                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                        } else {
+                            c(fArr3, fArr4, i);
+                        }
+                    }
+                    i++;
+                } else {
+                    return;
                 }
-                pwcVar.j(canvas, rectF, i, 1.0f);
-                return;
-            default:
-                RectF rectF2 = bm.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!pwcVar.j0) {
-                    i = pwcVar.k0;
-                }
-                pwcVar.e(canvas, rectF2, i, 1.0f);
-                return;
+            }
         }
     }
 }

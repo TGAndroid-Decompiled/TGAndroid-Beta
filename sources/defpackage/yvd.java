@@ -1,20 +1,17 @@
 package defpackage;
+public final class yvd implements fy7 {
+    public static final yvd a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yvd extends c4 {
-    public static final Parcelable.Creator<yvd> CREATOR = new eud((byte) 10);
-    public final int a;
-
-    public yvd(int i) {
-        this.a = i;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

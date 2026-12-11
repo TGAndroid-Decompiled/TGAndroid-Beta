@@ -1,127 +1,154 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
-public final class bgc implements TextWatcher {
-    public final byte a;
-    public final fgc b;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.FontFamily;
+import android.graphics.fonts.FontStyle;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import java.io.IOException;
+import java.util.List;
+public final class bgc extends bbf {
+    public static Font f(FontFamily fontFamily, int i) {
+        int i2;
+        int i3;
+        if ((i & 1) != 0) {
+            i2 = 700;
+        } else {
+            i2 = 400;
+        }
+        if ((i & 2) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
+        }
+        FontStyle fontStyle = new FontStyle(i2, i3);
+        Font font = fontFamily.getFont(0);
+        int h = h(fontStyle, font.getStyle());
+        for (int i4 = 1; i4 < fontFamily.getSize(); i4++) {
+            Font font2 = fontFamily.getFont(i4);
+            int h2 = h(fontStyle, font2.getStyle());
+            if (h2 < h) {
+                font = font2;
+                h = h2;
+            }
+        }
+        return font;
+    }
 
-    public bgc(fgc fgcVar, byte b) {
-        this.a = b;
-        this.b = fgcVar;
+    public static FontFamily g(or4[] or4VarArr, ContentResolver contentResolver) {
+        ParcelFileDescriptor openFileDescriptor;
+        FontFamily.Builder builder = null;
+        for (or4 or4Var : or4VarArr) {
+            try {
+                openFileDescriptor = contentResolver.openFileDescriptor(or4Var.a, "r", null);
+            } catch (IOException e) {
+                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            }
+            if (openFileDescriptor == null) {
+                if (openFileDescriptor == null) {
+                }
+            } else {
+                Font build = new Font.Builder(openFileDescriptor).setWeight(or4Var.c).setSlant(or4Var.d ? 1 : 0).setTtcIndex(or4Var.b).build();
+                if (builder == null) {
+                    builder = new FontFamily.Builder(build);
+                } else {
+                    builder.addFont(build);
+                }
+            }
+            openFileDescriptor.close();
+        }
+        if (builder == null) {
+            return null;
+        }
+        return builder.build();
+    }
+
+    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
+        int i;
+        int abs = Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100;
+        if (fontStyle.getSlant() == fontStyle2.getSlant()) {
+            i = 0;
+        } else {
+            i = 2;
+        }
+        return abs + i;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        ia9 ia9Var;
-        byte b = this.a;
-        fgc fgcVar = this.b;
-        switch (b) {
-            case 0:
-                if (!fgcVar.N) {
-                    byte b2 = fgcVar.P;
-                    if (b2 == 0) {
-                        ia9 animatedDrawable = fgcVar.a.getAnimatedDrawable();
-                        if (fgcVar.n.length() > 0) {
-                            TransformationMethod transformationMethod = fgcVar.n.getTransformationMethod();
-                            ia9[] ia9VarArr = fgcVar.g0;
-                            if (transformationMethod == null) {
-                                if (animatedDrawable != ia9VarArr[3] && animatedDrawable != (ia9Var = ia9VarArr[5])) {
-                                    fgcVar.a.setAnimation(ia9Var);
-                                    fgcVar.g0[5].P(false, 0.0f);
-                                    fgcVar.a.d();
-                                    return;
-                                }
-                                return;
-                            } else if (animatedDrawable != ia9VarArr[3]) {
-                                ia9 ia9Var2 = ia9VarArr[2];
-                                if (animatedDrawable != ia9Var2) {
-                                    fgcVar.a.setAnimation(ia9Var2);
-                                    fgcVar.g0[2].L(49);
-                                    fgcVar.g0[2].P(false, 0.0f);
-                                    fgcVar.a.d();
-                                    return;
-                                } else if (ia9Var2.b0 < 49) {
-                                    ia9Var2.L(49);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        }
-                        if (animatedDrawable != fgcVar.g0[3] || fgcVar.n.getTransformationMethod() != null) {
-                            ia9[] ia9VarArr2 = fgcVar.g0;
-                            if (animatedDrawable != ia9VarArr2[5]) {
-                                ia9VarArr2[2].L(-1);
-                                ia9 ia9Var3 = fgcVar.g0[2];
-                                if (animatedDrawable != ia9Var3) {
-                                    fgcVar.a.setAnimation(ia9Var3);
-                                    fgcVar.g0[2].J(49, false, false);
-                                }
-                                fgcVar.a.d();
-                                return;
-                            }
-                        }
-                        fgcVar.a.setAnimation(fgcVar.g0[4]);
-                        fgcVar.g0[4].P(false, 0.0f);
-                        fgcVar.a.d();
-                        return;
-                    } else if (b2 == 1) {
-                        try {
-                            fgcVar.g0[6].L((int) ((Math.min(1.0f, fgcVar.n.getLayout().getLineWidth(0) / fgcVar.n.getWidth()) * 142.0f) + 18.0f));
-                            fgcVar.a.d();
-                            return;
-                        } catch (Exception e) {
-                            mf4.g(e, true);
-                            return;
-                        }
-                    } else if (b2 == 8 && editable.length() > 0) {
-                        fgcVar.M0(true);
-                        return;
+    public final Typeface a(Context context, kr4 kr4Var, Resources resources, int i) {
+        lr4[] lr4VarArr;
+        try {
+            FontFamily.Builder builder = null;
+            for (lr4 lr4Var : kr4Var.a) {
+                try {
+                    Font build = new Font.Builder(resources, lr4Var.f).setWeight(lr4Var.b).setSlant(lr4Var.c ? 1 : 0).setTtcIndex(lr4Var.e).setFontVariationSettings(lr4Var.d).build();
+                    if (builder == null) {
+                        builder = new FontFamily.Builder(build);
                     } else {
-                        return;
+                        builder.addFont(build);
                     }
+                } catch (IOException unused) {
                 }
-                return;
-            default:
-                if (fgcVar.G) {
-                    if (fgcVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        bm.W3(fgcVar.F, true, 0.1f, true, true);
-                        return;
-                    } else if (fgcVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        bm.W3(fgcVar.F, false, 0.1f, true, true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+            }
+            if (builder == null) {
+                return null;
+            }
+            FontFamily build2 = builder.build();
+            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final Typeface b(Context context, or4[] or4VarArr, int i) {
+        try {
+            FontFamily g = g(or4VarArr, context.getContentResolver());
+            if (g == null) {
+                return null;
+            }
+            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final Typeface c(Context context, List list, int i) {
+        ContentResolver contentResolver = context.getContentResolver();
+        try {
+            FontFamily g = g((or4[]) list.get(0), contentResolver);
+            if (g == null) {
+                return null;
+            }
+            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
+            for (int i2 = 1; i2 < list.size(); i2++) {
+                FontFamily g2 = g((or4[]) list.get(i2), contentResolver);
+                if (g2 != null) {
+                    customFallbackBuilder.addCustomFallback(g2);
+                }
+            }
+            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        try {
+            Font build = new Font.Builder(resources, i).build();
+            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
     }
 }

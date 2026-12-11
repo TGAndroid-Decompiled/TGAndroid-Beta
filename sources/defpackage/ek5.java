@@ -1,48 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-public final class ek5 extends kra {
-    public final hk5 C2;
+import android.animation.ValueAnimator;
+public final class ek5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final gk5 b;
 
-    public ek5(hk5 hk5Var, Context context, cra craVar, hk5 hk5Var2, dk5 dk5Var, iwb iwbVar) {
-        super(context, 0L, craVar, 0, null, null, null, 8, 0, hk5Var2, dk5Var, 0, iwbVar, null);
-        this.C2 = hk5Var;
+    public ek5(gk5 gk5Var, byte b) {
+        this.a = b;
+        this.b = gk5Var;
     }
 
     @Override
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override
-    public final String getStoriesHashtag() {
-        return this.C2.b;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.C2.c;
-    }
-
-    @Override
-    public final boolean u0() {
-        return true;
-    }
-
-    @Override
-    public final void N0(SparseArray sparseArray) {
-    }
-
-    @Override
-    public final void V0(boolean z) {
-    }
-
-    @Override
-    public final void X0(float f) {
-    }
-
-    @Override
-    public final void p1(boolean z) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ow1 ow1Var;
+        bv bvVar;
+        byte b = this.a;
+        gk5 gk5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gk5Var.x = floatValue;
+                gk5Var.e.setTranslationY(floatValue * am.M(48.0f));
+                gk5Var.e.setPadding(0, 0, 0, (int) (gk5Var.x * am.M(48.0f)));
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gk5Var.F = floatValue2;
+                gk5Var.n.setScaleX(am.U1(0.95f, 1.0f, floatValue2));
+                gk5Var.n.setScaleY(am.U1(0.95f, 1.0f, gk5Var.F));
+                ss1 ss1Var = gk5Var.f;
+                if (ss1Var != null && (ow1Var = ss1Var.a) != null && (bvVar = ow1Var.a4) != null) {
+                    bvVar.setScaleX(am.U1(1.0f, 0.95f, gk5Var.F));
+                    gk5Var.f.a.a4.setScaleY(am.U1(1.0f, 0.95f, gk5Var.F));
+                }
+                gk5Var.h.setAlpha(gk5Var.F);
+                return;
+        }
     }
 }

@@ -20,12 +20,4 @@ public abstract class b80 {
             }
         }
     }
-
-    public static void b(File file) {
-        String absolutePath;
-        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
-            return;
-        }
-        a.remove(absolutePath);
-    }
 }

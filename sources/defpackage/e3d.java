@@ -1,36 +1,17 @@
 package defpackage;
+public final class e3d implements xkc {
+    public final g3d a;
+    public final boolean b;
+    public final long c;
 
-import org.telegram.tgnet.TLRPC;
-public final class e3d implements glc {
-    public final byte a;
-    public final i3d b;
-
-    public e3d(i3d i3dVar, byte b) {
-        this.a = b;
-        this.b = i3dVar;
+    public e3d(g3d g3dVar, boolean z, long j) {
+        this.a = g3dVar;
+        this.b = z;
+        this.c = j;
     }
 
     @Override
     public final void a(Object obj) {
-        n7 n7Var;
-        byte b = this.a;
-        i3d i3dVar = this.b;
-        switch (b) {
-            case 0:
-                i3dVar.f0((String) obj);
-                return;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!i3dVar.isFinished && (n7Var = i3dVar.O) != null) {
-                    if (user == null) {
-                        bm.f3(new f3d(i3dVar, (byte) 1));
-                        return;
-                    }
-                    bm.w1(n7Var);
-                    i3dVar.m0(null, user);
-                    return;
-                }
-                return;
-        }
+        this.a.k0(this.c, (String) obj, this.b);
     }
 }

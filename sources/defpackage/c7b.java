@@ -1,98 +1,61 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class c7b extends yf9 {
-    public final byte a;
-    public final Object b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class c7b extends FrameLayout {
+    public final io a;
+    public final ImageView b;
+    public int c;
+    public boolean d;
 
-    public c7b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public c7b(Context context) {
+        super(context);
+        io ioVar = new io(context, false, false, false);
+        this.a = ioVar;
+        ioVar.getDrawable().r(true, true);
+        ioVar.setTextSize(am.M(15.0f));
+        addView(ioVar, b1f.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131230874);
+        addView(imageView, b1f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        re9 re9Var;
-        i2d i2dVar;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 5:
-                if (i == 0) {
-                    ((dzb) obj).t0 = false;
-                    return;
-                }
-                return;
-            case 6:
-                if (i == 1) {
-                    bm.w1(((k1c) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 7:
-                if (i == 1) {
-                    bm.w1(((p5c) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 8:
-            case 12:
-            case 14:
-            case 15:
-            default:
-                return;
-            case 9:
-                if (i == 1) {
-                    bm.w1(((ikc) obj).Q1.getEditText());
-                    return;
-                }
-                return;
-            case 10:
-                nkc nkcVar = (nkc) obj;
-                t3a t3aVar = nkcVar.j1;
-                if (i == 0 && nkcVar.w1) {
-                    if (bm.M(13.0f) + nkcVar.t1 + nkcVar.r0 < (bm.m << 1) && t3aVar.canScrollVertically(1) && (re9Var = (re9) t3aVar.L(0)) != null) {
-                        View view = re9Var.a;
-                        if (view.getTop() > 0) {
-                            t3aVar.A0(0, view.getTop(), null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 11:
-                if (i == 1) {
-                    bm.w1(((UsersSelectActivity) obj).c);
-                    return;
-                }
-                return;
-            case 13:
-                if (i == 1 && (i2dVar = ((ozc) obj).o0) != null) {
-                    i2dVar.a();
-                    return;
-                }
-                return;
-            case 16:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    bm.w1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                if (i != 0) {
-                    z = true;
-                }
-                wallpapersListActivity.g0 = z;
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = Integer.MAX_VALUE;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.d) {
+            if (jh6.a0) {
+                M = 0.0f;
+            } else {
+                M = am.M(22.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (jh6.a0) {
+                i = am.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), jwb.j0);
         }
     }
 
     @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c7b.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(48.0f), 1073741824));
     }
 }

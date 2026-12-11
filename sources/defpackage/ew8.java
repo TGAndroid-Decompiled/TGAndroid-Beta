@@ -1,39 +1,43 @@
 package defpackage;
+public final class ew8 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class ew8 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final ysc c;
-
-    public ew8(ysc yscVar) {
-        this.c = yscVar;
+    public ew8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > bm.c1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            fu fuVar = new fu(this, x, (byte) 3);
-            ysc yscVar = this.c;
-            ValueAnimator valueAnimator = yscVar.V;
-            if (valueAnimator != null) {
-                this.b = true;
-                bm.g3(fuVar, (valueAnimator.getDuration() - yscVar.V.getCurrentPlayTime()) + 50);
-            } else {
-                fuVar.run();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ew8) {
+                ew8 ew8Var = (ew8) obj;
+                if (!this.a.equals(ew8Var.a) || this.b != ew8Var.b || this.c != ew8Var.c || this.d != ew8Var.d) {
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

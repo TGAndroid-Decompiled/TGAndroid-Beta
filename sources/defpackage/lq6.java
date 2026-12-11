@@ -1,15 +1,24 @@
 package defpackage;
-public final class lq6 implements pv4 {
-    public final wr3 a;
-    public final Object b;
 
-    public lq6(wr3 wr3Var, Object obj) {
-        this.a = wr3Var;
-        this.b = obj;
+import java.util.Map;
+public final class lq6 extends n3 {
+    public final Map.Entry b;
+    public final oq6 c;
+
+    public lq6(Map.Entry entry, oq6 oq6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = oq6Var;
     }
 
     @Override
-    public final Object apply(Object obj) {
-        return ((pv4) this.a.b).apply(obj);
+    public final Object getKey() {
+        return this.b.getKey();
+    }
+
+    @Override
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.c(entry.getKey(), entry.getValue());
     }
 }

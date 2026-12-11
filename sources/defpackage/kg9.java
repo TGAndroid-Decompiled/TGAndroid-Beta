@@ -1,67 +1,80 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public final class kg9 extends r4 {
-    public final RecyclerView d;
-    public final jg9 e = new jg9(this);
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class kg9 implements Iterator {
+    public int a;
+    public Object b;
+    public final lg9 c;
 
-    public kg9(RecyclerView recyclerView) {
-        this.d = recyclerView;
+    public kg9(lg9 lg9Var) {
+        this.c = lg9Var;
+        this.a = lg9Var.b.size();
     }
 
     @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        if ((view instanceof RecyclerView) && !e()) {
-            RecyclerView recyclerView = (RecyclerView) view;
-            if (recyclerView.getLayoutManager() != null) {
-                ra6 ra6Var = (ra6) recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = ra6Var.b;
-                mj2 mj2Var = recyclerView2.b;
-                if (accessibilityEvent != null) {
-                    boolean z = true;
-                    if (!recyclerView2.canScrollVertically(1) && !ra6Var.b.canScrollVertically(-1) && !ra6Var.b.canScrollHorizontally(-1) && !ra6Var.b.canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    accessibilityEvent.setScrollable(z);
-                    mf9 mf9Var = ra6Var.b.x;
-                    if (mf9Var != null) {
-                        accessibilityEvent.setItemCount(mf9Var.b());
-                    }
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
                 }
-                if (ra6Var.r() > 0) {
-                    accessibilityEvent.setFromIndex(ra6Var.K0());
-                    accessibilityEvent.setToIndex(ra6Var.M0());
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
+                }
+            }
+            if (obj == null) {
+                lg9 lg9Var = this.c;
+                if (lg9Var.a) {
+                    ArrayList arrayList2 = lg9Var.b;
+                    ArrayList arrayList3 = lg9Var.d;
+                    ArrayList arrayList4 = lg9Var.c;
+                    if (lg9Var.e) {
+                        lg9Var.e = false;
+                        if (!arrayList4.isEmpty()) {
+                            arrayList2.removeAll(arrayList4);
+                            arrayList4.clear();
+                        }
+                        if (!arrayList3.isEmpty()) {
+                            arrayList2.addAll(arrayList3);
+                            arrayList3.clear();
+                        }
+                    } else {
+                        throw new IllegalStateException();
+                    }
                 }
             }
         }
-    }
-
-    @Override
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-        if (!e()) {
-            RecyclerView recyclerView = this.d;
-            if (recyclerView.getLayoutManager() != null) {
-                tf9 layoutManager = recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = layoutManager.b;
-                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+        if (this.b == null) {
+            Semaphore semaphore = this.c.f;
+            if (semaphore != null) {
+                semaphore.release();
             }
-        }
-    }
-
-    @Override
-    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg9.d(android.view.View, int, android.os.Bundle):boolean");
-    }
-
-    public final boolean e() {
-        RecyclerView recyclerView = this.d;
-        if (!recyclerView.b0() && !recyclerView.v0.g) {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        pb5.n();
+        return null;
     }
 }

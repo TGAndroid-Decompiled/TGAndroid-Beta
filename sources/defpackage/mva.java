@@ -1,257 +1,196 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-public final class mva extends FrameLayout implements fwb {
-    public final iwb a;
-    public final io b;
-    public final io c;
-    public final io d;
-    public final k01 e;
-    public int f;
-    public int h;
-    public glc n;
-    public lva r;
-    public CharSequence s;
-    public float w;
-    public float x;
-    public ValueAnimator y;
+import java.util.Iterator;
+public final class mva extends tl9 implements rv4 {
+    public Object b;
+    public Iterator c;
+    public int d;
+    public int e;
+    public byte f;
+    public Object h;
+    public final Iterator n;
 
-    public mva(Context context, iwb iwbVar) {
-        super(context);
-        this.h = Integer.MIN_VALUE;
-        this.x = -1.0f;
-        this.a = iwbVar;
-        io ioVar = new io(context, true, true, true);
-        this.b = ioVar;
-        t63 t63Var = t63.h;
-        ioVar.b(0.3f, 220L, t63Var);
-        ioVar.setTextSize(bm.M(13.0f));
-        int i = nwb.y6;
-        lxb.U(ioVar, i, iwbVar);
-        ioVar.setGravity(3);
-        ioVar.setEmojiCacheType(19);
-        ioVar.setEmojiColor(-1);
-        ioVar.setImportantForAccessibility(2);
-        addView(ioVar, k1f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        io ioVar2 = new io(context, false, true, true);
-        this.c = ioVar2;
-        ioVar2.b(0.3f, 220L, t63Var);
-        ioVar2.setTextSize(bm.M(13.0f));
-        ioVar2.setGravity(17);
-        lxb.U(ioVar2, nwb.I6, iwbVar);
-        ioVar2.setEmojiColor(-1);
-        ioVar2.setEmojiCacheType(19);
-        ioVar2.setImportantForAccessibility(2);
-        addView(ioVar2, k1f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        io ioVar3 = new io(context, true, true, true);
-        this.d = ioVar3;
-        ioVar3.b(0.3f, 220L, t63Var);
-        ioVar3.setTextSize(bm.M(13.0f));
-        ioVar3.setGravity(5);
-        ioVar3.setTextColor(nwb.w0(i, iwbVar));
-        ioVar3.setEmojiColor(-1);
-        ioVar3.setEmojiCacheType(19);
-        ioVar3.setImportantForAccessibility(2);
-        addView(ioVar3, k1f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        k01 k01Var = new k01(context, false, iwbVar, (byte) 2);
-        this.e = k01Var;
-        k01Var.setReportChanges(true);
-        k01Var.setDelegate(new wl8(this, (byte) 19));
-        addView(k01Var, k1f.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
-    }
-
-    public static int[] a(int[] iArr, int i) {
-        boolean z = false;
-        int i2 = 0;
-        for (int i3 : iArr) {
-            if (i3 <= i) {
-                i2++;
-                if (i3 == i) {
-                    z = true;
-                }
-            }
-        }
-        if (!z) {
-            i2++;
-        }
-        if (i2 == iArr.length) {
-            return iArr;
-        }
-        int[] iArr2 = new int[i2];
-        int i4 = 0;
-        for (int i5 : iArr) {
-            if (i5 <= i) {
-                iArr2[i4] = i5;
-                i4++;
-            }
-        }
-        if (!z) {
-            iArr2[i4] = i;
-        }
-        return iArr2;
-    }
-
-    public final float b(int i) {
-        int i2;
-        lva lvaVar = this.r;
-        if (lvaVar.c != null) {
-            int i3 = 1;
-            while (true) {
-                lva lvaVar2 = this.r;
-                int[] iArr = lvaVar2.c;
-                if (i3 < iArr.length) {
-                    int i4 = iArr[i3 - 1];
-                    int i5 = iArr[i3];
-                    if (i >= i4 && i <= i5) {
-                        return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i4) / (i5 - i4)) * lvaVar2.d) / this.r.d) + i2);
-                    }
-                    i3++;
-                } else {
-                    lvaVar = lvaVar2;
-                    break;
-                }
-            }
-        }
-        return Utilities.l((i - lvaVar.b()) / (this.r.a() - this.r.b()));
-    }
-
-    public final int c(int i) {
-        if (this.r.c != null) {
-            int i2 = 1;
-            while (true) {
-                int[] iArr = this.r.c;
-                if (i2 >= iArr.length) {
-                    break;
-                }
-                int i3 = i2 - 1;
-                int i4 = iArr[i3];
-                int i5 = iArr[i2];
-                if (i >= i4 && i <= i5) {
-                    return i3;
-                }
-                i2++;
-            }
-        }
-        return i;
-    }
-
-    public final void d(int i, lva lvaVar, glc glcVar) {
-        this.f = i;
-        this.r = lvaVar;
-        this.n = glcVar;
-        this.e.e(false, b(i));
-        e(i, false);
-    }
-
-    public final void e(int i, boolean z) {
-        int i2;
-        float f;
-        lva lvaVar = this.r;
-        if (lvaVar != null && lvaVar.e != null) {
-            io ioVar = this.b;
-            ioVar.a();
-            io ioVar2 = this.d;
-            ioVar2.a();
-            io ioVar3 = this.c;
-            ioVar3.a();
-            ioVar3.c((CharSequence) this.r.e.g(0, Integer.valueOf(i)), z, true);
-            ioVar.c((CharSequence) this.r.e.g(-1, Integer.valueOf(this.r.b())), z, true);
-            ioVar2.c((CharSequence) this.r.e.g(1, Integer.valueOf(this.r.a())), z, true);
-            if (i >= this.r.a()) {
-                i2 = nwb.I6;
-            } else {
-                i2 = nwb.y6;
-            }
-            ioVar2.c.v(nwb.w0(i2, this.a), z);
-            ioVar2.invalidate();
-            if (i >= this.r.a()) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            if (Math.abs(this.x - f) >= 0.01f) {
-                ValueAnimator valueAnimator = this.y;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.y = null;
-                }
-                this.x = f;
-                if (z) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
-                    this.y = ofFloat;
-                    ofFloat.addUpdateListener(new y8a(this, (byte) 13));
-                    this.y.addListener(new v7(this, f, (byte) 7));
-                    this.y.setDuration(240L);
-                    this.y.start();
-                    return;
-                }
-                ColorMatrix colorMatrix = new ColorMatrix();
-                this.w = f;
-                colorMatrix.setSaturation(f);
-                if (nwb.I.o()) {
-                    bm.h(colorMatrix, (1.0f - this.w) * (-0.3f));
-                }
-                ioVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
-            }
-        }
+    public mva(Iterator it, dz2 dz2Var) {
+        super(2, dz2Var);
+        this.n = it;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(75.0f), 1073741824));
-        if (Build.VERSION.SDK_INT >= 29) {
-            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, bm.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - bm.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
-        }
-    }
-
-    public void setLabel(CharSequence charSequence) {
-        this.s = charSequence;
-    }
-
-    public void setMinValueAllowed(int i) {
-        this.h = i;
-        if (this.f < i) {
-            this.f = i;
-        }
-        if (this.r == null) {
-            return;
-        }
-        this.e.setMinProgress(b(i));
-        e(this.f, false);
-        invalidate();
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        mva mvaVar = new mva(this.n, dz2Var);
+        mvaVar.h = obj;
+        return mvaVar;
     }
 
     @Override
-    public final void updateColors() {
-        io ioVar;
+    public final Object invoke(Object obj, Object obj2) {
+        return ((mva) create((yfa) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b;
         int i;
-        try {
-            lva lvaVar = this.r;
-            if (lvaVar != null && (ioVar = this.d) != null) {
-                if (this.f >= lvaVar.a()) {
-                    i = nwb.I6;
-                } else {
-                    i = nwb.y6;
+        int i2;
+        ArrayList arrayList;
+        Iterator it;
+        int i3;
+        int i4;
+        int i5;
+        hu9 hu9Var;
+        Object[] array;
+        yfa yfaVar = (yfa) this.h;
+        byte b2 = this.f;
+        boolean z = true;
+        zz2 zz2Var = zz2.a;
+        if (b2 != 0) {
+            if (b2 != 1) {
+                if (b2 != 2) {
+                    if (b2 != 3) {
+                        if (b2 != 4) {
+                            if (b2 == 5) {
+                                hu9 hu9Var2 = (hu9) this.b;
+                            } else {
+                                xpb.d("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                        } else {
+                            i4 = this.e;
+                            i5 = this.d;
+                            hu9Var = (hu9) this.b;
+                            w6f.b(obj);
+                            hu9Var.i();
+                        }
+                    } else {
+                        i4 = this.e;
+                        int i6 = this.d;
+                        Iterator it2 = this.c;
+                        hu9 hu9Var3 = (hu9) this.b;
+                        w6f.b(obj);
+                        hu9Var3.i();
+                        while (true) {
+                            int i7 = hu9Var3.b;
+                            Object[] objArr = hu9Var3.a;
+                            if (it2.hasNext()) {
+                                Object next = it2.next();
+                                boolean z2 = z;
+                                if (hu9Var3.h() != i7) {
+                                    int i8 = hu9Var3.c;
+                                    int i9 = hu9Var3.d;
+                                    objArr[(i8 + i9) % i7] = next;
+                                    hu9Var3.d = i9 + 1;
+                                    if (hu9Var3.h() == i7) {
+                                        if (hu9Var3.d < 20) {
+                                            int i10 = i7 + (i7 >> 1) + 1;
+                                            if (i10 > 20) {
+                                                i10 = 20;
+                                            }
+                                            if (hu9Var3.c == 0) {
+                                                array = Arrays.copyOf(objArr, i10);
+                                            } else {
+                                                array = hu9Var3.toArray(new Object[i10]);
+                                            }
+                                            hu9Var3 = new hu9(hu9Var3.d, array);
+                                        } else {
+                                            ArrayList arrayList2 = new ArrayList(hu9Var3);
+                                            this.h = yfaVar;
+                                            this.b = hu9Var3;
+                                            this.c = it2;
+                                            this.d = i6;
+                                            this.e = i4;
+                                            this.f = (byte) 3;
+                                            yfaVar.c(arrayList2, this);
+                                            return zz2Var;
+                                        }
+                                    }
+                                    z = z2;
+                                } else {
+                                    xpb.d("ring buffer is full");
+                                    return null;
+                                }
+                            } else {
+                                i5 = i6;
+                                hu9Var = hu9Var3;
+                                break;
+                            }
+                        }
+                    }
+                    if (hu9Var.d > 20) {
+                        ArrayList arrayList3 = new ArrayList(hu9Var);
+                        this.h = yfaVar;
+                        this.b = hu9Var;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 4;
+                        yfaVar.c(arrayList3, this);
+                        return zz2Var;
+                    }
+                    if (!hu9Var.isEmpty()) {
+                        this.h = null;
+                        this.b = null;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 5;
+                        yfaVar.c(hu9Var, this);
+                        return zz2Var;
+                    }
+                    return mhc.a;
                 }
-                ioVar.c.v(nwb.w0(i, this.a), false);
-                ioVar.invalidate();
+                ArrayList arrayList4 = (ArrayList) this.b;
+                w6f.b(obj);
+                return mhc.a;
             }
-        } catch (Exception e) {
-            mf4.g(e, true);
+            b = 1;
+            i = this.e;
+            int i11 = this.d;
+            Iterator it3 = this.c;
+            ArrayList arrayList5 = (ArrayList) this.b;
+            w6f.b(obj);
+            arrayList = new ArrayList(20);
+            it = it3;
+            i3 = i11;
+            i2 = i;
+        } else {
+            b = 1;
+            w6f.b(obj);
+            i = 0;
+            i2 = 0;
+            arrayList = new ArrayList(20);
+            it = this.n;
+            i3 = 20;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        while (it.hasNext()) {
+            Object next2 = it.next();
+            if (i > 0) {
+                i--;
+            } else {
+                arrayList.add(next2);
+                if (arrayList.size() == 20) {
+                    this.h = yfaVar;
+                    this.b = arrayList;
+                    this.c = it;
+                    this.d = i3;
+                    this.e = i2;
+                    this.f = b;
+                    yfaVar.c(arrayList, this);
+                    return zz2Var;
+                }
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            this.h = null;
+            this.b = null;
+            this.c = null;
+            this.d = i3;
+            this.e = i2;
+            this.f = (byte) 2;
+            yfaVar.c(arrayList, this);
+            return zz2Var;
+        }
+        return mhc.a;
     }
 }

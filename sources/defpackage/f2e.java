@@ -1,21 +1,17 @@
 package defpackage;
+public final class f2e implements fy7 {
+    public static final f2e a = new Object();
 
-import java.nio.charset.Charset;
-public final class f2e {
-    public static final pwd b = new pwd((byte) 1);
-    public final t2e a;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+    }
 
-    public f2e() {
-        l4e l4eVar;
-        try {
-            l4eVar = (l4e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            l4eVar = b;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        l4e[] l4eVarArr = {pwd.b, l4eVar};
-        ?? obj = new Object();
-        obj.a = l4eVarArr;
-        Charset charset = bxd.a;
-        this.a = obj;
+        throw new ClassCastException();
     }
 }

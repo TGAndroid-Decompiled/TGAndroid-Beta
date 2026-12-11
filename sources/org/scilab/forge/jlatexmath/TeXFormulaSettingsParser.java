@@ -35,15 +35,15 @@ public class TeXFormulaSettingsParser {
                             strArr2[attribute.charAt(0)] = attribute3;
                         }
                     } else {
-                        mc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", "must have a value that contains exactly 1 character!");
+                        kc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", "must have a value that contains exactly 1 character!");
                         return;
                     }
                 } else {
-                    mc3.b("TeXFormulaSettings.xml", element.getTagName(), "formula", null);
+                    kc3.b("TeXFormulaSettings.xml", element.getTagName(), "formula", null);
                     return;
                 }
             } else {
-                mc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", null);
+                kc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", null);
                 return;
             }
         }
@@ -63,15 +63,15 @@ public class TeXFormulaSettingsParser {
                             strArr2[attribute.charAt(0)] = attribute3;
                         }
                     } else {
-                        mc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", "must have a value that contains exactly 1 character!");
+                        kc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", "must have a value that contains exactly 1 character!");
                         return;
                     }
                 } else {
-                    mc3.b("TeXFormulaSettings.xml", element.getTagName(), "symbol", null);
+                    kc3.b("TeXFormulaSettings.xml", element.getTagName(), "symbol", null);
                     return;
                 }
             } else {
-                mc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", null);
+                kc3.b("TeXFormulaSettings.xml", element.getTagName(), "char", null);
                 return;
             }
         }

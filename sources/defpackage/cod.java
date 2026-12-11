@@ -1,92 +1,23 @@
 package defpackage;
+public abstract class cod {
+    public static final qv2 a = new qv2("COMPLETING_ALREADY", (byte) 3);
+    public static final qv2 b = new qv2("COMPLETING_WAITING_CHILDREN", (byte) 3);
+    public static final qv2 c = new qv2("COMPLETING_RETRY", (byte) 3);
+    public static final qv2 d = new qv2("TOO_LATE_TO_CANCEL", (byte) 3);
+    public static final qv2 e = new qv2("SEALED", (byte) 3);
+    public static final a54 f = new a54(false);
+    public static final a54 g = new a54(true);
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class cod extends AbstractList implements jyd {
-    public boolean a = true;
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static final Object a(Object obj) {
+        uu5 uu5Var;
+        if (obj instanceof uu5) {
+            uu5Var = (uu5) obj;
+        } else {
+            uu5Var = null;
         }
-        if (!(obj instanceof List)) {
-            return false;
+        if (uu5Var != null) {
+            return uu5Var.a;
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        c9d.b();
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        return super.remove(obj);
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+        return obj;
     }
 }

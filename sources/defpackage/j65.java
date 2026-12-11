@@ -14,11 +14,11 @@ public final class j65 {
 
     public static j65 a(Context context) {
         j65 j65Var;
-        o5f.h(context);
+        f5f.h(context);
         synchronized (j65.class) {
             j65Var = b;
             if (j65Var == null) {
-                cjf.a(context);
+                uif.a(context);
                 j65Var = new j65(context);
                 b = j65Var;
             }
@@ -30,17 +30,17 @@ public final class j65 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.j65.b(android.content.pm.PackageInfo, boolean):boolean");
     }
 
-    public static s0f c(PackageInfo packageInfo, s0f... s0fVarArr) {
+    public static j0f c(PackageInfo packageInfo, j0f... j0fVarArr) {
         Signature[] signatureArr = packageInfo.signatures;
         if (signatureArr != null) {
             if (signatureArr.length != 1) {
                 Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
                 return null;
             }
-            z5f z5fVar = new z5f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < s0fVarArr.length; i++) {
-                if (s0fVarArr[i].equals(z5fVar)) {
-                    return s0fVarArr[i];
+            q5f q5fVar = new q5f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < j0fVarArr.length; i++) {
+                if (j0fVarArr[i].equals(q5fVar)) {
+                    return j0fVarArr[i];
                 }
             }
         }

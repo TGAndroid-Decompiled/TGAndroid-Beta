@@ -1,42 +1,44 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class g72 extends t7 {
-    public final byte C0;
-    public final zu7 D0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
+public final class g72 extends TextView {
+    public float a;
+    public boolean b;
+    public final Paint c;
 
-    public g72(FrameLayout frameLayout, Context context, s6 s6Var, iwb iwbVar, byte b) {
-        super(context, s6Var, 0, 0, false, iwbVar);
-        this.C0 = b;
-        this.D0 = (zu7) frameLayout;
+    public g72(Context context, Paint paint) {
+        super(context);
+        this.c = paint;
+        this.a = 0.0f;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.C0;
-        zu7 zu7Var = this.D0;
-        switch (b) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) zu7Var).O.getText());
-                return;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((mx4) zu7Var).E.getText());
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((dzb) zu7Var).h.getText());
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (!z) {
+            float f2 = f - 0.026666667f;
+            this.a = f2;
+            if (f2 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
+        } else {
+            float f3 = f + 0.026666667f;
+            this.a = f3;
+            if (f3 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
         }
-    }
-
-    public g72(dzb dzbVar, Context context, s6 s6Var) {
-        super(context, s6Var, 0);
-        this.C0 = (byte) 2;
-        this.D0 = dzbVar;
+        super.onDraw(canvas);
+        canvas.drawCircle(am.M(14.0f), getMeasuredHeight() / 2, am.M(4.0f), paint);
+        invalidate();
     }
 }

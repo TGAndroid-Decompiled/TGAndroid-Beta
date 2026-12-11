@@ -1,78 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-public final class ve8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class ve8 extends NestedScrollView {
+    public View W;
+    public final cf8 a0;
 
-    public static ve8 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    public ve8(cf8 cf8Var, Activity activity) {
+        super(activity);
+        this.a0 = cf8Var;
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
-        } else {
-            bundle = null;
-        }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof ve8)) {
-            return false;
-        }
-        ve8 ve8Var = (ve8) obj;
-        String str = this.d;
-        String str2 = ve8Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(ve8Var.a)) || !Objects.equals(this.c, ve8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(ve8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(ve8Var.f))) {
-                return false;
+    @Override
+    public final int c(Rect rect) {
+        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
+            int c = super.c(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+            if (currentActionBarHeight > 0) {
+                return zr8.D(10.0f, currentActionBarHeight, c);
             }
-            return true;
+            return c;
         }
-        return Objects.equals(str, str2);
+        return 0;
     }
 
-    public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

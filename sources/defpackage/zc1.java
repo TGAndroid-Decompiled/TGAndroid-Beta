@@ -16,7 +16,7 @@ public final class zc1 extends Drawable {
     public final yc1 c;
     public final yc1 d;
     public boolean e;
-    public final gn f;
+    public final fn f;
     private final Path g;
     public final byte h;
     public float i;
@@ -44,9 +44,9 @@ public final class zc1 extends Drawable {
         yc1 yc1Var2 = new yc1(this, (byte) 1);
         this.d = yc1Var2;
         this.e = false;
-        ct0 ct0Var = new ct0(this, (byte) 23);
-        t63 t63Var = t63.h;
-        this.f = new gn(ct0Var, 350L, t63Var, 0);
+        ct0 ct0Var = new ct0(this, (byte) 22);
+        r63 r63Var = r63.h;
+        this.f = new fn(ct0Var, 350L, r63Var, 0);
         this.g = new Path();
         this.i = 21.0f;
         this.s = new float[12];
@@ -56,15 +56,15 @@ public final class zc1 extends Drawable {
         this.w = 1831565813;
         this.h = i;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(1.66f));
+        paint.setStrokeWidth(am.O(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        yc1Var.n(0.3f, 250L, t63Var);
-        yc1Var.x(bm.q1("fonts/num.otf"));
-        yc1Var.w(bm.O(12.0f));
+        yc1Var.n(0.3f, 250L, r63Var);
+        yc1Var.x(am.q1("fonts/num.otf"));
+        yc1Var.w(am.O(12.0f));
         yc1Var.b = 17;
-        yc1Var2.n(0.3f, 250L, t63Var);
-        yc1Var2.x(bm.q1("fonts/num.otf"));
-        yc1Var2.w(bm.O(12.0f));
+        yc1Var2.n(0.3f, 250L, r63Var);
+        yc1Var2.x(am.q1("fonts/num.otf"));
+        yc1Var2.w(am.O(12.0f));
         yc1Var2.b = 17;
         g(-1, -15033089, -1);
     }
@@ -117,8 +117,8 @@ public final class zc1 extends Drawable {
     }
 
     public final void e(float f) {
-        this.d.w(bm.O(f));
-        this.c.w(bm.O(f));
+        this.d.w(am.O(f));
+        this.c.w(am.O(f));
     }
 
     public final void f(int i, boolean z, boolean z2) {
@@ -126,15 +126,15 @@ public final class zc1 extends Drawable {
         this.c.t(String.valueOf(i), z2, true);
         this.d.t(String.valueOf(i), z2, true);
         boolean z4 = this.p;
-        gn gnVar = this.f;
+        fn fnVar = this.f;
         if (z4 && z2 && z != this.e) {
             this.q = SystemClock.uptimeMillis();
             this.r = z;
             if (z) {
                 for (int i2 = 0; i2 < 12; i2++) {
                     this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
-                    this.t[i2] = bm.O((c() * 5.0f) + 7.0f);
-                    this.u[i2] = bm.O((c() * 0.8f) + 1.0f) / 2.0f;
+                    this.t[i2] = am.O((c() * 5.0f) + 7.0f);
+                    this.u[i2] = am.O((c() * 0.8f) + 1.0f) / 2.0f;
                     if ((i2 & 1) == 1) {
                         z3 = true;
                     } else {
@@ -144,7 +144,7 @@ public final class zc1 extends Drawable {
                 }
             }
             this.e = z;
-            gnVar.f(z, true);
+            fnVar.f(z, true);
             invalidateSelf();
             return;
         }
@@ -153,7 +153,7 @@ public final class zc1 extends Drawable {
         }
         this.e = z;
         if (!z2) {
-            gnVar.f(z, true);
+            fnVar.f(z, true);
         }
         invalidateSelf();
     }
@@ -168,12 +168,12 @@ public final class zc1 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override

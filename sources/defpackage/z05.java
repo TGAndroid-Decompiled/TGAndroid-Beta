@@ -24,7 +24,7 @@ public final class z05 extends ViewGroup {
                 return;
             default:
                 this.c = new HashMap();
-                this.d = t63.h;
+                this.d = r63.h;
                 return;
         }
     }
@@ -42,9 +42,9 @@ public final class z05 extends ViewGroup {
         switch (this.a) {
             case 1:
                 int paddingBottom = getPaddingBottom();
-                float U1 = bm.U1(0.1f, 0.75f, bm.S0(paddingBottom));
-                int x0 = nwb.x0(null, nwb.Di, false);
-                int k = vo2.k(nwb.r1(U1, nwb.x0(null, nwb.d6, false)), x0);
+                float U1 = am.U1(0.1f, 0.75f, am.S0(paddingBottom));
+                int x0 = jwb.x0(null, jwb.Di, false);
+                int k = vo2.k(jwb.r1(U1, jwb.x0(null, jwb.d6, false)), x0);
                 Paint paint = (Paint) this.c;
                 paint.setColor(x0);
                 canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
@@ -65,8 +65,8 @@ public final class z05 extends ViewGroup {
             case 0:
                 HashMap hashMap = (HashMap) this.c;
                 int i6 = i3 - i;
-                int M = bm.M(6.0f);
-                int M2 = bm.M(28.0f);
+                int M = am.M(6.0f);
+                int M2 = am.M(28.0f);
                 boolean z2 = this.b;
                 this.b = false;
                 int i7 = 0;
@@ -84,7 +84,7 @@ public final class z05 extends ViewGroup {
                         if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
                             childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
                             childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
-                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((t63) this.d).start();
+                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((r63) this.d).start();
                         }
                         hashMap.put(childAt, new int[]{i7, i8});
                     }
@@ -110,8 +110,8 @@ public final class z05 extends ViewGroup {
         switch (this.a) {
             case 0:
                 int size = View.MeasureSpec.getSize(i);
-                int M = bm.M(6.0f);
-                int M2 = bm.M(28.0f);
+                int M = am.M(6.0f);
+                int M2 = am.M(28.0f);
                 int i7 = 0;
                 int i8 = 0;
                 for (int i9 = 0; i9 < getChildCount(); i9++) {
@@ -137,7 +137,7 @@ public final class z05 extends ViewGroup {
                 }
                 int min = Math.min(3, i3);
                 if (min != 0) {
-                    i6 = nq1.j(min, 1, M, M2 * min);
+                    i6 = kq1.j(min, 1, M, M2 * min);
                 }
                 setMeasuredDimension(size, i6);
                 return;
@@ -145,7 +145,7 @@ public final class z05 extends ViewGroup {
                 boolean a = a();
                 int size2 = View.MeasureSpec.getSize(i);
                 if (a) {
-                    i5 = getPaddingBottom() + bm.M(44.0f);
+                    i5 = getPaddingBottom() + am.M(44.0f);
                 } else {
                     i5 = 0;
                 }
@@ -159,8 +159,8 @@ public final class z05 extends ViewGroup {
                 }
                 if (this.b != a) {
                     this.b = a;
-                    WeakHashMap weakHashMap = aqc.a;
-                    qpc.c(this);
+                    WeakHashMap weakHashMap = qpc.a;
+                    gpc.c(this);
                     return;
                 }
                 return;

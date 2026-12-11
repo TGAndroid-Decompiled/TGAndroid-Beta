@@ -1,102 +1,185 @@
 package defpackage;
 
+import android.graphics.SurfaceTexture;
 import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
+import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class jt6 implements Runnable {
-    public final MediaController a;
-    public final boolean b;
-    public final boolean c;
-    public final mu6 d;
-    public final File e;
-    public final float f;
-    public final long h;
-    public final boolean n;
-    public final long r;
+import org.telegram.ui.PhotoViewer;
+public final class jt6 implements rnc {
+    public final byte a;
+    public final int b;
+    public final ca7 c;
+    public final MediaController d;
 
-    public jt6(MediaController mediaController, boolean z, boolean z2, mu6 mu6Var, File file, float f, long j, boolean z3, long j2) {
-        this.a = mediaController;
-        this.b = z;
-        this.c = z2;
-        this.d = mu6Var;
-        this.e = file;
-        this.f = f;
-        this.h = j;
-        this.n = z3;
-        this.r = j2;
+    public jt6(MediaController mediaController, int i, ca7 ca7Var, byte b) {
+        this.a = b;
+        this.d = mediaController;
+        this.b = i;
+        this.c = ca7Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        VideoEncodingService videoEncodingService;
-        char c;
-        long j;
-        MediaController mediaController = this.a;
-        boolean z2 = this.b;
-        boolean z3 = this.c;
-        mu6 mu6Var = this.d;
-        File file = this.e;
-        float f = this.f;
-        long j2 = this.h;
-        boolean z4 = this.n;
-        long j3 = this.r;
-        ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        if (z2 || z3) {
-            boolean z5 = mu6Var.b.V;
-            synchronized (mediaController.b) {
-                mu6Var.b.V = false;
-            }
-            mediaController.c0.remove(mu6Var);
-            mediaController.a0.remove(mu6Var);
-            if (!z5 && !z2) {
-                z = false;
-            } else {
-                z = true;
-            }
-            mediaController.f(z);
-            if (mu6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == mu6Var) {
-                mu6 mu6Var2 = MediaController.z().b0;
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                if (mu6Var2 != null) {
-                    videoEncodingService2.a(mu6Var2);
-                } else {
-                    videoEncodingService2.stopSelf();
+    public final void onError(tnc tncVar, Exception exc) {
+        switch (this.a) {
+            case 0:
+                lf4.g(exc, true);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        switch (this.a) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                MediaController mediaController = this.d;
+                mediaController.E();
+                fy fyVar = mediaController.M0;
+                if (fyVar != null && !fyVar.d) {
+                    mediaController.N0 = true;
+                    fyVar.setDrawingReady(true);
+                    mediaController.O0.setTag(1);
+                    return;
                 }
-            }
-            mediaController.C0();
+                return;
+            default:
+                return;
         }
-        if (z2) {
-            dv7.f(mu6Var.c).k(dv7.e2, mu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
-            return;
+    }
+
+    @Override
+    public final void onSeekFinished(nk nkVar) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onSeekStarted(nk nkVar) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                MediaController mediaController = this.d;
+                if (i2 == mediaController.n0) {
+                    mediaController.G0(this.c, null, true, z, i);
+                    return;
+                }
+                return;
+            default:
+                MediaController mediaController2 = this.d;
+                ArrayList arrayList = mediaController2.S0;
+                if (i2 == mediaController2.n0) {
+                    ca7 ca7Var = this.c;
+                    if (i != 4 && ((i != 1 && i != 2) || !z || ca7Var.b0 < 0.999f)) {
+                        tnc tncVar = mediaController2.j0;
+                        if (tncVar != null && mediaController2.u0 != 0.0f && (i == 3 || i == 1)) {
+                            mediaController2.j0.p0((int) (((float) tncVar.U()) * mediaController2.u0), false);
+                            mediaController2.u0 = 0.0f;
+                        }
+                    } else {
+                        ca7Var.b0 = 1.0f;
+                        ru7.f(ca7Var.K1).k(151, Integer.valueOf(ca7Var.f1()), 0);
+                        if (!mediaController2.Z()) {
+                            if (!arrayList.isEmpty() && (arrayList.size() > 1 || !ca7.R4(ca7Var.k))) {
+                                mediaController2.T(true);
+                            } else {
+                                mediaController2.l(true, mediaController2.C(), ca7.R4(ca7Var.k), false);
+                            }
+                        }
+                    }
+                    if (mediaController2.j0 != null && fp.w()) {
+                        mediaController2.j0.s0(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        if (z4) {
-            c = 1;
-            dv7.f(mu6Var.c).k(dv7.c2, mu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
-        } else {
-            c = 1;
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        switch (this.a) {
+            case 0:
+                if (this.d.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+                    return false;
+                }
+                PhotoViewer.r0().T2 = surfaceTexture;
+                return true;
+            default:
+                return false;
         }
-        dv7 f2 = dv7.f(mu6Var.c);
-        int i = dv7.d2;
-        pa7 pa7Var = mu6Var.a;
-        String file2 = file.toString();
-        Long valueOf = Long.valueOf(j3);
-        if (z3) {
-            j = file.length();
-        } else {
-            j = 0;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2;
+        switch (this.a) {
+            case 0:
+                if (i2 == 0) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = (i * f) / i2;
+                }
+                MediaController mediaController = this.d;
+                mediaController.P0 = f2;
+                fy fyVar = mediaController.M0;
+                if (fyVar != null) {
+                    fyVar.a(f2, 0);
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        Long valueOf2 = Long.valueOf(j);
-        Float valueOf3 = Float.valueOf(f);
-        Long valueOf4 = Long.valueOf(j2);
-        Object[] objArr = new Object[6];
-        objArr[0] = pa7Var;
-        objArr[c] = file2;
-        objArr[2] = valueOf;
-        objArr[3] = valueOf2;
-        objArr[4] = valueOf3;
-        objArr[5] = valueOf4;
-        f2.k(i, objArr);
+    }
+
+    private final void c() {
+    }
+
+    private final void b(nk nkVar) {
+    }
+
+    private final void d(nk nkVar) {
+    }
+
+    private final void e(nk nkVar) {
+    }
+
+    private final void f(nk nkVar) {
+    }
+
+    private final void g(nk nkVar) {
+    }
+
+    private final void h(nk nkVar) {
+    }
+
+    private final void i(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void j(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void a(tnc tncVar, Exception exc) {
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(nk nkVar) {
+        byte b = this.a;
+    }
+
+    private final void k(int i, int i2, float f, int i3) {
     }
 }

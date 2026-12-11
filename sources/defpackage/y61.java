@@ -7,7 +7,7 @@ public final class y61 {
     public int b;
     public int c;
     public int d;
-    public il1 e;
+    public fl1 e;
 
     public final int a() {
         char c;
@@ -23,17 +23,17 @@ public final class y61 {
         }
         int i2 = (this.b >> (7 - i)) & 1;
         this.d = i + 1;
-        il1 il1Var = this.e;
+        fl1 fl1Var = this.e;
         if (i2 == 0) {
             c = '0';
         } else {
             c = '1';
         }
-        int i3 = il1Var.c;
-        char[] cArr = il1Var.b;
+        int i3 = fl1Var.c;
+        char[] cArr = fl1Var.b;
         if (i3 < cArr.length - 1) {
             cArr[i3] = c;
-            il1Var.c = i3 + 1;
+            fl1Var.c = i3 + 1;
         }
         f++;
         return i2;
@@ -64,7 +64,7 @@ public final class y61 {
             }
             return j;
         }
-        jh6.j("Can not readByte more then 64 bit");
+        ih6.i("Can not readByte more then 64 bit");
         return 0L;
     }
 
@@ -90,20 +90,20 @@ public final class y61 {
     public final void f(String str, String str2) {
         StringBuilder sb = new StringBuilder();
         int i = f;
-        il1 il1Var = this.e;
-        String valueOf = String.valueOf(i - il1Var.c);
+        fl1 fl1Var = this.e;
+        String valueOf = String.valueOf(i - fl1Var.c);
         int length = 8 - valueOf.length();
         sb.append("@".concat(valueOf));
         for (int i2 = 0; i2 < length; i2++) {
             sb.append(' ');
         }
         sb.append(str);
-        int length2 = (100 - sb.length()) - il1Var.c;
+        int length2 = (100 - sb.length()) - fl1Var.c;
         for (int i3 = 0; i3 < length2; i3++) {
             sb.append(' ');
         }
-        sb.append(il1Var);
+        sb.append(fl1Var);
         sb.append(" (" + str2 + ")");
-        il1Var.c = 0;
+        fl1Var.c = 0;
     }
 }

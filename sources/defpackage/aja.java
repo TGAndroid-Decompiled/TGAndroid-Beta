@@ -1,18 +1,18 @@
 package defpackage;
-public final class aja extends hz2 {
-    public Object a;
-    public final bja b;
-    public int c;
+public final class aja {
+    public final o40 a;
+    public final r10 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    public aja(bja bjaVar, hz2 hz2Var) {
-        super(hz2Var);
-        this.b = bjaVar;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.b(this);
+    public aja(long j, o40 o40Var, r10 r10Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = o40Var;
+        this.b = r10Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

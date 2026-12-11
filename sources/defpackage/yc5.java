@@ -1,5 +1,5 @@
 package defpackage;
-public final class yc5 implements uqc {
+public final class yc5 implements kqc {
     public final xe5 a;
 
     public yc5(xe5 xe5Var) {

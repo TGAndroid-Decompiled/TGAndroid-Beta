@@ -1,6 +1,6 @@
 package defpackage;
-
-import android.view.GestureDetector;
-public abstract class vy4 extends GestureDetector.SimpleOnGestureListener {
-    public abstract boolean a();
+public final class vy4 extends yy4 {
+    public vy4(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+    }
 }

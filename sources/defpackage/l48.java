@@ -1,35 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class l48 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final y48 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class l48 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final e61 W;
+    public boolean a0;
 
-    public l48(y48 y48Var, byte b) {
-        this.a = b;
-        this.b = y48Var;
+    public l48(m48 m48Var, Context context) {
+        super(context, m48Var.g1);
+        this.W = new e61(this);
+        this.a0 = true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        y48 y48Var = this.b;
-        switch (b) {
-            case 0:
-                y48Var.B1 = 0.0f;
-                y48Var.z1.setAlpha(1.0f);
-                y48Var.z1.setVisibility(8);
-                y48Var.z1.k();
-                return;
-            case 1:
-                y48Var.T1.setTranslationY(0.0f);
-                return;
-            default:
-                y48Var.W1 = false;
-                y48Var.T1.setTranslationY(0.0f);
-                y48Var.n0();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
+        if (i < 0) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
         }
+        super.dispatchDraw(canvas);
+        if (i < 0) {
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        e61 e61Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            e61Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            e61Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

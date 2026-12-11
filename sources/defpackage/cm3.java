@@ -2,71 +2,40 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Shader;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.a;
-public final class cm3 extends View implements fwb {
-    public final nn0 a;
-    public final Paint b;
-    public final RectF c;
-    public final RectF d;
-    public final RectF e;
-    public final ed3 f;
+public final class cm3 extends View {
+    public final Paint a;
+    public final Matrix b;
+    public LinearGradient c;
+    public int d;
+    public float e;
+    public float f;
 
     public cm3(Context context) {
         super(context);
-        this.a = new nn0(380L, this, t63.h);
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = new RectF();
-        this.f = new ed3(this, (byte) 13);
-        updateColors();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bm.g3(this.f, 3000L);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bm.r(this.f);
+        this.a = new Paint(1);
+        this.b = new Matrix();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float f = this.a.e;
-        RectF rectF = this.d;
-        RectF rectF2 = this.c;
-        RectF rectF3 = this.e;
-        bm.Y1(f, rectF, rectF2, rectF3);
-        float X1 = bm.X1(f, bm.M(15.0f), 0);
-        canvas.drawRoundRect(rectF3, X1, X1, this.b);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        int paddingTop = getPaddingTop();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
-        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
-        int M = ((currentActionBarHeight / 2) + paddingTop) - bm.M(15.0f);
-        int M2 = bm.M(12.0f);
-        this.d.set(bm.M(12.0f), M, bm.M(30.0f) + M2, bm.M(30.0f) + M);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setColor(nwb.x0(null, nwb.Wl, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public void setColor(int i) {
+        if (this.d != i) {
+            this.d = i;
+            int alpha = Color.alpha(i);
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{vo2.o(i, (alpha * 232) / 255), vo2.o(i, (alpha * 192) / 255), vo2.o(i, (alpha * 144) / 255), vo2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
+            this.c = linearGradient;
+            this.a.setShader(linearGradient);
+            this.c.setLocalMatrix(this.b);
+            invalidate();
+        }
     }
 }

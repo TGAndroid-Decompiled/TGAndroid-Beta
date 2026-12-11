@@ -1,51 +1,17 @@
 package defpackage;
+public final class zyd implements fy7 {
+    public static final zyd a = new Object();
 
-import java.io.Serializable;
-public final class zyd extends hzd implements Serializable {
-    public static final zyd b = new zyd((byte) 0);
-    public static final zyd c = new zyd((byte) 1);
-    public final byte a;
-
-    public zyd(byte b2) {
-        this.a = b2;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final hzd a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class aaf implements sy7 {
-    public static final aaf a = new Object();
+public final class aaf {
+    public static final dk6 k = new dk6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final fkd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public aaf(fkd fkdVar) {
+        this.a = fkdVar;
     }
 }

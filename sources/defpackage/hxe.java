@@ -1,12 +1,17 @@
 package defpackage;
+public final class hxe implements fy7 {
+    public static final hxe a = new Object();
 
-import java.io.IOException;
-public final class hxe extends IOException {
-    public hxe(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hxe.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
     }
 
-    public hxe(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

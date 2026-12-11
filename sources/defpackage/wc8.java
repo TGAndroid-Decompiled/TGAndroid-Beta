@@ -1,123 +1,175 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class wc8 extends kf6 {
-    public final zkb i0;
-    public final ie8 j0;
+import org.telegram.tgnet.tl.TL_stories;
+public final class wc8 implements v22 {
+    public final zd8 a;
 
-    public wc8(ie8 ie8Var, Context context, zkb zkbVar, okb okbVar, View view, FrameLayout frameLayout, zkb zkbVar2) {
-        super(context, zkbVar, okbVar, view, frameLayout);
-        this.j0 = ie8Var;
-        this.i0 = zkbVar2;
+    public wc8(zd8 zd8Var) {
+        this.a = zd8Var;
     }
 
     @Override
-    public final void g(long j) {
-        t28 t28Var = this.j0.y1;
-        if (t28Var != null) {
-            ArrayList arrayList = t28Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((s28) arrayList.get(i)).a == j) {
-                    ((s28) arrayList.get(i)).h = true;
+    public final void D0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        TL_stories.StoryItem storyItem;
+        boolean z5;
+        boolean z6;
+        k5 accountInstance;
+        int i4;
+        String str;
+        String str2;
+        zd8 zd8Var = this.a;
+        if (zd8Var.j0.n0 && (storyItem = zd8Var.o1.a) != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            if (i != 8 && i != 7 && (i != 4 || zd8Var.i2.p1.getSelectedPhotos().isEmpty())) {
+                o51 o51Var = zd8Var.i2;
+                if (o51Var != null) {
+                    o51Var.Y(i);
+                    return;
                 }
+                return;
             }
-        }
-    }
-
-    @Override
-    public final TLRPC.Peer getDefaultSendAs() {
-        sf6 sf6Var = this.i0.B0;
-        if (sf6Var != null) {
-            return sf6Var.l();
-        }
-        return null;
-    }
-
-    @Override
-    public final void h(int i, int i2, long j) {
-        boolean z;
-        t28 t28Var = this.j0.y1;
-        if (t28Var == null) {
-            return;
-        }
-        int i3 = t28Var.a;
-        ArrayList arrayList = t28Var.h;
-        if (arrayList.size() < 5) {
-            z = true;
-        } else {
-            z = false;
-        }
-        arrayList.add(new s28(t28Var, t28Var, i3, j, i2, z));
-        t28Var.invalidate();
-    }
-
-    @Override
-    public final void i() {
-        boolean z;
-        ie8 ie8Var = this.j0;
-        ie8Var.z1.setCount((int) getStarsCount());
-        u28 u28Var = ie8Var.z1;
-        if (this.a0 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u28Var.setFilled(z);
-    }
-
-    @Override
-    public final void p(boolean z, boolean z2) {
-        float f;
-        if (!z2 || this.g0 != z) {
-            this.g0 = z;
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
+            boolean z7 = true;
+            if (i != 8) {
+                zd8Var.i2.W(true);
             }
-            cv cvVar = this.c;
-            cvVar.invalidate();
-            float f2 = 1.0f;
-            if (z2) {
-                float alpha = cvVar.getAlpha();
-                if (z) {
-                    f2 = 0.0f;
+            HashMap<Object, Object> selectedPhotos = zd8Var.i2.p1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = zd8Var.i2.p1.getSelectedPhotosOrder();
+            if (!selectedPhotos.isEmpty()) {
+                int i5 = 0;
+                int i6 = 0;
+                while (i6 < Math.ceil(selectedPhotos.size() / 10.0f)) {
+                    int i7 = i6 * 10;
+                    int min = Math.min(10, selectedPhotos.size() - i7);
+                    ArrayList arrayList = new ArrayList();
+                    for (int i8 = i5; i8 < min; i8++) {
+                        int i9 = i7 + i8;
+                        if (i9 < selectedPhotosOrder.size()) {
+                            vt6 vt6Var = (vt6) selectedPhotos.get(selectedPhotosOrder.get(i9));
+                            ?? obj = new Object();
+                            boolean z8 = vt6Var.b;
+                            if (!z8 && (str2 = vt6Var.h) != null) {
+                                obj.c = str2;
+                            } else {
+                                String str3 = vt6Var.I;
+                                if (str3 != null) {
+                                    obj.c = str3;
+                                }
+                            }
+                            obj.e = vt6Var.c;
+                            obj.f = vt6Var.g;
+                            obj.o = z8;
+                            CharSequence charSequence = vt6Var.a;
+                            if (charSequence != null) {
+                                str = charSequence.toString();
+                            } else {
+                                str = null;
+                            }
+                            obj.d = str;
+                            obj.i = vt6Var.n;
+                            obj.j = vt6Var.r;
+                            obj.h = vt6Var.x;
+                            obj.k = vt6Var.s;
+                            obj.r = vt6Var.L;
+                            obj.t = ifa.h(vt6Var.a);
+                            obj.u = vt6Var.M;
+                            arrayList.add(obj);
+                            vt6Var.e();
+                        }
+                    }
+                    if (i6 == 0) {
+                        z6 = ((hfa) arrayList.get(i5)).t;
+                    } else {
+                        z6 = i5;
+                    }
+                    HashMap<Object, Object> hashMap = selectedPhotos;
+                    accountInstance = zd8Var.getAccountInstance();
+                    ArrayList<Object> arrayList2 = selectedPhotosOrder;
+                    boolean z9 = i5;
+                    long j3 = zd8Var.b1;
+                    if (i != 4 && !z4) {
+                        i4 = z9 ? 1 : 0;
+                    } else {
+                        i4 = z9 ? 1 : 0;
+                        z9 = 1;
+                    }
+                    ifa.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z6, null, null, 0L, false, 0L, zd8Var.B1.getSendMonoForumPeerId(), zd8Var.B1.getSendMessageSuggestionParams(), null, false);
+                    i6++;
+                    z7 = true;
+                    selectedPhotos = hashMap;
+                    selectedPhotosOrder = arrayList2;
+                    i5 = i4;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f2);
-                this.f0 = ofFloat;
-                ofFloat.addUpdateListener(new oe6(this, (byte) 1));
-                this.f0.addListener(new si4((byte) 11, this, z));
-                this.f0.setDuration(420L);
-                this.f0.setInterpolator(t63.h);
-                this.f0.start();
-            } else {
-                if (z) {
-                    f = 0.0f;
+                boolean z10 = z7;
+                int i10 = i5;
+                zd8Var.B1.setFieldText("");
+                if (j2 <= 0) {
+                    z5 = z10;
                 } else {
-                    f = 0.5f;
+                    z5 = i10;
                 }
-                this.a.setAlpha(f);
-                if (z) {
-                    f2 = 0.0f;
-                }
-                cvVar.setAlpha(f2);
+                zd8Var.U(z5);
             }
-            invalidate();
-        }
-        cp2 cp2Var = this.j0.x1;
-        if (cp2Var != null) {
-            cp2Var.a(z, z2);
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.j0.m0.setVisibility(i);
+    public final boolean E0() {
+        return false;
+    }
+
+    @Override
+    public final void h0() {
+        this.a.B1.V();
+    }
+
+    @Override
+    public final void m(p1 p1Var) {
+        ru7.f(this.a.c2).d(p1Var);
+    }
+
+    @Override
+    public final boolean w() {
+        return this.a.A0();
+    }
+
+    @Override
+    public final void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        Editable editable2;
+        boolean z3;
+        zd8 zd8Var = this.a;
+        TL_stories.StoryItem storyItem = zd8Var.o1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = zd8Var.getAccountInstance();
+            if (editable != null) {
+                editable2 = editable;
+            } else {
+                editable2 = null;
+            }
+            long j3 = zd8Var.b1;
+            cr3 cr3Var = ifa.J;
+            new Thread(new fda(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
+            if (j2 <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            zd8Var.U(z3);
+        }
+    }
+
+    @Override
+    public final void a0() {
+    }
+
+    @Override
+    public final void o0(Object obj) {
+    }
+
+    @Override
+    public final void z0(TLRPC.User user) {
     }
 }

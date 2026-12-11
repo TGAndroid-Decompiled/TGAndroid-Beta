@@ -1,112 +1,117 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.tgnet.TLRPC;
 public final class ed7 implements Runnable {
     public final byte a;
-    public final xi7 b;
-    public final wn6 c;
-    public final wn6 d;
+    public final li7 b;
+    public final ArrayList c;
+    public final long d;
 
-    public ed7(xi7 xi7Var, wn6 wn6Var, wn6 wn6Var2, byte b) {
+    public ed7(li7 li7Var, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = xi7Var;
-        this.c = wn6Var;
-        this.d = wn6Var2;
+        this.b = li7Var;
+        this.d = j;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
-        boolean z;
-        char c;
-        ArrayList arrayList;
-        boolean z2;
-        pa7 pa7Var = null;
-        char c2 = 0;
-        switch (this.a) {
+        int i;
+        long j;
+        long j2;
+        byte b = this.a;
+        long j3 = this.d;
+        ArrayList arrayList = this.c;
+        li7 li7Var = this.b;
+        switch (b) {
             case 0:
-                xi7 xi7Var = this.b;
-                wn6 wn6Var = this.c;
-                wn6 wn6Var2 = this.d;
-                if (wn6Var != null) {
-                    int i = 0;
-                    for (int m = wn6Var.m(); i < m; m = m) {
-                        ArrayList arrayList2 = (ArrayList) wn6Var.n(i);
-                        long j = wn6Var.j(i);
-                        if (!arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        xi7Var.Y(arrayList2, null, null, j, true, 0, z2, 0L, null, 0);
-                        i++;
-                    }
-                }
-                if (wn6Var2 != null) {
-                    if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        pa7Var = SecretMediaViewer.d().g0;
-                    }
-                    int m2 = wn6Var2.m();
-                    int i2 = 0;
-                    while (i2 < m2) {
-                        long j2 = wn6Var2.j(i2);
-                        ArrayList arrayList3 = (ArrayList) wn6Var2.n(i2);
-                        if (z && pa7Var != null && pa7Var.K1 == xi7Var.currentAccount && pa7.B0(pa7Var.k) == j2 && arrayList3.contains(Integer.valueOf(pa7Var.f1()))) {
-                            int f1 = pa7Var.f1();
-                            arrayList3.remove(Integer.valueOf(f1));
-                            pa7Var.I0 = true;
-                            long T = xi7Var.T(f1, j2);
-                            arrayList = arrayList3;
-                            xi7 xi7Var2 = xi7Var;
-                            c = c2;
-                            xi7Var = xi7Var2;
-                            SecretMediaViewer.d().o1 = new t40(xi7Var2, T, j2, f1, (byte) 4);
-                            dv7 notificationCenter = xi7Var.getNotificationCenter();
-                            Object[] objArr = new Object[1];
-                            objArr[c] = pa7Var.k;
-                            notificationCenter.k(51, objArr);
-                        } else {
-                            c = c2;
-                            arrayList = arrayList3;
-                        }
-                        if (!arrayList.isEmpty()) {
-                            ml7 messagesStorage = xi7Var.getMessagesStorage();
-                            messagesStorage.a.b(new uk7(messagesStorage, arrayList, j2, (byte) 2));
-                        }
-                        i2++;
-                        c2 = c;
-                    }
-                }
-                Utilities.d.b(new ed7(xi7Var, wn6Var, wn6Var2, (byte) 3));
+                zk7 messagesStorage = li7Var.getMessagesStorage();
+                long j4 = this.d;
+                ArrayList arrayList2 = this.c;
+                li7Var.getMessagesStorage().U1(j4, -j4, arrayList2, messagesStorage.Q0(j4, arrayList2, false, true, 0, 0));
                 return;
             case 1:
-                xi7 xi7Var3 = this.b;
-                wn6 wn6Var3 = this.c;
-                wn6 wn6Var4 = this.d;
-                xi7Var3.Z = wn6Var3;
-                xi7Var3.a0 = wn6Var4;
+                li7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                if (j3 == 0) {
+                    int size = arrayList.size();
+                    for (int i2 = 0; i2 < size; i2++) {
+                        ca7 ca7Var = (ca7) li7Var.X.get(((Integer) arrayList.get(i2)).intValue());
+                        if (ca7Var != null) {
+                            ca7Var.Z = true;
+                        }
+                    }
+                    return;
+                }
+                ArrayList arrayList3 = (ArrayList) li7Var.U.f(-j3);
+                if (arrayList3 != null) {
+                    for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                        ca7 ca7Var2 = (ca7) arrayList3.get(i3);
+                        int size2 = arrayList.size();
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= size2) {
+                                break;
+                            } else if (ca7Var2.f1() == ((Integer) arrayList.get(i4)).intValue()) {
+                                ca7Var2.Z = true;
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                    return;
+                }
                 return;
             case 2:
-                xi7 xi7Var4 = this.b;
-                wn6 wn6Var5 = this.c;
-                wn6 wn6Var6 = this.d;
-                xi7Var4.O1 = true;
-                ml7 messagesStorage2 = xi7Var4.getMessagesStorage();
-                messagesStorage2.a.b(new sj7(messagesStorage2, wn6Var5, wn6Var6, (byte) 0));
+                if (arrayList != null) {
+                    li7Var.getClass();
+                    for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i5);
+                        li7 messagesController = li7Var.getMessagesController();
+                        int i6 = tL_forumTopic.top_message;
+                        TLRPC.Message message = tL_forumTopic.topMessage;
+                        if (message != null) {
+                            i = message.date;
+                        } else {
+                            i = 0;
+                        }
+                        long j5 = this.d;
+                        if (li7Var.B2(j5)) {
+                            j = fi3.n(tL_forumTopic.from_id);
+                        } else {
+                            j = tL_forumTopic.id;
+                        }
+                        messagesController.r3(j5, i6, 0, i, false, j, 0, true, 0);
+                        zk7 messagesStorage2 = li7Var.getMessagesStorage();
+                        long j6 = -j5;
+                        if (li7Var.B2(j5)) {
+                            j2 = fi3.n(tL_forumTopic.from_id);
+                        } else {
+                            j2 = tL_forumTopic.id;
+                        }
+                        messagesStorage2.g2(tL_forumTopic.top_message, 0, j6, j2);
+                    }
+                }
+                li7Var.getMessagesStorage().a.b(new xf7(li7Var, (byte) 3));
+                return;
+            case 3:
+                li7Var.A5(0, -j3, arrayList);
+                li7Var.getNotificationCenter().k(3, new Object[0]);
+                return;
+            case 4:
+                am.f3(new ed7(this.b, this.d, this.c, (byte) 5));
                 return;
             default:
-                xi7 xi7Var5 = this.b;
-                Utilities.d.b(new ed7(xi7Var5, this.c, this.d, (byte) 2));
-                xi7Var5.P1 = 0;
-                xi7Var5.Q1 = null;
-                xi7Var5.R1 = null;
+                li7Var.A5(0, j3, arrayList);
+                li7Var.getNotificationCenter().k(3, new Object[0]);
                 return;
         }
+    }
+
+    public ed7(li7 li7Var, ArrayList arrayList, long j, byte b) {
+        this.a = b;
+        this.b = li7Var;
+        this.c = arrayList;
+        this.d = j;
     }
 }

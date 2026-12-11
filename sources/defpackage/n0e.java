@@ -1,12 +1,7 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class n0e {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            bqb.f(e);
-        }
-    }
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface n0e extends Future {
+    void c(Runnable runnable, Executor executor);
 }

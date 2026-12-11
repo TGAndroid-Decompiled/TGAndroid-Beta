@@ -1,17 +1,15 @@
 package defpackage;
-public final class c9f implements sy7 {
-    public static final c9f a = new Object();
+public abstract class c9f {
+    public static final g9f a;
+    public static final g9f b;
 
     static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+        g9f g9fVar = null;
+        try {
+            g9fVar = (g9f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = g9fVar;
+        b = new Object();
     }
 }

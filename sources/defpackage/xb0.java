@@ -20,16 +20,16 @@ public final class xb0 {
                         this.f = jj2Var;
                         return;
                     }
-                    c9d.i("Null installUuid");
+                    t8d.i("Null installUuid");
                     throw null;
                 }
-                c9d.i("Null versionName");
+                t8d.i("Null versionName");
                 throw null;
             }
-            c9d.i("Null versionCode");
+            t8d.i("Null versionCode");
             throw null;
         }
-        c9d.i("Null appIdentifier");
+        t8d.i("Null appIdentifier");
         throw null;
     }
 

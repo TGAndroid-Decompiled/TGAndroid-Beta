@@ -1,17 +1,21 @@
 package defpackage;
-public final class obf implements sy7 {
-    public static final obf a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+public final class obf {
+    public final zd4 a;
+    public final AtomicLong b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public obf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new k55(context, zd4.o, new ssb("mlkit:vision"), j55.c);
+                return;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new k55(context, zd4.o, new ssb("mlkit:natural_language"), j55.c);
+                return;
         }
-        throw new ClassCastException();
     }
 }

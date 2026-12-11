@@ -27,7 +27,7 @@ public final class du implements Runnable {
                 gu0Var.setText(str);
                 gu0 gu0Var2 = oVar.i0.c0;
                 gu0Var2.setSelection(gu0Var2.getText().length());
-                bm.H3(oVar.i0.c0);
+                am.H3(oVar.i0.c0);
                 return;
             default:
                 v11.o(oVar.M, str, false, null);

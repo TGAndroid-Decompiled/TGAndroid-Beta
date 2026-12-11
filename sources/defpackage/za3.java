@@ -1,111 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class za3 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final ImageView c;
-    public final TextView d;
-    public boolean e;
+public final class za3 extends ma {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
 
-    public za3(jb3 jb3Var, Context context) {
-        super(context);
-        int i;
-        int i2;
-        lxb.h(nwb.d6, null, this);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (kh6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(imageView, k1f.d(28, 28.0f, i | 16, 18.0f, 0.0f, 18.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setWeightSum(2.0f);
-        if (kh6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(linearLayout, k1f.i(-1.0f, -2.0f, i2 | 16, 64.0f, 0.0f, 20.0f, 0.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        if (kh6.a0) {
-            linearLayout2.setGravity(5);
-        }
-        linearLayout2.setWeightSum(2.0f);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        int i3 = nwb.G6;
-        lxb.X(textView, i3, null);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        textView.setLines(1);
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView2.setImageResource(2131230874);
-        lxb.s(imageView2, i3, null, PorterDuff.Mode.MULTIPLY);
-        imageView2.setTranslationY(bm.M(1.0f));
-        imageView2.setVisibility(8);
-        if (kh6.a0) {
-            linearLayout2.addView(imageView2, k1f.t(16, 16, 21, 3, 0, 0, 0));
-            linearLayout2.addView(textView, k1f.r(-2, -2, 21));
-        } else {
-            linearLayout2.addView(textView, k1f.r(-2, -2, 16));
-            linearLayout2.addView(imageView2, k1f.t(16, 16, 16, 3, 0, 0, 0));
-        }
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 16.0f);
-        lxb.X(textView2, nwb.o6, null);
-        textView2.setGravity(kh6.a0 ? 3 : 5);
-        if (kh6.a0) {
-            linearLayout.addView(textView2, k1f.r(-2, -2, 19));
-            linearLayout.addView(linearLayout2, k1f.p(0, -2, 2.0f, 21));
-            return;
-        }
-        linearLayout.addView(linearLayout2, k1f.p(0, -2, 2.0f, 16));
-        linearLayout.addView(textView2, k1f.r(-2, -2, 21));
+    public za3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.e) {
-            if (kh6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(64.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(64.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
-        }
+    public static za3 b(CharSequence charSequence, String str) {
+        return new za3(-1, 0, 0, 0, charSequence, str);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof za3)) {
+            return false;
+        }
+        za3 za3Var = (za3) obj;
+        CharSequence charSequence = za3Var.f;
+        int i = za3Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 != 1 && i2 != 4 && i2 != 3 && i2 != 5) {
+            if (i2 != 2) {
+                return true;
+            }
+            if (za3Var.h != this.h || !TextUtils.equals(charSequence2, charSequence) || za3Var.d != this.d || za3Var.e != this.e || za3Var.c != this.c) {
+                return false;
+            }
+            return true;
+        }
+        return TextUtils.equals(charSequence2, charSequence);
+    }
+
+    public za3(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

@@ -9,10 +9,10 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public abstract class ff5 extends FrameLayout implements fwb {
+public abstract class ff5 extends FrameLayout implements bwb {
     public lf0 a;
-    public qua b;
-    public qua c;
+    public kua b;
+    public kua c;
     public ImageView d;
     public zc0 e;
     public TLRPC.User f;
@@ -26,7 +26,7 @@ public abstract class ff5 extends FrameLayout implements fwb {
         ImageView imageView = this.d;
         imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
         this.c.setTextColor(i2);
-        nwb.H1(imageView.getDrawable(), i2 & 620756991, true);
+        jwb.H1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
@@ -35,16 +35,16 @@ public abstract class ff5 extends FrameLayout implements fwb {
         float M;
         int i;
         if (this.r) {
-            if (kh6.a0) {
+            if (jh6.a0) {
                 M = 0.0f;
             } else {
-                M = bm.M(68.0f);
+                M = am.M(68.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(68.0f);
+            if (jh6.a0) {
+                i = am.M(68.0f);
             } else {
                 i = 0;
             }
@@ -71,7 +71,7 @@ public abstract class ff5 extends FrameLayout implements fwb {
 
     @Override
     public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(58.0f), 1073741824));
     }
 
     public void setDrawDivider(boolean z) {
@@ -83,14 +83,14 @@ public abstract class ff5 extends FrameLayout implements fwb {
     public final void updateColors() {
         int x0;
         try {
-            this.h.setColor(nwb.x0(null, nwb.Vg, false));
-            if (this.d != null && this.c != null && (x0 = nwb.x0(null, this.n, false)) != this.s) {
+            this.h.setColor(jwb.x0(null, jwb.Vg, false));
+            if (this.d != null && this.c != null && (x0 = jwb.x0(null, this.n, false)) != this.s) {
                 this.s = x0;
                 a(this.n, x0);
             }
             invalidate();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 

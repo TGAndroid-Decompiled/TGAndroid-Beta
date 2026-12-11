@@ -1,25 +1,31 @@
 package defpackage;
-public final class ko8 {
-    public static final String a;
-    public static final String b;
 
-    static {
-        String str = wkc.a;
-        a = "0";
-        b = "1";
+import java.util.ArrayList;
+public final class ko8 implements bv4 {
+    public final byte a = 1;
+
+    public ko8() {
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object invoke() {
+        gga[] ggaVarArr;
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                if (arrayList == null || (ggaVarArr = (gga[]) arrayList.toArray(new gga[0])) == null) {
+                    return tpd.a;
+                }
+                return ggaVarArr;
+            default:
+                jlb jlbVar = jlb.a;
+                return new mc6(zv8.a);
         }
-        if (!(obj instanceof ko8)) {
-            return false;
-        }
-        throw null;
     }
 
-    public final int hashCode() {
-        throw null;
+    public ko8(lo8 lo8Var) {
     }
 }

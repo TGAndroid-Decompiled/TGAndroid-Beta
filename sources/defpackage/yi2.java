@@ -1,3 +1,3 @@
 package defpackage;
-public interface yi2 extends v06 {
+public interface yi2 extends t06 {
 }

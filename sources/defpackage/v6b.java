@@ -1,34 +1,13 @@
 package defpackage;
+public final class v6b extends u11 {
+    public final l61 d;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class v6b extends ClickableSpan {
-    public final vy0[] a;
-    public final Context b;
-    public final boolean c;
-
-    public v6b(vy0[] vy0VarArr, Context context, boolean z) {
-        this.a = vy0VarArr;
-        this.b = context;
-        this.c = z;
+    public v6b(l61 l61Var) {
+        this.d = l61Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        this.a[0].dismiss();
-        if (this.c) {
-            i = 2131744517;
-        } else {
-            i = 2131744514;
-        }
-        v11.u(this.b, kh6.M0(i, null));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final void b() {
+        this.d.setLoading(false);
     }
 }

@@ -1,35 +1,38 @@
 package defpackage;
 
-import j$.util.function.BiConsumer$CC;
-import java.util.List;
-import java.util.function.BiConsumer;
-public final class u03 implements BiConsumer {
-    public final byte a;
-    public final wz0 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class u03 extends fgc {
+    public static final int b = 0;
 
-    public u03(wz0 wz0Var, byte b) {
-        this.a = b;
-        this.b = wz0Var;
+    static {
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        wz0 wz0Var = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ((y03) wz0Var).S1.addAll((List) obj2);
-                return;
-            default:
-                String str2 = (String) obj;
-                ((raa) wz0Var).b2.addAll((List) obj2);
-                return;
-        }
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        laa laaVar = (laa) view;
+        laaVar.w = (TLRPC.TL_help_country) ggcVar.H;
+        laaVar.f();
+        laaVar.setDivider(z);
+        laaVar.c(ggcVar.e, false);
     }
 
-    public final BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$CC.$default$andThen(this, biConsumer);
+    @Override
+    public final boolean c(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.J(ggcVar2);
+    }
+
+    @Override
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        laa laaVar = new laa(context, ewbVar);
+        laaVar.setBackground(null);
+        return laaVar;
+    }
+
+    @Override
+    public final boolean e(ggc ggcVar, ggc ggcVar2) {
+        return ggcVar.K(ggcVar2);
     }
 }

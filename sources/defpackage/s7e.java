@@ -1,17 +1,9 @@
 package defpackage;
-public final class s7e implements sy7 {
-    public static final s7e a = new Object();
-
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+public abstract class s7e {
+    public static final Object a(Object obj) {
+        if (obj instanceof xr2) {
+            return w6f.a(((xr2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

@@ -1,46 +1,17 @@
 package defpackage;
+public final class lkd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class lkd extends h55 {
-    public final Context F;
-
-    public lkd(rg4 rg4Var, n55 n55Var, o55 o55Var, Context context, Looper looper) {
-        super(45, rg4Var, n55Var, o55Var, context, looper);
-        this.F = context;
+    public lkd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof cqe) {
-            return (cqe) queryLocalInterface;
-        }
-        return new cqe(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(xz6.o(String.valueOf(obj), "=", String.valueOf(this.c), gwb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

@@ -1,71 +1,56 @@
 package defpackage;
+public final class hkb implements a31 {
+    public final float[] a = new float[2];
+    public final ikb b;
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
-public final class hkb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zkb b;
-
-    public hkb(zkb zkbVar, byte b) {
-        this.a = b;
-        this.b = zkbVar;
+    public hkb(ikb ikbVar) {
+        this.b = ikbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ie8 currentPeerView;
-        byte b = this.a;
-        zkb zkbVar = this.b;
-        switch (b) {
-            case 0:
-                zkbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar.l();
-                nkb nkbVar = zkbVar.s;
-                if (nkbVar != null) {
-                    nkbVar.invalidate();
-                }
-                sf6 sf6Var = zkbVar.B0;
-                if (sf6Var != null) {
-                    sf6Var.F((1.0f - zkbVar.W) * zkbVar.V);
-                    return;
-                }
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar.V = floatValue;
-                okb okbVar = zkbVar.w;
-                if (okbVar != null && floatValue > 0.6f && fo5.c && okbVar.a) {
-                    okbVar.a(false);
-                }
-                sf6 sf6Var2 = zkbVar.B0;
-                if (sf6Var2 != null) {
-                    sf6Var2.F((1.0f - zkbVar.W) * zkbVar.V);
-                }
-                zkbVar.l();
-                nkb nkbVar2 = zkbVar.s;
-                if (nkbVar2 != null) {
-                    nkbVar2.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                zkbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar.e0 = Utilities.i(zkbVar.a0 / bm.M(200.0f), 1.0f, 0.0f);
-                pkb pkbVar = zkbVar.o0;
-                if (pkbVar == null) {
-                    currentPeerView = null;
-                } else {
-                    currentPeerView = pkbVar.getCurrentPeerView();
-                }
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    return;
-                }
-                return;
-            default:
-                zkbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zkbVar.w.invalidate();
-                return;
+    public final boolean a() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        ikb ikbVar = this.b;
+        ukb ukbVar = ikbVar.i0;
+        zd8 w = ukbVar.w();
+        if (w == null) {
+            return 0;
         }
+        fd8 fd8Var = w.C0;
+        ikb ikbVar2 = ukbVar.s;
+        float[] fArr = this.a;
+        am.s1(fd8Var, ikbVar2, fArr);
+        return (int) (ikbVar.getMeasuredHeight() - (fArr[1] + fd8Var.getMeasuredHeight()));
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(e41 e41Var) {
+    }
+
+    @Override
+    public final void g(e41 e41Var) {
     }
 }

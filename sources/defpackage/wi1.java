@@ -1,59 +1,79 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.ViewGroup;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-public final class wi1 extends gf9 {
-    public final Activity c;
-    public final iwb d;
-    public final int e;
-    public final yi1 f;
+import java.util.HashSet;
+public final class wi1 extends FrameLayout implements bwb {
+    public final ewb a;
+    public final zwb b;
+    public final pa6 c;
+    public final int d;
+    public int e;
 
-    public wi1(yi1 yi1Var, Activity activity, iwb iwbVar, int i) {
-        this.f = yi1Var;
-        this.c = activity;
-        this.d = iwbVar;
-        this.e = i;
+    public wi1(int i, ewb ewbVar, Activity activity) {
+        super(activity);
+        this.d = i;
+        this.a = ewbVar;
+        zwb zwbVar = new zwb(activity, ewbVar, (byte) 1);
+        this.b = zwbVar;
+        zwbVar.setPadding(am.M(6.0f), am.M(5.0f), am.M(6.0f), 0);
+        zwbVar.setClipToPadding(false);
+        zwbVar.setAdapter(new ui1(this, activity, ewbVar, i));
+        pa6 pa6Var = new pa6();
+        this.c = pa6Var;
+        pa6Var.i1(0);
+        zwbVar.setLayoutManager(pa6Var);
+        addView(zwbVar, b1f.c(-1.0f, -1));
     }
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        oi7 oi7Var = xi7.s1(this.e).H3;
-        if (oi7Var == null) {
-            return 0;
-        }
-        return oi7Var.c.size();
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        boolean z;
-        xi1 xi1Var = (xi1) ig9Var.a;
-        lxb.h(nwb.d6, this.d, xi1Var);
-        if (i == this.f.e) {
-            z = true;
-        } else {
-            z = false;
-        }
-        xi1Var.s = z;
-        xi1Var.w.f(z, true);
-        xi1Var.invalidate();
-        oi7 oi7Var = xi7.s1(this.e).H3;
-        if (oi7Var != null) {
-            ArrayList arrayList = oi7Var.c;
-            if (i >= 0 && i < arrayList.size()) {
-                xi1Var.a((ni7) arrayList.get(i));
+    public final void a(int i, boolean z) {
+        bi7 bi7Var = li7.s1(this.d).H3;
+        int i2 = 0;
+        if (bi7Var != null) {
+            ArrayList arrayList = bi7Var.c;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
+                } else if (((ai7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
+                } else {
+                    i3++;
+                }
             }
         }
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (am.q.x - am.M(56.0f)) / 2);
+            }
+            am.e0(this.b, new ua((byte) 1, this, z));
+        }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        return new ig9(new xi1(this.f, this.c));
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        am.e0(this.b, new y0(this, li7.s1(this.d).H3, (byte) 16));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

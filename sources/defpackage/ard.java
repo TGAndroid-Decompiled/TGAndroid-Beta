@@ -1,39 +1,31 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public abstract class ard {
-    public static final int[] a;
+import android.util.Log;
+public final class ard implements Runnable {
+    public final byte a;
+    public final prd b;
 
-    static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
-        try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+    public ard(prd prdVar, byte b) {
+        this.a = b;
+        this.b = prdVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        prd prdVar = this.b;
+        switch (b) {
+            case 0:
+                dk6 dk6Var = prd.i;
+                Log.i(dk6Var.a, dk6Var.d("transfer with type = %d has timed out", Integer.valueOf(prdVar.e)));
+                prdVar.b(101);
+                return;
+            default:
+                lrd lrdVar = new lrd(prdVar);
+                tha thaVar = prdVar.f;
+                f5f.h(thaVar);
+                thaVar.a(lrdVar);
+                return;
         }
     }
 }

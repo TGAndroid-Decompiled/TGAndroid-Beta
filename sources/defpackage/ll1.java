@@ -1,50 +1,47 @@
 package defpackage;
-public final class ll1 extends nl1 {
-    public static final ll1 c = new ll1("CharMatcher.any()", (byte) 0);
-    public static final ll1 d = new ll1("CharMatcher.ascii()", (byte) 1);
-    public static final ll1 e = new ll1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final ll1 f = new ll1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
+public final class ll1 extends kl1 {
+    public final byte a;
+    public final char b;
 
-    public ll1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+    public ll1(char c, byte b) {
+        this.a = b;
+        this.b = c;
     }
 
     @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
+    public final boolean b(char c) {
+        switch (this.a) {
             case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
+                if (c == this.b) {
                     return true;
                 }
                 return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
             default:
+                if (c != this.b) {
+                    return true;
+                }
                 return false;
         }
     }
 
     @Override
-    public final rl1 c() {
-        switch (this.b) {
+    public final ol1 c() {
+        switch (this.a) {
             case 0:
-                return f;
-            case 3:
-                return c;
+                return new ll1(this.b, (byte) 1);
             default:
-                return super.c();
+                return new ll1(this.b, (byte) 0);
         }
     }
 
     public final String toString() {
-        return this.a;
+        byte b = this.a;
+        char c = this.b;
+        switch (b) {
+            case 0:
+                return "CharMatcher.is('" + ol1.d(c) + "')";
+            default:
+                return "CharMatcher.isNot('" + ol1.d(c) + "')";
+        }
     }
 }

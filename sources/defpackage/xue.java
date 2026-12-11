@@ -1,145 +1,82 @@
 package defpackage;
-public abstract class xue {
-    public static boolean a(z58 z58Var, on4 on4Var, int i, e31 e31Var) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        long C = z58Var.C();
-        long j = C >>> 16;
-        if (j != i) {
-            return false;
-        }
-        if ((j & 1) == 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int i2 = (int) ((C >> 12) & 15);
-        int i3 = (int) ((C >> 8) & 15);
-        int i4 = (int) ((C >> 4) & 15);
-        int i5 = (int) ((C >> 1) & 7);
-        if ((C & 1) == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (i4 <= 7) {
-            if (i4 != on4Var.g - 1) {
-                return false;
-            }
-        } else if (i4 > 10 || on4Var.g != 2) {
-            return false;
-        }
-        if ((i5 != 0 && i5 != on4Var.i) || z2) {
-            return false;
-        }
-        try {
-            long I = z58Var.I();
-            if (!z) {
-                I *= on4Var.b;
-            }
-            long j2 = on4Var.j;
-            if (j2 != 0 && I > j2) {
-                return false;
-            }
-            e31Var.a = I;
-            int b = b(i2, z58Var);
-            long j3 = on4Var.j;
-            if (j3 != 0 && I + b < j3) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            if (b == -1) {
-                return false;
-            }
-            if ((!z3 && b < on4Var.a) || b > on4Var.b) {
-                return false;
-            }
-            int i6 = on4Var.e;
-            if (i3 != 0) {
-                if (i3 <= 11) {
-                    if (i3 != on4Var.f) {
-                        return false;
-                    }
-                } else if (i3 == 12) {
-                    if (z58Var.A() * 1000 != i6) {
-                        return false;
-                    }
-                } else if (i3 > 14) {
-                    return false;
-                } else {
-                    int H = z58Var.H();
-                    if (i3 == 14) {
-                        H *= 10;
-                    }
-                    if (H != i6) {
-                        return false;
-                    }
-                }
-            }
-            int A = z58Var.A();
-            int i7 = z58Var.b;
-            byte[] bArr = z58Var.a;
-            int i8 = i7 - 1;
-            int i9 = 0;
-            for (int i10 = z58Var.b; i10 < i8; i10++) {
-                i9 = wkc.l[i9 ^ (bArr[i10] & 255)];
-            }
-            String str = wkc.a;
-            if (A != i9) {
-                return false;
-            }
-            if (z58Var.a() != 0) {
-                int j4 = z58Var.j();
-                if ((j4 & 128) != 0) {
-                    return false;
-                }
-                int i11 = (j4 & 126) >> 1;
-                if ((i11 >= 2 && i11 <= 7) || (i11 >= 13 && i11 <= 31)) {
-                    ood.e("FlacFrameReader", "Ignoring frame where first subframe has a reserved type: " + i11);
-                    return false;
-                }
-            }
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
-        }
-    }
 
-    public static int b(int i, z58 z58Var) {
-        int i2;
-        int i3;
-        int A;
-        switch (i) {
-            case 1:
-                return 192;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                i2 = i - 2;
-                i3 = 576;
-                return i3 << i2;
-            case 6:
-                A = z58Var.A();
-                return A + 1;
-            case 7:
-                A = z58Var.H();
-                return A + 1;
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-                i2 = i - 8;
-                i3 = 256;
-                return i3 << i2;
-            default:
-                return -1;
+import android.graphics.PorterDuff;
+import android.view.GestureDetector;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public abstract class xue {
+    public static so4 a;
+
+    public static void a(LaunchActivity launchActivity, boolean z, boolean z2) {
+        boolean z3;
+        so4 so4Var = a;
+        if (so4Var != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (z != z3) {
+            if (z) {
+                ?? frameLayout = new FrameLayout(launchActivity);
+                frameLayout.r = new no4(frameLayout, (byte) 2);
+                frameLayout.F = new ArrayList();
+                qo4 qo4Var = new qo4(frameLayout);
+                frameLayout.e = launchActivity.getSharedPreferences("floating_debug", 0);
+                frameLayout.G = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
+                dd3 dd3Var = new dd3(launchActivity, qo4Var);
+                ((GestureDetector) dd3Var.b).setIsLongpressEnabled(false);
+                f6a f6aVar = new f6a(frameLayout, launchActivity, dd3Var, (byte) 15);
+                frameLayout.a = f6aVar;
+                ImageView imageView = new ImageView(launchActivity);
+                imageView.setImageResource(2131231041);
+                hxb.s(imageView, jwb.O9, null, PorterDuff.Mode.SRC_IN);
+                f6aVar.addView(imageView);
+                f6aVar.setVisibility(8);
+                frameLayout.addView(f6aVar, b1f.c(56.0f, 56));
+                LinearLayout linearLayout = new LinearLayout(launchActivity);
+                frameLayout.x = linearLayout;
+                linearLayout.setOrientation(1);
+                linearLayout.setVisibility(8);
+                TextView textView = new TextView(launchActivity);
+                frameLayout.y = textView;
+                textView.setTextSize(1, 20.0f);
+                textView.setText(jh6.M0(2131751605, null));
+                textView.setTypeface(am.o());
+                textView.setPadding(am.M(24.0f), am.M(19.0f), am.M(24.0f), am.M(19.0f));
+                linearLayout.addView(textView, b1f.o(-1, -2));
+                ye9 ye9Var = new ye9(launchActivity, null);
+                frameLayout.E = ye9Var;
+                ye9Var.setLayoutManager(new pa6());
+                ye9Var.setAdapter(new t82((so4) frameLayout, launchActivity));
+                ye9Var.setOnItemClickListener(new lk4(frameLayout, (byte) 1));
+                linearLayout.addView(ye9Var, b1f.l(1.0f, -1, 0));
+                frameLayout.addView(linearLayout, b1f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                frameLayout.d();
+                frameLayout.setFitsSystemWindows(true);
+                frameLayout.setWillNotDraw(false);
+                a = frameLayout;
+                launchActivity.v0.addView((View) frameLayout, new FrameLayout.LayoutParams(-1, -1));
+                so4 so4Var2 = a;
+                so4Var2.a.setVisibility(0);
+                zxa zxaVar = new zxa(new eo4(0.0f));
+                zxaVar.m = kq1.l(1000.0f, 750.0f, 0.75f);
+                zxaVar.b(new p20(so4Var2, (byte) 4));
+                zxaVar.h();
+            } else {
+                so4Var.getClass();
+                launchActivity.v0.removeView(a);
+                a = null;
+            }
+            if (z2) {
+                uma.s1 = z;
+                uma.x();
+            }
         }
     }
 }

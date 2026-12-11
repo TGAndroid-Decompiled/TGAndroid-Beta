@@ -1,32 +1,24 @@
 package defpackage;
-public final class a8e extends v8e {
-    public final int d;
 
-    public a8e(int i, byte[] bArr) {
-        super(bArr);
-        v8e.k(0, i, bArr.length);
-        this.d = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class a8e extends c4 {
+    public static final Parcelable.Creator<a8e> CREATOR = new g3e((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
+
+    public a8e(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(op9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(k10.h(i, i2, "Index > length: ", ", "));
-        }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.k(parcel, 3, this.b, i);
+        i7f.s(parcel, r);
     }
 }

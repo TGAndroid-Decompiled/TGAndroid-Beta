@@ -24,7 +24,7 @@ public final class no2 extends View {
         this.b = paint;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeWidth(am.M(3.0f));
     }
 
     public final void a() {
@@ -50,8 +50,8 @@ public final class no2 extends View {
 
     public final void b(float f) {
         int argb;
-        float M = bm.M(6.0f);
-        float a = r2f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float M = am.M(6.0f);
+        float a = i2f.a(((f - M) + (am.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         byte b = this.c;
         to2 to2Var = this.e;
         if (b != 1) {
@@ -73,10 +73,10 @@ public final class no2 extends View {
         int green;
         super.onDraw(canvas);
         float height = getHeight() / 2.0f;
-        float M = bm.M(6.0f);
-        RectF rectF = bm.P;
+        float M = am.M(6.0f);
+        RectF rectF = am.P;
         rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
+        canvas.drawRoundRect(rectF, am.M(16.0f), am.M(16.0f), this.a);
         byte b = this.c;
         to2 to2Var = this.e;
         if (b != 1) {
@@ -90,12 +90,12 @@ public final class no2 extends View {
             green = Color.green(to2Var.l1);
         }
         float f = green / 255.0f;
-        float M2 = bm.M(13.0f);
+        float M2 = am.M(13.0f);
         Paint paint = this.b;
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        y28.H1(max, height, strokeWidth, this.d, canvas);
+        m28.H1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override

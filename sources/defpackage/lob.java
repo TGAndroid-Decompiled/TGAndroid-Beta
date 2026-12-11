@@ -1,23 +1,39 @@
 package defpackage;
-public abstract class lob extends hz2 implements dw4 {
-    private final int arity;
+public final class lob {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public lob(int i, gz2 gz2Var) {
-        super(gz2Var);
-        this.arity = i;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    @Override
-    public int getArity() {
-        return this.arity;
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lob.a():float");
     }
 
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            vg9.a.getClass();
-            return wg9.a(this);
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
         }
-        return super.toString();
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
+            }
+        }
     }
 }

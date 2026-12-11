@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class x8 implements hob {
+public final class x8 implements dob {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class x8 implements hob {
     public int p;
 
     @Override
-    public final hob a(d87 d87Var) {
+    public final dob a(r77 r77Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final d87 b() {
+    public final r77 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class x8 implements hob {
     }
 
     @Override
-    public final hob setContentDescription(CharSequence charSequence) {
+    public final dob setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class x8 implements hob {
     }
 
     @Override
-    public final hob setTooltipText(CharSequence charSequence) {
+    public final dob setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

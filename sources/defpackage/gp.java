@@ -25,7 +25,7 @@ public final class gp {
             return false;
         }
         gp gpVar = (gp) obj;
-        if (!m4f.a(this.b, gpVar.b) || !m4f.a(this.c, gpVar.c) || !m4f.a(this.d, gpVar.d)) {
+        if (!d4f.a(this.b, gpVar.b) || !d4f.a(this.c, gpVar.c) || !d4f.a(this.d, gpVar.d)) {
             return false;
         }
         return true;

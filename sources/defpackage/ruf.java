@@ -1,124 +1,50 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.HashSet;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
 import java.util.Iterator;
-import java.util.Map;
-public final class ruf extends fja {
-    public final e3 b;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class ruf extends AbstractList implements RandomAccess, ftf {
+    public final dtf a;
 
-    public ruf(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
+    public ruf(dtf dtfVar) {
+        this.a = dtfVar;
     }
 
     @Override
-    public final void clear() {
-        this.b.clear();
+    public final Object b(int i) {
+        return this.a.b.get(i);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        try {
-            return ((lr2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
+    public final Object get(int i) {
+        return this.a.get(i);
     }
 
     @Override
     public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
+        return new vpd(this);
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        hld hldVar = (hld) this.b.e;
-        Object key = entry.getKey();
-        lr2 lr2Var = hldVar.c;
-        lr2Var.getClass();
-        try {
-            obj2 = lr2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            hldVar.d -= size;
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return aff.a(this, collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            boolean z = false;
-            for (Object obj : collection) {
-                z |= remove(obj);
-            }
-            return z;
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        int i;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size < 3) {
-                if (size >= 0) {
-                    i = size + 1;
-                } else {
-                    jh6.j(op9.k(size, "expectedSize cannot be negative but was: "));
-                    return false;
-                }
-            } else if (size < 1073741824) {
-                i = (int) Math.ceil(size / 0.75d);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            HashSet hashSet = new HashSet(i);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            hld hldVar = (hld) this.b.e;
-            bjd bjdVar = hldVar.a;
-            if (bjdVar == null) {
-                bjdVar = new bjd(hldVar, hldVar.c);
-                hldVar.a = bjdVar;
-            }
-            return bjdVar.retainAll(hashSet);
-        }
+    public final ListIterator listIterator(int i) {
+        return new uce(this, i);
     }
 
     @Override
     public final int size() {
-        return ((lr2) this.b.d).size();
+        return this.a.b.size();
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final ftf zzd() {
+        return this;
     }
 }

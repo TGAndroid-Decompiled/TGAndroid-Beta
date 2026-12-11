@@ -1,77 +1,37 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.Utilities;
 public final class we4 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final ArrayList c;
+    public final byte a;
+    public final gf4 b;
+    public final String c;
 
-    public we4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public we4(gf4 gf4Var, String str, byte b) {
+        this.a = b;
+        this.b = gf4Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
         switch (this.a) {
             case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            mf4.g(e, true);
-                        }
-                        try {
-                            File cacheDir = a.b.getCacheDir();
-                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            mf4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            mf4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File parentFile = file.getParentFile();
-                        File file4 = new File(parentFile, "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        mf4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    vs5.z().f();
+                gf4 gf4Var = this.b;
+                qe4 qe4Var = (qe4) gf4Var.w.remove(this.c);
+                if (qe4Var != null && ((ArrayList) qe4Var.e1.d).remove(qe4Var)) {
+                    Utilities.d.b(new ge4(qe4Var, (byte) 7));
                     return;
                 }
                 return;
             default:
-                int i3 = this.b;
-                xi7.s1(i3).k4(this.c, true);
+                gf4 gf4Var2 = this.b;
+                qe4 qe4Var2 = (qe4) gf4Var2.w.remove(this.c);
+                if (qe4Var2 != null && ((ArrayList) qe4Var2.e1.d).remove(qe4Var2)) {
+                    Utilities.d.b(new ge4(qe4Var2, (byte) 7));
+                    return;
+                }
                 return;
         }
-    }
-
-    public we4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
     }
 }

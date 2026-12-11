@@ -1,50 +1,46 @@
 package defpackage;
+public final class ly3 extends k6f {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import android.view.View;
-public final class ly3 extends erc {
-    public final boolean a;
-    public final Context b;
-    public final mz3 c;
-
-    public ly3(mz3 mz3Var, boolean z, Context context) {
-        this.c = mz3Var;
-        this.a = z;
-        this.b = context;
+    public ly3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        wy3 wy3Var = (wy3) view;
-        if (this.a) {
-            i = 1;
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((py3) obj).k3 = false;
+                return;
+            case 1:
+                ((ms7) obj).g2();
+                return;
+            case 2:
+                ((o79) obj).w = false;
+                return;
+            default:
+                ((e9a) obj).y1 = false;
+                return;
         }
-        wy3Var.a(i);
     }
 
     @Override
-    public final View d(int i) {
-        Context context = this.b;
-        mz3 mz3Var = this.c;
-        if (i == 1) {
-            return new vy3(mz3Var, context);
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((py3) obj).k3 = true;
+                return;
+            case 3:
+                ((e9a) obj).y1 = true;
+                return;
+            default:
+                return;
         }
-        return new bz3(mz3Var, context);
-    }
-
-    @Override
-    public final int e() {
-        if (this.a) {
-            return 1;
-        }
-        return 3;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i != 0 && i != 1) {
-            return 1;
-        }
-        return 0;
     }
 }

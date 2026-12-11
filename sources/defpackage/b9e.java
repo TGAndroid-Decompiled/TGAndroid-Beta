@@ -1,24 +1,18 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class b9e extends c4 {
-    public static final Parcelable.Creator<b9e> CREATOR = new n3e((byte) 23);
-    public final int a;
-    public final ArrayList b;
-
-    public b9e(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
-    }
+public final class b9e implements fy7 {
+    public static final b9e a = new Object();
+    public static final be4 b = new be4("errorCode", j10.n(gwb.q(ayd.class, new swd(1))));
+    public static final be4 c = new be4("isColdCall", j10.n(gwb.q(ayd.class, new swd(2))));
+    public static final be4 d = new be4("imageInfo", j10.n(gwb.q(ayd.class, new swd(3))));
+    public static final be4 e = new be4("detectorOptions", j10.n(gwb.q(ayd.class, new swd(4))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.p(parcel, 3, this.b);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        r2e r2eVar = (r2e) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, r2eVar.a);
+        gy7Var.a(c, r2eVar.b);
+        gy7Var.a(d, null);
+        gy7Var.a(e, r2eVar.c);
     }
 }

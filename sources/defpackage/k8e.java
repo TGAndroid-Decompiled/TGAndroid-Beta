@@ -1,17 +1,16 @@
 package defpackage;
-public final class k8e implements sy7 {
-    public static final k8e a = new Object();
+public interface k8e {
+    Object a();
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, kod kodVar);
+
+    void d(lwd lwdVar, lwd lwdVar2);
+
+    int e(lwd lwdVar);
+
+    boolean f(lwd lwdVar, lwd lwdVar2);
+
+    boolean g(Object obj);
 }

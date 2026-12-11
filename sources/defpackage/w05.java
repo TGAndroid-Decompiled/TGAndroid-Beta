@@ -22,7 +22,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import java.util.ArrayList;
 public final class w05 extends FrameLayout {
-    public static final t63 i0 = new t63(0.33d, 1.0d, 0.68d, 1.0d);
+    public static final r63 i0 = new r63(0.33d, 1.0d, 0.68d, 1.0d);
     public final RectF E;
     public final RectF F;
     private final Path G;
@@ -37,14 +37,14 @@ public final class w05 extends FrameLayout {
     public Object P;
     public Drawable Q;
     public Runnable R;
-    public qm0 S;
+    public rm0 S;
     public int T;
     public int U;
-    public yo1 V;
+    public wo1 V;
     public q11 W;
     public final View a;
     public boolean a0;
-    public final iwb b;
+    public final ewb b;
     public boolean b0;
     public final v05 c;
     public boolean c0;
@@ -56,7 +56,7 @@ public final class w05 extends FrameLayout {
     public final RectF f0;
     public int g0;
     public final ScrollView h;
-    public fya h0;
+    public zxa h0;
     public int n;
     public final Paint r;
     public final Paint s;
@@ -64,7 +64,7 @@ public final class w05 extends FrameLayout {
     public final Paint x;
     public final RectF y;
 
-    public w05(Context context, View view, iwb iwbVar, v05 v05Var) {
+    public w05(Context context, View view, ewb ewbVar, v05 v05Var) {
         super(context);
         boolean z;
         float f;
@@ -80,18 +80,18 @@ public final class w05 extends FrameLayout {
         this.E = new RectF();
         this.F = new RectF();
         this.G = new Path();
-        this.M = bm.M(220.0f);
+        this.M = am.M(220.0f);
         this.e0 = new RectF();
         this.f0 = new RectF();
         this.a = view;
-        this.b = iwbVar;
+        this.b = ewbVar;
         this.c = v05Var;
         setWillNotDraw(false);
         setClipChildren(false);
-        int w0 = nwb.w0(nwb.d6, iwbVar);
-        int w02 = nwb.w0(nwb.G6, iwbVar);
+        int w0 = jwb.w0(jwb.d6, ewbVar);
+        int w02 = jwb.w0(jwb.G6, ewbVar);
         this.K = w02;
-        if (bm.B(w0) < 0.5f) {
+        if (am.B(w0) < 0.5f) {
             z = true;
         } else {
             z = false;
@@ -106,11 +106,11 @@ public final class w05 extends FrameLayout {
         } else {
             f = 0.97f;
         }
-        paint.setColor(nwb.r1(f, w0));
+        paint.setColor(jwb.r1(f, w0));
         this.I = paint.getAlpha();
-        this.L = nwb.r1(0.06f, w02);
+        this.L = jwb.r1(0.06f, w02);
         paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(bm.M(0.66f));
+        paint2.setStrokeWidth(am.M(0.66f));
         if (z) {
             i = 620756991;
         } else {
@@ -121,7 +121,7 @@ public final class w05 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
-        this.d.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
+        this.d.setPadding(0, am.M(6.0f), 0, am.M(6.0f));
         ScrollView scrollView = new ScrollView(context);
         this.h = scrollView;
         scrollView.setVerticalScrollBarEnabled(false);
@@ -135,11 +135,11 @@ public final class w05 extends FrameLayout {
     }
 
     public final void a(FrameLayout frameLayout, int i, Runnable runnable) {
-        frameLayout.setBackground(nwb.f0(nwb.r1(0.08f, this.K), 2, -1));
+        frameLayout.setBackground(jwb.f0(jwb.r1(0.08f, this.K), 2, -1));
         if (runnable != null) {
             frameLayout.setOnClickListener(new s05(this, runnable, (byte) 0));
         }
-        this.d.addView(frameLayout, k1f.o(-1, i));
+        this.d.addView(frameLayout, b1f.o(-1, i));
     }
 
     public final void b(float f) {
@@ -162,7 +162,7 @@ public final class w05 extends FrameLayout {
             float max3 = 1.0f - Math.max(0.0f, Math.min(1.0f, ((f - 0.3f) - (Math.min(i, 6) * 0.045f)) / 0.42f));
             float f2 = 1.0f - (max3 * max3);
             childAt.setAlpha(f2);
-            childAt.setTranslationY((1.0f - f2) * (-bm.M(6.0f)));
+            childAt.setTranslationY((1.0f - f2) * (-am.M(6.0f)));
             float f3 = (f2 * 0.04f) + 0.96f;
             childAt.setScaleX(f3);
             childAt.setScaleY(f3);
@@ -183,17 +183,17 @@ public final class w05 extends FrameLayout {
         if (runnable != null) {
             runnable.run();
         }
-        ok4 ok4Var = new ok4(this, (byte) 21);
-        fya fyaVar = this.h0;
-        if (fyaVar != null) {
-            fyaVar.d();
+        wk4 wk4Var = new wk4(this, (byte) 18);
+        zxa zxaVar = this.h0;
+        if (zxaVar != null) {
+            zxaVar.d();
         }
-        fya fyaVar2 = new fya(new fo4(this.N * 1000.0f));
-        fyaVar2.m = nq1.l(0.0f, 650.0f, 1.0f);
-        this.h0 = fyaVar2;
-        fyaVar2.f(1.0f);
+        zxa zxaVar2 = new zxa(new eo4(this.N * 1000.0f));
+        zxaVar2.m = kq1.l(0.0f, 650.0f, 1.0f);
+        this.h0 = zxaVar2;
+        zxaVar2.f(1.0f);
         this.h0.b(new t05(this, (byte) 1));
-        this.h0.a(new g31(this, ok4Var, (byte) 3));
+        this.h0.a(new g31(this, wk4Var, (byte) 3));
         this.h0.h();
     }
 
@@ -225,10 +225,10 @@ public final class w05 extends FrameLayout {
         float f4 = this.N;
         float f5 = rectF.left;
         RectF rectF2 = this.E;
-        float U1 = bm.U1(f5, rectF2.left, f4);
-        float U12 = bm.U1(rectF.top, rectF2.top, f4);
-        float U13 = bm.U1(rectF.right, rectF2.right, f4);
-        float U14 = bm.U1(rectF.bottom, rectF2.bottom, f4);
+        float U1 = am.U1(f5, rectF2.left, f4);
+        float U12 = am.U1(rectF.top, rectF2.top, f4);
+        float U13 = am.U1(rectF.right, rectF2.right, f4);
+        float U14 = am.U1(rectF.bottom, rectF2.bottom, f4);
         RectF rectF3 = this.F;
         rectF3.set(U1, U12, U13, U14);
         if (rectF3.width() > 1.0f && rectF3.height() > 1.0f) {
@@ -238,7 +238,7 @@ public final class w05 extends FrameLayout {
             } else {
                 f = max;
             }
-            float U15 = bm.U1(rectF.height() / 2.0f, bm.M(16.0f), max);
+            float U15 = am.U1(rectF.height() / 2.0f, am.M(16.0f), max);
             this.G.rewind();
             this.G.addRoundRect(rectF3, U15, U15, Path.Direction.CW);
             int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
@@ -251,33 +251,33 @@ public final class w05 extends FrameLayout {
                 } else {
                     canvas.clipPath(path, Region.Op.DIFFERENCE);
                 }
-                int r1 = nwb.r1(0.01f, nwb.w0(nwb.d6, this.b));
+                int r1 = jwb.r1(0.01f, jwb.w0(jwb.d6, this.b));
                 Paint paint = this.w;
                 paint.setColor(r1);
-                float M = bm.M(6.0f);
-                float M2 = bm.M(1.5f);
+                float M = am.M(6.0f);
+                float M2 = am.M(1.5f);
                 boolean z = this.H;
                 if (z) {
                     f2 = 0.3f;
                 } else {
                     f2 = 0.1f;
                 }
-                paint.setShadowLayer(M, 0.0f, M2, nwb.r1(f2 * f, -16777216));
+                paint.setShadowLayer(M, 0.0f, M2, jwb.r1(f2 * f, -16777216));
                 canvas.drawRoundRect(rectF3, U15, U15, paint);
-                float M3 = bm.M(1.0f);
-                float M4 = bm.M(0.5f);
+                float M3 = am.M(1.0f);
+                float M4 = am.M(0.5f);
                 if (z) {
                     f3 = 0.25f;
                 } else {
                     f3 = 0.07f;
                 }
-                paint.setShadowLayer(M3, 0.0f, M4, nwb.r1(f3 * f, -16777216));
+                paint.setShadowLayer(M3, 0.0f, M4, jwb.r1(f3 * f, -16777216));
                 canvas.drawRoundRect(rectF3, U15, U15, paint);
                 canvas.restore();
             }
-            qm0 qm0Var = this.S;
-            if (qm0Var != null && f < 1.0f) {
-                qm0Var.s(U15);
+            rm0 rm0Var = this.S;
+            if (rm0Var != null && f < 1.0f) {
+                rm0Var.s(U15);
                 this.S.setBounds((int) rectF3.left, (int) rectF3.top, (int) Math.ceil(rectF3.right), (int) Math.ceil(rectF3.bottom));
                 this.S.setAlpha((int) ((1.0f - f) * 255.0f));
                 this.S.draw(canvas);
@@ -289,14 +289,14 @@ public final class w05 extends FrameLayout {
                     canvas.clipPath(this.G);
                     q11 q11Var = this.W;
                     float alpha = view.getAlpha();
-                    dwc dwcVar = (dwc) q11Var.c;
+                    uvc uvcVar = (uvc) q11Var.c;
                     ((w05) q11Var.b).getLocationInWindow(new int[2]);
-                    dwcVar.getLocationInWindow(new int[2]);
+                    uvcVar.getLocationInWindow(new int[2]);
                     canvas.save();
                     canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                    RectF rectF4 = dwcVar.O1;
+                    RectF rectF4 = uvcVar.O1;
                     if (!rectF4.isEmpty() && alpha > 0.0f) {
-                        dwcVar.h(canvas, rectF4, alpha);
+                        uvcVar.h(canvas, rectF4, alpha);
                     }
                     canvas.restore();
                     canvas.restore();
@@ -309,15 +309,15 @@ public final class w05 extends FrameLayout {
                 int ceil = (int) Math.ceil(rectF3.width());
                 int ceil2 = (int) Math.ceil(rectF3.height());
                 if (Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && (v05Var = this.c) != null && ceil > 0 && ceil2 > 0) {
-                    RenderNode e = zn0.e(this.P);
+                    RenderNode e = ao0.e(this.P);
                     if (e == null) {
                         e = new RenderNode("marketMorphBlur");
                         ColorMatrix colorMatrix = new ColorMatrix();
                         colorMatrix.setSaturation(1.35f);
-                        e.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix)), RenderEffect.createBlurEffect(bm.M(22.0f), bm.M(22.0f), Shader.TileMode.CLAMP)));
+                        e.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix)), RenderEffect.createBlurEffect(am.M(22.0f), am.M(22.0f), Shader.TileMode.CLAMP)));
                         this.P = e;
                     }
-                    int M5 = bm.M(24.0f);
+                    int M5 = am.M(24.0f);
                     int i3 = M5 << 1;
                     int i4 = ceil + i3;
                     int i5 = ceil2 + i3;
@@ -356,16 +356,16 @@ public final class w05 extends FrameLayout {
             canvas.restore();
             Paint paint4 = this.s;
             paint4.setAlpha((int) (Color.alpha(this.J) * f));
-            RectF rectF5 = bm.P;
-            rectF5.set(rectF3.left + bm.M(0.33f), rectF3.top + bm.M(0.33f), rectF3.right - bm.M(0.33f), rectF3.bottom - bm.M(0.33f));
+            RectF rectF5 = am.P;
+            rectF5.set(rectF3.left + am.M(0.33f), rectF3.top + am.M(0.33f), rectF3.right - am.M(0.33f), rectF3.bottom - am.M(0.33f));
             canvas.drawRoundRect(rectF5, U15, U15, paint4);
         }
     }
 
     public final void e() {
-        yo1 yo1Var = this.V;
-        if (yo1Var != null && this.O) {
-            yo1Var.run();
+        wo1 wo1Var = this.V;
+        if (wo1Var != null && this.O) {
+            wo1Var.run();
         }
         int[] iArr = new int[2];
         int[] iArr2 = new int[2];
@@ -393,34 +393,34 @@ public final class w05 extends FrameLayout {
             } else {
                 float f2 = rectF.top;
                 if (f2 > 0.0f) {
-                    i = k10.y(16.0f, (int) f2, i);
+                    i = j10.y(16.0f, (int) f2, i);
                 }
             }
         }
         if (!this.c0 && getHeight() > 0) {
-            i = k10.y(16.0f, getHeight(), i);
+            i = j10.y(16.0f, getHeight(), i);
         }
         int max = Math.max(this.M, this.d.getMeasuredWidth());
-        int min = Math.min(this.d.getMeasuredHeight(), Math.max(bm.M(48.0f), i));
+        int min = Math.min(this.d.getMeasuredHeight(), Math.max(am.M(48.0f), i));
         if (rectF.centerX() > getWidth() / 2.0f) {
             f = rectF.right - max;
         } else {
             f = rectF.left;
         }
         float f3 = max;
-        if (f + f3 > getWidth() - bm.M(8.0f)) {
-            f = j07.x(8.0f, getWidth(), max);
+        if (f + f3 > getWidth() - am.M(8.0f)) {
+            f = xz6.x(8.0f, getWidth(), max);
         }
-        float max2 = Math.max(bm.M(8.0f), f);
+        float max2 = Math.max(am.M(8.0f), f);
         boolean z2 = this.c0;
         RectF rectF2 = this.E;
         if (z2) {
             if (this.a0) {
                 float f4 = rectF.left;
-                if (f4 + f3 > getWidth() - bm.M(8.0f)) {
+                if (f4 + f3 > getWidth() - am.M(8.0f)) {
                     f4 = rectF.centerX() - (f3 / 2.0f);
                 }
-                float max3 = Math.max(bm.M(8.0f), Math.min(j07.x(8.0f, getWidth(), max), f4));
+                float max3 = Math.max(am.M(8.0f), Math.min(xz6.x(8.0f, getWidth(), max), f4));
                 int i3 = this.U;
                 if (i3 > 0) {
                     float f5 = rectF.bottom;
@@ -431,17 +431,17 @@ public final class w05 extends FrameLayout {
                         return;
                     }
                 }
-                rectF2.set(max3, Math.max(bm.M(8.0f), rectF.bottom - min), f3 + max3, rectF.bottom);
+                rectF2.set(max3, Math.max(am.M(8.0f), rectF.bottom - min), f3 + max3, rectF.bottom);
                 return;
             }
             float f8 = min;
-            float max4 = Math.max(bm.M(8.0f), (rectF.top - bm.M(8.0f)) - f8);
+            float max4 = Math.max(am.M(8.0f), (rectF.top - am.M(8.0f)) - f8);
             rectF2.set(max2, max4, f3 + max2, f8 + max4);
             return;
         }
         float f9 = rectF.top;
-        if (getHeight() > 0 && min + f9 > getHeight() - bm.M(8.0f)) {
-            f9 = Math.max(bm.M(8.0f), (getHeight() - bm.M(8.0f)) - min);
+        if (getHeight() > 0 && min + f9 > getHeight() - am.M(8.0f)) {
+            f9 = Math.max(am.M(8.0f), (getHeight() - am.M(8.0f)) - min);
         }
         rectF2.set(max2, f9, f3 + max2, min + f9);
     }
@@ -449,37 +449,37 @@ public final class w05 extends FrameLayout {
     public final void g() {
         this.Q = this.a.getBackground();
         b(this.N);
-        fya fyaVar = new fya(new fo4(this.N * 1000.0f));
-        fyaVar.m = nq1.l(1000.0f, 560.0f, 0.86f);
-        this.h0 = fyaVar;
-        fyaVar.b(new t05(this, (byte) 0));
+        zxa zxaVar = new zxa(new eo4(this.N * 1000.0f));
+        zxaVar.m = kq1.l(1000.0f, 560.0f, 0.86f);
+        this.h0 = zxaVar;
+        zxaVar.b(new t05(this, (byte) 0));
         this.h0.h();
     }
 
     public final void h(ArrayList arrayList, ArrayList arrayList2) {
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
+        linearLayout.setPadding(0, am.M(6.0f), 0, am.M(6.0f));
         c8 c8Var = new c8(0, this.b, getContext(), false, false);
-        c8Var.k(kh6.M0(2131753741, null), 2131232067, null);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        int w0 = nwb.w0(nwb.F8, this.b);
+        c8Var.k(jh6.M0(2131753742, null), 2131232067, null);
+        c8Var.setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
+        int w0 = jwb.w0(jwb.F8, this.b);
         int i = this.K;
         c8Var.d(i, w0);
-        c8Var.setBackground(nwb.f0(nwb.r1(0.08f, i), 2, -1));
+        c8Var.setBackground(jwb.f0(jwb.r1(0.08f, i), 2, -1));
         c8Var.setOnClickListener(new u05(this, (byte) 1));
-        linearLayout.addView(c8Var, k1f.o(-1, 44));
+        linearLayout.addView(c8Var, b1f.o(-1, 44));
         View view = new View(getContext());
-        view.setBackgroundColor(nwb.r1(0.06f, i));
-        linearLayout.addView(view, k1f.o(-1, 8));
+        view.setBackgroundColor(jwb.r1(0.06f, i));
+        linearLayout.addView(view, b1f.o(-1, 8));
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             View view2 = (View) arrayList.get(i2);
             Runnable runnable = (Runnable) arrayList2.get(i2);
-            view2.setBackground(nwb.f0(nwb.r1(0.08f, i), 2, -1));
+            view2.setBackground(jwb.f0(jwb.r1(0.08f, i), 2, -1));
             if (runnable != null) {
                 view2.setOnClickListener(new s05(this, runnable, (byte) 1));
             }
-            linearLayout.addView(view2, k1f.o(-1, 44));
+            linearLayout.addView(view2, b1f.o(-1, 44));
         }
         this.e = this.d;
         i(linearLayout, true);
@@ -539,7 +539,7 @@ public final class w05 extends FrameLayout {
                 RectF rectF4 = w05Var.e0;
                 float f3 = rectF4.left;
                 RectF rectF5 = w05Var.f0;
-                rectF3.set(bm.U1(f3, rectF5.left, floatValue), bm.U1(rectF4.top, rectF5.top, floatValue), bm.U1(rectF4.right, rectF5.right, floatValue), bm.U1(rectF4.bottom, rectF5.bottom, floatValue));
+                rectF3.set(am.U1(f3, rectF5.left, floatValue), am.U1(rectF4.top, rectF5.top, floatValue), am.U1(rectF4.right, rectF5.right, floatValue), am.U1(rectF4.bottom, rectF5.bottom, floatValue));
                 float max = Math.max(rectF4.width(), rectF5.width());
                 float f4 = f2;
                 LinearLayout linearLayout3 = linearLayout2;
@@ -554,7 +554,7 @@ public final class w05 extends FrameLayout {
                 w05Var.invalidate();
             }
         });
-        this.d0.addListener(new qr1(this, linearLayout2, linearLayout, i3, (byte) 2));
+        this.d0.addListener(new or1(this, linearLayout2, linearLayout, i3, (byte) 2));
         this.d0.setDuration(260L);
         this.d0.setInterpolator(i0);
         this.d0.start();

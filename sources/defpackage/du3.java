@@ -1,12 +1,18 @@
 package defpackage;
 
 import android.widget.AbsListView;
+import java.lang.reflect.Field;
 public abstract class du3 {
-    public static boolean a(AbsListView absListView) {
-        return absListView.isSelectedChildViewEnabled();
-    }
+    public static final Field a;
 
-    public static void b(AbsListView absListView, boolean z) {
-        absListView.setSelectedChildViewEnabled(z);
+    static {
+        Field field = null;
+        try {
+            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
+            field.setAccessible(true);
+        } catch (NoSuchFieldException e) {
+            e.printStackTrace();
+        }
+        a = field;
     }
 }

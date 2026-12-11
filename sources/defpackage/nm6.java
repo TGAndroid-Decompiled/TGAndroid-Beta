@@ -1,25 +1,26 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class nm6 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final rm6 b;
+import android.content.Context;
+public final class nm6 extends zl2 {
+    public final byte h;
+    public final qm6 n;
 
-    public nm6(rm6 rm6Var, byte b) {
-        this.a = b;
-        this.b = rm6Var;
+    public nm6(qm6 qm6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = qm6Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        rm6 rm6Var = this.b;
+    public final void a() {
+        byte b = this.h;
+        qm6 qm6Var = this.n;
         switch (b) {
             case 0:
-                rm6Var.v0.finishFragment();
+                qm6Var.h(null);
                 return;
             default:
-                rm6Var.v0.finishFragment();
+                qm6Var.h(null);
                 return;
         }
     }

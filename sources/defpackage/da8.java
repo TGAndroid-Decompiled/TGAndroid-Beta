@@ -1,32 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.os.AsyncTask;
 import org.telegram.ui.p;
-public final class da8 implements ta8 {
-    public final p a;
+public final class da8 extends AsyncTask {
+    public final je1 a;
+    public final p b;
 
-    public da8(p pVar) {
-        this.a = pVar;
+    public da8(p pVar, je1 je1Var) {
+        this.b = pVar;
+        this.a = je1Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.da8.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.H0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override
-    public final void b() {
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        p pVar = this.b;
+        if (pVar.R0) {
+            return;
+        }
+        if (str == null) {
+            ck.t0(jh6.M0(2131747062, null), pVar);
+        } else {
+            pVar.x0 = str;
+            pVar.j0();
+        }
+        pVar.O0(true, false);
+        pVar.K0(false);
     }
 }

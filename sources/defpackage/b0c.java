@@ -1,6 +1,8 @@
 package defpackage;
 public final class b0c {
-    public final x26 serializer() {
-        return a0c.a;
+    public static final b0c a = new Object();
+
+    public static xzb a() {
+        return new xzb(System.currentTimeMillis());
     }
 }

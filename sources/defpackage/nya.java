@@ -1,68 +1,98 @@
 package defpackage;
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
-public final class nya extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class nya extends xg0 {
+    public final Matrix E1;
+    public final float[] F1;
+    Path G1;
+    public boolean[] H1;
+    public float[] I1;
 
-    @Override
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    public nya(Context context) {
+        super(context, null);
+        this.E1 = new Matrix();
+        this.F1 = new float[2];
+        this.G1 = new Path();
+        this.x0 = true;
+        this.y0 = true;
+        this.e = false;
     }
 
     @Override
-    public final void end() {
-        this.c = null;
-        super.end();
+    public oya h(wl1 wl1Var) {
+        return new oya(wl1Var);
     }
 
-    @Override
-    public final Object getAnimatedValue() {
-        return this.d;
-    }
-
-    @Override
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
-    }
-
-    @Override
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() {
-            @Override
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                nya nyaVar = nya.this;
-                int i2 = nyaVar.a;
-                if (i2 > 0 && (i = nyaVar.b) > 0) {
-                    int i3 = i2 - 1;
-                    nyaVar.a = i3;
-                    if (nyaVar.c != null) {
-                        float[] fArr = nyaVar.e;
-                        if (fArr != null && fArr.length == 2) {
-                            float interpolation = nyaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                            float[] fArr2 = nyaVar.e;
-                            float f = fArr2[0];
-                            nyaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                            nyaVar.c.onAnimationUpdate(nyaVar);
-                            return;
-                        }
-                        nyaVar.end();
-                        return;
-                    }
-                    return;
-                }
-                nyaVar.end();
+    public final int M(float f, float f2) {
+        RectF rectF = this.I0;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY() + am.M(16.0f);
+        if (f >= centerX) {
+            if (f2 <= centerY) {
+                return 0;
             }
-        });
-        int duration = (int) (((float) getDuration()) / bm.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            if (f2 >= centerY) {
+                return 1;
+            }
+        }
+        if (f < centerX && f2 >= centerY) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
+
+    @Override
+    public void k(android.graphics.Canvas r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nya.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void n(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nya.n(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (am1) arrayList.get(i2));
+                p(canvas, (am1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                o(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void q(defpackage.fbc r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nya.q(fbc):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        return 100L;
     }
 }

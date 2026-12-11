@@ -1,28 +1,43 @@
 package defpackage;
+public final class wr7 implements Runnable {
+    public final byte a;
+    public final ms7 b;
+    public final ns7 c;
 
-import android.view.View;
-public final class wr7 implements ke9, gz7 {
-    public final zs7 a;
-
-    public wr7(zs7 zs7Var) {
-        this.a = zs7Var;
+    public wr7(ms7 ms7Var, ns7 ns7Var, byte b) {
+        this.a = b;
+        this.b = ms7Var;
+        this.c = ns7Var;
     }
 
     @Override
-    public final void e() {
-        this.a.e2();
-    }
-
-    @Override
-    public final sbd f0(View view, sbd sbdVar) {
-        yv5 I0 = bm.I0(sbdVar, false);
-        int i = I0.d;
-        zs7 zs7Var = this.a;
-        zs7Var.H = i;
-        zs7Var.Q = sbdVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        zs7Var.Z1(false);
-        view.post(new zr7(zs7Var, (byte) 2));
-        return sbd.b;
+    public final void run() {
+        byte b = this.a;
+        ns7 ns7Var = this.c;
+        ms7 ms7Var = this.b;
+        switch (b) {
+            case 0:
+                ms7Var.z0(ns7Var.g);
+                return;
+            case 1:
+                ms7Var.z0(ns7Var.h);
+                return;
+            case 2:
+                ms7Var.z0(ns7Var.d);
+                return;
+            default:
+                ms7Var.getClass();
+                if (!ns7Var.j) {
+                    ns7Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        hs7 hs7Var = ms7Var.b[i].g;
+                        if (hs7Var != null) {
+                            hs7Var.h3.O(true);
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

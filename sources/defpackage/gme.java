@@ -1,6 +1,17 @@
 package defpackage;
-public interface gme {
-    qoe zzb(Class cls);
+public final class gme implements fy7 {
+    public static final gme a = new Object();
 
-    boolean zzc(Class cls);
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

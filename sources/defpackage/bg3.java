@@ -1,8 +1,3 @@
 package defpackage;
-public interface bg3 extends v06 {
-    Object await(gz2 gz2Var);
-
-    Object getCompleted();
-
-    Throwable getCompletionExceptionOrNull();
+public final class bg3 extends c2 implements ag3 {
 }

@@ -112,6 +112,6 @@ public final class a15 {
     }
 
     public a15(int i) {
-        this.a = xi7.s1(i).a4;
+        this.a = li7.s1(i).a4;
     }
 }

@@ -1,0 +1,27 @@
+package defpackage;
+
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class fka extends e {
+    @Override
+    public final Context getContext() {
+        return am.X(LaunchActivity.I1);
+    }
+
+    @Override
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = am.X(a.b);
+        if (X == null) {
+            return LaunchActivity.I1;
+        }
+        return X;
+    }
+}

@@ -19,7 +19,7 @@ public final class iy0 implements Runnable {
         switch (b) {
             case 0:
                 my0 my0Var = vy0Var.c;
-                bm.E2(my0Var);
+                am.E2(my0Var);
                 vy0Var.f1.getLayoutContainer().addView(my0Var);
                 return;
             case 1:
@@ -27,10 +27,10 @@ public final class iy0 implements Runnable {
                 return;
             case 2:
                 try {
-                    vy0Var.F();
+                    vy0Var.E();
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             case 3:
@@ -43,8 +43,8 @@ public final class iy0 implements Runnable {
                 return;
             case 4:
                 vy0Var.dismiss();
-                dv7.f(njc.t0).k(193, new Object[0]);
-                bm.g3(new lm6((byte) 19), 220L);
+                ru7.f(djc.t0).k(193, new Object[0]);
+                am.g3(new km6((byte) 19), 220L);
                 return;
             default:
                 vy0Var.b0 = true;

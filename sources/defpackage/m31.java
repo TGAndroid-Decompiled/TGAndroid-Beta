@@ -4,13 +4,13 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
-public final class m31 extends nc9 {
+public final class m31 extends ec9 {
     public final byte n1 = 0;
     public final Object o1;
 
-    public m31(yy2 yy2Var, Context context, int i, iwb iwbVar) {
-        super(4, i, iwbVar, context, null);
-        this.o1 = yy2Var;
+    public m31(vy2 vy2Var, Context context, int i, ewb ewbVar) {
+        super(4, i, ewbVar, context, null);
+        this.o1 = vy2Var;
     }
 
     @Override
@@ -39,13 +39,13 @@ public final class m31 extends nc9 {
         switch (this.n1) {
             case 1:
                 super.g();
-                yy2 yy2Var = (yy2) this.o1;
+                vy2 vy2Var = (vy2) this.o1;
                 if (getReactionsWindow() != null) {
                     z = true;
                 } else {
                     z = false;
                 }
-                WindowManager.LayoutParams layoutParams = yy2Var.x;
+                WindowManager.LayoutParams layoutParams = vy2Var.x;
                 if (z) {
                     layoutParams.flags &= -131073;
                     layoutParams.softInputMode = 16;
@@ -53,10 +53,10 @@ public final class m31 extends nc9 {
                     layoutParams.flags |= 131072;
                 }
                 try {
-                    ((WindowManager) yy2Var.w.getSystemService("window")).updateViewLayout(yy2Var.y, yy2Var.x);
+                    ((WindowManager) vy2Var.w.getSystemService("window")).updateViewLayout(vy2Var.y, vy2Var.x);
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             default:
@@ -80,8 +80,8 @@ public final class m31 extends nc9 {
         }
     }
 
-    public m31(p31 p31Var, e eVar, Context context, int i, iwb iwbVar) {
-        super(3, i, iwbVar, context, eVar);
+    public m31(p31 p31Var, e eVar, Context context, int i, ewb ewbVar) {
+        super(3, i, ewbVar, context, eVar);
         this.o1 = p31Var;
     }
 }

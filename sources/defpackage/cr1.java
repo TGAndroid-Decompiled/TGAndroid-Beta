@@ -1,21 +1,19 @@
 package defpackage;
-public final class cr1 implements ye9 {
-    public final kw1 a;
 
-    public cr1(kw1 kw1Var) {
-        this.a = kw1Var;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class cr1 extends w04 {
+    public final hw1 M1;
+
+    public cr1(hw1 hw1Var, e eVar, Activity activity, ewb ewbVar, ArrayList arrayList) {
+        super(eVar, activity, ewbVar, arrayList);
+        this.M1 = hw1Var;
     }
 
     @Override
-    public final boolean mo0c(float r10, float r11, int r12, android.view.View r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cr1.mo0c(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void o(float f) {
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.z6(false, true, 0.0f);
     }
 }

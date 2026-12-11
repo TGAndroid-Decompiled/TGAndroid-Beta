@@ -1,100 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.Wallet.c;
-public final class pg2 implements zkc {
-    public final byte a;
+public final class pg2 implements Runnable {
+    public final byte a = 1;
     public final Object b;
-    public final Object c;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public pg2(c cVar, String str, glc glcVar) {
-        this.a = (byte) 16;
-        this.b = str;
-        this.c = glcVar;
-    }
-
-    private final void b(Object obj, Object obj2) {
-        boolean z;
-        wc8 wc8Var = (wc8) this.b;
-        TL_phone.getGroupCallStars getgroupcallstars = (TL_phone.getGroupCallStars) this.c;
-        TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        ue6 ue6Var = wc8Var.W;
-        int i = wc8Var.O;
-        boolean z2 = false;
-        wc8Var.V = false;
-        TLRPC.InputGroupCall inputGroupCall = wc8Var.P;
-        if (inputGroupCall != null && inputGroupCall.id == getgroupcallstars.call.id) {
-            if (groupcallstars != null) {
-                xi7.s1(i).k4(groupcallstars.users, false);
-                xi7.s1(i).d4(groupcallstars.chats, false);
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= groupcallstars.top_donors.size()) {
-                        break;
-                    } else if (groupcallstars.top_donors.get(i2).my) {
-                        if (groupcallstars.top_donors.get(i2).stars > 0) {
-                            z = true;
-                        }
-                    } else {
-                        i2++;
-                    }
-                }
-                z = false;
-                long j = groupcallstars.total_stars;
-                if (j != wc8Var.R || wc8Var.T != z) {
-                    z2 = true;
-                }
-                wc8Var.R = j;
-                wc8Var.U = groupcallstars.top_donors;
-                wc8Var.T = z;
-                if (z2) {
-                    wc8Var.i();
-                }
-                wc8Var.s();
-            }
-            if (wc8Var.isAttachedToWindow()) {
-                bm.r(ue6Var);
-                bm.g3(ue6Var, 5000L);
-            }
-        }
-    }
-
-    private final void c(Object obj, Object obj2) {
-        xi7 xi7Var = (xi7) this.b;
-        zkc zkcVar = (zkc) this.c;
-        TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        if (messages_chats != null) {
-            ArrayList arrayList = new ArrayList(messages_chats.chats.size());
-            xi7Var.d4(messages_chats.chats, true);
-            ArrayList<TLRPC.Chat> arrayList2 = messages_chats.chats;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                TLRPC.Chat chat = arrayList2.get(i);
-                i++;
-                TLRPC.Chat chat2 = chat;
-                if (chat2.creator && !we2.p0(chat2) && !we2.Y(chat2)) {
-                    arrayList.add(chat2);
-                }
-            }
-            zkcVar.a(arrayList, null);
-            return;
-        }
-        zkcVar.a(null, tL_error);
+    public pg2(p30 p30Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
+        this.e = p30Var;
+        this.c = j;
+        this.d = z;
+        this.f = document;
+        this.b = runnable;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pg2.a(java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pg2.run():void");
     }
 
-    public pg2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public pg2(yg2 yg2Var, TLObject tLObject, long j, boolean z, String str, uc ucVar) {
+        this.e = yg2Var;
+        this.f = tLObject;
+        this.c = j;
+        this.d = z;
+        this.b = str;
+    }
+
+    public pg2(w85 w85Var, long j, String str, boolean z, xkc xkcVar) {
+        this.e = w85Var;
+        this.c = j;
+        this.b = str;
+        this.d = z;
+        this.f = xkcVar;
+    }
+
+    public pg2(zk7 zk7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = zk7Var;
+        this.d = z;
+        this.c = j;
+        this.f = numArr;
+        this.b = countDownLatch;
+    }
+
+    public pg2(Context context, String str, long j, boolean z, u11 u11Var) {
+        this.e = context;
+        this.b = str;
+        this.c = j;
+        this.d = z;
+        this.f = u11Var;
     }
 }

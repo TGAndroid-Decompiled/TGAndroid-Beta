@@ -1,38 +1,19 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.Writer;
-public final class ck6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
-
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
+import java.util.logging.Logger;
+public abstract class ck6 {
+    public static ck6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            yk ykVar = new yk((byte) 0);
+            ykVar.b = simpleName;
+            return ykVar;
         }
+        String simpleName2 = cls.getSimpleName();
+        yk ykVar2 = new yk((byte) 1);
+        ykVar2.b = Logger.getLogger(simpleName2);
+        return ykVar2;
     }
 
-    @Override
-    public final void close() {
-        a();
-    }
-
-    @Override
-    public final void flush() {
-        a();
-    }
-
-    @Override
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
-        }
-    }
+    public abstract void b(String str);
 }

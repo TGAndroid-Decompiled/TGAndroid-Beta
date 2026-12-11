@@ -1,46 +1,22 @@
 package defpackage;
-public enum w3c extends g5c {
+public enum w3c extends a5c {
     public w3c() {
-        super("AttributeValue_singleQuoted", 38);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        String g = ul1Var.g(g5c.F0);
-        int length = g.length();
-        l2c l2cVar = q2cVar.i;
-        if (length > 0) {
-            l2cVar.w(g);
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (rl1Var.k("--")) {
+            k2cVar.n.s();
+            k2cVar.c = a5c.i0;
+        } else if (rl1Var.l("DOCTYPE")) {
+            k2cVar.c = a5c.o0;
+        } else if (rl1Var.k("[CDATA[")) {
+            k2cVar.e();
+            k2cVar.c = a5c.E0;
         } else {
-            l2cVar.j = true;
+            k2cVar.m(this);
+            k2cVar.a(a5c.g0);
         }
-        char d = ul1Var.d();
-        if (d != 0) {
-            if (d != 65535) {
-                if (d != '&') {
-                    if (d != '\'') {
-                        q2cVar.i.v(d);
-                        return;
-                    } else {
-                        q2cVar.c = g5c.e0;
-                        return;
-                    }
-                }
-                int[] c = q2cVar.c('\'', true);
-                l2c l2cVar2 = q2cVar.i;
-                if (c != null) {
-                    l2cVar2.x(c);
-                    return;
-                } else {
-                    l2cVar2.v('&');
-                    return;
-                }
-            }
-            q2cVar.l(this);
-            q2cVar.c = g5c.a;
-            return;
-        }
-        q2cVar.m(this);
-        q2cVar.i.v((char) 65533);
     }
 }

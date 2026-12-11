@@ -1,46 +1,35 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class n67 extends zg0 {
-    public static final n67[] b = new n67[4];
-    public final LongSparseArray a;
+import java.util.ArrayList;
+public final class n67 implements ox6, yy2 {
+    public final y67 a;
 
-    public n67(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public n67(y67 y67Var) {
+        this.a = y67Var;
     }
 
-    public static n67 a(int i) {
-        n67 n67Var;
-        n67[] n67VarArr = b;
-        n67 n67Var2 = n67VarArr[i];
-        if (n67Var2 == null) {
-            synchronized (n67.class) {
-                n67Var = n67VarArr[i];
-                if (n67Var == null) {
-                    n67Var = new n67(i);
-                    n67VarArr[i] = n67Var;
-                }
-            }
-            return n67Var;
+    @Override
+    public final void h(String str, ArrayList arrayList) {
+        boolean z;
+        y67 y67Var = this.a;
+        y67Var.O = arrayList;
+        y67Var.J = null;
+        y67Var.B0 = null;
+        y67Var.y = null;
+        y67Var.E = null;
+        y67Var.K = null;
+        y67Var.R = null;
+        y67Var.N = null;
+        y67Var.L = null;
+        y67Var.Q = null;
+        y67Var.f();
+        d77 d77Var = y67Var.W;
+        ArrayList arrayList2 = y67Var.O;
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            z = true;
+        } else {
+            z = false;
         }
-        return n67Var2;
-    }
-
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -pa7.C1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().Q1(N0, false);
-            dv7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(dv7.V, N0, 0, bool, bool);
-        }
+        d77Var.a(z);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class fn2 extends c2c {
+public final class fn2 extends w1c {
 }

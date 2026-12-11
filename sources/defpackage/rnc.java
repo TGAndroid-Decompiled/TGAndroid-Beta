@@ -1,62 +1,22 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
-public final class rnc extends pnc implements Choreographer$VsyncCallback {
-    public final Handler e;
+import android.graphics.SurfaceTexture;
+public interface rnc {
+    void onError(tnc tncVar, Exception exc);
 
-    public rnc(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = wkc.q(null);
-    }
+    void onRenderedFirstFrame();
 
-    @Override
-    public final void a() {
-        this.b.registerDisplayListener(this, wkc.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
+    void onRenderedFirstFrame(nk nkVar);
 
-    @Override
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
+    void onSeekFinished(nk nkVar);
 
-    public final void c() {
-        this.a.postVsyncCallback(this);
-    }
+    void onSeekStarted(nk nkVar);
 
-    @Override
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
-        }
-    }
+    void onStateChanged(boolean z, int i);
 
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        long j = -9223372036854775807L;
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            if (expectedPresentationTimeNanos != 0) {
-                j = expectedPresentationTimeNanos;
-            }
-            this.d = j;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new inc(this, (byte) 1), 500L);
-    }
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

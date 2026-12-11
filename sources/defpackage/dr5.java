@@ -1,107 +1,65 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-public final class dr5 implements q93 {
-    public final q93 a;
-    public final int b;
-    public final k49 c;
-    public final byte[] d;
-    public int e;
-
-    public dr5(q93 q93Var, int i, k49 k49Var) {
-        boolean z;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        p5f.f(z);
-        this.a = q93Var;
-        this.b = i;
-        this.c = k49Var;
-        this.d = new byte[1];
-        this.e = i;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class dr5 extends c8f {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
 
     @Override
-    public final void addTransferListener(hbc hbcVar) {
-        hbcVar.getClass();
-        this.a.addTransferListener(hbcVar);
-    }
-
-    @Override
-    public final void close() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(w93 w93Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long max;
-        int i3 = this.e;
-        q93 q93Var = this.a;
-        if (i3 == 0) {
-            byte[] bArr2 = this.d;
-            int i4 = 0;
-            if (q93Var.read(bArr2, 0, 1) != -1) {
-                int i5 = (bArr2[0] & 255) << 4;
-                if (i5 != 0) {
-                    byte[] bArr3 = new byte[i5];
-                    int i6 = i5;
-                    while (i6 > 0) {
-                        int read = q93Var.read(bArr3, i4, i6);
-                        if (read != -1) {
-                            i4 += read;
-                            i6 -= read;
-                        }
-                    }
-                    while (true) {
-                        if (i5 <= 0) {
-                            break;
-                        } else if (bArr3[i5 - 1] == 0) {
-                            i5--;
-                        } else {
-                            z58 z58Var = new z58(i5, bArr3);
-                            k49 k49Var = this.c;
-                            if (!k49Var.y) {
-                                max = k49Var.s;
-                            } else {
-                                max = Math.max(k49Var.E.n(true), k49Var.s);
-                            }
-                            long j = max;
-                            int a = z58Var.a();
-                            jac jacVar = k49Var.x;
-                            jacVar.getClass();
-                            jacVar.e(a, z58Var);
-                            jacVar.a(j, 1, a, 0, null);
-                            k49Var.y = true;
-                        }
-                    }
-                }
-                i3 = this.b;
-                this.e = i3;
+    public final kl7 b(ml7 ml7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
             }
-            return -1;
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
         }
-        int read2 = q93Var.read(bArr, i, Math.min(i3, i2));
-        if (read2 != -1) {
-            this.e -= read2;
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new kl7(new fr5(bArr, null, null));
         }
-        return read2;
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = m0e.c(group);
+                c2.getClass();
+                if (!c2.equals("streamurl")) {
+                    if (c2.equals("streamtitle")) {
+                        str2 = group2;
+                    }
+                } else {
+                    str3 = group2;
+                }
+            }
+        }
+        return new kl7(new fr5(bArr, str2, str3));
     }
 }

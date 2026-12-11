@@ -1,36 +1,34 @@
 package defpackage;
+public final class gy2 implements Runnable {
+    public final byte a;
+    public final vy2 b;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public final class gy2 implements hy2 {
-    public final ContentInfo a;
-
-    public gy2(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
+    public gy2(vy2 vy2Var, byte b) {
+        this.a = b;
+        this.b = vy2Var;
     }
 
     @Override
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override
-    public final int f() {
-        return this.a.getSource();
-    }
-
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+    public final void run() {
+        byte b = this.a;
+        vy2 vy2Var = this.b;
+        switch (b) {
+            case 0:
+                vy2Var.c0 = null;
+                return;
+            case 1:
+                vy2Var.A.g0(null);
+                a58 a58Var = vy2Var.C;
+                if (a58Var != null) {
+                    a58Var.a();
+                    vy2Var.z.removeView(vy2Var.C);
+                    vy2Var.C = null;
+                    return;
+                }
+                return;
+            default:
+                vy2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(r63.h).start();
+                return;
+        }
     }
 }

@@ -1,26 +1,14 @@
 package defpackage;
+public interface lx3 {
+    void b(o58 o58Var);
 
-import org.webrtc.EglThread;
-public final class lx3 implements Runnable {
-    public final byte a;
-    public final EglThread b;
+    void d();
 
-    public lx3(EglThread eglThread, byte b) {
-        this.a = b;
-        this.b = eglThread;
-    }
+    void e();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        EglThread eglThread = this.b;
-        switch (b) {
-            case 0:
-                EglThread.c(eglThread);
-                return;
-            default:
-                EglThread.d(eglThread);
-                return;
-        }
-    }
+    void f();
+
+    void g(int i, long j);
+
+    void h(na4 na4Var, tec tecVar);
 }

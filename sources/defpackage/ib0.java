@@ -8,7 +8,7 @@ public final class ib0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            c9d.i("Null version");
+            t8d.i("Null version");
             throw null;
         }
     }
@@ -35,6 +35,6 @@ public final class ib0 {
         StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
         sb.append(this.a);
         sb.append(", version=");
-        return k10.k(sb, this.b, "}");
+        return j10.k(sb, this.b, "}");
     }
 }

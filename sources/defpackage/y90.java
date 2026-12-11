@@ -46,7 +46,7 @@ public final class y90 {
         if (this.i == null) {
             sb.append(" modelClass");
         }
-        bqb.d(lu2.n("Missing required properties:", sb));
+        xpb.d(ku2.n("Missing required properties:", sb));
         return null;
     }
 }

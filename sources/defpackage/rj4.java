@@ -22,20 +22,20 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 public abstract class rj4 extends FrameLayout {
-    public rp0 A0;
+    public sp0 A0;
     public boolean B0;
     public float C0;
     public ValueAnimator D0;
     public boolean E;
-    public lj3 E0;
+    public kj3 E0;
     public boolean F;
-    public lj3 F0;
-    public final cv G;
-    public qm0 G0;
+    public kj3 F0;
+    public final bv G;
+    public rm0 G0;
     public final int H;
     private final Path H0;
-    public final nh2 I;
-    public final a40 J;
+    public final mh2 I;
+    public final t82 J;
     public mj4 K;
     public int L;
     public int M;
@@ -49,7 +49,7 @@ public abstract class rj4 extends FrameLayout {
     public int U;
     public final GradientDrawable V;
     public int W;
-    public final iwb a;
+    public final ewb a;
     public int a0;
     public final TextPaint b;
     public int b0;
@@ -66,7 +66,7 @@ public abstract class rj4 extends FrameLayout {
     public int h0;
     public int i0;
     public boolean j0;
-    public final t63 k0;
+    public final r63 k0;
     public final SparseIntArray l0;
     public final SparseIntArray m0;
     public boolean n;
@@ -84,12 +84,12 @@ public abstract class rj4 extends FrameLayout {
     public float w;
     public int w0;
     public float x;
-    public final qw3 x0;
+    public final ow3 x0;
     public AnimatorSet y;
     public float y0;
-    public final d30 z0;
+    public final c30 z0;
 
-    public rj4(Context context, iwb iwbVar) {
+    public rj4(Context context, ewb ewbVar) {
         super(context);
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
@@ -104,91 +104,91 @@ public abstract class rj4 extends FrameLayout {
         this.S = -1;
         this.T = -1;
         this.U = -1;
-        this.W = nwb.K8;
-        this.a0 = nwb.I8;
-        this.b0 = nwb.J8;
-        this.c0 = nwb.L8;
-        this.d0 = nwb.s8;
+        this.W = jwb.K8;
+        this.a0 = jwb.I8;
+        this.b0 = jwb.J8;
+        this.c0 = jwb.L8;
+        this.d0 = jwb.s8;
         this.e0 = -1;
         this.f0 = -1;
         this.g0 = -1;
         this.h0 = -1;
-        this.k0 = t63.h;
+        this.k0 = r63.h;
         this.l0 = new SparseIntArray(5);
         this.m0 = new SparseIntArray(5);
         this.n0 = new SparseIntArray(5);
         this.o0 = new SparseIntArray(5);
         this.p0 = new SparseIntArray(5);
         this.q0 = new SparseIntArray(5);
-        this.x0 = new qw3(this, (byte) 4);
-        this.z0 = new d30(this, (byte) 3);
+        this.x0 = new ow3(this, (byte) 4);
+        this.z0 = new c30(this, (byte) 3);
         this.H0 = new Path();
-        this.a = iwbVar;
-        textPaint2.setTextSize(bm.O(11.0f));
-        textPaint2.setTypeface(bm.o());
-        textPaint.setTextSize(bm.O(14.0f));
-        textPaint.setTypeface(bm.o());
+        this.a = ewbVar;
+        textPaint2.setTextSize(am.O(11.0f));
+        textPaint2.setTypeface(am.o());
+        textPaint.setTextSize(am.O(14.0f));
+        textPaint.setTypeface(am.o());
         textPaint3.setStyle(Paint.Style.STROKE);
         textPaint3.setStrokeCap(Paint.Cap.ROUND);
-        textPaint3.setStrokeWidth(bm.M(1.5f));
+        textPaint3.setStrokeWidth(am.M(1.5f));
         GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
         this.V = gradientDrawable;
-        float O = bm.O(14.0f);
+        float O = am.O(14.0f);
         gradientDrawable.setCornerRadii(new float[]{O, O, O, O, O, O, O, O});
-        gradientDrawable.setColor(nwb.w0(this.W, iwbVar));
+        gradientDrawable.setColor(jwb.w0(this.W, ewbVar));
         setHorizontalScrollBarEnabled(false);
-        cv cvVar = new cv((byte) 18, context, this);
-        this.G = cvVar;
-        cvVar.setClipChildren(false);
+        bv bvVar = new bv((byte) 18, context, this);
+        this.G = bvVar;
+        bvVar.setClipChildren(false);
         jj4 jj4Var = new jj4(this);
         this.u0 = jj4Var;
         jj4Var.C = false;
-        cvVar.setItemAnimator(jj4Var);
-        cvVar.setSelectorType(9);
-        cvVar.setSelectorRadius(6);
-        lxb.l(cvVar, 20, this.c0, iwbVar);
-        nh2 nh2Var = new nh2((ViewGroup) this, (byte) 1);
-        this.I = nh2Var;
-        cvVar.setLayoutManager(nh2Var);
-        new c06(new qj4(this)).h(cvVar);
-        int max = Math.max(0, bm.M(11.5f));
+        bvVar.setItemAnimator(jj4Var);
+        bvVar.setSelectorType(9);
+        bvVar.setSelectorRadius(6);
+        hxb.l(bvVar, 20, this.c0, ewbVar);
+        mh2 mh2Var = new mh2((ViewGroup) this, (byte) 1);
+        this.I = mh2Var;
+        bvVar.setLayoutManager(mh2Var);
+        new a06(new qj4(this)).h(bvVar);
+        int max = Math.max(0, am.M(11.5f));
         this.H = max;
-        cvVar.setPadding(max, 0, max, 0);
-        cvVar.setClipToPadding(false);
-        cvVar.setDrawSelectorBehind(true);
-        a40 a40Var = new a40(this, context, (byte) 4);
-        this.J = a40Var;
-        a40Var.C(true);
-        cvVar.setAdapter(a40Var);
-        cvVar.setOnItemClickListener(new hj4(this));
-        cvVar.setOnItemLongClickListener(new hj4(this));
-        cvVar.setOnScrollListener(new qq2(this, (byte) 12));
-        cvVar.z2 = true;
-        cvVar.setOverScrollMode(2);
-        addView(cvVar, k1f.e(-1, 36, 48));
+        bvVar.setPadding(max, 0, max, 0);
+        bvVar.setClipToPadding(false);
+        bvVar.setDrawSelectorBehind(true);
+        t82 t82Var = new t82(this, context, (byte) 3);
+        this.J = t82Var;
+        t82Var.C(true);
+        bvVar.setAdapter(t82Var);
+        bvVar.setOnItemClickListener(new hj4(this));
+        bvVar.setOnItemLongClickListener(new hj4(this));
+        bvVar.setOnScrollListener(new pq2(this, (byte) 12));
+        bvVar.z2 = true;
+        bvVar.setOverScrollMode(2);
+        addView(bvVar, b1f.e(-1, 36, 48));
     }
 
     private void setUnreadOnlyBannerProgress(float f) {
         int i;
         if (this.C0 != f) {
             this.C0 = f;
-            rp0 rp0Var = this.A0;
-            if (rp0Var != null) {
-                rp0Var.setAlpha(f);
-                rp0 rp0Var2 = this.A0;
+            sp0 sp0Var = this.A0;
+            if (sp0Var != null) {
+                sp0Var.setAlpha(f);
+                sp0 sp0Var2 = this.A0;
                 if (f > 0.0f) {
                     i = 0;
                 } else {
                     i = 8;
                 }
-                rp0Var2.setVisibility(i);
+                sp0Var2.setVisibility(i);
                 this.A0.setClickable(this.B0);
             }
             requestLayout();
             invalidate();
-            lj3 lj3Var = this.F0;
-            if (lj3Var != null) {
-                lj3Var.run();
+            kj3 kj3Var = this.F0;
+            if (kj3Var != null) {
+                kj3Var.run();
             }
         }
     }
@@ -209,7 +209,7 @@ public abstract class rj4 extends FrameLayout {
         nj4 nj4Var = new nj4(this, i, str, false);
         nj4Var.e = false;
         nj4Var.f = false;
-        this.N = op9.w(24.0f, nj4Var.a(true), this.N);
+        this.N = gp9.w(24.0f, nj4Var.a(true), this.N);
         arrayList.add(nj4Var);
     }
 
@@ -228,10 +228,10 @@ public abstract class rj4 extends FrameLayout {
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
         TextPaint textPaint = this.b;
-        nj4 nj4Var = new nj4(this, i, pa7.C5(dy3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0), arrayList, textPaint.getFontMetricsInt(), false), z);
+        nj4 nj4Var = new nj4(this, i, ca7.D5(ay3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0), arrayList, textPaint.getFontMetricsInt(), false), z);
         nj4Var.e = z2;
         nj4Var.f = z3;
-        this.N = op9.w(24.0f, nj4Var.a(true), this.N);
+        this.N = gp9.w(24.0f, nj4Var.a(true), this.N);
         arrayList2.add(nj4Var);
     }
 
@@ -245,7 +245,7 @@ public abstract class rj4 extends FrameLayout {
         this.g0 = i3;
         this.h0 = i5;
         this.c0 = i4;
-        lxb.J(this.G, i4, this.a);
+        hxb.J(this.G, i4, this.a);
         AnimatorSet animatorSet2 = new AnimatorSet();
         this.y = animatorSet2;
         animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.z0, 0.0f, 1.0f));
@@ -265,12 +265,12 @@ public abstract class rj4 extends FrameLayout {
         canvas.clipPath(this.H0);
         super.dispatchDraw(canvas);
         if (this.C0 > 0.0f && this.A0 != null) {
-            int alpha = nwb.j0.getAlpha();
-            nwb.j0.setAlpha((int) (alpha * this.C0));
+            int alpha = jwb.j0.getAlpha();
+            jwb.j0.setAlpha((int) (alpha * this.C0));
             float top = this.A0.getTop();
             canvas2 = canvas;
-            canvas2.drawLine(bm.M(9.0f), top, getMeasuredWidth() - bm.M(9.0f), top, nwb.j0);
-            nwb.j0.setAlpha(alpha);
+            canvas2.drawLine(am.M(9.0f), top, getMeasuredWidth() - am.M(9.0f), top, jwb.j0);
+            jwb.j0.setAlpha(alpha);
         } else {
             canvas2 = canvas;
         }
@@ -283,35 +283,35 @@ public abstract class rj4 extends FrameLayout {
         float f;
         float f2;
         float f3;
-        ig9 L;
+        zf9 L;
         int i;
         int i2;
         float M;
         float f4;
         float measuredWidth;
         boolean drawChild = super.drawChild(canvas, view, j);
-        cv cvVar = this.G;
-        if (view == cvVar) {
+        bv bvVar = this.G;
+        if (view == bvVar) {
             getMeasuredHeight();
-            int alpha = (int) (cvVar.getAlpha() * 255.0f);
+            int alpha = (int) (bvVar.getAlpha() * 255.0f);
             GradientDrawable gradientDrawable = this.V;
             gradientDrawable.setAlpha(alpha);
             if (!this.Q && this.S == -1) {
-                ig9 L2 = cvVar.L(this.L);
+                zf9 L2 = bvVar.L(this.L);
                 if (L2 != null) {
                     pj4 pj4Var = (pj4) L2.a;
                     if (pj4Var.a0) {
-                        f4 = bm.U1(pj4Var.j0, pj4Var.d, pj4Var.y);
+                        f4 = am.U1(pj4Var.j0, pj4Var.d, pj4Var.y);
                     } else {
                         f4 = pj4Var.d;
                     }
-                    f3 = Math.max(bm.M(16.0f), f4);
+                    f3 = Math.max(am.M(16.0f), f4);
                     if (pj4Var.a0) {
-                        measuredWidth = bm.U1(pj4Var.j0 + bm.M(20.0f), pj4Var.getMeasuredWidth(), pj4Var.y);
+                        measuredWidth = am.U1(pj4Var.j0 + am.M(20.0f), pj4Var.getMeasuredWidth(), pj4Var.y);
                     } else {
                         measuredWidth = pj4Var.getMeasuredWidth();
                     }
-                    f2 = (int) nq1.y(measuredWidth, f3, 2.0f, pj4Var.getX());
+                    f2 = (int) kq1.y(measuredWidth, f3, 2.0f, pj4Var.getX());
                 } else {
                     f2 = 0.0f;
                     f3 = 0.0f;
@@ -319,7 +319,7 @@ public abstract class rj4 extends FrameLayout {
                 f = 2.0f;
             } else {
                 int K0 = this.I.K0();
-                if (K0 != -1 && (L = cvVar.L(K0)) != null) {
+                if (K0 != -1 && (L = bvVar.L(K0)) != null) {
                     if (this.Q) {
                         i = this.s0;
                         i2 = this.L;
@@ -338,11 +338,11 @@ public abstract class rj4 extends FrameLayout {
                     sparseIntArray3.get(i);
                     sparseIntArray3.get(i2);
                     if (this.O != 0) {
-                        M = bm.M(12.0f) + bm.X1(this.R, i3, i4);
+                        M = am.M(12.0f) + am.X1(this.R, i3, i4);
                     } else {
-                        M = bm.M(12.0f) + (bm.X1(this.R, i3, i4) - (sparseIntArray.get(K0) - L.a.getLeft()));
+                        M = am.M(12.0f) + (am.X1(this.R, i3, i4) - (sparseIntArray.get(K0) - L.a.getLeft()));
                     }
-                    f3 = bm.X1(this.R, i5, i6);
+                    f3 = am.X1(this.R, i5, i6);
                     f2 = M;
                 } else {
                     f = 2.0f;
@@ -352,11 +352,11 @@ public abstract class rj4 extends FrameLayout {
             }
             if (f3 != 0.0f) {
                 canvas.save();
-                canvas.translate(cvVar.getTranslationX(), 0.0f);
-                canvas.scale(cvVar.getScaleX(), 1.0f, cvVar.getX() + cvVar.getPivotX(), cvVar.getPivotY());
+                canvas.translate(bvVar.getTranslationX(), 0.0f);
+                canvas.scale(bvVar.getScaleX(), 1.0f, bvVar.getX() + bvVar.getPivotX(), bvVar.getPivotY());
                 float f5 = this.O / f;
-                int measuredHeight = ((cvVar.getMeasuredHeight() / 2) + cvVar.getTop()) - bm.M(14.0f);
-                gradientDrawable.setBounds((int) ((f2 - bm.M(12.5f)) - f5), measuredHeight, (int) (f2 + f3 + bm.M(12.5f) + f5), bm.M(28.0f) + measuredHeight);
+                int measuredHeight = ((bvVar.getMeasuredHeight() / 2) + bvVar.getTop()) - am.M(14.0f);
+                gradientDrawable.setBounds((int) ((f2 - am.M(12.5f)) - f5), measuredHeight, (int) (f2 + f3 + am.M(12.5f) + f5), am.M(28.0f) + measuredHeight);
                 gradientDrawable.setAlpha(31);
                 gradientDrawable.draw(canvas);
                 canvas.restore();
@@ -428,8 +428,8 @@ public abstract class rj4 extends FrameLayout {
             z4 = z3;
         }
         if (z4) {
-            cvVar.m1();
-            cvVar.invalidate();
+            bvVar.m1();
+            bvVar.invalidate();
             invalidate();
         }
         return drawChild;
@@ -478,7 +478,7 @@ public abstract class rj4 extends FrameLayout {
         return this.l0.get(getTabsCount() - 1, 0);
     }
 
-    public hf9 getListView() {
+    public ye9 getListView() {
         return this.G;
     }
 
@@ -490,7 +490,7 @@ public abstract class rj4 extends FrameLayout {
         return this.V;
     }
 
-    public hf9 getTabsContainer() {
+    public ye9 getTabsContainer() {
         return this.G;
     }
 
@@ -499,7 +499,7 @@ public abstract class rj4 extends FrameLayout {
     }
 
     public float getUnreadOnlyBannerHeight() {
-        return bm.M(48.0f) * this.C0;
+        return am.M(48.0f) * this.C0;
     }
 
     public final void h(int i) {
@@ -515,7 +515,7 @@ public abstract class rj4 extends FrameLayout {
         if (nj4Var.f) {
             mj4 mj4Var = this.K;
             if (mj4Var != null) {
-                mj4Var.L(nj4Var, false);
+                mj4Var.y(nj4Var, false);
                 return;
             }
             return;
@@ -532,19 +532,19 @@ public abstract class rj4 extends FrameLayout {
         this.L = i;
         this.M = nj4Var.a;
         boolean z2 = this.Q;
-        qw3 qw3Var = this.x0;
+        ow3 ow3Var = this.x0;
         if (z2) {
-            bm.r(qw3Var);
+            am.r(ow3Var);
             this.Q = false;
         }
         this.r0 = 0.0f;
         this.R = 0.0f;
         this.Q = true;
         setEnabled(false);
-        bm.g3(qw3Var, 16L);
+        am.g3(ow3Var, 16L);
         mj4 mj4Var2 = this.K;
         if (mj4Var2 != null) {
-            mj4Var2.L(nj4Var, z);
+            mj4Var2.y(nj4Var, z);
         }
         h(i);
     }
@@ -565,9 +565,9 @@ public abstract class rj4 extends FrameLayout {
                 this.T = -1;
             }
             this.R = f;
-            cv cvVar = this.G;
-            cvVar.m1();
-            cvVar.invalidate();
+            bv bvVar = this.G;
+            bvVar.m1();
+            bvVar.invalidate();
             invalidate();
             h(i2);
             if (f >= 1.0f) {
@@ -590,9 +590,9 @@ public abstract class rj4 extends FrameLayout {
         return false;
     }
 
-    public final void l(lj3 lj3Var, lj3 lj3Var2) {
-        this.E0 = lj3Var;
-        this.F0 = lj3Var2;
+    public final void l(kj3 kj3Var, kj3 kj3Var2) {
+        this.E0 = kj3Var;
+        this.F0 = kj3Var2;
     }
 
     public final void m(boolean z, boolean z2) {
@@ -602,9 +602,9 @@ public abstract class rj4 extends FrameLayout {
         }
         this.B0 = z;
         if (z && this.A0 == null) {
-            rp0 rp0Var = new rp0(this, getContext());
-            this.A0 = rp0Var;
-            addView(rp0Var, k1f.d(-1, 48.0f, 48, 0.0f, 36.0f, 0.0f, 0.0f));
+            sp0 sp0Var = new sp0(this, getContext());
+            this.A0 = sp0Var;
+            addView(sp0Var, b1f.d(-1, 48.0f, 48, 0.0f, 36.0f, 0.0f, 0.0f));
         }
         ValueAnimator valueAnimator = this.D0;
         if (valueAnimator != null) {
@@ -621,10 +621,10 @@ public abstract class rj4 extends FrameLayout {
             if (f2 != f) {
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
                 this.D0 = ofFloat;
-                ofFloat.addUpdateListener(new gc4(this, (byte) 6));
+                ofFloat.addUpdateListener(new wc4(this, (byte) 4));
                 this.D0.addListener(new lj4(this, (byte) 0));
                 this.D0.setDuration(320L);
-                this.D0.setInterpolator(t63.h);
+                this.D0.setInterpolator(r63.h);
                 this.D0.start();
                 return;
             }
@@ -635,10 +635,10 @@ public abstract class rj4 extends FrameLayout {
     public final void n(int i) {
         int i2 = 0;
         while (true) {
-            cv cvVar = this.G;
-            if (i2 < cvVar.getChildCount()) {
-                if (cvVar.getChildAt(i2) instanceof pj4) {
-                    pj4 pj4Var = (pj4) cvVar.getChildAt(i2);
+            bv bvVar = this.G;
+            if (i2 < bvVar.getChildCount()) {
+                if (bvVar.getChildAt(i2) instanceof pj4) {
+                    pj4 pj4Var = (pj4) bvVar.getChildAt(i2);
                     if (pj4Var.b.a == i) {
                         pj4Var.b(1.0f, 0);
                         try {
@@ -671,7 +671,7 @@ public abstract class rj4 extends FrameLayout {
             sparseIntArray2.put(i2, a);
             sparseIntArray3.put(i2, ((nj4) arrayList.get(i2)).d);
             sparseIntArray.put(i2, (this.O / 2) + i);
-            i += bm.M(24.0f) + a + this.O;
+            i += am.M(24.0f) + a + this.O;
         }
     }
 
@@ -683,7 +683,7 @@ public abstract class rj4 extends FrameLayout {
             this.i0 = i5;
             this.U = -1;
             if (this.Q) {
-                bm.r(this.x0);
+                am.r(this.x0);
                 this.Q = false;
                 setEnabled(true);
                 mj4 mj4Var = this.K;
@@ -701,16 +701,16 @@ public abstract class rj4 extends FrameLayout {
         if (!arrayList.isEmpty()) {
             int size = View.MeasureSpec.getSize(i) - (this.H << 1);
             nj4 e = e();
-            a40 a40Var = this.J;
-            cv cvVar = this.G;
+            t82 t82Var = this.J;
+            bv bvVar = this.G;
             if (e != null) {
-                int i4 = 2131750765;
-                e.b(kh6.M0(2131750765, null));
+                int i4 = 2131750766;
+                e.b(jh6.M0(2131750766, null));
                 int a = e.a(false);
                 if (this.N > size) {
-                    i4 = 2131750764;
+                    i4 = 2131750765;
                 }
-                e.b(kh6.M0(i4, null));
+                e.b(jh6.M0(i4, null));
                 int a2 = e.a(false) + (this.N - a);
                 int i5 = this.O;
                 if (a2 < size) {
@@ -721,10 +721,10 @@ public abstract class rj4 extends FrameLayout {
                 this.O = i3;
                 if (i5 != i3) {
                     this.F = true;
-                    rf9 itemAnimator = cvVar.getItemAnimator();
-                    cvVar.setItemAnimator(null);
-                    a40Var.f();
-                    cvVar.setItemAnimator(itemAnimator);
+                    if9 itemAnimator = bvVar.getItemAnimator();
+                    bvVar.setItemAnimator(null);
+                    t82Var.f();
+                    bvVar.setItemAnimator(itemAnimator);
                     this.F = false;
                 }
                 o();
@@ -735,23 +735,23 @@ public abstract class rj4 extends FrameLayout {
                 if (i6 != i7) {
                     this.O = i7;
                     this.F = true;
-                    rf9 itemAnimator2 = cvVar.getItemAnimator();
-                    cvVar.setItemAnimator(null);
-                    a40Var.f();
-                    cvVar.setItemAnimator(itemAnimator2);
+                    if9 itemAnimator2 = bvVar.getItemAnimator();
+                    bvVar.setItemAnimator(null);
+                    t82Var.f();
+                    bvVar.setItemAnimator(itemAnimator2);
                     this.F = false;
                 }
                 o();
             }
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + bm.M(36.0f) + getPaddingTop() + ((int) getUnreadOnlyBannerHeight()), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + am.M(36.0f) + getPaddingTop() + ((int) getUnreadOnlyBannerHeight()), 1073741824));
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         this.H0.rewind();
-        this.H0.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        this.H0.addRoundRect(am.M(9.0f), am.M(9.0f), i - am.M(9.0f), i2 - am.M(9.0f), am.M(16.0f), am.M(16.0f), Path.Direction.CW);
     }
 
     @Override
@@ -764,9 +764,9 @@ public abstract class rj4 extends FrameLayout {
 
     public void setAnimationIdicatorProgress(float f) {
         this.R = f;
-        cv cvVar = this.G;
-        cvVar.m1();
-        cvVar.invalidate();
+        bv bvVar = this.G;
+        bvVar.m1();
+        bvVar.invalidate();
         invalidate();
         mj4 mj4Var = this.K;
         if (mj4Var != null) {
@@ -774,9 +774,9 @@ public abstract class rj4 extends FrameLayout {
         }
     }
 
-    public void setBlurredBackground(qm0 qm0Var) {
-        this.G0 = qm0Var;
-        setBackground(qm0Var);
+    public void setBlurredBackground(rm0 rm0Var) {
+        this.G0 = rm0Var;
+        setBackground(rm0Var);
     }
 
     public void setDelegate(mj4 mj4Var) {
@@ -793,28 +793,28 @@ public abstract class rj4 extends FrameLayout {
     public void setIsEditing(boolean z) {
         this.n = z;
         this.s = true;
-        cv cvVar = this.G;
-        cvVar.m1();
-        cvVar.invalidate();
+        bv bvVar = this.G;
+        bvVar.m1();
+        bvVar.invalidate();
         this.J.f();
         invalidate();
         if (!this.n && this.E) {
-            ml7.a0(njc.t0).A1();
+            zk7.a0(djc.t0).A1();
             TLRPC.TL_messages_updateDialogFiltersOrder tL_messages_updateDialogFiltersOrder = new TLRPC.TL_messages_updateDialogFiltersOrder();
-            ArrayList T0 = xi7.s1(njc.t0).T0();
+            ArrayList T0 = li7.s1(djc.t0).T0();
             int size = T0.size();
             for (int i = 0; i < size; i++) {
-                di7 di7Var = (di7) T0.get(i);
-                boolean d = di7Var.d();
+                qh7 qh7Var = (qh7) T0.get(i);
+                boolean d = qh7Var.d();
                 ArrayList<Integer> arrayList = tL_messages_updateDialogFiltersOrder.order;
                 if (d) {
                     arrayList.add(0);
                 } else {
-                    arrayList.add(Integer.valueOf(di7Var.a));
+                    arrayList.add(Integer.valueOf(qh7Var.a));
                 }
             }
-            xi7.s1(njc.t0).q3();
-            ConnectionsManager.getInstance(njc.t0).sendRequest(tL_messages_updateDialogFiltersOrder, new wg2((byte) 0));
+            li7.s1(djc.t0).q3();
+            ConnectionsManager.getInstance(djc.t0).sendRequest(tL_messages_updateDialogFiltersOrder, new vg2((byte) 0));
             this.E = false;
         }
     }

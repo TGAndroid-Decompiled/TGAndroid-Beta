@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface dmd extends IInterface {
+public final class dmd extends Exception {
 }

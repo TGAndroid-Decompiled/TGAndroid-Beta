@@ -1,52 +1,41 @@
 package defpackage;
 
+import android.media.MediaCodec;
+import android.os.Build;
 import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ly implements Runnable {
-    public static Handler f;
-    public final shd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final wm7 a = new wm7(this, new vm7(this, (byte) 0));
+import android.os.Message;
+public final class ly implements MediaCodec.OnFrameRenderedListener {
+    public final byte a;
+    public final vs6 b;
 
-    public ly(shd shdVar) {
-        this.e = shdVar;
-    }
-
-    public final void a() {
-        shd shdVar = this.e;
-        int i = 0;
-        for (p55 p55Var : shdVar.j) {
-            if (p55Var.a(shdVar)) {
-                i++;
-            }
-        }
-        try {
-            shdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (ly.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new qzd((Object) this, obj, false, (byte) 7));
+    public ly(es6 es6Var, vs6 vs6Var, byte b) {
+        this.a = b;
+        this.b = vs6Var;
     }
 
     @Override
-    public final void run() {
-        this.e.a();
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        vs6 vs6Var = this.b;
+        switch (b) {
+            case 0:
+                Handler handler = vs6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    vs6Var.a(j);
+                    return;
+                }
+            default:
+                Handler handler2 = vs6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    vs6Var.a(j);
+                    return;
+                }
+        }
     }
 }

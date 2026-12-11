@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-public final class a45 extends fxe {
+public final class a45 extends xwe {
     public final boolean a;
     public final Paint b = new Paint();
     public final Paint c;
@@ -120,7 +120,7 @@ public final class a45 extends fxe {
             float f11 = e45Var.e;
             float f12 = bounds.top + f11;
             canvas.translate(-f10, -f12);
-            e45Var.f.J(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
+            e45Var.f.P(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
             canvas.restore();
             f3 = f7;
             f4 = f8;

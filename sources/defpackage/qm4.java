@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import java.io.File;
-public final class qm4 implements dv4 {
+public final class qm4 implements bv4 {
     public final byte a;
     public final Context b;
 
@@ -17,11 +17,11 @@ public final class qm4 implements dv4 {
         Context context = this.b;
         switch (b) {
             case 0:
-                File a = vqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                File a = nqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
                 rm4.b(a);
                 return a;
             default:
-                File a2 = vqe.a(context, "firebaseSessions/sessionDataStore.data");
+                File a2 = nqe.a(context, "firebaseSessions/sessionDataStore.data");
                 rm4.b(a2);
                 return a2;
         }

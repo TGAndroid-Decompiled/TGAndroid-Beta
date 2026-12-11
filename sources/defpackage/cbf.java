@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class cbf {
-    public static long a(z58 z58Var, int i, int i2) {
-        z58Var.N(i);
-        if (z58Var.a() >= 5) {
-            int m = z58Var.m();
-            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && z58Var.A() >= 7 && z58Var.a() >= 7 && (z58Var.A() & 16) == 16) {
-                byte[] bArr = new byte[6];
-                z58Var.k(0, 6, bArr);
-                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
-            }
-            return -9223372036854775807L;
+public final class cbf implements fy7 {
+    public static final cbf a = new Object();
+
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return -9223372036854775807L;
+        throw new ClassCastException();
     }
 }

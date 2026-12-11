@@ -1,53 +1,38 @@
 package defpackage;
+public abstract class vze {
+    public static final int[] a;
+    public static final int[] b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class vze extends c4 {
-    public static final Parcelable.Creator<vze> CREATOR = new mce((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public vze(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        String str;
-        String str2;
-        if (this == obj) {
-            return true;
+    static {
+        int[] iArr = new int[c3f.values().length];
+        b = iArr;
+        try {
+            iArr[c3f.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        if (obj != null && vze.class == obj.getClass()) {
-            vze vzeVar = (vze) obj;
-            if (this.b == vzeVar.b && this.c == vzeVar.c && ((str2 = this.a) == (str = vzeVar.a) || (str2 != null && str2.equals(str)))) {
-                return true;
-            }
+        try {
+            b[c3f.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return k10.k(lu2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.l(parcel, 1, this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        r7f.s(parcel, r);
+        try {
+            int[] iArr2 = b;
+            c3f c3fVar = c3f.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[zr8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

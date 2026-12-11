@@ -1,17 +1,30 @@
 package defpackage;
-public final class g4f implements sy7 {
-    public static final g4f a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)));
+import java.util.Arrays;
+public final class g4f {
+    public final w3f a;
+    public final Integer b;
+
+    public g4f(sxa sxaVar) {
+        this.a = (w3f) sxaVar.b;
+        this.b = (Integer) sxaVar.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof g4f)) {
+            return false;
+        }
+        g4f g4fVar = (g4f) obj;
+        if (d4f.a(this.a, g4fVar.a) && d4f.a(this.b, g4fVar.b) && d4f.a(null, null) && d4f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

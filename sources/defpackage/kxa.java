@@ -1,15 +1,121 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public final class kxa {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / bm.r;
-    public final float[] d = new float[800];
+import java.util.Iterator;
+public final class kxa implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final il1 d;
+    public final fu8 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = Integer.MAX_VALUE;
+
+    public kxa(fu8 fu8Var, bq4 bq4Var, CharSequence charSequence) {
+        this.h = fu8Var;
+        this.d = (il1) bq4Var.b;
+        this.c = charSequence;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        boolean z;
+        String str;
+        int i;
+        if (this.a != 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        g5f.p(z);
+        int F = zr8.F(this.a);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 != -1) {
+                    ll1 ll1Var = (ll1) this.h.b;
+                    CharSequence charSequence = this.c;
+                    int length = charSequence.length();
+                    g5f.m(i3, length);
+                    while (true) {
+                        if (i3 < length) {
+                            if (ll1Var.b(charSequence.charAt(i3))) {
+                                break;
+                            }
+                            i3++;
+                        } else {
+                            i3 = -1;
+                            break;
+                        }
+                    }
+                    if (i3 == -1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        i = -1;
+                    } else {
+                        i = i3 + 1;
+                        this.e = i;
+                    }
+                    if (i == i2) {
+                        int i4 = i + 1;
+                        this.e = i4;
+                        if (i4 > charSequence.length()) {
+                            this.e = -1;
+                        }
+                    } else {
+                        il1 il1Var = this.d;
+                        if (i2 < i3) {
+                            charSequence.charAt(i2);
+                            il1Var.getClass();
+                            charSequence.charAt(i3 - 1);
+                            il1Var.getClass();
+                        }
+                        int i5 = this.f;
+                        if (i5 == 1) {
+                            i3 = charSequence.length();
+                            this.e = -1;
+                            if (i3 > i2) {
+                                charSequence.charAt(i3 - 1);
+                                il1Var.getClass();
+                            }
+                        } else {
+                            this.f = i5 - 1;
+                        }
+                        str = charSequence.subSequence(i2, i3).toString();
+                    }
+                } else {
+                    this.a = 3;
+                    str = null;
+                    break;
+                }
+            }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.a = 2;
+            String str = this.b;
+            this.b = null;
+            return str;
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
 }

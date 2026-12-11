@@ -1,18 +1,8 @@
 package defpackage;
+public class hs6 extends xb3 {
+    public final int a;
 
-import android.os.Bundle;
-public interface hs6 {
-    void a(int i, p63 p63Var, long j, int i2);
-
-    void b(int i, int i2, int i3, long j);
-
-    void d();
-
-    void flush();
-
-    void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
+    public hs6(java.lang.IllegalStateException r3, defpackage.is6 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hs6.<init>(java.lang.IllegalStateException, is6):void");
+    }
 }

@@ -1,13 +1,13 @@
 package defpackage;
-public final class w4a extends je3 {
-    public final il3 F;
+public final class w4a extends he3 {
+    public final hl3 F;
 
-    public w4a(il3 il3Var) {
-        this.F = il3Var;
+    public w4a(hl3 hl3Var) {
+        this.F = hl3Var;
     }
 
     @Override
-    public final void P(ig9 ig9Var) {
+    public final void P(zf9 zf9Var) {
         this.F.invalidate();
     }
 }

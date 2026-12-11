@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class h implements glc {
+public final class h implements xkc {
     public final byte a;
     public final b1 b;
 
@@ -21,14 +21,14 @@ public final class h implements glc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.q2;
-                yl5 yl5Var = b1Var.u2;
-                if (yl5Var != null) {
-                    yl5Var.f(true);
+                xl5 xl5Var = b1Var.u2;
+                if (xl5Var != null) {
+                    xl5Var.f(true);
                 }
                 if (aiComposeTone instanceof u0) {
                     a1Var.d(aiComposeTone, true);
                     b1Var.M2.O(true);
-                    bm.g3(new a(b1Var, (byte) 3), 150L);
+                    am.g3(new a(b1Var, (byte) 3), 150L);
                     return;
                 } else if (aiComposeTone == null) {
                     ArrayList arrayList = b1Var.n2.b;
@@ -40,12 +40,12 @@ public final class h implements glc {
                         i++;
                     }
                     int i3 = i2 + 1;
-                    boolean p = njc.h(b1Var.a).p();
+                    boolean p = djc.h(b1Var.a).p();
                     int i4 = b1Var.a;
                     if (p) {
-                        f = xi7.s1(i4).n4.g0.f();
+                        f = li7.s1(i4).n4.g0.f();
                     } else {
-                        f = xi7.s1(i4).n4.f0.f();
+                        f = li7.s1(i4).n4.f0.f();
                     }
                     if (i3 > f) {
                         b1.m1(new m41(b1Var.z2, b1Var.H0), b1Var.a);
@@ -64,11 +64,11 @@ public final class h implements glc {
                     b1Var.U1 = null;
                     b1Var.V1 = null;
                     b1Var.U2[1] = null;
-                    if (b1Var.c1() && qc.b(b1Var.a, b1Var.c2) != null) {
-                        qc.e(b1Var.a, b1Var.c2, null);
-                        qx1 qx1Var = b1Var.P2;
-                        if (qx1Var != null) {
-                            qx1Var.run();
+                    if (b1Var.c1() && pc.b(b1Var.a, b1Var.c2) != null) {
+                        pc.e(b1Var.a, b1Var.c2, null);
+                        mx1 mx1Var = b1Var.P2;
+                        if (mx1Var != null) {
+                            mx1Var.run();
                         }
                     }
                     b1Var.o1(true);
@@ -85,19 +85,19 @@ public final class h implements glc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.n2.b.add(0, aiComposeTone2);
                 b1Var.q1();
-                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, kh6.a0(null, null, 2131754953, aiComposeTone2.title), kh6.M0(2131754954, null)).j();
+                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, jh6.a0(null, null, 2131754953, aiComposeTone2.title), jh6.M0(2131754954, null)).j();
                 return;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    uc ucVar = b1Var.n2;
+                    tc tcVar = b1Var.n2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = ucVar.b;
+                    ArrayList arrayList2 = tcVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                ucVar.c();
+                                tcVar.c();
                             } else {
                                 i++;
                             }
@@ -110,9 +110,9 @@ public final class h implements glc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    yl5 yl5Var2 = b1Var.u2;
-                    if (yl5Var2 != null) {
-                        yl5Var2.f(true);
+                    xl5 xl5Var2 = b1Var.u2;
+                    if (xl5Var2 != null) {
+                        xl5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.g1();

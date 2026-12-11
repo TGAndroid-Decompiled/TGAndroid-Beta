@@ -32,16 +32,16 @@ public final class rf5 extends RecyclerView {
         this.b1 = Integer.MIN_VALUE;
         this.c1 = Integer.MIN_VALUE;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, am.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
         setLayoutManager(new xs((byte) 7, 1, true));
-        i(new ms1((byte) 7));
+        i(new ks1((byte) 7));
         of5 of5Var = new of5(this);
         this.T0 = of5Var;
         setAdapter(of5Var);
         pf5 pf5Var = new pf5(this);
         pf5Var.m = false;
         pf5Var.C = false;
-        pf5Var.o(t63.h);
+        pf5Var.o(r63.h);
         pf5Var.n(320L);
         setItemAnimator(pf5Var);
     }
@@ -76,7 +76,7 @@ public final class rf5 extends RecyclerView {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         int measuredHeight = getMeasuredHeight() - this.a1;
-        int M = bm.M(16.0f);
+        int M = am.M(16.0f);
         int i = measuredHeight + M;
         int measuredHeight2 = getMeasuredHeight();
         int measuredWidth = getMeasuredWidth();

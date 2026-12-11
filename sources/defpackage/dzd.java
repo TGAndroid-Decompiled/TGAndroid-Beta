@@ -1,21 +1,40 @@
 package defpackage;
+public abstract class dzd {
+    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
+        synchronized (b4Var) {
+            if (b4Var.b == w3Var) {
+                b4Var.b = w3Var2;
+                return true;
+            }
+            return false;
+        }
+    }
 
-import java.io.Serializable;
-public enum dzd {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(brd.class, brd.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+    public boolean b(b4 b4Var, Object obj, Object obj2) {
+        synchronized (b4Var) {
+            if (b4Var.a == obj) {
+                b4Var.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
 
-    dzd(Class cls, Serializable serializable) {
-        this.a = cls;
+    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
+        synchronized (b4Var) {
+            if (b4Var.c == a4Var) {
+                b4Var.c = a4Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public void d(a4 a4Var, a4 a4Var2) {
+        a4Var.b = a4Var2;
+    }
+
+    public void e(a4 a4Var, Thread thread) {
+        a4Var.a = thread;
     }
 }

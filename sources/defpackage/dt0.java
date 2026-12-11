@@ -30,8 +30,8 @@ public final class dt0 implements SensorEventListener {
                         jSONObject.put("alpha", -fArr2[0]);
                         jSONObject.put("beta", -fArr2[1]);
                         jSONObject.put("gamma", fArr2[2]);
-                        vw0 vw0Var = ft0Var.k;
-                        vw0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                        uw0 uw0Var = ft0Var.k;
+                        uw0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
                     } catch (Exception unused) {
                     }
                 }
@@ -44,7 +44,7 @@ public final class dt0 implements SensorEventListener {
         ft0 ft0Var = this.d;
         ct0 ct0Var = ft0Var.q;
         if (ct0Var != null) {
-            bm.r(ct0Var);
+            am.r(ct0Var);
             ft0Var.q = null;
         }
         if (!ft0Var.l && ft0Var.k != null) {
@@ -57,9 +57,9 @@ public final class dt0 implements SensorEventListener {
             }
             long j = ft0Var.h;
             if (currentTimeMillis < j) {
-                ct0 ct0Var2 = new ct0(this, (byte) 1);
+                ct0 ct0Var2 = new ct0(this, (byte) 0);
                 ft0Var.q = ct0Var2;
-                bm.g3(ct0Var2, j - currentTimeMillis);
+                am.g3(ct0Var2, j - currentTimeMillis);
                 return;
             }
             a();

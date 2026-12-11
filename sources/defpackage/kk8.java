@@ -1,23 +1,157 @@
 package defpackage;
-public final class kk8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public kk8(nma nmaVar, wn6 wn6Var, int i, byte b) {
-        this.a = b;
-        this.b = nmaVar;
-        this.c = wn6Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+public final class kk8 extends xxa {
+    public final uub V;
+    public ArrayList W;
+    public boolean a0;
+    public Layout b0;
+    public wm c0;
+    public boolean d0;
+    public pg6 e0;
+    public Layout f0;
+    private Path g0;
+
+    public kk8(Context context, ik8 ik8Var, uub uubVar, final qkc qkcVar, final skc skcVar) {
+        super(context);
+        setClearLinkOnLongPress(false);
+        setDisablePaddingsOffsetY(false);
+        this.G = new gc6(this) {
+            public final kk8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = qkcVar;
+                kk8 kk8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((qkc) obj).a(clickableSpan, kk8Var);
+                        return;
+                    default:
+                        ((skc) obj).a(clickableSpan, kk8Var, new w48(kk8Var, (byte) 29));
+                        return;
+                }
+            }
+        };
+        this.H = new gc6(this) {
+            public final kk8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = skcVar;
+                kk8 kk8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((qkc) obj).a(clickableSpan, kk8Var);
+                        return;
+                    default:
+                        ((skc) obj).a(clickableSpan, kk8Var, new w48(kk8Var, (byte) 29));
+                        return;
+                }
+            }
+        };
+        this.V = uubVar;
+        sbf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        setLinkTextColor(-8796932);
+        setTextColor(-1);
+        setHighlightColor(872415231);
+        setGravity(b1f.y() | 16);
+        setTextSize(1, 16.0f);
+        setOnClickListener(new fb7(ik8Var, (byte) 19));
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kk8.run():void");
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kk8.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public kk8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        an.release(this, this.c0);
+        this.W = p99.g(null, this.W);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        uub uubVar = this.V;
+        if (uubVar != null && uubVar.w()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            if (getStaticTextLayout() != null && uubVar.p0 == this) {
+                uubVar.V(canvas);
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+        if (this.b0 != getLayout()) {
+            boolean z = true;
+            int i = 0;
+            this.c0 = an.update(0, this, this.c0, getLayout());
+            this.W = p99.g(getLayout(), this.W);
+            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((o99[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), o99.class)).length <= 0) {
+                z = false;
+            }
+            this.a0 = z;
+            if (z) {
+                i = 32;
+            }
+            sbf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
+            this.b0 = getLayout();
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.c0 = an.update(0, this, this.c0, getLayout());
+        this.W = p99.g(getLayout(), this.W);
+    }
+
+    public void setLoading(boolean z) {
+        if (this.d0 == z) {
+            return;
+        }
+        this.d0 = z;
+        invalidate();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        if (z != isPressed()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

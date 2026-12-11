@@ -1,34 +1,29 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class l42 implements q42 {
+public final class l42 implements Runnable {
     public final byte a;
-    public final TLRPC.User b;
+    public final n42 b;
 
-    public l42(TLRPC.User user, byte b) {
+    public l42(n42 n42Var, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = n42Var;
     }
 
     @Override
-    public final String run() {
-        ze8 g;
-        StringBuilder sb;
-        String str;
+    public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        n42 n42Var = this.b;
         switch (b) {
             case 0:
-                g = ze8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+                if (n42Var.f != null) {
+                    n42Var.w = gwb.k(new StringBuilder("+"), n42Var.f.phone, qe8.g());
+                    n42Var.s = n42Var.f;
+                    am.f3(new l42(n42Var, (byte) 1));
+                    return;
+                }
+                return;
             default:
-                g = ze8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+                n42Var.c.l(n42Var.w, false);
+                return;
         }
-        return kwb.k(sb, str, g);
     }
 }

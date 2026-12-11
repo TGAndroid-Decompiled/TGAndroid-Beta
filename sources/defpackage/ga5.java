@@ -1,46 +1,19 @@
 package defpackage;
-public final class ga5 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final ia5 c;
-    public final uq7 d;
 
-    public ga5(boolean[] zArr, ia5 ia5Var, uq7 uq7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = ia5Var;
-        this.d = uq7Var;
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ga5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        uq7 uq7Var = this.d;
-        ia5 ia5Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (ia5Var.m) {
-                        bm.g3(this, 1000L);
-                        return;
-                    } else {
-                        uq7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    if (ia5Var.m) {
-                        bm.g3(this, 1000L);
-                        return;
-                    } else {
-                        uq7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-        }
+    public ga5(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

@@ -1,68 +1,57 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 public final class nv6 implements Runnable {
-    public final byte a;
-    public final dy6 b;
-    public final ArrayList c;
+    public final rx6 a;
+    public final long b;
+    public final boolean c;
     public final int d;
-    public final int e;
+    public final byte e;
+    public final int f;
+    public final long h;
+    public final int n;
 
-    public nv6(dy6 dy6Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = dy6Var;
-        this.c = arrayList;
+    public nv6(rx6 rx6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = rx6Var;
+        this.b = j;
+        this.c = z;
         this.d = i;
         this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.e;
+        boolean z;
+        int i;
+        long j = this.b;
+        boolean B = fi3.B(j);
+        boolean z2 = this.c;
         int i2 = this.d;
-        ArrayList arrayList = this.c;
-        dy6 dy6Var = this.b;
-        switch (b) {
-            case 0:
-                dy6Var.z1(i2, i, arrayList, true);
-                return;
-            default:
-                try {
-                    if (arrayList != null) {
-                        dy6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = dy6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        return;
-                    }
-                    SQLitePreparedStatement executeFast2 = dy6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                    executeFast2.requery();
-                    executeFast2.bindLong(1, i);
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    return;
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    return;
-                }
+        byte b = this.e;
+        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        rx6 rx6Var = this.a;
+        long j2 = this.h;
+        if (z || (this.f == 1 && !B)) {
+            rx6Var.f0(b, this.n, j, j2, false);
+        }
+        if (!z) {
+            if (!z2) {
+                rx6Var.L1(b, i2, j, j2);
+            }
+            ru7 notificationCenter = rx6Var.getNotificationCenter();
+            Long valueOf = Long.valueOf(j);
+            Long valueOf2 = Long.valueOf(j2);
+            if (z2 && i2 == -1) {
+                i = 0;
+            } else {
+                i = i2;
+            }
+            notificationCenter.k(ru7.Y, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
         }
     }
 }

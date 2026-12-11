@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tx1 implements View.OnLongClickListener {
+import org.telegram.ui.Wallet.c;
+public final class tx1 implements xkc {
     public final byte a;
-    public final ChatActivityEnterView b;
+    public final Object b;
+    public final Object c;
 
-    public tx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public tx1(c cVar, d85 d85Var, p1d p1dVar) {
+        this.a = (byte) 29;
+        this.b = d85Var;
+        this.c = p1dVar;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.W7;
-                return chatActivityEnterView.j1(view);
-            default:
-                int i2 = ChatActivityEnterView.W7;
-                ez1 ez1Var = chatActivityEnterView.F0;
-                if (ez1Var != null && ez1Var.length() > 0) {
-                    return chatActivityEnterView.j1(view);
-                }
-                return false;
-        }
+    public final void a(java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tx1.a(java.lang.Object):void");
+    }
+
+    public tx1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

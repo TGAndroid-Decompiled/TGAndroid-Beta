@@ -1,26 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-public final class g46 extends si9 {
-    public final Bitmap F;
-    public final ek8 G;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class g46 extends m28 {
+    private Path p3;
+    public final vj8 q3;
 
-    public g46(ek8 ek8Var, Context context, i58 i58Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, i58Var, bitmap, null, null);
-        this.G = ek8Var;
-        this.F = bitmap2;
+    public g46(vj8 vj8Var, Context context) {
+        super(context);
+        this.q3 = vj8Var;
+        this.p3 = new Path();
     }
 
     @Override
-    public final void g(e21 e21Var) {
-        int indexOf = e21.a.indexOf(e21Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
-        }
-        ek8 ek8Var = this.G;
-        ek8Var.T0.b(indexOf);
-        ek8Var.s(e21Var);
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        vj8 vj8Var = this.q3;
+        barView = vj8Var.getBarView();
+        RectF rectF = am.P;
+        rectF.set(am.X1(vj8Var.n1, barView.getLeft() - getLeft(), 0), am.X1(vj8Var.n1, barView.getTop() - getTop(), 0), am.X1(vj8Var.n1, barView.getRight() - getLeft(), getWidth()), am.X1(vj8Var.n1, barView.getBottom() - getTop(), getHeight()));
+        this.p3.rewind();
+        this.p3.addRoundRect(rectF, am.M(32.0f), am.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.p3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

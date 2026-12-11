@@ -1,24 +1,35 @@
 package defpackage;
-public enum ixe implements ukd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
+public final class ixe extends rfe {
+    private static final ixe zzb;
 
-    ixe(int i) {
-        this.a = i;
+    static {
+        ?? rfeVar = new rfe();
+        zzb = rfeVar;
+        rfe.k(ixe.class, rfeVar);
+    }
+
+    public static ixe n() {
+        return zzb;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new tde(zzb);
+                }
+                return new rfe();
+            }
+            return new ioe(zzb, "\u0004\u0000", null);
+        }
+        return (byte) 1;
     }
 }

@@ -1,45 +1,79 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import java.util.ArrayList;
-public final class xaa extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final yaa c;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class xaa {
+    public final ImageReceiver a;
+    public int b;
+    public StaticLayout c;
+    public final TextPaint d;
+    public wba e;
+    public final yaa f;
 
-    public xaa(yaa yaaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = yaaVar;
-        this.b = arrayList;
+    public xaa(yaa yaaVar) {
+        this.f = yaaVar;
+        ImageReceiver imageReceiver = new ImageReceiver(yaaVar);
+        this.a = imageReceiver;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        imageReceiver.A1 = true;
+        imageReceiver.q0(am.M(6.0f));
+        textPaint.setColor(-1);
+        textPaint.setTextSize(am.M(13.0f));
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yaa yaaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    yaaVar.removeView((View) arrayList.get(i));
+    public final void a(int i) {
+        yaa yaaVar = this.f;
+        ArrayList arrayList = yaaVar.F;
+        if (i >= 0 && i < arrayList.size()) {
+            this.e = (wba) arrayList.get(i);
+            boolean z = yaaVar.w;
+            ImageReceiver imageReceiver = this.a;
+            if (z) {
+                imageReceiver.I();
+            }
+            wba wbaVar = this.e;
+            TL_stories.StoryItem storyItem = wbaVar.a;
+            if (storyItem != null) {
+                cfb.x(imageReceiver, storyItem);
+            } else {
+                leb lebVar = wbaVar.b;
+                r65[] r65VarArr = cfb.a;
+                if (lebVar.c.K) {
+                    imageReceiver.Z(vs5.g(lebVar.f), "320_180", null, null, null, 0L, null, null, 0);
+                } else {
+                    imageReceiver.Z(vs5.g(lebVar.e), "320_180", null, null, null, 0L, null, null, 0);
                 }
-                yaaVar.getClass();
-                yaaVar.h.clear();
-                yaaVar.b = null;
-                yaaVar.c = false;
-                ((zaa) yaaVar.n).b.setAllowDrawCursor(true);
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    yaaVar.removeView((View) arrayList.get(i2));
-                }
-                yaaVar.h.clear();
-                yaaVar.b = null;
-                yaaVar.c = false;
-                ((zaa) yaaVar.n).b.setAllowDrawCursor(true);
-                return;
+            }
+            b();
+        }
+    }
+
+    public final void b() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_stories.StoryItem storyItem = this.e.a;
+        if (storyItem != null) {
+            yaa.a(spannableStringBuilder, storyItem.views, false);
+        }
+        if (spannableStringBuilder.length() == 0) {
+            this.c = null;
+            return;
+        }
+        yaa yaaVar = this.f;
+        int i = (int) (yaaVar.K + 1.0f);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        TextPaint textPaint = this.d;
+        StaticLayout c = u8b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
+        this.c = c;
+        if (c.getLineCount() > 1) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
+            yaa.a(spannableStringBuilder2, this.e.a.views, true);
+            this.c = u8b.c(spannableStringBuilder2, textPaint, (int) (yaaVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
         }
     }
 }

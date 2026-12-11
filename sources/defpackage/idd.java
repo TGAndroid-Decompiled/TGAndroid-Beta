@@ -1,46 +1,30 @@
 package defpackage;
-public final class idd extends jdd {
-    public final transient int r;
-    public final transient int s;
-    public final jdd w;
 
-    public idd(jdd jddVar, int i, int i2) {
-        super((byte) 0);
-        this.w = jddVar;
-        this.r = i;
-        this.s = i2;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class idd extends Binder implements IInterface {
+    public idd(String str) {
+        attachInterface(this, str);
+    }
+
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        return a(i, parcel, parcel2, i2);
     }
 
     @Override
-    public final Object get(int i) {
-        ycf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int i() {
-        return this.w.j() + this.r + this.s;
-    }
-
-    @Override
-    public final int j() {
-        return this.w.j() + this.r;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final jdd subList(int i, int i2) {
-        ycf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final IBinder asBinder() {
+        return this;
     }
 }

@@ -1,10 +1,15 @@
 package defpackage;
-public final class gca extends fw4 implements tv4 {
-    public static final gca a = new fw4(2, jca.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+public final class gca implements qkc {
+    public final byte a;
+    public final rca b;
+
+    public gca(rca rcaVar, byte b) {
+        this.a = b;
+        this.b = rcaVar;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = jca.a;
-        return new kca(((Number) obj).longValue(), (kca) obj2, 0);
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gca.a(java.lang.Object, java.lang.Object):void");
     }
 }

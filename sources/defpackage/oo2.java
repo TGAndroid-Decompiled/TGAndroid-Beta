@@ -29,10 +29,10 @@ public final class oo2 extends View {
         Paint paint = new Paint(1);
         this.c = paint;
         this.h = new float[3];
-        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
+        setPadding(am.M(14.0f), am.M(3.0f), am.M(14.0f), am.M(3.0f));
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeWidth(am.M(3.0f));
         this.f = context.getDrawable(2131231606);
     }
 
@@ -60,10 +60,10 @@ public final class oo2 extends View {
         } else {
             f = 1.0f - (f2 / 0.22f);
         }
-        fArr[1] = bm.U1(1.0f, 0.0f, f);
+        fArr[1] = am.U1(1.0f, 0.0f, f);
         float f4 = this.d;
         if (f4 > 0.22f) {
-            f3 = bm.U1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
+            f3 = am.U1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
         }
         fArr[2] = f3;
         int HSVToColor2 = Color.HSVToColor(fArr);
@@ -76,27 +76,27 @@ public final class oo2 extends View {
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
-        float M = bm.M(13.0f);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), this.b);
+        float M = am.M(13.0f);
         Paint paint = this.c;
-        float M2 = bm.M(16.0f);
+        float M2 = am.M(16.0f);
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = r2f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = i2f.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = r2f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = bm.Q;
+        float a2 = i2f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = am.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);
         float f3 = rect.bottom;
         drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
         drawable.draw(canvas);
         canvas.drawCircle(a, a2, M, paint);
-        y28.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), vo2.o(this.n.l1, 255), canvas);
+        m28.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), vo2.o(this.n.l1, 255), canvas);
     }
 
     @Override

@@ -7,14 +7,14 @@ public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
     private final q40 mRemixer = new pl2((byte) 17);
-    private final x40 mResampler = new dl5((byte) 17);
+    private final x40 mResampler = new cl5((byte) 17);
 
     private void checkChannels(int i, int i2) {
         if (i != 6 || (i2 != 1 && i2 != 2)) {
             if (i != 1 && i != 2) {
-                ffc.f(bh4.n(i, "Input channel count (", ") not supported."));
+                odc.f(ah4.n(i, "Input channel count (", ") not supported."));
             } else if (i2 != 1 && i2 != 2) {
-                ffc.f(bh4.n(i2, "Output channel count (", ") not supported."));
+                odc.f(ah4.n(i2, "Output channel count (", ") not supported."));
             }
         }
     }
@@ -28,16 +28,16 @@ public class AudioBufferConverter {
 
     public int calculateRequiredOutputSize(int i, int i2, int i3, int i4, int i5) {
         checkChannels(i3, i5);
-        return (int) Math.ceil((this.mRemixer.z1(i, i3, i5) * i4) / i2);
+        return (int) Math.ceil((this.mRemixer.A1(i, i3, i5) * i4) / i2);
     }
 
     public ShortBuffer convert(ShortBuffer shortBuffer, int i, int i2, int i3, int i4) {
         checkChannels(i2, i4);
-        int z1 = this.mRemixer.z1(shortBuffer.remaining(), i2, i4);
-        ShortBuffer createBuffer = createBuffer(z1);
-        this.mRemixer.v0(shortBuffer, i2, createBuffer, i4);
+        int A1 = this.mRemixer.A1(shortBuffer.remaining(), i2, i4);
+        ShortBuffer createBuffer = createBuffer(A1);
+        this.mRemixer.w0(shortBuffer, i2, createBuffer, i4);
         createBuffer.rewind();
-        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((z1 * i3) / i)) + 10);
+        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((A1 * i3) / i)) + 10);
         this.mResampler.r(createBuffer, i, createBuffer2, i3, i4);
         createBuffer2.limit(createBuffer2.position());
         createBuffer2.rewind();

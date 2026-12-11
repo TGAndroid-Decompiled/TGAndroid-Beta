@@ -25,7 +25,7 @@ public abstract class zl2 extends LinearLayout {
 
     public abstract void a();
 
-    public final void b(int r14, int r15) {
+    public final void b(int r13, int r14) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.zl2.b(int, int):void");
     }
 
@@ -66,10 +66,10 @@ public abstract class zl2 extends LinearLayout {
                     }
                 }
                 float successProgress = nm2Var.getSuccessProgress();
-                int f = vo2.f(successProgress, vo2.f(nm2Var.getErrorProgress(), vo2.f(nm2Var.getFocusedProgress(), nwb.x0(null, nwb.k6, false), nwb.x0(null, nwb.l6, false)), nwb.x0(null, nwb.q7, false)), nwb.x0(null, nwb.i7, false));
+                int f = vo2.f(successProgress, vo2.f(nm2Var.getErrorProgress(), vo2.f(nm2Var.getFocusedProgress(), jwb.x0(null, jwb.k6, false), jwb.x0(null, jwb.l6, false)), jwb.x0(null, jwb.q7, false)), jwb.x0(null, jwb.i7, false));
                 Paint paint = this.a;
                 paint.setColor(f);
-                RectF rectF = bm.P;
+                RectF rectF = am.P;
                 rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
                 float f2 = this.c;
                 rectF.inset(f2, f2);
@@ -77,7 +77,7 @@ public abstract class zl2 extends LinearLayout {
                     float f3 = -Math.max(0.0f, (nm2Var.getSuccessScaleProgress() - 1.0f) * this.c);
                     rectF.inset(f3, f3);
                 }
-                canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+                canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
             }
         }
         super.dispatchDraw(canvas);
@@ -89,7 +89,7 @@ public abstract class zl2 extends LinearLayout {
             nm2 nm2Var = (nm2) view;
             canvas.save();
             float f = nm2Var.W1;
-            RectF rectF = bm.P;
+            RectF rectF = am.P;
             rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
             float f2 = this.c;
             rectF.inset(f2, f2);
@@ -130,7 +130,7 @@ public abstract class zl2 extends LinearLayout {
         while (true) {
             nm2[] nm2VarArr = this.f;
             if (i < nm2VarArr.length) {
-                sb.append(ze8.i(nm2VarArr[i].getText().toString(), false));
+                sb.append(qe8.i(nm2VarArr[i].getText().toString(), false));
                 i++;
             } else {
                 return sb.toString();
@@ -141,7 +141,7 @@ public abstract class zl2 extends LinearLayout {
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        float M = bm.M(1.5f);
+        float M = am.M(1.5f);
         this.c = M;
         this.a.setStrokeWidth(M);
     }

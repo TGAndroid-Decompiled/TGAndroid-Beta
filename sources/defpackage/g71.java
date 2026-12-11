@@ -19,17 +19,17 @@ public final class g71 {
     public Bitmap b;
     public float c;
     public float d;
-    public final gn e;
-    public final gn f;
+    public final fn e;
+    public final fn f;
     public float g;
-    public final gn h;
+    public final fn h;
     public float i;
-    public final gn j;
+    public final fn j;
     public final ho k;
     public float l;
-    public final gn m;
+    public final fn m;
     public boolean n;
-    public final gn o;
+    public final fn o;
     Path p;
     public final Paint q;
     public final RectF r;
@@ -47,21 +47,21 @@ public final class g71 {
         Paint paint = new Paint(3);
         this.a = paint;
         paint.setColor(-1);
-        t63 t63Var = t63.h;
-        this.e = new gn(650L, i71Var, t63Var);
-        this.f = new gn(650L, i71Var, t63Var);
-        t63 t63Var2 = t63.g;
-        this.h = new gn(i71Var, 0L, 150L, t63Var2);
+        r63 r63Var = r63.h;
+        this.e = new fn(650L, i71Var, r63Var);
+        this.f = new fn(650L, i71Var, r63Var);
+        r63 r63Var2 = r63.g;
+        this.h = new fn(i71Var, 0L, 150L, r63Var2);
         this.i = 1.0f;
-        this.j = new gn(i71Var, 0L, 150L, t63Var2);
+        this.j = new fn(i71Var, 0L, 150L, r63Var2);
         ho hoVar = new ho(false, true, true);
         this.k = hoVar;
-        this.m = new gn(i71Var, 0L, 150L, t63Var2);
-        this.o = new gn(i71Var, 0L, 200L, t63Var);
+        this.m = new fn(i71Var, 0L, 150L, r63Var2);
+        this.o = new fn(i71Var, 0L, 200L, r63Var);
         hoVar.u(-1);
-        hoVar.n(0.35f, 200L, t63Var);
-        hoVar.x(bm.o());
-        hoVar.w(bm.M(15.0f));
+        hoVar.n(0.35f, 200L, r63Var);
+        hoVar.x(am.o());
+        hoVar.w(am.M(15.0f));
         hoVar.b = 17;
         this.p = new Path();
         Paint paint2 = new Paint(1);
@@ -78,7 +78,7 @@ public final class g71 {
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
         double d;
-        if (f10 > 0.0f && be6.e(360928)) {
+        if (f10 > 0.0f && ae6.e(360928)) {
             long currentTimeMillis = System.currentTimeMillis();
             long j = i71.c0;
             if (j < 0) {
@@ -90,7 +90,7 @@ public final class g71 {
             if (bitmap != null) {
                 int width = bitmap.getWidth();
                 float f12 = width;
-                float O = bm.O(15.0f) / f12;
+                float O = am.O(15.0f) / f12;
                 float f13 = 7.0f;
                 int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
                 int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
@@ -99,15 +99,15 @@ public final class g71 {
                     float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
                     float f15 = 1.4142135f * f12;
                     float f16 = f11;
-                    double U1 = bm.U1(f7 - f15, f8 + f15, sin);
-                    float d2 = (float) js8.d(i71.f(f14), U1, f);
+                    double U1 = am.U1(f7 - f15, f8 + f15, sin);
+                    float d2 = (float) zr8.d(i71.f(f14), U1, f);
                     float sin2 = (float) ((Math.sin(i71.f(f14)) * U1) + f2);
-                    float z = kwb.z((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
+                    float z = gwb.z((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
                     int i = width;
                     float f17 = O;
                     Paint paint = this.a;
-                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, bm.U1(1.0f, Math.min(n2f.a(d2, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * z)) * 255.0f));
-                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * kwb.z((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, am.U1(1.0f, Math.min(e2f.a(d2, sin2, f3, f4) / am.O(64.0f), 1.0f), f9) * z)) * 255.0f));
+                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * gwb.z((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                     canvas.save();
                     canvas.translate(d2, sin2);
                     canvas.scale(sin3, sin3);

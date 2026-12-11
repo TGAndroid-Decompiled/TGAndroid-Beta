@@ -1,24 +1,63 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class kzb implements View.OnTouchListener {
-    public final byte a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class kzb extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+        this.c = z2;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                break;
-            case 4:
-            default:
-                int i = UndoView.j0;
-                break;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (jh6.a0) {
+                M = 0.0f;
+            } else {
+                M = am.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (jh6.a0) {
+                i = am.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, jwb.j0);
         }
-        return true;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+    }
+
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
     }
 }

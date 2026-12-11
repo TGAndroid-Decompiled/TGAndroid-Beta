@@ -1,6 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface xn3 {
-    void a(wn6 wn6Var, ArrayList arrayList);
+import org.telegram.tgnet.TLObject;
+public final class xn3 {
+    public TLObject a;
+    public int b;
+    public long c;
 }

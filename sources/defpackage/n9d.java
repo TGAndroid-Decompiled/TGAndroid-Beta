@@ -1,94 +1,113 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-public final class n9d implements cad {
-    public final cz2 a;
-    public final String b;
-    public final y9d c;
-    public final iwb d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public dad h;
-    public int n;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
+public final class n9d implements ServiceConnection, IBinder.DeathRecipient {
+    public final x E;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile wq5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
     public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final j2d y = new j2d(this, (byte) 11);
 
-    public n9d(cz2 cz2Var, int i, TLRPC.BotInlineResult botInlineResult, iwb iwbVar) {
-        this.a = cz2Var;
-        this.d = iwbVar;
-        String w = s9d.w(i, botInlineResult);
-        this.b = w;
-        this.c = s9d.h(w);
+    public n9d(x xVar, int i, boolean z, boolean z2) {
+        this.E = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        y9d y9dVar = this.c;
-        if (y9dVar != null && (i = this.n) > 0) {
-            int min = Math.min(s9d.c(this.b, y9dVar, i), bm.M(320.0f));
-            float M = bm.M(bna.T0);
-            canvas.save();
-            canvas.translate(f, f2);
-            this.f.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, this.n, min);
-            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-            canvas.clipPath(this.f);
-            Paint paint = this.e;
-            paint.setColor(nwb.w0(nwb.rb, this.d) | (-16777216));
-            canvas.drawRect(rectF, paint);
-            dad dadVar = this.h;
-            if (dadVar != null && dadVar.c(canvas, this.n)) {
-                this.a.postInvalidateOnAnimation();
+    @Override
+    public final void binderDied() {
+        this.E.r(this, "died");
+    }
+
+    @Override
+    public final void onBindingDied(ComponentName componentName) {
+        this.E.r(this, "died");
+    }
+
+    @Override
+    public final void onNullBinding(ComponentName componentName) {
+        this.E.r(this, "no binding");
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        wq5 wq5Var;
+        String str;
+        synchronized (this.E.a) {
+            if (this.n) {
+                return;
             }
-            canvas.restore();
-        }
-    }
-
-    public final void c(int i) {
-        y9d y9dVar = this.c;
-        if (y9dVar != null && i > 0) {
-            this.n = i;
-            y9dVar.m(i);
-            if (!this.r) {
-                this.r = true;
-                y9dVar.k(jad.a(this.d, true));
-                dad dadVar = this.h;
-                if (dadVar == null) {
-                    dadVar = new dad(this, bm.p);
-                    this.h = dadVar;
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface != null && (queryLocalInterface instanceof wq5)) {
+                    wq5Var = (wq5) queryLocalInterface;
+                } else {
+                    ?? obj = new Object();
+                    obj.a = iBinder;
+                    wq5Var = obj;
                 }
-                dadVar.b(y9dVar);
-                this.h.q(true);
-                s9d.u(y9dVar);
+                try {
+                    try {
+                        wq5Var.v(o.b());
+                        this.d = wq5Var;
+                        if (o21.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            if (this.b) {
+                                str = " (app zygote)";
+                            } else {
+                                str = "";
+                            }
+                            sb.append(str);
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                wq5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.E.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.E.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.E.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
             }
         }
     }
 
     @Override
-    public final void i() {
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void j() {
-        cz2 cz2Var = this.a;
-        cz2Var.requestLayout();
-        cz2Var.invalidate();
-    }
-
-    @Override
-    public final void b(boolean z) {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void setCursor(String str) {
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.E.r(this, "died");
     }
 }

@@ -1,16 +1,14 @@
 package defpackage;
 
-import java.io.File;
-public final class h5d {
-    public String a;
-    public int b;
-    public int c;
-    public File d;
-    public final File e;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class h5d extends FrameLayout implements bwb {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.a7));
+    }
 
-    public h5d(File file, File file2, String str) {
-        this.a = str;
-        this.d = file;
-        this.e = file2;
+    @Override
+    public final void updateColors() {
     }
 }

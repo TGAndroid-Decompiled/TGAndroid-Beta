@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class fl0 {
-    public final Context a;
+import android.graphics.Bitmap;
+public final class fl0 extends bc3 {
+    public Bitmap a;
+    public final hl0 b;
 
-    public fl0(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.a = context;
-                return;
-            default:
-                context.getClass();
-                this.a = context;
-                return;
-        }
+    public fl0(hl0 hl0Var) {
+        this.b = hl0Var;
     }
 
-    public static int a(defpackage.ur4 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl0.a(ur4):int");
+    @Override
+    public final void clear() {
+        this.a = null;
+        super.clear();
+    }
+
+    @Override
+    public final void release() {
+        this.b.o(this);
     }
 }

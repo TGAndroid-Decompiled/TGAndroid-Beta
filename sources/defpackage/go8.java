@@ -1,92 +1,152 @@
 package defpackage;
 
-import android.os.Handler;
-public final class go8 implements jac {
-    public final v0a a;
-    public final dq4 b = new dq4((byte) 2);
-    public final zl7 c = new zl7();
-    public long d = -9223372036854775807L;
-    public final ho8 e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class go8 extends jab {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = djc.t0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final ewb i;
 
-    public go8(ho8 ho8Var, j37 j37Var) {
-        this.e = ho8Var;
-        this.a = new v0a(j37Var, null, null);
+    public go8(ewb ewbVar, boolean z) {
+        this.h = z;
+        this.i = ewbVar;
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, iac iacVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, iacVar);
-        while (this.a.A(false)) {
-            zl7 zl7Var = this.c;
-            zl7Var.clear();
-            if (this.a.F(this.b, zl7Var, 0, false) == -4) {
-                zl7Var.c();
-            } else {
-                zl7Var = null;
-            }
-            if (zl7Var != null) {
-                long j4 = zl7Var.e;
-                xl7 a = this.e.c.a(zl7Var);
-                if (a != null) {
-                    o74 o74Var = (o74) a.a[0];
-                    String str = o74Var.a;
-                    String str2 = o74Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = wkc.W(wkc.r(o74Var.e));
-                        } catch (c68 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            fo8 fo8Var = new fo8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, fo8Var));
-                        }
-                    }
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
+        float f;
+        int i2;
+        int M = am.M(10.0f);
+        int M2 = ((am.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += am.M(1.0f);
+        }
+        int i3 = M2;
+        boolean z = this.h;
+        if (z) {
+            i = jwb.p9;
+        } else {
+            i = jwb.pa;
+        }
+        int w0 = jwb.w0(i, this.i);
+        Paint paint = this.b;
+        paint.setColor(w0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i3, M, i3 + M);
+        float f2 = this.g;
+        float f3 = 0.5f;
+        if (f2 < 0.5f) {
+            f = gp9.e(f2, 0.5f, 1.0f, 35.0f);
+        } else {
+            f = ((f2 - 0.5f) * 35.0f) / 0.5f;
+        }
+        int i4 = (int) f;
+        int i5 = 0;
+        while (i5 < 3) {
+            int M3 = am.M(9.2f);
+            float f4 = f3;
+            float f5 = this.g;
+            float M4 = (M3 + (am.M(5.0f) * i5)) - (am.M(5.0f) * f5);
+            if (i5 == 2) {
+                paint.setAlpha(Math.min(255, (int) ((f5 * 255.0f) / f4)));
+            } else if (i5 == 0) {
+                if (f5 > f4) {
+                    paint.setAlpha((int) ((1.0f - ((f5 - f4) / f4)) * 255.0f));
+                } else {
+                    paint.setAlpha(255);
                 }
-            }
-        }
-        v0a v0aVar = this.a;
-        r0a r0aVar = v0aVar.a;
-        synchronized (v0aVar) {
-            int i4 = v0aVar.s;
-            if (i4 == 0) {
-                j2 = -1;
             } else {
-                j2 = v0aVar.j(i4);
+                paint.setAlpha(255);
             }
+            canvas.drawCircle(M4, (M / 2) + i3, am.M(1.2f), paint);
+            i5++;
+            f3 = f4;
         }
-        r0aVar.b(j2);
+        paint.setAlpha(255);
+        canvas.drawArc(rectF, i4, 360 - (i4 << 1), true, paint);
+        if (z) {
+            i2 = jwb.d6;
+        } else {
+            i2 = jwb.s8;
+        }
+        paint.setColor(jwb.x0(null, i2, false));
+        canvas.drawCircle(am.M(4.0f), ((M / 2) + i3) - am.M(2.0f), am.M(1.0f), paint);
+        f();
     }
 
     @Override
-    public final void b(z58 z58Var, int i, int i2) {
-        this.a.b(z58Var, i, 0);
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
+    }
+
+    public final void f() {
+        if (this.e) {
+            if (!ru7.f(this.c).g()) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (j > 50) {
+                    j = 50;
+                }
+                float f = this.g;
+                if (f >= 1.0f) {
+                    f = 0.0f;
+                    this.g = 0.0f;
+                }
+                float f2 = (((float) j) / 300.0f) + f;
+                this.g = f2;
+                if (f2 > 1.0f) {
+                    this.g = 1.0f;
+                }
+                a();
+                return;
+            }
+            am.g3(new ok8(this, (byte) 9), 100L);
+        }
     }
 
     @Override
-    public final int c(i93 i93Var, int i, boolean z) {
-        return this.a.c(i93Var, i, z);
+    public final int getIntrinsicHeight() {
+        return am.M(18.0f);
     }
 
     @Override
-    public final void e(int i, z58 z58Var) {
-        b(z58Var, i, 0);
+    public final int getIntrinsicWidth() {
+        return am.M(20.0f);
     }
 
     @Override
-    public final int f(i93 i93Var, int i, boolean z) {
-        return c(i93Var, i, z);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void g(ur4 ur4Var) {
-        this.a.g(ur4Var);
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final void d(long j) {
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

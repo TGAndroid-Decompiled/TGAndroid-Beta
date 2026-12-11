@@ -1,64 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class kjd extends c4 {
-    public static final Parcelable.Creator<kjd> CREATOR = new rid((byte) 10);
-    public double a;
-    public boolean b;
-    public int c;
-    public us d;
-    public int e;
-    public aod f;
-    public double h;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
+public final class kjd extends h55 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof kjd)) {
-            return false;
-        }
-        kjd kjdVar = (kjd) obj;
-        if (this.a == kjdVar.a && this.b == kjdVar.b && this.c == kjdVar.c && bf1.d(this.d, kjdVar.d) && this.e == kjdVar.e) {
-            aod aodVar = this.f;
-            if (bf1.d(aodVar, aodVar) && this.h == kjdVar.h) {
-                return true;
-            }
-        }
-        return false;
+    public kjd(int i, qg4 qg4Var, n55 n55Var, o55 o55Var, Context context, Looper looper) {
+        super(4, qg4Var, n55Var, o55Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+        }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        double d = this.a;
-        r7f.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        r7f.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        r7f.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        r7f.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        r7f.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        r7f.s(parcel, r);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        if (queryLocalInterface instanceof jqf) {
+            return (jqf) queryLocalInterface;
+        }
+        return new jqf(iBinder);
+    }
+
+    @Override
+    public final hb4[] f() {
+        return byd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

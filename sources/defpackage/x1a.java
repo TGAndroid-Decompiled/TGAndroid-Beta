@@ -1,41 +1,33 @@
 package defpackage;
+public class x1a extends c2 implements a03 {
+    public final dz2 e;
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class x1a extends z1a {
-    public final TLRPC.User b;
-
-    public x1a(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
+    public x1a(dz2 dz2Var, qz2 qz2Var) {
+        super(qz2Var, true);
+        this.e = dz2Var;
     }
 
     @Override
-    public final String b() {
-        return bkc.r(this.b);
+    public final boolean A() {
+        return true;
     }
 
     @Override
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id == njc.h(njc.t0).e()) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", user.id);
-            bundle.putBoolean("my_profile", true);
-            eVar.presentFragment(new ProfileActivity(bundle, null));
-            return;
+    public void f(Object obj) {
+        vfc.c(zye.a(this.e), s7e.a(obj));
+    }
+
+    @Override
+    public void g(Object obj) {
+        this.e.resumeWith(s7e.a(obj));
+    }
+
+    @Override
+    public final a03 getCallerFrame() {
+        dz2 dz2Var = this.e;
+        if (dz2Var instanceof a03) {
+            return (a03) dz2Var;
         }
-        eVar.presentFragment(ProfileActivity.a3(user.id));
-    }
-
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        zc0 zc0Var = new zc0((iwb) null);
-        TLRPC.User user = this.b;
-        zc0Var.q(user);
-        imageReceiver.U(user, zc0Var, null);
+        return null;
     }
 }

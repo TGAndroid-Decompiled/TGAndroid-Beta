@@ -6,26 +6,26 @@ import android.widget.FrameLayout;
 public final class j91 extends FrameLayout {
     public final byte a;
     public int b;
-    public final zu7 c;
+    public final nu7 c;
 
-    public j91(zu7 zu7Var, Context context, byte b) {
+    public j91(nu7 nu7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.c = zu7Var;
+        this.c = nu7Var;
         this.b = -1;
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.a;
-        zu7 zu7Var = this.c;
+        nu7 nu7Var = this.c;
         switch (b) {
             case 0:
                 super.onLayout(z, i, i2, i3, i4);
                 int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
                 if (this.b != measuredWidth) {
                     this.b = measuredWidth;
-                    ((v91) zu7Var).M.f();
+                    ((v91) nu7Var).M.f();
                     return;
                 }
                 return;
@@ -33,20 +33,20 @@ public final class j91 extends FrameLayout {
                 super.onLayout(z, i, i2, i3, i4);
                 int i5 = i4 - i2;
                 int i6 = this.b;
-                if (i6 != -1 && Math.abs(i6 - i5) > bm.M(20.0f)) {
-                    pf2 pf2Var = (pf2) zu7Var;
-                    pf2Var.b.C0(pf2Var.W - 1);
+                if (i6 != -1 && Math.abs(i6 - i5) > am.M(20.0f)) {
+                    of2 of2Var = (of2) nu7Var;
+                    of2Var.b.C0(of2Var.W - 1);
                 }
                 this.b = i5;
                 return;
             default:
                 super.onLayout(z, i, i2, i3, i4);
-                Point point = bm.q;
+                Point point = am.q;
                 int i7 = point.x + point.y;
                 int i8 = this.b;
                 if (i8 > 0 && i8 != i7) {
                     setVisibility(8);
-                    fg5 fg5Var = (fg5) zu7Var;
+                    fg5 fg5Var = (fg5) nu7Var;
                     fg5Var.y = false;
                     fg5Var.a();
                 }

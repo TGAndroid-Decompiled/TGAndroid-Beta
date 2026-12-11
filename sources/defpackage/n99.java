@@ -1,29 +1,9 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class n99 implements Interpolator {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final Interpolator d;
-
-    public n99(boolean z, float f, float f2, Interpolator interpolator) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = interpolator;
-    }
-
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class n99 extends CharacterStyle {
     @Override
-    public final float getInterpolation(float f) {
-        boolean z = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        Interpolator interpolator = this.d;
-        float f4 = (f - f2) / (f3 - f2);
-        if (z) {
-            return 1.0f - interpolator.getInterpolation(1.0f - r2f.a(f4, 0.0f, 1.0f));
-        }
-        return interpolator.getInterpolation(r2f.a(f4, 0.0f, 1.0f));
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

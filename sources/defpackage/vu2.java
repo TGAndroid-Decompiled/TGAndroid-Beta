@@ -1,46 +1,62 @@
 package defpackage;
+public final class vu2 implements Runnable {
+    public final byte a;
+    public final e37 b;
+    public final d27 c;
 
-import java.util.ArrayList;
-public final class vu2 extends e8d {
-    public final byte b;
-
-    public vu2(String str, y7d y7dVar, int i, byte b) {
-        super(str, y7dVar, i);
-        this.b = b;
+    public vu2(e37 e37Var, d27 d27Var, byte b) {
+        this.a = b;
+        this.b = e37Var;
+        this.c = d27Var;
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        y7d y7dVar = this.a;
+    public final void run() {
+        byte b = this.a;
+        d27 d27Var = this.c;
+        e37 e37Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    y7dVar.b();
-                    return;
-                } catch (z7d e) {
-                    hl4 hl4Var = y7dVar.d;
-                    hl4Var.d(e);
-                    ArrayList arrayList = (ArrayList) hl4Var.s();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        f95 f95Var = (f95) obj;
-                        try {
-                            try {
-                                bm.f3(new av6(f95Var.c, (y7d) hl4Var.b, f95Var.a, "connect error: ".concat(g95.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
+                if (!e37Var.i()) {
+                    if (e37Var.x) {
+                        if (!e37.j(d27Var)) {
+                            if (e37Var.h(d27Var)) {
+                                e37Var.x = false;
                             }
-                        } catch (Throwable unused2) {
-                            f95Var.getClass();
+                        } else {
+                            return;
                         }
                     }
+                    e37Var.e.getClass();
                     return;
                 }
+                return;
+            case 1:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 1, y47.X(new k47((byte) 7)));
+                return;
+            case 2:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 9, y47.X(new k47((byte) 12)));
+                return;
+            case 3:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 7, y47.X(new k47((byte) 9)));
+                return;
+            case 4:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 12, y47.X(new k47((byte) 11)));
+                return;
+            case 5:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 11, y47.X(new k47((byte) 8)));
+                return;
+            case 6:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 3, y47.X(new k47((byte) 13)));
+                return;
+            case 7:
+                e37Var.g.S(d27Var, Integer.MIN_VALUE, 1, y47.X(new k47((byte) 7)));
+                return;
+            case 8:
+                e37Var.g.Q(d27Var, Integer.MIN_VALUE);
+                return;
             default:
-                y7dVar.d();
+                e37Var.g.Q(d27Var, Integer.MIN_VALUE);
                 return;
         }
     }

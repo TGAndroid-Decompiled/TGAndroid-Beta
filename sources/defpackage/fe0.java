@@ -13,11 +13,11 @@ public final class fe0 implements cc1 {
 
     public final void b() {
         for (ee0 ee0Var : this.a) {
-            or3 or3Var = ee0Var.f;
-            if (or3Var != null) {
-                or3Var.dispose();
+            nr3 nr3Var = ee0Var.f;
+            if (nr3Var != null) {
+                nr3Var.dispose();
             } else {
-                hx5.e("handle");
+                fx5.e("handle");
                 throw null;
             }
         }

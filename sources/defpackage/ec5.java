@@ -1,5 +1,5 @@
 package defpackage;
-public final class ec5 extends je3 {
+public final class ec5 extends he3 {
     public final xe5 F;
 
     public ec5(xe5 xe5Var) {
@@ -7,7 +7,7 @@ public final class ec5 extends je3 {
     }
 
     @Override
-    public final void P(ig9 ig9Var) {
+    public final void P(zf9 zf9Var) {
         xe5 xe5Var = this.F;
         xe5Var.F1.invalidate();
         xe5Var.P3.invalidate();

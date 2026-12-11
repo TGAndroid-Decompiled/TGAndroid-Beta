@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.FragmentContextView;
-public final class hk3 extends FragmentContextView {
-    public final byte X0;
-    public final bm3 Y0;
+import android.view.View;
+public final class hk3 extends ro {
+    public final byte b;
+    public final am3 c;
 
-    public hk3(bm3 bm3Var, Context context, bm3 bm3Var2, byte b) {
-        super(context, bm3Var2, true);
-        this.X0 = b;
+    public hk3(am3 am3Var, byte b) {
+        super("animationValue", (byte) 0);
+        this.b = b;
         switch (b) {
             case 1:
-                this.Y0 = bm3Var;
-                super(context, bm3Var2, false);
+                this.c = am3Var;
+                super("viewPagerTranslation", (byte) 0);
                 return;
             default:
-                this.Y0 = bm3Var;
+                this.c = am3Var;
                 return;
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        boolean z = false;
-        bm3 bm3Var = this.Y0;
-        switch (b) {
+    public final void c(Object obj, float f) {
+        switch (this.b) {
             case 0:
-                em3 em3Var = bm3Var.L1;
-                FrameLayout frameLayout = bm3Var.I1;
-                if (i == 0) {
-                    z = true;
-                }
-                em3Var.j(frameLayout, z, true);
+                ((am3) obj).X4(f);
                 return;
             default:
-                em3 em3Var2 = bm3Var.L1;
-                FrameLayout frameLayout2 = bm3Var.K1;
-                if (i == 0) {
-                    z = true;
-                }
-                em3Var2.j(frameLayout2, z, true);
+                am3 am3Var = this.c;
+                am3Var.J0 = f;
+                ((View) obj).setTranslationY(am3Var.K0 + f);
+                am3Var.b3();
                 return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        byte b = this.b;
+        am3 am3Var = this.c;
+        switch (b) {
+            case 0:
+                am3 am3Var2 = (am3) obj;
+                return Float.valueOf(am3Var.O);
+            default:
+                View view = (View) obj;
+                return Float.valueOf(am3Var.J0);
         }
     }
 }

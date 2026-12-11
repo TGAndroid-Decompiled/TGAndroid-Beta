@@ -4,8 +4,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class df5 extends gf9 {
-    public ue2 c;
+public final class df5 extends xe9 {
+    public te2 c;
     public final int d;
     public ArrayList h;
     public tc5 n;
@@ -14,14 +14,14 @@ public final class df5 extends gf9 {
     public final ArrayList f = new ArrayList();
     public boolean s = false;
 
-    public df5(ue2 ue2Var, int i, xe5 xe5Var) {
-        this.c = ue2Var;
+    public df5(te2 te2Var, int i, xe5 xe5Var) {
+        this.c = te2Var;
         this.d = i;
         this.r = xe5Var;
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
+    public final boolean D(zf9 zf9Var) {
         return false;
     }
 
@@ -43,7 +43,7 @@ public final class df5 extends gf9 {
         }
     }
 
-    public final void G(hf9 hf9Var, boolean z) {
+    public final void G(ye9 ye9Var, boolean z) {
         if (this.c == null) {
             return;
         }
@@ -53,28 +53,28 @@ public final class df5 extends gf9 {
             ArrayList arrayList3 = new ArrayList(arrayList2);
             ArrayList arrayList4 = new ArrayList(arrayList);
             arrayList2.clear();
-            ue2 ue2Var = this.c;
-            if (!ue2Var.b.rtmp_stream) {
-                arrayList2.addAll(ue2Var.g);
+            te2 te2Var = this.c;
+            if (!te2Var.b.rtmp_stream) {
+                arrayList2.addAll(te2Var.g);
             }
             arrayList.clear();
-            ue2 ue2Var2 = this.c;
-            if (!ue2Var2.b.rtmp_stream) {
-                arrayList.addAll(ue2Var2.f);
+            te2 te2Var2 = this.c;
+            if (!te2Var2.b.rtmp_stream) {
+                arrayList.addAll(te2Var2.f);
             }
-            x58.a(new af5(this, arrayList4, arrayList3), true).c(this);
-            bm.Y3(hf9Var);
+            m58.a(new af5(this, arrayList4, arrayList3), true).c(this);
+            am.Y3(ye9Var);
             return;
         }
         arrayList2.clear();
-        ue2 ue2Var3 = this.c;
-        if (!ue2Var3.b.rtmp_stream) {
-            arrayList2.addAll(ue2Var3.g);
+        te2 te2Var3 = this.c;
+        if (!te2Var3.b.rtmp_stream) {
+            arrayList2.addAll(te2Var3.g);
         }
         arrayList.clear();
-        ue2 ue2Var4 = this.c;
-        if (!ue2Var4.b.rtmp_stream) {
-            arrayList.addAll(ue2Var4.f);
+        te2 te2Var4 = this.c;
+        if (!te2Var4.b.rtmp_stream) {
+            arrayList.addAll(te2Var4.f);
         }
         f();
     }
@@ -85,42 +85,42 @@ public final class df5 extends gf9 {
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         TLRPC.GroupCallParticipant groupCallParticipant;
-        ve2 ve2Var;
-        cf5 cf5Var = (cf5) ig9Var.a;
-        ve2 ve2Var2 = cf5Var.f;
+        ue2 ue2Var;
+        cf5 cf5Var = (cf5) zf9Var.a;
+        ue2 ue2Var2 = cf5Var.f;
         ArrayList arrayList = this.e;
         if (i < arrayList.size()) {
-            ve2Var = (ve2) arrayList.get(i);
-            groupCallParticipant = ((ve2) arrayList.get(i)).a;
+            ue2Var = (ue2) arrayList.get(i);
+            groupCallParticipant = ((ue2) arrayList.get(i)).a;
         } else {
             int size = i - arrayList.size();
             ArrayList arrayList2 = this.f;
             if (size < arrayList2.size()) {
                 groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
-                ve2Var = null;
+                ue2Var = null;
             } else {
                 return;
             }
         }
-        cf5Var.e(ve2Var, groupCallParticipant);
-        if (ve2Var2 != null && !ve2Var2.equals(ve2Var) && cf5Var.L && cf5Var.getRenderer() != null) {
+        cf5Var.e(ue2Var, groupCallParticipant);
+        if (ue2Var2 != null && !ue2Var2.equals(ue2Var) && cf5Var.L && cf5Var.getRenderer() != null) {
             cf5Var.b(false);
-            if (ve2Var != null) {
+            if (ue2Var != null) {
                 cf5Var.b(true);
             }
         } else if (cf5Var.L) {
-            if (cf5Var.getRenderer() == null && ve2Var != null && this.s) {
+            if (cf5Var.getRenderer() == null && ue2Var != null && this.s) {
                 cf5Var.b(true);
-            } else if (cf5Var.getRenderer() != null && ve2Var == null) {
+            } else if (cf5Var.getRenderer() != null && ue2Var == null) {
                 cf5Var.b(false);
             }
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        return new ig9(new cf5(this, viewGroup.getContext()));
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        return new zf9(new cf5(this, viewGroup.getContext()));
     }
 }

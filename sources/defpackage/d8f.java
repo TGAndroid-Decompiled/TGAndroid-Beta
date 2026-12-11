@@ -1,19 +1,17 @@
 package defpackage;
+public final class d8f implements fy7 {
+    public static final d8f a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class d8f {
-    public static void a(tp5 tp5Var) {
-        if (tp5Var != null) {
-            try {
-                sp5 sp5Var = (sp5) tp5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                sp5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

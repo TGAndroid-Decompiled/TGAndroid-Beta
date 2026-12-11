@@ -1,109 +1,73 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class j6c extends FrameLayout {
-    public final byte a;
-    public float b;
-    public boolean c;
-    public Object d;
+import android.view.MotionEvent;
+import android.view.View;
+public abstract class j6c extends View {
+    public final k6c a;
+    public xkc b;
+    public final ewb c;
+    public int d;
 
-    public j6c(Context context, byte b) {
+    public j6c(int i, ewb ewbVar, Context context) {
         super(context);
-        this.a = b;
+        this.c = ewbVar;
+        k6c k6cVar = new k6c(i, this, ewbVar, false);
+        this.a = k6cVar;
+        k6cVar.s = new hub(this, (byte) 12);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
-            case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                int i = 1;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                TextView textView = (TextView) this.d;
-                float interpolation = t63.f.getInterpolation(f) * bm.M(8.0f);
-                if (kh6.a0) {
-                    i = -1;
-                }
-                textView.setTranslationX(interpolation * i);
-                invalidate();
-                return;
+        super.dispatchDraw(canvas);
+        ewb ewbVar = this.c;
+        if (ewbVar != null) {
+            ewbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        } else {
+            jwb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
         }
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
     }
 
     @Override
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
-                    }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new whb(this, (byte) 9));
-                            ((ValueAnimator) this.d).addListener(new tcb(this, (byte) 12));
-                            k10.o(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setPressed(z);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(33.0f), 1073741824));
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
+            return false;
         }
+        return true;
+    }
+
+    public void set(ca7 ca7Var) {
+        k6c k6cVar = this.a;
+        k6cVar.e(ca7Var);
+        if (isAttachedToWindow()) {
+            k6cVar.a();
+        }
+    }
+
+    public void setBackgroundHeight(int i) {
+        this.d = i;
+    }
+
+    public void setOnTopicClickListener(xkc xkcVar) {
+        this.b = xkcVar;
     }
 }

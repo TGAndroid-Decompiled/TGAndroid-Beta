@@ -1,4 +1,36 @@
 package defpackage;
-public abstract class hed extends pdd implements ied {
-    public static final int i = 0;
+
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class hed implements Runnable {
+    private final TaskCompletionSource a;
+
+    public hed() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public hed(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
 }

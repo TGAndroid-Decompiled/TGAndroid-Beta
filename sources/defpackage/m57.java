@@ -1,10 +1,12 @@
 package defpackage;
-public interface m57 {
-    m57 a();
+public final class m57 {
+    public final bi0 a;
+    public final h57 b;
+    public final l57 c;
 
-    m57 b();
-
-    m57 c(zrf zrfVar);
-
-    ai0 d(yy6 yy6Var);
+    public m57(bi0 bi0Var, h57 h57Var, l57 l57Var) {
+        this.a = bi0Var;
+        this.b = h57Var;
+        this.c = l57Var;
+    }
 }

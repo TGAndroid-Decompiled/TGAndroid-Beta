@@ -1,44 +1,38 @@
 package defpackage;
-public final class b2f extends yfe {
-    private static final b2f zzb;
-    private int zzd;
-    private wge zze = koe.e;
-    private String zzf = "";
-    private boolean zzg;
-
-    static {
-        b2f b2fVar = new b2f();
-        zzb = b2fVar;
-        yfe.k(b2f.class, b2fVar);
-    }
-
-    public static void n(b2f b2fVar, boolean z) {
-        b2fVar.zzd |= 2;
-        b2fVar.zzg = z;
-    }
-
-    public static b2f o() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new aee(zzb);
-                }
-                return new b2f();
-            }
-            return new qoe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", r1f.class, "zzf", "zzg"});
+public abstract class b2f {
+    public static int a(cl0 cl0Var, boolean z) {
+        byte b;
+        int i = cl0Var.b;
+        int i2 = cl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-        return (byte) 1;
+        byte[][] bArr = (byte[][]) cl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
+        }
+        return i3;
     }
 }

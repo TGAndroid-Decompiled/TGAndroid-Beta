@@ -1,55 +1,102 @@
 package defpackage;
 
-import android.app.Activity;
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 public final class ly2 implements View.OnClickListener {
     public final byte a;
-    public final yy2 b;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-    public ly2(yy2 yy2Var, byte b) {
-        this.a = b;
-        this.b = yy2Var;
+    public ly2(ry2 ry2Var, ArrayList arrayList, boolean z) {
+        this.a = (byte) 0;
+        this.c = ry2Var;
+        this.d = arrayList;
+        this.b = z;
     }
 
     @Override
     public final void onClick(View view) {
+        String str;
         byte b = this.a;
-        yy2 yy2Var = this.b;
+        boolean z = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                yy2Var.K = false;
-                yy2Var.z.invalidate();
-                yy2Var.b();
+                ArrayList arrayList = (ArrayList) obj;
+                vy2 vy2Var = ((ry2) obj2).a;
+                if (vy2Var.w != null && vy2Var.l != null) {
+                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
+                    if (intValue == 0) {
+                        vy2Var.l.z(vy2Var.W);
+                    } else if (intValue == 1) {
+                        vy2Var.l.r(vy2Var.W);
+                    } else if (intValue == 2) {
+                        vy2Var.l.r(null);
+                    } else if (intValue == 3) {
+                        vy2Var.l.G(vy2Var.W);
+                    } else if (intValue == 4) {
+                        vy2Var.l.o(vy2Var.W);
+                    } else if (intValue == 5) {
+                        rx6.d0(vy2Var.r).d(2, vy2Var.b0, vy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                    }
+                    vy2Var.d();
+                    return;
+                }
                 return;
             case 1:
-                Activity activity = yy2Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
-                        launchActivity.N().getLastFragment().dismissCurrentDialog();
+                z71 z71Var = (z71) obj2;
+                Runnable runnable = (Runnable) obj;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    if (z) {
+                        str = "lastseen";
+                    } else {
+                        str = "readtime";
                     }
-                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(5)));
+                    Q.presentFragment(new PremiumPreviewFragment(0, str));
+                    z71Var.dismiss();
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
                 }
-                yy2Var.K = false;
-                yy2Var.z.invalidate();
-                yy2Var.b();
                 return;
             case 2:
-                wy2 wy2Var = yy2Var.l;
-                if (wy2Var != null) {
-                    wy2Var.N();
+                Runnable runnable2 = (Runnable) obj2;
+                Runnable runnable3 = (Runnable) obj;
+                if (!z) {
+                    runnable2 = runnable3;
                 }
-                yy2Var.d();
+                runnable2.run();
                 return;
             default:
-                wy2 wy2Var2 = yy2Var.l;
-                if (wy2Var2 != null) {
-                    wy2Var2.p();
+                uj9 uj9Var = (uj9) obj2;
+                Runnable runnable4 = (Runnable) obj;
+                if (z) {
+                    ((era) uj9Var.b).J.p();
                 }
-                yy2Var.d();
+                runnable4.run();
                 return;
         }
+    }
+
+    public ly2(uj9 uj9Var, boolean z, Runnable runnable) {
+        this.a = (byte) 3;
+        this.c = uj9Var;
+        this.b = z;
+        this.d = runnable;
+    }
+
+    public ly2(boolean z, Object obj, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = obj;
+        this.d = runnable;
     }
 }

@@ -55,7 +55,7 @@ public class GlGenericDrawer implements RendererCommon.GlDrawer {
             } else {
                 str2 = "sampler2D";
             }
-            js8.z("uniform ", str2, " tex;\n", sb);
+            zr8.z("uniform ", str2, " tex;\n", sb);
             sb.append(str.replace("sample(", "texture2D(tex, "));
         }
         return sb.toString();

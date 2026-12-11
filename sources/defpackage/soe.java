@@ -1,38 +1,96 @@
 package defpackage;
-public final class soe extends qsf {
-    private static final soe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private sne zzi;
-    private int zzj;
+public final class soe extends lwd {
+    private static volatile p6e zzbg;
+    private static final soe zzbiv;
+    private int zzbb;
+    private String zzbis = "";
+    private long zzbit;
+    private long zzbiu;
+    private int zzya;
 
     static {
-        ?? qsfVar = new qsf();
-        zzb = qsfVar;
-        qsf.e(soe.class, qsfVar);
+        soe soeVar = new soe();
+        zzbiv = soeVar;
+        lwd.c(soe.class, soeVar);
+    }
+
+    public static roe j() {
+        return (roe) ((jwd) zzbiv.a(5));
     }
 
     @Override
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+    public final Object a(int i) {
+        p6e p6eVar;
+        switch (dpe.a[i - 1]) {
+            case 1:
+                return new soe();
+            case 2:
+                return new jwd(zzbiv);
+            case 3:
+                return new u7e(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+            case 4:
+                return zzbiv;
+            case 5:
+                p6e p6eVar2 = zzbg;
+                if (p6eVar2 == null) {
+                    synchronized (soe.class) {
+                        p6e p6eVar3 = zzbg;
+                        p6eVar = p6eVar3;
+                        if (p6eVar3 == null) {
+                            ?? obj = new Object();
+                            zzbg = obj;
+                            p6eVar = obj;
                         }
-                        return zzb;
                     }
-                    return new psf(zzb);
+                    return p6eVar;
                 }
-                return new qsf();
-            }
-            return new nuf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", dl5.h, "zzg", "zzh", "zzi", "zzj", pl2.h});
+                return p6eVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                t8d.b();
+                break;
         }
-        return (byte) 1;
+        return null;
+    }
+
+    public final int e() {
+        return this.zzya;
+    }
+
+    public final boolean f() {
+        if ((this.zzbb & 1) == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final String g() {
+        return this.zzbis;
+    }
+
+    public final long h() {
+        return this.zzbit;
+    }
+
+    public final long i() {
+        return this.zzbiu;
+    }
+
+    public final void k(String str) {
+        this.zzbb |= 2;
+        this.zzbis = str;
+    }
+
+    public final void l(long j) {
+        this.zzbb |= 4;
+        this.zzbit = j;
+    }
+
+    public final void m(long j) {
+        this.zzbb |= 8;
+        this.zzbiu = j;
     }
 }

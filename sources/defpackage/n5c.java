@@ -1,19 +1,123 @@
 package defpackage;
-public final class n5c implements Runnable {
-    public final byte a;
-    public final o5c b;
-    public final String c;
-    public final int d;
 
-    public n5c(o5c o5cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = o5cVar;
-        this.c = str;
-        this.d = i;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.appcompat.widget.Toolbar;
+import java.util.ArrayList;
+public final class n5c implements g87 {
+    public m77 a;
+    public q77 b;
+    public final Toolbar c;
+
+    public n5c(Toolbar toolbar) {
+        this.c = toolbar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n5c.run():void");
+    public final boolean b(imb imbVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final boolean g(q77 q77Var) {
+        Toolbar toolbar = this.c;
+        View view = toolbar.r;
+        if (view instanceof mn2) {
+            ((mn2) view).onActionViewCollapsed();
+        }
+        toolbar.removeView(toolbar.r);
+        toolbar.removeView(toolbar.n);
+        toolbar.r = null;
+        ArrayList arrayList = toolbar.V;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            toolbar.addView((View) arrayList.get(size));
+        }
+        arrayList.clear();
+        this.b = null;
+        toolbar.requestLayout();
+        q77Var.C = false;
+        q77Var.n.p(false);
+        toolbar.t();
+        return true;
+    }
+
+    @Override
+    public final boolean i(q77 q77Var) {
+        Toolbar toolbar = this.c;
+        toolbar.c();
+        ViewParent parent = toolbar.n.getParent();
+        if (parent != toolbar) {
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(toolbar.n);
+            }
+            toolbar.addView(toolbar.n);
+        }
+        View actionView = q77Var.getActionView();
+        toolbar.r = actionView;
+        this.b = q77Var;
+        ViewParent parent2 = actionView.getParent();
+        if (parent2 != toolbar) {
+            if (parent2 instanceof ViewGroup) {
+                ((ViewGroup) parent2).removeView(toolbar.r);
+            }
+            o5c h = Toolbar.h();
+            h.a = (toolbar.E & 112) | 8388611;
+            h.b = (byte) 2;
+            toolbar.r.setLayoutParams(h);
+            toolbar.addView(toolbar.r);
+        }
+        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
+            View childAt = toolbar.getChildAt(childCount);
+            if (((o5c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
+                toolbar.removeViewAt(childCount);
+                toolbar.V.add(childAt);
+            }
+        }
+        toolbar.requestLayout();
+        q77Var.C = true;
+        q77Var.n.p(false);
+        View view = toolbar.r;
+        if (view instanceof mn2) {
+            ((mn2) view).onActionViewExpanded();
+        }
+        toolbar.t();
+        return true;
+    }
+
+    @Override
+    public final void j() {
+        if (this.b != null) {
+            m77 m77Var = this.a;
+            if (m77Var != null) {
+                int size = m77Var.f.size();
+                for (int i = 0; i < size; i++) {
+                    if (this.a.getItem(i) == this.b) {
+                        return;
+                    }
+                }
+            }
+            g(this.b);
+        }
+    }
+
+    @Override
+    public final void k(Context context, m77 m77Var) {
+        q77 q77Var;
+        m77 m77Var2 = this.a;
+        if (m77Var2 != null && (q77Var = this.b) != null) {
+            m77Var2.d(q77Var);
+        }
+        this.a = m77Var;
+    }
+
+    @Override
+    public final void e(m77 m77Var, boolean z) {
     }
 }

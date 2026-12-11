@@ -1,23 +1,23 @@
 package defpackage;
+public final class aic extends tz2 {
+    public static final aic c = new tz2();
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-public final class aic extends ColorDrawable {
-    public final int a;
-    public final iwb b;
-
-    public aic(int i, iwb iwbVar) {
-        super(nwb.w0(i, iwbVar));
-        this.a = i;
-        this.b = iwbVar;
+    @Override
+    public final void c(qz2 qz2Var, Runnable runnable) {
+        ye3.d.c.b(runnable, true);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int w0 = nwb.w0(this.a, this.b);
-        if (getColor() != w0) {
-            setColor(w0);
+    public final tz2 e(int i) {
+        m1f.a(i);
+        if (i >= hsb.d) {
+            return this;
         }
-        super.draw(canvas);
+        return super.e(i);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

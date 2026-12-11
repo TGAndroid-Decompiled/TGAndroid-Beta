@@ -28,17 +28,17 @@ public final class sg5 extends TextView {
     @Override
     public final void onDraw(Canvas canvas) {
         int i;
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         ud5 ud5Var = this.b;
         int i2 = ud5Var.m1;
         Paint[] paintArr = this.a;
         paintArr[i2].setAlpha(255);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[ud5Var.m1]);
+        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paintArr[ud5Var.m1]);
         float f = ud5Var.l1;
         if (f > 0.0f && (i = ud5Var.m1 + 1) < paintArr.length) {
             paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[ud5Var.m1 + 1]);
+            canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paintArr[ud5Var.m1 + 1]);
         }
         super.onDraw(canvas);
     }

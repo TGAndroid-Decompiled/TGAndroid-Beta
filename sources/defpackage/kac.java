@@ -1,115 +1,61 @@
 package defpackage;
-public final class kac {
-    public final bac a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
 
-    public kac(bac bacVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+import java.util.Arrays;
+public final class kac {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final z9c b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
+
+    static {
+        String str = nkc.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
+    }
+
+    public kac(z9c z9cVar, boolean z, int[] iArr, boolean[] zArr) {
         boolean z2;
-        boolean z3;
-        if (iArr.length == jArr2.length) {
+        int i2 = z9cVar.a;
+        this.a = i2;
+        boolean z3 = false;
+        if (i2 == iArr.length && i2 == zArr.length) {
             z2 = true;
         } else {
             z2 = false;
         }
-        p5f.f(z2);
-        if (jArr.length == jArr2.length) {
+        g5f.f(z2);
+        this.b = z9cVar;
+        if (z && i2 > 1) {
             z3 = true;
-        } else {
-            z3 = false;
         }
-        p5f.f(z3);
-        p5f.f(iArr2.length == jArr2.length);
-        this.a = bacVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | 536870912;
-        }
+        this.c = z3;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return wkc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int g = js8.g(length, i, 2, i);
-            if (jArr[iArr[g]] <= j) {
-                i = g + 1;
-                i2 = g;
-            } else {
-                length = g - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
-    }
-
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        if (this.j) {
-            return wkc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int g = js8.g(length, i, 2, i);
-            if (jArr[iArr[g]] >= j) {
-                length = g - 1;
-                i2 = g;
-            } else {
-                i = g + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && kac.class == obj.getClass()) {
+                kac kacVar = (kac) obj;
+                if (this.c == kacVar.c && this.b.equals(kacVar.b) && Arrays.equals(this.d, kacVar.d) && Arrays.equals(this.e, kacVar.e)) {
+                    return true;
                 }
-                i2 = i3;
+                return false;
             }
+            return false;
         }
-        return iArr[i2];
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.d);
+        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

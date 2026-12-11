@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class bc5 extends sf9 {
+public final class bc5 extends jf9 {
     public final xe5 a;
 
     public bc5(xe5 xe5Var) {
@@ -11,7 +11,7 @@ public final class bc5 extends sf9 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, fg9 fg9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
         int i;
         int S = RecyclerView.S(view);
         if (S >= 0) {
@@ -27,11 +27,11 @@ public final class bc5 extends sf9 {
                 }
                 int i4 = i3 % i;
                 if (i4 == 0) {
-                    rect.right = bm.M(2.0f);
+                    rect.right = am.M(2.0f);
                 } else if (i4 == i - 1) {
-                    rect.left = bm.M(2.0f);
+                    rect.left = am.M(2.0f);
                 } else {
-                    rect.left = bm.M(1.0f);
+                    rect.left = am.M(1.0f);
                 }
             }
         }

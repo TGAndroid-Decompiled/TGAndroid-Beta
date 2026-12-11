@@ -23,7 +23,7 @@ public final class eo2 extends EditTextBoldCursor {
         switch (this.N1) {
             case 1:
                 boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = bm.M(40.0f) + rect.bottom;
+                rect.bottom = am.M(40.0f) + rect.bottom;
                 return globalVisibleRect;
             default:
                 return super.getGlobalVisibleRect(rect, point);
@@ -51,7 +51,7 @@ public final class eo2 extends EditTextBoldCursor {
                 if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
                     int i = this.O1 + 1;
                     if (editTextBoldCursorArr[i].isFocused()) {
-                        bm.H3(editTextBoldCursorArr[i]);
+                        am.H3(editTextBoldCursorArr[i]);
                     } else {
                         editTextBoldCursorArr[i].requestFocus();
                     }
@@ -65,7 +65,7 @@ public final class eo2 extends EditTextBoldCursor {
                     requestFocus();
                     return false;
                 }
-                bm.H3(this);
+                am.H3(this);
                 return super.onTouchEvent(motionEvent);
         }
     }

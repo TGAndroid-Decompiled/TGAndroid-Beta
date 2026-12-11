@@ -1,42 +1,17 @@
 package defpackage;
+public final class lxe implements fy7 {
+    public static final lxe a = new Object();
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-public abstract class lxe {
-    public static ae4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        o5f.h(googleSignInOptions);
-        return new k55(context, x50.a, googleSignInOptions, new j55(new zrf((byte) 13), Looper.getMainLooper()));
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
     }
 
-    public static Task b(Intent intent) {
-        i65 i65Var;
-        GoogleSignInAccount googleSignInAccount;
-        ui0 ui0Var = eid.a;
-        Status status = Status.h;
-        if (intent == null) {
-            i65Var = new i65(null, status);
-        } else {
-            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
-            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
-            if (googleSignInAccount2 == null) {
-                if (status2 != null) {
-                    status = status2;
-                }
-                i65Var = new i65(null, status);
-            } else {
-                i65Var = new i65(googleSignInAccount2, Status.e);
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        Status status3 = i65Var.a;
-        if (status3.b() && (googleSignInAccount = i65Var.b) != null) {
-            return Tasks.forResult(googleSignInAccount);
-        }
-        return Tasks.forException(d0e.a(status3));
+        throw new ClassCastException();
     }
 }

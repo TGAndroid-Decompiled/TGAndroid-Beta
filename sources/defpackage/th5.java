@@ -19,8 +19,8 @@ public final class th5 implements Runnable {
                 ei5Var.finishFragment();
                 return;
             case 1:
-                ei5Var.k0();
-                ei5Var.g0();
+                ei5Var.l0();
+                ei5Var.h0();
                 return;
             case 2:
                 ei5Var.getClass();

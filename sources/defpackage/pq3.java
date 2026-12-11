@@ -1,86 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-public final class pq3 extends ReplacementSpan {
-    public final long a;
-    public final int b;
-    public int c;
+import android.graphics.LinearGradient;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class pq3 extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
+    public final Object b;
 
-    public pq3(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public pq3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        float f3;
-        pq3 pq3Var = this;
-        CharSequence charSequence2 = charSequence;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int color = paint.getColor();
-        float f4 = i4;
-        float textSize = f4 - (paint.getTextSize() * 0.35f);
-        paint.setColor(pq3Var.b);
-        int i7 = i;
-        while (i7 < i2) {
-            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
-            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
-                charCount++;
-            }
-            float f5 = f4;
-            float w = j07.w((float) ((uptimeMillis - pq3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
-            if (w > 0.0f) {
-                float measureText = paint.measureText(charSequence2, i, i7) + f;
-                float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = w - 1.0f;
-                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
-                float min = 1.0f - Math.min(1.0f, w * 1.6f);
-                float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
-                if (!(charSequence2 instanceof Spanned)) {
-                    f2 = alpha;
-                    f3 = 1.0f;
-                } else {
-                    f2 = alpha;
-                    nq3[] nq3VarArr = (nq3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, nq3.class);
-                    int length = nq3VarArr.length;
-                    int i8 = 0;
-                    float f8 = 1.0f;
-                    while (i8 < length) {
-                        nq3[] nq3VarArr2 = nq3VarArr;
-                        f8 *= nq3VarArr2[i8].a(uptimeMillis);
-                        i8++;
-                        nq3VarArr = nq3VarArr2;
-                    }
-                    f3 = f8;
+    public final void updateDrawState(TextPaint textPaint) {
+        float A;
+        float A2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                qq3 qq3Var = (qq3) obj;
+                LinearGradient linearGradient = qq3Var.k;
+                if (linearGradient != null && qq3Var.m > 0.0f) {
+                    textPaint.setShader(linearGradient);
+                    textPaint.setColor(-1);
+                    return;
                 }
-                paint.setAlpha((int) (f2 * f3));
-                canvas.save();
-                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
-                f4 = f5;
-                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
-                canvas.restore();
-            } else {
-                f4 = f5;
-            }
-            pq3Var = this;
-            charSequence2 = charSequence;
-            i7 = charCount;
+                return;
+            case 1:
+                svc svcVar = (svc) obj;
+                float f = ((float) (uvc.P3 - svcVar.c)) / 360.0f;
+                if (f <= 0.0f) {
+                    A = svcVar.d;
+                } else if (f >= 1.0f) {
+                    A = 1.0f;
+                } else {
+                    float f2 = svcVar.d;
+                    A = ah4.A(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
+                }
+                float max = Math.max(0.0f, Math.min(1.0f, ((((float) (uvc.P3 - svcVar.c)) / 1500.0f) - 0.2f) / 0.8f));
+                float B = gwb.B(max, 2.0f, 3.0f, max * max);
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(vo2.f(B, uvc.Q3, uvc.R3));
+                textPaint.setAlpha((int) (alpha * A));
+                float f3 = uvc.S3;
+                if (f3 > 0.0f && B < 1.0f) {
+                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, jwb.r1((1.0f - B) * 0.55f * A, uvc.Q3));
+                    return;
+                }
+                return;
+            default:
+                fwc fwcVar = (fwc) obj;
+                float f4 = ((float) (gwc.e2 - fwcVar.c)) / 360.0f;
+                if (f4 <= 0.0f) {
+                    A2 = fwcVar.d;
+                } else if (f4 >= 1.0f) {
+                    A2 = 1.0f;
+                } else {
+                    float f5 = fwcVar.d;
+                    A2 = ah4.A(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
+                }
+                float b2 = gwc.b(((((float) (gwc.e2 - fwcVar.c)) / 1900.0f) - 0.2f) / 0.8f);
+                float B2 = gwb.B(b2, 2.0f, 3.0f, b2 * b2);
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(vo2.f(B2, gwc.a2, gwc.b2));
+                textPaint.setAlpha((int) (alpha2 * A2));
+                if (B2 < 1.0f) {
+                    textPaint.setShadowLayer(gwc.c2, 0.0f, 0.0f, jwb.r1((1.0f - B2) * 0.55f * A2, gwc.a2));
+                    return;
+                }
+                return;
         }
-        paint.setColor(color);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

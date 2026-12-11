@@ -1,48 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.ConnectionsManager;
-public final class jv2 implements Runnable {
-    public final byte a;
-    public final Runnable b;
+public final class jv2 implements OnSuccessListener, OnFailureListener {
+    public final int a;
+    public final long b;
+    public final int c;
+    public final String d;
 
-    public jv2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public jv2(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                return;
-            case 4:
-                bm.r(runnable);
-                bm.f3(runnable);
-                return;
-            case 5:
-                bm.r(runnable);
-                bm.f3(runnable);
-                return;
-            default:
-                bm.r(runnable);
-                bm.f3(runnable);
-                return;
-        }
+    public final void onFailure(Exception exc) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
     }
 }

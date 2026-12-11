@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class fg5 implements zu7 {
+public final class fg5 implements nu7 {
     public static fg5 f0 = null;
     public static boolean g0 = true;
     public boolean E;
@@ -40,12 +40,12 @@ public final class fg5 implements zu7 {
     public float S;
     public float T;
     public final kg5 W;
-    public final la9 X;
+    public final ca9 X;
     public boolean Y;
     public boolean Z;
     public final dg5 a;
     public boolean a0;
-    public final kd b;
+    public final jd b;
     public AnimatorSet b0;
     public final k91 c;
     public final FrameLayout d;
@@ -57,7 +57,7 @@ public final class fg5 implements zu7 {
     public boolean r;
     public WindowManager.LayoutParams s;
     public final rd0 w;
-    public final ia9 x;
+    public final z99 x;
     public boolean y;
     public float G = 0.0f;
     public final int[] I = new int[2];
@@ -76,31 +76,31 @@ public final class fg5 implements zu7 {
         dg5Var.setAlpha(0.7f);
         kg5 kg5Var = new kg5(context, i);
         this.W = kg5Var;
-        dg5Var.addView(kg5Var, k1f.e(-1, -1, 17));
+        dg5Var.addView(kg5Var, b1f.e(-1, -1, 17));
         rd0 rd0Var = new rd0(context, true);
         this.w = rd0Var;
         rd0Var.setStyle(5);
         rd0Var.setCentered(true);
         rd0Var.setVisibility(8);
-        rd0Var.setDelegate(new k75(this, (byte) 9));
+        rd0Var.setDelegate(new cb5(this, (byte) 6));
         h(false);
-        dg5Var.addView(rd0Var, k1f.e(108, 36, 49));
-        kd kdVar = new kd((byte) 25, context, this);
-        this.b = kdVar;
+        dg5Var.addView(rd0Var, b1f.e(108, 36, 49));
+        jd jdVar = new jd((byte) 25, context, this);
+        this.b = jdVar;
         k91 k91Var = new k91(this, context);
         this.c = k91Var;
-        kdVar.addView(k91Var);
+        jdVar.addView(k91Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.d = frameLayout;
         ?? imageView = new ImageView(context);
         this.X = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ia9 ia9Var = new ia9(2131624044, bm.M(40.0f), bm.M(40.0f), true, null);
-        this.x = ia9Var;
-        ia9Var.h = true;
-        imageView.setAnimation(ia9Var);
+        z99 z99Var = new z99(2131624044, am.M(40.0f), am.M(40.0f), true, null);
+        this.x = z99Var;
+        z99Var.h = true;
+        imageView.setAnimation(z99Var);
         imageView.setColorFilter(-1);
-        frameLayout.addView((View) imageView, k1f.d(40, 40.0f, 17, 0.0f, 0.0f, 0.0f, 25.0f));
+        frameLayout.addView((View) imageView, b1f.d(40, 40.0f, 17, 0.0f, 0.0f, 0.0f, 25.0f));
         j91 j91Var = new j91(this, context, (byte) 2);
         this.e = j91Var;
         j91Var.setOnClickListener(new tf5(this, (byte) 1));
@@ -114,14 +114,14 @@ public final class fg5 implements zu7 {
         linearLayout.y = i;
         paint.setAlpha(234);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout2.setPadding(am.M(8.0f), am.M(8.0f), am.M(8.0f), am.M(8.0f));
         lf0 lf0Var = new lf0(context);
         linearLayout.e = lf0Var;
-        lf0Var.setRoundRadius(bm.M(22.0f));
-        frameLayout2.addView(lf0Var, k1f.c(44.0f, 44));
-        int M = bm.M(6.0f);
+        lf0Var.setRoundRadius(am.M(22.0f));
+        frameLayout2.addView(lf0Var, b1f.c(44.0f, 44));
+        int M = am.M(6.0f);
         int o = vo2.o(-1, 76);
-        frameLayout2.setBackground(nwb.i0(M, M, M, M, 0, o, o));
+        frameLayout2.setBackground(jwb.i0(M, M, M, M, 0, o, o));
         frameLayout2.setOnClickListener(new tf5(linearLayout, (byte) 2));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
@@ -131,18 +131,18 @@ public final class fg5 implements zu7 {
         textView.setTextSize(15.0f);
         textView.setMaxLines(2);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(bm.o());
-        TextView m = js8.m(linearLayout2, textView, k1f.o(-1, -2), context);
+        textView.setTypeface(am.o());
+        TextView m = zr8.m(linearLayout2, textView, b1f.o(-1, -2), context);
         linearLayout.b = m;
         m.setTextSize(12.0f);
         m.setTextColor(vo2.o(-1, 153));
-        linearLayout2.addView(m, k1f.o(-1, -2));
-        frameLayout2.addView(linearLayout2, k1f.d(-1, -2.0f, 16, 55.0f, 0.0f, 0.0f, 0.0f));
-        linearLayout.addView(frameLayout2, k1f.t(-1, -2, 0, 10, 10, 10, 10));
-        bvc bvcVar = new bvc(context, 44.0f);
-        linearLayout.c = bvcVar;
-        bvcVar.setTextSize(12);
-        bvcVar.setOnClickListener(new View.OnClickListener() {
+        linearLayout2.addView(m, b1f.o(-1, -2));
+        frameLayout2.addView(linearLayout2, b1f.d(-1, -2.0f, 16, 55.0f, 0.0f, 0.0f, 0.0f));
+        linearLayout.addView(frameLayout2, b1f.t(-1, -2, 0, 10, 10, 10, 10));
+        suc sucVar = new suc(context, 44.0f);
+        linearLayout.c = sucVar;
+        sucVar.setTextSize(12);
+        sucVar.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 byte b = r3;
@@ -159,8 +159,8 @@ public final class fg5 implements zu7 {
                         if (VoIPService.getSharedInstance() != null) {
                             if (VoIPService.getSharedInstance().mutedByAdmin()) {
                                 TextView[] textViewArr = ig5Var.d.h;
-                                bm.C3(textViewArr[0]);
-                                bm.C3(textViewArr[1]);
+                                am.C3(textViewArr[0]);
+                                am.C3(textViewArr[1]);
                                 try {
                                     Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
                                     if (vibrator != null) {
@@ -169,7 +169,7 @@ public final class fg5 implements zu7 {
                                     }
                                     return;
                                 } catch (Exception e) {
-                                    mf4.g(e, true);
+                                    lf4.g(e, true);
                                     return;
                                 }
                             }
@@ -178,17 +178,17 @@ public final class fg5 implements zu7 {
                         }
                         return;
                     default:
-                        xe5.g1(ig5Var.getContext(), new ih1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
+                        xe5.g1(ig5Var.getContext(), new gh1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
                         return;
                 }
             }
         });
-        bvcVar.setCheckable(true);
-        bvcVar.a(vo2.o(-1, 38), vo2.o(-1, 76));
-        bvc bvcVar2 = new bvc(context, 44.0f);
-        linearLayout.d = bvcVar2;
-        bvcVar2.setTextSize(12);
-        bvcVar2.setOnClickListener(new View.OnClickListener() {
+        sucVar.setCheckable(true);
+        sucVar.a(vo2.o(-1, 38), vo2.o(-1, 76));
+        suc sucVar2 = new suc(context, 44.0f);
+        linearLayout.d = sucVar2;
+        sucVar2.setTextSize(12);
+        sucVar2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 byte b = r3;
@@ -205,8 +205,8 @@ public final class fg5 implements zu7 {
                         if (VoIPService.getSharedInstance() != null) {
                             if (VoIPService.getSharedInstance().mutedByAdmin()) {
                                 TextView[] textViewArr = ig5Var.d.h;
-                                bm.C3(textViewArr[0]);
-                                bm.C3(textViewArr[1]);
+                                am.C3(textViewArr[0]);
+                                am.C3(textViewArr[1]);
                                 try {
                                     Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
                                     if (vibrator != null) {
@@ -215,7 +215,7 @@ public final class fg5 implements zu7 {
                                     }
                                     return;
                                 } catch (Exception e) {
-                                    mf4.g(e, true);
+                                    lf4.g(e, true);
                                     return;
                                 }
                             }
@@ -224,15 +224,15 @@ public final class fg5 implements zu7 {
                         }
                         return;
                     default:
-                        xe5.g1(ig5Var.getContext(), new ih1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
+                        xe5.g1(ig5Var.getContext(), new gh1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
                         return;
                 }
             }
         });
-        bvc bvcVar3 = new bvc(context, 44.0f);
-        bvcVar3.setTextSize(12);
-        bvcVar3.c(2131230921, -1, -3257782, 0.3f, false, kh6.M0(2131742949, null), false, false);
-        bvcVar3.setOnClickListener(new View.OnClickListener() {
+        suc sucVar3 = new suc(context, 44.0f);
+        sucVar3.setTextSize(12);
+        sucVar3.c(2131230921, -1, -3257782, 0.3f, false, jh6.M0(2131742935, null), false, false);
+        sucVar3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 byte b = r3;
@@ -249,8 +249,8 @@ public final class fg5 implements zu7 {
                         if (VoIPService.getSharedInstance() != null) {
                             if (VoIPService.getSharedInstance().mutedByAdmin()) {
                                 TextView[] textViewArr = ig5Var.d.h;
-                                bm.C3(textViewArr[0]);
-                                bm.C3(textViewArr[1]);
+                                am.C3(textViewArr[0]);
+                                am.C3(textViewArr[1]);
                                 try {
                                     Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
                                     if (vibrator != null) {
@@ -259,7 +259,7 @@ public final class fg5 implements zu7 {
                                     }
                                     return;
                                 } catch (Exception e) {
-                                    mf4.g(e, true);
+                                    lf4.g(e, true);
                                     return;
                                 }
                             }
@@ -268,27 +268,27 @@ public final class fg5 implements zu7 {
                         }
                         return;
                     default:
-                        xe5.g1(ig5Var.getContext(), new ih1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
+                        xe5.g1(ig5Var.getContext(), new gh1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
                         return;
                 }
             }
         });
-        csc cscVar = new csc(context);
-        cscVar.setChildSize(68);
-        cscVar.setUseStartPadding(false);
-        cscVar.addView(bvcVar, k1f.c(63.0f, 68));
-        cscVar.addView(bvcVar2, k1f.c(63.0f, 68));
-        cscVar.addView(bvcVar3, k1f.c(63.0f, 68));
+        src srcVar = new src(context);
+        srcVar.setChildSize(68);
+        srcVar.setUseStartPadding(false);
+        srcVar.addView(sucVar, b1f.c(63.0f, 68));
+        srcVar.addView(sucVar2, b1f.c(63.0f, 68));
+        srcVar.addView(sucVar3, b1f.c(63.0f, 68));
         linearLayout.setWillNotDraw(false);
-        linearLayout.addView(cscVar, k1f.t(-1, -2, 0, 6, 0, 6, 0));
+        linearLayout.addView(srcVar, b1f.t(-1, -2, 0, 6, 0, 6, 0));
         this.f = linearLayout;
-        j91Var.addView((View) linearLayout, k1f.c(-2.0f, -2));
+        j91Var.addView((View) linearLayout, b1f.c(-2.0f, -2));
     }
 
     public static WindowManager.LayoutParams b(Context context) {
         WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = bm.M(105.0f);
-        layoutParams.width = bm.M(105.0f);
+        layoutParams.height = am.M(105.0f);
+        layoutParams.width = am.M(105.0f);
         layoutParams.gravity = 51;
         layoutParams.format = -3;
         if (Settings.canDrawOverlays(context)) {
@@ -315,13 +315,13 @@ public final class fg5 implements zu7 {
             f0.e();
             f0 = null;
             pg5.d();
-            dv7.e().k(dv7.G2, new Object[0]);
+            ru7.e().k(ru7.G2, new Object[0]);
         }
     }
 
     public static boolean d() {
         VoIPService sharedInstance;
-        if (!hz9.d() && f0 == null) {
+        if (!yy9.d() && f0 == null) {
             if (a.G && (sharedInstance = VoIPService.getSharedInstance()) != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp() && !g0) {
                 if (a.y || !xe5.p5) {
                     return true;
@@ -339,7 +339,7 @@ public final class fg5 implements zu7 {
         WindowManager windowManager;
         fg5 fg5Var;
         pg5 pg5Var;
-        pg5.e();
+        pg5.g();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp()) {
             z = true;
@@ -347,10 +347,10 @@ public final class fg5 implements zu7 {
             z = false;
         }
         Context context2 = a.b;
-        Typeface typeface = bm.a;
+        Typeface typeface = am.a;
         boolean canDrawOverlays = Settings.canDrawOverlays(context2);
-        Activity X = bm.X(context);
-        if (!hz9.d() && (!canDrawOverlays ? !(!z || g0 || X == null || a.y || xe5.p5 || bm.I1(X) || ((pg5Var = pg5.e) != null && pg5Var.b != null)) : !(!z || g0 || (!a.y && xe5.p5)))) {
+        Activity X = am.X(context);
+        if (!yy9.d() && (!canDrawOverlays ? !(!z || g0 || X == null || a.y || xe5.p5 || am.I1(X) || ((pg5Var = pg5.e) != null && pg5Var.b != null)) : !(!z || g0 || (!a.y && xe5.p5)))) {
             z2 = true;
         } else {
             z2 = false;
@@ -362,7 +362,7 @@ public final class fg5 implements zu7 {
             int account = sharedInstance.getAccount();
             if (f0 == null) {
                 boolean canDrawOverlays2 = Settings.canDrawOverlays(a.b);
-                Activity X2 = bm.X(context);
+                Activity X2 = am.X(context);
                 if (canDrawOverlays2 || X2 != null) {
                     fg5 fg5Var2 = new fg5(context, account);
                     f0 = fg5Var2;
@@ -382,8 +382,8 @@ public final class fg5 implements zu7 {
                     f0.e.setVisibility(8);
                     WindowManager.LayoutParams b2 = b(context);
                     b2.gravity = 81;
-                    b2.width = bm.M(100.0f);
-                    b2.height = bm.M(150.0f);
+                    b2.width = am.M(100.0f);
+                    b2.height = am.M(150.0f);
                     windowManager.addView(f0.b, b2);
                     WindowManager.LayoutParams b3 = b(context);
                     fg5 fg5Var3 = f0;
@@ -391,17 +391,17 @@ public final class fg5 implements zu7 {
                     windowManager.addView(fg5Var3.a, b3);
                     WindowManager.LayoutParams b4 = b(context);
                     b4.gravity = 81;
-                    b4.width = bm.M(100.0f);
-                    b4.height = bm.M(150.0f);
+                    b4.width = am.M(100.0f);
+                    b4.height = am.M(150.0f);
                     windowManager.addView(f0.d, b4);
                     f0.b.setVisibility(8);
                     f0.a.setScaleX(0.5f);
                     f0.a.setScaleY(0.5f);
                     f0.a.setAlpha(0.0f);
                     f0.a.animate().alpha(0.7f).scaleY(1.0f).scaleX(1.0f).setDuration(350L).setInterpolator(new OvershootInterpolator()).start();
-                    dv7.f(f0.h).a(f0, dv7.x2);
-                    dv7.e().a(f0, dv7.T4);
-                    dv7.e().a(f0, dv7.E2);
+                    ru7.f(f0.h).a(f0, ru7.x2);
+                    ru7.e().a(f0, ru7.T4);
+                    ru7.e().a(f0, ru7.E2);
                     pg5.d();
                 }
             }
@@ -452,8 +452,8 @@ public final class fg5 implements zu7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != dv7.x2 && i != dv7.T4) {
-            if (i == dv7.E2) {
+        if (i != ru7.x2 && i != ru7.T4) {
+            if (i == ru7.E2) {
                 k(a.b);
                 return;
             }
@@ -463,10 +463,10 @@ public final class fg5 implements zu7 {
     }
 
     public final void e() {
-        dv7.f(this.h).n(this, dv7.x2);
-        dv7.e().n(this, dv7.T4);
-        dv7.e().n(this, dv7.G2);
-        dv7.e().n(this, dv7.E2);
+        ru7.f(this.h).n(this, ru7.x2);
+        ru7.e().n(this, ru7.T4);
+        ru7.e().n(this, ru7.G2);
+        ru7.e().n(this, ru7.E2);
     }
 
     public final void f(boolean z) {
@@ -483,7 +483,7 @@ public final class fg5 implements zu7 {
                     ig5Var.setScaleX(0.7f);
                     ig5Var.setScaleY(0.7f);
                 }
-                j91Var.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 4));
+                j91Var.getViewTreeObserver().addOnPreDrawListener(new ib(this, (byte) 4));
                 j91Var.animate().alpha(1.0f).setDuration(150L).start();
                 ig5Var.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
             } else {
@@ -504,9 +504,9 @@ public final class fg5 implements zu7 {
             }
             k91 k91Var = this.c;
             if (z) {
-                kd kdVar = this.b;
-                if (kdVar.getVisibility() != 0) {
-                    kdVar.setVisibility(0);
+                jd jdVar = this.b;
+                if (jdVar.getVisibility() != 0) {
+                    jdVar.setVisibility(0);
                     k91Var.setAlpha(0.0f);
                     k91Var.setScaleX(0.5f);
                     k91Var.setScaleY(0.5f);
@@ -528,27 +528,27 @@ public final class fg5 implements zu7 {
     }
 
     public final void h(boolean z) {
-        ue2 ue2Var;
+        te2 te2Var;
         rd0 rd0Var = this.w;
         qd0 qd0Var = rd0Var.a;
         if (qd0Var.f == null) {
             VoIPService sharedInstance = VoIPService.getSharedInstance();
             if (sharedInstance != null) {
-                ue2Var = sharedInstance.groupCall;
+                te2Var = sharedInstance.groupCall;
             } else {
-                ue2Var = null;
+                te2Var = null;
             }
             int i = 0;
             int i2 = this.h;
-            if (ue2Var != null) {
-                ArrayList arrayList = ue2Var.e;
+            if (te2Var != null) {
+                ArrayList arrayList = te2Var.e;
                 long selfId = sharedInstance.getSelfId();
                 int size = arrayList.size();
                 int i3 = 0;
                 while (i < 2) {
                     if (i3 < size) {
                         TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList.get(i3);
-                        if (pa7.C1(groupCallParticipant.peer) != selfId && SystemClock.uptimeMillis() - groupCallParticipant.lastSpeakTime <= 500) {
+                        if (ca7.C1(groupCallParticipant.peer) != selfId && SystemClock.uptimeMillis() - groupCallParticipant.lastSpeakTime <= 500) {
                             rd0Var.b(i, i2, groupCallParticipant);
                         }
                         i3++;
@@ -573,9 +573,9 @@ public final class fg5 implements zu7 {
     }
 
     public final void i() {
-        int i = bm.q.x;
+        int i = am.q.x;
         dg5 dg5Var = this.a;
-        float min = Math.min(Math.max(this.s.x, -bm.M(36.0f)), bm.M(36.0f) + (i - dg5Var.getMeasuredWidth()));
+        float min = Math.min(Math.max(this.s.x, -am.M(36.0f)), am.M(36.0f) + (i - dg5Var.getMeasuredWidth()));
         int i2 = (min > 0.0f ? 1 : (min == 0.0f ? 0 : -1));
         rd0 rd0Var = this.w;
         if (i2 < 0) {
@@ -589,11 +589,11 @@ public final class fg5 implements zu7 {
 
     public final void j() {
         float f = this.P - this.S;
-        kd kdVar = this.b;
-        float measuredWidth = (kdVar.getMeasuredWidth() / 2.0f) + f;
+        jd jdVar = this.b;
+        float measuredWidth = (jdVar.getMeasuredWidth() / 2.0f) + f;
         dg5 dg5Var = this.a;
         float measuredWidth2 = measuredWidth - (dg5Var.getMeasuredWidth() / 2.0f);
-        float measuredHeight = (((kdVar.getMeasuredHeight() / 2.0f) + (this.O - this.T)) - (dg5Var.getMeasuredHeight() / 2.0f)) - bm.M(25.0f);
+        float measuredHeight = (((jdVar.getMeasuredHeight() / 2.0f) + (this.O - this.T)) - (dg5Var.getMeasuredHeight() / 2.0f)) - am.M(25.0f);
         WindowManager.LayoutParams layoutParams = this.s;
         float f2 = this.Q;
         float f3 = this.d0;

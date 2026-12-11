@@ -1,30 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class qe7 implements Runnable {
     public final byte a;
-    public final xi7 b;
-    public final int c;
-    public final ArrayList d;
-    public final boolean e;
-    public final TLRPC.TL_messages_peerDialogs f;
-    public final wn6 h;
-    public final TLRPC.TL_messages_dialogs n;
+    public final li7 b;
+    public final TLRPC.TL_error c;
+    public final long d;
 
-    public qe7(xi7 xi7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, wn6 wn6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public qe7(li7 li7Var, TLRPC.TL_error tL_error, long j, byte b) {
         this.a = b;
-        this.b = xi7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = wn6Var;
-        this.n = tL_messages_dialogs;
+        this.b = li7Var;
+        this.c = tL_error;
+        this.d = j;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe7.run():void");
+        byte b = this.a;
+        long j = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        li7 li7Var = this.b;
+        switch (b) {
+            case 0:
+                li7Var.D(j, tL_error.text);
+                ru7.f(li7Var.currentAccount).k(339, Long.valueOf(j));
+                return;
+            default:
+                li7Var.D(j, tL_error.text);
+                li7Var.n1.remove(Long.valueOf(j));
+                return;
+        }
     }
 }

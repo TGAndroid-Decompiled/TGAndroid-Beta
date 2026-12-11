@@ -1,34 +1,22 @@
 package defpackage;
-public final class tmf extends qsf {
-    private static final tmf zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
 
-    static {
-        tmf tmfVar = new tmf();
-        zzb = tmfVar;
-        qsf.e(tmf.class, tmfVar);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+public final class tmf extends c4 {
+    public static final Parcelable.Creator<tmf> CREATOR = new qdf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
     @Override
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new psf(zzb);
-                }
-                return new tmf();
-            }
-            return new nuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.m(parcel, 1, this.a);
+        i7f.g(parcel, 2, this.b);
+        i7f.k(parcel, 3, this.c, i);
+        i7f.c(parcel, 4, this.d);
+        i7f.s(parcel, r);
     }
 }

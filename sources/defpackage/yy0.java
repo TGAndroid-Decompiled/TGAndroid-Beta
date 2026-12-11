@@ -8,16 +8,11 @@ public abstract class yy0 extends wz0 {
     public FrameLayout P1;
     public l61 Q1;
 
-    public yy0(Context context, iwb iwbVar) {
-        super(context, null, false, false, iwbVar);
+    public yy0(Context context, ewb ewbVar) {
+        super(context, null, false, false, ewbVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.O1 = linearLayout;
         linearLayout.setOrientation(1);
-    }
-
-    @Override
-    public final gf9 B0(hf9 hf9Var) {
-        return new wy0(this, (byte) 0);
     }
 
     @Override

@@ -1,17 +1,15 @@
 package defpackage;
-public final class wqe implements sy7 {
-    public static final wqe a = new Object();
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class wqe {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (wcf.G == null) {
+                wcf.G = new wcf((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", ku2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

@@ -1,19 +1,28 @@
 package defpackage;
-public final class ja7 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public vd2 m;
-    public float n;
-    public boolean o;
-    public boolean p;
+
+import android.content.Context;
+import android.view.View;
+public final class ja7 extends uqc {
+    public final Context a;
+    public final eb7 b;
+
+    public ja7(eb7 eb7Var, Context context) {
+        this.b = eb7Var;
+        this.a = context;
+    }
+
+    @Override
+    public final View d(int i) {
+        return new ya7(this.b, this.a, i);
+    }
+
+    @Override
+    public final int e() {
+        return this.b.e.a.size();
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((bb7) this.b.e.a.get(i)).a;
+    }
 }

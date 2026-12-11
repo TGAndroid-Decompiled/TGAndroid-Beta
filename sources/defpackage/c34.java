@@ -1,26 +1,39 @@
 package defpackage;
-public final class c34 extends xp {
-    public final a54 c;
 
-    public c34(a54 a54Var) {
-        this.c = a54Var;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
+public final class c34 extends x44 {
+    public final y44 d;
+
+    public c34(y44 y44Var) {
+        super(y44Var, 1);
+        this.d = y44Var;
     }
 
     @Override
-    public final int i(int i) {
-        a54 a54Var = this.c;
-        k34 k34Var = a54Var.S;
-        b34 b34Var = a54Var.R;
-        mf9 adapter = a54Var.Q.getAdapter();
-        a44 a44Var = a54Var.T;
-        if (adapter == a44Var) {
-            int d = a44Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return b34Var.J;
-            }
-        } else if ((a54Var.e0 && i == 0) || i == k34Var.d || i == k34Var.c || i == k34Var.f || k34Var.r.indexOfKey(i) >= 0 || k34Var.w.indexOfKey(i) >= 0) {
-            return b34Var.J;
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.g0 = false;
         }
-        return 1;
+        super.a(recyclerView, i);
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        y44 y44Var = this.d;
+        z24 z24Var = y44Var.R;
+        y44Var.V(z24Var.H0());
+        super.b(recyclerView, i, i2);
+        y34 y34Var = y44Var.T;
+        if (y34Var != null && y44Var.Q.getAdapter() == y34Var) {
+            y34 y34Var2 = y34Var.y.a;
+            if (!y34Var2.G.W.G && !y34Var2.F) {
+                if (z24Var.M0() + 20 > y34Var.b()) {
+                    x34 x34Var = y34Var.y;
+                    Objects.requireNonNull(x34Var);
+                    am.f3(new fy3(x34Var, (byte) 7));
+                }
+            }
+        }
     }
 }

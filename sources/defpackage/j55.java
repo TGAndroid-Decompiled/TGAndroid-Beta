@@ -2,12 +2,12 @@ package defpackage;
 
 import android.os.Looper;
 public final class j55 {
-    public static final j55 c = new j55(new zrf((byte) 13), Looper.getMainLooper());
-    public final zrf a;
+    public static final j55 c = new j55(new rrf((byte) 13), Looper.getMainLooper());
+    public final rrf a;
     public final Looper b;
 
-    public j55(zrf zrfVar, Looper looper) {
-        this.a = zrfVar;
+    public j55(rrf rrfVar, Looper looper) {
+        this.a = rrfVar;
         this.b = looper;
     }
 }

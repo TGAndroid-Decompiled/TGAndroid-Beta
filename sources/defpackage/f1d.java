@@ -1,31 +1,13 @@
 package defpackage;
-
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
 public final class f1d implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final FutureTask c;
+    public final k1d a;
 
-    public f1d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+    public f1d(k1d k1dVar) {
+        this.a = k1dVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.R(atomicBoolean, futureTask);
-                return;
-            default:
-                WalletEngine2.D(atomicBoolean, futureTask);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f1d.run():void");
     }
 }

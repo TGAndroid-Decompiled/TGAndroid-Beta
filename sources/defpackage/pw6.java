@@ -1,140 +1,31 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-public final class pw6 implements Runnable {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final boolean h;
-    public final zg0 n;
-    public final Object r;
+public final class pw6 implements xkc {
+    public final byte a;
+    public final rx6 b;
+    public final TLRPC.StickerSet c;
 
-    public pw6(dy6 dy6Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = dy6Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
-        this.c = j;
-        this.e = i2;
-        this.f = i3;
-        this.d = j2;
+    public pw6(rx6 rx6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = rx6Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
-        int i;
-        int i2;
-        int i3;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.r;
-        zg0 zg0Var = this.n;
+        TLRPC.StickerSet stickerSet = this.c;
+        rx6 rx6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
         switch (b) {
             case 0:
-                dy6 dy6Var = (dy6) zg0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i4 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i5 = this.e;
-                int i6 = this.f;
-                long j2 = this.d;
-                if (i4 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            dy6Var.getMessagesStorage().G(i5, i6, j, j2);
-                            j2 = j2;
-                            i6 = i6;
-                            i5 = i5;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                                return;
-                            }
-                        }
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        return;
-                    }
-                }
-                dy6Var.getMessagesStorage().b.beginTransaction();
-                int i7 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                if (i7 != 0) {
-                    executeFast = dy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)");
-                } else {
-                    executeFast = dy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
-                }
-                int size = arrayList.size();
-                int i8 = 0;
-                while (i8 < size) {
-                    Object obj2 = arrayList.get(i8);
-                    i8++;
-                    TLRPC.Message message = (TLRPC.Message) obj2;
-                    if (dy6.t(message)) {
-                        executeFast.requery();
-                        pa7.r5(message);
-                        i2 = i7;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                        message.serializeToStream(nativeByteBuffer);
-                        i3 = i4;
-                        executeFast.bindInteger(1, message.id);
-                        executeFast.bindLong(2, j);
-                        int i9 = 3;
-                        if (i2 != 0) {
-                            executeFast.bindLong(3, j2);
-                            i9 = 4;
-                        }
-                        executeFast.bindInteger(i9, message.date);
-                        executeFast.bindInteger(i9 + 1, i6);
-                        executeFast.bindByteBuffer(i9 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i2 = i7;
-                        i3 = i4;
-                    }
-                    i7 = i2;
-                    i4 = i3;
-                }
-                int i10 = i4;
-                executeFast.dispose();
-                if (!z || i5 != 0 || i10 != 0) {
-                    if (z && i10 == 0) {
-                        i = 1;
-                    } else {
-                        i = ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
-                    }
-                    if (i10 != 0) {
-                        dy6Var.getMessagesStorage().u(j, i, ((TLRPC.Message) arrayList.get(0)).id, i6, j2);
-                    } else if (i5 != 0) {
-                        dy6Var.getMessagesStorage().u(j, i, i5, i6, j2);
-                    } else {
-                        dy6Var.getMessagesStorage().u(j, i, Integer.MAX_VALUE, i6, j2);
-                    }
-                }
-                dy6Var.getMessagesStorage().b.commitTransaction();
+                rx6Var.h1(stickerSet.id, false);
                 return;
             default:
-                int i11 = this.f;
-                boolean z2 = this.h;
-                ((ml7) zg0Var).E0(this.b, this.e, i11, this.c, this.d, (TLRPC.messages_Messages) obj, z2);
+                rx6Var.i1(stickerSet.id, false);
                 return;
         }
-    }
-
-    public pw6(ml7 ml7Var, int i, TLRPC.messages_Messages messages_messages, long j, long j2, int i2, int i3, boolean z) {
-        this.n = ml7Var;
-        this.b = i;
-        this.r = messages_messages;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
     }
 }

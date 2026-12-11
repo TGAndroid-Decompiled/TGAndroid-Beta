@@ -1,136 +1,39 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class l82 implements b44 {
-    public final glc a;
-    public final o51 b;
+public final class l82 extends qa6 {
+    public final d42 r;
 
-    public l82(glc glcVar, o51 o51Var) {
-        this.a = glcVar;
-        this.b = o51Var;
+    public l82(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final int k(int i, View view) {
+        int i2;
+        v82 v82Var = (v82) this.r.V;
+        if (v82Var.h1) {
+            i = -1;
+        }
+        int k = super.k(i, view);
+        if (v82Var.h1) {
+            k += am.M(160.0f);
+        }
+        if (!v82Var.h1) {
+            k = gp9.f(7.0f, v82Var.d1 - v82Var.d.T.c, k);
+        }
+        if (v82Var.h1 && k == 0 && (i2 = v82Var.i1) >= 0) {
+            v82Var.y0(i2);
+            v82Var.i1 = -1;
+        }
+        v82Var.h1 = false;
+        return k;
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new kp8(null, document));
-        this.b.W(true);
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, la7 la7Var, boolean z, int i) {
-        this.a.a(new kp8(obj, document));
-        this.b.W(true);
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void g(pec pecVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void m(String str) {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

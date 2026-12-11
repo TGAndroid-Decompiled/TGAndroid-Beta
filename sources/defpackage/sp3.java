@@ -1,90 +1,59 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
 public final class sp3 implements Runnable {
-    public final byte a;
-    public final File b;
+    public final byte a = 4;
+    public final int b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public sp3(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public sp3(tp3 tp3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = tp3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
     @Override
     public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = xi7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = zp3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = zp3.f(zp3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        mf4.b("Dictation: tinylid: not on the server");
-                    }
-                    if (zp3.i(f, file)) {
-                        mf4.b("Dictation: tinylid: a newer model on the server, updating");
-                    }
-                    c = zp3.c(f, file, true, new nv2(jArr, (byte) 28));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new sp3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            mf4.e("Dictation: tinylid: download failed", th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.g();
-                            DictationAsr.S("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.f(file);
-                return;
-            case 2:
-                DictationLid.f(file);
-                DictationLid.h = false;
-                DictationLid.g();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sp3.run():void");
+    }
+
+    public sp3(zk7 zk7Var, long j, List list, boolean z, int i) {
+        this.e = zk7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
+    }
+
+    public sp3(zk7 zk7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = zk7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
+    }
+
+    public sp3(TLRPC.TL_error tL_error, boolean z, int i, long j, xkc xkcVar) {
+        this.e = tL_error;
+        this.d = z;
+        this.b = i;
+        this.c = j;
+        this.f = xkcVar;
+    }
+
+    public sp3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

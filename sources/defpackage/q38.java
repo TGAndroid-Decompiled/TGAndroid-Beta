@@ -1,67 +1,27 @@
 package defpackage;
+public final class q38 implements Runnable {
+    public final byte a;
+    public final m48 b;
+    public final ex9 c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-public final class q38 extends hf9 implements zu7 {
-    private Path g3;
-    public vv2 h3;
-
-    public q38(Context context) {
-        super(context, null);
-        this.g3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new ra6());
-        setAdapter(new mf9());
-        setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        setClipToPadding(false);
+    public q38(m48 m48Var, ex9 ex9Var, byte b) {
+        this.a = b;
+        this.b = m48Var;
+        this.c = ex9Var;
     }
 
     @Override
-    public final Integer b1(int i) {
-        return 285212671;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == dv7.H5) {
-            getAdapter().f();
+    public final void run() {
+        byte b = this.a;
+        ex9 ex9Var = this.c;
+        m48 m48Var = this.b;
+        switch (b) {
+            case 0:
+                m48Var.x0(ex9Var, true);
+                return;
+            default:
+                m48Var.v0(ex9Var);
+                return;
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        vv2 vv2Var = this.h3;
-        if (vv2Var != null) {
-            vv2Var.accept(this.g3);
-            canvas.save();
-            canvas.clipPath(this.g3);
-        }
-        super.draw(canvas);
-        if (this.h3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dv7.e().b(this, dv7.H5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dv7.e().n(this, dv7.H5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, js8.B(16.0f, bm.M(48.0f) * Math.min(o38.a().size(), 6), 1073741824));
-    }
-
-    public void setMaskProvider(vv2 vv2Var) {
-        this.h3 = vv2Var;
-        invalidate();
     }
 }

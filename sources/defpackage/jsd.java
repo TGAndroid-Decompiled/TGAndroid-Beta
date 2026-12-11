@@ -1,19 +1,79 @@
 package defpackage;
-public final class jsd extends dld {
-    public final transient Object[] e;
 
-    public jsd(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
+import java.util.ListIterator;
+public final class jsd extends bic implements ListIterator {
+    public final int b;
+    public int c;
+    public final vsd d;
+
+    public jsd(vsd vsdVar, int i) {
+        super((byte) 9);
+        int size = vsdVar.size();
+        bef.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = vsdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jsd.get(java.lang.Object):java.lang.Object");
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final int size() {
-        return 1;
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        pb5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

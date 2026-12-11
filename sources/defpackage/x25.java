@@ -12,22 +12,22 @@ import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
-public class x25 extends rr2 {
-    public dtb c;
-    public dtb d;
-    public final gn e;
+public class x25 extends qr2 {
+    public ysb c;
+    public ysb d;
+    public final fn e;
     private Path f;
     private final Path h;
     public final Paint n;
     public final Paint r;
     public final float s;
-    public j8b w;
+    public e8b w;
     public boolean x;
     public int y;
 
     public x25(View view, float f) {
         super(view);
-        this.e = new gn(new ok4(this, (byte) 25), 320L, t63.h, 0);
+        this.e = new fn(new wk4(this, (byte) 22), 320L, r63.h, 0);
         this.f = new Path();
         this.h = new Path();
         Paint paint = new Paint(1);
@@ -40,7 +40,7 @@ public class x25 extends rr2 {
         d(path, f, false);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         ((Paint) this.b).setColor(-698031);
-        ((Paint) this.b).setPathEffect(new CornerPathEffect(bm.M(2.33f)));
+        ((Paint) this.b).setPathEffect(new CornerPathEffect(am.M(2.33f)));
         paint2.setColor(0);
         paint2.setStyle(Paint.Style.STROKE);
         paint2.setStrokeJoin(Paint.Join.ROUND);
@@ -48,7 +48,7 @@ public class x25 extends rr2 {
     }
 
     public static void d(Path path, float f, final boolean z) {
-        hlc hlcVar = new hlc() {
+        ykc ykcVar = new ykc() {
             @Override
             public final Object a(Object obj) {
                 float floatValue;
@@ -63,21 +63,21 @@ public class x25 extends rr2 {
         };
         path.rewind();
         float f2 = f * 24.5f;
-        path.moveTo(bh4.i((Float) hlcVar.a(Float.valueOf(46.83f)), f), bm.M(f2));
-        path.lineTo(bh4.i((Float) hlcVar.a(Float.valueOf(23.5f)), f), bm.M(1.17f * f));
-        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(22.75f)), f), bm.M(0.42f * f), bh4.i((Float) hlcVar.a(Float.valueOf(21.73f)), f), 0.0f, bh4.i((Float) hlcVar.a(Float.valueOf(20.68f)), f), 0.0f);
+        path.moveTo(ah4.i((Float) ykcVar.a(Float.valueOf(46.83f)), f), am.M(f2));
+        path.lineTo(ah4.i((Float) ykcVar.a(Float.valueOf(23.5f)), f), am.M(1.17f * f));
+        path.cubicTo(ah4.i((Float) ykcVar.a(Float.valueOf(22.75f)), f), am.M(0.42f * f), ah4.i((Float) ykcVar.a(Float.valueOf(21.73f)), f), 0.0f, ah4.i((Float) ykcVar.a(Float.valueOf(20.68f)), f), 0.0f);
         float f3 = f * 0.05f;
-        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(19.62f)), f), 0.0f, bh4.i((Float) hlcVar.a(Float.valueOf(2.73f)), f), bm.M(f3), bh4.i((Float) hlcVar.a(Float.valueOf(1.55f)), f), bm.M(f3));
-        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(0.36f)), f), bm.M(f3), bh4.i((Float) hlcVar.a(Float.valueOf(-0.23f)), f), bm.M(1.4885f * f), bh4.i((Float) hlcVar.a(Float.valueOf(0.6f)), f), bm.M(2.32f * f));
-        path.lineTo(bh4.i((Float) hlcVar.a(Float.valueOf(45.72f)), f), bm.M(47.44f * f));
+        path.cubicTo(ah4.i((Float) ykcVar.a(Float.valueOf(19.62f)), f), 0.0f, ah4.i((Float) ykcVar.a(Float.valueOf(2.73f)), f), am.M(f3), ah4.i((Float) ykcVar.a(Float.valueOf(1.55f)), f), am.M(f3));
+        path.cubicTo(ah4.i((Float) ykcVar.a(Float.valueOf(0.36f)), f), am.M(f3), ah4.i((Float) ykcVar.a(Float.valueOf(-0.23f)), f), am.M(1.4885f * f), ah4.i((Float) ykcVar.a(Float.valueOf(0.6f)), f), am.M(2.32f * f));
+        path.lineTo(ah4.i((Float) ykcVar.a(Float.valueOf(45.72f)), f), am.M(47.44f * f));
         Float valueOf = Float.valueOf(48.0f);
-        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(46.56f)), f), bm.M(48.28f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(47.68f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(46.5f * f));
-        path.cubicTo(bh4.i((Float) hlcVar.a(valueOf), f), bm.M(45.31f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(28.38f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(27.32f * f));
-        path.cubicTo(bh4.i((Float) hlcVar.a(valueOf), f), bm.M(26.26f * f), bh4.i((Float) hlcVar.a(Float.valueOf(47.5f)), f), bm.M(25.24f * f), bh4.i((Float) hlcVar.a(Float.valueOf(46.82f)), f), bm.M(f2));
+        path.cubicTo(ah4.i((Float) ykcVar.a(Float.valueOf(46.56f)), f), am.M(48.28f * f), ah4.i((Float) ykcVar.a(valueOf), f), am.M(47.68f * f), ah4.i((Float) ykcVar.a(valueOf), f), am.M(46.5f * f));
+        path.cubicTo(ah4.i((Float) ykcVar.a(valueOf), f), am.M(45.31f * f), ah4.i((Float) ykcVar.a(valueOf), f), am.M(28.38f * f), ah4.i((Float) ykcVar.a(valueOf), f), am.M(27.32f * f));
+        path.cubicTo(ah4.i((Float) ykcVar.a(valueOf), f), am.M(26.26f * f), ah4.i((Float) ykcVar.a(Float.valueOf(47.5f)), f), am.M(25.24f * f), ah4.i((Float) ykcVar.a(Float.valueOf(46.82f)), f), am.M(f2));
         path.close();
     }
 
-    public final void c(Canvas canvas, dtb dtbVar, float f) {
+    public final void c(Canvas canvas, ysb ysbVar, float f) {
         float f2;
         float f3;
         canvas.save();
@@ -89,21 +89,21 @@ public class x25 extends rr2 {
         } else {
             f2 = 6.0f;
         }
-        float M = width + bm.M(f2);
+        float M = width + am.M(f2);
         float height = getBounds().height() / 2.0f;
         if (this.x) {
             f4 = 5.0f;
         }
-        float M2 = height - bm.M(f4);
+        float M2 = height - am.M(f4);
         if (this.x) {
             f3 = -45.0f;
         } else {
             f3 = 45.0f;
         }
         canvas.rotate(f3, M, M2);
-        float min = Math.min(1.0f, bm.M(40.0f) / dtbVar.c);
+        float min = Math.min(1.0f, am.M(40.0f) / ysbVar.c);
         canvas.scale(min, min, M, M2);
-        dtbVar.c(M - (dtbVar.j() / 2.0f), M2 + bm.M(1.0f), 1.0f, this.y, canvas);
+        ysbVar.c(M - (ysbVar.j() / 2.0f), M2 + am.M(1.0f), 1.0f, this.y, canvas);
         canvas.restore();
     }
 
@@ -111,20 +111,20 @@ public class x25 extends rr2 {
     public final void draw(Canvas canvas) {
         Canvas canvas2;
         canvas.save();
-        canvas.translate(getBounds().right - bm.M(48.0f), getBounds().top);
+        canvas.translate(getBounds().right - am.M(48.0f), getBounds().top);
         Paint paint = this.r;
         if (paint.getAlpha() > 0) {
-            paint.setStrokeWidth(bm.M(1.33f) << 1);
+            paint.setStrokeWidth(am.M(1.33f) << 1);
             canvas.drawPath(this.f, paint);
         }
         canvas.drawPath(this.f, (Paint) this.b);
-        j8b j8bVar = this.w;
+        e8b e8bVar = this.w;
         float f = this.s;
-        if (j8bVar != null) {
+        if (e8bVar != null) {
             float f2 = f * 48.0f;
             canvas2 = canvas;
-            canvas2.saveLayer(0.0f, 0.0f, bm.M(f2), bm.M(f2), null);
-            this.w.f(0, 0, bm.M(48.0f), bm.M(48.0f));
+            canvas2.saveLayer(0.0f, 0.0f, am.M(f2), am.M(f2), null);
+            this.w.f(0, 0, am.M(48.0f), am.M(48.0f));
             this.w.d();
             this.w.a(canvas2, -1);
             this.h.set(this.f);
@@ -136,15 +136,15 @@ public class x25 extends rr2 {
             canvas2 = canvas;
         }
         if (this.c != null) {
-            gn gnVar = this.e;
-            float e = gnVar.e(false, 1.0f);
-            if (!gnVar.i) {
+            fn fnVar = this.e;
+            float e = fnVar.e(false, 1.0f);
+            if (!fnVar.i) {
                 this.d = null;
             }
             canvas2.save();
-            if (this.d != null && gnVar.i) {
+            if (this.d != null && fnVar.i) {
                 canvas2.clipPath(this.f);
-                float M = bm.M(f * 64.0f);
+                float M = am.M(f * 64.0f);
                 c(canvas2, this.d, M * e);
                 c(canvas2, this.c, (1.0f - e) * (-M));
             } else {
@@ -170,8 +170,8 @@ public class x25 extends rr2 {
         } else {
             z3 = z;
         }
-        float M = bm.M(48.0f);
-        float M2 = bm.M(48.0f);
+        float M = am.M(48.0f);
+        float M2 = am.M(48.0f);
         int i = stargiftattributebackdrop.center_color | (-16777216);
         float f4 = -0.1f;
         float f5 = 0.05f;
@@ -189,7 +189,7 @@ public class x25 extends rr2 {
         } else {
             f3 = 0.0f;
         }
-        int a = nwb.a(f2, f - f3, i);
+        int a = jwb.a(f2, f - f3, i);
         int i2 = stargiftattributebackdrop.edge_color | (-16777216);
         if (z3) {
             f4 = -0.15f;
@@ -198,7 +198,7 @@ public class x25 extends rr2 {
         if (!z2) {
             f6 = 0.0f;
         }
-        int[] iArr = {a, nwb.a(f5, f4 - f6, i2)};
+        int[] iArr = {a, jwb.a(f5, f4 - f6, i2)};
         float f8 = 1.0f;
         if (!z3) {
             f7 = 1.0f;
@@ -225,20 +225,20 @@ public class x25 extends rr2 {
         this.e.e(true, 1.0f);
         float f = i;
         if (z) {
-            typeface = bm.o();
+            typeface = am.o();
         }
-        this.c = new dtb(str, f, typeface);
+        this.c = new ysb(str, f, typeface);
         invalidateSelf();
     }
 
     public final void i(int i, String str) {
-        dtb dtbVar = this.c;
-        if (dtbVar == null) {
+        ysb ysbVar = this.c;
+        if (ysbVar == null) {
             h(i, str, true);
-        } else if (TextUtils.equals(dtbVar.i(), str)) {
+        } else if (TextUtils.equals(ysbVar.i(), str)) {
         } else {
             this.d = this.c;
-            this.c = new dtb(str, i, bm.o());
+            this.c = new ysb(str, i, am.o());
             this.e.e(true, 0.0f);
             invalidateSelf();
         }

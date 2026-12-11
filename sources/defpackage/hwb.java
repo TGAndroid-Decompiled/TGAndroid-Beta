@@ -1,74 +1,141 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
+import android.graphics.Color;
+import android.util.SparseIntArray;
 import org.telegram.tgnet.TLRPC;
 public final class hwb {
-    public String a = "";
-    public String b = "";
-    public String c = "";
+    public int a;
+    public iwb b;
+    public int c;
     public int d;
     public int e;
     public int f;
     public int g;
     public int h;
     public boolean i;
-    public boolean j;
-    public float k;
+    public long j;
+    public long k;
     public long l;
     public long m;
-    public long n;
-    public boolean o;
-    public mwb p;
-    public lwb q;
-    public float r;
-    public ArrayList s;
-    public TLRPC.WallPaper t;
+    public float p;
+    public boolean q;
+    public TLRPC.TL_theme r;
+    public TLRPC.TL_wallPaper s;
+    public int t;
+    public String u;
+    public String v;
+    public TLRPC.InputFile w;
+    public TLRPC.InputFile x;
+    public dwb y;
+    public boolean z;
+    public int n = 45;
+    public String o = "";
+    public final float[] A = new float[3];
 
-    public final void a() {
-        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
-        k4d.e(this.a).delete();
-        k4d.e(this.b).delete();
-    }
-
-    public final String b() {
-        lwb lwbVar = this.q;
-        mwb mwbVar = this.p;
-        if (lwbVar != null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(mwbVar.a);
-            sb.append("_");
-            return op9.l(sb, this.q.a, "_owp");
-        }
-        return k10.k(new StringBuilder(), mwbVar.a, "_owp");
-    }
-
-    public final void c() {
-        try {
-            String b = b();
-            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("wall", this.a);
-            jSONObject.put("owall", this.b);
-            jSONObject.put("pColor", this.d);
-            jSONObject.put("pGrColor", this.e);
-            jSONObject.put("pGrColor2", this.f);
-            jSONObject.put("pGrColor3", this.g);
-            jSONObject.put("pGrAngle", this.h);
-            String str = this.c;
-            if (str == null) {
-                str = "";
+    public static int a(SparseIntArray sparseIntArray, int... iArr) {
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < iArr.length; i5++) {
+            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
+                try {
+                    int i6 = sparseIntArray.get(iArr[i5]);
+                    i2 += Color.red(i6);
+                    i3 += Color.green(i6);
+                    i4 += Color.blue(i6);
+                    i++;
+                } catch (Exception unused) {
+                }
             }
-            jSONObject.put("wallSlug", str);
-            jSONObject.put("wBlur", this.i);
-            jSONObject.put("wMotion", this.j);
-            jSONObject.put("pIntensity", this.k);
-            edit.putString(b, jSONObject.toString());
-            edit.commit();
-        } catch (Throwable th) {
-            mf4.g(th, true);
         }
+        if (i == 0) {
+            return 0;
+        }
+        return Color.argb(255, i2 / i, i3 / i, i4 / i);
+    }
+
+    public static int c(SparseIntArray sparseIntArray, int i) {
+        int i2;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey < 0 && (i2 = jwb.gm.get(i, -1)) >= 0) {
+            indexOfKey = sparseIntArray.indexOfKey(i2);
+        }
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        return jwb.fm[i];
+    }
+
+    public static void g(SparseIntArray sparseIntArray) {
+        for (int i = jwb.qb; i < jwb.xb; i++) {
+            sparseIntArray.delete(i);
+            sparseIntArray.put(i, jwb.fm[i]);
+        }
+        for (int i2 = jwb.yb; i2 < jwb.Kc; i2++) {
+            sparseIntArray.delete(i2);
+            sparseIntArray.put(i2, jwb.fm[i2]);
+        }
+        for (int i3 = jwb.Lc; i3 < jwb.Tc; i3++) {
+            sparseIntArray.delete(i3);
+            sparseIntArray.put(i3, jwb.fm[i3]);
+        }
+    }
+
+    public final int b(int i, int i2) {
+        float[] fArr = this.A;
+        Color.colorToHSV(i2, fArr);
+        float f = fArr[0];
+        Color.colorToHSV(i, fArr);
+        float f2 = fArr[1];
+        if (f2 <= 0.0f) {
+            fArr[0] = f;
+        }
+        fArr[1] = gwb.f(f2, 0.6f, 1.0f, 0.0f);
+        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
+        return Color.HSVToColor(30, fArr);
+    }
+
+    public final boolean d(android.util.SparseIntArray r21, android.util.SparseIntArray r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hwb.d(android.util.SparseIntArray, android.util.SparseIntArray):boolean");
+    }
+
+    public final int e(int i, int i2, boolean z) {
+        int f = vo2.f(0.25f, i, i2);
+        float[] fArr = this.A;
+        Color.colorToHSV(f, fArr);
+        float f2 = 0.1f;
+        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
+        float f3 = fArr[2];
+        if (!z) {
+            f2 = 0.0f;
+        }
+        fArr[2] = gwb.f(f3, f2, 1.0f, 0.0f);
+        return Color.HSVToColor(51, fArr);
+    }
+
+    public final int f(int i, float f, boolean z) {
+        if (z) {
+            return 520093695;
+        }
+        float[] fArr = this.A;
+        Color.colorToHSV(i, fArr);
+        if (fArr[1] > 0.0f) {
+            float f2 = fArr[2];
+            if (f2 < 1.0f && f2 > 0.0f) {
+                fArr[0] = i2f.a(fArr[0] + 0.22f, 0.0f, 1.0f);
+                fArr[1] = i2f.a(fArr[1] - 0.35f, 0.0f, 1.0f);
+                fArr[2] = i2f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+                return Color.HSVToColor(90, fArr);
+            }
+        }
+        fArr[0] = f;
+        fArr[1] = 0.2f;
+        fArr[2] = i2f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+        return Color.HSVToColor(90, fArr);
+    }
+
+    public final int h(int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hwb.h(int, int):int");
     }
 }

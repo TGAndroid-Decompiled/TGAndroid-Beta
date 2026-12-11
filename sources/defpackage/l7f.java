@@ -1,18 +1,17 @@
 package defpackage;
-public final class l7f {
-    public final zef a;
-    public final a7f b;
-    public final p6f c;
-    public final xaf d;
-    public final maf e;
-    public final k3e f;
+public final class l7f implements fy7 {
+    public static final l7f a = new Object();
 
-    public l7f(dq dqVar) {
-        this.a = (zef) dqVar.a;
-        this.b = (a7f) dqVar.b;
-        this.c = (p6f) dqVar.c;
-        this.d = (xaf) dqVar.d;
-        this.e = (maf) dqVar.e;
-        this.f = (k3e) dqVar.f;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

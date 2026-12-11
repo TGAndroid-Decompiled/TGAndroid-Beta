@@ -1,69 +1,28 @@
 package defpackage;
+public abstract class es4 implements q6a {
+    public final q6a a;
 
-import android.view.View;
-import android.view.ViewConfiguration;
-public abstract class es4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public ds4 e;
-    public ds4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
-
-    public es4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
-    }
-
-    public final void a() {
-        ds4 ds4Var = this.f;
-        View view = this.d;
-        if (ds4Var != null) {
-            view.removeCallbacks(ds4Var);
-        }
-        ds4 ds4Var2 = this.e;
-        if (ds4Var2 != null) {
-            view.removeCallbacks(ds4Var2);
-        }
-    }
-
-    public abstract usa b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        usa b = b();
-        if (b != null && b.a()) {
-            b.dismiss();
-            return true;
-        }
-        return true;
+    public es4(q6a q6aVar) {
+        this.a = q6aVar;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.es4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    public final boolean c() {
+        return this.a.c();
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        ds4 ds4Var = this.e;
-        if (ds4Var != null) {
-            this.d.removeCallbacks(ds4Var);
-        }
+    public final boolean d() {
+        return this.a.d();
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
+    public p6a f(long j) {
+        return this.a.f(j);
+    }
+
+    @Override
+    public long h() {
+        return this.a.h();
     }
 }

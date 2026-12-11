@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
-public final class q8 implements vd {
+public final class q8 implements ud {
     public final byte a;
     public final w8 b;
 
@@ -13,7 +13,7 @@ public final class q8 implements vd {
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final void p(ce ceVar, int i) {
         byte b = this.a;
         w8 w8Var = this.b;
         switch (b) {
@@ -24,7 +24,7 @@ public final class q8 implements vd {
                     w8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             default:

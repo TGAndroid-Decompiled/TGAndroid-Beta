@@ -2,61 +2,92 @@ package defpackage;
 
 import android.os.DeadObjectException;
 import android.os.RemoteException;
-import android.util.Log;
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Map;
-public final class kgd extends tgd {
-    public final sh0 b;
+public final class kgd extends rfd {
+    public final fsb b;
+    public final TaskCompletionSource c;
+    public final rrf d;
 
-    public kgd(int i, sh0 sh0Var) {
+    public kgd(int i, fsb fsbVar, TaskCompletionSource taskCompletionSource, rrf rrfVar) {
         super(i);
-        this.b = sh0Var;
+        this.c = taskCompletionSource;
+        this.b = fsbVar;
+        this.d = rrfVar;
+        if (i == 2 && fsbVar.b) {
+            ih6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
+        }
     }
 
     @Override
     public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        Exception a;
+        switch (this.d.a) {
+            case 13:
+                a = wzd.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i == 8) {
+                    if (str == null) {
+                        str = o6e.a(i2);
+                    }
+                    a = new d50(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = o6e.a(i2);
+                    }
+                    a = new d50(str);
+                    break;
+                }
         }
+        this.c.trySetException(a);
     }
 
     @Override
     public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, j07.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
+        this.c.trySetException(runtimeException);
     }
 
     @Override
-    public final void c(vec vecVar, boolean z) {
+    public final void c(qec qecVar, boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
-        sh0 sh0Var = this.b;
-        ((Map) vecVar.b).put(sh0Var, valueOf);
-        sh0Var.b(new jhd(vecVar, sh0Var));
+        TaskCompletionSource taskCompletionSource = this.c;
+        ((Map) qecVar.c).put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new sxa(qecVar, taskCompletionSource));
     }
 
     @Override
-    public final void d(qfd qfdVar) {
+    public final void d(jfd jfdVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
         try {
-            sh0 sh0Var = this.b;
-            try {
-                try {
-                    sh0Var.n(qfdVar.b);
-                } catch (DeadObjectException e) {
-                    sh0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                sh0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
+            this.b.c(jfdVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(mgd.e(e2));
         } catch (RuntimeException e3) {
-            b(e3);
+            taskCompletionSource.trySetException(e3);
         }
+    }
+
+    @Override
+    public final hb4[] f(jfd jfdVar) {
+        return this.b.a;
+    }
+
+    @Override
+    public final boolean g(jfd jfdVar) {
+        return this.b.b;
+    }
+
+    @Override
+    public final int h(jfd jfdVar) {
+        return this.b.c;
     }
 }

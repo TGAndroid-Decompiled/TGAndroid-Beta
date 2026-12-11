@@ -1,84 +1,114 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stars;
 public final class zj7 implements Runnable {
     public final byte a;
-    public final ml7 b;
-    public final int c;
-    public final ArrayList d;
-    public final long e;
+    public final zk7 b;
+    public final long c;
+    public final sk7 d;
 
-    public zj7(ml7 ml7Var, ArrayList arrayList, int i, long j) {
-        this.a = (byte) 2;
-        this.b = ml7Var;
-        this.d = arrayList;
-        this.c = i;
-        this.e = j;
+    public zj7(zk7 zk7Var, long j, sk7 sk7Var, byte b) {
+        this.a = b;
+        this.b = zk7Var;
+        this.c = j;
+        this.d = sk7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.e;
-        int i = this.c;
-        ArrayList arrayList = this.d;
-        ml7 ml7Var = this.b;
+        SQLiteCursor sQLiteCursor = null;
+        final sk7 sk7Var = this.d;
+        long j = this.c;
+        zk7 zk7Var = this.b;
+        final int i = 0;
         switch (b) {
             case 0:
-                ml7Var.getMessagesController().y4(i, j, arrayList);
-                return;
-            case 1:
-                ml7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
-                return;
-            default:
-                SQLiteDatabase sQLiteDatabase = ml7Var.b;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
                 try {
                     try {
-                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
-                        if (arrayList != null) {
-                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList.get(i2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindLong(1, starGift.id);
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(starGift.getObjectSize());
-                                starGift.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
-                                sQLitePreparedStatement.bindLong(3, i);
-                                sQLitePreparedStatement.bindLong(4, j);
-                                sQLitePreparedStatement.bindInteger(5, i2);
-                                sQLitePreparedStatement.step();
-                                nativeByteBuffer.reuse();
+                        SQLiteDatabase sQLiteDatabase = zk7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        if (sQLiteCursor.next()) {
+                            i = sQLiteCursor.intValue(0);
+                        }
+                        sQLiteCursor.dispose();
+                        am.f3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i2 = i;
+                                sk7 sk7Var2 = sk7Var;
+                                switch (b2) {
+                                    case 0:
+                                        sk7Var2.a(i2);
+                                        return;
+                                    default:
+                                        sk7Var2.a(i2);
+                                        return;
+                                }
                             }
-                        }
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
+                        });
                     } catch (Exception e) {
-                        mf4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
+                        zk7Var.p(e, true);
+                        if (sQLiteCursor == null) {
                             return;
                         }
                     }
+                    sQLiteCursor.dispose();
                     return;
-                } finally {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
                     }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        final int i2 = -1;
+                        if (zk7Var.K.f(j) == null) {
+                            sQLiteCursor = zk7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            if (sQLiteCursor.next()) {
+                                i2 = sQLiteCursor.intValue(0);
+                            }
+                            sQLiteCursor.dispose();
+                        }
+                        am.f3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i22 = i2;
+                                sk7 sk7Var2 = sk7Var;
+                                switch (b2) {
+                                    case 0:
+                                        sk7Var2.a(i22);
+                                        return;
+                                    default:
+                                        sk7Var2.a(i22);
+                                        return;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        zk7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
                 }
         }
-    }
-
-    public zj7(ml7 ml7Var, int i, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = ml7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = j;
     }
 }

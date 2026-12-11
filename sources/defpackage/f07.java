@@ -1,57 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import java.util.ArrayList;
-public final class f07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class f07 implements IBinder.DeathRecipient {
+    public final du6 a = new du6(this);
+    public yc3 b;
+    public eu6 c;
+    public final byte d;
+    public final cq e;
 
-    public f07(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = i0e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = i0e.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = i0e.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = i0e.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public f07(cq cqVar, byte b) {
+        this.d = b;
+        this.e = cqVar;
     }
 
-    @Override
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f07.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((b27) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        b27 b27Var = (b27) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        MediaDescriptionCompat mediaDescriptionCompat = null;
+        cq cqVar = this.e;
+        switch (b) {
+            case 0:
+                i07 i07Var = (i07) cqVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                i07Var.m0 = mediaDescriptionCompat;
+                i07Var.r();
+                i07Var.q(false);
+                return;
+            default:
+                d17 d17Var = (d17) cqVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                d17Var.c0 = mediaDescriptionCompat;
+                d17Var.f();
+                d17Var.k();
+                return;
         }
-        b27Var.l();
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                i07 i07Var = (i07) this.e;
+                i07Var.l0 = playbackStateCompat;
+                i07Var.q(false);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        cq cqVar = this.e;
+        switch (b) {
+            case 0:
+                i07 i07Var = (i07) cqVar;
+                it4 it4Var = i07Var.j0;
+                if (it4Var != null) {
+                    it4Var.T(i07Var.k0);
+                    i07Var.j0 = null;
+                    return;
+                }
+                return;
+            default:
+                d17 d17Var = (d17) cqVar;
+                it4 it4Var2 = d17Var.a0;
+                if (it4Var2 != null) {
+                    it4Var2.T(d17Var.b0);
+                    d17Var.a0 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        yc3 yc3Var = this.b;
+        if (yc3Var != null) {
+            Message obtainMessage = yc3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler == null) {
+            yc3 yc3Var = this.b;
+            if (yc3Var != null) {
+                yc3Var.b = false;
+                yc3Var.removeCallbacksAndMessages(null);
+                this.b = null;
+                return;
+            }
+            return;
+        }
+        yc3 yc3Var2 = new yc3(this, handler.getLooper());
+        this.b = yc3Var2;
+        yc3Var2.b = true;
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

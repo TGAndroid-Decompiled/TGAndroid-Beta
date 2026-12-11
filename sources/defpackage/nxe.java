@@ -1,16 +1,12 @@
 package defpackage;
-public abstract class nxe {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
-    }
 
-    public static int b(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+import android.content.SharedPreferences;
+public abstract class nxe {
+    public static void a() {
+        SharedPreferences.Editor edit = li7.e1().edit();
+        for (zl5 zl5Var : zl5.values()) {
+            edit.remove(zl5Var.a);
         }
-        return a(hashCode);
+        edit.apply();
     }
 }

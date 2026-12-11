@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class g90 extends ji0 {
+public final class g90 extends ki0 {
     public final ArrayList a;
 
     public g90(ArrayList arrayList) {
@@ -12,8 +12,8 @@ public final class g90 extends ji0 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ji0) {
-            return this.a.equals(((g90) ((ji0) obj)).a);
+        if (obj instanceof ki0) {
+            return this.a.equals(((g90) ((ki0) obj)).a);
         }
         return false;
     }

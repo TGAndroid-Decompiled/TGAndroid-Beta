@@ -1,32 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
+import j$.util.Objects;
 public final class nk {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+    public final long a;
+    public final j0c b;
+    public final int c;
+    public final b57 d;
+    public final long e;
+    public final j0c f;
+    public final int g;
+    public final b57 h;
+    public final long i;
+    public final long j;
 
-    public nk(s18 s18Var) {
-        edf edfVar = new edf((byte) 18);
-        dl5 dl5Var = new dl5((byte) 28);
-        this.c = edfVar;
-        this.b = new ArrayList();
-        this.a = dl5Var;
-        s18Var.a(new vg(this));
+    public nk(long j, j0c j0cVar, int i, b57 b57Var, long j2, j0c j0cVar2, int i2, b57 b57Var2, long j3, long j4) {
+        this.a = j;
+        this.b = j0cVar;
+        this.c = i;
+        this.d = b57Var;
+        this.e = j2;
+        this.f = j0cVar2;
+        this.g = i2;
+        this.h = b57Var2;
+        this.i = j3;
+        this.j = j4;
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            tud.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && nk.class == obj.getClass()) {
+                nk nkVar = (nk) obj;
+                if (this.a == nkVar.a && this.c == nkVar.c && this.e == nkVar.e && this.g == nkVar.g && this.i == nkVar.i && this.j == nkVar.j && this.b.equals(nkVar.b) && Objects.equals(this.d, nkVar.d) && Objects.equals(this.f, nkVar.f) && Objects.equals(this.h, nkVar.h)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
+        return true;
     }
 
-    public nk(Object obj) {
-        this.b = obj;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

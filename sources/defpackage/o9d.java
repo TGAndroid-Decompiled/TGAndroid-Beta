@@ -1,24 +1,10 @@
 package defpackage;
-public final class o9d implements ya5 {
-    public final p9d a;
-    public final y9d b;
-    public final long c;
-    public final byte[] d;
+public final class o9d {
+    public final c9d a;
+    public final int b;
 
-    public o9d(p9d p9dVar, y9d y9dVar, long j, byte[] bArr) {
-        this.a = p9dVar;
-        this.b = y9dVar;
-        this.c = j;
-        this.d = bArr;
-    }
-
-    @Override
-    public final void a() {
-        this.b.b(5, null, this.c);
-    }
-
-    @Override
-    public final void b() {
-        this.b.b(3, null, this.c);
+    public o9d(c9d c9dVar, int i) {
+        this.a = c9dVar;
+        this.b = i;
     }
 }

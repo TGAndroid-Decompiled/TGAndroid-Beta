@@ -1,12 +1,12 @@
 package defpackage;
-public final class i29 extends qm {
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
+import android.graphics.Canvas;
+public interface i29 {
+    void a(e68 e68Var, Canvas canvas);
+
+    void b(float f);
+
+    void c(float f);
+
+    void d(int i, int i2);
 }

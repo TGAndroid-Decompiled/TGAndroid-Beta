@@ -1,10 +1,10 @@
 package defpackage;
 public final class m6a {
-    public final byte[] a;
-    public final byte[] b;
-
-    public m6a(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
-    }
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
 }

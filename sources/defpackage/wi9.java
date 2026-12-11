@@ -1,4 +1,7 @@
 package defpackage;
-public interface wi9 {
-    void q(long j, z58 z58Var);
+
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class wi9 extends vy0 {
+    public vi9 h1;
+    public EditTextBoldCursor i1;
 }

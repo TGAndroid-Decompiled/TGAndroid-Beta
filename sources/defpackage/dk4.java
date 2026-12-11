@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class dk4 extends gf9 {
+public final class dk4 extends xe9 {
     public final kk4 c;
 
     public dk4(kk4 kk4Var) {
@@ -10,7 +10,7 @@ public final class dk4 extends gf9 {
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
+    public final boolean D(zf9 zf9Var) {
         return true;
     }
 
@@ -33,48 +33,48 @@ public final class dk4 extends gf9 {
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         boolean z;
         boolean z2;
-        if (ig9Var.f == 0) {
-            yh3 yh3Var = (yh3) ig9Var.a;
+        if (zf9Var.f == 0) {
+            xh3 xh3Var = (xh3) zf9Var.a;
             kk4 kk4Var = this.c;
-            pa7 pa7Var = (pa7) kk4Var.f.get(i);
-            yh3Var.O = kk4Var.q0;
-            yh3Var.d0(pa7.B0(pa7Var.k), pa7Var, pa7Var.k.date, false, false);
+            ca7 ca7Var = (ca7) kk4Var.f.get(i);
+            xh3Var.O = kk4Var.q0;
+            xh3Var.d0(ca7.B0(ca7Var.k), ca7Var, ca7Var.k.date, false, false);
             if (i != b() - 1) {
                 z = true;
             } else {
                 z = false;
             }
-            yh3Var.s2 = z;
-            if (yh3Var.getMessage() != null && yh3Var.getMessage().f1() == pa7Var.f1()) {
+            xh3Var.s2 = z;
+            if (xh3Var.getMessage() != null && xh3Var.getMessage().f1() == ca7Var.f1()) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            yh3Var.getViewTreeObserver().addOnPreDrawListener(new j52(this, yh3Var, pa7Var, z2, (byte) 1));
+            xh3Var.getViewTreeObserver().addOnPreDrawListener(new f52(this, xh3Var, ca7Var, z2, (byte) 1));
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        tn3 tn3Var;
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        sn3 sn3Var;
         ?? r2;
         if (i != 0) {
             if (i != 3) {
-                r2 = new bb5(viewGroup.getContext(), null);
-                r2.setText(kh6.M0(2131745420, null));
-                return j07.h(r2, r2, -1, -2);
+                r2 = new ab5(viewGroup.getContext(), null);
+                r2.setText(jh6.M0(2131745412, null));
+                return xz6.h(r2, r2, -1, -2);
             }
-            ?? bo4Var = new bo4(viewGroup.getContext(), null);
-            bo4Var.setIsSingleCell(true);
-            bo4Var.setViewType(1);
-            tn3Var = bo4Var;
+            ?? ao4Var = new ao4(viewGroup.getContext(), null);
+            ao4Var.setIsSingleCell(true);
+            ao4Var.setViewType(1);
+            sn3Var = ao4Var;
         } else {
-            tn3Var = new tn3((byte) 1, viewGroup.getContext(), true);
+            sn3Var = new sn3((byte) 1, viewGroup.getContext(), true);
         }
-        r2 = tn3Var;
-        return j07.h(r2, r2, -1, -2);
+        r2 = sn3Var;
+        return xz6.h(r2, r2, -1, -2);
     }
 }

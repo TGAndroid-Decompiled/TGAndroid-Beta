@@ -1,17 +1,16 @@
 package defpackage;
-public enum w2c extends g5c {
+public enum w2c extends a5c {
     public w2c() {
-        super("RawtextEndTagOpen", 14);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            q2cVar.d(false);
-            q2cVar.c = g5c.F;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        if (rl1Var.m('-')) {
+            k2cVar.f('-');
+            k2cVar.a(a5c.K);
             return;
         }
-        q2cVar.h("</");
-        q2cVar.c = g5c.e;
+        k2cVar.c = a5c.f;
     }
 }

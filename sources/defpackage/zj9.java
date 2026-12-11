@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-public final class zj9 extends ak9 {
-    public final ua9 f;
-    public final sm9 h;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
+public final class zj9 implements o1b, vkc {
+    public final bl9 a;
 
-    public zj9(ur4 ur4Var, cu5 cu5Var, j7a j7aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(ur4Var, cu5Var, j7aVar, arrayList, arrayList2, arrayList3);
-        ua9 ua9Var;
-        Uri.parse(((fi0) cu5Var.get(0)).a);
-        long j = j7aVar.e;
-        if (j <= 0) {
-            ua9Var = null;
-        } else {
-            ua9Var = new ua9(j7aVar.d, j, null);
-        }
-        this.f = ua9Var;
-        this.h = ua9Var == null ? new sm9(new ua9(0L, -1L, null), (byte) 10) : null;
+    public zj9(bl9 bl9Var) {
+        this.a = bl9Var;
     }
 
     @Override
-    public final String a() {
-        return null;
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.l0(tL_starGiftUnique, j, z);
     }
 
     @Override
-    public final s83 b() {
-        return this.h;
-    }
-
-    @Override
-    public final ua9 c() {
-        return this.f;
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.p0((ggc) obj);
     }
 }

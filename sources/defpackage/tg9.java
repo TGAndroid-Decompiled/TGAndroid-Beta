@@ -1,80 +1,76 @@
 package defpackage;
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
-public final class tg9 implements Iterator {
-    public int a;
-    public Object b;
-    public final ug9 c;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+public final class tg9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final bd b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final zg9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
 
-    public tg9(ug9 ug9Var) {
-        this.c = ug9Var;
-        this.a = ug9Var.b.size();
+    public tg9(zg9 zg9Var, Messenger messenger) {
+        this.r = zg9Var;
+        this.a = messenger;
+        bd bdVar = new bd(this);
+        this.b = bdVar;
+        this.c = new Messenger(bdVar);
     }
 
-    @Override
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                ug9 ug9Var = this.c;
-                if (ug9Var.a) {
-                    ArrayList arrayList2 = ug9Var.b;
-                    ArrayList arrayList3 = ug9Var.d;
-                    ArrayList arrayList4 = ug9Var.c;
-                    if (ug9Var.e) {
-                        ug9Var.e = false;
-                        if (!arrayList4.isEmpty()) {
-                            arrayList2.removeAll(arrayList4);
-                            arrayList4.clear();
-                        }
-                        if (!arrayList3.isEmpty()) {
-                            arrayList2.addAll(arrayList3);
-                            arrayList3.clear();
-                        }
-                    } else {
-                        throw new IllegalStateException();
-                    }
-                }
-            }
-        }
-        if (this.b == null) {
-            Semaphore semaphore = this.c.f;
-            if (semaphore != null) {
-                semaphore.release();
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
+    }
+
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i != 2) {
+                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+                return false;
             }
             return false;
         }
-        return true;
     }
 
     @Override
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
-        }
-        pb5.o();
-        return null;
+    public final void binderDied() {
+        this.r.s.post(new sg9(this, (byte) 1));
+    }
+
+    public final void c(int i, int i2) {
+        Bundle j = xz6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(7, i3, i, null, j);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle j = xz6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(8, i3, i, null, j);
     }
 }

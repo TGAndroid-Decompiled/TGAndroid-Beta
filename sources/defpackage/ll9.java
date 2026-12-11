@@ -1,41 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum ll9 implements Parcelable {
-    RESIDENT_KEY_DISCOURAGED("discouraged"),
-    RESIDENT_KEY_PREFERRED("preferred"),
-    RESIDENT_KEY_REQUIRED("required");
-    
-    public static final Parcelable.Creator<ll9> CREATOR = new ind((byte) 5);
-    public final String a;
+import android.content.res.Resources;
+import j$.util.Objects;
+public final class ll9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    ll9(String str) {
-        this.a = str;
+    public ll9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    public static ll9 a(String str) {
-        ll9[] values;
-        for (ll9 ll9Var : values()) {
-            if (str.equals(ll9Var.a)) {
-                return ll9Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ll9.class == obj.getClass()) {
+            ll9 ll9Var = (ll9) obj;
+            if (this.a.equals(ll9Var.a) && Objects.equals(this.b, ll9Var.b)) {
+                return true;
             }
         }
-        throw new Exception(bh4.y("Resident key requirement ", str, " not supported"));
+        return false;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

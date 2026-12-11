@@ -1,17 +1,12 @@
 package defpackage;
-public final class lyd implements sy7 {
-    public static final lyd a = new Object();
 
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)));
+import java.io.IOException;
+public final class lyd extends IOException {
+    public static lyd a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static lyd b() {
+        return new IOException("Failed to parse the message.");
     }
 }

@@ -1,115 +1,71 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class xw8 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class xw8 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final TLRPC.TL_channels_getParticipants e;
 
-    public xw8(String str) {
-        ArrayList arrayList;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString("type");
-        this.d = optString2;
-        if (!TextUtils.isEmpty(optString)) {
-            if (!TextUtils.isEmpty(optString2)) {
-                this.e = jSONObject.optString("title");
-                jSONObject.optString("name");
-                jSONObject.optString("description");
-                jSONObject.optString("packageDisplayName");
-                jSONObject.optString("iconUrl");
-                this.f = jSONObject.optString("skuDetailsToken");
-                this.g = jSONObject.optString("serializedDocid");
-                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-                if (optJSONArray != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < optJSONArray.length(); i++) {
-                        arrayList2.add(new ww8(optJSONArray.getJSONObject(i)));
+    public xw8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tL_channels_getParticipants;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                ProfileActivity profileActivity = this.b;
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity.getMessagesController().k4(tL_channels_channelParticipants.users, false);
+                    profileActivity.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity.D1 = true;
                     }
-                    this.h = arrayList2;
-                } else {
-                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
-                        arrayList = null;
-                    } else {
-                        arrayList = new ArrayList();
+                    if (this.e.offset == 0) {
+                        profileActivity.C1.b();
+                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity.getMessagesStorage().o1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        zk7 messagesStorage = profileActivity.getMessagesStorage();
+                        messagesStorage.a.b(new hk7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
                     }
-                    this.h = arrayList;
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long C1 = ca7.C1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = C1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity.C1.h(C1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
+                            }
+                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
+                        }
+                    }
                 }
-                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-                ArrayList arrayList3 = new ArrayList();
-                if (optJSONArray2 != null) {
-                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                        arrayList3.add(new uw8(optJSONArray2.getJSONObject(i2)));
-                    }
-                    this.i = arrayList3;
-                    return;
-                } else if (optJSONObject != null) {
-                    arrayList3.add(new uw8(optJSONObject));
-                    this.i = arrayList3;
-                    return;
-                } else {
-                    this.i = null;
-                    return;
-                }
-            }
-            jh6.j("Product type cannot be empty.");
-            throw null;
+                profileActivity.B1 = false;
+                profileActivity.u3();
+                profileActivity.k4(true, false);
+                return;
+            default:
+                RectF rectF2 = ProfileActivity.s7;
+                ProfileActivity profileActivity2 = this.b;
+                profileActivity2.getNotificationCenter().d(new xw8(profileActivity2, this.c, this.d, this.e, (byte) 0));
+                return;
         }
-        jh6.j("Product id cannot be empty.");
-        throw null;
-    }
-
-    public final uw8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return (uw8) arrayList.get(0);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xw8)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((xw8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        j07.u(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
     }
 }

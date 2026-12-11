@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class m7c implements View.OnClickListener {
-    public final f8c a;
+import android.content.Context;
+import java.util.ArrayList;
+public final class m7c extends x7c {
+    public final z7c q3;
 
-    public m7c(f8c f8cVar) {
-        this.a = f8cVar;
+    public m7c(z7c z7cVar, Context context) {
+        super(z7cVar, context);
+        this.q3 = z7cVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        f8c f8cVar = this.a;
-        if (f8cVar.N) {
-            dk.g0(f8cVar, -f8cVar.a, null, f8cVar.f(), null, false, f8cVar.K, new kg1(this, (byte) 7), f8cVar.getResourceProvider());
-            return;
+    public final boolean X0() {
+        ArrayList arrayList = this.q3.b;
+        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((s7c) arrayList.get(0)).c == null || ((s7c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
+            return false;
         }
-        f8cVar.getMessagesController().k(f8cVar.a, f8cVar.getUserConfig().f(), null, f8cVar, false, new zr4(f8cVar, (byte) 3), new h7c(f8cVar));
-        dv7.e().k(dv7.N4, new Object[0]);
-        f8cVar.S0(false);
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.q3.A0();
     }
 }

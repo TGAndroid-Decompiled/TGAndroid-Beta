@@ -19,14 +19,14 @@ public abstract class ql2 extends Drawable {
         this.c = new RectF();
         this.g = 255;
         paint.setColor(-1);
-        paint.setStrokeWidth(bm.M(f));
+        paint.setStrokeWidth(am.M(f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStyle(Paint.Style.STROKE);
-        this.f = bm.M(8.0f);
+        this.f = am.M(8.0f);
     }
 
     public int a() {
-        return nwb.x0(null, nwb.fg, false);
+        return jwb.x0(null, jwb.fg, false);
     }
 
     @Override
@@ -36,12 +36,12 @@ public abstract class ql2 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+        return am.M(24.0f);
     }
 
     @Override

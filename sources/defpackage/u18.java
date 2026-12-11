@@ -1,79 +1,184 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.math.BigInteger;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-public final class u18 extends ilb {
-    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
-    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
-    public boolean n;
+public abstract class u18 {
+    public static final byte[] c;
+    public static final byte[] a = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 38, 13, 9, 44, 58, 35, 45, 46, 36, 47, 43, 37, 42, 61, 94, 0, 32, 0, 0, 0};
+    public static final byte[] b = {59, 60, 62, 64, 91, 92, 93, 95, 96, 126, 33, 13, 9, 44, 58, 10, 45, 46, 36, 47, 34, 124, 42, 40, 41, 63, 123, 125, 39, 0};
+    public static final byte[] d = new byte[128];
+    public static final Charset e = StandardCharsets.ISO_8859_1;
 
-    public static boolean e(z58 z58Var, byte[] bArr) {
-        if (z58Var.a() < bArr.length) {
-            return false;
-        }
-        int i = z58Var.b;
-        byte[] bArr2 = new byte[bArr.length];
-        z58Var.k(0, bArr.length, bArr2);
-        z58Var.N(i);
-        return Arrays.equals(bArr2, bArr);
-    }
-
-    @Override
-    public final long b(z58 z58Var) {
-        byte[] bArr = z58Var.a;
-        byte b = 0;
-        byte b2 = bArr[0];
-        if (bArr.length > 1) {
-            b = bArr[1];
-        }
-        return (this.i * s4f.b(b2, b)) / 1000000;
-    }
-
-    @Override
-    public final boolean c(z58 z58Var, long j, dq4 dq4Var) {
-        if (e(z58Var, o)) {
-            byte[] copyOf = Arrays.copyOf(z58Var.a, z58Var.c);
-            int i = copyOf[9] & 255;
-            ArrayList a = s4f.a(copyOf);
-            if (((ur4) dq4Var.b) == null) {
-                tr4 tr4Var = new tr4();
-                tr4Var.r = gm7.n("audio/ogg");
-                tr4Var.s = gm7.n("audio/opus");
-                tr4Var.M = i;
-                tr4Var.O = 48000;
-                tr4Var.v = a;
-                dq4Var.b = new ur4(tr4Var);
-                return true;
+    static {
+        byte[] bArr = new byte[128];
+        c = bArr;
+        Arrays.fill(bArr, (byte) -1);
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            byte[] bArr2 = a;
+            if (i2 >= 30) {
+                break;
             }
-        } else {
-            boolean e = e(z58Var, p);
-            ur4 ur4Var = (ur4) dq4Var.b;
-            if (e) {
-                ur4Var.getClass();
-                if (!this.n) {
-                    this.n = true;
-                    z58Var.O(8);
-                    xl7 a2 = gxc.a(cu5.r((String[]) hcf.b(z58Var, false, false).b));
-                    if (a2 != null) {
-                        tr4 a3 = ((ur4) dq4Var.b).a();
-                        a3.l = a2.b(((ur4) dq4Var.b).m);
-                        dq4Var.b = new ur4(a3);
-                        return true;
-                    }
+            byte b2 = bArr2[i2];
+            if (b2 > 0) {
+                c[b2] = (byte) i2;
+            }
+            i2++;
+        }
+        Arrays.fill(d, (byte) -1);
+        while (true) {
+            byte[] bArr3 = b;
+            if (i < 30) {
+                byte b3 = bArr3[i];
+                if (b3 > 0) {
+                    d[b3] = (byte) i;
                 }
+                i++;
             } else {
-                ur4Var.getClass();
+                return;
+            }
+        }
+    }
+
+    public static void a(int i, String str, String str2) {
+        for (int i2 = 0; i2 < str.length(); i2++) {
+            if (str.charAt(i2) > i) {
+                char charAt = str.charAt(i2);
+                char charAt2 = str.charAt(i2);
+                throw new Exception("Non-encodable character detected: " + charAt + " (Unicode: " + ((int) charAt2) + ") at position #" + i2 + " - " + str2);
+            }
+        }
+    }
+
+    public static void b(int i, int i2, StringBuilder sb, byte[] bArr) {
+        if (i == 1 && i2 == 0) {
+            sb.append((char) 913);
+        } else if (i % 6 == 0) {
+            sb.append((char) 924);
+        } else {
+            sb.append((char) 901);
+        }
+        int i3 = 0;
+        if (i >= 6) {
+            char[] cArr = new char[5];
+            int i4 = 0;
+            while (i - i4 >= 6) {
+                long j = 0;
+                for (int i5 = 0; i5 < 6; i5++) {
+                    j = (j << 8) + (bArr[i4 + i5] & 255);
+                }
+                for (int i6 = 0; i6 < 5; i6++) {
+                    cArr[i6] = (char) (j % 900);
+                    j /= 900;
+                }
+                for (int i7 = 4; i7 >= 0; i7--) {
+                    sb.append(cArr[i7]);
+                }
+                i4 += 6;
+            }
+            i3 = i4;
+        }
+        while (i3 < i) {
+            sb.append((char) (bArr[i3] & 255));
+            i3++;
+        }
+    }
+
+    public static void c(int i, int i2, int i3, iv3 iv3Var, StringBuilder sb) {
+        int i4;
+        int min = Math.min(i2 + i, iv3Var.length());
+        int i5 = i;
+        while (true) {
+            if (i5 < min && iv3Var.s(i5)) {
+                f(iv3Var.f(i5), sb);
+                i5++;
+            } else {
+                int i6 = i5;
+                while (i6 < min && !iv3Var.s(i6)) {
+                    i6++;
+                }
+                int i7 = i6 - i5;
+                if (i7 <= 0) {
+                    return;
+                }
+                byte[] bArr = new byte[i7];
+                for (int i8 = i5; i8 < i6; i8++) {
+                    bArr[i8 - i5] = (byte) (iv3Var.charAt(i8) & 255);
+                }
+                if (i5 == i) {
+                    i4 = i3;
+                } else {
+                    i4 = 1;
+                }
+                b(i7, i4, sb, bArr);
+                i5 = i6;
+            }
+        }
+    }
+
+    public static void d(iv3 iv3Var, int i, int i2, StringBuilder sb) {
+        StringBuilder sb2 = new StringBuilder((i2 / 3) + 1);
+        BigInteger valueOf = BigInteger.valueOf(900L);
+        BigInteger valueOf2 = BigInteger.valueOf(0L);
+        int i3 = 0;
+        while (i3 < i2) {
+            sb2.setLength(0);
+            int min = Math.min(44, i2 - i3);
+            StringBuilder sb3 = new StringBuilder("1");
+            int i4 = i + i3;
+            sb3.append((Object) iv3Var.subSequence(i4, i4 + min));
+            BigInteger bigInteger = new BigInteger(sb3.toString());
+            do {
+                sb2.append((char) bigInteger.mod(valueOf).intValue());
+                bigInteger = bigInteger.divide(valueOf);
+            } while (!bigInteger.equals(valueOf2));
+            for (int length = sb2.length() - 1; length >= 0; length--) {
+                sb.append(sb2.charAt(length));
+            }
+            i3 += min;
+        }
+    }
+
+    public static int e(int r17, int r18, int r19, defpackage.iv3 r20, java.lang.StringBuilder r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u18.e(int, int, int, iv3, java.lang.StringBuilder):int");
+    }
+
+    public static void f(int i, StringBuilder sb) {
+        if (i >= 0 && i < 900) {
+            sb.append((char) 927);
+            sb.append((char) i);
+        } else if (i < 810900) {
+            sb.append((char) 926);
+            sb.append((char) ((i / 900) - 1));
+            sb.append((char) (i % 900));
+        } else if (i < 811800) {
+            sb.append((char) 925);
+            sb.append((char) (810900 - i));
+        } else {
+            throw new Exception(gp9.k(i, "ECI number not in valid range from 0..811799, but was "));
+        }
+    }
+
+    public static boolean g(char c2) {
+        if (c2 != ' ') {
+            if (c2 < 'a' || c2 > 'z') {
                 return false;
             }
+            return true;
         }
         return true;
     }
 
-    @Override
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = false;
+    public static boolean h(char c2) {
+        if (c2 != ' ') {
+            if (c2 < 'A' || c2 > 'Z') {
+                return false;
+            }
+            return true;
         }
+        return true;
     }
 }

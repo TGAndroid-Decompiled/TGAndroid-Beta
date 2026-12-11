@@ -1,28 +1,37 @@
 package defpackage;
+public final class ne1 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ne1 extends c4 {
-    public static final Parcelable.Creator<ne1> CREATOR = new mce((byte) 10);
-    public ArrayList a;
-    public boolean b;
-    public boolean c;
-    public int d;
+    public ne1(ou9 ou9Var, oe1 oe1Var, q77 q77Var, m77 m77Var) {
+        this.a = (byte) 0;
+        this.e = ou9Var;
+        this.b = oe1Var;
+        this.c = q77Var;
+        this.d = m77Var;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne1.a():void");
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne1.b():void");
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.h(parcel, 1, this.a);
-        boolean z = this.b;
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.c;
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        int i2 = this.d;
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        r7f.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne1.run():void");
+    }
+
+    public ne1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 }

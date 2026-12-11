@@ -1,33 +1,40 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class y69 {
-    public static final y69 a;
-    public static final y69[] b;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class y69 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final o79 c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("UNMETERED_ONLY", 1);
-        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
-        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
-        Enum r7 = new Enum("NEVER", 4);
-        Enum r9 = new Enum("UNRECOGNIZED", 5);
-        b = new y69[]{r0, r1, r3, r5, r7, r9};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(-1, r9);
-    }
-
-    public static y69 valueOf(String str) {
-        return (y69) Enum.valueOf(y69.class, str);
-    }
-
-    public static y69[] values() {
-        return (y69[]) b.clone();
+    public y69(o79 o79Var, Context context) {
+        super(context);
+        this.c = o79Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(o79Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(am.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, b1f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(am.o());
+        textView2.setGravity(17);
+        textView2.setPadding(am.M(10.0f), 0, am.M(10.0f), 0);
+        textView2.setText(jh6.M0(2131743450, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(am.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new mt8(this, (byte) 9));
+        addView(textView2, b1f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

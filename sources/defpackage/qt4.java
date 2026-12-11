@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qt4 implements Parcelable {
-    public static final Parcelable.Creator<qt4> CREATOR = new p41((byte) 18);
-    public String a;
-    public int b;
+import java.util.ArrayList;
+public final class qt4 implements pt4 {
+    public final int a;
+    public final st4 b;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public qt4(st4 st4Var, int i) {
+        this.b = st4Var;
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        st4 st4Var = this.b;
+        os4 os4Var = st4Var.z;
+        int i = this.a;
+        if (os4Var != null && i < 0 && os4Var.l().T(-1, 0)) {
+            return false;
+        }
+        return st4Var.U(arrayList, arrayList2, i, 1);
     }
 }

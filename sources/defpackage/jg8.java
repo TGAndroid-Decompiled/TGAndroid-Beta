@@ -1,121 +1,76 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-public final class jg8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public ig8 r;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class jg8 implements TextureView.SurfaceTextureListener {
+    public final boolean a;
+    public final cn0 b;
+    public final ng8 c;
 
-    public final void a(int i, boolean z) {
-        ig8 ig8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
-        } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
-        }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (z && (ig8Var = this.r) != null) {
-            ig8Var.k(((Integer) getTag()).intValue(), getProgress());
-        }
-    }
-
-    public int getProgress() {
-        int i = this.h;
-        return (int) ((this.e * (this.n - i)) + i);
+    public jg8(ng8 ng8Var, boolean z, cn0 cn0Var) {
+        this.c = ng8Var;
+        this.a = z;
+        this.b = cn0Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i2 = this.c;
-        int i3 = (measuredHeight - i2) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
-        float f2 = i2 / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() - i, bm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - bm.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, bm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() / 2, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ng8 ng8Var = this.c;
+        TextureView textureView = ng8Var.j0;
+        if (ng8Var.m0 == null && surfaceTexture != null) {
+            cj4 cj4Var = new cj4(surfaceTexture, ng8Var.D0, ng8Var.I0, ng8Var.x0, this.a, this.b, i, i2);
+            ng8Var.m0 = cj4Var;
+            if (!this.a) {
+                cj4Var.f(ng8Var.K0, ng8Var.L0);
+                cj4 cj4Var2 = ng8Var.m0;
+                Matrix transform = textureView.getTransform(null);
+                int width = textureView.getWidth();
+                int height = textureView.getHeight();
+                hn0 hn0Var = cj4Var2.J;
+                if (hn0Var != null) {
+                    Matrix matrix = hn0Var.v;
+                    transform.invert(matrix);
+                    float f = width;
+                    float f2 = height;
+                    matrix.preScale(f, f2);
+                    matrix.postScale(1.0f / f, 1.0f / f2);
+                    hn0Var.c(matrix);
+                    cj4Var2.b(false, false, false);
+                }
             }
+            ng8Var.m0.c(ng8Var);
+            cj4 cj4Var3 = ng8Var.m0;
+            cj4Var3.getClass();
+            cj4Var3.postRunnable(new zi4(cj4Var3, i, i2, (byte) 1));
+            ng8Var.m0.b(true, true, false);
         }
-        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            float f = 0.0f;
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                if (motionEvent.getAction() == 2 && this.f) {
-                    float f2 = (int) (x - this.d);
-                    if (f2 >= 0.0f) {
-                        if (f2 > getMeasuredWidth() - i) {
-                            f = getMeasuredWidth() - i;
-                        } else {
-                            f = f2;
-                        }
-                    }
-                    this.e = f / (getMeasuredWidth() - i);
-                    ig8 ig8Var = this.r;
-                    if (ig8Var != null) {
-                        ig8Var.k(((Integer) getTag()).intValue(), getProgress());
-                    }
-                    invalidate();
-                    return true;
-                }
-            } else if (this.f) {
-                this.f = false;
-                invalidate();
-                return true;
-            }
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ng8 ng8Var = this.c;
+        cj4 cj4Var = ng8Var.m0;
+        if (cj4Var != null) {
+            cj4Var.postRunnable(new aj4(cj4Var, (byte) 0));
+            ng8Var.m0 = null;
+            return true;
         }
-        return false;
+        return true;
     }
 
-    public void setDelegate(ig8 ig8Var) {
-        this.r = ig8Var;
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ng8 ng8Var = this.c;
+        cj4 cj4Var = ng8Var.m0;
+        if (cj4Var != null) {
+            cj4Var.postRunnable(new zi4(cj4Var, i, i2, (byte) 1));
+            ng8Var.m0.b(false, true, false);
+            ng8Var.m0.postRunnable(new w48(this, (byte) 17));
+        }
     }
 
-    public void setProgress(int i) {
-        a(i, true);
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

@@ -1,24 +1,24 @@
 package defpackage;
 
 import android.os.Build;
-public final class y80 implements sy7 {
+public final class y80 implements fy7 {
     public static final y80 a = new Object();
-    public static final ce4 b = ce4.c("packageName");
-    public static final ce4 c = ce4.c("versionName");
-    public static final ce4 d = ce4.c("appBuildVersion");
-    public static final ce4 e = ce4.c("deviceManufacturer");
-    public static final ce4 f = ce4.c("currentProcessDetails");
-    public static final ce4 g = ce4.c("appProcessDetails");
+    public static final be4 b = be4.c("packageName");
+    public static final be4 c = be4.c("versionName");
+    public static final be4 d = be4.c("appBuildVersion");
+    public static final be4 e = be4.c("deviceManufacturer");
+    public static final be4 f = be4.c("currentProcessDetails");
+    public static final be4 g = be4.c("appProcessDetails");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        sk skVar = (sk) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, skVar.a);
-        ty7Var.a(c, skVar.b);
-        ty7Var.a(d, skVar.c);
-        ty7Var.a(e, Build.MANUFACTURER);
-        ty7Var.a(f, skVar.d);
-        ty7Var.a(g, skVar.e);
+        rk rkVar = (rk) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, rkVar.a);
+        gy7Var.a(c, rkVar.b);
+        gy7Var.a(d, rkVar.c);
+        gy7Var.a(e, Build.MANUFACTURER);
+        gy7Var.a(f, rkVar.d);
+        gy7Var.a(g, rkVar.e);
     }
 }

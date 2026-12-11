@@ -1,19 +1,17 @@
 package defpackage;
+public final class w5f implements fy7 {
+    public static final w5f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w5f extends c4 {
-    public static final Parcelable.Creator<w5f> CREATOR = new mve((byte) 20);
-    public final byte[] a;
-
-    public w5f(byte[] bArr) {
-        this.a = bArr;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.c(parcel, 2, this.a);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

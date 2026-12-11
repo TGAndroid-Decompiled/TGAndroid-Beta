@@ -1,31 +1,37 @@
 package defpackage;
 public final class bk0 implements Runnable {
     public final byte a;
-    public final kk0 b;
+    public final int b;
+    public final CharSequence c;
+    public final lk0 d;
 
-    public bk0(kk0 kk0Var, byte b) {
+    public bk0(lk0 lk0Var, int i, CharSequence charSequence, byte b) {
         this.a = b;
-        this.b = kk0Var;
+        this.d = lk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kk0 kk0Var = this.b;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        lk0 lk0Var = this.d;
         switch (b) {
             case 0:
-                vk0 vk0Var = kk0Var.m0;
-                j2e j2eVar = vk0Var.c;
-                j2e j2eVar2 = j2eVar;
-                if (j2eVar == null) {
+                wk0 wk0Var = lk0Var.m0;
+                c2e c2eVar = wk0Var.c;
+                c2e c2eVar2 = c2eVar;
+                if (c2eVar == null) {
                     ?? obj = new Object();
-                    vk0Var.c = obj;
-                    j2eVar2 = obj;
+                    wk0Var.c = obj;
+                    c2eVar2 = obj;
                 }
-                j2eVar2.b();
+                c2eVar2.a(i, charSequence);
                 return;
             default:
-                kk0Var.m0.u = false;
+                lk0Var.U(i, charSequence);
                 return;
         }
     }

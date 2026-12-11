@@ -1,20 +1,8 @@
 package defpackage;
+public abstract class yy4 extends Exception {
+    public static final int a = 0;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class yy4 extends y43 {
-    public final Context e;
-    public p43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final y33 i;
-
-    public yy4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new y33(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    public yy4(java.lang.CharSequence r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yy4.<init>(java.lang.CharSequence, java.lang.String):void");
     }
 }

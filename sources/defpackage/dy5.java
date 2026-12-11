@@ -1,23 +1,52 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class dy5 extends yf9 {
-    public final ra6 a;
-    public final py5 b;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class dy5 implements View.OnClickListener {
+    public final byte a;
+    public final TLRPC.User b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final xe9 h;
 
-    public dy5(py5 py5Var, ra6 ra6Var) {
-        this.b = py5Var;
-        this.a = ra6Var;
+    public dy5(xe9 xe9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = xe9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        py5 py5Var = this.b;
-        py5Var.D0();
-        if (py5Var.H1 && !py5Var.G1) {
-            if (py5Var.I1 - this.a.M0() < 10) {
-                py5Var.z0();
-            }
+    public final void onClick(View view) {
+        int i;
+        ewb ewbVar;
+        byte b = this.a;
+        xe9 xe9Var = this.h;
+        switch (b) {
+            case 0:
+                ny5 ny5Var = ((iy5) xe9Var).c;
+                asb.b(ny5Var.getContext(), ny5Var.a, -ny5Var.W1, this.b, this.c, this.d, this.e, this.f, ny5Var.H0);
+                return;
+            case 1:
+                ProfileActivity profileActivity = ((uz8) xe9Var).f;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                ewbVar = ((e) profileActivity).resourceProvider;
+                asb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, ewbVar);
+                return;
+            default:
+                era eraVar = ((qpa) xe9Var).f;
+                asb.b(eraVar.getContext(), eraVar.y1.getCurrentAccount(), eraVar.m1, this.b, this.c, this.d, this.e, this.f, eraVar.I1);
+                return;
         }
     }
 }

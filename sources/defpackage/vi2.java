@@ -1,6 +1,6 @@
 package defpackage;
-public interface vi2 extends or3 {
+public interface vi2 extends nr3 {
     boolean a(Throwable th);
 
-    v06 getParent();
+    t06 getParent();
 }

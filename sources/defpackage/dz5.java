@@ -1,18 +1,16 @@
 package defpackage;
-public final class dz5 extends z06 {
-    public final fv4 e;
-
-    public dz5(fv4 fv4Var) {
-        this.e = fv4Var;
+public abstract class dz5 extends ii0 {
+    static {
+        ck6.a(dz5.class);
     }
 
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

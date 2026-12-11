@@ -1,187 +1,90 @@
 package defpackage;
-public final class ks8 extends ly4 {
-    public static final int BOOLEAN_FIELD_NUMBER = 1;
-    public static final int BYTES_FIELD_NUMBER = 8;
-    private static final ks8 DEFAULT_INSTANCE;
-    public static final int DOUBLE_FIELD_NUMBER = 7;
-    public static final int FLOAT_FIELD_NUMBER = 2;
-    public static final int INTEGER_FIELD_NUMBER = 3;
-    public static final int LONG_FIELD_NUMBER = 4;
-    private static volatile b68 PARSER = null;
-    public static final int STRING_FIELD_NUMBER = 5;
-    public static final int STRING_SET_FIELD_NUMBER = 6;
-    private int valueCase_ = 0;
-    private Object value_;
 
-    static {
-        ks8 ks8Var = new ks8();
-        DEFAULT_INSTANCE = ks8Var;
-        ly4.j(ks8.class, ks8Var);
-    }
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+public final class ks8 extends mqc {
+    public final os8 A0;
+    public long x0;
+    public boolean y0;
+    public final js8 z0;
 
-    public static ks8 n() {
-        return DEFAULT_INSTANCE;
-    }
-
-    public static is8 v() {
-        return (is8) ((jy4) DEFAULT_INSTANCE.c(5));
-    }
-
-    public final void A(int i) {
-        this.valueCase_ = 3;
-        this.value_ = Integer.valueOf(i);
-    }
-
-    public final void B(long j) {
-        this.valueCase_ = 4;
-        this.value_ = Long.valueOf(j);
-    }
-
-    public final void C(String str) {
-        this.valueCase_ = 5;
-        this.value_ = str;
-    }
-
-    public final void D(hs8 hs8Var) {
-        this.value_ = hs8Var;
-        this.valueCase_ = 6;
-    }
-
-    @Override
-    public final Object c(int i) {
-        b68 b68Var;
-        switch (js8.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new cb9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", hs8.class});
-            case 3:
-                return new ks8();
-            case 4:
-                return new jy4(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                b68 b68Var2 = PARSER;
-                if (b68Var2 == null) {
-                    synchronized (ks8.class) {
-                        b68 b68Var3 = PARSER;
-                        b68Var = b68Var3;
-                        if (b68Var3 == null) {
-                            ?? obj = new Object();
-                            PARSER = obj;
-                            b68Var = obj;
-                        }
-                    }
-                    return b68Var;
-                }
-                return b68Var2;
-            default:
-                c9d.b();
-                return null;
+    public ks8(os8 os8Var, Context context) {
+        super(context);
+        this.A0 = os8Var;
+        try {
+            Field declaredField = mqc.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            js8 js8Var = new js8(this, getContext());
+            this.z0 = js8Var;
+            declaredField.set(this, js8Var);
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
     }
 
-    public final boolean l() {
-        if (this.valueCase_ == 1) {
-            return ((Boolean) this.value_).booleanValue();
+    public final boolean A(MotionEvent motionEvent) {
+        js8 js8Var;
+        if (motionEvent.getAction() == 0) {
+            this.x0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (js8Var = this.z0) != null && js8Var.isFinished()) {
+                this.y0 = true;
+                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
+                os8 os8Var = this.A0;
+                int i2 = os8Var.w1;
+                if (i > 0) {
+                    if (i2 + 1 < os8Var.j1.size()) {
+                        x(os8Var.w1 + 1, true);
+                    }
+                } else {
+                    int i3 = i2 - 1;
+                    if (i3 >= 0) {
+                        x(i3, true);
+                    }
+                }
+                this.y0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x0 = -1L;
         }
         return false;
     }
 
-    public final w61 m() {
-        if (this.valueCase_ == 8) {
-            return (w61) this.value_;
-        }
-        return w61.c;
-    }
-
-    public final double o() {
-        if (this.valueCase_ == 7) {
-            return ((Double) this.value_).doubleValue();
-        }
-        return 0.0d;
-    }
-
-    public final float p() {
-        if (this.valueCase_ == 2) {
-            return ((Float) this.value_).floatValue();
-        }
-        return 0.0f;
-    }
-
-    public final int q() {
-        if (this.valueCase_ == 3) {
-            return ((Integer) this.value_).intValue();
-        }
-        return 0;
-    }
-
-    public final long r() {
-        if (this.valueCase_ == 4) {
-            return ((Long) this.value_).longValue();
-        }
-        return 0L;
-    }
-
-    public final String s() {
-        if (this.valueCase_ == 5) {
-            return (String) this.value_;
-        }
-        return "";
-    }
-
-    public final hs8 t() {
-        if (this.valueCase_ == 6) {
-            return (hs8) this.value_;
-        }
-        return hs8.m();
-    }
-
-    public final int u() {
-        switch (this.valueCase_) {
-            case 0:
-                return 9;
-            case 1:
-                return 1;
-            case 2:
-                return 2;
-            case 3:
-                return 3;
-            case 4:
-                return 4;
-            case 5:
-                return 5;
-            case 6:
-                return 6;
-            case 7:
-                return 7;
-            case 8:
-                return 8;
-            default:
-                return 0;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
         }
     }
 
-    public final void w(boolean z) {
-        this.valueCase_ = 1;
-        this.value_ = Boolean.valueOf(z);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M = am.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, 1073741824));
     }
 
-    public final void x(w61 w61Var) {
-        this.valueCase_ = 8;
-        this.value_ = w61Var;
-    }
-
-    public final void y(double d) {
-        this.valueCase_ = 7;
-        this.value_ = Double.valueOf(d);
-    }
-
-    public final void z(float f) {
-        this.valueCase_ = 2;
-        this.value_ = Float.valueOf(f);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.A0.r1) {
+            boolean A = A(motionEvent);
+            if (!super.onTouchEvent(motionEvent) && !A) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 }

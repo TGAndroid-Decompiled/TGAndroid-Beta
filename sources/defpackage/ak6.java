@@ -1,3 +1,19 @@
 package defpackage;
-public abstract class ak6 {
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class ak6 {
+    public static final int c = 0;
+    public final String a;
+    public final List b;
+
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
+    }
+
+    public ak6(String str, List list) {
+        this.a = str;
+        this.b = list;
+    }
 }

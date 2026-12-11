@@ -24,7 +24,7 @@ public final class a05 extends Drawable {
         this.d = 0.0f;
         paint.setColor(i);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.33f));
+        paint.setStrokeWidth(am.M(1.33f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
     }
@@ -104,7 +104,7 @@ public final class a05 extends Drawable {
                         }
                     });
                     this.g.setDuration(260L);
-                    this.g.setInterpolator(t63.h);
+                    this.g.setInterpolator(r63.h);
                     this.g.start();
                 }
             }
@@ -144,7 +144,7 @@ public final class a05 extends Drawable {
             }
         });
         this.f.setDuration(220L);
-        this.f.setInterpolator(t63.h);
+        this.f.setInterpolator(r63.h);
         this.f.start();
     }
 
@@ -155,7 +155,7 @@ public final class a05 extends Drawable {
         float f = this.e;
         float f2 = this.d;
         float f3 = ((1.0f - f) * f2) + f;
-        float A = bh4.A(1.0f, f2, 1.0f - f, f);
+        float A = ah4.A(1.0f, f2, 1.0f - f, f);
         float f4 = 1.0f - f;
         Paint paint = this.a;
         int alpha = paint.getAlpha();
@@ -163,11 +163,11 @@ public final class a05 extends Drawable {
         canvas.translate(bounds.left, bounds.top);
         if (f3 > 0.0f) {
             paint.setAlpha(Math.round(alpha * f3));
-            a(canvas, width, bm.U1(15.5f, 27.0f, f4), -1.0f);
+            a(canvas, width, am.U1(15.5f, 27.0f, f4), -1.0f);
         }
         if (A > 0.0f) {
             paint.setAlpha(Math.round(alpha * A));
-            a(canvas, width, bm.U1(38.5f, 27.0f, f4), 1.0f);
+            a(canvas, width, am.U1(38.5f, 27.0f, f4), 1.0f);
         }
         paint.setAlpha(alpha);
         canvas.restore();
@@ -175,12 +175,12 @@ public final class a05 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return bm.M(14.0f);
+        return am.M(14.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return bm.M(14.0f);
+        return am.M(14.0f);
     }
 
     @Override

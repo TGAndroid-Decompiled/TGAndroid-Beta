@@ -1,78 +1,187 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
+import android.text.TextUtils;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import org.telegram.ui.web.a;
-public final class s6d implements ValueCallback {
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class s6d implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final qa4 b;
 
-    public s6d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public s6d(qa4 qa4Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = qa4Var;
     }
 
     @Override
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        final qa4 qa4Var = this.b;
+        switch (b) {
             case 0:
-                z6d z6dVar = (z6d) this.b;
-                vw0 vw0Var = (vw0) this.c;
-                File file = (File) this.d;
-                String str = (String) obj;
-                vw0Var.saveWebArchive(file.getAbsolutePath(), false, new s6d(z6dVar, vw0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                z6d z6dVar2 = (z6d) this.b;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                String str2 = (String) obj;
-                ((vw0) this.c).evaluateJavascript(bm.y2(null, 2131624113).replace("$OPEN$", "false"), new Object());
-                try {
-                    uga ugaVar = new uga(file2);
-                    z6dVar2.b = ugaVar;
-                    if (!((ArrayList) ugaVar.c).isEmpty()) {
-                        aVar.a(((ko6) ((ArrayList) z6dVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                x7d x7dVar = (x7d) this.b;
-                WebView webView = (WebView) this.d;
-                t06 t06Var = (t06) this.e;
-                String str3 = (String) obj;
-                bm.r((szc) this.c);
-                synchronized (x7dVar.a) {
-                    if (!x7dVar.u && x7dVar.o == webView && x7dVar.p == t06Var && !x7dVar.r) {
-                        if (!"true".equals(str3)) {
-                            mf4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                            x7dVar.q();
-                            return;
-                        } else if (!x7dVar.j(webView)) {
-                            x7dVar.h();
-                            return;
-                        } else {
-                            x7dVar.s = false;
-                            x7dVar.r = true;
-                            mf4.b("WEB proxy: Base64 bridge ready");
-                            x7dVar.n(16, 0, new byte[]{1});
-                            return;
+                if (!qa4Var.c) {
+                    qa4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (v6d v6dVar : ((HashMap) qa4Var.d).values()) {
+                        if (!TextUtils.isEmpty(v6dVar.b) && currentTimeMillis - v6dVar.a <= 604800000) {
+                            arrayList.add(0, v6dVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        ArrayList arrayList2 = arrayList;
+                                        qa4 qa4Var2 = qa4Var;
+                                        switch (b2) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    v6d v6dVar2 = (v6d) arrayList2.get(i);
+                                                    ((HashMap) qa4Var2.d).put(v6dVar2.b, v6dVar2);
+                                                }
+                                                qa4Var2.a = true;
+                                                qa4Var2.b = false;
+                                                return;
+                                            default:
+                                                File file = new File(gf4.A(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        lf4.g(e, true);
+                                                        qa4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                u6d u6dVar = new u6d();
+                                                u6dVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(u6dVar.getObjectSize());
+                                                u6dVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    lf4.g(e2, true);
+                                                }
+                                                am.f3(new s6d(qa4Var2, (byte) 2));
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            }
                         }
                     }
+                    Utilities.e.b(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            ArrayList arrayList2 = arrayList;
+                            qa4 qa4Var2 = qa4Var;
+                            switch (b2) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        v6d v6dVar2 = (v6d) arrayList2.get(i);
+                                        ((HashMap) qa4Var2.d).put(v6dVar2.b, v6dVar2);
+                                    }
+                                    qa4Var2.a = true;
+                                    qa4Var2.b = false;
+                                    return;
+                                default:
+                                    File file = new File(gf4.A(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            lf4.g(e, true);
+                                            qa4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    u6d u6dVar = new u6d();
+                                    u6dVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(u6dVar.getObjectSize());
+                                    u6dVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        lf4.g(e2, true);
+                                    }
+                                    am.f3(new s6d(qa4Var2, (byte) 2));
+                                    return;
+                            }
+                        }
+                    });
                     return;
                 }
+                return;
+            case 1:
+                File file = new File(gf4.A(4), "webmetacache.dat");
+                if (!file.exists()) {
+                    qa4Var.a = true;
+                    return;
+                }
+                final ArrayList arrayList2 = new ArrayList();
+                try {
+                    SerializedData serializedData = new SerializedData(file);
+                    u6d u6dVar = new u6d();
+                    u6dVar.readParams(serializedData, true);
+                    arrayList2.addAll(u6dVar.a);
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                }
+                am.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ArrayList arrayList22 = arrayList2;
+                        qa4 qa4Var2 = qa4Var;
+                        switch (b2) {
+                            case 0:
+                                for (int i = 0; i < arrayList22.size(); i++) {
+                                    v6d v6dVar2 = (v6d) arrayList22.get(i);
+                                    ((HashMap) qa4Var2.d).put(v6dVar2.b, v6dVar2);
+                                }
+                                qa4Var2.a = true;
+                                qa4Var2.b = false;
+                                return;
+                            default:
+                                File file2 = new File(gf4.A(4), "webmetacache.dat");
+                                if (!file2.exists()) {
+                                    try {
+                                        file2.createNewFile();
+                                    } catch (Exception e2) {
+                                        lf4.g(e2, true);
+                                        qa4Var2.c = false;
+                                        return;
+                                    }
+                                }
+                                u6d u6dVar2 = new u6d();
+                                u6dVar2.a.addAll(arrayList22);
+                                SerializedData serializedData2 = new SerializedData(u6dVar2.getObjectSize());
+                                u6dVar2.serializeToStream(serializedData2);
+                                try {
+                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                    fileOutputStream.write(serializedData2.toByteArray());
+                                    fileOutputStream.close();
+                                } catch (Exception e22) {
+                                    lf4.g(e22, true);
+                                }
+                                am.f3(new s6d(qa4Var2, (byte) 2));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                qa4Var.c = false;
+                return;
         }
     }
 }

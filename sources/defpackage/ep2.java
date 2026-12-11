@@ -9,7 +9,7 @@ public abstract class ep2 {
     static {
         Map map;
         try {
-            Field declaredField = qn5.class.getDeclaredField("a");
+            Field declaredField = pn5.class.getDeclaredField("a");
             declaredField.setAccessible(true);
             map = (Map) declaredField.get(null);
         } catch (Throwable th) {

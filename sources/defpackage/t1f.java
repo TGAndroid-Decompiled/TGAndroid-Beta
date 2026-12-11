@@ -1,24 +1,44 @@
 package defpackage;
 
-import java.util.List;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class t1f {
-    public static void a(vmb vmbVar, int i, uv2 uv2Var) {
-        long i2 = vmbVar.i(i);
-        List m = vmbVar.m(i2);
-        if (!m.isEmpty()) {
-            if (i != vmbVar.q() - 1) {
-                long i3 = vmbVar.i(i + 1) - vmbVar.i(i);
-                if (i3 > 0) {
-                    uv2Var.accept(new y63(i2, i3, m));
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
                     return;
                 }
-                return;
+                throw s2f.a();
             }
-            bqb.b();
+            throw s2f.b();
+        } catch (s2f e) {
+            throw new IllegalArgumentException(e);
         }
     }
 
-    public static void b(defpackage.vmb r12, defpackage.enb r13, defpackage.uv2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t1f.b(vmb, enb, uv2):void");
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static a1f b(Object obj, Object obj2) {
+        a1f a1fVar = (a1f) ((dre) obj);
+        w0f w0fVar = (w0f) a1fVar.d(5);
+        w0fVar.a(a1fVar);
+        dre dreVar = (dre) obj2;
+        if (w0fVar.a.getClass().isInstance(dreVar)) {
+            w0fVar.a((a1f) dreVar);
+            return w0fVar.e();
+        }
+        ih6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

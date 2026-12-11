@@ -1,4 +1,29 @@
 package defpackage;
-public abstract class ij6 {
-    public static final zo a = ae4.r;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+public final class ij6 extends c4 {
+    public static final Parcelable.Creator<ij6> CREATOR = new ktf((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
+
+    public ij6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        i7f.s(parcel, r);
+    }
 }

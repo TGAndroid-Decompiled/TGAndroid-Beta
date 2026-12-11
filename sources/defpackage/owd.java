@@ -1,36 +1,83 @@
 package defpackage;
+public abstract class owd {
+    public static final int a = 0;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class owd extends c4 {
-    public static final Parcelable.Creator<owd> CREATOR = new eud((byte) 13);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-
-    public owd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    static {
+        int i = twd.D;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        r7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        r7f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        r7f.s(parcel, r);
+    public static String a(Exception exc) {
+        if (exc == null) {
+            return null;
+        }
+        try {
+            String simpleName = exc.getClass().getSimpleName();
+            String message = exc.getMessage();
+            if (message == null) {
+                message = "";
+            }
+            String str = simpleName + ":" + message;
+            int i = nud.a;
+            if (str.length() > 40) {
+                return str.substring(0, 40);
+            }
+            return str;
+        } catch (Throwable th) {
+            nud.i("BillingLogger", "Unable to get truncated exception info", th);
+            return null;
+        }
+    }
+
+    public static sue b(int i, int i2, qj0 qj0Var, String str, qxe qxeVar) {
+        try {
+            zve s = swe.s();
+            int i3 = qj0Var.a;
+            s.b();
+            swe.r((swe) s.b, i3);
+            String str2 = qj0Var.c;
+            s.b();
+            swe.o((swe) s.b, str2);
+            int i4 = qj0Var.b;
+            if (i4 != 0) {
+                s.b();
+                swe.p((swe) s.b, i4);
+            }
+            if (i != 0) {
+                s.b();
+                swe.q((swe) s.b, i);
+            }
+            if (str != null) {
+                s.b();
+                swe.n((swe) s.b, str);
+            }
+            gue u = sue.u();
+            u.c(s);
+            u.b();
+            sue.t((sue) u.b, i2);
+            if (!qxeVar.equals(qxe.BROADCAST_ACTION_UNSPECIFIED)) {
+                u.b();
+                sue.p((sue) u.b, qxeVar);
+            }
+            return (sue) u.a();
+        } catch (Throwable th) {
+            nud.i("BillingLogger", "Unable to create logging payload", th);
+            return null;
+        }
+    }
+
+    public static sve c(int i, qxe qxeVar) {
+        try {
+            ave s = sve.s();
+            s.b();
+            sve.r((sve) s.b, i);
+            if (!qxeVar.equals(qxe.BROADCAST_ACTION_UNSPECIFIED)) {
+                s.b();
+                sve.o((sve) s.b, qxeVar);
+            }
+            return (sve) s.a();
+        } catch (Exception e) {
+            nud.i("BillingLogger", "Unable to create logging payload", e);
+            return null;
+        }
     }
 }

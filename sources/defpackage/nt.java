@@ -21,13 +21,13 @@ public final class nt implements Iterator, Map.Entry {
                 Object key = entry.getKey();
                 int i = this.b;
                 ot otVar = this.d;
-                if (hx5.a(key, otVar.f(i)) && hx5.a(entry.getValue(), otVar.i(this.b))) {
+                if (fx5.a(key, otVar.f(i)) && fx5.a(entry.getValue(), otVar.i(this.b))) {
                     return true;
                 }
             }
             return false;
         }
-        bqb.d("This container does not support retaining Map.Entry objects");
+        xpb.d("This container does not support retaining Map.Entry objects");
         return false;
     }
 
@@ -36,7 +36,7 @@ public final class nt implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.f(this.b);
         }
-        bqb.d("This container does not support retaining Map.Entry objects");
+        xpb.d("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -45,7 +45,7 @@ public final class nt implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.i(this.b);
         }
-        bqb.d("This container does not support retaining Map.Entry objects");
+        xpb.d("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -76,7 +76,7 @@ public final class nt implements Iterator, Map.Entry {
             }
             return hashCode ^ i;
         }
-        bqb.d("This container does not support retaining Map.Entry objects");
+        xpb.d("This container does not support retaining Map.Entry objects");
         return 0;
     }
 
@@ -87,7 +87,7 @@ public final class nt implements Iterator, Map.Entry {
             this.c = true;
             return this;
         }
-        pb5.o();
+        pb5.n();
         return null;
     }
 
@@ -100,7 +100,7 @@ public final class nt implements Iterator, Map.Entry {
             this.c = false;
             return;
         }
-        bqb.b();
+        xpb.b();
     }
 
     @Override
@@ -108,7 +108,7 @@ public final class nt implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.h(this.b, obj);
         }
-        bqb.d("This container does not support retaining Map.Entry objects");
+        xpb.d("This container does not support retaining Map.Entry objects");
         return null;
     }
 

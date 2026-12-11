@@ -1,32 +1,35 @@
 package defpackage;
+public final class y2e extends rfe {
+    private static final y2e zzb;
+    private int zzd;
+    private c4e zze;
+    private c4e zzf;
+    private int zzg;
 
-import java.util.Arrays;
-public final class y2e {
-    public final u6f a;
-    public final Boolean b;
-    public final gbf c;
-
-    public y2e(z0e z0eVar) {
-        this.a = (u6f) z0eVar.b;
-        this.b = (Boolean) z0eVar.c;
-        this.c = (gbf) z0eVar.d;
+    static {
+        ?? rfeVar = new rfe();
+        zzb = rfeVar;
+        rfe.k(y2e.class, rfeVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new tde(zzb);
+                }
+                return new rfe();
+            }
+            return new ioe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", n4e.b});
         }
-        if (!(obj instanceof y2e)) {
-            return false;
-        }
-        y2e y2eVar = (y2e) obj;
-        if (m4f.a(this.a, y2eVar.a) && m4f.a(this.b, y2eVar.b) && m4f.a(null, null) && m4f.a(this.c, y2eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        return (byte) 1;
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 public interface q6a {
-    CharSequence getContentDescription();
+    boolean c();
 
-    int i0();
+    boolean d();
 
-    void n(boolean z, float f);
+    p6a f(long j);
 
-    void w();
+    long h();
 }

@@ -12,7 +12,7 @@ public final class dg5 extends FrameLayout {
     public boolean c;
     public AnimatorSet d;
     public final cg5 e;
-    public final qo3 f;
+    public final po3 f;
     public final float h;
     public final fg5 n;
 
@@ -21,13 +21,13 @@ public final class dg5 extends FrameLayout {
         this.n = fg5Var;
         this.h = f;
         this.e = new cg5(this);
-        this.f = new qo3((byte) 15);
+        this.f = new po3((byte) 15);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        Point point = bm.q;
+        Point point = am.q;
         int i3 = point.x;
         fg5 fg5Var = this.n;
         if (i3 != fg5Var.K || fg5Var.L != point.y) {
@@ -43,9 +43,9 @@ public final class dg5 extends FrameLayout {
                 fg5 fg5Var3 = this.n;
                 float f = fg5Var3.M;
                 float f2 = fg5Var3.N;
-                float f3 = -bm.M(36.0f);
-                fg5Var2.s.x = (int) bh4.A(point.x - (2.0f * f3), bm.M(105.0f), f, f3);
-                fg5Var2.s.y = (int) ((point.y - bm.M(105.0f)) * f2);
+                float f3 = -am.M(36.0f);
+                fg5Var2.s.x = (int) ah4.A(point.x - (2.0f * f3), am.M(105.0f), f, f3);
+                fg5Var2.s.y = (int) ((point.y - am.M(105.0f)) * f2);
                 fg5Var2.i();
                 dg5 dg5Var = fg5Var2.a;
                 if (dg5Var.getParent() != null) {

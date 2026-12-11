@@ -1,38 +1,42 @@
 package defpackage;
 
 import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class bi3 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final Object b;
+import android.view.View;
+public final class bi3 extends gwe {
+    public final byte a = 0;
+    public final os4 b;
 
-    public bi3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bi3(ci3 ci3Var, bi3 bi3Var) {
+        this.b = ci3Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final View b(int i) {
         byte b = this.a;
-        Object obj = this.b;
+        os4 os4Var = this.b;
         switch (b) {
             case 0:
-                di3 di3Var = (di3) obj;
-                Dialog dialog = di3Var.w0;
+                Dialog dialog = ((ci3) os4Var).w0;
                 if (dialog != null) {
-                    di3Var.onDismiss(dialog);
-                    return;
+                    return dialog.findViewById(i);
                 }
-                return;
+                return null;
             default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new o28(this, (byte) 25)).setDuration(150L).start();
-                    return;
-                }
-                return;
+                throw new IllegalStateException("Fragment " + os4Var + " does not have a view");
         }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((ci3) this.b).A0;
+            default:
+                return false;
+        }
+    }
+
+    public bi3(os4 os4Var) {
+        this.b = os4Var;
     }
 }

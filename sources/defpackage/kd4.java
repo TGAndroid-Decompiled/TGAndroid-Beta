@@ -1,19 +1,29 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class kd4 implements sr4 {
-    @Override
-    public final void a() {
-        od4.b = SystemClock.elapsedRealtime();
+import java.util.ArrayList;
+public final class kd4 implements Runnable {
+    public final byte a;
+    public final vf b;
+
+    public kd4(vf vfVar, byte b) {
+        this.a = b;
+        this.b = vfVar;
     }
 
     @Override
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = od4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            od4.c = elapsedRealtime;
+    public final void run() {
+        byte b = this.a;
+        vf vfVar = this.b;
+        switch (b) {
+            case 0:
+                ((sd4) vfVar.c).a(vfVar.b, -4, (ArrayList) vfVar.d);
+                return;
+            case 1:
+                ((sd4) vfVar.c).a(vfVar.b, -3, (ArrayList) vfVar.d);
+                return;
+            default:
+                ((sd4) vfVar.c).a(vfVar.b, -4, (ArrayList) vfVar.d);
+                return;
         }
-        od4.b = 0L;
     }
 }

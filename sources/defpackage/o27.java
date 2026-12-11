@@ -1,20 +1,26 @@
 package defpackage;
-public interface o27 {
-    void a(int i, hha hhaVar);
 
-    void b(int i);
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class o27 extends k27 {
+    @Override
+    public final y37 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new c47(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
+            }
+            ih6.i("packageName should be nonempty");
+            return null;
+        }
+        t8d.i("package shouldn't be null");
+        return null;
+    }
 
-    void c(int i, int i2, int i3);
-
-    void d(int i, n86 n86Var);
-
-    void e();
-
-    void f(int i, ao8 ao8Var);
-
-    void g(int i, gia giaVar);
-
-    void h(int i, lo8 lo8Var, ao8 ao8Var, boolean z, boolean z2);
-
-    void i(int i, dia diaVar, boolean z, boolean z2, int i2);
+    @Override
+    public final void e(y37 y37Var) {
+    }
 }

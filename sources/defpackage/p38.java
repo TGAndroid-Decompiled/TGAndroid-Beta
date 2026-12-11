@@ -1,34 +1,31 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class p38 extends gf9 {
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        return true;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class p38 implements m8, tkc {
+    public final m48 a;
+
+    public p38(m48 m48Var) {
+        this.a = m48Var;
     }
 
     @Override
-    public final int b() {
-        return o38.a().size();
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        e38 e38Var = (e38) ig9Var.a;
-        o38 o38Var = (o38) o38.a().get(i);
-        e38Var.getClass();
-        e38Var.setTypeface(o38Var.b());
-        String str = o38Var.c;
-        if (str == null) {
-            str = kh6.N0(o38Var.b);
+    public final void h(KeyEvent keyEvent) {
+        m48 m48Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (m48Var = this.a).h1) != null && o8Var.isShowing()) {
+            m48Var.h1.d(true);
         }
-        e38Var.setText(str);
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        e38 e38Var = new e38(viewGroup.getContext());
-        e38Var.setLayoutParams(new uf9(-1, -2));
-        return new ig9(e38Var);
+    public final void k(Object obj, TLRPC.Document document, Boolean bool) {
+        m48 m48Var = this.a;
+        m48Var.P1 = true;
+        d48 e0 = m48Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
+        }
+        m48Var.U(e0);
     }
 }

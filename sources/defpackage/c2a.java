@@ -1,20 +1,21 @@
 package defpackage;
-public interface c2a {
-    ly4 a();
 
-    void b(Object obj, Object obj2);
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
+public final class c2a implements d2a {
+    public final ScrollFeedbackProvider a;
 
-    void c(Object obj);
+    public c2a(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
 
-    boolean d(Object obj);
+    @Override
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
 
-    boolean e(ly4 ly4Var, ly4 ly4Var2);
-
-    int f(ly4 ly4Var);
-
-    void g(Object obj, xu9 xu9Var);
-
-    int h(ly4 ly4Var);
-
-    void i(Object obj, kg0 kg0Var, ea4 ea4Var);
+    @Override
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
+    }
 }

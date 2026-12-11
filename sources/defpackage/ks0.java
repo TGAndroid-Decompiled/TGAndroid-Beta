@@ -1,35 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class ks0 extends bo4 {
-    public final Paint V;
-    public final os0 W;
+public final class ks0 extends os0 {
+    public final ps0 w;
 
-    public ks0(os0 os0Var, Context context) {
-        super(context, null);
-        this.W = os0Var;
-        this.V = new Paint();
+    public ks0(ps0 ps0Var, Context context) {
+        super(ps0Var, context);
+        this.w = ps0Var;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int w0 = nwb.w0(nwb.d6, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final void f() {
+        boolean z;
+        super.f();
+        ps0 ps0Var = this.w;
+        if (ps0Var.r.getVisibility() == 0) {
+            ps0Var.x.f();
+        }
+        gbb gbbVar = ps0Var.E;
+        if (gbbVar != null) {
+            zdb zdbVar = this.e;
+            if (zdbVar != null && zdbVar.C) {
+                z = true;
+            } else {
+                z = false;
+            }
+            gbbVar.e(z, true);
+        }
     }
 }

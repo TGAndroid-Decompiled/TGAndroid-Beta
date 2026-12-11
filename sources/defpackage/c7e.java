@@ -1,29 +1,51 @@
 package defpackage;
 
+import android.content.ComponentName;
+import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-public final class c7e extends add implements uje {
-    public final y0e Z(uy7 uy7Var, m0f m0fVar) {
-        y0e addVar;
-        Parcel R = R();
-        int i = rud.a;
-        R.writeStrongBinder(uy7Var);
-        R.writeInt(1);
-        m0fVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            addVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
-            if (queryLocalInterface instanceof y0e) {
-                addVar = (y0e) queryLocalInterface;
-            } else {
-                addVar = new add(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
-            }
+public final class c7e implements ServiceConnection {
+    public final int a;
+    public final rh0 b;
+
+    public c7e(rh0 rh0Var, int i) {
+        this.b = rh0Var;
+        this.a = i;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        vid vidVar;
+        rh0 rh0Var = this.b;
+        if (iBinder == null) {
+            rh0Var.z();
+            return;
         }
-        T.recycle();
-        return addVar;
+        synchronized (rh0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            if (queryLocalInterface != null && (queryLocalInterface instanceof vid)) {
+                vidVar = (vid) queryLocalInterface;
+            } else {
+                vidVar = new vid(iBinder);
+            }
+            rh0Var.n = vidVar;
+        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        tje tjeVar = new tje(rh0Var2, 0, null);
+        hpd hpdVar = rh0Var2.k;
+        hpdVar.sendMessage(hpdVar.obtainMessage(7, i, -1, tjeVar));
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        rh0 rh0Var = this.b;
+        synchronized (rh0Var.m) {
+            rh0Var.n = null;
+        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        hpd hpdVar = rh0Var2.k;
+        hpdVar.sendMessage(hpdVar.obtainMessage(6, i, 1));
     }
 }

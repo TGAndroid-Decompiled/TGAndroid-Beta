@@ -61,7 +61,7 @@ public class wo2 extends ReplacementSpan {
         if (fontMetricsInt != null) {
             c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
             if (this.E == 0) {
-                c(bm.M(20.0f));
+                c(am.M(20.0f));
             }
         }
     }

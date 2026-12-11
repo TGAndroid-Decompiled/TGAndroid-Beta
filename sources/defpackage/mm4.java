@@ -7,8 +7,8 @@ import android.telephony.SubscriptionManager;
 public abstract class mm4 {
     public static im4 a;
 
-    public static defpackage.ui0 a(android.content.Context r8, defpackage.mmc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm4.a(android.content.Context, mmc):ui0");
+    public static defpackage.vi0 a(android.content.Context r8, defpackage.dmc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm4.a(android.content.Context, dmc):vi0");
     }
 
     public static int b(Context context, int i) {
@@ -44,7 +44,7 @@ public abstract class mm4 {
             }
             return -1;
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
             return -1;
         }
     }

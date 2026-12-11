@@ -1,19 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class td9 extends rgc {
-    public static final int b = 0;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+public final class td9 implements i1a {
+    public final LinkedHashSet a = new LinkedHashSet();
 
-    static {
-        rgc.h(new rgc());
+    public td9(np npVar) {
+        npVar.f("androidx.savedstate.Restarter", this);
     }
 
     @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        bo4 bo4Var = new bo4(context, null);
-        bo4Var.setViewType(16);
-        bo4Var.setMinimumHeight(bm.M(48.0f));
-        return bo4Var;
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
     }
 }

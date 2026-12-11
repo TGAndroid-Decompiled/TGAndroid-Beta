@@ -53,11 +53,11 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.CheckBoxSquare;
 import org.telegram.ui.LaunchActivity;
-public final class mn6 extends nva implements AdapterView.OnItemSelectedListener, zu7 {
+public final class mn6 extends hva implements AdapterView.OnItemSelectedListener, nu7 {
     public static final int i0 = 0;
     public final ri2 E;
     public byte F;
-    public n03 G;
+    public k03 G;
     public final ArrayList H;
     public final HashMap I;
     public final HashMap J;
@@ -79,17 +79,17 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
     public final kn6 b;
     public CancellationTokenSource b0;
     public final TextView c;
-    public de c0;
-    public final kvb d;
-    public de d0;
-    public final c28 e;
+    public ce c0;
+    public final gvb d;
+    public ce d0;
+    public final r18 e;
     public boolean e0;
-    public final c28 f;
+    public final r18 f;
     public boolean f0;
-    public yd7 g0;
+    public md7 g0;
     public final TextView h;
     public final nn6 h0;
-    public final ic6 n;
+    public final hc6 n;
     public final View r;
     public final ImageView s;
     public int w;
@@ -121,34 +121,34 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         setGravity(17);
         TextView textView = new TextView(context);
         this.c = textView;
-        lu2.s(textView, 1, 18.0f);
+        ku2.s(textView, 1, 18.0f);
         if (nn6Var.G == 2) {
-            i = 2131752512;
+            i = 2131752513;
         } else {
-            i = 2131742297;
+            i = 2131742283;
         }
-        textView.setText(kh6.M0(i, null));
+        textView.setText(jh6.M0(i, null));
         textView.setGravity(17);
-        textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView, k1f.d(-1, -2.0f, 1, 32.0f, 0.0f, 32.0f, 0.0f));
-        textView.setOnClickListener(new ix5(this, context, (byte) 13));
-        ic6 ic6Var = new ic6(context, null);
-        this.n = ic6Var;
+        textView.setLineSpacing(am.M(2.0f), 1.0f);
+        addView(textView, b1f.d(-1, -2.0f, 1, 32.0f, 0.0f, 32.0f, 0.0f));
+        textView.setOnClickListener(new gx5(this, context, (byte) 13));
+        hc6 hc6Var = new hc6(context, null);
+        this.n = hc6Var;
         if (nn6Var.G == 2) {
-            i2 = 2131752513;
+            i2 = 2131752514;
         } else {
-            i2 = 2131744497;
+            i2 = 2131744483;
         }
-        ic6Var.setText(kh6.M0(i2, null));
-        ic6Var.setTextSize(1, 14.0f);
-        ic6Var.setGravity(17);
-        ic6Var.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(ic6Var, k1f.t(-1, -2, 1, 32, 8, 32, 0));
+        hc6Var.setText(jh6.M0(i2, null));
+        hc6Var.setTextSize(1, 14.0f);
+        hc6Var.setGravity(17);
+        hc6Var.setLineSpacing(am.M(2.0f), 1.0f);
+        addView(hc6Var, b1f.t(-1, -2, 1, 32, 8, 32, 0));
         ?? viewSwitcher = new ViewSwitcher(context);
         this.d = viewSwitcher;
-        viewSwitcher.setFactory(new wm3(context, (byte) 1));
+        viewSwitcher.setFactory(new vm3(context, (byte) 1));
         Animation loadAnimation = AnimationUtils.loadAnimation(context, 2130772019);
-        loadAnimation.setInterpolator(pv3.e);
+        loadAnimation.setInterpolator(nv3.e);
         viewSwitcher.setInAnimation(loadAnimation);
         ImageView imageView = new ImageView(context);
         this.s = imageView;
@@ -156,18 +156,18 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
-        linearLayout.addView((View) viewSwitcher, k1f.m(1.0f, 0, -2, 0, 0, 0));
-        linearLayout.addView(imageView, k1f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
-        c28 c28Var = new c28(context, null);
-        this.e = c28Var;
-        c28Var.setText(kh6.M0(2131751712, null));
-        c28Var.addView(linearLayout, k1f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        c28Var.setForceUseCenter(true);
-        c28Var.setFocusable(true);
-        c28Var.setContentDescription(kh6.M0(2131751712, null));
-        c28Var.setOnFocusChangeListener(new cu0(this, (byte) 13));
-        addView(c28Var, k1f.k(16.0f, 24.0f, 16.0f, 14.0f, -1, 58));
-        c28Var.setOnClickListener(new View.OnClickListener(this) {
+        linearLayout.addView((View) viewSwitcher, b1f.m(1.0f, 0, -2, 0, 0, 0));
+        linearLayout.addView(imageView, b1f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
+        r18 r18Var = new r18(context, null);
+        this.e = r18Var;
+        r18Var.setText(jh6.M0(2131751713, null));
+        r18Var.addView(linearLayout, b1f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        r18Var.setForceUseCenter(true);
+        r18Var.setFocusable(true);
+        r18Var.setContentDescription(jh6.M0(2131751713, null));
+        r18Var.setOnFocusChangeListener(new cu0(this, (byte) 13));
+        addView(r18Var, b1f.k(16.0f, 24.0f, 16.0f, 14.0f, -1, 58));
+        r18Var.setOnClickListener(new View.OnClickListener(this) {
             public final mn6 b;
 
             {
@@ -190,19 +190,19 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                             nn6Var2.E = z;
                             ((ri2) view).c(z, true);
                             boolean z2 = nn6Var2.E;
-                            i46 i46Var = nn6Var2.a0;
+                            u76 u76Var = nn6Var2.a0;
                             if (z2) {
-                                m41Var = new m41(i46Var, null);
+                                m41Var = new m41(u76Var, null);
                                 str = "SyncContactsOn";
-                                i5 = 2131743876;
+                                i5 = 2131743862;
                                 i6 = 2131623992;
                             } else {
-                                m41Var = new m41(i46Var, null);
+                                m41Var = new m41(u76Var, null);
                                 str = "SyncContactsOff";
-                                i5 = 2131743877;
+                                i5 = 2131743863;
                                 i6 = 2131623991;
                             }
-                            lu2.u(str, i5, m41Var, i6, 36);
+                            ku2.u(str, i5, m41Var, i6, 36);
                             return;
                         }
                         return;
@@ -220,41 +220,41 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                         }
                         return;
                     default:
-                        r03 r03Var = new r03(mn6Var.H, true);
-                        r03Var.r = new in6(mn6Var);
-                        mn6Var.h0.presentFragment(r03Var);
+                        o03 o03Var = new o03(mn6Var.H, true);
+                        o03Var.r = new hn6(mn6Var);
+                        mn6Var.h0.presentFragment(o03Var);
                         return;
                 }
             }
         });
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
-        c28 c28Var2 = new c28(context, null);
-        this.f = c28Var2;
-        c28Var2.addView(linearLayout2, k1f.d(-1, -2.0f, 16, 16.0f, 8.0f, 16.0f, 8.0f));
-        c28Var2.setText(kh6.M0(2131746956, null));
-        addView(c28Var2, k1f.k(16.0f, 8.0f, 16.0f, 8.0f, -1, 58));
+        r18 r18Var2 = new r18(context, null);
+        this.f = r18Var2;
+        r18Var2.addView(linearLayout2, b1f.d(-1, -2.0f, 16, 16.0f, 8.0f, 16.0f, 8.0f));
+        r18Var2.setText(jh6.M0(2131746948, null));
+        addView(r18Var2, b1f.k(16.0f, 8.0f, 16.0f, 8.0f, -1, 58));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setText("+");
         textView2.setTextSize(1, 16.0f);
         textView2.setFocusable(false);
-        linearLayout2.addView(textView2, k1f.o(-2, -2));
+        linearLayout2.addView(textView2, b1f.o(-2, -2));
         kn6 kn6Var = new kn6(this, context, (byte) 0);
         this.a = kn6Var;
         kn6Var.setInputType(3);
-        kn6Var.setCursorSize(bm.M(20.0f));
+        kn6Var.setCursorSize(am.M(20.0f));
         kn6Var.setCursorWidth(1.5f);
-        kn6Var.setPadding(bm.M(10.0f), 0, 0, 0);
+        kn6Var.setPadding(am.M(10.0f), 0, 0, 0);
         kn6Var.setTextSize(1, 16.0f);
         kn6Var.setMaxLines(1);
         kn6Var.setGravity(19);
         kn6Var.setImeOptions(268435461);
         kn6Var.setBackground(null);
-        kn6Var.setShowSoftInputOnFocus(bm.D1());
-        kn6Var.setContentDescription(kh6.M0(2131748475, null));
-        linearLayout2.addView(kn6Var, k1f.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
-        kn6Var.addTextChangedListener(new sl6(this, (byte) 2));
+        kn6Var.setShowSoftInputOnFocus(am.D1());
+        kn6Var.setContentDescription(jh6.M0(2131748467, null));
+        linearLayout2.addView(kn6Var, b1f.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
+        kn6Var.addTextChangedListener(new rl6(this, (byte) 2));
         kn6Var.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final mn6 b;
 
@@ -291,23 +291,23 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         });
         View view = new View(context);
         this.r = view;
-        LinearLayout.LayoutParams k = k1f.k(4.0f, 8.0f, 12.0f, 8.0f, 0, -1);
-        k.width = Math.max(2, bm.M(0.5f));
+        LinearLayout.LayoutParams k = b1f.k(4.0f, 8.0f, 12.0f, 8.0f, 0, -1);
+        k.width = Math.max(2, am.M(0.5f));
         linearLayout2.addView(view, k);
         kn6 kn6Var2 = new kn6(this, context, (byte) 1);
         this.b = kn6Var2;
         kn6Var2.setInputType(3);
         kn6Var2.setPadding(0, 0, 0, 0);
-        kn6Var2.setCursorSize(bm.M(20.0f));
+        kn6Var2.setCursorSize(am.M(20.0f));
         kn6Var2.setCursorWidth(1.5f);
         kn6Var2.setTextSize(1, 16.0f);
         kn6Var2.setMaxLines(1);
         kn6Var2.setGravity(19);
         kn6Var2.setImeOptions(268435461);
         kn6Var2.setBackground(null);
-        kn6Var2.setShowSoftInputOnFocus(bm.D1());
-        kn6Var2.setContentDescription(kh6.M0(2131746956, null));
-        linearLayout2.addView(kn6Var2, k1f.c(36.0f, -1));
+        kn6Var2.setShowSoftInputOnFocus(am.D1());
+        kn6Var2.setContentDescription(jh6.M0(2131746948, null));
+        linearLayout2.addView(kn6Var2, b1f.c(36.0f, -1));
         kn6Var2.addTextChangedListener(new yl2(this, (byte) 1));
         kn6Var2.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final mn6 b;
@@ -347,13 +347,13 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         if (nn6Var.y && nn6Var.G == 0) {
             ri2 ri2Var = new ri2(context, 2);
             this.y = ri2Var;
-            ri2Var.e(kh6.M0(2131743884, "SyncContacts"), "", nn6Var.E, false, false);
-            if (kh6.a0 && bm.P1()) {
+            ri2Var.e(jh6.M0(2131743870, "SyncContacts"), "", nn6Var.E, false, false);
+            if (jh6.a0 && am.P1()) {
                 i4 = 56;
             } else {
                 i4 = 0;
             }
-            addView(ri2Var, k1f.t(-2, -1, 51, 16, 0, 16 + i4, 0));
+            addView(ri2Var, b1f.t(-2, -1, 51, 16, 0, 16 + i4, 0));
             ri2Var.setOnClickListener(new View.OnClickListener(this) {
                 public final mn6 b;
 
@@ -377,19 +377,19 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                                 nn6Var2.E = z;
                                 ((ri2) view2).c(z, true);
                                 boolean z2 = nn6Var2.E;
-                                i46 i46Var = nn6Var2.a0;
+                                u76 u76Var = nn6Var2.a0;
                                 if (z2) {
-                                    m41Var = new m41(i46Var, null);
+                                    m41Var = new m41(u76Var, null);
                                     str = "SyncContactsOn";
-                                    i52 = 2131743876;
+                                    i52 = 2131743862;
                                     i6 = 2131623992;
                                 } else {
-                                    m41Var = new m41(i46Var, null);
+                                    m41Var = new m41(u76Var, null);
                                     str = "SyncContactsOff";
-                                    i52 = 2131743877;
+                                    i52 = 2131743863;
                                     i6 = 2131623991;
                                 }
-                                lu2.u(str, i52, m41Var, i6, 36);
+                                ku2.u(str, i52, m41Var, i6, 36);
                                 return;
                             }
                             return;
@@ -407,9 +407,9 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                             }
                             return;
                         default:
-                            r03 r03Var = new r03(mn6Var.H, true);
-                            r03Var.r = new in6(mn6Var);
-                            mn6Var.h0.presentFragment(r03Var);
+                            o03 o03Var = new o03(mn6Var.H, true);
+                            o03Var.r = new hn6(mn6Var);
+                            mn6Var.h0.presentFragment(o03Var);
                             return;
                     }
                 }
@@ -422,11 +422,11 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         if (nn6Var.G == 0) {
             ri2 ri2Var2 = new ri2(context, 2);
             this.E = ri2Var2;
-            String M0 = kh6.M0(2131751564, null);
+            String M0 = jh6.M0(2131751565, null);
             boolean isTestBackend = nn6Var.getConnectionsManager().isTestBackend();
             nn6Var.F = isTestBackend;
             ri2Var2.e(M0, "", isTestBackend, false, false);
-            addView(ri2Var2, k1f.t(-2, -1, 51, 16, 0, 16 + ((kh6.a0 && bm.P1()) ? i5 : 0), 0));
+            addView(ri2Var2, b1f.t(-2, -1, 51, 16, 0, 16 + ((jh6.a0 && am.P1()) ? i5 : 0), 0));
             i3 -= 24;
             ri2Var2.setOnClickListener(new View.OnClickListener(this) {
                 public final mn6 b;
@@ -451,19 +451,19 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                                 nn6Var2.E = z2;
                                 ((ri2) view2).c(z2, true);
                                 boolean z22 = nn6Var2.E;
-                                i46 i46Var = nn6Var2.a0;
+                                u76 u76Var = nn6Var2.a0;
                                 if (z22) {
-                                    m41Var = new m41(i46Var, null);
+                                    m41Var = new m41(u76Var, null);
                                     str = "SyncContactsOn";
-                                    i52 = 2131743876;
+                                    i52 = 2131743862;
                                     i6 = 2131623992;
                                 } else {
-                                    m41Var = new m41(i46Var, null);
+                                    m41Var = new m41(u76Var, null);
                                     str = "SyncContactsOff";
-                                    i52 = 2131743877;
+                                    i52 = 2131743863;
                                     i6 = 2131623991;
                                 }
-                                lu2.u(str, i52, m41Var, i6, 36);
+                                ku2.u(str, i52, m41Var, i6, 36);
                                 return;
                             }
                             return;
@@ -481,18 +481,18 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                             }
                             return;
                         default:
-                            r03 r03Var = new r03(mn6Var.H, true);
-                            r03Var.r = new in6(mn6Var);
-                            mn6Var.h0.presentFragment(r03Var);
+                            o03 o03Var = new o03(mn6Var.H, true);
+                            o03Var.r = new hn6(mn6Var);
+                            mn6Var.h0.presentFragment(o03Var);
                             return;
                     }
                 }
             });
         }
-        if (i3 > 0 && !bm.P1()) {
+        if (i3 > 0 && !am.P1()) {
             View space = new Space(context);
-            space.setMinimumHeight(bm.M(i3));
-            addView(space, k1f.o(-2, -2));
+            space.setMinimumHeight(am.M(i3));
+            addView(space, b1f.o(-2, -2));
         }
         HashMap hashMap = new HashMap();
         try {
@@ -509,7 +509,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                 obj.c = str;
                 obj.d = split[1];
                 if (!TextUtils.equals(str, "FT")) {
-                    String i02 = kh6.i0(2131750474, obj.d);
+                    String i02 = jh6.i0(2131750475, obj.d);
                     if (!TextUtils.isEmpty(i02) && !TextUtils.equals(obj.d, i02)) {
                         obj.b = obj.a;
                         obj.a = i02;
@@ -532,15 +532,15 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
             }
             bufferedReader.close();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
-        Collections.sort(this.H, Comparator$CC.comparing(new h10((byte) 10)));
+        Collections.sort(this.H, Comparator$CC.comparing(new g10((byte) 10)));
         try {
             TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
         } catch (Exception e2) {
-            mf4.g(e2, true);
+            lf4.g(e2, true);
         }
-        ConnectionsManager.getInstance(nn6Var.getAccountInstance().a).sendRequest(new TLRPC.TL_help_getNearestDc(), new zy3(this, hashMap, (byte) 22), 10);
+        ConnectionsManager.getInstance(nn6Var.getAccountInstance().a).sendRequest(new TLRPC.TL_help_getNearestDc(), new xy3(this, hashMap, (byte) 22), 10);
         if (this.a.length() == 0) {
             setCountryButtonText(null);
             this.b.setHintText((String) null);
@@ -567,23 +567,23 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
             i = 2130772020;
         }
         Animation loadAnimation = AnimationUtils.loadAnimation(context, i);
-        loadAnimation.setInterpolator(pv3.e);
+        loadAnimation.setInterpolator(nv3.e);
         this.d.setOutAnimation(loadAnimation);
         CharSequence text = this.d.getCurrentView().getText();
-        kvb kvbVar = this.d;
+        gvb gvbVar = this.d;
         if ((!TextUtils.isEmpty(charSequence) || !TextUtils.isEmpty(text)) && !Objects.equals(text, charSequence)) {
             z = true;
         } else {
             z = false;
         }
-        kvbVar.a(charSequence, z, false);
-        c28 c28Var = this.e;
+        gvbVar.a(charSequence, z, false);
+        r18 r18Var = this.e;
         if (charSequence != null) {
             f = 1.0f;
         } else {
             f = 0.0f;
         }
-        c28Var.b(f, f, true);
+        r18Var.b(f, f, true);
     }
 
     @Override
@@ -600,18 +600,18 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         int i3;
         int i4;
-        if (i == dv7.n4) {
+        if (i == ru7.n4) {
             this.d.getCurrentView().invalidate();
             return;
         }
-        int i5 = dv7.K2;
+        int i5 = ru7.K2;
         if (i == i5) {
             nn6 nn6Var = this.h0;
             i3 = ((e) nn6Var).currentAccount;
             if (i2 == i3 && this.W) {
                 this.W = false;
                 i4 = ((e) nn6Var).currentAccount;
-                dv7.f(i4).n(this, i5);
+                ru7.f(i4).n(this, i5);
                 if (o()) {
                     s();
                 }
@@ -622,37 +622,37 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
     @Override
     public final void f() {
         int i;
-        yd7 yd7Var = this.g0;
-        if (yd7Var != null) {
-            yd7Var.run();
+        md7 md7Var = this.g0;
+        if (md7Var != null) {
+            md7Var.run();
             this.g0 = null;
         }
         this.a0 = true;
         if (this.W) {
             this.W = false;
             i = ((e) this.h0).currentAccount;
-            dv7.f(i).n(this, dv7.K2);
+            ru7.f(i).n(this, ru7.K2);
         }
         CancellationTokenSource cancellationTokenSource = this.b0;
         if (cancellationTokenSource != null) {
             cancellationTokenSource.cancel();
             this.b0 = null;
         }
-        de deVar = this.c0;
-        if (deVar != null) {
-            deVar.dismiss();
+        ce ceVar = this.c0;
+        if (ceVar != null) {
+            ceVar.dismiss();
             this.c0 = null;
         }
-        de deVar2 = this.d0;
-        if (deVar2 != null) {
-            deVar2.dismiss();
+        ce ceVar2 = this.d0;
+        if (ceVar2 != null) {
+            ceVar2.dismiss();
             this.d0 = null;
         }
     }
 
     @Override
     public String getHeaderName() {
-        return kh6.M0(2131742287, "YourPhone");
+        return jh6.M0(2131742273, "YourPhone");
     }
 
     @Override
@@ -670,27 +670,27 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         boolean z8;
         if (this.h0.getParentActivity() != null && !this.N && !this.h0.t0) {
             boolean z9 = o21.a;
-            mf4.b("sim status = " + ((TelephonyManager) a.b.getSystemService("phone")).getSimState());
+            lf4.b("sim status = " + ((TelephonyManager) a.b.getSystemService("phone")).getSimState());
             if (this.a.length() != 0 && this.b.length() != 0) {
                 String str2 = "+" + ((Object) this.a.getText()) + " " + ((Object) this.b.getText());
                 if (!this.O) {
-                    Point point = bm.q;
-                    if (point.x > point.y && !this.h0.s1() && this.h0.T.J() > bm.M(20.0f)) {
+                    Point point = am.q;
+                    if (point.x > point.y && !this.h0.t1() && this.h0.T.J() > am.M(20.0f)) {
                         nn6 nn6Var = this.h0;
                         nn6Var.U = new cn6(this, (byte) 1);
-                        bm.w1(nn6Var.fragmentView);
+                        am.w1(nn6Var.fragmentView);
                         return;
                     }
                     nn6 nn6Var2 = this.h0;
                     Context context = this.h0.fragmentView.getContext();
                     nn6 nn6Var3 = this.h0;
-                    nn6Var2.c0 = new bn6(context, (ViewGroup) nn6Var3.fragmentView, nn6Var3.O, str2, new tm4(this, (byte) 12));
+                    nn6Var2.c0 = new bn6(context, (ViewGroup) nn6Var3.fragmentView, nn6Var3.O, str2, new w64(this, (byte) 16));
                     bn6 bn6Var = this.h0.c0;
                     bn6Var.getClass();
                     ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
                     duration.addListener(new an6(bn6Var, (byte) 0));
                     duration.addUpdateListener(new xm6(bn6Var, (byte) 1));
-                    duration.setInterpolator(t63.f);
+                    duration.setInterpolator(r63.f);
                     duration.start();
                     return;
                 }
@@ -700,7 +700,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                     int i3 = bn6.G;
                     bn6Var2.a();
                 }
-                boolean O1 = bm.O1();
+                boolean O1 = am.O1();
                 if (O1) {
                     if (this.h0.getParentActivity().checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
                         z3 = true;
@@ -740,30 +740,30 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                             this.h0.r.add("android.permission.READ_PHONE_NUMBERS");
                         }
                         if (!this.h0.r.isEmpty()) {
-                            SharedPreferences e1 = xi7.e1();
+                            SharedPreferences e1 = li7.e1();
                             if (!e1.getBoolean("firstlogin", true) && !this.h0.getParentActivity().shouldShowRequestPermissionRationale("android.permission.READ_PHONE_STATE") && !this.h0.getParentActivity().shouldShowRequestPermissionRationale("android.permission.READ_CALL_LOG")) {
                                 try {
                                     this.h0.getParentActivity().requestPermissions((String[]) this.h0.r.toArray(new String[0]), 6);
                                     return;
                                 } catch (Exception e) {
-                                    mf4.g(e, true);
+                                    lf4.g(e, true);
                                     return;
                                 }
                             }
                             e1.edit().putBoolean("firstlogin", false).commit();
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.h0.getParentActivity());
-                            alertDialog$Builder.j(kh6.M0(2131751729, "Continue"), null);
+                            alertDialog$Builder.j(jh6.M0(2131751730, "Continue"), null);
                             int i5 = 2131623958;
                             if (!z3 && (!z4 || !z5)) {
-                                alertDialog$Builder.a.U = kh6.M0(2131754259, "AllowReadCallAndLog");
+                                alertDialog$Builder.a.U = jh6.M0(2131754259, "AllowReadCallAndLog");
                             } else if (z4 && z5) {
-                                alertDialog$Builder.a.U = kh6.M0(2131754260, "AllowReadCall");
+                                alertDialog$Builder.a.U = jh6.M0(2131754260, "AllowReadCall");
                                 i5 = 2131624068;
                             } else {
-                                alertDialog$Builder.a.U = kh6.M0(2131754258, "AllowReadCallLog");
+                                alertDialog$Builder.a.U = jh6.M0(2131754258, "AllowReadCallLog");
                             }
-                            int i6 = nwb.L5;
-                            alertDialog$Builder.l(i5, 46, nwb.x0(null, i6, false), null);
+                            int i6 = jwb.L5;
+                            alertDialog$Builder.l(i5, 46, jwb.x0(null, i6, false), null);
                             alertDialog$Builder.m(i6, null);
                             nn6 nn6Var5 = this.h0;
                             nn6Var5.h = nn6Var5.showDialog(alertDialog$Builder.a);
@@ -780,27 +780,27 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                     z5 = true;
                 }
                 if (this.F == z2) {
-                    this.h0.z1(kh6.M0(2131745734, null), kh6.M0(2131752092, "ChooseCountry"));
-                    this.h0.y1(false, z2);
+                    this.h0.A1(jh6.M0(2131745726, null), jh6.M0(2131752093, "ChooseCountry"));
+                    this.h0.z1(false, z2);
                     return;
                 }
                 String str3 = "";
-                String i7 = ze8.i("" + ((Object) this.a.getText()) + ((Object) this.b.getText()), false);
+                String i7 = qe8.i("" + ((Object) this.a.getText()) + ((Object) this.b.getText()), false);
                 nn6 nn6Var6 = this.h0;
                 if (nn6Var6.G == 0 && (nn6Var6.getParentActivity() instanceof LaunchActivity)) {
                     for (int i8 = 0; i8 < 4; i8++) {
-                        njc h = njc.h(i8);
+                        djc h = djc.h(i8);
                         if (h.o() && PhoneNumberUtils.compare(i7, h.f().phone)) {
                             boolean isTestBackend = ConnectionsManager.getInstance(i8).isTestBackend();
                             nn6 nn6Var7 = this.h0;
                             if (isTestBackend == nn6Var7.F) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(nn6Var7.getParentActivity());
-                                alertDialog$Builder2.a.S = kh6.M0(2131689472, null);
-                                alertDialog$Builder2.a.U = kh6.M0(2131754704, "AccountAlreadyLoggedIn");
-                                alertDialog$Builder2.j(kh6.M0(2131754689, "AccountSwitch"), new qh(this, i8, (byte) 13));
-                                alertDialog$Builder2.g(kh6.M0(2131747497, "OK"), null);
+                                alertDialog$Builder2.a.S = jh6.M0(2131689472, null);
+                                alertDialog$Builder2.a.U = jh6.M0(2131754704, "AccountAlreadyLoggedIn");
+                                alertDialog$Builder2.j(jh6.M0(2131754689, "AccountSwitch"), new ph(this, i8, (byte) 13));
+                                alertDialog$Builder2.g(jh6.M0(2131747489, "OK"), null);
                                 this.h0.showDialog(alertDialog$Builder2.a);
-                                this.h0.y1(false, true);
+                                this.h0.z1(false, true);
                                 return;
                             }
                         }
@@ -834,7 +834,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                                 tL_codeSettings.logout_tokens = new ArrayList<>();
                             }
                             boolean z10 = o21.a;
-                            mf4.b("login token to check ".concat(new String(((TLRPC.TL_auth_authorization) b.get(i9)).future_auth_token, StandardCharsets.UTF_8)));
+                            lf4.b("login token to check ".concat(new String(((TLRPC.TL_auth_authorization) b.get(i9)).future_auth_token, StandardCharsets.UTF_8)));
                             tL_codeSettings.logout_tokens.add(((TLRPC.TL_auth_authorization) b.get(i9)).future_auth_token);
                             if (tL_codeSettings.logout_tokens.size() >= 20) {
                                 break;
@@ -904,13 +904,13 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                 }
                 if (tL_codeSettings.allow_flashcall) {
                     try {
-                        HashSet r1 = this.h0.r1();
-                        if (!r1.isEmpty()) {
+                        HashSet s1 = this.h0.s1();
+                        if (!s1.isEmpty()) {
                             tL_codeSettings.unknown_number = false;
-                            tL_codeSettings.current_number = Collection.EL.stream(r1).anyMatch(new d56(i7, (byte) 1));
+                            tL_codeSettings.current_number = Collection.EL.stream(s1).anyMatch(new a56(i7, (byte) 1));
                         } else {
                             tL_codeSettings.unknown_number = true;
-                            if (njc.c() > 0) {
+                            if (djc.c() > 0) {
                                 tL_codeSettings.allow_flashcall = false;
                             } else {
                                 tL_codeSettings.current_number = false;
@@ -918,7 +918,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                         }
                     } catch (Exception e2) {
                         tL_codeSettings.unknown_number = true;
-                        mf4.g(e2, true);
+                        lf4.g(e2, true);
                     }
                 }
                 nn6 nn6Var8 = this.h0;
@@ -941,26 +941,26 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                 Bundle bundle = new Bundle();
                 bundle.putString("phone", "+" + ((Object) this.a.getText()) + " " + ((Object) this.b.getText()));
                 try {
-                    bundle.putString("ephone", "+" + ze8.i(this.a.getText().toString(), false) + " " + ze8.i(this.b.getText().toString(), false));
+                    bundle.putString("ephone", "+" + qe8.i(this.a.getText().toString(), false) + " " + qe8.i(this.b.getText().toString(), false));
                 } catch (Exception e3) {
-                    mf4.g(e3, true);
+                    lf4.g(e3, true);
                     bundle.putString("ephone", "+" + i7);
                 }
                 bundle.putString("phoneFormated", i7);
-                n03 n03Var = this.G;
-                if (n03Var != null) {
-                    bundle.putString("country", n03Var.c);
+                k03 k03Var = this.G;
+                if (k03Var != null) {
+                    bundle.putString("country", k03Var.c);
                 }
                 this.N = true;
-                xo3 xo3Var = new xo3((byte) 15, false);
-                xo3Var.c = "+" + ((Object) this.a.getText()) + " " + ((Object) this.b.getText());
-                xo3Var.b = this.G;
-                xo3Var.d = (List) this.J.get(this.a.getText().toString());
+                wo3 wo3Var = new wo3((byte) 15, false);
+                wo3Var.c = "+" + ((Object) this.a.getText()) + " " + ((Object) this.b.getText());
+                wo3Var.b = this.G;
+                wo3Var.d = (List) this.J.get(this.a.getText().toString());
                 i2 = ((e) this.h0).currentAccount;
-                this.h0.B1(ConnectionsManager.getInstance(i2).sendRequest(tL_auth_sendCode3, new qo0(this, bundle, i7, xo3Var, tL_auth_sendCode3, (byte) 8), 27), true);
+                this.h0.C1(ConnectionsManager.getInstance(i2).sendRequest(tL_auth_sendCode3, new ro0(this, bundle, i7, wo3Var, tL_auth_sendCode3, (byte) 8), 27), true);
                 return;
             }
-            nn6.E1(this.f, false);
+            nn6.F1(this.f, false);
         }
     }
 
@@ -971,7 +971,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         if (ri2Var != null) {
             ri2Var.c(this.h0.E, false);
         }
-        bm.g3(new cn6(this, (byte) 0), nn6.C0);
+        am.g3(new cn6(this, (byte) 0), nn6.C0);
     }
 
     @Override
@@ -1010,13 +1010,13 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        dv7.e().b(this, dv7.n4);
+        ru7.e().b(this, ru7.n4);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        dv7.e().n(this, dv7.n4);
+        ru7.e().n(this, ru7.n4);
     }
 
     @Override
@@ -1026,7 +1026,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
             return;
         }
         this.L = true;
-        this.a.setText(((n03) this.H.get(i)).c);
+        this.a.setText(((k03) this.H.get(i)).c);
         this.L = false;
     }
 
@@ -1034,11 +1034,11 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         boolean z;
         boolean z2;
         boolean z3;
-        n03 n03Var;
+        k03 k03Var;
         if (!this.U && this.h0.G == 0) {
             try {
                 TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                if (bm.O1()) {
+                if (am.O1()) {
                     if (this.h0.getParentActivity().checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
                         z = true;
                     } else {
@@ -1061,7 +1061,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                         }
                         if (!this.h0.s.isEmpty()) {
                             this.h0.e0 = true;
-                            new g76(this, new ArrayList(this.h0.s), (byte) 28).run();
+                            new b76(this, new ArrayList(this.h0.s), (byte) 29).run();
                             return;
                         }
                         return;
@@ -1070,7 +1070,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                     if (!nn6Var.y && z && z2) {
                         this.a.setAlpha(0.0f);
                         this.b.setAlpha(0.0f);
-                        String i2 = ze8.i(telephonyManager.getLine1Number(), false);
+                        String i2 = qe8.i(telephonyManager.getLine1Number(), false);
                         if (!TextUtils.isEmpty(i2)) {
                             int i3 = 4;
                             String str = null;
@@ -1080,10 +1080,10 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                                         String substring = i2.substring(0, i3);
                                         List list = (List) this.I.get(substring);
                                         if (list == null) {
-                                            n03Var = null;
+                                            k03Var = null;
                                         } else if (list.size() > 1) {
-                                            String string = xi7.e1().getString("phone_code_last_matched_" + substring, null);
-                                            n03Var = (n03) list.get(list.size() - 1);
+                                            String string = li7.e1().getString("phone_code_last_matched_" + substring, null);
+                                            k03Var = (k03) list.get(list.size() - 1);
                                             if (string != null) {
                                                 ArrayList arrayList = this.H;
                                                 int size = arrayList.size();
@@ -1094,17 +1094,17 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                                                     }
                                                     Object obj = arrayList.get(i4);
                                                     i4++;
-                                                    n03 n03Var2 = (n03) obj;
-                                                    if (Objects.equals(n03Var2.d, string)) {
-                                                        n03Var = n03Var2;
+                                                    k03 k03Var2 = (k03) obj;
+                                                    if (Objects.equals(k03Var2.d, string)) {
+                                                        k03Var = k03Var2;
                                                         break;
                                                     }
                                                 }
                                             }
                                         } else {
-                                            n03Var = (n03) list.get(0);
+                                            k03Var = (k03) list.get(0);
                                         }
-                                        if (n03Var != null) {
+                                        if (k03Var != null) {
                                             str = i2.substring(i3);
                                             this.a.setText(substring);
                                             z3 = true;
@@ -1142,7 +1142,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                     }
                 }
             } catch (Exception e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
         }
     }
@@ -1206,13 +1206,13 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
     public final void r() {
         String country;
         TLRPC.TL_help_getCountriesList tL_help_getCountriesList = new TLRPC.TL_help_getCountriesList();
-        if (kh6.D0().B != null) {
-            country = kh6.D0().B.c();
+        if (jh6.D0().B != null) {
+            country = jh6.D0().B.c();
         } else {
             country = Locale.getDefault().getCountry();
         }
         tL_help_getCountriesList.lang_code = country;
-        this.h0.getConnectionsManager().sendRequest(tL_help_getCountriesList, new hn6(this, (byte) 0), 10);
+        this.h0.getConnectionsManager().sendRequest(tL_help_getCountriesList, new gn6(this, (byte) 0), 10);
     }
 
     public final void s() {
@@ -1222,12 +1222,12 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         nn6 nn6Var = this.h0;
         if (nn6Var.G == 0 && !this.V && !this.a0 && !nn6Var.e0) {
             i = ((e) nn6Var).currentAccount;
-            xi7 s1 = xi7.s1(i);
+            li7 s1 = li7.s1(i);
             if (!s1.F3) {
                 if (!this.W) {
                     this.W = true;
                     i2 = ((e) nn6Var).currentAccount;
-                    dv7.f(i2).a(this, dv7.K2);
+                    ru7.f(i2).a(this, ru7.K2);
                     i3 = ((e) nn6Var).currentAccount;
                     ConnectionsManager.getInstance(i3).updateDcSettings();
                     return;
@@ -1237,9 +1237,9 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
             this.V = true;
             boolean z = o21.j;
             if (z && s1.G3) {
-                gm3 gm3Var = new gm3(this, (byte) 25);
+                fm3 fm3Var = new fm3(this, (byte) 25);
                 if (!z) {
-                    gm3Var.a(Collections.EMPTY_LIST);
+                    fm3Var.a(Collections.EMPTY_LIST);
                     return;
                 }
                 im4 im4Var = mm4.a;
@@ -1249,20 +1249,20 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                     im4Var = (im4) b;
                     mm4.a = im4Var;
                 }
-                ded.b.a("Getting Verification Support Info for all SIM slots", new Object[0]);
-                ked kedVar = new ked(tn2.b(0, 1));
-                ycd ycdVar = ((ded) im4Var).a;
-                ui0 ui0Var = ycd.l;
-                Log.i(ui0Var.b, ui0Var.b("Requesting verification support info.", new Object[0]));
-                isb b2 = jsb.b();
-                b2.c = new ib4[]{trd.a};
-                b2.a = new j1c(kedVar, (byte) 29);
+                wdd.b.a("Getting Verification Support Info for all SIM slots", new Object[0]);
+                ded dedVar = new ded(tn2.b(0, 1));
+                rcd rcdVar = ((wdd) im4Var).a;
+                vi0 vi0Var = rcd.l;
+                Log.i(vi0Var.b, vi0Var.b("Requesting verification support info.", new Object[0]));
+                esb b2 = fsb.b();
+                b2.c = new hb4[]{nrd.a};
+                b2.a = new qcd(dedVar);
                 b2.d = (char) 37303;
-                Task e = ycdVar.e(0, b2.a());
+                Task e = rcdVar.e(0, b2.a());
                 e.getClass();
                 Task continueWithTask = e.continueWithTask(new Object());
                 continueWithTask.getClass();
-                continueWithTask.addOnSuccessListener(new tc((byte) 0), new jm4(gm3Var)).addOnFailureListener(new tc((byte) 0), new jm4(gm3Var));
+                continueWithTask.addOnSuccessListener(new sc((byte) 0), new jm4(fm3Var)).addOnFailureListener(new sc((byte) 0), new jm4(fm3Var));
                 return;
             }
             t(false);
@@ -1272,7 +1272,7 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
     public final void t(final boolean z) {
         boolean z2;
         final int i;
-        yd7 yd7Var;
+        md7 md7Var;
         nn6 nn6Var = this.h0;
         if (nn6Var.G == 0 && Build.VERSION.SDK_INT >= 28 && (z2 = o21.i) && !this.f0) {
             if (z || !this.e0) {
@@ -1280,38 +1280,38 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
                 this.e0 = true;
                 final Context context = getContext();
                 i = ((e) nn6Var).currentAccount;
-                final gn6 gn6Var = new gn6(this, (byte) 0);
+                final fn6 fn6Var = new fn6(this, (byte) 0);
                 if (!z2) {
-                    yd7Var = null;
+                    md7Var = null;
                 } else {
                     context.getClass();
-                    final nk0 nk0Var = new nk0(context, (byte) 1);
+                    final ok0 ok0Var = new ok0(context, (byte) 1);
                     final boolean[] zArr = new boolean[1];
                     TL_account.initPasskeyLogin initpasskeylogin = new TL_account.initPasskeyLogin();
                     initpasskeylogin.api_id = o21.d;
                     initpasskeylogin.api_hash = o21.e;
-                    final Runnable[] runnableArr = {new fv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(initpasskeylogin, new tc((byte) 0), new zkc() {
+                    final Runnable[] runnableArr = {new dv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(initpasskeylogin, new sc((byte) 0), new qkc() {
                         @Override
                         public final void a(Object obj, Object obj2) {
-                            l78.b(zArr, gn6Var, z, nk0Var, context, i, runnableArr, (TL_account.passkeyLoginOptions) obj, (TLRPC.TL_error) obj2);
+                            a78.b(zArr, fn6Var, z, ok0Var, context, i, runnableArr, (TL_account.passkeyLoginOptions) obj, (TLRPC.TL_error) obj2);
                         }
                     }, 8), (byte) 6)};
-                    yd7Var = new yd7(zArr, runnableArr, (byte) 2);
+                    md7Var = new md7(zArr, runnableArr, (byte) 2);
                 }
-                this.g0 = yd7Var;
+                this.g0 = md7Var;
             }
         }
     }
 
-    public final void u(String str, n03 n03Var) {
+    public final void u(String str, k03 k03Var) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        String E0 = kh6.E0(n03Var.d);
+        String E0 = jh6.E0(k03Var.d);
         if (E0 != null) {
             spannableStringBuilder.append((CharSequence) E0).append((CharSequence) " ");
-            spannableStringBuilder.setSpan(new m03((byte) 4), E0.length(), E0.length() + 1, 0);
+            spannableStringBuilder.setSpan(new j03((byte) 4), E0.length(), E0.length() + 1, 0);
         }
-        spannableStringBuilder.append((CharSequence) n03Var.a);
-        setCountryButtonText(dy3.m(spannableStringBuilder, this.d.getCurrentView().getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append((CharSequence) k03Var.a);
+        setCountryButtonText(ay3.m(spannableStringBuilder, this.d.getCurrentView().getPaint().getFontMetricsInt(), false, null, 0));
         this.S = str;
         this.T = -1;
         q();
@@ -1319,50 +1319,50 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
 
     @Override
     public final void updateColors() {
-        this.c.setTextColor(nwb.x0(null, nwb.G6, false));
-        int x0 = nwb.x0(null, nwb.D6, false);
-        ic6 ic6Var = this.n;
-        ic6Var.setTextColor(x0);
-        ic6Var.setLinkTextColor(nwb.x0(null, nwb.Xc, false));
+        this.c.setTextColor(jwb.x0(null, jwb.G6, false));
+        int x0 = jwb.x0(null, jwb.D6, false);
+        hc6 hc6Var = this.n;
+        hc6Var.setTextColor(x0);
+        hc6Var.setLinkTextColor(jwb.x0(null, jwb.Xc, false));
         int i = 0;
         while (true) {
-            kvb kvbVar = this.d;
-            if (i >= kvbVar.getChildCount()) {
+            gvb gvbVar = this.d;
+            if (i >= gvbVar.getChildCount()) {
                 break;
             }
-            TextView textView = (TextView) kvbVar.getChildAt(i);
-            textView.setTextColor(nwb.x0(null, nwb.G6, false));
-            textView.setHintTextColor(nwb.x0(null, nwb.H6, false));
+            TextView textView = (TextView) gvbVar.getChildAt(i);
+            textView.setTextColor(jwb.x0(null, jwb.G6, false));
+            textView.setHintTextColor(jwb.x0(null, jwb.H6, false));
             i++;
         }
-        int i2 = nwb.H6;
-        int x02 = nwb.x0(null, i2, false);
+        int i2 = jwb.H6;
+        int x02 = jwb.x0(null, i2, false);
         int i3 = this.w;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
         ImageView imageView = this.s;
-        nn6.m1(imageView, x02, i3, mode);
+        nn6.n1(imageView, x02, i3, mode);
         this.w = x02;
-        int themedColor = this.h0.getThemedColor(nwb.i6);
-        nn6.n1(imageView, themedColor, this.x);
+        int themedColor = this.h0.getThemedColor(jwb.i6);
+        nn6.o1(imageView, themedColor, this.x);
         this.x = themedColor;
-        int i4 = nwb.G6;
-        this.h.setTextColor(nwb.x0(null, i4, false));
-        int x03 = nwb.x0(null, i4, false);
+        int i4 = jwb.G6;
+        this.h.setTextColor(jwb.x0(null, i4, false));
+        int x03 = jwb.x0(null, i4, false);
         kn6 kn6Var = this.a;
         kn6Var.setTextColor(x03);
-        int i5 = nwb.l6;
-        kn6Var.setCursorColor(nwb.x0(null, i5, false));
-        this.r.setBackgroundColor(nwb.x0(null, nwb.k6, false));
-        int x04 = nwb.x0(null, i4, false);
+        int i5 = jwb.l6;
+        kn6Var.setCursorColor(jwb.x0(null, i5, false));
+        this.r.setBackgroundColor(jwb.x0(null, jwb.k6, false));
+        int x04 = jwb.x0(null, i4, false);
         kn6 kn6Var2 = this.b;
         kn6Var2.setTextColor(x04);
-        kn6Var2.setHintTextColor(nwb.x0(null, i2, false));
-        kn6Var2.setCursorColor(nwb.x0(null, i5, false));
+        kn6Var2.setHintTextColor(jwb.x0(null, i2, false));
+        kn6Var2.setCursorColor(jwb.x0(null, i5, false));
         ri2 ri2Var = this.y;
         if (ri2Var != null) {
-            int i6 = nwb.Y6;
-            int i7 = nwb.W6;
-            int i8 = nwb.X6;
+            int i6 = jwb.Y6;
+            int i7 = jwb.W6;
+            int i8 = jwb.X6;
             CheckBoxSquare checkBoxSquare = ri2Var.n;
             if (checkBoxSquare != null) {
                 checkBoxSquare.s = i6;
@@ -1374,9 +1374,9 @@ public final class mn6 extends nva implements AdapterView.OnItemSelectedListener
         }
         ri2 ri2Var2 = this.E;
         if (ri2Var2 != null) {
-            int i9 = nwb.Y6;
-            int i10 = nwb.W6;
-            int i11 = nwb.X6;
+            int i9 = jwb.Y6;
+            int i10 = jwb.W6;
+            int i11 = jwb.X6;
             CheckBoxSquare checkBoxSquare2 = ri2Var2.n;
             if (checkBoxSquare2 != null) {
                 checkBoxSquare2.s = i9;

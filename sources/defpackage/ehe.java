@@ -1,79 +1,17 @@
 package defpackage;
+public final class ehe implements fy7 {
+    public static final ehe a = new Object();
 
-import java.util.ListIterator;
-public final class ehe extends lic implements ListIterator {
-    public final int b;
-    public int c;
-    public final qhe d;
-
-    public ehe(qhe qheVar, int i) {
-        super((byte) 12);
-        int size = qheVar.size();
-        tff.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = qheVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    static {
+        gwb.y(gwb.o(zld.class, new rkd(1)));
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        pb5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        pb5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        throw new ClassCastException();
     }
 }

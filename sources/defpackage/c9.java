@@ -12,7 +12,7 @@ public final class c9 extends kq implements e9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        uaf.a(this, getContentDescription());
+        laf.a(this, getContentDescription());
         setOnTouchListener(new y8(this, this));
     }
 

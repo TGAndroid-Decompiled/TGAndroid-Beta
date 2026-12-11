@@ -1,81 +1,61 @@
 package defpackage;
+public final class v99 extends go6 {
+    public final byte[] c;
+    public final int d;
+    public final int e;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class v99 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final gn f;
-
-    public v99(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = 255;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(1.0f));
-        this.f = new gn(view, 0L, 350L, t63.h);
-        float O = bm.O(4.66f);
-        float O2 = bm.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+    public v99(int i, int i2, int[] iArr) {
+        super(i, i2);
+        int i3 = i * i2;
+        if (iArr.length >= i3) {
+            byte[] bArr = new byte[i3];
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr[i4];
+                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
+            }
+            this.c = bArr;
+            this.d = i;
+            this.e = i2;
+            return;
+        }
+        ih6.i("Pixel array length is less than width * height");
+        throw null;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float d = this.f.d(this.e);
-        float O = bm.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
+    public final byte[] a() {
+        byte[] bArr = this.c;
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.d;
+        if (i == i3 && i2 == this.e) {
+            return bArr;
+        }
+        int i4 = i * i2;
+        byte[] bArr2 = new byte[i4];
+        if (i == i3) {
+            System.arraycopy(bArr, 0, bArr2, 0, i4);
+            return bArr2;
+        }
+        int i5 = 0;
+        for (int i6 = 0; i6 < i2; i6++) {
+            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
+            i5 += i3;
+        }
+        return bArr2;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
+            return bArr;
+        }
+        ih6.i(gp9.k(i, "Requested row is outside the image: "));
+        return null;
     }
 }

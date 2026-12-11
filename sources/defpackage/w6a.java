@@ -1,10 +1,10 @@
 package defpackage;
-public interface w6a {
-    boolean c();
+public final class w6a {
+    public final long a;
+    public final int b;
 
-    boolean d();
-
-    v6a f(long j);
-
-    long h();
+    public w6a(long j, int i) {
+        this.a = j;
+        this.b = i;
+    }
 }

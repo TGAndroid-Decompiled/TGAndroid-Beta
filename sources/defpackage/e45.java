@@ -18,9 +18,9 @@ public final class e45 extends n35 {
     public final RectF M;
     public final q45 f;
     public final z35 h;
-    public final fxe n;
-    public final fxe r;
-    public fxe s;
+    public final xwe n;
+    public final xwe r;
+    public xwe s;
     public boolean w = true;
     public boolean x = true;
     public int y = 1;
@@ -28,7 +28,7 @@ public final class e45 extends n35 {
     public e45(q45 q45Var) {
         z35 z35Var;
         boolean z;
-        fxe a45Var;
+        xwe a45Var;
         f45 f45Var = f45.b;
         this.E = f45Var;
         this.F = f45Var;
@@ -107,22 +107,22 @@ public final class e45 extends n35 {
 
     @Override
     public final void g(p45 p45Var) {
-        fxe fxeVar;
+        xwe xweVar;
         boolean z = p45Var.a;
-        fxe fxeVar2 = this.r;
+        xwe xweVar2 = this.r;
         if (z) {
-            fxeVar = this.n;
+            xweVar = this.n;
         } else {
-            fxeVar = fxeVar2;
+            xweVar = xweVar2;
         }
-        fxe fxeVar3 = this.s;
-        if (fxeVar3 != fxeVar) {
-            if (fxeVar3 != null) {
-                fxeVar3.b();
+        xwe xweVar3 = this.s;
+        if (xweVar3 != xweVar) {
+            if (xweVar3 != null) {
+                xweVar3.b();
             }
-            this.s = fxeVar;
-            fxeVar.e(this.c / 255.0f);
-            if (this.s == fxeVar2) {
+            this.s = xweVar;
+            xweVar.e(this.c / 255.0f);
+            if (this.s == xweVar2) {
                 this.x = true;
             } else {
                 this.w = true;
@@ -138,9 +138,9 @@ public final class e45 extends n35 {
 
     @Override
     public final boolean j() {
-        fxe fxeVar = this.s;
-        fxeVar.getClass();
-        return !(fxeVar instanceof a45);
+        xwe xweVar = this.s;
+        xweVar.getClass();
+        return !(xweVar instanceof a45);
     }
 
     public final LinearGradient l(f45 f45Var, float f, float f2, int i, int i2) {
@@ -195,8 +195,8 @@ public final class e45 extends n35 {
     public final void updateColors() {
         s45 s45Var = this.H;
         if (s45Var != null) {
-            this.I = nwb.r1(this.J / 255.0f, s45Var.b);
-            this.K = nwb.r1(this.L / 255.0f, this.H.b);
+            this.I = jwb.r1(this.J / 255.0f, s45Var.b);
+            this.K = jwb.r1(this.L / 255.0f, this.H.b);
         }
         this.w = true;
         this.x = true;

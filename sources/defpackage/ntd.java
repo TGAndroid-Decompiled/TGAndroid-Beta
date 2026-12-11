@@ -1,54 +1,58 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ntd extends zqd {
-    public final transient dld h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public ntd(dld dldVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = dldVar;
-        this.n = objArr;
-        this.r = true;
-    }
+import java.util.Set;
+public abstract class ntd extends esd implements Set, j$.util.Set {
+    public transient vsd b;
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
         return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        mqd mqdVar = this.f;
-        if (mqdVar == null) {
-            mqdVar = new jtd(this);
-            this.f = mqdVar;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
         }
-        return mqdVar.h(objArr);
+        return i2;
     }
 
     @Override
-    public final Iterator iterator() {
-        mqd mqdVar = this.f;
-        if (mqdVar == null) {
-            mqdVar = new jtd(this);
-            this.f = mqdVar;
+    public vsd k() {
+        vsd vsdVar = this.b;
+        if (vsdVar == null) {
+            vsd n = n();
+            this.b = n;
+            return n;
         }
-        return mqdVar.listIterator(0);
+        return vsdVar;
     }
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public vsd n() {
+        Object[] array = toArray(esd.a);
+        jsd jsdVar = vsd.b;
+        return vsd.o(array.length, array);
     }
 }

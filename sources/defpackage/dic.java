@@ -1,75 +1,112 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public abstract class dic extends e {
-    public za a;
-    public ja4 b;
-    public int c;
-    public int d;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
+public final class dic implements Spannable {
+    public boolean a = false;
+    public Spannable b;
 
-    public dic() {
-        super(null);
-        this.c = -1;
+    public dic(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
     }
 
-    public void Z(java.util.ArrayList r9, defpackage.bic r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dic.Z(java.util.ArrayList, bic):void");
-    }
-
-    public CharSequence a0() {
-        return kh6.M0(2131752699, null);
-    }
-
-    public void b0(sgc sgcVar, View view) {
-        if (sgcVar.d == 1) {
-            a61 d = a61.d(this.currentAccount);
-            TL_account.createBusinessChatLink createbusinesschatlink = new TL_account.createBusinessChatLink();
-            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-            createbusinesschatlink.link = tL_inputBusinessChatLink;
-            tL_inputBusinessChatLink.message = "";
-            ConnectionsManager.getInstance(d.a).sendRequest(createbusinesschatlink, new y51(d, (byte) 1));
-        } else if (sgcVar.a == 29) {
-            Object obj = sgcVar.H;
-            if (obj instanceof v51) {
-                Bundle j = j07.j(6, "chatMode");
-                j.putString("business_link", ((v51) obj).a.link);
-                presentFragment(new kw1(j));
+    public final void a() {
+        hm7 hm7Var;
+        Spannable spannable = this.b;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT < 28) {
+                hm7Var = new hm7((byte) 28);
+            } else {
+                hm7Var = new hm7((byte) 28);
+            }
+            if (hm7Var.c(spannable)) {
+                this.b = new SpannableString(spannable);
             }
         }
-    }
-
-    public boolean c0(sgc sgcVar, View view) {
-        return false;
+        this.a = true;
     }
 
     @Override
-    public View createView(Context context) {
-        vv8 vv8Var = new vv8(this, (byte) 24);
-        xta xtaVar = this.simpleActionBar;
-        if (xtaVar != null) {
-            xtaVar.setBackButtonDrawable(new oe0(false));
-            this.simpleActionBar.setTitle(a0());
-            this.simpleActionBar.setActionBarMenuOnItemClick(vv8Var);
-        } else {
-            this.actionBar.setBackButtonDrawable(new oe0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(a0());
-            this.actionBar.setActionBarMenuOnItemClick(vv8Var);
-        }
-        this.b = new ja4(context, null, (byte) 3);
-        if (!useSimpleActionBar()) {
-            lxb.h(nwb.a7, null, this.b);
-        }
-        za zaVar = new za(this, this, new u7b(this, (byte) 11), new cic(this), new cic(this), (byte) 5);
-        this.a = zaVar;
-        this.b.addView(zaVar, k1f.c(-1.0f, -1));
-        ja4 ja4Var = this.b;
-        this.fragmentView = ja4Var;
-        return ja4Var;
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override
+    public final java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final j$.util.stream.IntStream chars() {
+        return ui0.b(this.b);
+    }
+
+    @Override
+    public final j$.util.stream.IntStream codePoints() {
+        return ui0.c(this.b);
+    }
+
+    public dic(Spannable spannable) {
+        this.b = spannable;
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
 public interface kqc {
-    jqc f();
+    void a(int i);
+
+    void b(float f, int i, int i2);
+
+    void c(int i);
 }

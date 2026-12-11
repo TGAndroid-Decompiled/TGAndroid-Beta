@@ -1,122 +1,174 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class o30 implements Runnable {
-    public final byte a = 0;
-    public final p30 b;
-    public final ArrayList c;
-    public final String d;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+public final class o30 extends xe9 {
+    public final Activity c;
+    public ArrayList d = new ArrayList();
+    public String e;
+    public m30 f;
+    public boolean h;
+    public final p30 n;
 
-    public o30(p30 p30Var, String str, ArrayList arrayList) {
-        this.b = p30Var;
-        this.d = str;
-        this.c = arrayList;
+    public o30(p30 p30Var, Activity activity) {
+        this.n = p30Var;
+        this.c = activity;
     }
 
     @Override
-    public final void run() {
-        int i;
-        TLRPC.Document document;
-        boolean z;
-        String str;
-        byte b = this.a;
-        String str2 = null;
-        String str3 = this.d;
-        ArrayList arrayList = this.c;
-        p30 p30Var = this.b;
-        switch (b) {
-            case 0:
-                p30Var.getClass();
-                String lowerCase = str3.trim().toLowerCase();
-                if (lowerCase.length() == 0) {
-                    bm.f3(new o30(p30Var, new ArrayList(), str3));
-                    return;
-                }
-                String S0 = kh6.D0().S0(lowerCase, true, false);
-                if (!lowerCase.equals(S0) && S0.length() != 0) {
-                    str2 = S0;
-                }
-                if (str2 != null) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                int i2 = i + 1;
-                String[] strArr = new String[i2];
-                strArr[0] = lowerCase;
-                if (str2 != null) {
-                    strArr[1] = str2;
-                }
-                ArrayList arrayList2 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    pa7 pa7Var = (pa7) arrayList.get(i3);
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < i2) {
-                            String str4 = strArr[i4];
-                            String J0 = pa7Var.J0();
-                            if (J0 != null && J0.length() != 0) {
-                                if (J0.toLowerCase().contains(str4)) {
-                                    arrayList2.add(pa7Var);
-                                } else {
-                                    int i5 = pa7Var.D;
-                                    TLRPC.Message message = pa7Var.k;
-                                    if (i5 == 0) {
-                                        document = message.media.webpage.document;
-                                    } else {
-                                        document = message.media.document;
-                                    }
-                                    int i6 = 0;
-                                    while (true) {
-                                        if (i6 < document.attributes.size()) {
-                                            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i6);
-                                            if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
-                                                String str5 = documentAttribute.performer;
-                                                if (str5 != null) {
-                                                    z = str5.toLowerCase().contains(str4);
-                                                } else {
-                                                    z = false;
-                                                }
-                                                if (!z && (str = documentAttribute.title) != null) {
-                                                    z = str.toLowerCase().contains(str4);
-                                                }
-                                            } else {
-                                                i6++;
-                                            }
-                                        } else {
-                                            z = false;
-                                        }
-                                    }
-                                    if (z) {
-                                        arrayList2.add(pa7Var);
-                                    }
-                                }
-                            }
-                            i4++;
-                        }
-                    }
-                }
-                bm.f3(new o30(p30Var, arrayList2, str3));
-                return;
-            default:
-                q30 q30Var = p30Var.n;
-                if (q30Var.m1) {
-                    q30Var.l1 = true;
-                    p30Var.d = arrayList;
-                    p30Var.e = str3;
-                    p30Var.f();
-                    q30Var.o1.m0(0);
-                    op9.r(null, null, 2131747910, new Object[]{str3}, q30Var.s1);
-                    return;
-                }
-                return;
+    public final boolean D(zf9 zf9Var) {
+        if (this.n.k2 && zf9Var.b() == 0) {
+            return false;
         }
+        return true;
     }
 
-    public o30(p30 p30Var, ArrayList arrayList, String str) {
-        this.b = p30Var;
-        this.c = arrayList;
-        this.d = str;
+    public final void E(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        if (str == null) {
+            this.e = null;
+            this.d.clear();
+            f();
+            return;
+        }
+        cr3 cr3Var = Utilities.g;
+        m30 m30Var = new m30(this, str, (byte) 0);
+        this.f = m30Var;
+        cr3Var.c(m30Var, 300L);
+    }
+
+    @Override
+    public final int b() {
+        int size;
+        p30 p30Var = this.n;
+        boolean z = p30Var.k2;
+        if (p30Var.l1) {
+            size = this.d.size();
+        } else if (p30Var.m2.size() > 1) {
+            size = p30Var.m2.size();
+        } else {
+            return 0;
+        }
+        return size + (z ? 1 : 0);
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.n.k2 && i == 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        boolean z2;
+        super.f();
+        p30 p30Var = this.n;
+        View view = p30Var.k1;
+        x20 x20Var = p30Var.n1;
+        int i = 0;
+        if (p30Var.m2.size() > 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.h) {
+            if (p30Var.m2.size() > 1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.h = z2;
+            if (z2) {
+                x20Var.setVisibility(0);
+                x20Var.setTranslationY(am.q.y);
+                x20Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final o30 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b = r2;
+                        o30 o30Var = this.b;
+                        switch (b) {
+                            case 0:
+                                o30Var.n.b.invalidate();
+                                return;
+                            default:
+                                o30Var.n.b.invalidate();
+                                return;
+                        }
+                    }
+                }).setDuration(420L).setInterpolator(r63.h).start();
+            } else {
+                x20Var.animate().translationY(am.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final o30 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b = r2;
+                        o30 o30Var = this.b;
+                        switch (b) {
+                            case 0:
+                                o30Var.n.b.invalidate();
+                                return;
+                            default:
+                                o30Var.n.b.invalidate();
+                                return;
+                        }
+                    }
+                }).setDuration(420L).setInterpolator(r63.h).withEndAction(new tz(this, (byte) 5)).start();
+            }
+        }
+        int size = p30Var.m2.size();
+        s20 s20Var = p30Var.t1;
+        if (size > 1) {
+            hxb.h(jwb.Gj, p30Var.H0, s20Var);
+            view.setVisibility(0);
+            x20Var.setPadding(0, x20Var.getPaddingTop(), 0, am.M(231.0f));
+        } else {
+            hxb.h(jwb.Gj, p30Var.H0, s20Var);
+            view.setVisibility(0);
+            x20Var.setPadding(0, x20Var.getPaddingTop(), 0, 0);
+        }
+        p30Var.q1.setVisibility((p30Var.m1 && p30Var.p1.b() == 0) ? 8 : 8);
+        p30Var.O0();
+    }
+
+    @Override
+    public final void t(defpackage.zf9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o30.t(zf9, int):void");
+    }
+
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        Activity activity = this.c;
+        int i2 = 1;
+        if (i == 1) {
+            n82 n82Var = new n82(activity, (byte) 3);
+            n82Var.setTag(-33024);
+            return new zf9(n82Var);
+        }
+        if (MediaController.y().D0 == null) {
+            i2 = 0;
+        }
+        return new zf9(new q30(i2, this.n.H0, activity));
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class vh5 extends fu4 {
+public final class vh5 extends du4 {
     public final ei5 r;
 
     public vh5(ei5 ei5Var, Context context, int i) {
@@ -10,27 +10,27 @@ public final class vh5 extends fu4 {
     }
 
     @Override
-    public final void a(mi5 mi5Var) {
-        super.a(mi5Var);
-        this.r.v0();
+    public final void a(li5 li5Var) {
+        super.a(li5Var);
+        this.r.w0();
     }
 
     @Override
     public final void b() {
         super.b();
-        this.r.v0();
+        this.r.w0();
     }
 
     @Override
-    public final void c(mi5 mi5Var) {
+    public final void c(li5 li5Var) {
         ei5 ei5Var = this.r;
-        if (mi5Var == ei5Var.Y) {
+        if (li5Var == ei5Var.Y) {
             ei5Var.Y = null;
         }
-        if (mi5Var == ei5Var.Z) {
+        if (li5Var == ei5Var.Z) {
             ei5Var.Z = null;
         }
-        super.c(mi5Var);
-        ei5Var.v0();
+        super.c(li5Var);
+        ei5Var.w0();
     }
 }

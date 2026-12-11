@@ -11,7 +11,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-public final class se5 extends gf9 {
+public final class se5 extends xe9 {
     public int E;
     public int F;
     public int G;
@@ -40,8 +40,8 @@ public final class se5 extends gf9 {
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
+    public final boolean D(zf9 zf9Var) {
+        int i = zf9Var.f;
         if (i != 3 && i != 4 && i != 5 && i != 6) {
             return true;
         }
@@ -53,8 +53,8 @@ public final class se5 extends gf9 {
         TLRPC.Chat chat2;
         xe5 xe5Var = this.N;
         ArrayList arrayList = xe5Var.f2;
-        ue2 ue2Var = xe5Var.P2;
-        if (ue2Var != null && !ue2Var.k() && !xe5Var.h2) {
+        te2 te2Var = xe5Var.P2;
+        if (te2Var != null && !te2Var.k() && !xe5Var.h2) {
             this.x = -1;
             this.y = -1;
             this.E = -1;
@@ -63,7 +63,7 @@ public final class se5 extends gf9 {
             this.L = -1;
             boolean z = false;
             this.G = 0;
-            if (xe5Var.P2.d.h(pa7.C1(xe5Var.q2)) >= 0) {
+            if (xe5Var.P2.d.h(ca7.C1(xe5Var.q2)) >= 0) {
                 z = true;
             }
             this.M = z;
@@ -82,7 +82,7 @@ public final class se5 extends gf9 {
                 this.G = i3 + 1;
                 this.J = i3;
             }
-            if (!arrayList.isEmpty() && xe5Var.B0() && xe5Var.P2.b.participants_count > xi7.s1(xe5Var.j1.a).n4.X0.f()) {
+            if (!arrayList.isEmpty() && xe5Var.B0() && xe5Var.P2.b.participants_count > li7.s1(xe5Var.j1.a).n4.W0.f()) {
                 int i4 = this.G;
                 this.G = i4 + 1;
                 this.K = i4;
@@ -127,7 +127,7 @@ public final class se5 extends gf9 {
                 this.y = i9;
                 this.G = i9 + 2;
                 this.E = i9 + 1;
-            } else if (((!we2.T(xe5Var.O2) || ((chat2 = xe5Var.O2) != null && chat2.megagroup)) && we2.B(xe5Var.O2)) || (we2.T(xe5Var.O2) && (chat = xe5Var.O2) != null && !chat.megagroup && we2.t0(chat))) {
+            } else if (((!ve2.T(xe5Var.O2) || ((chat2 = xe5Var.O2) != null && chat2.megagroup)) && ve2.B(xe5Var.O2)) || (ve2.T(xe5Var.O2) && (chat = xe5Var.O2) != null && !chat.megagroup && ve2.t0(chat))) {
                 int i10 = this.G;
                 this.G = i10 + 1;
                 this.x = i10;
@@ -212,15 +212,15 @@ public final class se5 extends gf9 {
     }
 
     @Override
-    public final void t(defpackage.ig9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.se5.t(ig9, int):void");
+    public final void t(defpackage.zf9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.se5.t(zf9, int):void");
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
+    public final zf9 x(ViewGroup viewGroup, int i) {
         int i2;
-        q82 q82Var;
-        wb wbVar;
+        n82 n82Var;
+        vb vbVar;
         int i3;
         float f;
         float f2;
@@ -242,46 +242,46 @@ public final class se5 extends gf9 {
                             xe5 xe5Var = this.N;
                             if (i != 6) {
                                 if (i != 7) {
-                                    q82Var = new View(launchActivity);
+                                    n82Var = new View(launchActivity);
                                 } else {
                                     if (xe5Var.e2 == null) {
                                         xe5Var.e2 = new le5();
                                     }
-                                    wbVar = new wb(launchActivity, xe5Var.e2);
+                                    vbVar = new vb(launchActivity, xe5Var.e2);
                                 }
                             } else {
                                 TextView textView = new TextView(launchActivity);
                                 textView.setTextColor(-8682615);
                                 textView.setTextSize(1, 13.0f);
                                 textView.setGravity(1);
-                                textView.setPadding(0, 0, 0, bm.M(10.0f));
-                                boolean W = we2.W(xe5Var.O2);
+                                textView.setPadding(0, 0, 0, am.M(10.0f));
+                                boolean W = ve2.W(xe5Var.O2);
                                 k5 k5Var = xe5Var.j1;
                                 if (W) {
-                                    textView.setText(kh6.a0(null, null, 2131743034, kh6.G(xi7.s1(k5Var.a).n4.X0.f(), "Participants", new Object[0])));
-                                    wbVar = textView;
+                                    textView.setText(jh6.a0(null, null, 2131743020, jh6.G(li7.s1(k5Var.a).n4.W0.f(), "Participants", new Object[0])));
+                                    vbVar = textView;
                                 } else {
-                                    textView.setText(kh6.a0(null, null, 2131742810, kh6.G(xi7.s1(k5Var.a).n4.X0.f(), "Members", new Object[0])));
-                                    wbVar = textView;
+                                    textView.setText(jh6.a0(null, null, 2131742796, jh6.G(li7.s1(k5Var.a).n4.W0.f(), "Members", new Object[0])));
+                                    vbVar = textView;
                                 }
                             }
                         } else {
-                            q82Var = new q82(launchActivity, (byte) 9);
+                            n82Var = new n82(launchActivity, (byte) 9);
                         }
                     } else {
-                        wbVar = new re5(this, launchActivity);
+                        vbVar = new re5(this, launchActivity);
                     }
                 } else {
                     ?? frameLayout = new FrameLayout(launchActivity);
-                    frameLayout.n = nwb.gh;
+                    frameLayout.n = jwb.gh;
                     Paint paint = new Paint();
                     frameLayout.h = paint;
-                    paint.setColor(nwb.x0(null, nwb.Vg, false));
-                    frameLayout.e = new zc0((iwb) null);
+                    paint.setColor(jwb.x0(null, jwb.Vg, false));
+                    frameLayout.e = new zc0((ewb) null);
                     lf0 lf0Var = new lf0(launchActivity);
                     frameLayout.a = lf0Var;
-                    lf0Var.setRoundRadius(bm.M(24.0f));
-                    boolean z = kh6.a0;
+                    lf0Var.setRoundRadius(am.M(24.0f));
+                    boolean z = jh6.a0;
                     if (z) {
                         i3 = 5;
                     } else {
@@ -298,19 +298,19 @@ public final class se5 extends gf9 {
                     } else {
                         f2 = 0.0f;
                     }
-                    frameLayout.addView(lf0Var, k1f.d(46, 46.0f, i9, f, 6.0f, f2, 0.0f));
-                    qua quaVar = new qua(launchActivity);
-                    frameLayout.b = quaVar;
-                    lxb.W(quaVar, nwb.ch, null);
-                    quaVar.setTypeface(bm.o());
-                    quaVar.setTextSize(16);
-                    if (kh6.a0) {
+                    frameLayout.addView(lf0Var, b1f.d(46, 46.0f, i9, f, 6.0f, f2, 0.0f));
+                    kua kuaVar = new kua(launchActivity);
+                    frameLayout.b = kuaVar;
+                    hxb.W(kuaVar, jwb.ch, null);
+                    kuaVar.setTypeface(am.o());
+                    kuaVar.setTextSize(16);
+                    if (jh6.a0) {
                         i4 = 5;
                     } else {
                         i4 = 3;
                     }
-                    quaVar.setGravity(i4 | 48);
-                    boolean z2 = kh6.a0;
+                    kuaVar.setGravity(i4 | 48);
+                    boolean z2 = jh6.a0;
                     if (z2) {
                         i5 = 5;
                     } else {
@@ -327,19 +327,19 @@ public final class se5 extends gf9 {
                     } else {
                         f4 = 54.0f;
                     }
-                    frameLayout.addView(quaVar, k1f.d(-1, 20.0f, i10, f3, 10.0f, f4, 0.0f));
-                    qua quaVar2 = new qua(launchActivity);
-                    frameLayout.c = quaVar2;
-                    quaVar2.setTextSize(15);
-                    if (kh6.a0) {
+                    frameLayout.addView(kuaVar, b1f.d(-1, 20.0f, i10, f3, 10.0f, f4, 0.0f));
+                    kua kuaVar2 = new kua(launchActivity);
+                    frameLayout.c = kuaVar2;
+                    kuaVar2.setTextSize(15);
+                    if (jh6.a0) {
                         i6 = 5;
                     } else {
                         i6 = 3;
                     }
-                    quaVar2.setGravity(i6 | 48);
-                    quaVar2.setTextColor(nwb.x0(null, frameLayout.n, false));
-                    quaVar2.l(kh6.M0(2131748843, null), false);
-                    boolean z3 = kh6.a0;
+                    kuaVar2.setGravity(i6 | 48);
+                    kuaVar2.setTextColor(jwb.x0(null, frameLayout.n, false));
+                    kuaVar2.l(jh6.M0(2131748835, null), false);
+                    boolean z3 = jh6.a0;
                     if (z3) {
                         i7 = 5;
                     } else {
@@ -356,101 +356,101 @@ public final class se5 extends gf9 {
                     } else {
                         f6 = 54.0f;
                     }
-                    frameLayout.addView(quaVar2, k1f.d(-1, 20.0f, i11, f5, 32.0f, f6, 0.0f));
+                    frameLayout.addView(kuaVar2, b1f.d(-1, 20.0f, i11, f5, 32.0f, f6, 0.0f));
                     ImageView imageView = new ImageView(launchActivity);
                     frameLayout.d = imageView;
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
                     imageView.setImageResource(2131232202);
                     imageView.setImportantForAccessibility(2);
-                    imageView.setPadding(0, 0, bm.M(4.0f), 0);
-                    imageView.setColorFilter(new PorterDuffColorFilter(nwb.x0(null, frameLayout.n, false), PorterDuff.Mode.MULTIPLY));
-                    if (!kh6.a0) {
+                    imageView.setPadding(0, 0, am.M(4.0f), 0);
+                    imageView.setColorFilter(new PorterDuffColorFilter(jwb.x0(null, frameLayout.n, false), PorterDuff.Mode.MULTIPLY));
+                    if (!jh6.a0) {
                         i8 = 5;
                     }
-                    frameLayout.addView(imageView, k1f.d(48, -1.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+                    frameLayout.addView(imageView, b1f.d(48, -1.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
                     frameLayout.setWillNotDraw(false);
                     frameLayout.setFocusable(true);
-                    q82Var = frameLayout;
+                    n82Var = frameLayout;
                 }
             } else {
-                wbVar = new pe5(this, launchActivity);
+                vbVar = new pe5(this, launchActivity);
             }
-            q82Var = wbVar;
+            n82Var = vbVar;
         } else {
             ?? frameLayout2 = new FrameLayout(launchActivity);
             frameLayout2.h = 67;
             frameLayout2.n = (byte) 18;
             Paint paint2 = new Paint();
             frameLayout2.r = paint2;
-            paint2.setColor(nwb.x0(null, nwb.Vg, false));
+            paint2.setColor(jwb.x0(null, jwb.Vg, false));
             frameLayout2.e = (byte) 23;
-            qua quaVar3 = new qua(launchActivity);
-            frameLayout2.a = quaVar3;
-            lxb.W(quaVar3, nwb.G6, null);
-            quaVar3.setTextSize(16);
-            if (kh6.a0) {
+            kua kuaVar3 = new kua(launchActivity);
+            frameLayout2.a = kuaVar3;
+            hxb.W(kuaVar3, jwb.G6, null);
+            kuaVar3.setTextSize(16);
+            if (jh6.a0) {
                 i2 = 5;
             } else {
                 i2 = 3;
             }
-            quaVar3.setGravity(i2);
-            quaVar3.setImportantForAccessibility(2);
-            frameLayout2.addView(quaVar3);
-            qua quaVar4 = new qua(launchActivity);
-            frameLayout2.b = quaVar4;
-            lxb.W(quaVar4, nwb.I6, null);
-            quaVar4.setTextSize(16);
-            if (!kh6.a0) {
+            kuaVar3.setGravity(i2);
+            kuaVar3.setImportantForAccessibility(2);
+            frameLayout2.addView(kuaVar3);
+            kua kuaVar4 = new kua(launchActivity);
+            frameLayout2.b = kuaVar4;
+            hxb.W(kuaVar4, jwb.I6, null);
+            kuaVar4.setTextSize(16);
+            if (!jh6.a0) {
                 i8 = 5;
             }
-            quaVar4.setGravity(i8);
-            quaVar4.setImportantForAccessibility(2);
-            frameLayout2.addView(quaVar4);
+            kuaVar4.setGravity(i8);
+            kuaVar4.setImportantForAccessibility(2);
+            frameLayout2.addView(kuaVar4);
             ImageView imageView2 = new ImageView(launchActivity);
             frameLayout2.c = imageView2;
             ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
             imageView2.setScaleType(scaleType);
-            lxb.s(imageView2, nwb.m6, null, PorterDuff.Mode.MULTIPLY);
+            hxb.s(imageView2, jwb.m6, null, PorterDuff.Mode.MULTIPLY);
             frameLayout2.addView(imageView2);
             ImageView imageView3 = new ImageView(launchActivity);
             frameLayout2.d = imageView3;
             imageView3.setScaleType(scaleType);
             frameLayout2.addView(imageView3);
             frameLayout2.setFocusable(true);
-            q82Var = frameLayout2;
+            n82Var = frameLayout2;
         }
-        return j07.h(q82Var, q82Var, -1, -2);
+        return xz6.h(n82Var, n82Var, -1, -2);
     }
 
     @Override
-    public final void y(ig9 ig9Var) {
+    public final void y(zf9 zf9Var) {
         int i;
         int i2;
         rd5 rd5Var = this.N.D1;
-        int i3 = ig9Var.f;
-        View view = ig9Var.a;
+        int i3 = zf9Var.f;
+        View view = zf9Var.a;
         boolean z = false;
         if (i3 == 1) {
             mh5 mh5Var = (mh5) view;
             if (rd5Var.getTag() != null) {
-                i2 = nwb.gh;
+                i2 = jwb.gh;
             } else {
-                i2 = nwb.bh;
+                i2 = jwb.bh;
             }
-            mh5Var.f(i2, nwb.x0(null, i2, false));
-            if (ig9Var.b() != this.G - 2) {
+            mh5Var.f(i2, jwb.x0(null, i2, false));
+            if (zf9Var.b() != this.G - 2) {
                 z = true;
             }
             mh5Var.setDrawDivider(z);
         } else if (i3 == 2) {
             ff5 ff5Var = (ff5) view;
             if (rd5Var.getTag() != null) {
-                i = nwb.gh;
+                i = jwb.gh;
             } else {
-                i = nwb.bh;
+                i = jwb.bh;
             }
-            ff5Var.a(i, nwb.x0(null, i, false));
-            if (ig9Var.b() != this.G - 2) {
+            ff5Var.a(i, jwb.x0(null, i, false));
+            if (zf9Var.b() != this.G - 2) {
                 z = true;
             }
             ff5Var.setDrawDivider(z);

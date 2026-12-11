@@ -1,15 +1,29 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class hma implements Comparator {
-    public final byte a;
+import android.widget.FrameLayout;
+public final class hma extends zc0 {
+    public final byte M;
+    public final FrameLayout N;
 
-    public hma(byte b) {
-        this.a = b;
+    public hma(FrameLayout frameLayout, ewb ewbVar, byte b) {
+        super(ewbVar);
+        this.M = b;
+        this.N = frameLayout;
     }
 
     @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hma.compare(java.lang.Object, java.lang.Object):int");
+    public final void invalidateSelf() {
+        byte b = this.M;
+        FrameLayout frameLayout = this.N;
+        switch (b) {
+            case 0:
+                super.invalidateSelf();
+                ((jma) frameLayout).a.invalidate();
+                return;
+            default:
+                super.invalidateSelf();
+                ((pma) frameLayout).a.invalidate();
+                return;
+        }
     }
 }

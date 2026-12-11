@@ -1,33 +1,31 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class wy1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final Dialog b;
-    public final ChatActivityEnterView c;
+public final class wy1 extends dc7 {
+    public final byte E0;
+    public final Object F0;
 
-    public wy1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    public wy1(Object obj, Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
+        this.E0 = b;
+        this.F0 = obj;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+    public final void m(long j) {
+        byte b = this.E0;
+        Object obj = this.F0;
         switch (b) {
             case 0:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new wj1(dialog, (byte) 16), 100L);
-                return true;
+                ((ChatActivityEnterView) obj).setEffectId(j);
+                return;
             default:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new wj1(dialog, (byte) 16), 100L);
-                return true;
+                b32 b32Var = (b32) obj;
+                d22 d22Var = b32Var.R1;
+                b32Var.W1 = j;
+                d22Var.setEffect(j);
+                return;
         }
     }
 }

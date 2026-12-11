@@ -1,4 +1,4 @@
 package defpackage;
 public interface ykc {
-    Object run();
+    Object a(Object obj);
 }

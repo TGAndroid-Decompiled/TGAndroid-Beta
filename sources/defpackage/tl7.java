@@ -1,256 +1,657 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class tl7 {
-    public static final Charset b = Charset.forName("UTF-8");
-    public final rg4 a;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class tl7 {
+    public static final ArrayList a = new ArrayList();
+    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
 
-    public tl7(rg4 rg4Var) {
-        this.a = rg4Var;
-    }
-
-    public static HashMap a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        HashMap hashMap = new HashMap();
-        Iterator<String> keys = jSONObject.keys();
-        while (keys.hasNext()) {
-            String next = keys.next();
-            String str2 = null;
-            if (!jSONObject.isNull(next)) {
-                str2 = jSONObject.optString(next, null);
-            }
-            hashMap.put(next, str2);
+    public static boolean a(String str, String str2) {
+        k89 f;
+        int a2;
+        if (str == null) {
+            return false;
         }
-        return hashMap;
-    }
-
-    public static ArrayList b(String str) {
-        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            String string = jSONArray.getString(i);
-            try {
-                arrayList.add(wu9.a(string));
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
-            }
-        }
-        return arrayList;
-    }
-
-    public static String e(List list) {
-        HashMap hashMap = new HashMap();
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < list.size(); i++) {
-            try {
-                jSONArray.put(new JSONObject(wu9.a.v(list.get(i))));
-            } catch (JSONException e) {
-                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
-            }
-        }
-        hashMap.put("rolloutsState", jSONArray);
-        return new JSONObject(hashMap).toString();
-    }
-
-    public static void f(File file) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
-        }
-    }
-
-    public static void g(File file, String str) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", bh4.q("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
-        }
-    }
-
-    public final Map c(String str, boolean z) {
-        File b2;
-        FileInputStream fileInputStream;
-        Exception e;
-        rg4 rg4Var = this.a;
-        if (z) {
-            b2 = rg4Var.b(str, "internal-keys");
-        } else {
-            b2 = rg4Var.b(str, "keys");
-        }
-        if (b2.exists() && b2.length() != 0) {
-            FileInputStream fileInputStream2 = null;
-            try {
-                fileInputStream = new FileInputStream(b2);
-                try {
-                    try {
-                        HashMap a = a(ip2.l(fileInputStream));
-                        ip2.b(fileInputStream, "Failed to close user metadata file.");
-                        return a;
-                    } catch (Exception e2) {
-                        e = e2;
-                        Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                        f(b2);
-                        ip2.b(fileInputStream, "Failed to close user metadata file.");
-                        return Collections.EMPTY_MAP;
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    fileInputStream2 = fileInputStream;
-                    ip2.b(fileInputStream2, "Failed to close user metadata file.");
-                    throw th;
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -2123537834:
+                if (str.equals("audio/eac3-joc")) {
+                    c = 0;
+                    break;
                 }
-            } catch (Exception e3) {
-                fileInputStream = null;
-                e = e3;
-            } catch (Throwable th2) {
-                th = th2;
-                ip2.b(fileInputStream2, "Failed to close user metadata file.");
-                throw th;
-            }
-        } else {
-            g(b2, "The file has a length of zero for session: " + str);
-            return Collections.EMPTY_MAP;
+                break;
+            case -1354451219:
+                if (str.equals("application/vnd.dvb.ait")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case -1348231605:
+                if (str.equals("application/x-icy")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case -1265048566:
+                if (str.equals("application/x-camera-motion")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case -1248341703:
+                if (str.equals("application/id3")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case -432837260:
+                if (str.equals("audio/mpeg-L1")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case -432837259:
+                if (str.equals("audio/mpeg-L2")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case -53558318:
+                if (str.equals("audio/mp4a-latm")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case -43764892:
+                if (str.equals("application/meta")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 187078296:
+                if (str.equals("audio/ac3")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 187094639:
+                if (str.equals("audio/raw")) {
+                    c = '\n';
+                    break;
+                }
+                break;
+            case 469933706:
+                if (str.equals("application/x-media3-cues")) {
+                    c = 11;
+                    break;
+                }
+                break;
+            case 1054472807:
+                if (str.equals("application/x-itut-t35")) {
+                    c = '\f';
+                    break;
+                }
+                break;
+            case 1154383568:
+                if (str.equals("application/x-emsg")) {
+                    c = '\r';
+                    break;
+                }
+                break;
+            case 1331836563:
+                if (str.equals("video/apv")) {
+                    c = 14;
+                    break;
+                }
+                break;
+            case 1504578661:
+                if (str.equals("audio/eac3")) {
+                    c = 15;
+                    break;
+                }
+                break;
+            case 1504619009:
+                if (str.equals("audio/flac")) {
+                    c = 16;
+                    break;
+                }
+                break;
+            case 1504831518:
+                if (str.equals("audio/mpeg")) {
+                    c = 17;
+                    break;
+                }
+                break;
+            case 1652648887:
+                if (str.equals("application/x-scte35")) {
+                    c = 18;
+                    break;
+                }
+                break;
+            case 1903231877:
+                if (str.equals("audio/g711-alaw")) {
+                    c = 19;
+                    break;
+                }
+                break;
+            case 1903589369:
+                if (str.equals("audio/g711-mlaw")) {
+                    c = 20;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case '\b':
+            case '\t':
+            case '\n':
+            case 11:
+            case '\f':
+            case '\r':
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return true;
+            case 7:
+                if (str2 == null || (f = f(str2)) == null || (a2 = f.a()) == 0 || a2 == 16) {
+                    return false;
+                }
+                return true;
+            default:
+                return false;
         }
     }
 
-    public final String d(String str) {
-        FileInputStream fileInputStream;
-        String str2;
-        File b2 = this.a.b(str, "user-data");
-        Closeable closeable = null;
-        if (b2.exists()) {
-            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
-            try {
-                if (r2 != 0) {
-                    try {
-                        fileInputStream = new FileInputStream(b2);
-                        try {
-                            JSONObject jSONObject = new JSONObject(ip2.l(fileInputStream));
-                            if (!jSONObject.isNull("userId")) {
-                                str2 = jSONObject.optString("userId", null);
-                            } else {
-                                str2 = null;
-                            }
-                            String str3 = "Loaded userId " + str2 + " for session " + str;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str3, null);
-                            }
-                            ip2.b(fileInputStream, "Failed to close user metadata file.");
-                            return str2;
-                        } catch (Exception e) {
-                            e = e;
-                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                            f(b2);
-                            ip2.b(fileInputStream, "Failed to close user metadata file.");
-                            return null;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        fileInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        ip2.b(closeable, "Failed to close user metadata file.");
-                        throw th;
+    public static String b(String str, String str2) {
+        if (str != null && str2 != null) {
+            String[] e0 = nkc.e0(str);
+            StringBuilder sb = new StringBuilder();
+            for (String str3 : e0) {
+                if (str2.equals(d(str3))) {
+                    if (sb.length() > 0) {
+                        sb.append(",");
                     }
+                    sb.append(str3);
                 }
-            } catch (Throwable th2) {
-                th = th2;
-                closeable = r2;
+            }
+            if (sb.length() > 0) {
+                return sb.toString();
             }
         }
-        String i = k10.i("No userId set for session ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", i, null);
-        }
-        f(b2);
         return null;
     }
 
-    public final void h(String str, Map map, boolean z) {
-        File b2;
-        BufferedWriter bufferedWriter;
-        Exception e;
-        rg4 rg4Var = this.a;
-        if (z) {
-            b2 = rg4Var.b(str, "internal-keys");
-        } else {
-            b2 = rg4Var.b(str, "keys");
-        }
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            String jSONObject = new JSONObject(map).toString();
-            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            try {
-                try {
-                    bufferedWriter.write(jSONObject);
-                    bufferedWriter.flush();
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
-                    f(b2);
-                    ip2.b(bufferedWriter, "Failed to close key/value metadata file.");
+    public static int c(String str, String str2) {
+        k89 f;
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -2123537834:
+                if (str.equals("audio/eac3-joc")) {
+                    c = 0;
+                    break;
                 }
-            } catch (Throwable th) {
-                th = th;
-                bufferedWriter2 = bufferedWriter;
-                ip2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-                throw th;
-            }
-        } catch (Exception e3) {
-            bufferedWriter = null;
-            e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            ip2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-            throw th;
+                break;
+            case -1365340241:
+                if (str.equals("audio/vnd.dts.hd;profile=lbr")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case -1095064472:
+                if (str.equals("audio/vnd.dts")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case -53558318:
+                if (str.equals("audio/mp4a-latm")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 187078296:
+                if (str.equals("audio/ac3")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 187078297:
+                if (str.equals("audio/ac4")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 187081724:
+                if (str.equals("audio/dsd")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 550520934:
+                if (str.equals("audio/vnd.dts.uhd;profile=p2")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 1504578661:
+                if (str.equals("audio/eac3")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 1504831518:
+                if (str.equals("audio/mpeg")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 1504891608:
+                if (str.equals("audio/opus")) {
+                    c = '\n';
+                    break;
+                }
+                break;
+            case 1505942594:
+                if (str.equals("audio/vnd.dts.hd")) {
+                    c = 11;
+                    break;
+                }
+                break;
+            case 1556697186:
+                if (str.equals("audio/true-hd")) {
+                    c = '\f';
+                    break;
+                }
+                break;
         }
-        ip2.b(bufferedWriter, "Failed to close key/value metadata file.");
+        switch (c) {
+            case 0:
+                return 18;
+            case 1:
+                return 8;
+            case 2:
+                return 7;
+            case 3:
+                if (str2 == null || (f = f(str2)) == null) {
+                    return 0;
+                }
+                return f.a();
+            case 4:
+                return 5;
+            case 5:
+                return 17;
+            case 6:
+                return 31;
+            case 7:
+                return 30;
+            case '\b':
+                return 6;
+            case '\t':
+                return 9;
+            case '\n':
+                return 20;
+            case 11:
+                return 8;
+            case '\f':
+                return 14;
+            default:
+                return 0;
+        }
     }
 
-    public final void i(String str, String str2) {
-        String obj;
-        BufferedWriter bufferedWriter;
-        File b2 = this.a.b(str, "user-data");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            try {
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("userId", str2);
-                obj = jSONObject.toString();
-                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            } catch (Throwable th) {
-                th = th;
+    public static String d(String str) {
+        k89 f;
+        String str2 = null;
+        if (str != null) {
+            String c = m0e.c(str.trim());
+            if (!c.startsWith("avc1") && !c.startsWith("avc3")) {
+                if (!c.startsWith("hev1") && !c.startsWith("hvc1")) {
+                    if (!c.startsWith("vvc1") && !c.startsWith("vvi1")) {
+                        if (!c.startsWith("dvav") && !c.startsWith("dva1") && !c.startsWith("dvhe") && !c.startsWith("dvh1") && !c.startsWith("dav1")) {
+                            if (c.startsWith("av01")) {
+                                return "video/av01";
+                            }
+                            if (!c.startsWith("vp9") && !c.startsWith("vp09")) {
+                                if (!c.startsWith("vp8") && !c.startsWith("vp08")) {
+                                    if (c.startsWith("mp4a")) {
+                                        if (c.startsWith("mp4a.") && (f = f(c)) != null) {
+                                            str2 = e(f.b);
+                                        }
+                                        if (str2 == null) {
+                                            return "audio/mp4a-latm";
+                                        }
+                                        return str2;
+                                    } else if (c.startsWith("mha1")) {
+                                        return "audio/mha1";
+                                    } else {
+                                        if (c.startsWith("mhm1")) {
+                                            return "audio/mhm1";
+                                        }
+                                        if (!c.startsWith("ac-3") && !c.startsWith("dac3")) {
+                                            if (!c.startsWith("ec-3") && !c.startsWith("dec3")) {
+                                                if (c.startsWith("ec+3")) {
+                                                    return "audio/eac3-joc";
+                                                }
+                                                if (!c.startsWith("ac-4") && !c.startsWith("dac4")) {
+                                                    if (c.startsWith("dtsc")) {
+                                                        return "audio/vnd.dts";
+                                                    }
+                                                    if (c.startsWith("dtse")) {
+                                                        return "audio/vnd.dts.hd;profile=lbr";
+                                                    }
+                                                    if (!c.startsWith("dtsh") && !c.startsWith("dtsl")) {
+                                                        if (c.startsWith("dtsx")) {
+                                                            return "audio/vnd.dts.uhd;profile=p2";
+                                                        }
+                                                        if (c.startsWith("opus")) {
+                                                            return "audio/opus";
+                                                        }
+                                                        if (c.startsWith("vorbis")) {
+                                                            return "audio/vorbis";
+                                                        }
+                                                        if (c.startsWith("flac")) {
+                                                            return "audio/flac";
+                                                        }
+                                                        if (c.startsWith("stpp")) {
+                                                            return "application/ttml+xml";
+                                                        }
+                                                        if (c.startsWith("wvtt")) {
+                                                            return "text/vtt";
+                                                        }
+                                                        if (c.contains("cea708")) {
+                                                            return "application/cea-708";
+                                                        }
+                                                        if (!c.contains("eia608") && !c.contains("cea608")) {
+                                                            ArrayList arrayList = a;
+                                                            if (arrayList.size() > 0) {
+                                                                arrayList.get(0).getClass();
+                                                                odc.d();
+                                                                return null;
+                                                            }
+                                                        } else {
+                                                            return "application/cea-608";
+                                                        }
+                                                    } else {
+                                                        return "audio/vnd.dts.hd";
+                                                    }
+                                                } else {
+                                                    return "audio/ac4";
+                                                }
+                                            } else {
+                                                return "audio/eac3";
+                                            }
+                                        } else {
+                                            return "audio/ac3";
+                                        }
+                                    }
+                                } else {
+                                    return "video/x-vnd.on2.vp8";
+                                }
+                            } else {
+                                return "video/x-vnd.on2.vp9";
+                            }
+                        } else {
+                            return "video/dolby-vision";
+                        }
+                    } else {
+                        return "video/vvc";
+                    }
+                } else {
+                    return "video/hevc";
+                }
+            } else {
+                return "video/avc";
             }
-        } catch (Exception e) {
-            e = e;
         }
-        try {
-            bufferedWriter.write(obj);
-            bufferedWriter.flush();
-            ip2.b(bufferedWriter, "Failed to close user metadata file.");
-        } catch (Exception e2) {
-            e = e2;
-            bufferedWriter2 = bufferedWriter;
-            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
-            ip2.b(bufferedWriter2, "Failed to close user metadata file.");
-        } catch (Throwable th2) {
-            th = th2;
-            bufferedWriter2 = bufferedWriter;
-            ip2.b(bufferedWriter2, "Failed to close user metadata file.");
-            throw th;
+        return null;
+    }
+
+    public static String e(int i) {
+        if (i != 32) {
+            if (i != 33) {
+                if (i != 35) {
+                    if (i != 64) {
+                        if (i != 163) {
+                            if (i != 177) {
+                                if (i != 221) {
+                                    if (i != 165) {
+                                        if (i != 166) {
+                                            switch (i) {
+                                                case 96:
+                                                case 97:
+                                                case 98:
+                                                case 99:
+                                                case 100:
+                                                case 101:
+                                                    return "video/mpeg2";
+                                                case 102:
+                                                case 103:
+                                                case 104:
+                                                    return "audio/mp4a-latm";
+                                                case 105:
+                                                case 107:
+                                                    return "audio/mpeg";
+                                                case 106:
+                                                    return "video/mpeg";
+                                                case 108:
+                                                    return "image/jpeg";
+                                                default:
+                                                    switch (i) {
+                                                        case 169:
+                                                        case 172:
+                                                            return "audio/vnd.dts";
+                                                        case 170:
+                                                        case 171:
+                                                            return "audio/vnd.dts.hd";
+                                                        case 173:
+                                                            return "audio/opus";
+                                                        case 174:
+                                                            return "audio/ac4";
+                                                        default:
+                                                            return null;
+                                                    }
+                                            }
+                                        }
+                                        return "audio/eac3";
+                                    }
+                                    return "audio/ac3";
+                                }
+                                return "audio/vorbis";
+                            }
+                            return "video/x-vnd.on2.vp9";
+                        }
+                        return "video/wvc1";
+                    }
+                    return "audio/mp4a-latm";
+                }
+                return "video/hevc";
+            }
+            return "video/avc";
+        }
+        return "video/mp4v-es";
+    }
+
+    public static k89 f(String str) {
+        int i;
+        Matcher matcher = b.matcher(str);
+        if (matcher.matches()) {
+            String group = matcher.group(1);
+            group.getClass();
+            String group2 = matcher.group(2);
+            try {
+                int parseInt = Integer.parseInt(group, 16);
+                if (group2 != null) {
+                    i = Integer.parseInt(group2);
+                } else {
+                    i = 0;
+                }
+                return new k89(parseInt, i, (byte) 2);
+            } catch (NumberFormatException unused) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static String g(String str) {
+        int indexOf;
+        if (str == null || (indexOf = str.indexOf(47)) == -1) {
+            return null;
+        }
+        return str.substring(0, indexOf);
+    }
+
+    public static int h(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            if (i(str)) {
+                return 1;
+            }
+            if (m(str)) {
+                return 2;
+            }
+            if (l(str)) {
+                return 3;
+            }
+            if (k(str)) {
+                return 4;
+            }
+            if (!"application/id3".equals(str) && !"application/x-emsg".equals(str) && !"application/x-scte35".equals(str) && !"application/x-icy".equals(str) && !"application/vnd.dvb.ait".equals(str) && !"application/meta".equals(str) && !"application/x-itut-t35".equals(str)) {
+                if ("application/x-camera-motion".equals(str)) {
+                    return 6;
+                }
+                ArrayList arrayList = a;
+                if (arrayList.size() <= 0) {
+                    return -1;
+                }
+                arrayList.get(0).getClass();
+                odc.d();
+                return 0;
+            }
+            return 5;
+        }
+        return -1;
+    }
+
+    public static boolean i(String str) {
+        return "audio".equals(g(str));
+    }
+
+    public static boolean j(String str, String str2) {
+        if (str == null) {
+            return false;
+        }
+        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
+            return true;
+        }
+        if (str2 == null) {
+            return false;
+        }
+        if ((!str2.startsWith("dvhe") || !str.startsWith("hev1")) && ((!str2.startsWith("dvh1") || !str.startsWith("hvc1")) && ((!str2.startsWith("dvav") || !str.startsWith("avc3")) && ((!str2.startsWith("dva1") || !str.startsWith("avc1")) && (!str2.startsWith("dav1") || !str.startsWith("av01")))))) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean k(String str) {
+        if (!"image".equals(g(str)) && !"application/x-image-uri".equals(str)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean l(String str) {
+        if (!"text".equals(g(str)) && !"application/x-media3-cues".equals(str) && !"application/cea-608".equals(str) && !"application/cea-708".equals(str) && !"application/x-mp4-cea-608".equals(str) && !"application/x-subrip".equals(str) && !"application/ttml+xml".equals(str) && !"application/x-quicktime-tx3g".equals(str) && !"application/x-mp4-vtt".equals(str) && !"application/x-rawcc".equals(str) && !"application/vobsub".equals(str) && !"application/pgs".equals(str) && !"application/dvbsubs".equals(str)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean m(String str) {
+        return "video".equals(g(str));
+    }
+
+    public static String n(String str) {
+        if (str == null) {
+            return null;
+        }
+        String c = m0e.c(str);
+        c.getClass();
+        char c2 = 65535;
+        switch (c.hashCode()) {
+            case -1833600100:
+                if (c.equals("video/x-mvhevc")) {
+                    c2 = 0;
+                    break;
+                }
+                break;
+            case -1007807498:
+                if (c.equals("audio/x-flac")) {
+                    c2 = 1;
+                    break;
+                }
+                break;
+            case -979095690:
+                if (c.equals("application/x-mpegurl")) {
+                    c2 = 2;
+                    break;
+                }
+                break;
+            case -586683234:
+                if (c.equals("audio/x-wav")) {
+                    c2 = 3;
+                    break;
+                }
+                break;
+            case -432836268:
+                if (c.equals("audio/mpeg-l1")) {
+                    c2 = 4;
+                    break;
+                }
+                break;
+            case -432836267:
+                if (c.equals("audio/mpeg-l2")) {
+                    c2 = 5;
+                    break;
+                }
+                break;
+            case 187090231:
+                if (c.equals("audio/mp3")) {
+                    c2 = 6;
+                    break;
+                }
+                break;
+        }
+        switch (c2) {
+            case 0:
+                return "video/mv-hevc";
+            case 1:
+                return "audio/flac";
+            case 2:
+                return "application/x-mpegURL";
+            case 3:
+                return "audio/wav";
+            case 4:
+                return "audio/mpeg-L1";
+            case 5:
+                return "audio/mpeg-L2";
+            case 6:
+                return "audio/mpeg";
+            default:
+                return c;
         }
     }
 }

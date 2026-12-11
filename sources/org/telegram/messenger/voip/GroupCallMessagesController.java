@@ -87,7 +87,7 @@ public class GroupCallMessagesController extends zg0 {
         TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage;
         TLRPC.InputGroupCall inputGroupCall;
         TLRPC.GroupCallMessage groupCallMessage2;
-        bm.r(runnable);
+        am.r(runnable);
         groupCallMessage.setIsSendDelayed(false);
         if (tLObject instanceof TLRPC.Bool) {
             if (tLObject instanceof TLRPC.TL_boolTrue) {
@@ -109,16 +109,16 @@ public class GroupCallMessagesController extends zg0 {
                 Object obj = arrayList.get(i);
                 i++;
                 TLRPC.Update update2 = (TLRPC.Update) obj;
-                if ((update2 instanceof TL_update.TL_updateGroupCallMessage) && (inputGroupCall = (tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) update2).call) != null && inputGroupCall.id == j && (groupCallMessage2 = tL_updateGroupCallMessage.message) != null && gi3.n(groupCallMessage2.from_id) == j2) {
+                if ((update2 instanceof TL_update.TL_updateGroupCallMessage) && (inputGroupCall = (tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) update2).call) != null && inputGroupCall.id == j && (groupCallMessage2 = tL_updateGroupCallMessage.message) != null && fi3.n(groupCallMessage2.from_id) == j2) {
                     String str = j + "_" + tL_updateGroupCallMessage.message.id;
                     if (this.sentMessageIds.add(str)) {
-                        bm.g3(new di4(this, str, (byte) 27), 60000L);
+                        am.g3(new ci4(this, str, (byte) 27), 60000L);
                     }
                 }
             }
             getMessagesController().Z3(updates, false);
         }
-        bm.f3(new mf5(groupCallMessage, (byte) 0));
+        am.f3(new mf5(groupCallMessage, (byte) 0));
     }
 
     public void lambda$pushMessageToList$7(long j) {
@@ -164,7 +164,7 @@ public class GroupCallMessagesController extends zg0 {
                 callMessageListener2.onNewGroupCallMessage(j, groupCallMessage);
             }
         }
-        bm.g3(new gu(this, j, (byte) 17), getAppGlobalConfig().E.g(TimeUnit.MILLISECONDS));
+        am.g3(new gu(this, j, (byte) 17), getAppGlobalConfig().E.g(TimeUnit.MILLISECONDS));
     }
 
     public List<GroupCallMessage> getCallMessages(long j) {
@@ -177,14 +177,14 @@ public class GroupCallMessagesController extends zg0 {
 
     public void processUpdate(TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage) {
         long j = tL_updateGroupCallMessage.call.id;
-        long n = gi3.n(tL_updateGroupCallMessage.message.from_id);
+        long n = fi3.n(tL_updateGroupCallMessage.message.from_id);
         long j2 = tL_updateGroupCallMessage.message.id;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if ((sharedInstance == null || sharedInstance.getAccount() != this.currentAccount || !sharedInstance.isConference()) && getUserConfig().n != n) {
             if (this.sentMessageIds.contains(j + "_" + j2)) {
                 return;
             }
-            bm.f3(new lf5(this, j, new GroupCallMessage(this.currentAccount, n, j2, tL_updateGroupCallMessage.message.message), (byte) 0));
+            am.f3(new lf5(this, j, new GroupCallMessage(this.currentAccount, n, j2, tL_updateGroupCallMessage.message.message), (byte) 0));
         }
     }
 
@@ -195,7 +195,7 @@ public class GroupCallMessagesController extends zg0 {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && sharedInstance.getAccount() == this.currentAccount) {
             getSendMessagesHelper().getClass();
-            long D = qfa.D();
+            long D = ifa.D();
             if (sharedInstance.isConference()) {
                 ConferenceCall conferenceCall = sharedInstance.conference;
                 if (conferenceCall != null && (groupCall = conferenceCall.groupCall) != null && groupCall.id == j2) {
@@ -231,7 +231,7 @@ public class GroupCallMessagesController extends zg0 {
             groupCallMessage.setIsOut(true);
             lambda$processUpdate$2(j2, groupCallMessage);
             mf5 mf5Var = new mf5(groupCallMessage, (byte) 1);
-            bm.g3(mf5Var, 1000L);
+            am.g3(mf5Var, 1000L);
             getConnectionsManager().sendRequest(sendgroupcallmessage3, new nf5(this, mf5Var, groupCallMessage, j2, j));
             return true;
         }
@@ -296,7 +296,7 @@ public class GroupCallMessagesController extends zg0 {
 
     public void processUpdate(TL_update.TL_updateGroupCallEncryptedMessage tL_updateGroupCallEncryptedMessage) {
         long j = tL_updateGroupCallEncryptedMessage.call.id;
-        long n = gi3.n(tL_updateGroupCallEncryptedMessage.from_id);
+        long n = fi3.n(tL_updateGroupCallEncryptedMessage.from_id);
         byte[] bArr = tL_updateGroupCallEncryptedMessage.encrypted_message;
         if (getUserConfig().n == n) {
             return;

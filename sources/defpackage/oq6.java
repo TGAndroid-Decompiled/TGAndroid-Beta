@@ -1,3 +1,4 @@
 package defpackage;
-public final class oq6 extends jbc {
+public interface oq6 {
+    Object c(Object obj, Object obj2);
 }

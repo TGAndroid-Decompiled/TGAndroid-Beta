@@ -1,28 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class tm9 extends rgc {
-    public static final int b = 0;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class tm9 implements vub {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final vm9 d;
 
-    static {
-        rgc.h(new rgc());
+    public tm9(vm9 vm9Var, Layout layout, int i, int i2) {
+        this.d = vm9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        ((um9) view).i((vl0) sgcVar.H, (dq9) sgcVar.I);
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        um9 um9Var = new um9(i, iwbVar, context);
-        um9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
-        return um9Var;
+    public final Rect c() {
+        return null;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        wl0 V0 = this.d.c.V0();
+        if (V0 != null && (pageBlock = V0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
+            return zt9.r(richText, null, true);
+        }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

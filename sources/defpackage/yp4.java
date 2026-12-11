@@ -1,16 +1,20 @@
 package defpackage;
-public final class yp4 extends hz2 {
-    public xp4 a;
-    public tw8 b;
-    public h21 c;
-    public boolean d;
-    public Object e;
-    public int f;
+public final class yp4 extends ez2 {
+    public Object a;
+    public int b;
+    public final zp4 c;
+    public Object d;
+    public vp4 e;
+
+    public yp4(zp4 zp4Var, dz2 dz2Var) {
+        super(dz2Var);
+        this.c = zp4Var;
+    }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= Integer.MIN_VALUE;
-        return uve.a(null, null, false, this);
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.i(null, this);
     }
 }

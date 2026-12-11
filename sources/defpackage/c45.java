@@ -9,7 +9,7 @@ import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
-public final class c45 extends fxe {
+public final class c45 extends xwe {
     public final RenderNode a = new RenderNode("glass-fade-content");
     public final RenderNode b = new RenderNode("glass-fade-overlay");
     public final Paint c;
@@ -137,7 +137,7 @@ public final class c45 extends fxe {
         } else {
             beginRecording.save();
             beginRecording.translate(-rectF.left, -rectF.top);
-            e45Var.f.J(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            e45Var.f.P(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
             beginRecording.restore();
         }
         beginRecording.drawRect(0.0f, 0.0f, f11, f12, paint);

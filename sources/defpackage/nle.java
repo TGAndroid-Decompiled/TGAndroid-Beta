@@ -1,42 +1,17 @@
 package defpackage;
+public final class nle implements fy7 {
+    public static final nle a = new Object();
 
-import java.util.Iterator;
-public final class nle extends mie {
-    public final transient Object s;
-
-    public nle(Object obj) {
-        super((byte) 5);
-        this.s = obj;
+    static {
+        gwb.y(gwb.q(ayd.class, new swd(1)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new rie(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return bh4.y("[", this.s.toString(), "]");
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

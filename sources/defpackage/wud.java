@@ -1,18 +1,10 @@
 package defpackage;
+public final class wud {
+    public final a7e a;
+    public final y74 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class wud {
-    public static final int a = 0;
-
-    static {
-        wud.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public wud(a7e a7eVar, y74 y74Var) {
+        this.a = a7eVar;
+        this.b = y74Var;
     }
 }

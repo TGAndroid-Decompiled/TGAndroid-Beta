@@ -1,58 +1,35 @@
 package defpackage;
-public final class bla extends dla {
-    public final byte f;
-    public final ala g;
-    public final ela h;
+public final class bla implements Runnable {
+    public final byte a;
+    public final gma b;
 
-    public bla(ela elaVar, ala alaVar, byte b) {
-        this.f = b;
-        this.h = elaVar;
-        this.g = alaVar;
+    public bla(gma gmaVar, byte b) {
+        this.a = b;
+        this.b = gmaVar;
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        ela elaVar = this.h;
+    public final void run() {
+        byte b = this.a;
+        gma gmaVar = this.b;
         switch (b) {
             case 0:
-                uka ukaVar = elaVar.h;
-                float f = ukaVar.i;
-                float f2 = ukaVar.j;
-                this.d = f;
-                this.e = f2;
+                gmaVar.r2 = true;
+                zt4 zt4Var = gmaVar.p2;
+                zt4Var.r.setText("");
+                am.H3(zt4Var.r);
                 return;
             default:
-                uka ukaVar2 = elaVar.h;
-                float f3 = ukaVar2.d;
-                float f4 = ukaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        ala alaVar = this.g;
-        ela elaVar = this.h;
-        switch (b) {
-            case 0:
-                uka ukaVar = elaVar.h;
-                ukaVar.i = f;
-                ukaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                alaVar.a();
-                return;
-            default:
-                uka ukaVar2 = elaVar.h;
-                ukaVar2.d = f;
-                ukaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                alaVar.a();
+                km6 km6Var = new km6((byte) 25);
+                if (gmaVar.d) {
+                    zt4 zt4Var2 = gmaVar.p2;
+                    if (zt4Var2 != null) {
+                        am.w1(zt4Var2.r);
+                    }
+                    am.g3(km6Var, 300L);
+                    return;
+                }
+                km6Var.run();
                 return;
         }
     }

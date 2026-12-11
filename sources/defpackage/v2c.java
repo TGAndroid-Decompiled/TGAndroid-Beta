@@ -1,17 +1,11 @@
 package defpackage;
-public enum v2c extends g5c {
+public enum v2c extends a5c {
     public v2c() {
-        super("RawtextLessthanSign", 13);
+        super("Data", 0);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (ul1Var.m('/')) {
-            q2cVar.e();
-            q2cVar.a(g5c.E);
-            return;
-        }
-        q2cVar.f('<');
-        q2cVar.c = g5c.e;
+    public final void c(defpackage.k2c r7, defpackage.rl1 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2c.c(k2c, rl1):void");
     }
 }

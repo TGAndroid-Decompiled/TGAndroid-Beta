@@ -1,34 +1,26 @@
 package defpackage;
-public final class zo4 implements Runnable {
-    public final byte a;
-    public final gp4 b;
 
-    public zo4(gp4 gp4Var, byte b) {
-        this.a = b;
-        this.b = gp4Var;
+import java.util.ArrayList;
+public final class zo4 implements zu3 {
+    public final ArrayList a;
+    public final t53 b;
+
+    public zo4(t53 t53Var, ArrayList arrayList) {
+        this.b = t53Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gp4 gp4Var = this.b;
-        switch (b) {
-            case 0:
-                gp4Var.t();
-                if (gp4Var.b.g()) {
-                    bm.g3(this, 500L);
-                    return;
-                }
-                return;
-            default:
-                if (gp4Var.b.K()) {
-                    bm.g3(this, 1500L);
-                    return;
-                }
-                gp4Var.x = false;
-                gp4Var.q(false);
-                gp4Var.z = false;
-                return;
+    public final void a(zxa zxaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = zxaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(zxaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

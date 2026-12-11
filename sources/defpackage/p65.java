@@ -22,9 +22,9 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public abstract class p65 extends e {
-    public ls0 E;
+    public ms0 E;
     public int F;
-    public ra6 G;
+    public pa6 G;
     public boolean H;
     public boolean I;
     public int J;
@@ -38,9 +38,9 @@ public abstract class p65 extends e {
     public int R;
     public final m65 a;
     public final m65 b;
-    public hf9 c;
+    public ye9 c;
     public Drawable d;
-    public o3b e;
+    public k3b e;
     public boolean f;
     public boolean h;
     public float n;
@@ -52,10 +52,10 @@ public abstract class p65 extends e {
 
     public p65() {
         super(null);
-        int i = nwb.Ek;
-        int i2 = nwb.Fk;
-        int i3 = nwb.Gk;
-        int i4 = nwb.Hk;
+        int i = jwb.Ek;
+        int i2 = jwb.Fk;
+        int i3 = jwb.Gk;
+        int i4 = jwb.Hk;
         this.a = new m65(i, i2, i3, i4, null, (byte) 0);
         m65 m65Var = new m65(i, i2, i3, i4, null, (byte) 1);
         this.b = m65Var;
@@ -67,6 +67,10 @@ public abstract class p65 extends e {
         this.Q = -1;
     }
 
+    public boolean A0() {
+        return this instanceof t7b;
+    }
+
     @Override
     public View createView(Context context) {
         int i;
@@ -74,94 +78,90 @@ public abstract class p65 extends e {
         Rect rect = new Rect();
         Drawable mutate = context.getDrawable(2131232755).mutate();
         this.d = mutate;
-        int themedColor = getThemedColor(nwb.h5);
+        int themedColor = getThemedColor(jwb.h5);
         this.P = themedColor;
         mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
         this.d.getPadding(rect);
-        jq5 jq5Var = this.parentLayout;
-        if (jq5Var != null && ((ActionBarLayout) jq5Var).T0) {
+        iq5 iq5Var = this.parentLayout;
+        if (iq5Var != null && ((ActionBarLayout) iq5Var).T0) {
             i = 0;
         } else {
-            i = bm.m;
+            i = am.m;
         }
         this.J = i;
         this.s = new o65(this, getParentActivity());
         if (this.simpleActionBar == null) {
-            jq5 jq5Var2 = this.parentLayout;
-            if (jq5Var2 != null && ((ActionBarLayout) jq5Var2).T0) {
+            iq5 iq5Var2 = this.parentLayout;
+            if (iq5Var2 != null && ((ActionBarLayout) iq5Var2).T0) {
                 this.actionBar.setOccupyStatusBar(false);
             }
             this.actionBar.setAddToContainer(false);
         }
-        this.c = new hf9(context, null);
-        ra6 l0 = l0(context);
-        this.G = l0;
-        this.c.setLayoutManager(l0);
-        ra6 ra6Var = this.G;
-        if (ra6Var instanceof eh4) {
-            ((eh4) ra6Var).R = true;
+        this.c = new ye9(context, null);
+        pa6 m0 = m0(context);
+        this.G = m0;
+        this.c.setLayoutManager(m0);
+        pa6 pa6Var = this.G;
+        if (pa6Var instanceof dh4) {
+            ((dh4) pa6Var).R = true;
         }
-        mf9 k0 = k0();
-        this.c.setAdapter(k0);
-        boolean z = k0 instanceof bic;
-        hf9 hf9Var = this.c;
+        df9 l0 = l0();
+        this.c.setAdapter(l0);
+        boolean z = l0 instanceof rhc;
+        ye9 ye9Var = this.c;
         if (z) {
-            h32 h32Var = new h32(this, (byte) 2);
-            int M = bm.M(12.0f);
-            float M2 = bm.M(16.0f);
-            hf9Var.getClass();
+            d32 d32Var = new d32(this, (byte) 2);
+            int M = am.M(12.0f);
+            float M2 = am.M(16.0f);
+            ye9Var.getClass();
             SparseIntArray sparseIntArray = new SparseIntArray();
-            Pair pair = new Pair(new r(hf9Var, h32Var, sparseIntArray, (byte) 3), new h32(sparseIntArray, (byte) 7));
-            hf9Var.A1((hlc) pair.first, (hlc) pair.second, M, M2, true);
+            Pair pair = new Pair(new r(ye9Var, d32Var, sparseIntArray, (byte) 3), new d32(sparseIntArray, (byte) 8));
+            ye9Var.A1((ykc) pair.first, (ykc) pair.second, M, M2, true);
         } else {
-            hf9Var.setSections(true);
+            ye9Var.setSections(true);
         }
         this.c.setClipToPadding(false);
-        this.c.j(new qq2(this, (byte) 17));
-        this.E = new ls0(context);
+        this.c.j(new pq2(this, (byte) 17));
+        this.E = new ms0(context);
         o65 o65Var = this.s;
-        o3b m0 = m0();
-        this.e = m0;
-        o65Var.addView(m0, k1f.c(-2.0f, -1));
-        this.s.addView(this.E, k1f.c(-2.0f, -1));
-        i0();
-        this.s.addView(p0());
+        k3b n0 = n0();
+        this.e = n0;
+        o65Var.addView(n0, b1f.c(-2.0f, -1));
+        this.s.addView(this.E, b1f.c(-2.0f, -1));
+        j0();
+        this.s.addView(q0());
         this.fragmentView = this.s;
-        op2 op2Var = new op2(this, (byte) 21);
-        xta xtaVar = this.simpleActionBar;
-        if (xtaVar != null) {
-            xtaVar.setBackground(null);
+        ii2 ii2Var = new ii2(this, (byte) 22);
+        qta qtaVar = this.simpleActionBar;
+        if (qtaVar != null) {
+            qtaVar.setBackground(null);
             this.simpleActionBar.setBackButtonImage(2131231246);
-            this.simpleActionBar.setActionBarMenuOnItemClick(op2Var);
+            this.simpleActionBar.setActionBarMenuOnItemClick(ii2Var);
             this.simpleActionBar.setForceSkipTouches(true);
         } else {
             this.actionBar.setBackground(null);
             this.actionBar.setCastShadows(false);
             this.actionBar.setBackButtonImage(2131231246);
-            this.actionBar.setActionBarMenuOnItemClick(op2Var);
+            this.actionBar.setActionBarMenuOnItemClick(ii2Var);
             this.actionBar.setForceSkipTouches(true);
         }
-        x0();
+        y0();
         return this.fragmentView;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return o8f.a(new c20(this, (byte) 7), nwb.Ak, nwb.Bk, nwb.Ck, nwb.Dk, nwb.Ek, nwb.Fk, nwb.Gk, nwb.Hk, nwb.Ik, nwb.Kk, nwb.Lk, nwb.Jk, nwb.Ok);
-    }
-
-    public void h0() {
-        hf9 hf9Var = this.c;
-        if (hf9Var != null && this.G != null && this.Q >= 0) {
-            int i = this.R;
-            hf9Var.L(0);
-            this.G.g1(this.Q, i);
-            this.Q = -1;
-        }
+        return f8f.a(new b20(this, (byte) 7), jwb.Ak, jwb.Bk, jwb.Ck, jwb.Dk, jwb.Ek, jwb.Fk, jwb.Gk, jwb.Hk, jwb.Ik, jwb.Kk, jwb.Lk, jwb.Jk, jwb.Ok);
     }
 
     public void i0() {
-        this.s.addView(this.c, k1f.c(-1.0f, -1));
+        ye9 ye9Var = this.c;
+        if (ye9Var != null && this.G != null && this.Q >= 0) {
+            int i = this.R;
+            ye9Var.L(0);
+            this.G.g1(this.Q, i);
+            this.Q = -1;
+        }
     }
 
     @Override
@@ -171,7 +171,7 @@ public abstract class p65 extends e {
 
     @Override
     public final boolean isLightStatusBar() {
-        if (this.N && !nwb.I.o()) {
+        if (this.N && !jwb.I.o()) {
             return true;
         }
         return false;
@@ -187,58 +187,56 @@ public abstract class p65 extends e {
         return true;
     }
 
-    public final void j0(String str, CharSequence charSequence, FrameLayout frameLayout, qp0 qp0Var) {
-        ls0 ls0Var = this.E;
-        FrameLayout frameLayout2 = (FrameLayout) ls0Var.e;
-        ((TextView) ls0Var.b).setText(str);
-        ic6 ic6Var = (ic6) ls0Var.c;
-        ic6Var.setText(charSequence);
-        ic6Var.setMaxWidth(yl5.a(ic6Var.getText(), ic6Var.getPaint()));
-        FrameLayout frameLayout3 = (FrameLayout) ls0Var.d;
+    public void j0() {
+        this.s.addView(this.c, b1f.c(-1.0f, -1));
+    }
+
+    public final void k0(String str, CharSequence charSequence, FrameLayout frameLayout, rp0 rp0Var) {
+        ms0 ms0Var = this.E;
+        FrameLayout frameLayout2 = (FrameLayout) ms0Var.e;
+        ((TextView) ms0Var.b).setText(str);
+        hc6 hc6Var = (hc6) ms0Var.c;
+        hc6Var.setText(charSequence);
+        hc6Var.setMaxWidth(xl5.a(hc6Var.getText(), hc6Var.getPaint()));
+        FrameLayout frameLayout3 = (FrameLayout) ms0Var.d;
         if (frameLayout != null) {
             frameLayout3.removeAllViews();
-            frameLayout3.addView(frameLayout, k1f.e(-1, -2, 1));
+            frameLayout3.addView(frameLayout, b1f.e(-1, -2, 1));
             frameLayout3.setClickable(frameLayout.isClickable());
         } else {
             frameLayout3.setClickable(false);
         }
-        if (qp0Var != null) {
+        if (rp0Var != null) {
             frameLayout2.removeAllViews();
-            frameLayout2.addView(qp0Var, k1f.e(-1, -2, 1));
-            frameLayout2.setClickable(qp0Var.isClickable());
+            frameLayout2.addView(rp0Var, b1f.e(-1, -2, 1));
+            frameLayout2.setClickable(rp0Var.isClickable());
         } else {
             frameLayout2.setClickable(false);
         }
-        ls0Var.requestLayout();
+        ms0Var.requestLayout();
     }
 
-    public abstract mf9 k0();
+    public abstract df9 l0();
 
-    public ra6 l0(Context context) {
+    public pa6 m0(Context context) {
         if (this.H) {
-            return new eh4((bm.M(68.0f) + this.J) - bm.M(16.0f), this.c);
+            return new dh4((am.M(68.0f) + this.J) - am.M(16.0f), this.c);
         }
-        return new ra6();
+        return new pa6();
     }
 
-    public o3b m0() {
-        return new yb(getParentActivity(), (byte) 3);
+    public k3b n0() {
+        return new xb(getParentActivity(), (byte) 3);
     }
 
-    public boolean n0() {
-        return !(this instanceof y7b);
-    }
-
-    public View o0(Context context) {
-        wb wbVar = new wb((byte) 14, (Activity) context, this);
-        wbVar.setTag(-33024);
-        return wbVar;
+    public boolean o0() {
+        return !(this instanceof t7b);
     }
 
     @Override
     public final void onDialogDismiss(Dialog dialog) {
         super.onDialogDismiss(dialog);
-        y0(false);
+        z0(false);
     }
 
     @Override
@@ -249,9 +247,9 @@ public abstract class p65 extends e {
     @Override
     public void onPause() {
         super.onPause();
-        o3b o3bVar = this.e;
-        if (o3bVar != null) {
-            o3bVar.setPaused(true);
+        k3b k3bVar = this.e;
+        if (k3bVar != null) {
+            k3bVar.setPaused(true);
         }
     }
 
@@ -265,34 +263,40 @@ public abstract class p65 extends e {
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
         try {
-            int themedColor = getThemedColor(nwb.h5);
+            int themedColor = getThemedColor(jwb.h5);
             Drawable drawable = this.d;
             if (drawable != null && themedColor != this.P) {
                 this.P = themedColor;
                 drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
             }
-            o3b o3bVar = this.e;
-            if (o3bVar != null && o3bVar.a != null && this.s != null) {
-                x0();
+            k3b k3bVar = this.e;
+            if (k3bVar != null && k3bVar.a != null && this.s != null) {
+                y0();
             }
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 
-    public final FrameLayout p0() {
-        xta xtaVar = this.simpleActionBar;
-        if (xtaVar != null) {
-            return xtaVar;
+    public View p0(Context context) {
+        vb vbVar = new vb((byte) 14, (Activity) context, this);
+        vbVar.setTag(-33024);
+        return vbVar;
+    }
+
+    public final FrameLayout q0() {
+        qta qtaVar = this.simpleActionBar;
+        if (qtaVar != null) {
+            return qtaVar;
         }
         return this.actionBar;
     }
 
-    public float q0() {
+    public float r0() {
         return 0.0f;
     }
 
-    public View r0() {
+    public View s0() {
         return this.c;
     }
 
@@ -305,15 +309,15 @@ public abstract class p65 extends e {
         } else {
             z = false;
         }
-        y0(z);
+        z0(z);
         return showDialog;
     }
 
-    public void u0() {
+    public void v0() {
         View view;
         int i;
-        hf9 hf9Var = this.c;
-        if (hf9Var != null && hf9Var.getChildCount() > 0) {
+        ye9 ye9Var = this.c;
+        if (ye9Var != null && ye9Var.getChildCount() > 0) {
             int i2 = 0;
             while (true) {
                 if (i2 < this.c.getChildCount()) {
@@ -338,7 +342,7 @@ public abstract class p65 extends e {
         }
     }
 
-    public final Paint v0(float f, float f2) {
+    public final Paint w0(float f, float f2) {
         int measuredWidth = this.s.getMeasuredWidth();
         int measuredHeight = this.s.getMeasuredHeight();
         m65 m65Var = this.b;
@@ -346,7 +350,7 @@ public abstract class p65 extends e {
         return m65Var.f;
     }
 
-    public final void w0() {
+    public final void x0() {
         if (this.s.getMeasuredWidth() != 0 && this.s.getMeasuredHeight() != 0 && this.E != null) {
             int measuredWidth = this.s.getMeasuredWidth();
             int measuredHeight = this.s.getMeasuredHeight();
@@ -360,12 +364,12 @@ public abstract class p65 extends e {
         }
     }
 
-    public final void x0() {
+    public final void y0() {
         if (this.E != null) {
             if (this.actionBar != null || this.simpleActionBar != null) {
-                this.L.setColor(getThemedColor(nwb.h5));
+                this.L.setColor(getThemedColor(jwb.h5));
                 if (this.actionBar != null) {
-                    int x0 = nwb.x0(null, nwb.Ik, false);
+                    int x0 = jwb.x0(null, jwb.Ik, false);
                     if (x0 != this.O) {
                         this.O = x0;
                         this.actionBar.L(x0, false);
@@ -377,28 +381,28 @@ public abstract class p65 extends e {
                     }
                 }
                 this.e.a.g();
-                ls0 ls0Var = this.E;
-                if (ls0Var != null) {
+                ms0 ms0Var = this.E;
+                if (ms0Var != null) {
                     boolean z = this.N;
-                    TextView textView = (TextView) ls0Var.b;
+                    TextView textView = (TextView) ms0Var.b;
                     if (z) {
-                        int i = nwb.G6;
-                        textView.setTextColor(nwb.x0(null, i, false));
-                        ((ic6) this.E.c).setTextColor(nwb.x0(null, i, false));
-                        ((ic6) this.E.c).setLinkTextColor(nwb.x0(null, nwb.Xc, false));
+                        int i = jwb.G6;
+                        textView.setTextColor(jwb.x0(null, i, false));
+                        ((hc6) this.E.c).setTextColor(jwb.x0(null, i, false));
+                        ((hc6) this.E.c).setLinkTextColor(jwb.x0(null, jwb.Xc, false));
                     } else {
-                        int i2 = nwb.Ik;
-                        textView.setTextColor(nwb.x0(null, i2, false));
-                        ((ic6) this.E.c).setTextColor(nwb.x0(null, i2, false));
-                        ((ic6) this.E.c).setLinkTextColor(nwb.x0(null, nwb.Xc, false));
+                        int i2 = jwb.Ik;
+                        textView.setTextColor(jwb.x0(null, i2, false));
+                        ((hc6) this.E.c).setTextColor(jwb.x0(null, i2, false));
+                        ((hc6) this.E.c).setLinkTextColor(jwb.x0(null, jwb.Xc, false));
                     }
                 }
-                w0();
+                x0();
             }
         }
     }
 
-    public final void y0(boolean z) {
+    public final void z0(boolean z) {
         if (z != this.f) {
             this.f = z;
             this.e.setPaused(z);
@@ -406,13 +410,9 @@ public abstract class p65 extends e {
         }
     }
 
-    public boolean z0() {
-        return this instanceof y7b;
+    public void t0(boolean z) {
     }
 
-    public void s0(boolean z) {
-    }
-
-    public void t0(float f) {
+    public void u0(float f) {
     }
 }

@@ -36,6 +36,6 @@ public final class vb0 {
         sb.append(", elapsedRealtime=");
         sb.append(this.b);
         sb.append(", uptimeMillis=");
-        return j07.p(sb, this.c, "}");
+        return xz6.p(sb, this.c, "}");
     }
 }

@@ -1,20 +1,20 @@
 package defpackage;
-public final class kl2 extends hs4 {
+public final class kl2 extends fs4 {
     public final long f;
     public final long g;
     public final long h;
     public final boolean i;
 
-    public kl2(o0c o0cVar, long j, long j2, boolean z) {
-        super(o0cVar);
+    public kl2(j0c j0cVar, long j, long j2, boolean z) {
+        super(j0cVar);
         long max;
         int i = (j2 > Long.MIN_VALUE ? 1 : (j2 == Long.MIN_VALUE ? 0 : -1));
         if (i != 0 && j2 < j) {
             throw new ll2(j, 2, j2);
         }
         boolean z2 = false;
-        if (o0cVar.h() == 1) {
-            n0c m = o0cVar.m(0, new n0c(), 0L);
+        if (j0cVar.h() == 1) {
+            i0c m = j0cVar.m(0, new i0c(), 0L);
             long max2 = Math.max(0L, j);
             if (!z && !m.j && max2 != 0 && !m.g) {
                 throw new ll2(1);
@@ -46,48 +46,48 @@ public final class kl2 extends hs4 {
     }
 
     @Override
-    public final l0c f(int i, l0c l0cVar, boolean z) {
-        this.e.f(0, l0cVar, z);
-        long j = l0cVar.e - this.f;
+    public final g0c f(int i, g0c g0cVar, boolean z) {
+        this.e.f(0, g0cVar, z);
+        long j = g0cVar.e - this.f;
         long j2 = this.h;
         long j3 = -9223372036854775807L;
         if (j2 != -9223372036854775807L) {
             j3 = j2 - j;
         }
-        Object obj = l0cVar.a;
-        Object obj2 = l0cVar.b;
+        Object obj = g0cVar.a;
+        Object obj2 = g0cVar.b;
         ga gaVar = ga.c;
-        l0cVar.h(obj, obj2, 0, j3, j, l0cVar.f);
-        return l0cVar;
+        g0cVar.h(obj, obj2, 0, j3, j, g0cVar.f);
+        return g0cVar;
     }
 
     @Override
-    public final n0c m(int i, n0c n0cVar, long j) {
-        this.e.m(0, n0cVar, 0L);
-        long j2 = n0cVar.o;
+    public final i0c m(int i, i0c i0cVar, long j) {
+        this.e.m(0, i0cVar, 0L);
+        long j2 = i0cVar.o;
         long j3 = this.f;
-        n0cVar.o = j2 + j3;
-        n0cVar.l = this.h;
-        n0cVar.h = this.i;
-        long j4 = n0cVar.k;
+        i0cVar.o = j2 + j3;
+        i0cVar.l = this.h;
+        i0cVar.h = this.i;
+        long j4 = i0cVar.k;
         if (j4 != -9223372036854775807L) {
             long max = Math.max(j4, j3);
-            n0cVar.k = max;
+            i0cVar.k = max;
             long j5 = this.g;
             if (j5 != -9223372036854775807L) {
                 max = Math.min(max, j5);
             }
-            n0cVar.k = max - j3;
+            i0cVar.k = max - j3;
         }
-        long i0 = wkc.i0(j3);
-        long j6 = n0cVar.d;
+        long i0 = nkc.i0(j3);
+        long j6 = i0cVar.d;
         if (j6 != -9223372036854775807L) {
-            n0cVar.d = j6 + i0;
+            i0cVar.d = j6 + i0;
         }
-        long j7 = n0cVar.e;
+        long j7 = i0cVar.e;
         if (j7 != -9223372036854775807L) {
-            n0cVar.e = j7 + i0;
+            i0cVar.e = j7 + i0;
         }
-        return n0cVar;
+        return i0cVar;
     }
 }

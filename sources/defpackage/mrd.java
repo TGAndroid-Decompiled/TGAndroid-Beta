@@ -1,56 +1,47 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
+import org.xmlpull.v1.XmlPullParser;
 public abstract class mrd {
-    public static final Object a = new Object();
-    public static jxc b;
+    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
+    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
+    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
-    public static void a(Context context) {
-        if (b == null) {
-            jxc jxcVar = new jxc(context);
-            b = jxcVar;
-            synchronized (jxcVar.a) {
-                jxcVar.g = true;
-            }
-        }
+    public static defpackage.xi2 a(java.lang.String r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mrd.a(java.lang.String):xi2");
     }
 
-    public static void b(Intent intent) {
-        synchronized (a) {
-            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
-                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-                b.c();
+    public static dh9 b(XmlPullParser xmlPullParser, String str, String str2) {
+        long j;
+        yt5 p = bu5.p();
+        String concat = str.concat(":Item");
+        String concat2 = str.concat(":Directory");
+        do {
+            xmlPullParser.next();
+            if (pcf.c(xmlPullParser, concat)) {
+                String concat3 = str2.concat(":Mime");
+                String concat4 = str2.concat(":Semantic");
+                String concat5 = str2.concat(":Length");
+                String concat6 = str2.concat(":Padding");
+                String a2 = pcf.a(xmlPullParser, concat3);
+                String a3 = pcf.a(xmlPullParser, concat4);
+                String a4 = pcf.a(xmlPullParser, concat5);
+                String a5 = pcf.a(xmlPullParser, concat6);
+                if (a2 != null && a3 != null) {
+                    long j2 = 0;
+                    if (a4 != null) {
+                        j = Long.parseLong(a4);
+                    } else {
+                        j = 0;
+                    }
+                    if (a5 != null) {
+                        j2 = Long.parseLong(a5);
+                    }
+                    p.c(new ym7(a2, a3, j, j2));
+                } else {
+                    return dh9.e;
+                }
             }
-        }
-    }
-
-    public static void c(Context context, kcd kcdVar, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            if (!booleanExtra) {
-                b.a();
-            }
-            kcdVar.b(intent).addOnCompleteListener(new j1c(intent, (byte) 15));
-        }
-    }
-
-    public static ComponentName d(Context context, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            ComponentName startService = context.startService(intent);
-            if (startService == null) {
-                return null;
-            }
-            if (!booleanExtra) {
-                b.a();
-            }
-            return startService;
-        }
+        } while (!pcf.b(xmlPullParser, concat2));
+        return p.f();
     }
 }

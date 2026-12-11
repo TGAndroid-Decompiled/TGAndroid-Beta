@@ -1,88 +1,69 @@
 package defpackage;
+public final class uz9 extends ez2 implements vp4 {
+    public final vp4 a;
+    public final qz2 b;
+    public final int c;
+    public qz2 d;
+    public dz2 e;
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class uz9 {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+    public uz9(vp4 vp4Var, qz2 qz2Var) {
+        super(wr2.c, e54.a);
+        this.a = vp4Var;
+        this.b = qz2Var;
+        this.c = ((Number) qz2Var.fold(0, new xo2((byte) 5))).intValue();
+    }
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int i;
-        int length = str.length();
-        int i2 = this.a;
-        if (length >= i2) {
-            int i3 = 0;
-            Matcher matcher = c.matcher(str.substring(0, i2));
-            if (matcher.find()) {
-                i = Integer.parseInt(matcher.group(0));
-            } else {
-                i = 0;
+    @Override
+    public final Object c(Object obj, dz2 dz2Var) {
+        try {
+            Object d = d(dz2Var, obj);
+            if (d == zz2.a) {
+                return d;
             }
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                af8 af8Var = (af8) obj;
-                if (i >= af8Var.a && i <= af8Var.b && str.length() <= af8Var.c) {
-                    if (z) {
-                        int i5 = af8Var.d;
-                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
-                            return af8Var.a(str, str2, str3);
-                        }
-                    } else if (str3 == null) {
-                        if (str2 == null) {
-                            return af8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null && (af8Var.d & 2) != 0) {
-                            return af8Var.a(str, str2, str3);
-                        }
-                    } else {
-                        if ((af8Var.d & 1) != 0) {
-                            return af8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null) {
-                            continue;
-                        } else {
-                            return af8Var.a(str, str2, str3);
-                        }
-                    }
-                }
-            }
-            if (!z) {
-                if (str2 != null) {
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        af8 af8Var2 = (af8) obj2;
-                        if (i >= af8Var2.a && i <= af8Var2.b && str.length() <= af8Var2.c && (str3 == null || (af8Var2.d & 1) != 0)) {
-                            return af8Var2.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else if (str3 != null) {
-                    ArrayList arrayList3 = this.b;
-                    int size3 = arrayList3.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList3.get(i3);
-                        i3++;
-                        af8 af8Var3 = (af8) obj3;
-                        if (i >= af8Var3.a && i <= af8Var3.b && str.length() <= af8Var3.c && (str2 == null || (af8Var3.d & 2) != 0)) {
-                            return af8Var3.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else {
-                    return null;
-                }
-            }
-            return null;
+            return mhc.a;
+        } catch (Throwable th) {
+            this.d = new dt3(dz2Var.getContext(), th);
+            throw th;
+        }
+    }
+
+    public final java.lang.Object d(defpackage.dz2 r14, java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uz9.d(dz2, java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final a03 getCallerFrame() {
+        dz2 dz2Var = this.e;
+        if (dz2Var instanceof a03) {
+            return (a03) dz2Var;
         }
         return null;
+    }
+
+    @Override
+    public final qz2 getContext() {
+        qz2 qz2Var = this.d;
+        if (qz2Var == null) {
+            return e54.a;
+        }
+        return qz2Var;
+    }
+
+    @Override
+    public final StackTraceElement getStackTraceElement() {
+        return null;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        Throwable a = vl9.a(obj);
+        if (a != null) {
+            this.d = new dt3(getContext(), a);
+        }
+        dz2 dz2Var = this.e;
+        if (dz2Var != null) {
+            dz2Var.resumeWith(obj);
+        }
+        return zz2.a;
     }
 }

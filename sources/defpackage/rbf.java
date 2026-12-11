@@ -1,13 +1,13 @@
 package defpackage;
+
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
 public abstract class rbf {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
         }
-        p5f.d(j, "out of range: %s", z);
-        return (byte) j;
     }
 }

@@ -1,24 +1,24 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class j83 {
-    public final ur4 a;
-    public final cu5 b;
-    public final k7a c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
+    public final int[] a;
+    public final int b;
+    public final byte c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final sr4 i;
 
-    public j83(ur4 ur4Var, ArrayList arrayList, k7a k7aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = ur4Var;
-        this.b = cu5.q(arrayList);
-        this.c = k7aVar;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+    public j83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, sr4 sr4Var) {
+        this.b = i;
+        this.a = iArr;
+        this.c = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = i6;
+        this.d = i7;
+        this.i = sr4Var;
     }
 }

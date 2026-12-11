@@ -1,46 +1,91 @@
 package defpackage;
-public final class cwa implements vl7 {
-    public final float a;
-    public final short b;
 
-    public cwa(float f, int i) {
-        this.a = f;
-        this.b = i;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
+public final class cwa extends Thread {
+    public final k7d a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final pd e;
+    public final pd f;
+
+    public cwa(k7d k7dVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, pd pdVar, pd pdVar2) {
+        this.a = k7dVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = pdVar;
+        this.f = pdVar2;
     }
 
-    @Override
-    public final ur4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && cwa.class == obj.getClass()) {
-                cwa cwaVar = (cwa) obj;
-                if (this.a == cwaVar.a && this.b == cwaVar.b) {
-                    return true;
-                }
-                return false;
+    public final void a(Exception exc) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
             }
-            return false;
+            if (z) {
+                return;
+            }
+            this.a.q(exc);
+            ((CountDownLatch) this.f.c).countDown();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    public final void b(Socket socket) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.t(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
     }
 
     @Override
-    public final void b(ez6 ez6Var) {
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            pd pdVar = this.e;
+            if (pdVar != null) {
+                ((CountDownLatch) pdVar.c).await(pdVar.b, TimeUnit.MILLISECONDS);
+            }
+            k7d k7dVar = this.a;
+            synchronized (k7dVar) {
+                if (((Socket) k7dVar.c) != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                socket = this.b.createSocket();
+                int i = oz9.a;
+                socket.connect(this.c, this.d);
+                b(socket);
+            }
+        } catch (Exception e) {
+            a(e);
+            if (socket != null) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
+            }
+        }
     }
 }

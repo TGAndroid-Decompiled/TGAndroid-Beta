@@ -10,7 +10,7 @@ public final class pg0 extends RippleDrawable {
             try {
                 super.draw(canvas);
             } catch (Exception e) {
-                mf4.e("probably forgot to put setCallback", e);
+                lf4.e("probably forgot to put setCallback", e);
             }
         } finally {
             canvas.restoreToCount(save);

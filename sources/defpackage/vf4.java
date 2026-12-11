@@ -1,22 +1,25 @@
 package defpackage;
 
-import java.io.FileInputStream;
-public final class vf4 extends hz2 {
-    public Object a;
-    public FileInputStream b;
-    public Object c;
-    public final wf4 d;
-    public int e;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public class vf4 implements rl2 {
+    public final File a;
+    public final kga b;
+    public final AtomicBoolean c;
 
-    public vf4(wf4 wf4Var, hz2 hz2Var) {
-        super(hz2Var);
-        this.d = wf4Var;
+    public vf4(File file, kga kgaVar) {
+        kgaVar.getClass();
+        this.a = file;
+        this.b = kgaVar;
+        this.c = new AtomicBoolean(false);
+    }
+
+    public static java.lang.Object a(defpackage.vf4 r7, defpackage.ez2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf4.a(vf4, ez2):java.lang.Object");
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return wf4.a(this.d, this);
+    public final void close() {
+        this.c.set(true);
     }
 }

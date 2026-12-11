@@ -1,29 +1,22 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class my2 implements Runnable {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+import android.view.ViewGroup;
+public final class my2 extends o8 {
+    public final ry2 p;
 
-    public my2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public my2(ry2 ry2Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = ry2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                    return;
-                }
-                return;
+    public final void dismiss() {
+        d(true);
+        vy2 vy2Var = this.p.a;
+        vy2Var.k = null;
+        vy2Var.K = false;
+        if (vy2Var.R) {
+            vy2Var.b();
         }
     }
 }

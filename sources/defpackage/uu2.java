@@ -1,43 +1,47 @@
 package defpackage;
-public final class uu2 extends i21 {
-    public final g21 G;
 
-    public uu2(int i, g21 g21Var) {
-        super(i);
-        this.G = g21Var;
-        if (g21Var != g21.a) {
-            if (i >= 1) {
+import java.util.ArrayList;
+public final class uu2 extends v7d {
+    public final byte b;
+
+    public uu2(String str, p7d p7dVar, int i, byte b) {
+        super(str, p7dVar, i);
+        this.b = b;
+    }
+
+    @Override
+    public final void a() {
+        byte b = this.b;
+        p7d p7dVar = this.a;
+        switch (b) {
+            case 0:
+                try {
+                    p7dVar.b();
+                    return;
+                } catch (q7d e) {
+                    hl4 hl4Var = p7dVar.d;
+                    hl4Var.d(e);
+                    ArrayList arrayList = (ArrayList) hl4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        e95 e95Var = (e95) obj;
+                        try {
+                            try {
+                                am.f3(new ou6(e95Var.c, (p7d) hl4Var.b, e95Var.a, "connect error: ".concat(f95.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            e95Var.getClass();
+                        }
+                    }
+                    return;
+                }
+            default:
+                p7dVar.d();
                 return;
-            }
-            zma.i(bh4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
         }
-        String b = vg9.a(i21.class).b();
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
-    }
-
-    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uu2.G(java.lang.Object, boolean):java.lang.Object");
-    }
-
-    @Override
-    public final Object a(gz2 gz2Var, Object obj) {
-        if (!(G(obj, true) instanceof zk1)) {
-            return whc.a;
-        }
-        throw n();
-    }
-
-    @Override
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override
-    public final boolean u() {
-        if (this.G == g21.b) {
-            return true;
-        }
-        return false;
     }
 }

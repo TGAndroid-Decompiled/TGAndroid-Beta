@@ -1,104 +1,30 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class xf implements DialogInterface.OnDismissListener {
+public final class xf implements DialogInterface.OnShowListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final bk b;
 
-    public xf(Object obj, Object obj2, Object obj3, byte b) {
+    public xf(bk bkVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = bkVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        bk bkVar = this.b;
         switch (b) {
             case 0:
-                e eVar = (e) obj2;
-                Activity activity = (Activity) obj;
-                bm.w1((ck) obj3);
-                if (eVar != null) {
-                    bm.Y2(activity, eVar.getClassGuid());
-                    return;
-                }
+                bkVar.requestFocus();
+                am.H3(bkVar);
                 return;
             case 1:
-                ((glc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
-                return;
-            case 2:
-                e eVar2 = (e) obj2;
-                Activity activity2 = (Activity) obj;
-                bm.w1((a00) obj3);
-                if (eVar2 != null) {
-                    bm.Y2(activity2, eVar2.getClassGuid());
-                    return;
-                }
-                return;
-            case 3:
-                bs0 bs0Var = (bs0) obj3;
-                boolean[] zArr = (boolean[]) obj2;
-                hv0 hv0Var = (hv0) obj;
-                bs0Var.getClass();
-                if (!zArr[0]) {
-                    bs0Var.d = true;
-                    bs0Var.e = false;
-                    bs0Var.j();
-                    Iterator it = bs0Var.f.iterator();
-                    while (it.hasNext()) {
-                        ((Runnable) it.next()).run();
-                    }
-                    zArr[0] = true;
-                    hv0Var.a(Boolean.TRUE, Boolean.FALSE);
-                    return;
-                }
-                return;
-            case 4:
-                zw0 zw0Var = (zw0) obj3;
-                xw0 xw0Var = (xw0) obj;
-                if (!((AtomicBoolean) obj2).get()) {
-                    zw0Var.u(xw0Var, "popup_closed", new JSONObject());
-                }
-                zw0Var.d0 = null;
-                zw0Var.f0 = System.currentTimeMillis();
-                return;
-            case 5:
-                int i = ChatActivityEnterView.W7;
-                ((oc) obj2).Q.remove((l02) obj);
-                ((ChatActivityEnterView) obj3).M0 = null;
-                return;
-            case 6:
-                mn6 mn6Var = (mn6) obj3;
-                boolean[] zArr2 = (boolean[]) obj;
-                if (mn6Var.d0 == ((de) obj2)) {
-                    mn6Var.d0 = null;
-                }
-                if (!zArr2[0] && mn6Var.o()) {
-                    mn6Var.t(false);
-                    return;
-                }
+                bkVar.requestFocus();
+                am.H3(bkVar);
                 return;
             default:
-                boolean[] zArr3 = (boolean[]) obj2;
-                glc glcVar = (glc) obj;
-                if (!((boolean[]) obj3)[0] && !zArr3[0]) {
-                    zArr3[0] = true;
-                    glcVar.a("USER_DECLINED");
-                    return;
-                }
+                am.f3(new c1(bkVar, (byte) 12));
                 return;
         }
     }

@@ -1,36 +1,17 @@
 package defpackage;
+public final class jke implements fy7 {
+    public static final jke a = new Object();
 
-import java.util.Iterator;
-public final class jke extends mie {
-    public final transient vke s;
-    public final transient pke w;
-
-    public jke(vke vkeVar, pke pkeVar) {
-        super((byte) 5);
-        this.s = vkeVar;
-        this.w = pkeVar;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

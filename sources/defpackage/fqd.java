@@ -1,51 +1,156 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-public final class fqd implements oqd, usf, vh9 {
-    public static final mle a(Object obj, Object obj2) {
-        mle mleVar = (mle) obj;
-        mle mleVar2 = (mle) obj2;
-        if (!mleVar2.isEmpty()) {
-            if (!mleVar.a) {
-                if (mleVar.isEmpty()) {
-                    mleVar = new mle();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(mleVar);
-                    linkedHashMap.a = true;
-                    mleVar = linkedHashMap;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public abstract class fqd extends pmd implements List, RandomAccess {
+    public static final upd f = new upd(ysd.r, 0);
+
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (aif.a(get(i), list.get(i))) {
+                            }
+                        }
+                        return true;
+                    }
+                    upd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!aif.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
                 }
             }
-            mleVar.c();
-            if (!mleVar2.isEmpty()) {
-                mleVar.putAll(mleVar2);
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
-        return mleVar;
+        return -1;
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
-        hqe hqeVar = (hqe) ((vuf) obj).k();
-        rce rceVar = new rce((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = fvd.a;
-        obtain.writeStrongBinder(rceVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            hqeVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public fqd subList(int i, int i2) {
+        ijf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
         }
+        if (i3 == 0) {
+            return ysd.r;
+        }
+        return new cqd(this, i, i3);
     }
 
     @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final upd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return f;
+            }
+            return new upd(this, i);
+        }
+        fu3.g(ijf.c(i, size, "index"));
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

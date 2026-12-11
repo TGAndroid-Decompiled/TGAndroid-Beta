@@ -1,36 +1,23 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class ni4 extends io {
-    public final Paint s;
-    public final oi4 w;
+public final class ni4 extends yk5 {
+    public final lj r;
 
-    public ni4(oi4 oi4Var, Context context) {
-        super(context, false, true, true);
-        this.w = oi4Var;
-        this.s = new Paint(1);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        oi4 oi4Var = this.w;
-        int a = oi4Var.x.a(oi4Var.w, false);
-        setTextColor(a);
-        if (nwb.I.o()) {
-            f = 0.2f;
+    public ni4(Context context, ewb ewbVar) {
+        super(context);
+        int i;
+        lj ljVar = new lj(context, true, true, true, (byte) 1);
+        this.r = ljVar;
+        if (jh6.a0) {
+            i = 3;
         } else {
-            f = 0.1f;
+            i = 5;
         }
-        int r1 = nwb.r1(f, a);
-        Paint paint = this.s;
-        paint.setColor(r1);
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - getDrawable().c()) - bm.O(9.32f), (getHeight() - bm.O(14.66f)) / 2.0f, getWidth(), (bm.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+        ljVar.setGravity(i);
+        hxb.U(ljVar, jwb.L6, ewbVar);
+        ljVar.setTextSize(am.O(15.0f));
+        addView(ljVar, b1f.d(-1, 18.0f, (jh6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        n7f.b(ljVar, 0.04f, 1.2f);
     }
 }

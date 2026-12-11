@@ -1,50 +1,19 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class cxd extends jwd {
-    public final kxd s;
+import java.util.concurrent.Executor;
+public final class cxd {
+    public static final cxd d = new cxd();
+    public final Runnable a;
+    public final Executor b;
+    public cxd c;
 
-    public cxd(kxd kxdVar) {
-        super((byte) 4);
-        this.s = kxdVar;
+    public cxd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final tvd B() {
-        return new wwd(this);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return hff.a(this.s.entrySet());
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final lic u() {
-        return A().listIterator(0);
+    public cxd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

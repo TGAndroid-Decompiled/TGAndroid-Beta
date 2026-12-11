@@ -1,93 +1,25 @@
 package defpackage;
+public final class tv3 {
+    public static final tv3 a;
+    public static final tv3 b;
+    public static final tv3 c;
+    public static final tv3[] d;
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public final class tv3 extends EdgeEffect {
-    public final byte a;
-    public final sv3 b;
-    public final RecyclerView c;
-    public final ed3 d;
-    public boolean e;
-    public boolean f;
-
-    public tv3(RecyclerView recyclerView, int i, sv3 sv3Var) {
-        super(recyclerView.getContext());
-        this.d = new ed3(this, (byte) 21);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = sv3Var;
+    static {
+        ?? r0 = new Enum("NONE", 0);
+        a = r0;
+        ?? r1 = new Enum("VERTICAL", 1);
+        b = r1;
+        ?? r3 = new Enum("FULL", 2);
+        c = r3;
+        d = new tv3[]{r0, r1, r3};
     }
 
-    public final void a() {
-        boolean b;
-        if (!this.f && this.e != (b = b())) {
-            this.e = b;
-            sv3 sv3Var = this.b;
-            if (sv3Var != null) {
-                sv3Var.a(this.a, b);
-            }
-        }
+    public static tv3 valueOf(String str) {
+        return (tv3) Enum.valueOf(tv3.class, str);
     }
 
-    public final boolean b() {
-        if (!isFinished()) {
-            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
+    public static tv3[] values() {
+        return (tv3[]) d.clone();
     }
 }

@@ -1,14 +1,13 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class fo7 extends Drawable.ConstantState {
-    @Override
-    public final int getChangingConfigurations() {
-        return 0;
-    }
+import android.text.Layout;
+import android.view.View;
+public interface fo7 {
+    Layout a();
 
-    @Override
-    public final Drawable newDrawable() {
-        return new go7();
-    }
+    boolean e();
+
+    View f();
+
+    String g();
 }

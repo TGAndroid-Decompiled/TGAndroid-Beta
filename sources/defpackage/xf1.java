@@ -1,57 +1,148 @@
 package defpackage;
 
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class xf1 implements ve9 {
-    public final gg1 a;
+public final class xf1 extends xe9 {
+    public final eg1 c;
 
-    public xf1(gg1 gg1Var) {
-        this.a = gg1Var;
+    public xf1(eg1 eg1Var) {
+        this.c = eg1Var;
     }
 
     @Override
-    public final void d(int i, View view) {
+    public final boolean D(zf9 zf9Var) {
+        if (zf9Var.f == 4) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        int i;
+        eg1 eg1Var = this.c;
+        ye9 ye9Var = eg1Var.b;
+        ArrayList arrayList = eg1Var.w;
+        if (ye9Var != null) {
+            ArrayList arrayList2 = ye9Var.L2;
+            if (arrayList2 != null) {
+                arrayList2.clear();
+            } else {
+                ye9Var.L2 = new ArrayList();
+            }
+            if (arrayList.size() > 0) {
+                eg1Var.b.L2.add(Long.valueOf(am.x2(3, arrayList.size() + 3)));
+            }
+        }
+        if (arrayList.size() > 0) {
+            i = arrayList.size() + 2;
+        } else {
+            i = 0;
+        }
+        return i + 3;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i == 1) {
+            return 3;
+        }
+        if (i == 2) {
+            return 1;
+        }
+        if (i == 3) {
+            return 0;
+        }
+        if (i == b() - 1) {
+            return 2;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void t(zf9 zf9Var, int i) {
         int i2;
         int i3;
-        int i4;
-        boolean z = view instanceof cg1;
-        gg1 gg1Var = this.a;
-        if (z) {
-            cg1 cg1Var = (cg1) view;
-            TLRPC.TL_username tL_username = cg1Var.w;
-            if (tL_username != null && !cg1Var.r) {
-                if (tL_username.editable && gg1Var.y == 0) {
-                    gg1Var.b.C0(0);
-                    gg1Var.d0(true);
+        boolean z;
+        eg1 eg1Var = this.c;
+        long j = eg1Var.y;
+        int i4 = zf9Var.f;
+        View view = zf9Var.a;
+        if (i4 != 0) {
+            if (i4 != 2) {
+                if (i4 != 3) {
+                    if (i4 != 4) {
+                        return;
+                    }
+                    TLRPC.TL_username tL_username = (TLRPC.TL_username) eg1Var.w.get(i - 4);
+                    ag1 ag1Var = (ag1) view;
+                    if (tL_username.editable) {
+                        eg1Var.F = ag1Var;
+                    } else if (eg1Var.F == ag1Var) {
+                        eg1Var.F = null;
+                    }
+                    if (i < b() - 2) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    ag1Var.a(tL_username, z, false, eg1Var.y);
                     return;
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gg1Var.getResourceProvider(), gg1Var.getParentActivity());
-                if (tL_username.active) {
-                    i2 = 2131743252;
-                } else {
-                    i2 = 2131743259;
-                }
-                String M0 = kh6.M0(i2, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                if (tL_username.active) {
-                    i3 = 2131743250;
-                } else {
-                    i3 = 2131743257;
-                }
-                deVar.U = kh6.M0(i3, null);
-                if (tL_username.active) {
-                    i4 = 2131749063;
-                } else {
-                    i4 = 2131745017;
-                }
-                alertDialog$Builder.j(kh6.M0(i4, null), new zn(this, tL_username, i, view, (byte) 2));
-                alertDialog$Builder.g(kh6.M0(2131752563, null), new zn0((byte) 20));
-                alertDialog$Builder.o();
+                eg1Var.n = true;
+                yf1 yf1Var = (yf1) view;
+                eg1Var.E = yf1Var;
+                yf1Var.a.setText(eg1Var.r);
+                eg1Var.n = false;
+                return;
             }
-        } else if (view instanceof ag1) {
-            gg1Var.d0(true);
+            rtb rtbVar = (rtb) view;
+            if (j != 0) {
+                i3 = 2131752912;
+            } else {
+                i3 = 2131743215;
+            }
+            rtbVar.setText(jh6.M0(i3, null));
+            return;
         }
+        yk5 yk5Var = (yk5) view;
+        if (i == 0) {
+            if (j != 0) {
+                i2 = 2131752960;
+            } else {
+                i2 = 2131745148;
+            }
+        } else {
+            i2 = 2131743216;
+        }
+        yk5Var.setText(jh6.M0(i2, null));
+    }
+
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        eg1 eg1Var = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return new zf9(new wf1(this, eg1Var.getParentActivity(), eg1Var.getResourceProvider()));
+                    }
+                    return new zf9(new yf1(eg1Var, eg1Var.getParentActivity()));
+                }
+                return new zf9(new rtb(eg1Var.getParentActivity()));
+            }
+            dg1 dg1Var = new dg1(eg1Var, eg1Var.getParentActivity());
+            dg1Var.setTag(-33024);
+            return new zf9(dg1Var);
+        }
+        return new zf9(new yk5(eg1Var.getParentActivity()));
     }
 }

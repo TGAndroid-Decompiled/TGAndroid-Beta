@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class jr7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final fy2 a;
+import android.view.View;
+public final class jr7 implements be9, ty7 {
+    public final ms7 a;
 
-    public jr7(fy2 fy2Var) {
-        this.a = fy2Var;
+    public jr7(ms7 ms7Var) {
+        this.a = ms7Var;
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
+    @Override
+    public final kbd F0(View view, kbd kbdVar) {
+        xv5 I0 = am.I0(kbdVar, false);
+        int i = I0.d;
+        ms7 ms7Var = this.a;
+        ms7Var.H = i;
+        ms7Var.Q = kbdVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        ms7Var.b2(false);
+        view.post(new mr7(ms7Var, (byte) 2));
+        return kbd.b;
+    }
+
+    @Override
+    public final void e() {
+        this.a.g2();
     }
 }

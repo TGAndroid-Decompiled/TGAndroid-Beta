@@ -1,89 +1,182 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-public final class ys2 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public int d;
-    public int e;
-    public final ArrayList c = new ArrayList();
-    public boolean f = false;
-    public final gn g = new gn(new ab2(this, (byte) 16), 420, t63.h);
-    public int h = 255;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class ys2 implements n4d {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public ys2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-    }
-
-    public final void a(int i, int i2) {
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final void b(boolean z) {
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
-        }
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float d = this.g.d(this.f);
-        int i = this.h;
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        if (d > 0.0f) {
-            Drawable drawable2 = this.b;
-            drawable2.setAlpha((int) (this.h * d));
-            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
-            float U1 = bm.U1(0.5f, 1.0f, d);
-            canvas.save();
-            canvas.scale(U1, U1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            drawable2.draw(canvas);
-            canvas.restore();
+    public ys2(byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicInteger(0);
+                this.c = new AtomicBoolean(false);
+                this.a = new hl4((byte) 14);
+                return;
+            case 2:
+                this.a = new Paint(2);
+                this.b = new Paint();
+                this.c = new Paint(2);
+                return;
+            default:
+                this.a = new Paint(2);
+                this.b = new kka(Shader.TileMode.REPEAT);
+                this.c = new float[4];
+                return;
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
+        boolean z;
+        if (((AtomicInteger) this.b).get() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        f5f.k(z);
+        if (cancellationToken.isCancellationRequested()) {
+            return Tasks.forCanceled();
+        }
+        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        ((hl4) this.a).K(new Runnable() {
+            @Override
+            public final void run() {
+                Callable callable2 = callable;
+                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
+                ys2 ys2Var = ys2.this;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) ys2Var.c;
+                CancellationToken cancellationToken2 = cancellationToken;
+                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
+                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
+                try {
+                    if (isCancellationRequested) {
+                        cancellationTokenSource2.cancel();
+                        return;
+                    }
+                    try {
+                        if (!atomicBoolean.get()) {
+                            ys2Var.d();
+                            atomicBoolean.set(true);
+                        }
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                            return;
+                        }
+                        Object call = callable2.call();
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                        } else {
+                            taskCompletionSource2.setResult(call);
+                        }
+                    } catch (RuntimeException e) {
+                        throw new am7("Internal error has occurred when executing ML Kit tasks", e);
+                    }
+                } catch (Exception e2) {
+                    if (cancellationToken2.isCancellationRequested()) {
+                        cancellationTokenSource2.cancel();
+                    } else {
+                        taskCompletionSource2.setException(e2);
+                    }
+                }
+            }
+        }, new Executor() {
+            @Override
+            public final void execute(Runnable runnable) {
+                try {
+                    executor.execute(runnable);
+                } catch (RuntimeException e) {
+                    if (cancellationToken.isCancellationRequested()) {
+                        cancellationTokenSource.cancel();
+                    } else {
+                        taskCompletionSource.setException(e);
+                    }
+                    throw e;
+                }
+            }
+        });
+        return taskCompletionSource.getTask();
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    public final void b(Canvas canvas, Bitmap bitmap, b4d b4dVar) {
+        Paint paint = (Paint) this.c;
+        paint.setShader(null);
+        paint.setColor(-16777216);
+        paint.setAlpha(b4dVar.a);
+        RectF rectF = b4dVar.b;
+        float f = b4dVar.e;
+        float width = bitmap.getWidth() * f;
+        float height = bitmap.getHeight() * f;
+        int floor = (int) Math.floor((rectF.left - b4dVar.f) / width);
+        int ceil = (int) Math.ceil((rectF.right - b4dVar.f) / width);
+        int ceil2 = (int) Math.ceil((rectF.bottom - b4dVar.g) / height);
+        for (int floor2 = (int) Math.floor((rectF.top - b4dVar.g) / height); floor2 < ceil2; floor2++) {
+            for (int i = floor; i < ceil; i++) {
+                canvas.save();
+                canvas.translate((i * width) + b4dVar.f, (floor2 * height) + b4dVar.g);
+                canvas.scale(f, f);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                canvas.restore();
+            }
+        }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final void c(Canvas canvas, b4d b4dVar) {
+        int i = b4dVar.a;
+        Paint paint = (Paint) this.a;
+        if (i >= 255) {
+            paint.setXfermode(ct2.a);
+            paint.setAlpha(255);
+        } else {
+            paint.setXfermode(null);
+            paint.setAlpha(b4dVar.a);
+        }
+        canvas.drawRect(b4dVar.b, paint);
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i;
+    public abstract void d();
+
+    public abstract void e();
+
+    public final boolean f(Bitmap bitmap, b4d b4dVar) {
+        kka kkaVar = (kka) this.b;
+        boolean c = kkaVar.c(bitmap);
+        kkaVar.d.setLocalMatrix(b4dVar.d);
+        Matrix matrix = b4dVar.d;
+        float[] fArr = (float[]) this.c;
+        kka.d(matrix, fArr);
+        boolean z = false;
+        if (kka.a(fArr[0]) && kka.a(fArr[1])) {
+            z = true;
+        }
+        kkaVar.b(z);
+        return c;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final void g(Executor executor) {
+        boolean z;
+        if (((AtomicInteger) this.b).get() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        f5f.k(z);
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        ((hl4) this.a).K(new jzd(this, taskCompletionSource, (byte) 19), executor);
+        taskCompletionSource.getTask();
     }
 }

@@ -1,26 +1,24 @@
 package defpackage;
+public final class gs5 implements Runnable {
+    public final byte a;
+    public final hs5 b;
 
-import android.graphics.Bitmap;
-public abstract class gs5 {
-    public static final int[] a;
+    public gs5(hs5 hs5Var, byte b) {
+        this.a = b;
+        this.b = hs5Var;
+    }
 
-    static {
-        Bitmap.CompressFormat compressFormat;
-        int[] iArr = new int[Bitmap.CompressFormat.values().length];
-        a = iArr;
-        try {
-            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            int[] iArr2 = a;
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            iArr2[compressFormat.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        hs5 hs5Var = this.b;
+        switch (b) {
+            case 0:
+                hs5Var.e.Q(true);
+                return;
+            default:
+                hs5Var.e.Q(true);
+                return;
         }
     }
 }

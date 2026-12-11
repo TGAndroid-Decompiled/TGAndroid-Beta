@@ -1,61 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class vhd extends h55 {
-    public final uhd F;
+import j$.util.Objects;
+public final class vhd extends thd {
+    public static final vhd w = new vhd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
 
-    public vhd(Context context, Looper looper, rg4 rg4Var, uhd uhdVar, n55 n55Var, o55 o55Var) {
-        super(68, rg4Var, n55Var, o55Var, context, looper);
-        uhdVar = uhdVar == null ? uhd.c : uhdVar;
-        vec vecVar = new vec((byte) 10, false);
-        vecVar.b = Boolean.FALSE;
-        uhd uhdVar2 = uhd.c;
-        uhdVar.getClass();
-        vecVar.b = Boolean.valueOf(uhdVar.a);
-        vecVar.c = uhdVar.b;
-        vecVar.c = phd.a();
-        this.F = new uhd(vecVar);
+    public vhd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        if (queryLocalInterface instanceof xhd) {
-            return (xhd) queryLocalInterface;
-        }
-        return new add(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    public final Object get(int i) {
+        ycf.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final Bundle h() {
-        uhd uhdVar = this.F;
-        uhdVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", uhdVar.a);
-        bundle.putString("log_session_id", uhdVar.b);
-        return bundle;
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
     }
 
     @Override
-    public final int i() {
-        return 12800000;
+    public final int m() {
+        return this.s ? 1 : 0;
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    public final Object[] o() {
+        return this.r;
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

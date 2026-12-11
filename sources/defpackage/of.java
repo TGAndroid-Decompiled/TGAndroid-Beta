@@ -1,91 +1,27 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class of implements Runnable {
     public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final qk7 b;
 
-    public of(l61 l61Var, TLObject tLObject, vy0[] vy0VarArr, iwb iwbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
-        this.a = (byte) 11;
-        this.c = l61Var;
-        this.d = tLObject;
-        this.e = vy0VarArr;
-        this.h = iwbVar;
-        this.b = i;
-        this.f = tL_messages_checkChatInvite;
+    public of(qk7 qk7Var, byte b) {
+        this.a = b;
+        this.b = qk7Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.of.run():void");
-    }
-
-    public of(hgb hgbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 12;
-        this.c = hgbVar;
-        this.d = tLObject;
-        this.e = obj;
-        this.f = arrayList;
-        this.h = zArr;
-        this.b = i;
-    }
-
-    public of(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = tLObject;
-    }
-
-    public of(Object obj, int i, TLObject tLObject, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = tLObject;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = obj4;
-    }
-
-    public of(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
-        this.f = obj4;
-        this.h = obj5;
-    }
-
-    public of(Object obj, Object obj2, Object obj3, Object obj4, int i, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.b = i;
-        this.h = obj5;
-    }
-
-    public of(TLObject tLObject, int i, de deVar, Context context, iwb iwbVar, th5 th5Var) {
-        this.a = (byte) 4;
-        this.c = tLObject;
-        this.b = i;
-        this.d = deVar;
-        this.e = context;
-        this.h = iwbVar;
-        this.f = th5Var;
+        byte b = this.a;
+        qk7 qk7Var = this.b;
+        switch (b) {
+            case 0:
+                qk7Var.f(false);
+                return;
+            case 1:
+                qk7Var.f(false);
+                return;
+            default:
+                qk7Var.f(true);
+                return;
+        }
     }
 }

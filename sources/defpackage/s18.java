@@ -1,40 +1,176 @@
 package defpackage;
-public final class s18 implements g59 {
-    public static final yt7 c = new yt7((byte) 8);
-    public static final vs2 d = new vs2((byte) 6);
-    public ag3 a;
-    public volatile g59 b;
 
-    public s18(yt7 yt7Var, g59 g59Var) {
-        this.a = yt7Var;
-        this.b = g59Var;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class s18 extends Dialog implements eq5 {
+    public final ActionBarLayout a;
+    public final FrameLayout b;
+    public final q68 c;
+
+    public s18(Context context) {
+        super(context, 2131755352);
+        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
+        this.a = actionBarLayout;
+        actionBarLayout.setFragmentStack(new ArrayList());
+        fq5 fq5Var = new fq5(new zv0(this, (byte) 7));
+        fq5Var.c = true;
+        actionBarLayout.Q(fq5Var);
+        actionBarLayout.setDelegate(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
+        if (am.R1() && !am.E && !am.Q1()) {
+            frameLayout.setBackgroundColor(-1728053248);
+            frameLayout.setOnClickListener(new fb7(this, (byte) 5));
+            actionBarLayout.setRemoveActionBarExtraHeight(true);
+            op9.d(actionBarLayout.getView());
+        }
+        q68 q68Var = new q68(context);
+        this.c = q68Var;
+        frameLayout.addView(q68Var, b1f.c(-1.0f, -1));
+        setContentView(frameLayout);
     }
 
-    public final void a(ag3 ag3Var) {
-        g59 g59Var;
-        g59 g59Var2;
-        g59 g59Var3 = this.b;
-        vs2 vs2Var = d;
-        if (g59Var3 != vs2Var) {
-            ag3Var.e(g59Var3);
-            return;
+    public final void c(e eVar) {
+        boolean z;
+        if (am.R1() && !am.E && !am.Q1()) {
+            z = true;
+        } else {
+            z = false;
         }
-        synchronized (this) {
-            g59Var = this.b;
-            if (g59Var != vs2Var) {
-                g59Var2 = g59Var;
-            } else {
-                this.a = new ns6(this.a, ag3Var, (byte) 11);
-                g59Var2 = null;
-            }
-        }
-        if (g59Var2 != null) {
-            ag3Var.e(g59Var);
+        this.a.S(eVar, z);
+    }
+
+    @Override
+    public final void e(int[] iArr) {
+        if (am.R1() && !am.E && !am.Q1()) {
+            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(am.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
+            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(am.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
         }
     }
 
     @Override
-    public final Object get() {
-        return this.b.get();
+    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final boolean k(ActionBarLayout actionBarLayout) {
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean l(ActionBarLayout actionBarLayout, fq5 fq5Var) {
+        e eVar = fq5Var.a;
+        return true;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        if (this.c.getVisibility() == 0) {
+            if (getOwnerActivity() != null) {
+                getOwnerActivity().finish();
+                return;
+            }
+            return;
+        }
+        ActionBarLayout actionBarLayout = this.a;
+        actionBarLayout.F();
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        boolean z = true;
+        if (i >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        boolean R1 = am.R1();
+        FrameLayout frameLayout = this.b;
+        if (R1 && !am.E && !am.Q1()) {
+            frameLayout.setSystemUiVisibility(1280);
+            frameLayout.setOnApplyWindowInsetsListener(new st((byte) 2));
+        } else {
+            frameLayout.setSystemUiVisibility(1792);
+        }
+        if (i >= 26) {
+            if (vo2.h(jwb.x0(null, jwb.d6, true)) < 0.9d) {
+                z = false;
+            }
+            am.l3(this, z);
+        }
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.add(this.c);
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.remove(this.c);
+        }
+    }
+
+    @Override
+    public final void a(float f) {
+    }
+
+    @Override
+    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

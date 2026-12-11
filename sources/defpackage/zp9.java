@@ -1,81 +1,96 @@
 package defpackage;
 
-import android.view.View;
-public final class zp9 extends q9f {
-    public final hq9 a;
-    public final jq9 b;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class zp9 {
+    public final wl0 a;
+    public final int b;
+    public final cq9 c;
 
-    public zp9(jq9 jq9Var, hq9 hq9Var) {
-        this.b = jq9Var;
-        this.a = hq9Var;
+    public zp9(cq9 cq9Var, wl0 wl0Var, int i) {
+        this.c = cq9Var;
+        this.a = wl0Var;
+        this.b = i;
     }
 
-    @Override
-    public final void a(boolean z) {
-        this.a.g();
-        jq9 jq9Var = this.b;
-        if (z) {
-            xp9 xp9Var = jq9Var.w3;
-            jq9Var.y3 = xp9Var.B0;
-            jq9Var.z3 = xp9Var.C0;
-            jq9Var.A3 = xp9Var.D0;
-            jq9Var.setEditTextsLocked(true);
-            jq9Var.q3();
-            jq9Var.Y2();
-            return;
-        }
-        final int i = jq9Var.y3;
-        final int i2 = jq9Var.z3;
-        final int i3 = jq9Var.A3;
-        jq9Var.y3 = -1;
-        jq9Var.z3 = -1;
-        jq9Var.A3 = 0;
-        boolean z2 = jq9Var.B3;
-        final float f = jq9Var.C3;
-        final float f2 = jq9Var.D3;
-        jq9Var.B3 = false;
-        jq9Var.setEditTextsLocked(false);
-        jq9Var.Y2();
-        if (z2) {
-            jq9Var.post(new Runnable() {
-                @Override
-                public final void run() {
-                    jq9 jq9Var2 = zp9.this.b;
-                    for (int i4 = 0; i4 < jq9Var2.getChildCount(); i4++) {
-                        View childAt = jq9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof fu9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            fu9 fu9Var = (fu9) childAt;
-                            if (!jq9.o4(fu9Var.getEditText(), f3, f4)) {
-                                if (fu9Var.l() && jq9.o4(fu9Var.getAuthorEditText(), f3, f4)) {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else if (childAt instanceof fn9) {
-                            if (jq9.o4(((fn9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof mn9) && jq9.o4(((mn9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        jq9Var2.F4(i5, i3, i2);
-                    }
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        boolean z;
+        TL_keyboard.PageButton pageButton;
+        if (!TextUtils.isEmpty(str) && qq9.c(inlineButtonType) && (d = d()) != null) {
+            int i = this.b;
+            if (i >= 0 && i < d.buttons.size()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z || d.buttons.size() < 8) {
+                cq9 cq9Var = this.c;
+                oo9 oo9Var = cq9Var.S3;
+                if (oo9Var != null) {
+                    oo9Var.d();
                 }
-            });
-        } else if (i >= 0) {
-            jq9Var.post(new hn2(this, i, i3, i2, (byte) 3));
-        } else {
-            View findFocus = jq9Var.findFocus();
-            if (findFocus instanceof yn9) {
-                jq9Var.post(new tn9((yn9) findFocus, (byte) 2));
+                if (z) {
+                    pageButton = d.buttons.get(i);
+                } else {
+                    pageButton = new TL_keyboard.PageButton();
+                }
+                pageButton.text = zt9.f(str);
+                pageButton.type = inlineButtonType;
+                if (pageButton.style == null) {
+                    pageButton.style = new TL_keyboard.RichButtonStyle();
+                }
+                if (!z) {
+                    d.buttons.add(pageButton);
+                }
+                cq9Var.h3.O(false);
+                oo9 oo9Var2 = cq9Var.S3;
+                if (oo9Var2 != null) {
+                    oo9Var2.h();
+                }
+                cq9Var.q3.onContentChanged();
             }
         }
+    }
+
+    public final void b() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
+            cq9 cq9Var = this.c;
+            oo9 oo9Var = cq9Var.S3;
+            if (oo9Var != null) {
+                oo9Var.d();
+            }
+            d.buttons.remove(i);
+            cq9Var.h3.O(false);
+            oo9 oo9Var2 = cq9Var.S3;
+            if (oo9Var2 != null) {
+                oo9Var2.h();
+            }
+            cq9Var.q3.onContentChanged();
+        }
+    }
+
+    public final boolean c() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final TL_iv.pageBlockButtonRow d() {
+        wl0 wl0Var = this.a;
+        if (wl0Var != null) {
+            TL_iv.PageBlock pageBlock = wl0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                return (TL_iv.pageBlockButtonRow) pageBlock;
+            }
+            return null;
+        }
+        return null;
     }
 }

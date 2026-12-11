@@ -1,13 +1,21 @@
 package defpackage;
-public final class yk extends d2 implements rz2 {
-    private volatile Object _preHandler;
 
-    public yk() {
-        super(dl5.b);
-        this._preHandler = this;
-    }
+import android.util.Log;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class yk extends ck6 {
+    public final byte a;
+    public Object b;
 
-    public final void c(java.lang.Throwable r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk.c(java.lang.Throwable):void");
+    @Override
+    public final void b(String str) {
+        switch (this.a) {
+            case 0:
+                Log.d("isoparser", ((String) this.b) + ":" + str);
+                return;
+            default:
+                ((Logger) this.b).log(Level.FINE, str);
+                return;
+        }
     }
 }

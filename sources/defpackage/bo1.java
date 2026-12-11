@@ -1,34 +1,56 @@
 package defpackage;
-
-import android.text.style.CharacterStyle;
-public final class bo1 implements zkc {
+public final class bo1 implements tv2 {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final hw1 b;
 
-    public bo1(kw1 kw1Var, or1 or1Var, vd2 vd2Var, String str, CharacterStyle characterStyle) {
-        this.a = (byte) 1;
-        this.b = kw1Var;
-        this.c = or1Var;
-        this.d = vd2Var;
-        this.e = str;
-        this.f = characterStyle;
+    public bo1(hw1 hw1Var, byte b) {
+        this.a = b;
+        this.b = hw1Var;
     }
 
     @Override
-    public final void a(java.lang.Object r30, java.lang.Object r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bo1.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public bo1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                hw1 hw1Var = this.b;
+                if (intValue == 0) {
+                    hw1Var.A1 = 0;
+                    hw1Var.md(true);
+                    hw1Var.getMessagesController().B3(hw1Var.l6, hw1Var.c());
+                    return;
+                }
+                hw1Var.md(true);
+                hw1Var.k(num.intValue(), 0, false, 0, true, 0);
+                return;
+            case 1:
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                hw1 hw1Var2 = this.b;
+                if (intValue2 == 0) {
+                    hw1Var2.B1 = 0;
+                    hw1Var2.ld(true);
+                    hw1Var2.getMessagesController().A3(hw1Var2.l6, hw1Var2.c());
+                    return;
+                }
+                int i = hw1Var2.B1 - 1;
+                hw1Var2.B1 = i;
+                if (i <= 0) {
+                    hw1Var2.getMessagesController().A3(hw1Var2.l6, hw1Var2.c());
+                }
+                hw1Var2.ld(true);
+                hw1Var2.k(num2.intValue(), 0, false, 0, true, 0);
+                return;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                hw1 hw1Var3 = this.b;
+                hw1Var3.x7 = booleanValue;
+                if (!booleanValue) {
+                    hw1Var3.O6();
+                    return;
+                }
+                return;
+        }
     }
 }

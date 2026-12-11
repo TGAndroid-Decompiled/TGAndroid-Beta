@@ -1,12 +1,15 @@
 package defpackage;
+public final class t29 implements ud {
+    public final z29 a;
+    public final String b;
 
-import android.graphics.Canvas;
-public interface t29 {
-    void a(p68 p68Var, Canvas canvas);
+    public t29(z29 z29Var, String str) {
+        this.a = z29Var;
+        this.b = str;
+    }
 
-    void b(float f);
-
-    void c(float f);
-
-    void d(int i, int i2);
+    @Override
+    public final void p(ce ceVar, int i) {
+        this.a.n0(this.b);
+    }
 }

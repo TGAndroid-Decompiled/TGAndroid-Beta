@@ -1,24 +1,177 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-public final class klc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static klc c;
-    public final yje a;
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.security.MessageDigest;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class klc implements f34 {
+    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
+    public boolean a;
+    public int b;
+    public Object c;
 
-    public klc(yje yjeVar) {
-        this.a = yjeVar;
+    public klc(MessageDigest messageDigest, int i) {
+        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        this.c = messageDigest;
+        this.b = i;
     }
 
-    public final boolean a(qb0 qb0Var) {
-        if (!TextUtils.isEmpty(qb0Var.c)) {
-            this.a.getClass();
-            if (qb0Var.f + qb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+    public static long b(int i, boolean z, byte[] bArr) {
+        long j = bArr[0] & 255;
+        if (z) {
+            j &= ~d[i - 1];
+        }
+        for (int i2 = 1; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
+    }
+
+    public final boolean a() {
+        q44 q44Var;
+        az1 az1Var;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        if (chatActivityEnterView.m4) {
+            if ((chatActivityEnterView.o4 || (az1Var = chatActivityEnterView.F0) == null || az1Var.length() <= 0) && (q44Var = chatActivityEnterView.V0.z0) != null && q44Var.b() > 0 && !chatActivityEnterView.Z3) {
                 return true;
             }
             return false;
         }
+        return false;
+    }
+
+    public final boolean c(Bitmap bitmap) {
+        Bitmap bitmap2;
+        int i;
+        if (this.a) {
+            WeakReference weakReference = (WeakReference) this.c;
+            if (weakReference != null) {
+                bitmap2 = (Bitmap) weakReference.get();
+            } else {
+                bitmap2 = null;
+            }
+            if (bitmap2 == bitmap) {
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    i = bitmap.getGenerationId();
+                } else {
+                    i = 0;
+                }
+                if (i == this.b) {
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
         return true;
+    }
+
+    public final void d() {
+        int i;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        bva bvaVar = chatActivityEnterView.b2;
+        if (a()) {
+            AnimatorSet animatorSet = chatActivityEnterView.q4;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            chatActivityEnterView.t4 = true;
+            this.a = chatActivityEnterView.o4;
+            chatActivityEnterView.o4 = true;
+            ru7.e().k(ru7.l1, 1);
+            int height = ((((bvaVar.getHeight() - am.m) - am.n) - am.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
+            chatActivityEnterView.s4 = height;
+            if (chatActivityEnterView.G2 == 2) {
+                int M = am.M(175.0f);
+                Point point = am.q;
+                if (point.x > point.y) {
+                    i = chatActivityEnterView.n3;
+                } else {
+                    i = chatActivityEnterView.m3;
+                }
+                chatActivityEnterView.s4 = Math.min(height, M + i);
+            }
+            if (chatActivityEnterView.H7 == null) {
+                chatActivityEnterView.V0.getLayoutParams().height = chatActivityEnterView.s4;
+            }
+            chatActivityEnterView.V0.setLayerType(2, null);
+            bvaVar.requestLayout();
+            if (chatActivityEnterView.i6) {
+                bvaVar.setForeground(new jc1(chatActivityEnterView));
+            }
+            this.b = (int) chatActivityEnterView.getTranslationY();
+            e02 e02Var = chatActivityEnterView.O3;
+            if (e02Var != null) {
+                e02Var.c1();
+            }
+        }
+    }
+
+    public final long e(kd3 kd3Var, boolean z, boolean z2, int i) {
+        int i2;
+        byte[] bArr = (byte[]) this.c;
+        if (!this.a) {
+            if (!kd3Var.c(bArr, 0, 1, z)) {
+                return -1L;
+            }
+            int i3 = bArr[0] & 255;
+            int i4 = 0;
+            while (true) {
+                if (i4 < 8) {
+                    if ((d[i4] & i3) != 0) {
+                        i2 = i4 + 1;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            this.b = i2;
+            if (i2 != -1) {
+                this.a = true;
+            } else {
+                xpb.d("No valid varint length mask found");
+                return 0L;
+            }
+        }
+        int i5 = this.b;
+        if (i5 > i) {
+            this.a = false;
+            return -2L;
+        }
+        if (i5 != 1) {
+            kd3Var.c(bArr, 1, i5 - 1, false);
+        }
+        this.a = false;
+        return b(this.b, z2, bArr);
+    }
+
+    public final void f(Bitmap bitmap) {
+        WeakReference weakReference;
+        int i;
+        if (bitmap != null) {
+            weakReference = new WeakReference(bitmap);
+        } else {
+            weakReference = null;
+        }
+        this.c = weakReference;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            i = bitmap.getGenerationId();
+        } else {
+            i = 0;
+        }
+        this.b = i;
+        this.a = true;
+    }
+
+    public klc() {
+        this.c = new byte[8];
     }
 }

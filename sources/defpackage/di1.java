@@ -1,56 +1,103 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public final class di1 extends na {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class di1 implements RequestDelegate {
+    public final byte a;
+    public final xkc b;
 
-    public di1(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public di1(xkc xkcVar, byte b) {
+        this.a = b;
+        this.b = xkcVar;
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && di1.class == obj.getClass()) {
-                di1 di1Var = (di1) obj;
-                TL_stories.Boost boost = di1Var.d;
-                boolean z2 = di1Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = di1Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
+    @Override
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.ChannelParticipant channelParticipant;
+        byte b = this.a;
+        final xkc xkcVar = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new ei1(tLObject, xkcVar, tL_error));
+                return;
+            case 1:
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipant) {
+                    channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject).participant;
+                } else {
+                    channelParticipant = null;
                 }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == di1Var.g) {
-                        return true;
+                xkcVar.a(channelParticipant);
+                return;
+            case 2:
+                am.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        boolean z;
+                        byte b2 = r3;
+                        xkc xkcVar2 = xkcVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
+                                    xkcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    return;
+                                } else {
+                                    xkcVar2.a(0L);
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    rx6.d0(djc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!rx6.d0(djc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        rx6.d0(djc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                xkcVar2.a(Boolean.valueOf(z));
+                                return;
+                        }
                     }
-                    return false;
-                }
-                return true;
-            }
-            return false;
+                });
+                return;
+            default:
+                am.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        boolean z;
+                        byte b2 = r3;
+                        xkc xkcVar2 = xkcVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
+                                    xkcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    return;
+                                } else {
+                                    xkcVar2.a(0L);
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    rx6.d0(djc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!rx6.d0(djc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        rx6.d0(djc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                xkcVar2.a(Boolean.valueOf(z));
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public di1(int i, String str) {
-        super(i, false);
-        this.c = str;
     }
 }

@@ -1,79 +1,65 @@
 package defpackage;
+public final class e26 {
+    public static final e26 d = new e26();
+    public final wo3 a = new wo3((byte) 14);
+    public final psf b = oqd.a;
+    public final no6 c = new no6((byte) 23);
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-import java.util.List;
-public final class e26 implements kv3 {
-    public final byte a;
-    public String b;
-
-    public e26(String str) {
-        this.a = (byte) 0;
-        str.getClass();
-        this.b = str;
-    }
-
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
-    @Override
-    public final int A(int i) {
-        return -1;
-    }
-
-    @Override
-    public final boolean C(int i) {
-        return false;
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(c(it.next()));
-                }
+    public final Object a(v26 v26Var, String str) {
+        byte b;
+        v26Var.getClass();
+        jac jacVar = new jac(str);
+        Object l = new vtf(this, icd.c, jacVar, v26Var.d()).l(v26Var);
+        String str2 = (String) jacVar.f;
+        int i = jacVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                jacVar.b = i2;
+                b = vyd.a(charAt);
+                break;
             }
-        } catch (IOException e) {
-            w47.b(e);
+            i = i2;
         }
+        jacVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        jac.m(jacVar, "Expected EOF after parsing, but had " + str.charAt(jacVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    public final String b(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
-    }
-
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b;
-            default:
-                return super.toString();
+    public final String b(v26 v26Var, Object obj) {
+        char[] cArr;
+        Object removeLast;
+        v26Var.getClass();
+        fl1 fl1Var = new fl1((byte) 1);
+        el1 el1Var = el1.c;
+        synchronized (el1Var) {
+            jt jtVar = el1Var.a;
+            cArr = null;
+            if (jtVar.isEmpty()) {
+                removeLast = null;
+            } else {
+                removeLast = jtVar.removeLast();
+            }
+            char[] cArr2 = (char[]) removeLast;
+            if (cArr2 != null) {
+                el1Var.b -= cArr2.length;
+                cArr = cArr2;
+            }
+        }
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        fl1Var.b = cArr;
+        try {
+            new k40(new w41(fl1Var, (byte) 3), this, icd.c, new k40[icd.n.h()]).j(v26Var, obj);
+            return fl1Var.toString();
+        } finally {
+            fl1Var.b();
         }
     }
 }

@@ -1,53 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class ip8 extends ap8 {
-    public final pa7 b;
-    public final RadialProgress2 c;
+import android.content.Context;
+import android.view.ActionMode;
+import java.util.ArrayList;
+public final class ip8 extends qp8 {
+    public final lp8 G;
 
-    public ip8(pa7 pa7Var) {
-        this.b = pa7Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = pa7Var.F0();
-        if (pa7.X2(F0)) {
-            TLRPC.PhotoSize x = hf4.x(F0.thumbs, bm.M(22.0f), true, null, false);
-            radialProgress2.j(hf4.x(F0.thumbs, bm.M(44.0f), true, x, true), x, F0, pa7Var);
-        } else {
-            String t0 = pa7.t0(F0, true);
-            if (!TextUtils.isEmpty(t0)) {
-                radialProgress2.h(t0);
-            } else {
-                radialProgress2.i(null, null, null);
-            }
+    public ip8(lp8 lp8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = lp8Var;
+    }
+
+    @Override
+    public final void j(boolean z) {
+        this.G.d.p0(this, z);
+    }
+
+    @Override
+    public final void k(qp8 qp8Var) {
+        this.G.d.q0(qp8Var);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        np8 np8Var = this.G.d;
+        if (arrayList.isEmpty()) {
+            return false;
         }
-        radialProgress2.g(nwb.Ze, nwb.af, nwb.ld, nwb.md);
+        zz zzVar = this.d;
+        zzVar.getText().replace(zzVar.getSelectionStart(), zzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < np8Var.n) {
+            for (int length = np8Var.w.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = np8Var.w;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            np8Var.w[i] = (CharSequence) arrayList.remove(0);
+            np8Var.E++;
+            i++;
+        }
+        np8Var.w0();
+        np8Var.h0 = (np8Var.o0 + i) - 1;
+        np8Var.b.f();
+        return true;
     }
 
     @Override
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    public final void h(zz zzVar, ActionMode actionMode) {
     }
 }

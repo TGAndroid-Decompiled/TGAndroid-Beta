@@ -1,13 +1,13 @@
 package defpackage;
-public final class il2 implements x0a {
-    public final x0a a;
+public final class il2 implements o0a {
+    public final o0a a;
     public final boolean b;
     public boolean c;
     public final jl2 d;
 
-    public il2(jl2 jl2Var, x0a x0aVar, boolean z) {
+    public il2(jl2 jl2Var, o0a o0aVar, boolean z) {
         this.d = jl2Var;
-        this.a = x0aVar;
+        this.a = o0aVar;
         this.b = z;
     }
 
@@ -45,27 +45,27 @@ public final class il2 implements x0a {
     }
 
     @Override
-    public final int o(dq4 dq4Var, bc3 bc3Var, int i) {
+    public final int r(bq4 bq4Var, zb3 zb3Var, int i) {
         jl2 jl2Var = this.d;
         if (jl2Var.b()) {
             return -3;
         }
         if (this.c) {
-            bc3Var.setFlags(4);
+            zb3Var.setFlags(4);
             return -4;
         }
         long t = jl2Var.t();
-        int o = this.a.o(dq4Var, bc3Var, i);
-        if (jl2Var.h != -9223372036854775807L && o != -3) {
+        int r = this.a.r(bq4Var, zb3Var, i);
+        if (jl2Var.h != -9223372036854775807L && r != -3) {
             jl2Var.h = -9223372036854775807L;
         }
-        if (o == -5) {
+        if (r == -5) {
             long j = jl2Var.n;
             long j2 = jl2Var.r;
-            ur4 ur4Var = (ur4) dq4Var.c;
-            ur4Var.getClass();
-            int i2 = ur4Var.S;
-            int i3 = ur4Var.R;
+            sr4 sr4Var = (sr4) bq4Var.c;
+            sr4Var.getClass();
+            int i2 = sr4Var.S;
+            int i3 = sr4Var.R;
             if (i3 != 0 || i2 != 0) {
                 if (j != 0) {
                     i3 = 0;
@@ -73,20 +73,20 @@ public final class il2 implements x0a {
                 if (j2 != Long.MIN_VALUE) {
                     i2 = 0;
                 }
-                tr4 a = ur4Var.a();
+                rr4 a = sr4Var.a();
                 a.Q = i3;
                 a.R = i2;
-                dq4Var.c = new ur4(a);
+                bq4Var.c = new sr4(a);
             }
             return -5;
         }
         long j3 = jl2Var.r;
-        if (j3 != Long.MIN_VALUE && ((o == -4 && bc3Var.e >= j3) || (o == -3 && t == Long.MIN_VALUE && !bc3Var.d))) {
-            bc3Var.clear();
-            bc3Var.setFlags(4);
+        if (j3 != Long.MIN_VALUE && ((r == -4 && zb3Var.e >= j3) || (r == -3 && t == Long.MIN_VALUE && !zb3Var.d))) {
+            zb3Var.clear();
+            zb3Var.setFlags(4);
             this.c = true;
             return -4;
         }
-        return o;
+        return r;
     }
 }

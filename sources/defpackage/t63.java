@@ -1,91 +1,204 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.view.animation.Interpolator;
-import android.view.animation.PathInterpolator;
-public final class t63 implements Interpolator {
-    public static final t63 f = new t63(0.25d, 0.1d, 0.25d, 1.0d);
-    public static final t63 g = new t63(0.0d, 0.0d, 0.58d, 1.0d);
-    public static final t63 h = new t63(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final t63 i = new t63(0.42d, 0.0d, 1.0d, 1.0d);
-    public static final t63 j = new t63(0.42d, 0.0d, 0.58d, 1.0d);
-    public static final t63 k = new t63(0.34d, 1.56d, 0.64d, 1.0d);
-    public static final PathInterpolator l;
-    public final PointF a;
-    public final PointF b;
-    public final PointF c;
-    public final PointF d;
-    public final PointF e;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.SpannedString;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class t63 {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String K;
+    public static final String L;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public final CharSequence a;
+    public final Layout.Alignment b;
+    public final Layout.Alignment c;
+    public final Bitmap d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final float h;
+    public final int i;
+    public final float j;
+    public final float k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final float o;
+    public final int p;
+    public final float q;
+    public final int r;
 
     static {
-        new PathInterpolator(x4f.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
-        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
-        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
+        new t63("", null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+        String str = nkc.a;
+        s = "0";
+        t = "h";
+        u = "1";
+        v = "2";
+        w = "3";
+        x = "i";
+        y = "4";
+        z = "5";
+        A = "6";
+        B = "7";
+        C = "8";
+        D = "9";
+        E = "a";
+        F = "b";
+        G = "c";
+        H = "d";
+        I = "e";
+        J = "f";
+        K = "g";
+        L = "j";
     }
 
-    public t63(float f2, float f3, float f4, float f5) {
-        PointF pointF = new PointF(f2, f3);
-        PointF pointF2 = new PointF(f4, f5);
-        this.c = new PointF();
-        this.d = new PointF();
-        this.e = new PointF();
-        float f6 = pointF.x;
-        if (f6 >= 0.0f && f6 <= 1.0f) {
-            float f7 = pointF2.x;
-            if (f7 >= 0.0f && f7 <= 1.0f) {
-                this.a = pointF;
-                this.b = pointF2;
-                return;
+    public t63(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
+        boolean z3;
+        if (charSequence == null) {
+            bitmap.getClass();
+        } else {
+            if (bitmap == null) {
+                z3 = true;
+            } else {
+                z3 = false;
             }
-            jh6.j("endX value must be in the range [0, 1]");
-            throw null;
+            g5f.f(z3);
         }
-        jh6.j("startX value must be in the range [0, 1]");
-        throw null;
-    }
-
-    @Override
-    public final float getInterpolation(float f2) {
-        PointF pointF;
-        PointF pointF2;
-        PointF pointF3;
-        PointF pointF4;
-        PointF pointF5;
-        int i2 = 1;
-        float f3 = f2;
-        while (true) {
-            pointF = this.b;
-            pointF2 = this.a;
-            pointF3 = this.c;
-            pointF4 = this.d;
-            pointF5 = this.e;
-            if (i2 >= 14) {
-                break;
-            }
-            float f4 = pointF2.x * 3.0f;
-            pointF5.x = f4;
-            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
-            pointF4.x = f5;
-            float f6 = (1.0f - pointF5.x) - f5;
-            pointF3.x = f6;
-            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
-            if (Math.abs(f7) < 0.001d) {
-                break;
-            }
-            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
-            i2++;
+        if (charSequence instanceof Spanned) {
+            this.a = SpannedString.valueOf(charSequence);
+        } else if (charSequence != null) {
+            this.a = charSequence.toString();
+        } else {
+            this.a = null;
         }
-        float f8 = pointF2.y * 3.0f;
-        pointF5.y = f8;
-        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
-        pointF4.y = f9;
-        float f10 = (1.0f - pointF5.y) - f9;
-        pointF3.y = f10;
-        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
+        this.b = alignment;
+        this.c = alignment2;
+        this.d = bitmap;
+        this.e = f;
+        this.f = i;
+        this.g = i2;
+        this.h = f2;
+        this.i = i3;
+        this.j = f4;
+        this.k = f5;
+        this.l = z2;
+        this.m = i5;
+        this.n = i4;
+        this.o = f3;
+        this.p = i6;
+        this.q = f6;
+        this.r = i7;
     }
 
-    public t63(double d, double d2, double d3, double d4) {
-        this((float) d, (float) d2, (float) d3, (float) d4);
+    public final Bundle a() {
+        kz9[] kz9VarArr;
+        ptb[] ptbVarArr;
+        lwc[] lwcVarArr;
+        Bundle bundle = new Bundle();
+        CharSequence charSequence = this.a;
+        if (charSequence != null) {
+            bundle.putCharSequence(s, charSequence);
+            if (charSequence instanceof Spanned) {
+                Spanned spanned = (Spanned) charSequence;
+                String str = v73.a;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (kz9 kz9Var : (kz9[]) spanned.getSpans(0, spanned.length(), kz9.class)) {
+                    kz9Var.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString(kz9.c, kz9Var.a);
+                    bundle2.putInt(kz9.d, kz9Var.b);
+                    arrayList.add(v73.a(spanned, kz9Var, 1, bundle2));
+                }
+                for (ptb ptbVar : (ptb[]) spanned.getSpans(0, spanned.length(), ptb.class)) {
+                    ptbVar.getClass();
+                    Bundle bundle3 = new Bundle();
+                    bundle3.putInt(ptb.d, ptbVar.a);
+                    bundle3.putInt(ptb.e, ptbVar.b);
+                    bundle3.putInt(ptb.f, ptbVar.c);
+                    arrayList.add(v73.a(spanned, ptbVar, 2, bundle3));
+                }
+                for (mn5 mn5Var : (mn5[]) spanned.getSpans(0, spanned.length(), mn5.class)) {
+                    arrayList.add(v73.a(spanned, mn5Var, 3, null));
+                }
+                for (lwc lwcVar : (lwc[]) spanned.getSpans(0, spanned.length(), lwc.class)) {
+                    lwcVar.getClass();
+                    Bundle bundle4 = new Bundle();
+                    bundle4.putString(lwc.b, lwcVar.a);
+                    arrayList.add(v73.a(spanned, lwcVar, 4, bundle4));
+                }
+                if (!arrayList.isEmpty()) {
+                    bundle.putParcelableArrayList(t, arrayList);
+                }
+            }
+        }
+        bundle.putSerializable(u, this.b);
+        bundle.putSerializable(v, this.c);
+        bundle.putFloat(y, this.e);
+        bundle.putInt(z, this.f);
+        bundle.putInt(A, this.g);
+        bundle.putFloat(B, this.h);
+        bundle.putInt(C, this.i);
+        bundle.putInt(D, this.n);
+        bundle.putFloat(E, this.o);
+        bundle.putFloat(F, this.j);
+        bundle.putFloat(G, this.k);
+        bundle.putBoolean(I, this.l);
+        bundle.putInt(H, this.m);
+        bundle.putInt(J, this.p);
+        bundle.putFloat(K, this.q);
+        bundle.putInt(L, this.r);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && t63.class == obj.getClass()) {
+                t63 t63Var = (t63) obj;
+                if (TextUtils.equals(this.a, t63Var.a) && this.b == t63Var.b && this.c == t63Var.c) {
+                    Bitmap bitmap = t63Var.d;
+                    Bitmap bitmap2 = this.d;
+                    if (bitmap2 == null) {
+                        if (bitmap != null) {
+                            return false;
+                        }
+                    } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
+                        return false;
+                    }
+                    if (this.e == t63Var.e && this.f == t63Var.f && this.g == t63Var.g && this.h == t63Var.h && this.i == t63Var.i && this.j == t63Var.j && this.k == t63Var.k && this.l == t63Var.l && this.m == t63Var.m && this.n == t63Var.n && this.o == t63Var.o && this.p == t63Var.p && this.q == t63Var.q && this.r == t63Var.r) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
     }
 }

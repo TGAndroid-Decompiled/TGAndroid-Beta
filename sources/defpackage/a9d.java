@@ -1,51 +1,58 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class a9d {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class a9d extends c9d {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public static boolean a(z58 z58Var) {
-        String n = z58Var.n(StandardCharsets.UTF_8);
-        if (n != null && n.startsWith("WEBVTT")) {
-            return true;
-        }
-        return false;
+    public a9d(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
-        }
-        throw new NumberFormatException("Percentages must end with %");
+    @Override
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
     }
 
-    public static long c(String str) {
-        String str2 = wkc.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
-        }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() == 3) {
-                j2 += Long.parseLong(trim);
-            } else {
-                jh6.j("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
-            }
-        }
-        return j2 * 1000;
+    @Override
+    public final void b() {
+        this.e.discardDisplayList();
     }
 
-    public static void d(z58 z58Var) {
-        int i = z58Var.b;
-        if (a(z58Var)) {
-            return;
+    @Override
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a9d.c(android.graphics.Canvas, float):void");
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
         }
-        z58Var.N(i);
-        throw c68.a("Expected WEBVTT. Got " + z58Var.n(StandardCharsets.UTF_8), null);
+        this.e.setUseCompositingLayer(z, null);
     }
 }

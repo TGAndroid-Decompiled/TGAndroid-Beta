@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class rwc extends AnimatorListenerAdapter {
-    public final vd2 a;
-    public final q97 b;
-    public final swc c;
+import android.media.VolumeProvider;
+public final class rwc extends VolumeProvider {
+    public final z04 a;
 
-    public rwc(swc swcVar, vd2 vd2Var, q97 q97Var) {
-        this.c = swcVar;
-        this.a = vd2Var;
-        this.b = q97Var;
+    public rwc(z04 z04Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = z04Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        q97 q97Var = this.b;
-        ArrayList arrayList = q97Var.a;
-        swc swcVar = this.c;
-        arrayList.remove(swcVar);
-        q97Var.a();
-        q97Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = swcVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
-        }
+    public final void onAdjustVolume(int i) {
+        z04 z04Var = this.a;
+        ((e55) ((wo3) z04Var.f).d).a.post(new c55(z04Var, i, (byte) 1));
+    }
+
+    @Override
+    public final void onSetVolumeTo(int i) {
+        z04 z04Var = this.a;
+        ((e55) ((wo3) z04Var.f).d).a.post(new c55(z04Var, i, (byte) 0));
     }
 }

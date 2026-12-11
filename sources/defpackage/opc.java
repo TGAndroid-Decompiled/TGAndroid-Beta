@@ -1,20 +1,23 @@
 package defpackage;
-public final class opc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final byte e;
 
-    public opc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+import android.view.ContentInfo;
+import android.view.View;
+import j$.util.Objects;
+public abstract class opc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
     }
 
-    public final void a(android.view.View r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.opc.a(android.view.View, java.lang.Object):void");
+    public static fy2 b(View view, fy2 fy2Var) {
+        ContentInfo e = fy2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
+        }
+        if (performReceiveContent == e) {
+            return fy2Var;
+        }
+        return new fy2(new dy2(performReceiveContent));
     }
 }

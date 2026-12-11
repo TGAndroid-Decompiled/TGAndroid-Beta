@@ -1,17 +1,10 @@
 package defpackage;
-public final class j6f implements sy7 {
-    public static final j6f a = new Object();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+public abstract class j6f {
+    public static tw5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            tw5 tw5Var = tw5.d;
+            return tw5.d;
         }
-        throw new ClassCastException();
+        return new tw5(i, i2 - 1, 1);
     }
 }

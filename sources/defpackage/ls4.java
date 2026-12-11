@@ -1,69 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class ls4 extends FrameLayout implements fwb {
-    public final iwb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+import android.os.Bundle;
+public final class ls4 {
+    public final os4 a;
 
-    public ls4(Context context, iwb iwbVar) {
-        super(context);
-        this.a = iwbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131232067);
-        addView(imageView, k1f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(kh6.M0(2131751124, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, k1f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public ls4(os4 os4Var) {
+        this.a = os4Var;
     }
 
-    public final int a(float f) {
-        return vo2.o(nwb.w0(nwb.Ll, this.a), (int) (f * 255.0f));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(nwb.Ll));
-    }
-
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
-        }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            nwb.H1(imageView.getBackground(), a(0.1f), true);
+    public final void a() {
+        Bundle bundle;
+        os4 os4Var = this.a;
+        os4Var.h0.f();
+        kqd.b(os4Var);
+        Bundle bundle2 = os4Var.b;
+        if (bundle2 != null) {
+            bundle = bundle2.getBundle("registryState");
         } else {
-            imageView.setBackground(nwb.f0(a(0.1f), 1, -1));
+            bundle = null;
         }
+        os4Var.h0.g(bundle);
     }
 }

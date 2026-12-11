@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class dp2 extends kr5 {
+public final class dp2 extends jr5 {
     public final String b;
     public final String c;
     public final String d;
@@ -29,7 +29,7 @@ public final class dp2 extends kr5 {
 
     public final int hashCode() {
         int i;
-        int i2 = lu2.i(lu2.i(527, 31, this.b), 31, this.c);
+        int i2 = ku2.i(ku2.i(527, 31, this.b), 31, this.c);
         String str = this.d;
         if (str != null) {
             i = str.hashCode();

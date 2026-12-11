@@ -1,10 +1,13 @@
 package defpackage;
+public final class l0f {
+    public final byte a;
+    public final Object b;
 
-import java.util.logging.Logger;
-public abstract class l0f {
-    public static final int a = 0;
+    public l0f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    static {
-        Logger.getLogger(l0f.class.getName());
+    private final void a(int i) {
     }
 }

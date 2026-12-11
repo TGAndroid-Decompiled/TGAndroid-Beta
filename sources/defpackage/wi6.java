@@ -1,41 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wi6 implements RequestDelegate {
+import android.location.Location;
+import org.telegram.messenger.Utilities;
+public final class wi6 implements tv2 {
     public final byte a;
-    public final ej6 b;
+    public final dj6 b;
 
-    public wi6(ej6 ej6Var, byte b) {
+    public wi6(dj6 dj6Var, byte b) {
         this.a = b;
-        this.b = ej6Var;
+        this.b = dj6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        ej6 ej6Var = this.b;
+        dj6 dj6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    ej6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
-            case 1:
-                if (tL_error == null) {
-                    ej6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                dj6Var.m((Location) obj);
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ej6Var.getMessagesController().X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                Integer num = (Integer) obj;
+                dj6Var.getClass();
+                int intValue = num.intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue == 2) {
+                            Utilities.d.b(new ui6(dj6Var, (byte) 3));
+                            return;
+                        }
+                        return;
+                    }
+                    Utilities.d.b(new xi6(dj6Var, num, (byte) 0));
                     return;
                 }
-                ej6Var.getClass();
+                Utilities.d.b(new cjc((byte) 25, dj6Var, true));
                 return;
         }
     }

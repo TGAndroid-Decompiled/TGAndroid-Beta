@@ -1,191 +1,153 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.TextView;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.v;
-public final class oe6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+import org.telegram.messenger.ImageReceiver;
+public final class oe6 extends ViewGroup {
+    public int E;
+    public boolean F;
+    public final pe6 G;
+    public final long a;
+    public boolean b;
+    public long c;
+    public final ImageReceiver d;
+    public final TextView e;
+    public final qq3 f;
+    public final Paint h;
+    public final fn n;
+    public final fn r;
+    public final RectF s;
+    private final Path w;
+    public int x;
+    public int y;
 
-    public oe6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public oe6(pe6 pe6Var, Context context, long j) {
+        super(context);
+        this.G = pe6Var;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        r63 r63Var = r63.h;
+        this.n = new fn(this, 0L, 320L, r63Var);
+        this.r = new fn(this, 0L, 320L, r63Var);
+        this.s = new RectF();
+        this.w = new Path();
+        this.a = j;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setIncludeFontPadding(false);
+        addView(textView);
+        qq3 qq3Var = new qq3(textView);
+        this.f = qq3Var;
+        qq3Var.c(-9717249, -1, true);
+        imageReceiver.q0(am.M(11.0f));
+        paint.setColor(-13946053);
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pe6 pe6Var = (pe6) obj;
-                pe6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pe6Var.invalidateSelf();
-                return;
-            case 1:
-                wc8 wc8Var = (wc8) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wc8Var.c.setAlpha(floatValue);
-                wc8Var.a.setAlpha(bm.U1(0.0f, 0.5f, floatValue));
-                wc8Var.invalidate();
-                return;
-            case 2:
-                ((kf6) obj).invalidate();
-                return;
-            case 3:
-                df6 df6Var = (df6) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                Drawable drawable = df6Var.e;
-                if (drawable != null) {
-                    drawable.setAlpha((int) (bm.U1(df6Var.f, 1.0f, floatValue2) * 255.0f));
-                    df6Var.h.invalidate();
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float e = this.n.e(false, this.y);
+        float e2 = this.r.e(false, this.E);
+        RectF rectF = this.s;
+        float f = 0.0f;
+        rectF.set(0.0f, 0.0f, e, e2);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, am.M(14.0f), am.M(14.0f), Path.Direction.CW);
+        canvas.drawPath(this.w, this.h);
+        if (Build.VERSION.SDK_INT >= 29) {
+            pe6 pe6Var = this.G;
+            if (pe6Var.b != null && canvas.isHardwareAccelerated()) {
+                View view = this;
+                float f2 = 0.0f;
+                while (true) {
+                    if (view != pe6Var.d) {
+                        f += view.getX();
+                        f2 += view.getY();
+                        ViewParent parent = view.getParent();
+                        if (!(parent instanceof View)) {
+                            break;
+                        }
+                        view = (View) parent;
+                    } else {
+                        z = true;
+                        break;
+                    }
                 }
-                return;
-            case 4:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                df6 df6Var2 = (df6) ((cx4) obj).b;
-                Drawable drawable2 = df6Var2.e;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (bm.U1(1.0f, df6Var2.f, floatValue3) * 255.0f));
-                    df6Var2.h.invalidate();
-                    return;
+                if (z) {
+                    canvas.save();
+                    canvas.clipPath(this.w);
+                    canvas.translate(-f, -f2);
+                    float f3 = pe6Var.c;
+                    canvas.scale(f3, f3);
+                    canvas.drawRenderNode(pe6Var.b);
+                    canvas.restore();
                 }
-                return;
-            case 5:
-                ((qi6) obj).v0();
-                return;
-            case 6:
-                ((dk8) obj).L.f0.invalidate();
-                return;
-            case 7:
-                ((mp7) obj).invalidate();
-                return;
-            case 8:
-                lw7 lw7Var = (lw7) obj;
-                lw7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                lw7Var.invalidate();
-                return;
-            case 9:
-                t28 t28Var = (t28) obj;
-                t28Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t28Var.invalidate();
-                return;
-            case 10:
-                i38 i38Var = (i38) obj;
-                i38Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i38Var.invalidate();
-                return;
-            case 11:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                passcodeActivity.w.setAlpha(floatValue4);
-                passcodeActivity.w.setTranslationY((1.0f - floatValue4) * bm.M(230.0f) * 0.75f);
-                passcodeActivity.fragmentView.requestLayout();
-                return;
-            case 12:
-                b78 b78Var = ((u68) obj).d;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b78Var.b0 = floatValue5;
-                b78Var.h(floatValue5);
-                return;
-            case 13:
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                TextView[] textViewArr = ((fe8) obj).c;
-                textViewArr[0].setAlpha(floatValue6);
-                float f = 1.0f - floatValue6;
-                textViewArr[0].setTranslationY((-bm.M(4.0f)) * f);
-                textViewArr[1].setAlpha(f);
-                textViewArr[1].setTranslationY(floatValue6 * bm.M(4.0f));
-                return;
-            case 14:
-                ((xf8) obj).a();
-                return;
-            case 15:
-                PhotoViewer photoViewer = ((gk8) obj).d;
-                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.U1.invalidate();
-                return;
-            case 16:
-                PhotoViewer photoViewer2 = ((gk8) obj).d;
-                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer2.U1.invalidate();
-                return;
-            case 17:
-                ((PhotoViewer) ((ik8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-            case 18:
-                PhotoViewer photoViewer3 = ((v) obj).r;
-                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer3.H0();
-                return;
-            case 19:
-                ((yk8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 20:
-                em8 em8Var = (em8) obj;
-                em8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                em8Var.f();
-                return;
-            case 21:
-                pm8 pm8Var = (pm8) obj;
-                pm8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pm8Var.invalidate();
-                return;
-            case 22:
-                io2 io2Var = (io2) obj;
-                io2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                io2Var.invalidate();
-                return;
-            case 23:
-                ps8 ps8Var = (ps8) obj;
-                ps8Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ps8Var.f.invalidate();
-                ns8 ns8Var = ps8Var.h;
-                if (ns8Var != null) {
-                    ns8Var.invalidate();
-                    return;
-                }
-                return;
-            case 24:
-                lu8 lu8Var = (lu8) obj;
-                lu8Var.getClass();
-                lu8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lu8Var.e();
-                return;
-            case 25:
-                ku8 ku8Var = (ku8) obj;
-                ku8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ku8Var.invalidate();
-                return;
-            case 26:
-                ysc yscVar = (ysc) obj;
-                yscVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
-                fw8 fw8Var = yscVar.c;
-                fw8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M * yscVar.F));
-                fw8Var.requestLayout();
-                return;
-            case 27:
-                ProfileActivity profileActivity = ((by8) obj).D2;
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.T3();
-                return;
-            case 28:
-                ((ey8) obj).G.a.invalidate();
-                return;
-            default:
-                e09 e09Var = (e09) obj;
-                float[] fArr = e09Var.n;
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                e09Var.G = animatedFraction;
-                e09Var.e(true, bm.V1(animatedFraction, fArr));
-                return;
+            }
         }
+        canvas.save();
+        canvas.clipPath(this.w);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        this.d.h(canvas, null);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.K();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.e;
+        Layout layout = textView.getLayout();
+        int M = am.M(19.0f);
+        int i5 = 0;
+        if (layout != null && layout.getLineCount() > 0) {
+            i5 = layout.getLineBaseline(0);
+        }
+        int i6 = M - i5;
+        textView.layout(am.M(32.0f), i6, textView.getMeasuredWidth() + am.M(32.0f), textView.getMeasuredHeight() + i6);
+        this.d.i0(am.M(4.0f), am.M(3.0f), am.M(22.0f), am.M(22.0f));
+        setPivotX(0.0f);
+        setPivotY(i4 - i2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - am.M(44.0f)), Integer.MIN_VALUE);
+        TextView textView = this.e;
+        textView.measure(makeMeasureSpec, 0);
+        this.y = am.M(44.0f) + textView.getMeasuredWidth();
+        int e = xz6.e(8.0f, textView.getMeasuredHeight(), am.M(28.0f));
+        this.E = e;
+        setMeasuredDimension(size, e);
+        if (!this.F) {
+            this.F = true;
+            this.n.e(true, this.y);
+            this.r.e(true, this.E);
+        }
+        invalidate();
     }
 }

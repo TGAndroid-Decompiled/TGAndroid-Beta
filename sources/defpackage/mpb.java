@@ -1,9 +1,7 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.MediaRouter2;
-public abstract class mpb {
-    public static MediaRouter2 a(Context context) {
-        return MediaRouter2.getInstance(context);
-    }
+import android.content.BroadcastReceiver;
+public abstract class mpb extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

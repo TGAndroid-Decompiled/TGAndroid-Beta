@@ -1,4 +1,38 @@
 package defpackage;
-public interface i93 {
-    int read(byte[] bArr, int i, int i2);
+
+import org.telegram.ui.DataSettingsActivity;
+public final class i93 implements Runnable {
+    public final byte a;
+    public final DataSettingsActivity b;
+
+    public i93(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
+    }
+
+    @Override
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                return;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.t0(r9 == true ? 1 : 0);
+                    return;
+                }
+                return;
+            default:
+                i81.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                i93 i93Var = new i93(dataSettingsActivity2, (byte) 1);
+                am.g3(i93Var, 100L);
+                i81.e0(new vcc(dataSettingsActivity2, i93Var, System.currentTimeMillis(), (byte) 1));
+                return;
+        }
+    }
 }

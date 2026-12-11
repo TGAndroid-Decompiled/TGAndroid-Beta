@@ -1,29 +1,19 @@
 package defpackage;
-public final class phc implements rz2, sz2 {
-    public static final phc a = new Object();
+
+import android.view.View;
+public final class phc extends View {
+    public int a;
 
     @Override
-    public final Object fold(Object obj, tv4 tv4Var) {
-        return tv4Var.invoke(obj, this);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    @Override
-    public final rz2 get(sz2 sz2Var) {
-        return xme.a(this, sz2Var);
-    }
-
-    @Override
-    public final tz2 minusKey(sz2 sz2Var) {
-        return xme.b(this, sz2Var);
-    }
-
-    @Override
-    public final tz2 plus(tz2 tz2Var) {
-        return xme.c(this, tz2Var);
-    }
-
-    @Override
-    public final sz2 getKey() {
-        return this;
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        requestLayout();
     }
 }

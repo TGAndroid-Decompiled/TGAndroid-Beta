@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zqe extends c4 {
-    public static final Parcelable.Creator<zqe> CREATOR = new mce((byte) 27);
-    public final int a;
-    public final int b;
-
-    public zqe(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        r7f.s(parcel, r);
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+public abstract class zqe {
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                hod.g("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
+        }
+        return null;
     }
 }

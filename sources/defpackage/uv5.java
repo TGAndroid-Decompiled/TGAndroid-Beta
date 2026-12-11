@@ -2,45 +2,16 @@ package defpackage;
 
 import android.content.ClipDescription;
 import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-public final class uv5 implements vv5 {
-    public final InputContentInfo a;
+public interface uv5 {
+    Uri e();
 
-    public uv5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
+    void g();
 
-    @Override
-    public final Uri e() {
-        return this.a.getContentUri();
-    }
+    ClipDescription getDescription();
 
-    @Override
-    public final void g() {
-        this.a.requestPermission();
-    }
+    Uri h();
 
-    @Override
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
+    Object l();
 
-    @Override
-    public final Uri h() {
-        return this.a.getLinkUri();
-    }
-
-    @Override
-    public final Object l() {
-        return this.a;
-    }
-
-    @Override
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public uv5(Object obj) {
-        this.a = (InputContentInfo) obj;
-    }
+    void n();
 }

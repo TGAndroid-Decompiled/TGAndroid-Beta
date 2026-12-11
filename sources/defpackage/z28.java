@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class z28 {
-    public static final int a = 0;
+
+import android.graphics.fonts.Font;
+public final class z28 {
+    public Font a;
+    public String b;
+    public String c;
 }

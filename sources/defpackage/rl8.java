@@ -1,8 +1,10 @@
 package defpackage;
-public final class rl8 {
-    public final boolean a;
 
-    public rl8(boolean z) {
-        this.a = z;
-    }
+import android.view.TextureView;
+public interface rl8 {
+    void B(ca7 ca7Var);
+
+    void l(ca7 ca7Var);
+
+    TextureView v();
 }

@@ -1,112 +1,53 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ro9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ro9 implements Runnable {
+    public final byte a;
+    public final xt9 b;
 
-    public ro9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(nwb.I.o());
+    public ro9(xt9 xt9Var, byte b) {
+        this.a = b;
+        this.b = xt9Var;
     }
 
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = bm.M(12.0f);
-        float M2 = bm.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.w();
+                return;
+            default:
+                xt9 xt9Var = this.b;
+                xt9Var.H = null;
+                wl0 wl0Var = xt9Var.y;
+                if (wl0Var != null) {
+                    TL_iv.PageBlock pageBlock = wl0Var.b;
+                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
+                        String obj = xt9Var.f.getText().toString();
+                        if (!obj.equals(xt9Var.I)) {
+                            wl0 wl0Var2 = xt9Var.y;
+                            String str = ((TL_iv.pageBlockPreformatted) wl0Var2.b).language;
+                            int i = xt9Var.J + 1;
+                            xt9Var.J = i;
+                            yq2 yq2Var = new yq2(xt9Var, i, wl0Var2, obj, (byte) 6);
+                            qu8 qu8Var = lm2.a;
+                            SpannableString spannableString = new SpannableString(obj);
+                            String b = qu8.b(str);
+                            if (!b.isEmpty() && spannableString.length() != 0) {
+                                lm2.a.d(spannableString.toString(), b, new l92(spannableString, yq2Var, (byte) 8));
+                                return;
+                            } else {
+                                am.f3(new bc2(yq2Var, spannableString, (byte) 20));
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        this.b.setShadowLayer(M, 0.0f, M2, nwb.r1(f, -16777216));
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro9.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
     }
 }

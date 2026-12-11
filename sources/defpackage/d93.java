@@ -1,19 +1,23 @@
 package defpackage;
-public final class d93 extends h2 {
-    public static final so4 e;
 
-    static {
-        cb4 cb4Var = new cb4(d93.class, "DataEntryUrlBox.java");
-        e = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+import java.io.Serializable;
+import java.util.Iterator;
+public final class d93 extends ez2 {
+    public Serializable a;
+    public Iterator b;
+    public Object c;
+    public final psf d;
+    public int e;
+
+    public d93(psf psfVar, ez2 ez2Var) {
+        super(ez2Var);
+        this.d = psfVar;
     }
 
     @Override
-    public final long getContentSize() {
-        return 4L;
-    }
-
-    public final String toString() {
-        nq1.s(cb4.b(e, this, this));
-        return "DataEntryUrlBox[]";
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.P(null, null, this);
     }
 }

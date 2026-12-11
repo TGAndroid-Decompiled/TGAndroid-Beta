@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class on5 {
+public final class on5 extends q7d {
 }

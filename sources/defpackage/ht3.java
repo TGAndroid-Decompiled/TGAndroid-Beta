@@ -1,72 +1,107 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-public final class ht3 implements glc {
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+public final class ht3 implements Runnable {
     public final byte a;
-    public final lt3 b;
+    public final zk7 b;
+    public final it3 c;
 
-    public ht3(lt3 lt3Var, byte b) {
+    public ht3(zk7 zk7Var, it3 it3Var, byte b) {
         this.a = b;
-        this.b = lt3Var;
+        this.b = zk7Var;
+        this.c = it3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        File file;
-        File file2;
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
         byte b = this.a;
-        lt3 lt3Var = this.b;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        it3 it3Var = this.c;
+        zk7 zk7Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    pgb a = ((kt3) arrayList.get(i)).a();
-                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
-                        arrayList3.add(a);
-                    } else {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
+                try {
+                    try {
+                        sQLiteDatabase2 = zk7Var.b;
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
                     }
+                    if (sQLiteDatabase2 != null) {
+                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
+                        it3Var.b(nativeByteBuffer);
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
+                        it3Var.b(nativeByteBuffer2);
+                        sQLitePreparedStatement.bindLong(1, it3Var.a);
+                        sQLitePreparedStatement.bindLong(2, it3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
+                        if (it3Var.G) {
+                            i = 1;
+                        } else if (it3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer2.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
                 }
-                lt3Var.c(arrayList3);
-                lt3Var.f = false;
-                lt3Var.e = true;
-                reb O1 = xi7.s1(lt3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    qeb qebVar = new qeb(O1, (pgb) obj2);
-                    O1.c(qebVar.K, qebVar, O1.b, false);
-                }
-                dv7.f(O1.a).k(330, new Object[0]);
-                return;
             default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                lt3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    pgb a2 = ((kt3) arrayList5.get(i3)).a();
-                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
-                        arrayList7.add(a2);
-                    } else {
-                        lt3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
+                try {
+                    try {
+                        sQLiteDatabase = zk7Var.b;
+                    } catch (Exception e2) {
+                        lf4.g(e2, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
                     }
+                    if (sQLiteDatabase != null) {
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
+                        it3Var.b(nativeByteBuffer3);
+                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
+                        it3Var.b(nativeByteBuffer4);
+                        sQLitePreparedStatement.bindLong(1, it3Var.a);
+                        sQLitePreparedStatement.bindLong(2, it3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
+                        if (it3Var.G) {
+                            i = 1;
+                        } else if (it3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer4.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th2;
                 }
-                lt3Var.c(arrayList7);
-                lt3Var.d = false;
-                lt3Var.c = true;
-                dv7.f(lt3Var.a).k(333, new Object[0]);
-                return;
         }
     }
 }

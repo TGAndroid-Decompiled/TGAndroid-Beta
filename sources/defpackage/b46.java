@@ -1,26 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-public final class b46 extends mz3 {
-    public final o46 z1;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class b46 extends dcb {
+    public final l46 A0;
 
-    public b46(o46 o46Var, Context context, o36 o36Var) {
-        super(o36Var, context, false, false);
-        this.z1 = o46Var;
+    public b46(l46 l46Var, Context context, PointF pointF, float f, float f2, wua wuaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, wuaVar, document, obj);
+        this.A0 = l46Var;
     }
 
     @Override
-    public final boolean z0(Integer num) {
-        if (num.intValue() == 6) {
-            qd1 qd1Var = this.z1.z1;
-            if (qd1Var != null && qd1Var.c()) {
-                return true;
-            }
-            return false;
-        } else if (num.intValue() == 2) {
-            return true;
-        } else {
-            return false;
+    public final void q(z99 z99Var) {
+        PhotoViewer photoViewer = ((vj8) this.A0).T1;
+        tnc tncVar = photoViewer.G2;
+        if (tncVar == null) {
+            return;
         }
+        long S = tncVar.S();
+        long j = photoViewer.t8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
+        }
+        z99Var.Q(S - j2);
     }
 }

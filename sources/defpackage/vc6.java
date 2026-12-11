@@ -1,7 +1,10 @@
 package defpackage;
-public abstract class vc6 extends ql0 {
-    @Override
-    public void a(ozd ozdVar) {
-        ozdVar.k(this);
+public final class vc6 {
+    public final uc6 a;
+    public final int b;
+
+    public vc6(uc6 uc6Var, int i) {
+        this.a = uc6Var;
+        this.b = i;
     }
 }

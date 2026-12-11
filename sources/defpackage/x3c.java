@@ -1,31 +1,38 @@
 package defpackage;
-public enum x3c extends g5c {
+public enum x3c extends a5c {
     public x3c() {
-        super("Rcdata", 2);
+        super("CommentStart", 44);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char i = ul1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        q2cVar.h(ul1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        q2cVar.g(new i2c());
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a2c a2cVar = k2cVar.n;
+        char d = rl1Var.d();
+        z3c z3cVar = a5c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                v2c v2cVar = a5c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        a2cVar.e.append(d);
+                        k2cVar.c = z3cVar;
                         return;
                     }
+                    k2cVar.l(this);
+                    k2cVar.i();
+                    k2cVar.c = v2cVar;
+                    return;
                 }
-                q2cVar.a(g5c.s);
+                k2cVar.m(this);
+                k2cVar.i();
+                k2cVar.c = v2cVar;
                 return;
             }
-            q2cVar.a(g5c.d);
+            k2cVar.c = a5c.j0;
             return;
         }
-        q2cVar.m(this);
-        ul1Var.a();
-        q2cVar.f((char) 65533);
+        k2cVar.m(this);
+        a2cVar.e.append((char) 65533);
+        k2cVar.c = z3cVar;
     }
 }

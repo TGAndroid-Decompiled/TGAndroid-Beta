@@ -1,6 +1,6 @@
 package defpackage;
 public interface pr {
-    void s(int i);
+    void g0(int i);
 
-    void v(int i);
+    void y0(int i);
 }

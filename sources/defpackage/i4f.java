@@ -1,12 +1,12 @@
 package defpackage;
-public abstract class i4f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+public final class i4f extends tde {
+    public final void c(boolean z) {
+        b();
+        q4f.n((q4f) this.b, z);
+    }
+
+    public final void d(int i) {
+        b();
+        q4f.o((q4f) this.b, i);
     }
 }

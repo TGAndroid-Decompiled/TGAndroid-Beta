@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface aed extends IInterface {
+public abstract class aed extends idd implements bed {
+    public static final int i = 0;
 }

@@ -1,89 +1,94 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public abstract class z8b {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+import android.os.Bundle;
+import android.view.View;
+public final class z8b implements oe9, za4 {
+    public final cab a;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        if (alignmentArr.length >= 5) {
-            return alignmentArr[4];
-        }
-        return Layout.Alignment.ALIGN_OPPOSITE;
+    public z8b(cab cabVar) {
+        this.a = cabVar;
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
-        boolean z2;
-        int offsetForHorizontal;
-        TextUtils.TruncateAt truncateAt2;
-        SpannableStringBuilder spannableStringBuilder = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(spannableStringBuilder, "\n") - 1;
-                if (indexOf > 0) {
-                    spannableStringBuilder = SpannableStringBuilder.valueOf(spannableStringBuilder.subSequence(0, indexOf)).append((CharSequence) "…");
-                }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
+    @Override
+    public final boolean d(int i, View view) {
+        final cab cabVar = this.a;
+        ce[] ceVarArr = cabVar.h0;
+        h9b h9bVar = cabVar.X;
+        int i2 = h9bVar.J;
+        if (i >= i2 && i <= h9bVar.K) {
+            final ca7 ca7Var = ((z9b) cabVar.z0.get(i - i2)).b;
+            if (!ca7Var.x4()) {
+                uz5 K = uz5.K(cabVar, view);
+                K.b(2131232388, jh6.M0(2131743120, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        ca7 ca7Var2 = ca7Var;
+                        cab cabVar2 = cabVar;
+                        switch (b) {
+                            case 0:
+                                cabVar2.presentFragment(new nc7(ca7Var2));
+                                return;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", cabVar2.b);
+                                bundle.putInt("message_id", ca7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                cabVar2.presentFragment(new hw1(bundle), false);
+                                return;
+                        }
+                    }
+                }, false);
+                K.b(2131232265, jh6.M0(2131743121, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        ca7 ca7Var2 = ca7Var;
+                        cab cabVar2 = cabVar;
+                        switch (b) {
+                            case 0:
+                                cabVar2.presentFragment(new nc7(ca7Var2));
+                                return;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", cabVar2.b);
+                                bundle.putInt("message_id", ca7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                cabVar2.presentFragment(new hw1(bundle), false);
+                                return;
+                        }
+                    }
+                }, false);
+                K.Z(cabVar.T.a1(view, false));
+                K.c0();
+                return true;
             }
         } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
-                    } else if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
-                    } else {
-                        i4++;
-                    }
-                }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                if (lineLeft != 0.0f) {
-                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineLeft);
-                } else {
-                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineWidth);
-                }
-                if (lineWidth < i2 - bm.M(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder2.append((CharSequence) "…");
-                StaticLayout.Builder includePad = StaticLayout.Builder.obtain(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false);
-                if (((bn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), bn.class)).length > 0) {
-                    truncateAt2 = null;
-                } else {
-                    truncateAt2 = truncateAt;
-                }
-                return includePad.setEllipsize(truncateAt2).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
+            int i3 = h9bVar.V;
+            if (i >= i3 && i <= h9bVar.W) {
+                ((v9b) cabVar.R.get(i - i3)).c(cabVar.a, cabVar, ceVarArr, true);
+                return true;
+            }
+            int i4 = h9bVar.S;
+            if (i >= i4 && i <= h9bVar.T) {
+                ((v9b) cabVar.P.get(i - i4)).c(cabVar.a, cabVar, ceVarArr, true);
+                return true;
+            }
+            int i5 = h9bVar.Y;
+            if (i >= i5 && i <= h9bVar.Z) {
+                ((v9b) cabVar.Q.get(i - i5)).c(cabVar.a, cabVar, ceVarArr, true);
+                return true;
             }
         }
-        mf4.g(e, z2);
-        return null;
+        return false;
     }
 
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
+    @Override
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        this.a.u0();
+    }
+
+    @Override
+    public final void I(float f, int i) {
     }
 }

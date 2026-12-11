@@ -1,17 +1,15 @@
 package defpackage;
-public final class j74 extends l74 {
-    public final gc1 c;
-    public final n74 d;
+public final class j74 extends k74 {
+    public final w0c c;
 
-    public j74(n74 n74Var, long j, gc1 gc1Var) {
+    public j74(long j, w0c w0cVar) {
         super(j);
-        this.d = n74Var;
-        this.c = gc1Var;
+        this.c = w0cVar;
     }
 
     @Override
     public final void run() {
-        this.c.C(this.d);
+        this.c.run();
     }
 
     @Override

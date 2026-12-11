@@ -1,64 +1,70 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-public final class s28 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final ia9 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final dtb g;
-    public boolean h;
-    public final gn i;
-    public final gn j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+public final class s28 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public s28(t28 t28Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        ucd ucdVar = Utilities.c;
-        this.b = Utilities.l(ucdVar.nextFloat());
-        this.c = Utilities.l(ucdVar.nextFloat());
+    public s28(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, am.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int E = zr8.E(16.0f, getHeight(), 2);
+            boolean z = jh6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(am.M(7.0f), E, am.M(23.0f), am.M(16.0f) + E);
+            } else {
+                drawable.setBounds(getWidth() - am.M(23.0f), E, getWidth() - am.M(7.0f), am.M(16.0f) + E);
+            }
+            this.b.draw(canvas);
+        }
+    }
+
+    public void setCurrent(boolean z) {
+        float f;
+        this.a = z;
         if (z) {
-            int[] iArr = t28Var.f;
-            ia9 ia9Var = new ia9(iArr[ucdVar.nextInt(iArr.length)], bm.M(70.0f), bm.M(70.0f));
-            this.d = ia9Var;
-            ia9Var.N(view);
-            ia9Var.F(true);
-            ia9Var.G(0);
-            ia9Var.start();
+            float f2 = 12.0f;
+            if (jh6.a0) {
+                f = 27.0f;
+            } else {
+                f = 12.0f;
+            }
+            int M = am.M(f);
+            int M2 = am.M(6.0f);
+            if (!jh6.a0) {
+                f2 = 27.0f;
+            }
+            setPadding(M, M2, am.M(f2), am.M(6.0f));
+            setBackground(awb.d(0, awb.b(1090519039), am.M(32.0f)));
+        } else {
+            setPadding(am.M(24.0f), am.M(14.0f), am.M(24.0f), am.M(14.0f));
+            setBackground(awb.d(0, awb.b(-14145495), 0.0f));
         }
-        TLObject b2 = xi7.s1(i).b2(j);
-        zc0 zc0Var = new zc0((iwb) null);
-        zc0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.i0(bm.M(2.0f), bm.M(2.0f), bm.M(14.0f), bm.M(14.0f));
-        imageReceiver.q0(bm.M(7.0f));
-        imageReceiver.U(b2, zc0Var, null);
-        view.addOnAttachStateChangeListener(new id(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.I();
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(2131232548);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        wo2 wo2Var = new wo2(2131232782, 0);
-        wo2Var.H = 0.875f;
-        spannableStringBuilder.setSpan(wo2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) kh6.E(i2, ','));
-        this.g = new dtb(spannableStringBuilder, 10.0f, bm.q1("fonts/num.otf"));
-        gn gnVar = new gn(2000L, view, new LinearInterpolator());
-        this.i = gnVar;
-        gnVar.e(true, 0.0f);
-        gnVar.e(false, 1.0f);
-        this.j = new gn(view, 350L, 240L, t63.h);
+        invalidate();
     }
 }

@@ -1,51 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
-public final class hia extends c4 {
-    public static final Parcelable.Creator<hia> CREATOR = new n3e((byte) 4);
-    public final dz6 a;
-    public String b;
-    public final JSONObject c;
+import org.telegram.ui.SessionsActivity;
+public final class hia implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
 
-    public hia(dz6 dz6Var, JSONObject jSONObject) {
-        this.a = dz6Var;
-        this.c = jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hia)) {
-            return false;
-        }
-        hia hiaVar = (hia) obj;
-        if (!q26.a(this.c, hiaVar.c)) {
-            return false;
-        }
-        return m4f.a(this.a, hiaVar.a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    public hia(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.c;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.q0(z);
+                return;
+            default:
+                sessionsActivity.q0(z);
+                return;
         }
-        this.b = jSONObject;
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 2, this.a, i);
-        r7f.l(parcel, 3, this.b);
-        r7f.s(parcel, r);
     }
 }

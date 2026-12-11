@@ -1,9 +1,9 @@
 package defpackage;
-public enum zee implements x1f {
-    REASON_UNKNOWN(0),
-    REASON_MISSING(1),
-    REASON_UPGRADE(2),
-    REASON_INVALID(3);
+public enum zee implements o1f {
+    MODE_UNKNOWN(0),
+    MODE_ACCURATE(1),
+    MODE_FAST(2),
+    MODE_SELFIE(3);
     
     public final byte a;
 

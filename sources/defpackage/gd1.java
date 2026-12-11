@@ -1,31 +1,31 @@
 package defpackage;
-public final class gd1 implements glc {
+public final class gd1 implements xkc {
     public final byte a;
-    public final wjb b;
+    public final rjb b;
 
-    public gd1(wjb wjbVar, byte b) {
+    public gd1(rjb rjbVar, byte b) {
         this.a = b;
-        this.b = wjbVar;
+        this.b = rjbVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        wjb wjbVar = this.b;
+        rjb rjbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                wjbVar.setPeriod(num.intValue());
-                glc glcVar = wjbVar.B1;
-                if (glcVar != null) {
-                    glcVar.a(num);
+                rjbVar.setPeriod(num.intValue());
+                xkc xkcVar = rjbVar.B1;
+                if (xkcVar != null) {
+                    xkcVar.a(num);
                     return;
                 }
                 return;
             default:
-                glc glcVar2 = wjbVar.C1;
-                if (glcVar2 != null) {
-                    glcVar2.a(num);
+                xkc xkcVar2 = rjbVar.C1;
+                if (xkcVar2 != null) {
+                    xkcVar2.a(num);
                     return;
                 }
                 return;

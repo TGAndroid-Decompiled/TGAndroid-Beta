@@ -2,13 +2,13 @@ package defpackage;
 
 import android.view.View;
 import android.view.ViewPropertyAnimator;
-public final class xk4 extends je3 {
+public final class xk4 extends he3 {
     @Override
-    public final void D(ig9 ig9Var) {
-        View view = ig9Var.a;
+    public final void D(zf9 zf9Var) {
+        View view = zf9Var.a;
         ViewPropertyAnimator animate = view.animate();
-        this.A.add(ig9Var);
-        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new k22(this, ig9Var, animate, view, (byte) 3)).start();
+        this.A.add(zf9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new g22(this, zf9Var, animate, view, (byte) 3)).start();
     }
 
     @Override
@@ -32,9 +32,9 @@ public final class xk4 extends je3 {
     }
 
     @Override
-    public final void p(ig9 ig9Var) {
-        super.p(ig9Var);
-        View view = ig9Var.a;
+    public final void p(zf9 zf9Var) {
+        super.p(zf9Var);
+        View view = zf9Var.a;
         view.setScaleX(0.0f);
         view.setScaleY(0.0f);
     }

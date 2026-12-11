@@ -1,62 +1,56 @@
 package defpackage;
+public final class tqb {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
-public final class tqb extends TableLayout {
-    public final iwb a;
-    public final vqb b;
-
-    public tqb(vqb vqbVar, Context context, iwb iwbVar) {
-        super(context);
-        this.b = vqbVar;
-        this.a = iwbVar;
+    public final int a(int i) {
+        float f;
+        if (i <= 0) {
+            return Integer.MAX_VALUE;
+        }
+        int i2 = 0;
+        for (float f2 : this.f) {
+            if (f2 <= i) {
+                i2++;
+            } else {
+                i2 += (int) Math.ceil((f2 * 1.12f) / f);
+            }
+        }
+        return Math.max(1, i2);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        float f;
-        int left;
-        Path path3;
-        vqb vqbVar = this.b;
-        RectF rectF = vqbVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = vqbVar.s;
-        path.rewind();
-        path2 = vqbVar.s;
-        path2.addRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = vqbVar.r;
-        paint.setColor(vo2.f(0.1f, nwb.w0(nwb.d7, this.a), -1));
-        paint.setStrokeWidth(bm.M(1.0f));
-        float height = getHeight();
-        if (vqbVar.E.getVisibility() == 0) {
-            f = 5.0f;
-        } else {
-            f = 4.0f;
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
         }
-        float f2 = height / f;
-        for (int i = 1; i <= 4; i++) {
-            float f3 = f2 * i;
-            canvas.drawLine(0.0f, f3, getWidth(), f3, paint);
-        }
-        boolean z = kh6.a0;
-        TextView textView = vqbVar.e;
-        if (z) {
-            left = textView.getRight();
-        } else {
-            left = textView.getLeft();
-        }
-        float f4 = left;
-        canvas.drawLine(f4, 0.0f, f4, getHeight(), paint);
-        paint.setStrokeWidth(bm.M(2.0f));
-        path3 = vqbVar.s;
-        canvas.drawPath(path3, paint);
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

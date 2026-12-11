@@ -1,18 +1,3 @@
 package defpackage;
-public final class zgf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public zgf(d3f d3fVar) {
-        this.a = d3fVar.a;
-        this.b = d3fVar.b;
-        this.c = d3fVar.c;
-        this.d = d3fVar.d;
-        this.e = d3fVar.e;
-        this.f = d3fVar.f;
-    }
+public final class zgf extends hsf {
 }

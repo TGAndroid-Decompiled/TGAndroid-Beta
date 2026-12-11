@@ -31,26 +31,26 @@ public final class bo implements ValueAnimator.AnimatorUpdateListener {
                 hoVar.invalidateSelf();
                 return;
             case 1:
-                int T0 = bm.T0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                la9 la9Var = ((mh5) obj).f;
-                la9Var.setColorFilter(new PorterDuffColorFilter(T0, PorterDuff.Mode.SRC_IN));
-                nwb.H1(la9Var.getDrawable(), T0 & 620756991, true);
+                int T0 = am.T0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
+                ca9 ca9Var = ((mh5) obj).f;
+                ca9Var.setColorFilter(new PorterDuffColorFilter(T0, PorterDuff.Mode.SRC_IN));
+                jwb.H1(ca9Var.getDrawable(), T0 & 620756991, true);
                 return;
             case 2:
-                o46 o46Var = (o46) obj;
+                l46 l46Var = (l46) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o46Var.k1.a = vo2.f(floatValue, i2, i);
-                o46Var.C0.invalidate();
+                l46Var.k1.a = vo2.f(floatValue, i2, i);
+                l46Var.C0.invalidate();
                 return;
             case 3:
-                y48 y48Var = (y48) obj;
+                m48 m48Var = (m48) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y48Var.a1.a = vo2.f(floatValue2, i2, i);
-                y48Var.t0.invalidate();
+                m48Var.a1.a = vo2.f(floatValue2, i2, i);
+                m48Var.t0.invalidate();
                 return;
             case 4:
                 ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
-                int i3 = ScrollSlidingTextTabStrip.p0;
+                int i3 = ScrollSlidingTextTabStrip.q0;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 scrollSlidingTextTabStrip.a0 = i2 * floatValue3;
                 scrollSlidingTextTabStrip.b0 = i * floatValue3;
@@ -59,13 +59,13 @@ public final class bo implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 float animatedFraction = valueAnimator.getAnimatedFraction();
-                fdb fdbVar = (fdb) ((ik8) obj).b;
-                fdbVar.i1.setAlpha(animatedFraction);
-                fdbVar.m1.setAlpha(animatedFraction);
+                adb adbVar = (adb) ((zj8) obj).b;
+                adbVar.i1.setAlpha(animatedFraction);
+                adbVar.m1.setAlpha(animatedFraction);
                 if (i2 != 0) {
                     int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    fdbVar.L0(i + i4);
-                    fdbVar.i1.setTranslationY(i4);
+                    adbVar.L0(i + i4);
+                    adbVar.i1.setTranslationY(i4);
                     return;
                 }
                 return;

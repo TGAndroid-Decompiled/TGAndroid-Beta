@@ -1,58 +1,49 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class cj5 implements Runnable {
-    public final byte a;
-    public final ej5 b;
-    public final String c;
-    public final int d;
+public final class cj5 implements f3a {
+    public final dj5 a;
 
-    public cj5(ej5 ej5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = ej5Var;
-        this.c = str;
-        this.d = i;
+    public cj5(dj5 dj5Var) {
+        this.a = dj5Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                ej5 ej5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (ej5Var.e != null) {
-                    ej5Var.e = null;
-                    bm.f3(new cj5(ej5Var, str, i, (byte) 1));
-                    return;
-                }
-                return;
-            default:
-                ej5 ej5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                ej5Var2.e = null;
-                if (!we2.T(ej5Var2.x.L1) && ej5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(ej5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new av6(ej5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    ej5Var2.h = false;
-                }
-                p3a p3aVar = ej5Var2.d;
-                boolean w = we2.w(3, ej5Var2.x.L1);
-                if (we2.T(ej5Var2.x.L1)) {
-                    j = ej5Var2.x.L1.id;
-                } else {
-                    j = 0;
-                }
-                p3aVar.g(str2, w, false, true, false, j, false, 2, i2);
-                return;
+    public final boolean A1(int i) {
+        return true;
+    }
+
+    @Override
+    public final vn6 D0() {
+        return this.a.x.U1;
+    }
+
+    @Override
+    public final vn6 W0() {
+        return null;
+    }
+
+    @Override
+    public final void o(int i) {
+        dj5 dj5Var = this.a;
+        ej5 ej5Var = dj5Var.x;
+        if (i >= 0 && i == dj5Var.n && !dj5Var.h) {
+            boolean z = true;
+            int i2 = dj5Var.f - 1;
+            if (ej5Var.p1.getVisibility() != 0) {
+                z = false;
+            }
+            dj5Var.f();
+            if (dj5Var.f > i2) {
+                ej5Var.E0(i2);
+            }
+            if (!dj5Var.d.e() && ej5Var.j1.X0()) {
+                ej5Var.p1.e(false, z);
+            }
         }
+    }
+
+    @Override
+    public final void X1(ArrayList arrayList) {
     }
 }

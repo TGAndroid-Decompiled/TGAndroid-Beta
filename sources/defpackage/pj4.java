@@ -19,11 +19,11 @@ public final class pj4 extends View {
     public StaticLayout M;
     public StaticLayout N;
     public CharSequence O;
-    public xm P;
+    public wm P;
     public StaticLayout Q;
-    public xm R;
+    public wm R;
     public StaticLayout S;
-    public xm T;
+    public wm T;
     public StaticLayout U;
     public boolean V;
     public boolean W;
@@ -49,7 +49,7 @@ public final class pj4 extends View {
     public boolean m0;
     public boolean n;
     public final rj4 n0;
-    public xm r;
+    public wm r;
     public StaticLayout s;
     public int w;
     public boolean x;
@@ -78,7 +78,7 @@ public final class pj4 extends View {
             return;
         }
         AnimatorSet animatorSet = new AnimatorSet();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, bm.M(f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, am.M(f));
         ofFloat.addUpdateListener(new ij4(this, (byte) 1));
         animatorSet.playTogether(ofFloat);
         animatorSet.setDuration(50L);
@@ -104,23 +104,23 @@ public final class pj4 extends View {
         } else {
             i = 0;
         }
-        this.r = bn.update(i, this, this.r, this.s);
+        this.r = an.update(i, this, this.r, this.s);
         if (this.b.g) {
             i2 = 26;
         } else {
             i2 = 0;
         }
-        this.P = bn.update(i2, this, this.P, this.Q);
+        this.P = an.update(i2, this, this.P, this.Q);
         if (this.b.g) {
             i3 = 26;
         } else {
             i3 = 0;
         }
-        this.R = bn.update(i3, this, this.R, this.S);
+        this.R = an.update(i3, this, this.R, this.S);
         if (!this.b.g) {
             i4 = 0;
         }
-        this.T = bn.update(i4, this, this.T, this.U);
+        this.T = an.update(i4, this, this.T, this.U);
     }
 
     @Override
@@ -140,10 +140,10 @@ public final class pj4 extends View {
             this.a = null;
         }
         invalidate();
-        bn.release(this, this.r);
-        bn.release(this, this.P);
-        bn.release(this, this.R);
-        bn.release(this, this.T);
+        an.release(this, this.r);
+        an.release(this, this.P);
+        an.release(this, this.R);
+        an.release(this, this.T);
     }
 
     @Override
@@ -165,7 +165,7 @@ public final class pj4 extends View {
         }
         accessibilityNodeInfo.setSelected(z);
         accessibilityNodeInfo.addAction(16);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, kh6.M0(2131754811, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, jh6.M0(2131754811, null)));
         if (this.b != null) {
             StringBuilder sb = new StringBuilder();
             sb.append(this.b.b);
@@ -177,7 +177,7 @@ public final class pj4 extends View {
             }
             if (i > 0) {
                 sb.append("\n");
-                sb.append(kh6.G(i, "AccDescrUnreadCount", new Object[0]));
+                sb.append(jh6.G(i, "AccDescrUnreadCount", new Object[0]));
             }
             accessibilityNodeInfo.setContentDescription(sb);
         }
@@ -185,6 +185,6 @@ public final class pj4 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
+        setMeasuredDimension(am.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
     }
 }

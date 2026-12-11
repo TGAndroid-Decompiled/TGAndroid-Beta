@@ -1,46 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class ka9 extends Drawable {
-    public final byte a;
-    public final byte b;
-    public final la9 c;
+import java.io.InputStream;
+public final class ka9 extends r61 {
+    public final long d;
 
-    public ka9(la9 la9Var, int i, int i2) {
-        this.c = la9Var;
-        this.a = i;
-        this.b = i2;
+    public ka9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long e() {
+        return this.d - this.b;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect rect = bm.Q;
-        int centerX = getBounds().centerX();
-        float f = this.a;
-        int M = centerX - (bm.M(f) / 2);
-        int centerY = getBounds().centerY();
-        float f2 = this.b;
-        rect.set(M, centerY - (bm.M(f2) / 2), (bm.M(f) / 2) + getBounds().centerX(), (bm.M(f2) / 2) + getBounds().centerY());
-        la9 la9Var = this.c;
-        la9Var.c.j0(rect);
-        la9Var.c.h(canvas, null);
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
+        }
+        return super.read(bArr, i, i2);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.c.c.setAlpha(i / 255.0f);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.c.p1 = colorFilter;
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

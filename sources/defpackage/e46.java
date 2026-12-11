@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class e46 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final o46 b;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class e46 extends ji9 {
+    public final Bitmap F;
+    public final vj8 G;
 
-    public e46(o46 o46Var, byte b) {
-        this.a = b;
-        this.b = o46Var;
+    public e46(vj8 vj8Var, Context context, x48 x48Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, x48Var, bitmap, null, null);
+        this.G = vj8Var;
+        this.F = bitmap2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        o46 o46Var = this.b;
-        switch (b) {
-            case 0:
-                o46Var.J1.setTranslationY(0.0f);
-                return;
-            default:
-                o46Var.M1 = false;
-                o46Var.J1.setTranslationY(0.0f);
-                o46Var.d0();
-                return;
+    public final void g(e21 e21Var) {
+        int indexOf = e21.a.indexOf(e21Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
         }
+        vj8 vj8Var = this.G;
+        vj8Var.T0.b(indexOf);
+        vj8Var.s(e21Var);
     }
 }

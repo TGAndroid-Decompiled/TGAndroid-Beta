@@ -1,34 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 public final class pp6 implements Runnable {
-    public final byte a;
-    public final aq6 b;
-    public final TLRPC.TL_chatInviteExported c;
-    public final TLRPC.TL_error d;
-    public final TLObject e;
-    public final boolean f;
+    public final zp6 a;
 
-    public pp6(aq6 aq6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
-        this.a = b;
-        this.b = aq6Var;
-        this.c = tL_chatInviteExported;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.f = z;
+    public pp6(zp6 zp6Var) {
+        this.a = zp6Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                aq6 aq6Var = this.b;
-                aq6Var.getNotificationCenter().d(new pp6(aq6Var, this.c, this.d, this.e, this.f, (byte) 1));
-                return;
-            default:
-                this.b.h0(this.c, this.d, this.e, this.f);
-                return;
+        zp6 zp6Var = this.a;
+        if (zp6Var.b == null) {
+            return;
         }
+        for (int i = 0; i < zp6Var.b.getChildCount(); i++) {
+            View childAt = zp6Var.b.getChildAt(i);
+            if (childAt instanceof wp6) {
+                wp6 wp6Var = (wp6) childAt;
+                if (wp6Var.J) {
+                    wp6Var.b(wp6Var.n, wp6Var.r);
+                }
+            }
+        }
+        am.g3(this, 500L);
     }
 }

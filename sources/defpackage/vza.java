@@ -1,68 +1,45 @@
 package defpackage;
-public final class vza implements Runnable {
-    public final byte a;
-    public final h3b b;
-    public final long c;
 
-    public vza(h3b h3bVar, long j, byte b) {
-        this.a = b;
-        this.b = h3bVar;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vza implements RequestDelegate {
+    public final byte a = 1;
+    public final d3b b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final Object f;
+
+    public vza(d3b d3bVar, long j, long j2, xkc xkcVar, long j3) {
+        this.b = d3bVar;
         this.c = j;
+        this.d = j2;
+        this.f = xkcVar;
+        this.e = j3;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        long j = this.c;
-        h3b h3bVar = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                h3bVar.T1(j);
-                return;
-            case 1:
-                h3bVar.T1(j);
-                return;
-            case 2:
-                tza tzaVar = h3bVar.p3;
-                h3bVar.v2(1, true, null);
-                if (j > 0) {
-                    bm.r(tzaVar);
-                    bm.f3(tzaVar);
-                    return;
-                }
-                return;
-            case 3:
-                h3bVar.T1(j);
-                return;
-            case 4:
-                h3bVar.T1(j);
-                return;
-            case 5:
-                h3bVar.P1(j);
-                return;
-            case 6:
-                h3bVar.T1(j);
-                return;
-            case 7:
-                m7b m7bVar = new m7b(h3bVar.getContext(), h3bVar.H0, this.c, 10, null, new fqa(h3bVar, new boolean[]{false}, (byte) 13), 0L);
-                m7bVar.setOnDismissListener(new q0b(h3bVar, (byte) 1));
-                m7bVar.show();
-                return;
-            case 8:
-                h3bVar.P1(j);
-                return;
-            case 9:
-                h3bVar.T1(j);
-                return;
-            case 10:
-                h3bVar.P1(j);
-                return;
-            case 11:
-                h3bVar.T1(j);
+                d3b d3bVar = this.b;
+                d3bVar.getClass();
+                am.f3(new g0b(d3bVar, (ce) obj, tLObject, this.c, this.d, this.e, tL_error));
                 return;
             default:
-                h3bVar.P1(j);
+                am.f3(new g0b(this.b, tLObject, this.c, this.d, (xkc) obj, tL_error, this.e));
                 return;
         }
+    }
+
+    public vza(d3b d3bVar, ce ceVar, long j, long j2, long j3) {
+        this.b = d3bVar;
+        this.f = ceVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

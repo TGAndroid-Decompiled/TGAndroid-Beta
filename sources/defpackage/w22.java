@@ -1,6 +1,14 @@
 package defpackage;
-
-import android.widget.FrameLayout;
-public abstract class w22 extends FrameLayout {
-    public y45 a;
+public final class w22 {
+    public CharSequence a;
+    public l62 b;
+    public CharSequence c;
+    public Runnable d;
+    public byte e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
 }

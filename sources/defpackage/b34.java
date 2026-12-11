@@ -1,22 +1,22 @@
 package defpackage;
+public final class b34 extends k6f {
+    public final y44 a;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class b34 extends gb5 {
-    public final a54 Q;
-
-    public b34(a54 a54Var) {
-        super(8);
-        this.Q = a54Var;
+    public b34(y44 y44Var) {
+        this.a = y44Var;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, fg9 fg9Var, int i) {
-        try {
-            oy3 oy3Var = new oy3((byte) 2, recyclerView.getContext(), this);
-            oy3Var.a = i;
-            v0(oy3Var);
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
+    public final void a() {
+        y44 y44Var = this.a;
+        y44Var.g0 = false;
+        y44Var.Q.I1();
+    }
+
+    @Override
+    public final void b() {
+        y44 y44Var = this.a;
+        y44Var.Q.I1();
+        y44Var.g0 = true;
     }
 }

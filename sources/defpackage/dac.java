@@ -1,12 +1,16 @@
 package defpackage;
-public final class dac {
-    public final boolean a;
-    public final String b;
-    public final iac c;
-    public final short d;
-    public final byte[] e;
+public interface dac {
+    void a(long j, int i, int i2, int i3, cac cacVar);
 
-    public dac(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dac.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
-    }
+    void b(o58 o58Var, int i, int i2);
+
+    int c(g93 g93Var, int i, boolean z);
+
+    void d(long j);
+
+    void e(int i, o58 o58Var);
+
+    int f(g93 g93Var, int i, boolean z);
+
+    void g(sr4 sr4Var);
 }

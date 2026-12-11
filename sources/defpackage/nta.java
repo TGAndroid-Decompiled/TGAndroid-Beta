@@ -1,16 +1,3 @@
 package defpackage;
-
-import android.telephony.SubscriptionManager;
-import org.telegram.messenger.Utilities;
-public final class nta extends SubscriptionManager.OnSubscriptionsChangedListener {
-    public boolean a;
-
-    @Override
-    public final void onSubscriptionsChanged() {
-        if (this.a) {
-            this.a = false;
-        } else {
-            Utilities.d.b(new mta((byte) 0));
-        }
-    }
+public interface nta {
 }

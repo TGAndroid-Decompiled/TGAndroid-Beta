@@ -1,27 +1,290 @@
 package defpackage;
-public final class ec6 implements Runnable {
-    public final byte a;
-    public final fc6 b;
-    public final jc6 c;
 
-    public ec6(fc6 fc6Var, jc6 jc6Var, byte b) {
-        this.a = b;
-        this.b = fc6Var;
-        this.c = jc6Var;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.util.Pair;
+import android.view.View;
+import java.io.Serializable;
+import java.net.IDN;
+import java.util.ArrayList;
+import java.util.Locale;
+public final class ec6 {
+    public Object c;
+    public Object d;
+    public Serializable e = new ArrayList();
+    public int a = 0;
+    public Serializable f = new ArrayList();
+    public int b = 0;
+
+    public ec6(View view) {
+        this.c = view;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        jc6 jc6Var = this.c;
-        fc6 fc6Var = this.b;
-        switch (b) {
-            case 0:
-                fc6Var.l(jc6Var, false);
-                return;
-            default:
-                fc6Var.l(jc6Var, false);
-                return;
+    public static pg6 j(Layout layout, CharacterStyle characterStyle, float f) {
+        if (layout != null && characterStyle != null && (layout.getText() instanceof Spanned)) {
+            Spanned spanned = (Spanned) layout.getText();
+            xb6 xb6Var = new xb6(true);
+            int spanStart = spanned.getSpanStart(characterStyle);
+            int spanEnd = spanned.getSpanEnd(characterStyle);
+            xb6Var.d(layout, spanStart, f);
+            layout.getSelectionPath(spanStart, spanEnd, xb6Var);
+            pg6 pg6Var = new pg6();
+            pg6Var.l(xb6Var);
+            pg6Var.D = true;
+            pg6Var.j(4.0f);
+            pg6Var.k();
+            return pg6Var;
         }
+        return null;
+    }
+
+    public final void a(ic6 ic6Var, Object obj) {
+        ((ArrayList) this.e).add(new Pair(ic6Var, obj));
+        this.a++;
+        i(obj, true);
+    }
+
+    public final void b(pg6 pg6Var, Object obj) {
+        ((ArrayList) this.f).add(new Pair(pg6Var, obj));
+        this.b++;
+        i(obj, true);
+    }
+
+    public final k59 c() {
+        String str;
+        String str2;
+        if (this.a == 3) {
+            String str3 = (String) this.c;
+            boolean z = true;
+            if (TextUtils.isEmpty(str3)) {
+                str3 = "";
+            } else {
+                int indexOf = str3.indexOf(47);
+                if (indexOf >= 0) {
+                    str2 = str3.substring(0, indexOf);
+                    str = str3.substring(indexOf + 1);
+                } else {
+                    str = null;
+                    str2 = str3;
+                }
+                if (!TextUtils.isEmpty(str2) && str2.indexOf(58) < 0 && str2.indexOf(63) < 0 && str2.indexOf(35) < 0 && (str == null || (str.length() <= 128 && k59.g.matcher(str).matches()))) {
+                    try {
+                        String lowerCase = IDN.toASCII(str2, 3).toLowerCase(Locale.US);
+                        if (str == null) {
+                            str3 = lowerCase;
+                        } else {
+                            str3 = lowerCase + '/' + str;
+                        }
+                    } catch (IllegalArgumentException unused) {
+                    }
+                }
+            }
+            this.c = str3;
+            if (str3 == null || str3.indexOf(47) < 0) {
+                z = false;
+            }
+            String str4 = (String) this.f;
+            if (z) {
+                String b = k59.b(str4);
+                if (b == null) {
+                    b = ((String) this.f).toLowerCase(Locale.US);
+                }
+                this.f = b;
+            } else {
+                this.f = str4.toLowerCase(Locale.US);
+            }
+        }
+        return new k59(this);
+    }
+
+    public final void d() {
+        e(true);
+    }
+
+    public final void e(boolean z) {
+        ArrayList arrayList = (ArrayList) this.e;
+        if (z) {
+            for (int i = 0; i < this.a; i++) {
+                k(i);
+            }
+        } else if (this.a > 0) {
+            for (int i2 = 0; i2 < this.a; i2++) {
+                ((ic6) ((Pair) arrayList.get(i2)).first).c();
+                i(((Pair) arrayList.get(i2)).second, false);
+            }
+            arrayList.clear();
+            this.a = 0;
+            i(null, true);
+        }
+    }
+
+    public final void f() {
+        for (int i = 0; i < this.b; i++) {
+            n(i, true);
+        }
+    }
+
+    public final boolean g(Canvas canvas) {
+        int i = 0;
+        boolean z = false;
+        while (i < this.b) {
+            ((pg6) ((Pair) ((ArrayList) this.f).get(i)).first).draw(canvas);
+            i++;
+            z = true;
+        }
+        for (int i2 = 0; i2 < this.a; i2++) {
+            if (!((ic6) ((Pair) ((ArrayList) this.e).get(i2)).first).a(canvas) && !z) {
+                z = false;
+            } else {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    public final boolean h(Canvas canvas, Object obj) {
+        boolean z;
+        ArrayList arrayList = (ArrayList) this.e;
+        ArrayList arrayList2 = (ArrayList) this.f;
+        boolean z2 = false;
+        for (int i = 0; i < this.b; i++) {
+            if (((Pair) arrayList2.get(i)).second == obj) {
+                ((pg6) ((Pair) arrayList2.get(i)).first).draw(canvas);
+                z2 = true;
+            }
+        }
+        for (int i2 = 0; i2 < this.a; i2++) {
+            if (((Pair) arrayList.get(i2)).second == obj) {
+                if (!((ic6) ((Pair) arrayList.get(i2)).first).a(canvas) && !z2) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                z2 = z;
+            }
+        }
+        i(obj, false);
+        return z2;
+    }
+
+    public final void i(Object obj, boolean z) {
+        View view;
+        View view2;
+        if (obj instanceof View) {
+            ((View) obj).invalidate();
+        } else if (obj instanceof xw) {
+            xw xwVar = (xw) obj;
+            if (!xwVar.c && (view2 = xwVar.b) != null) {
+                view2.invalidate();
+            }
+        } else if (z && (view = (View) this.c) != null) {
+            view.invalidate();
+        }
+        dd2 dd2Var = (dd2) this.d;
+        if (dd2Var != null) {
+            dd2Var.run();
+        }
+    }
+
+    public final void k(int i) {
+        ArrayList arrayList = (ArrayList) this.e;
+        if (i >= 0 && i < this.a) {
+            Pair pair = (Pair) arrayList.get(i);
+            ic6 ic6Var = (ic6) pair.first;
+            if (ic6Var.p < 0) {
+                ic6Var.p = Math.max(ic6Var.o + ic6Var.q, SystemClock.elapsedRealtime());
+                i(pair.second, true);
+                am.g3(new dc6(this, ic6Var, (byte) 1), Math.max(0L, (ic6Var.p - SystemClock.elapsedRealtime()) + 175));
+            }
+        }
+    }
+
+    public final void l(ic6 ic6Var, boolean z) {
+        Pair pair;
+        ArrayList arrayList = (ArrayList) this.e;
+        if (ic6Var != null) {
+            int i = 0;
+            while (true) {
+                if (i < this.a) {
+                    if (((Pair) arrayList.get(i)).first == ic6Var) {
+                        pair = (Pair) arrayList.get(i);
+                        break;
+                    }
+                    i++;
+                } else {
+                    pair = null;
+                    break;
+                }
+            }
+            if (pair != null) {
+                if (z) {
+                    if (ic6Var.p < 0) {
+                        ic6Var.p = Math.max(ic6Var.o + ic6Var.q, SystemClock.elapsedRealtime());
+                        i(pair.second, true);
+                        am.g3(new dc6(this, ic6Var, (byte) 0), Math.max(0L, (ic6Var.p - SystemClock.elapsedRealtime()) + 175));
+                        return;
+                    }
+                    return;
+                }
+                arrayList.remove(pair);
+                ic6Var.c();
+                this.a = arrayList.size();
+                i(pair.second, true);
+            }
+        }
+    }
+
+    public final void m(pg6 pg6Var, boolean z) {
+        if (pg6Var != null) {
+            for (int i = 0; i < this.b; i++) {
+                if (((Pair) ((ArrayList) this.f).get(i)).first == pg6Var) {
+                    n(i, z);
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void n(int i, boolean z) {
+        Pair pair;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (i >= 0 && i < this.b && (pair = (Pair) arrayList.get(i)) != null) {
+            pg6 pg6Var = (pg6) pair.first;
+            if (z) {
+                if (!pg6Var.c()) {
+                    if (!pg6Var.d()) {
+                        pg6Var.a();
+                    }
+                    b76 b76Var = new b76(this, pg6Var, (byte) 9);
+                    long j = 0;
+                    if (pg6Var.c > 0) {
+                        j = 320 - (SystemClock.elapsedRealtime() - pg6Var.c);
+                    }
+                    am.g3(b76Var, j);
+                    return;
+                }
+                m(pg6Var, false);
+                return;
+            }
+            arrayList.remove(pair);
+            pg6Var.b = -1L;
+            pg6Var.c = -1L;
+            this.b = arrayList.size();
+            i(pair.second, true);
+        }
+    }
+
+    public final void o(int i) {
+        if (i == 0) {
+            i = 1;
+        }
+        this.a = i;
+    }
+
+    public ec6() {
     }
 }

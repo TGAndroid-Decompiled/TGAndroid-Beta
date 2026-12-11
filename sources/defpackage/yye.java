@@ -1,78 +1,97 @@
 package defpackage;
+public final class yye extends rfe {
+    private static final yye zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
-public abstract class yye {
-    public static Icon a(IconCompat iconCompat, Context context) {
-        Icon createWithBitmap;
-        switch (iconCompat.a) {
-            case -1:
-                return (Icon) iconCompat.b;
-            case 0:
-            default:
-                jh6.j("Unknown type");
-                return null;
-            case 1:
-                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
-                break;
-            case 2:
-                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
-                break;
-            case 3:
-                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
-                break;
-            case 4:
-                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
-                break;
-            case 5:
-                int i = Build.VERSION.SDK_INT;
-                Object obj = iconCompat.b;
-                if (i >= 26) {
-                    createWithBitmap = r10.b((Bitmap) obj);
-                    break;
-                } else {
-                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
-                    break;
-                }
-            case 6:
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 30) {
-                    createWithBitmap = ssa.d(iconCompat.j());
-                    break;
-                } else if (context != null) {
-                    InputStream k = iconCompat.k(context);
-                    if (k != null) {
-                        if (i2 >= 26) {
-                            createWithBitmap = r10.b(BitmapFactory.decodeStream(k));
-                            break;
-                        } else {
-                            createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
-                            break;
+    static {
+        yye yyeVar = new yye();
+        zzb = yyeVar;
+        rfe.k(yye.class, yyeVar);
+    }
+
+    public static void n(yye yyeVar, int i) {
+        yyeVar.zzd |= 128;
+        yyeVar.zzl = i;
+    }
+
+    public static void o(yye yyeVar, int i) {
+        yyeVar.zzd |= 256;
+        yyeVar.zzm = i;
+    }
+
+    public static void p(yye yyeVar, int i) {
+        yyeVar.zzd |= 8;
+        yyeVar.zzh = i;
+    }
+
+    public static void q(yye yyeVar, long j) {
+        yyeVar.zzd |= 16;
+        yyeVar.zzi = j;
+    }
+
+    public static void r(yye yyeVar, long j) {
+        yyeVar.zzd |= 32;
+        yyeVar.zzj = j;
+    }
+
+    public static void s(yye yyeVar) {
+        yyeVar.zzd |= 512;
+        yyeVar.zzn = 772604006L;
+    }
+
+    public static void t(yye yyeVar, String str) {
+        str.getClass();
+        yyeVar.zzd |= 4;
+        yyeVar.zzg = str;
+    }
+
+    public static void u(yye yyeVar) {
+        yyeVar.zzd |= 64;
+        yyeVar.zzk = false;
+    }
+
+    public static void v(yye yyeVar) {
+        yyeVar.zzd |= 1;
+        yyeVar.zze = "8.0.0";
+    }
+
+    public static void w(yye yyeVar, String str) {
+        yyeVar.zzd |= 2;
+        yyeVar.zzf = str;
+    }
+
+    public static nye x() {
+        return (nye) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
                         }
-                    } else {
-                        pb5.p(iconCompat.j(), "Cannot load adaptive icon from uri: ");
-                        return null;
+                        throw null;
                     }
-                } else {
-                    t32.c(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
-                    return null;
+                    return new tde(zzb);
                 }
+                return new yye();
+            }
+            return new ioe(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
         }
-        ColorStateList colorStateList = iconCompat.g;
-        if (colorStateList != null) {
-            createWithBitmap.setTintList(colorStateList);
-        }
-        PorterDuff.Mode mode = iconCompat.h;
-        if (mode != IconCompat.k) {
-            createWithBitmap.setTintMode(mode);
-        }
-        return createWithBitmap;
+        return (byte) 1;
     }
 }

@@ -1,28 +1,32 @@
 package defpackage;
 
 import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 public final class ik7 implements Runnable {
-    public final byte a;
-    public final ml7 b;
-    public final int c;
-    public final ArrayList d;
+    public final zk7 a;
+    public final int b;
+    public final ArrayList c;
+    public final boolean d;
+    public final vn6 e;
+    public final vn6 f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final CountDownLatch r;
 
-    public ik7(ml7 ml7Var, ArrayList arrayList, int i) {
-        this.a = (byte) 2;
-        this.b = ml7Var;
-        this.d = arrayList;
-        this.c = i;
+    public ik7(zk7 zk7Var, int i, ArrayList arrayList, int i2, vn6 vn6Var, vn6 vn6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
+        this.a = zk7Var;
+        this.b = i;
+        this.c = arrayList;
+        this.d = i2;
+        this.e = vn6Var;
+        this.f = vn6Var2;
+        this.h = arrayList2;
+        this.n = arrayList3;
+        this.r = countDownLatch;
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ik7.run():void");
-    }
-
-    public ik7(ml7 ml7Var, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ml7Var;
-        this.c = i;
-        this.d = arrayList;
     }
 }

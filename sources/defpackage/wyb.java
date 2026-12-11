@@ -1,7 +1,8 @@
 package defpackage;
-public final class wyb extends pa7 {
-    @Override
-    public final boolean l5() {
-        return false;
+public final class wyb {
+    public final xyb a;
+
+    public wyb(xyb xybVar) {
+        this.a = xybVar;
     }
 }

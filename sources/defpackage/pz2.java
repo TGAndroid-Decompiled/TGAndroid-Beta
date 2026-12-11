@@ -1,3 +1,3 @@
 package defpackage;
-public interface pz2 extends rz2 {
+public interface pz2 {
 }

@@ -1,96 +1,87 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class pb2 extends d26 {
-    public final Context x;
-    public final tb2 y;
+public final class pb2 extends xe9 {
+    public final qb2 c;
 
-    public pb2(tb2 tb2Var, Context context, TLRPC.Chat chat, Context context2) {
-        super(context, chat);
-        this.y = tb2Var;
-        this.x = context2;
+    public pb2(qb2 qb2Var) {
+        this.c = qb2Var;
     }
 
     @Override
-    public final boolean a(final boolean z, b26 b26Var) {
-        TLRPC.ChatFull chatFull;
-        int i;
-        String str;
-        iwb iwbVar;
-        tb2 tb2Var = this.y;
-        if (!tb2Var.W || (chatFull = tb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+    public final boolean D(zf9 zf9Var) {
+        if (zf9Var.f == 1) {
             return true;
         }
-        if (tb2Var.b0) {
-            if (z) {
-                str = "ApproveNewMembersEnableForLinksChannel";
-            } else {
-                str = "ApproveNewMembersDisableForLinksChannel";
-            }
-        } else if (z) {
-            str = "ApproveNewMembersEnableForLinks";
-        } else {
-            str = "ApproveNewMembersDisableForLinks";
-        }
-        Context context = this.x;
-        iwbVar = ((e) tb2Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
-        String M0 = kh6.M0(2131754189, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = bm.V2(kh6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(kh6.M0(2131754191, null), new vd(this) {
-            public final pb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void m(de deVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                pb2 pb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = true;
-                        return;
-                    default:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        alertDialog$Builder.g(kh6.M0(2131754190, null), new vd(this) {
-            public final pb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void m(de deVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                pb2 pb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = true;
-                        return;
-                    default:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        tb2Var.showDialog(deVar);
         return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.j3.O.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i <= this.c.j3.O.size()) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(zf9 zf9Var, int i) {
+        qb2 qb2Var = this.c;
+        rb2 rb2Var = qb2Var.j3;
+        int i2 = zf9Var.f;
+        View view = zf9Var.a;
+        if (i2 != 0) {
+            boolean z = true;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    ((rtb) view).setText(jh6.M0(2131743217, null));
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) rb2Var.O.get(i - 1);
+            ag1 ag1Var = (ag1) view;
+            if (ag1Var.I) {
+                rb2Var.P = null;
+            }
+            if (i >= rb2Var.O.size()) {
+                z = false;
+            }
+            ag1Var.a(tL_username, z, false, 0L);
+            if (tL_username != null && tL_username.editable) {
+                rb2Var.P = ag1Var;
+                return;
+            }
+            return;
+        }
+        yk5 yk5Var = (yk5) view;
+        hxb.h(jwb.d6, qb2Var.o2, yk5Var);
+        yk5Var.setText(jh6.M0(2131743218, null));
+    }
+
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        qb2 qb2Var = this.c;
+        ewb ewbVar = qb2Var.o2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return new zf9(new rtb(12, ewbVar, qb2Var.getContext()));
+            }
+            return new zf9(new wf1(this, qb2Var.getContext(), ewbVar));
+        }
+        return new zf9(new yk5(qb2Var.getContext(), ewbVar));
     }
 }

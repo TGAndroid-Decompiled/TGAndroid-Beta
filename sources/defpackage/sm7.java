@@ -1,34 +1,44 @@
 package defpackage;
-public enum sm7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    sm7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class sm7 extends pm7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
+
+    public sm7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    public final int a(omc omcVar) {
-        char c;
-        byte b = omcVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
-        } else {
-            c = 2;
-        }
-        return this.a[c];
+    @Override
+    public final void close() {
+        a3.g(this);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        pec pecVar = new pec(Executors.callable(runnable, null));
+        return new qm7(pecVar, this.b.schedule(pecVar, j, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        rm7 rm7Var = new rm7(runnable);
+        return new qm7(rm7Var, this.b.scheduleAtFixedRate(rm7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        rm7 rm7Var = new rm7(runnable);
+        return new qm7(rm7Var, this.b.scheduleWithFixedDelay(rm7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        pec pecVar = new pec(callable);
+        return new qm7(pecVar, this.b.schedule(pecVar, j, timeUnit));
     }
 }

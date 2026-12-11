@@ -1,3 +1,14 @@
 package defpackage;
-public final class is8 extends jy4 {
+public final class is8 extends wt8 {
+    @Override
+    public final void setOffset(float f) {
+        boolean z;
+        if (f == 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        setAutoPlayEnabled(z);
+        super.setOffset(f);
+    }
 }

@@ -1,29 +1,59 @@
 package defpackage;
-public final class kn3 implements Runnable {
-    public final byte a;
-    public final d5a b;
-    public final int c;
-    public final String d;
-    public final String e;
 
-    public kn3(d5a d5aVar, int i, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = d5aVar;
-        this.c = i;
-        this.d = str;
-        this.e = str2;
+import android.view.View;
+public final class kn3 implements View.OnClickListener {
+    public final byte a;
+    public final Runnable b;
+
+    public kn3(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kn3.run():void");
-    }
-
-    public kn3(d5a d5aVar, String str, int i, String str2, byte b) {
-        this.a = b;
-        this.b = d5aVar;
-        this.d = str;
-        this.c = i;
-        this.e = str2;
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 4:
+                runnable.run();
+                return;
+            case 5:
+                runnable.run();
+                return;
+            case 6:
+                runnable.run();
+                return;
+            case 7:
+                runnable.run();
+                return;
+            case 8:
+                runnable.run();
+                return;
+            case 9:
+                runnable.run();
+                return;
+            case 10:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
+        }
     }
 }

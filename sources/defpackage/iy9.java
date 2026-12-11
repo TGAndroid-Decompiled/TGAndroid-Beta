@@ -1,32 +1,35 @@
 package defpackage;
 
-import android.view.Surface;
-public final class iy9 implements oz9 {
-    public final jy9 a;
-    public final oz9 b;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class iy9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final ce b;
 
-    public iy9(jy9 jy9Var, oz9 oz9Var) {
-        this.a = jy9Var;
-        this.b = oz9Var;
+    public iy9(ce ceVar, byte b) {
+        this.a = b;
+        this.b = ceVar;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            bm.f3(new ku9(this, (byte) 6));
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        ce ceVar = this.b;
+        switch (b) {
+            case 0:
+                am.w1(textView);
+                View d = ceVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                ceVar.d(-1).callOnClick();
+                return true;
         }
-        this.b.a(i, i2);
-    }
-
-    @Override
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.b.getSurface();
     }
 }

@@ -1,13 +1,15 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.Person;
-public abstract class uv7 {
-    public static Notification.MessagingStyle a(Person person) {
-        return new Notification.MessagingStyle(person);
-    }
+import android.content.ComponentName;
+import java.util.ArrayDeque;
+public final class uv7 {
+    public final ComponentName a;
+    public lq5 c;
+    public boolean b = false;
+    public final ArrayDeque d = new ArrayDeque();
+    public int e = 0;
 
-    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
-        return messagingStyle.setGroupConversation(z);
+    public uv7(ComponentName componentName) {
+        this.a = componentName;
     }
 }

@@ -1,125 +1,259 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class p18 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public o97 f;
-    public sk7 h;
-    public gic n;
-    public boolean r;
+import android.view.animation.DecelerateInterpolator;
+public final class p18 extends xd9 implements ss3 {
+    public static final Paint I;
+    public static final Paint J;
+    public static final TextPaint K;
+    public static final TextPaint L;
+    public static final TextPaint M;
+    public static final TextPaint N;
+    public static final TextPaint O;
+    public static final TextPaint P;
+    public static final DecelerateInterpolator Q;
+    public String E;
+    public String F;
+    public String G;
+    public String H;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public boolean h;
+    public View n;
+    public ca7 r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public Drawable y;
 
-    public p18(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    static {
+        Paint paint = new Paint();
+        I = paint;
+        Paint paint2 = new Paint(1);
+        J = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        K = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        L = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        M = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        N = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        O = textPaint5;
+        TextPaint textPaint6 = new TextPaint(1);
+        P = textPaint6;
+        Q = new DecelerateInterpolator();
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(-14209998);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        textPaint3.setColor(-10327179);
+        textPaint4.setColor(-10327179);
+        textPaint5.setColor(-1);
+        textPaint6.setColor(-1);
+        textPaint.setTypeface(am.o());
+        textPaint2.setTypeface(am.o());
+        textPaint4.setTypeface(am.o());
+        textPaint5.setTypeface(am.o());
+        textPaint6.setTypeface(am.o());
     }
 
-    public final boolean Z() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() != 1 || ((m18) arrayList.get(0)).a != 0 || ((m18) arrayList.get(0)).b != 1439) {
-            return false;
+    @Override
+    public final void C(boolean z) {
+        a();
+    }
+
+    @Override
+    public final void O(String str) {
+        b(true, 1.0f);
+        a();
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p18.a():void");
+    }
+
+    public final void b(boolean z, float f) {
+        if (!z) {
+            this.e = f;
+            this.c = f;
+        } else {
+            this.c = this.e;
         }
-        return true;
-    }
-
-    public final boolean a0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
+        this.H = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
+        if (f != 1.0f) {
+            this.f = 1.0f;
         }
-        if (!arrayList.isEmpty() && !Z() && ((m18) k10.g(1, arrayList)).b >= Math.min(1438, this.d - 2)) {
-            return false;
-        }
-        return true;
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        this.n.invalidate();
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new rx5(this, (byte) 15));
-        FrameLayout frameLayout = new FrameLayout(context);
-        gic gicVar = new gic(this, new sx4(this, (byte) 26), new dp6(this, (byte) 25), null);
-        this.n = gicVar;
-        gicVar.y1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, k1f.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override
-    public final hf9 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onBecomeFullyHidden() {
-        sk7 sk7Var = this.h;
-        if (sk7Var != null) {
-            sk7Var.run();
-        }
-        super.onBecomeFullyHidden();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.r) {
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty()) {
-                arrayList.clear();
-                o97 o97Var = this.f;
-                if (o97Var != null) {
-                    o97Var.run();
-                }
+    public final void draw(Canvas canvas) {
+        String str;
+        TextPaint textPaint;
+        String str2;
+        TextPaint textPaint2;
+        String str3;
+        TextPaint textPaint3;
+        String M0;
+        int M2;
+        TextPaint textPaint4;
+        String str4;
+        TextPaint textPaint5;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        canvas.drawRect(0.0f, 0.0f, width, height, I);
+        int E = zr8.E(240.0f, height, 2);
+        int E2 = zr8.E(48.0f, width, 2);
+        Drawable drawable = this.y;
+        drawable.setBounds(E2, E, am.M(48.0f) + E2, am.M(48.0f) + E);
+        drawable.draw(canvas);
+        canvas.drawText(this.E, (width - ((int) Math.ceil(textPaint.measureText(str)))) / 2, am.M(31.0f) + E, K);
+        canvas.drawText(this.F, (width - ((int) Math.ceil(textPaint2.measureText(str2)))) / 2, am.M(96.0f) + E, L);
+        canvas.drawText(this.G, (width - ((int) Math.ceil(textPaint3.measureText(str3)))) / 2, am.M(125.0f) + E, M);
+        if (this.x) {
+            M0 = jh6.M0(2131747464, null);
+            textPaint4 = P;
+            M2 = 0;
+        } else {
+            if (this.w) {
+                M0 = jh6.M0(2131752564, null).toUpperCase();
+            } else {
+                M0 = jh6.M0(2131743830, null);
             }
+            M2 = am.M(28.0f);
+            textPaint4 = N;
         }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        int i;
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i2 = 0; i2 < this.n.getChildCount(); i2++) {
-                    View childAt = this.n.getChildAt(i2);
-                    if ((childAt instanceof ktb) && ((ktb) childAt).b == -1) {
-                        if (this.r) {
-                            i = nwb.f6;
+        canvas.drawText(M0, (width - ((int) Math.ceil(textPaint4.measureText(M0)))) / 2, gp9.w(235.0f, E, M2), textPaint4);
+        if (this.h) {
+            if (this.H != null) {
+                canvas.drawText(this.H, (width - ((int) Math.ceil(textPaint5.measureText(str4)))) / 2, am.M(210.0f) + E, O);
+            }
+            int E3 = zr8.E(240.0f, width, 2);
+            int M3 = am.M(232.0f) + E;
+            Paint paint = J;
+            paint.setColor(-10327179);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f = M3;
+            canvas.drawRect(((int) (am.M(240.0f) * this.e)) + E3, f, am.M(240.0f) + E3, am.M(2.0f) + M3, paint);
+            paint.setColor(-1);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f2 = E3;
+            canvas.drawRect(f2, f, (am.M(240.0f) * this.e) + f2, am.M(2.0f) + M3, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            float f3 = this.e;
+            if (f3 != 1.0f) {
+                float f4 = this.b;
+                if (f3 != f4) {
+                    float f5 = this.c;
+                    float f6 = f4 - f5;
+                    if (f6 > 0.0f) {
+                        long j2 = this.d + j;
+                        this.d = j2;
+                        if (j2 >= 300) {
+                            this.e = f4;
+                            this.c = f4;
+                            this.d = 0L;
                         } else {
-                            i = nwb.e6;
+                            this.e = (Q.getInterpolation(((float) j2) / 300.0f) * f6) + f5;
                         }
-                        lxb.h(i, null, childAt);
                     }
+                    this.n.invalidate();
                 }
             }
-        } catch (Exception e) {
-            mf4.g(e, true);
+            int i = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+            if (i >= 0 && i == 0) {
+                float f7 = this.f;
+                if (f7 != 0.0f) {
+                    float f8 = f7 - (((float) j) / 200.0f);
+                    this.f = f8;
+                    if (f8 <= 0.0f) {
+                        this.f = 0.0f;
+                    }
+                    this.n.invalidate();
+                }
+            }
         }
+        canvas.restore();
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final int getIntrinsicHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override
+    public final int getObserverTag() {
+        return this.s;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -1;
+    }
+
+    @Override
+    public final void h(long j, long j2) {
+        if (!this.h) {
+            a();
+        }
+        b(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        Drawable drawable = this.y;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+        I.setAlpha(i);
+        K.setAlpha(i);
+        L.setAlpha(i);
+        M.setAlpha(i);
+        N.setAlpha(i);
+        O.setAlpha(i);
+        P.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    @Override
+    public final void m(long j, long j2) {
     }
 }

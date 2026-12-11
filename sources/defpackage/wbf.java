@@ -1,21 +1,17 @@
 package defpackage;
+public final class wbf implements fy7 {
+    public static final wbf a = new Object();
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class wbf {
-    public final ae4 a;
-    public final AtomicLong b;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+    }
 
-    public wbf(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new k55(context, ae4.o, new xsb("mlkit:vision"), j55.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new k55(context, ae4.o, new xsb("mlkit:natural_language"), j55.c);
-                return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

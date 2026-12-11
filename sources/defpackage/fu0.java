@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class fu0 extends c28 {
+public final class fu0 extends r18 {
     public final byte M;
     public final Object N;
 
@@ -32,16 +32,16 @@ public final class fu0 extends c28 {
                 }
                 return super.dispatchTouchEvent(motionEvent);
             default:
-                vk1 vk1Var = (vk1) obj;
-                gic gicVar = vk1Var.X0;
-                gu0 gu0Var2 = vk1Var.O0;
+                sk1 sk1Var = (sk1) obj;
+                whc whcVar = sk1Var.X0;
+                gu0 gu0Var2 = sk1Var.O0;
                 if (gu0Var2 != null && !gu0Var2.isFocusable()) {
                     gu0Var2.setFocusable(true);
                     gu0Var2.setFocusableInTouchMode(true);
-                    int H12 = gicVar.H1(3);
-                    if (H12 >= 0 && H12 < gicVar.h3.E.size()) {
-                        gicVar.G0();
-                        gicVar.C0(H12);
+                    int H12 = whcVar.H1(3);
+                    if (H12 >= 0 && H12 < whcVar.h3.E.size()) {
+                        whcVar.G0();
+                        whcVar.C0(H12);
                     }
                     gu0Var2.requestFocus();
                 }

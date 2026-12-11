@@ -1,79 +1,46 @@
 package defpackage;
+public final class zjd extends hkd {
+    public final transient int r;
+    public final transient int s;
+    public final hkd w;
 
-import java.util.ListIterator;
-public final class zjd extends lic implements ListIterator {
-    public final int b;
-    public int c;
-    public final pkd d;
-
-    public zjd(pkd pkdVar, int i) {
-        super((byte) 6);
-        int size = pkdVar.size();
-        sjf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = pkdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public zjd(hkd hkdVar, int i, int i2) {
+        super((byte) 2);
+        this.w = hkdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(int i) {
+        kjf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        pb5.o();
-        return null;
+    public final int size() {
+        return this.s;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final Object[] v() {
+        return this.w.v();
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        pb5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final hkd subList(int i, int i2) {
+        kjf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

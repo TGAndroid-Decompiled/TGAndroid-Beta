@@ -1,24 +1,40 @@
 package defpackage;
 
-import java.net.Socket;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
-public final class hwa {
-    public final SocketFactory a;
-    public final ua b;
-    public final short c;
-    public int d = 1;
-    public short e = 250;
-    public boolean f;
-    public Socket g;
+import java.nio.ByteBuffer;
+public interface hwa {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public hwa(SocketFactory socketFactory, ua uaVar, int i, g6f g6fVar, SSLSocketFactory sSLSocketFactory) {
-        this.a = socketFactory;
-        this.b = uaVar;
-        this.c = i;
-    }
+    void b(int i, ByteBuffer byteBuffer);
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hwa.a():void");
-    }
+    void c(int i, int i2);
+
+    void d(int i, int i2);
+
+    int e(int i, int i2, int i3);
+
+    void f();
+
+    void flush();
+
+    Object g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

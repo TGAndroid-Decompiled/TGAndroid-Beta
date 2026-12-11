@@ -1,168 +1,32 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.TreeMap;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class egb {
-    public static xo3 A;
-    public static final long[] y = {30000, 90000};
-    public static String z;
-    public final String b;
-    public final cgb c;
-    public final Runnable e;
-    public xo3 f;
-    public int g;
-    public boolean h;
-    public long l;
-    public long m;
-    public agb n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public zfb t;
-    public od1 u;
-    public float v;
-    public ao1 w;
-    public n0b x;
-    public final Set a = DesugarCollections.synchronizedSet(new HashSet());
-    public int d = -1;
-    public final TreeMap i = new TreeMap();
-    public final HashMap j = new HashMap();
-    public long k = Long.MAX_VALUE;
-    public final ArrayList s = new ArrayList();
-
-    public egb(cgb cgbVar, long j, long j2, Runnable runnable) {
-        this.c = cgbVar;
-        this.e = runnable;
-        this.l = j;
-        this.m = j2;
-        String str = cgbVar.c() + "|" + j;
-        this.b = str;
-        if (str.equals(z)) {
-            this.f = A;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class egb {
+    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new dgb(storyItem).readParams(nativeByteBuffer, true);
         } else {
-            new Thread(new v40(this, j, j2, cgbVar, (byte) 16), "StoryCaptions").start();
+            ul4.i(gp9.k(readInt32, "(story) can't read params version = "));
         }
     }
 
-    public static int a(long j) {
-        return (int) (Math.max(0L, j) / 30000);
-    }
-
-    public static float[] b(defpackage.cgb r39, long r40, long r42, long[] r44, defpackage.egb r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.egb.b(cgb, long, long, long[], egb):float[]");
-    }
-
-    public static long d(int[] iArr, int i) {
-        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
-    }
-
-    public static int g(int i, int i2, float[] fArr) {
-        int max = Math.max(0, i);
-        int min = Math.min(fArr.length, i2);
-        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
-        double d = Double.MAX_VALUE;
-        while (true) {
-            int i3 = max + 1600;
-            if (i3 <= min) {
-                double d2 = 0.0d;
-                for (int i4 = max; i4 < i3; i4++) {
-                    float f = fArr[i4];
-                    d2 += f * f;
-                }
-                if (d2 < d) {
-                    max2 = max + 800;
-                    d = d2;
-                }
-                max += 800;
-            } else {
-                return max2;
-            }
+    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
+        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
+            return null;
         }
-    }
-
-    public static float k(float[] fArr, float[] fArr2, int i, int i2) {
-        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
-    }
-
-    public final void c() {
-        int i;
-        Closeable[] closeableArr;
-        this.h = true;
-        i();
-        synchronized (this.a) {
-            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
-        }
-        for (Closeable closeable : closeableArr) {
-            try {
-                closeable.close();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    public final boolean e(int i) {
-        yfb yfbVar = (yfb) this.i.get(Integer.valueOf(i));
-        if ((yfbVar != null && yfbVar.c) || i * 30000 >= this.k) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.egb.f():void");
-    }
-
-    public final void h(long j, long j2, zfb zfbVar) {
-        this.t = zfbVar;
-        if (this.f != null) {
-            this.l = j;
-            this.m = j2;
-            this.o = true;
-            this.r = false;
-            ArrayList arrayList = this.s;
-            if (!arrayList.isEmpty()) {
-                zfbVar.a(arrayList);
-            }
-            f();
-        }
-    }
-
-    public final void i() {
-        this.g++;
-        ao1 ao1Var = this.w;
-        if (ao1Var != null) {
-            ao1Var.run();
-            this.w = null;
-        }
-        Iterator it = this.i.values().iterator();
-        while (it.hasNext()) {
-            if (!((yfb) it.next()).c) {
-                it.remove();
-            }
-        }
-        this.p = false;
-        this.o = false;
-        j();
-        this.t = null;
-    }
-
-    public final void j() {
-        n0b n0bVar = this.x;
-        if (n0bVar != null) {
-            DictationAsr.e0(n0bVar);
-            this.x = null;
-            zfb zfbVar = this.t;
-            if (zfbVar != null) {
-                zfbVar.b(0L, 0L, false);
-            }
+        dgb dgbVar = new dgb(storyItem);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(dgbVar.getObjectSize());
+            dgbVar.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

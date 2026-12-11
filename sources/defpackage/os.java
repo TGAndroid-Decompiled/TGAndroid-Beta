@@ -1,5 +1,5 @@
 package defpackage;
-public final class os implements vl7 {
+public final class os implements il7 {
     public final int a;
     public final String b;
 
@@ -9,7 +9,7 @@ public final class os implements vl7 {
     }
 
     @Override
-    public final ur4 a() {
+    public final sr4 a() {
         return null;
     }
 
@@ -22,10 +22,10 @@ public final class os implements vl7 {
         StringBuilder sb = new StringBuilder("Ait(controlCode=");
         sb.append(this.a);
         sb.append(",url=");
-        return k10.k(sb, this.b, ")");
+        return j10.k(sb, this.b, ")");
     }
 
     @Override
-    public final void b(ez6 ez6Var) {
+    public final void b(sy6 sy6Var) {
     }
 }

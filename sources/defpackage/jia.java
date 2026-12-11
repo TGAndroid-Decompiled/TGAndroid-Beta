@@ -1,27 +1,15 @@
 package defpackage;
-public final class jia {
-    public final String a;
+public final class jia implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public jia(String str) {
-        str.getClass();
-        this.a = str;
+    public jia(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof jia) && hx5.a(this.a, ((jia) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jia.run():void");
     }
 }

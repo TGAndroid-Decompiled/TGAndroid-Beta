@@ -1,9 +1,6 @@
 package defpackage;
+public interface y29 {
+    void b(cx7 cx7Var);
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class y29 {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
-    }
+    void e();
 }

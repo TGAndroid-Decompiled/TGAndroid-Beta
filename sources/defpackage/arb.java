@@ -1,26 +1,36 @@
 package defpackage;
-public final class arb extends erb {
-    public int d;
+public class arb {
+    public int a;
+    public int b;
+    public int c;
 
-    @Override
-    public final int a(nrb nrbVar, grb grbVar, zqb zqbVar, int i, boolean z) {
-        return Math.max(0, this.a - zqbVar.a(grbVar, i));
+    public arb() {
+        c();
     }
 
-    @Override
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public int a(jrb jrbVar, crb crbVar, vqb vqbVar, int i, boolean z) {
+        return this.a - vqbVar.a(crbVar, i);
     }
 
-    @Override
-    public final void c() {
-        super.c();
-        this.d = Integer.MIN_VALUE;
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
     }
 
-    @Override
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            vqb vqbVar = jrb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

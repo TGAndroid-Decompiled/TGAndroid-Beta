@@ -1,50 +1,22 @@
 package defpackage;
+public final class ty1 implements av3 {
+    public boolean a = false;
+    public final float b;
+    public final bua c;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ty1 implements bk {
-    public final ChatActivityEnterView a;
-
-    public ty1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public ty1(float f, bua buaVar) {
+        this.b = f;
+        this.c = buaVar;
     }
 
     @Override
-    public final void A(int i, int i2, boolean z) {
-        this.a.E1(z, i, i2, 0L, true);
-    }
-
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.W7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
-        }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        la9 la9Var = chatActivityEnterView.h1;
-        if (la9Var != null) {
-            la9Var.setRotation(0.0f);
-            la9 la9Var2 = chatActivityEnterView.h1;
-            la9Var2.setPivotX(la9Var2.getWidth() / 2.0f);
-            la9 la9Var3 = chatActivityEnterView.h1;
-            la9Var3.setPivotY(la9Var3.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
+    public final void a(zxa zxaVar, float f, float f2) {
+        if (!this.a && f >= this.b) {
+            this.a = true;
+            try {
+                this.c.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
             }
-        }
-        kz1 kz1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (kz1Var != null) {
-            kz1Var.run();
         }
     }
 }

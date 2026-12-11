@@ -1,29 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ht8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final lt8 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class ht8 extends xt8 {
+    public final it8 O;
 
-    public ht8(lt8 lt8Var, byte b) {
-        this.a = b;
-        this.b = lt8Var;
+    public ht8(it8 it8Var, Context context) {
+        super(context);
+        this.O = it8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lt8 lt8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lt8Var.E2.getLayoutParams().height = bm.X1(floatValue, lt8Var.F2[0].getHeight(), lt8Var.F2[1].getHeight());
-                lt8Var.E2.requestLayout();
-                return;
-            default:
-                lt8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lt8Var.c.invalidate();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        jt8 jt8Var = this.O.d;
+        TextView textView = this.r;
+        if (textView.getVisibility() == 0) {
+            RectF rectF = am.P;
+            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
+            jt8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, jt8Var.n.P);
+            canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), jt8Var.n.o0.f);
         }
+        super.dispatchDraw(canvas);
     }
 }

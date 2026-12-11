@@ -1,14 +1,9 @@
 package defpackage;
-
-import java.math.RoundingMode;
 public abstract class o3f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = wkc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+    public static void a() {
+        for (int i = 0; i < 4; i++) {
+            li7.s1(i).a4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
+            am.f3(new ox0(i, (byte) 6));
         }
-        return -2147483647;
     }
 }

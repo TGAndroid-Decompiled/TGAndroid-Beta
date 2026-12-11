@@ -1,23 +1,23 @@
 package defpackage;
-public final class m70 implements sy7 {
+public final class m70 implements fy7 {
     public static final m70 a = new Object();
-    public static final ce4 b = ce4.c("threads");
-    public static final ce4 c = ce4.c("exception");
-    public static final ce4 d = ce4.c("appExitInfo");
-    public static final ce4 e = ce4.c("profilingManagerInfo");
-    public static final ce4 f = ce4.c("signal");
-    public static final ce4 g = ce4.c("binaries");
+    public static final be4 b = be4.c("threads");
+    public static final be4 c = be4.c("exception");
+    public static final be4 d = be4.c("appExitInfo");
+    public static final be4 e = be4.c("profilingManagerInfo");
+    public static final be4 f = be4.c("signal");
+    public static final be4 g = be4.c("binaries");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        w13 w13Var = (w13) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, ((ea0) w13Var).a);
-        ea0 ea0Var = (ea0) w13Var;
-        ty7Var.a(c, ea0Var.b);
-        ty7Var.a(d, ea0Var.c);
-        ty7Var.a(e, ea0Var.d);
-        ty7Var.a(f, ea0Var.e);
-        ty7Var.a(g, ea0Var.f);
+        u13 u13Var = (u13) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, ((ea0) u13Var).a);
+        ea0 ea0Var = (ea0) u13Var;
+        gy7Var.a(c, ea0Var.b);
+        gy7Var.a(d, ea0Var.c);
+        gy7Var.a(e, ea0Var.d);
+        gy7Var.a(f, ea0Var.e);
+        gy7Var.a(g, ea0Var.f);
     }
 }

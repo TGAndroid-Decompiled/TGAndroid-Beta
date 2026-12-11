@@ -11,22 +11,22 @@ public final class x21 extends Dialog {
     public final w21 a;
     public final WindowManager.LayoutParams b;
 
-    public x21(Context context, zz zzVar) {
+    public x21(Context context, yz yzVar) {
         super(context);
-        bm.T(getWindow());
+        am.T(getWindow());
         w21 w21Var = new w21(this, context);
         this.a = w21Var;
         setContentView(w21Var, new ViewGroup.LayoutParams(-1, -1));
-        lh0 lh0Var = new lh0(this, (byte) 18);
-        WeakHashMap weakHashMap = aqc.a;
-        spc.i(w21Var, lh0Var);
+        mh0 mh0Var = new mh0(this, (byte) 18);
+        WeakHashMap weakHashMap = qpc.a;
+        ipc.i(w21Var, mh0Var);
         int i = Build.VERSION.SDK_INT;
         if (i >= 30) {
             w21Var.setSystemUiVisibility(1792);
         } else {
             w21Var.setSystemUiVisibility(1280);
         }
-        w21Var.setTag(2131296353, new ez(zzVar, (byte) 3));
+        w21Var.setTag(2131296353, new cz(yzVar, (byte) 3));
         try {
             Window window = getWindow();
             window.setWindowAnimations(2131755178);
@@ -43,7 +43,7 @@ public final class x21 extends Dialog {
                 attributes.layoutInDisplayCutoutMode = 1;
             }
             window.setAttributes(attributes);
-            bm.l3(this, bm.B(nwb.x0(null, nwb.a7, false)) > 0.721f);
+            am.l3(this, am.B(jwb.x0(null, jwb.a7, false)) > 0.721f);
         } catch (Exception unused) {
         }
     }
@@ -54,7 +54,7 @@ public final class x21 extends Dialog {
 
     @Override
     public final void show() {
-        if (!bm.N1(getContext())) {
+        if (!am.N1(getContext())) {
             return;
         }
         super.show();

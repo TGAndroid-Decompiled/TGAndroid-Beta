@@ -1,61 +1,53 @@
 package defpackage;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 public final class qac {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final fac b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+    public final HashSet a = new HashSet();
+    public final HashMap b = new HashMap();
 
-    static {
-        String str = wkc.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    public static String c(int i, String str) {
+        if (str.length() <= (i << 1) + 1) {
+            return str;
+        }
+        return str.substring(0, i) + "…" + str.substring(str.length() - i);
     }
 
-    public qac(fac facVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = facVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final String a(String str) {
+        if (str == null) {
+            return null;
         }
-        p5f.f(z2);
-        this.b = facVar;
-        if (z && i2 > 1) {
-            z3 = true;
+        String str2 = (String) this.b.get(str);
+        if (str2 == null) {
+            return str;
         }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
+        return str2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qac.class == obj.getClass()) {
-                qac qacVar = (qac) obj;
-                if (this.c == qacVar.c && this.b.equals(qacVar.b) && Arrays.equals(this.d, qacVar.d) && Arrays.equals(this.e, qacVar.e)) {
-                    return true;
-                }
-                return false;
+    public final void b(int i, ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            String str = (String) obj;
+            String c = c(i, str);
+            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap.put(c, arrayList2);
             }
-            return false;
+            arrayList2.add(str);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+        for (ArrayList arrayList3 : hashMap.values()) {
+            if (arrayList3.size() == 1) {
+                String str2 = (String) arrayList3.get(0);
+                this.b.put(str2, c(i, str2));
+            } else {
+                b(i + 1, arrayList3);
+            }
+        }
     }
 }

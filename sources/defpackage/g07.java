@@ -1,21 +1,33 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class g07 implements Comparator {
-    public static final g07 b = new g07((byte) 0);
-    public static final g07 c = new g07((byte) 1);
-    public static final g07 d = new g07((byte) 2);
-    public static final g07 e = new g07((byte) 3);
-    public static final g07 f = new g07((byte) 12);
-    public static final g07 h = new g07((byte) 13);
-    public final byte a;
+import android.widget.SeekBar;
+public final class g07 implements SeekBar.OnSeekBarChangeListener {
+    public final ow3 a = new ow3(this, (byte) 28);
+    public final i07 b;
 
-    public g07(byte b2) {
-        this.a = b2;
+    public g07(i07 i07Var) {
+        this.b = i07Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g07.compare(java.lang.Object, java.lang.Object):int");
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            short s = i07.G0;
+            ((p17) seekBar.getTag()).j(i);
+        }
+    }
+
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        i07 i07Var = this.b;
+        if (i07Var.d0 != null) {
+            i07Var.b0.removeCallbacks(this.a);
+        }
+        i07Var.d0 = (p17) seekBar.getTag();
+    }
+
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.b0.postDelayed(this.a, 500L);
     }
 }

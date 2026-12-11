@@ -1,25 +1,144 @@
 package defpackage;
-public final class bw3 extends ho {
-    public final byte e0;
-    public final jw3 f0;
 
-    public bw3(jw3 jw3Var, byte b) {
-        super(false, false, false);
-        this.e0 = b;
-        this.f0 = jw3Var;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class bw3 extends ActionMode.Callback2 {
+    public final byte a;
+    public final ActionMode.Callback b;
+    public final Object c;
+
+    public bw3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
     @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        jw3 jw3Var = this.f0;
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
         switch (b) {
             case 0:
-                jw3Var.invalidate();
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((ew3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((ew3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((ew3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((ew3) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.F1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.Z0 = null;
+                return;
+            case 1:
+                ((ew3) obj).onDestroyActionMode(actionMode);
                 return;
             default:
-                jw3Var.invalidate();
                 return;
         }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            default:
+                xub xubVar = (xub) this.c;
+                if (xubVar.w()) {
+                    xubVar.N();
+                    int[] k = xubVar.k();
+                    int i2 = 1;
+                    if (xubVar.W != null) {
+                        int[] A = xubVar.A(xubVar.u);
+                        i = A[0] + xubVar.a;
+                        int M = (((-xubVar.l()) / 2) + ((A[1] + xubVar.b) + k[1])) - am.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = xubVar.F.getWidth();
+                    xubVar.M();
+                    if (xubVar.W != null) {
+                        width = xubVar.A(xubVar.v)[0] + xubVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((ew3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((ew3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public bw3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

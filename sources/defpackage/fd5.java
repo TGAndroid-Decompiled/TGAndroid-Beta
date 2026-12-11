@@ -27,14 +27,14 @@ public final class fd5 extends FrameLayout {
         xe5 xe5Var = this.e;
         gd5 gd5Var = xe5Var.u1;
         float y = gd5Var.getY() + gd5Var.getMeasuredHeight();
-        bb4 bb4Var = xe5Var.m5;
+        ab4 ab4Var = xe5Var.m5;
         RectF rectF = this.a;
-        rectF.set(0.0f, y - bb4Var.f, getMeasuredWidth(), getMeasuredHeight());
+        rectF.set(0.0f, y - ab4Var.f, getMeasuredWidth(), getMeasuredHeight());
         RectF rectF2 = this.b;
         rectF2.set(0.0f, gd5Var.getY() + gd5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
         float y2 = gd5Var.getY() + gd5Var.getMeasuredHeight();
         RectF rectF3 = this.c;
-        rectF3.set(0.0f, (gd5Var.getY() + gd5Var.getMeasuredHeight()) - bb4Var.f, getMeasuredWidth(), y2);
+        rectF3.set(0.0f, (gd5Var.getY() + gd5Var.getMeasuredHeight()) - ab4Var.f, getMeasuredWidth(), y2);
         int i = Build.VERSION.SDK_INT;
         Paint paint = this.d;
         if (i >= 29 && xe5Var.C4 != null && canvas.isHardwareAccelerated()) {

@@ -1,39 +1,28 @@
 package defpackage;
-public final class bs3 implements f59 {
-    public static final Object c = new Object();
-    public volatile f59 a;
-    public volatile Object b;
-
-    public static f59 a(f59 f59Var) {
-        if (f59Var instanceof bs3) {
-            return f59Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = f59Var;
-        return obj;
-    }
+public final class bs3 extends xl1 {
+    public float[] l;
 
     @Override
-    public final Object mo9get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo9get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((wl1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
             }
-            return obj;
         }
-        return obj2;
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((wl1) this.d.get(i2)).e;
+            int i3 = (j > j3 ? 1 : (j == j3 ? 0 : -1));
+            float[] fArr = this.l;
+            if (i3 == 0) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = (float) (j / j3);
+            }
+        }
     }
 }

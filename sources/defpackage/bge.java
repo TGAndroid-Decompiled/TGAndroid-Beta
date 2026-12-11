@@ -1,17 +1,17 @@
 package defpackage;
-public final class bge implements sy7 {
-    public static final bge a = new Object();
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
+import com.google.android.gms.common.api.Status;
+public final class bge implements wl9 {
+    public final Status a;
+    public final int b;
+
+    public bge(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

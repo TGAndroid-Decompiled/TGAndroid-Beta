@@ -1,6 +1,10 @@
 package defpackage;
 public final class vn8 {
-    static {
-        b9f.a(new t50((byte) 6));
+    public final long a;
+    public final long b;
+
+    public vn8(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

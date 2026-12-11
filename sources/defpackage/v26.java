@@ -1,12 +1,8 @@
 package defpackage;
-public interface v26 extends t26, uv4 {
-    boolean isExternal();
+public interface v26 {
+    void b(k40 k40Var, Object obj);
 
-    boolean isInfix();
+    Object c(vtf vtfVar);
 
-    boolean isInline();
-
-    boolean isOperator();
-
-    boolean isSuspend();
+    gga d();
 }

@@ -1,50 +1,47 @@
 package defpackage;
-public final class fhf extends qsf {
-    private static final fhf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        fhf fhfVar = new fhf();
-        zzb = fhfVar;
-        qsf.e(fhf.class, fhfVar);
-    }
-
-    public static chf l() {
-        return (chf) zzb.j();
-    }
-
-    public static void m(fhf fhfVar, String str) {
-        str.getClass();
-        fhfVar.zzd |= 1;
-        fhfVar.zze = str;
-    }
-
-    public static void n(fhf fhfVar, String str) {
-        str.getClass();
-        fhfVar.zzd |= 2;
-        fhfVar.zzf = str;
-    }
-
-    @Override
-    public final Object h(int i, qsf qsfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new psf(zzb);
-                }
-                return new fhf();
-            }
-            return new nuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+public abstract class fhf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return (byte) 1;
+        if (i >= 0) {
+            if (i2 < 0) {
+                ih6.i(gp9.k(i2, "negative size: "));
+                return;
+            }
+            a = jhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = jhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = jhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return jhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return jhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ih6.i(gp9.k(i2, "negative size: "));
+        return null;
     }
 }

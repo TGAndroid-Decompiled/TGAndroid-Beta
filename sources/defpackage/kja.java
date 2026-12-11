@@ -1,46 +1,57 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
-public final class kja implements elc, flc, gz7 {
-    public final tja a;
+public final class kja extends fgc {
+    static {
+        fgc.h(new fgc());
+    }
 
-    public kja(tja tjaVar) {
-        this.a = tjaVar;
+    public static ggc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
+        ggc L = ggc.L(kja.class);
+        L.m = str;
+        L.n = charSequence;
+        L.o = str2;
+        L.E = onClickListener;
+        L.p = charSequence2;
+        L.F = onClickListener2;
+        return L;
     }
 
     @Override
-    public final sbd f0(View view, sbd sbdVar) {
-        yv5 I0 = bm.I0(sbdVar, false);
-        int i = I0.d;
-        tja tjaVar = this.a;
-        tjaVar.e0 = i;
-        int i2 = I0.b;
-        if (tjaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = tjaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                tjaVar.Q.setLayoutParams(layoutParams);
-            }
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        lja ljaVar = (lja) view;
+        CharSequence charSequence = ggcVar.m;
+        CharSequence charSequence2 = ggcVar.n;
+        CharSequence charSequence3 = ggcVar.o;
+        View.OnClickListener onClickListener = ggcVar.E;
+        CharSequence charSequence4 = ggcVar.p;
+        View.OnClickListener onClickListener2 = ggcVar.F;
+        l61 l61Var = ljaVar.e;
+        hc6 hc6Var = ljaVar.b;
+        int i = 0;
+        hc6Var.setText(ay3.m(charSequence, hc6Var.getPaint().getFontMetricsInt(), false, null, 0));
+        hc6 hc6Var2 = ljaVar.c;
+        hc6Var2.setText(ay3.m(charSequence2, hc6Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        l61 l61Var2 = ljaVar.d;
+        if (TextUtils.isEmpty(charSequence3)) {
+            i = 8;
         }
-        nh0.i(tjaVar.c, i2, i, bm.M(12.0f), tjaVar.f0);
-        return sbd.b;
+        l61Var2.setVisibility(i);
+        l61Var2.setText(charSequence3);
+        l61Var2.setOnClickListener(onClickListener);
+        l61Var.setText(charSequence4);
+        l61Var.setOnClickListener(onClickListener2);
     }
 
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.i0((sgc) obj);
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new lja(context, ewbVar);
     }
 
     @Override
-    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(sgcVar, view));
+    public final boolean f() {
+        return false;
     }
 }

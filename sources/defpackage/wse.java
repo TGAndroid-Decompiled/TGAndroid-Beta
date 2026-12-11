@@ -1,17 +1,12 @@
 package defpackage;
-public final class wse implements sy7 {
-    public static final wse a = new Object();
+public final class wse {
+    public final Long a;
+    public final oue b;
+    public final Boolean c;
 
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public wse(r0e r0eVar) {
+        this.a = (Long) r0eVar.b;
+        this.b = (oue) r0eVar.c;
+        this.c = (Boolean) r0eVar.d;
     }
 }

@@ -1,12 +1,18 @@
 package defpackage;
+
+import android.os.Looper;
 public interface yt3 {
-    void I(int i, n57 n57Var);
+    public static final rrf u = new rrf((byte) 18);
 
-    void N(int i, n57 n57Var, pl2 pl2Var);
+    void a();
 
-    void a(int i, n57 n57Var, Exception exc);
+    st3 c(vt3 vt3Var, sr4 sr4Var);
 
-    void n(int i, n57 n57Var, int i2);
+    xt3 e(vt3 vt3Var, sr4 sr4Var);
 
-    void y(int i, n57 n57Var);
+    void h(Looper looper, zn8 zn8Var);
+
+    void release();
+
+    int x(sr4 sr4Var);
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface rdd {
-    Object a();
+public final class rdd extends tcd implements tdd {
 }

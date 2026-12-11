@@ -1,25 +1,31 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class eu1 extends xk8 {
-    public final Bitmap a;
-    public final ArrayList b;
-    public final kw1 c;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+public final class eu1 extends e35 {
+    public final hw1 i1;
 
-    public eu1(kw1 kw1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = kw1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public eu1(hw1 hw1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.i1 = hw1Var;
     }
 
     @Override
-    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.I((hu6) this.b.get(0), gncVar, z, i2, z2, 0L);
+    public final void y0() {
+        hw1 hw1Var = this.i1;
+        hw1Var.j6();
+        UndoView undoView = hw1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        undoView.j(75, 0L, null);
+        hw1Var.getMessagesController().w4(hw1Var.l6, "CONVERT_GIGAGROUP");
     }
 
     @Override
-    public final zs5 k(int i) {
-        return new zs5(this.a, null, 0);
+    public final void z0() {
+        hw1 hw1Var = this.i1;
+        hw1Var.getMessagesController().Q(hw1Var.getParentActivity(), hw1Var.e, hw1Var, new bf1(this, (byte) 10));
     }
 }

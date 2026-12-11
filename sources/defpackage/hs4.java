@@ -1,58 +1,76 @@
 package defpackage;
-public abstract class hs4 extends o0c {
-    public final o0c e;
 
-    public hs4(o0c o0cVar) {
-        this.e = o0cVar;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
+public final class hs4 extends l61 implements za4 {
+    public final on0 m0;
+    public final ewb n0;
+    public boolean o0;
+
+    public hs4(Context context, ewb ewbVar) {
+        super(ewbVar, context, true);
+        this.m0 = new on0(0, this, r63.h, 320L, true);
+        this.n0 = ewbVar;
+        f();
+        setOutlineProvider(gqc.b);
+    }
+
+    public final int m(int i) {
+        ewb ewbVar = this.n0;
+        if (ewbVar != null) {
+            return ewbVar.j(i);
+        }
+        return jwb.x0(null, i, false);
     }
 
     @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        boolean o;
+        this.o0 = true;
+        ewb ewbVar = this.n0;
+        if (ewbVar != null) {
+            o = ewbVar.b();
+        } else {
+            o = jwb.I.o();
+        }
+        float f3 = this.m0.e;
+        setElevation((1.0f - f3) * am.M(1.0f));
+        setColor(vo2.f(f3, m(jwb.d6), m(jwb.Di)));
+        setTextColor(vo2.f(f3, m(jwb.q7), m(jwb.Hi)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (o) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+                return;
+            }
+            setOutlineAmbientShadowColor(1610612736);
+            setOutlineSpotShadowColor(1610612736);
+        }
     }
 
     @Override
-    public int b(Object obj) {
-        return this.e.b(obj);
+    public final void updateColors() {
+        super.updateColors();
+        on0 on0Var = this.m0;
+        if (on0Var != null && this.o0) {
+            try {
+                float f = on0Var.e;
+                int f2 = vo2.f(f, m(jwb.d6), m(jwb.Di));
+                Drawable background = getBackground();
+                if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                    ((ShapeDrawable) background).getPaint().setColor(f2);
+                    background.invalidateSelf();
+                }
+                setTextColor(vo2.f(f, m(jwb.q7), m(jwb.Hi)));
+            } catch (Exception e) {
+                lf4.g(e, true);
+            }
+        }
     }
 
     @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override
-    public l0c f(int i, l0c l0cVar, boolean z) {
-        return this.e.f(i, l0cVar, z);
-    }
-
-    @Override
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override
-    public n0c m(int i, n0c n0cVar, long j) {
-        return this.e.m(i, n0cVar, j);
-    }
-
-    @Override
-    public final int o() {
-        return this.e.o();
+    public final void I(float f, int i) {
     }
 }

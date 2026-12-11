@@ -13,7 +13,7 @@ public final class em2 extends CharacterStyle {
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         int i;
-        HashMap hashMap = av8.b;
+        HashMap hashMap = ru8.b;
         int i2 = this.a & 255;
         switch (i2) {
             case 8:
@@ -45,32 +45,32 @@ public final class em2 extends CharacterStyle {
         }
         switch (i2) {
             case 1:
-                i = nwb.xl;
+                i = jwb.xl;
                 break;
             case 2:
-                i = nwb.yl;
+                i = jwb.yl;
                 break;
             case 3:
-                i = nwb.zl;
+                i = jwb.zl;
                 break;
             case 4:
-                i = nwb.Al;
+                i = jwb.Al;
                 break;
             case 5:
-                i = nwb.Bl;
+                i = jwb.Bl;
                 break;
             case 6:
-                i = nwb.Cl;
+                i = jwb.Cl;
                 break;
             case 7:
-                i = nwb.Dl;
+                i = jwb.Dl;
                 break;
             default:
                 i = -1;
                 break;
         }
         if (i >= 0) {
-            textPaint.setColor(nwb.x0(null, i, false));
+            textPaint.setColor(jwb.x0(null, i, false));
         }
     }
 }

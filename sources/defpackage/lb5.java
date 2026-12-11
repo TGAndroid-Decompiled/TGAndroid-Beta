@@ -21,7 +21,7 @@ public final class lb5 implements Runnable {
             case 0:
                 if (!xe5Var.d1()) {
                     LaunchActivity launchActivity = xe5Var.X1;
-                    Typeface typeface = bm.a;
+                    Typeface typeface = am.a;
                     if (Settings.canDrawOverlays(launchActivity)) {
                         fg5.g0 = false;
                         return;
@@ -39,7 +39,7 @@ public final class lb5 implements Runnable {
                     } catch (Exception unused) {
                     }
                     xe5Var.C1(1, true);
-                    bm.g3(xe5Var.l4, 80L);
+                    am.g3(xe5Var.l4, 80L);
                     xe5Var.G3 = false;
                     xe5Var.H3 = true;
                     return;
@@ -66,7 +66,7 @@ public final class lb5 implements Runnable {
                 return;
             case 6:
                 xe5Var.D1();
-                bm.g3(xe5Var.t3, 1000L);
+                am.g3(xe5Var.t3, 1000L);
                 return;
             case 7:
                 yd5 yd5Var = xe5Var.g2;
@@ -83,7 +83,7 @@ public final class lb5 implements Runnable {
                 xe5Var.k1();
                 return;
             default:
-                xi7.s1(xe5Var.j1.a).j0(null);
+                li7.s1(xe5Var.j1.a).j0(null);
                 return;
         }
     }

@@ -1,88 +1,47 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.SignInAccount;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.common.data.DataHolder;
-import com.google.android.gms.fido.common.Transport;
-import com.google.android.gms.maps.model.CameraPosition;
-public final class xed implements Parcelable.Creator {
-    public final byte a;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class xed implements n55, o55 {
+    public final yed a;
 
-    public xed(byte b) {
-        this.a = b;
+    public xed(yed yedVar) {
+        this.a = yedVar;
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xed.createFromParcel(android.os.Parcel):java.lang.Object");
+    public final void onConnected(Bundle bundle) {
+        yed yedVar = this.a;
+        f5f.h(yedVar.I);
+        wsa wsaVar = yedVar.w;
+        f5f.h(wsaVar);
+        wsaVar.B(new wed(yedVar));
     }
 
     @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new wsb[i];
-            case 1:
-                return new ym7[i];
-            case 2:
-                return new wed[i];
-            case 3:
-                return new GoogleSignInAccount[i];
-            case 4:
-                return new jfd[i];
-            case 5:
-                return new zm7[i];
-            case 6:
-                return new ep[i];
-            case 7:
-                return new DataHolder[i];
-            case 8:
-                return new GoogleSignInOptions[i];
-            case 9:
-                return new r6d[i];
-            case 10:
-                return new qgd[i];
-            case 11:
-                return new sgd[i];
-            case 12:
-                return new ygd[i];
-            case 13:
-                return new em7[i];
-            case 14:
-                return new ghd[i];
-            case 15:
-                return new ihd[i];
-            case 16:
-                return new SignInAccount[i];
-            case 17:
-                return new qi0[i];
-            case 18:
-                return new ri0[i];
-            case 19:
-                return new mi0[i];
-            case 20:
-                return new ni0[i];
-            case 21:
-                return new oi0[i];
-            case 22:
-                return new pi0[i];
-            case 23:
-                return new SignInConfiguration[i];
-            case 24:
-                return new eta[i];
-            case 25:
-                return new Transport[i];
-            case 26:
-                return new mz[i];
-            case 27:
-                return new ba[i];
-            case 28:
-                return new ue1[i];
-            default:
-                return new CameraPosition[i];
+    public final void onConnectionFailed(av2 av2Var) {
+        boolean z;
+        yed yedVar = this.a;
+        ReentrantLock reentrantLock = yedVar.b;
+        reentrantLock.lock();
+        try {
+            if (yedVar.x && !av2Var.b()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                yedVar.f();
+                yedVar.b();
+            } else {
+                yedVar.g(av2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
     }
 }

@@ -1,36 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xm3 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xm3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final zm3 b;
+    public final ym3 b;
 
-    public xm3(zm3 zm3Var, byte b) {
+    public xm3(ym3 ym3Var, byte b) {
         this.a = b;
-        this.b = zm3Var;
+        this.b = ym3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        zm3 zm3Var = this.b;
+        ym3 ym3Var = this.b;
         switch (b) {
             case 0:
-                zm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zm3Var.requestLayout();
-                vv2 vv2Var = zm3Var.c;
-                if (vv2Var != null) {
-                    vv2Var.accept(Float.valueOf(zm3Var.a));
+                Runnable runnable = ym3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == ym3Var.e) {
+                    ym3Var.e = null;
                     return;
                 }
                 return;
             default:
-                zm3Var.getClass();
-                zm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zm3Var.requestLayout();
-                vv2 vv2Var2 = zm3Var.c;
-                if (vv2Var2 != null) {
-                    vv2Var2.accept(Float.valueOf(zm3Var.a));
+                Runnable runnable2 = ym3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == ym3Var.e) {
+                    ym3Var.e = null;
                     return;
                 }
                 return;

@@ -1,22 +1,44 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class hr1 extends xb2 {
-    public final kw1 N;
+import org.telegram.ui.ActionBar.e;
+public final class hr1 implements Runnable {
+    public final byte a;
+    public final ir1 b;
+    public final int c;
+    public final boolean d;
+    public final ec9 e;
+    public final float f;
+    public final float h;
+    public final sc9 n;
 
-    public hr1(kw1 kw1Var, Activity activity, int i, TLRPC.Document document, iwb iwbVar) {
-        super(activity, i, document, iwbVar);
-        this.N = kw1Var;
+    public hr1(ir1 ir1Var, int i, boolean z, ec9 ec9Var, float f, float f2, sc9 sc9Var, byte b) {
+        this.a = b;
+        this.b = ir1Var;
+        this.c = i;
+        this.d = z;
+        this.e = ec9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = sc9Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        kw1 kw1Var = this.N;
-        float y2 = kw1Var.g1.getY() + y;
-        this.K = kw1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                am.g3(new hr1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
+                return;
+            default:
+                hw1 hw1Var = this.b.s;
+                rg0 M6 = hw1Var.M6(this.c, true);
+                if (this.d) {
+                    i = ((e) hw1Var).currentAccount;
+                    oc9.d(hw1Var, this.e, M6, null, this.f, this.h, this.n, i, 1);
+                    oc9.f();
+                    return;
+                }
+                return;
+        }
     }
 }

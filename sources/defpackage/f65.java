@@ -27,7 +27,7 @@ public abstract class f65 {
         int i;
         try {
             if (!c) {
-                e53 a2 = ncd.a(context);
+                c53 a2 = fcd.a(context);
                 if (Build.VERSION.SDK_INT >= 28) {
                     i = 134217792;
                 } else {

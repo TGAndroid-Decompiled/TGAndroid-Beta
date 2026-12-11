@@ -1,38 +1,48 @@
 package defpackage;
 
+import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.ConnectionsManager;
 public final class hv2 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final int c;
-    public final int d;
+    public final Runnable b;
 
-    public hv2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public hv2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
             case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
                 return;
             case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                return;
+            case 4:
+                am.r(runnable);
+                am.f3(runnable);
+                return;
+            case 5:
+                am.r(runnable);
+                am.f3(runnable);
                 return;
             default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                am.r(runnable);
+                am.f3(runnable);
                 return;
         }
-    }
-
-    public hv2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
     }
 }

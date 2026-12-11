@@ -15,13 +15,13 @@ public final class hm4 {
 
     public hm4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
         boolean z;
-        int i = qlb.a;
+        int i = llb.a;
         if (str != null && !str.trim().isEmpty()) {
             z = false;
         } else {
             z = true;
         }
-        o5f.j("ApplicationId must be set.", !z);
+        f5f.j("ApplicationId must be set.", !z);
         this.b = str;
         this.a = str2;
         this.c = str3;
@@ -33,12 +33,12 @@ public final class hm4 {
     }
 
     public static hm4 a(Context context) {
-        yxa yxaVar = new yxa(context);
-        String d = yxaVar.d("google_app_id");
-        if (TextUtils.isEmpty(d)) {
+        sxa sxaVar = new sxa(context);
+        String c = sxaVar.c("google_app_id");
+        if (TextUtils.isEmpty(c)) {
             return null;
         }
-        return new hm4(d, yxaVar.d("google_api_key"), yxaVar.d("firebase_database_url"), yxaVar.d("ga_trackingId"), yxaVar.d("gcm_defaultSenderId"), yxaVar.d("google_storage_bucket"), yxaVar.d("recaptcha_site_key"), yxaVar.d("project_id"));
+        return new hm4(c, sxaVar.c("google_api_key"), sxaVar.c("firebase_database_url"), sxaVar.c("ga_trackingId"), sxaVar.c("gcm_defaultSenderId"), sxaVar.c("google_storage_bucket"), sxaVar.c("recaptcha_site_key"), sxaVar.c("project_id"));
     }
 
     public final boolean equals(Object obj) {
@@ -57,14 +57,14 @@ public final class hm4 {
     }
 
     public final String toString() {
-        kt4 kt4Var = new kt4(this);
-        kt4Var.d(this.b, "applicationId");
-        kt4Var.d(this.a, "apiKey");
-        kt4Var.d(this.c, "databaseUrl");
-        kt4Var.d(this.e, "gcmSenderId");
-        kt4Var.d(this.f, "storageBucket");
-        kt4Var.d(this.g, "recaptchaSiteKey");
-        kt4Var.d(this.h, "projectId");
-        return kt4Var.toString();
+        it4 it4Var = new it4(this);
+        it4Var.d(this.b, "applicationId");
+        it4Var.d(this.a, "apiKey");
+        it4Var.d(this.c, "databaseUrl");
+        it4Var.d(this.e, "gcmSenderId");
+        it4Var.d(this.f, "storageBucket");
+        it4Var.d(this.g, "recaptchaSiteKey");
+        it4Var.d(this.h, "projectId");
+        return it4Var.toString();
     }
 }

@@ -1,19 +1,25 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class we6 implements Comparator {
-    public final byte a;
+import android.view.View;
+public final class we6 extends he3 {
+    public final nc8 F;
 
-    public we6(byte b) {
-        this.a = b;
+    public we6(nc8 nc8Var) {
+        this.F = nc8Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.we6.compare(java.lang.Object, java.lang.Object):int");
+    public final float A(View view) {
+        return 0.5f;
     }
 
-    public we6(zu7 zu7Var, byte b) {
-        this.a = b;
+    @Override
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override
+    public final void P(zf9 zf9Var) {
+        this.F.c.invalidate();
     }
 }

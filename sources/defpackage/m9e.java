@@ -1,17 +1,23 @@
 package defpackage;
-public final class m9e implements sy7 {
-    public static final m9e a = new Object();
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class m9e extends c4 {
+    public static final Parcelable.Creator<m9e> CREATOR = new g3e((byte) 25);
+    public final int a;
+    public final String b;
+
+    public m9e(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.l(parcel, 3, this.b);
+        i7f.s(parcel, r);
     }
 }

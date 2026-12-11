@@ -1,190 +1,158 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class yk3 implements ji5 {
-    public final de a;
-    public final bm3 b;
+public final class yk3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final am3 c;
 
-    public yk3(bm3 bm3Var, de deVar) {
-        this.b = bm3Var;
-        this.a = deVar;
+    public yk3(am3 am3Var, boolean z, byte b) {
+        this.a = b;
+        this.c = am3Var;
+        this.b = z;
     }
 
     @Override
-    public final void a(ki5 ki5Var, final long j) {
-        final e[] eVarArr = {ki5Var, null};
-        glc glcVar = new glc(this) {
-            public final yk3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(Object obj) {
-                byte b = r5;
-                e[] eVarArr2 = eVarArr;
-                long j2 = j;
-                yk3 yk3Var = this.b;
-                Runnable runnable = (Runnable) obj;
-                switch (b) {
-                    case 0:
-                        bm3 bm3Var = yk3Var.b;
-                        Boolean bool = bm3Var.H.has_username;
-                        if (bool != null && bool.booleanValue()) {
-                            Bundle bundle = new Bundle();
-                            bundle.putInt("step", 1);
-                            bundle.putLong("chat_id", j2);
-                            bundle.putBoolean("forcePublic", bm3Var.H.has_username.booleanValue());
-                            rj1 rj1Var = new rj1(bundle);
-                            rj1Var.v0 = new ka2(runnable, (byte) 18);
-                            bm3Var.presentFragment(rj1Var);
-                            eVarArr2[1] = rj1Var;
-                            return;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                am3 am3Var = this.c;
+                am3Var.r3.e();
+                if (am3Var.y1 == animator) {
+                    zl3[] zl3VarArr = am3Var.f0;
+                    if (this.b) {
+                        zl3VarArr[0].a.h1();
+                    } else {
+                        wl3 wl3Var = zl3VarArr[0].a;
+                        if (wl3Var.h1) {
+                            wl3Var.h1 = false;
+                            wl3Var.P0(false);
                         }
-                        runnable.run();
-                        return;
-                    default:
-                        bm3 bm3Var2 = yk3Var.b;
-                        bm3Var2.m5(bm3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new gg3(yk3Var, eVarArr2, (byte) 5));
-                        return;
+                    }
+                    am3Var.y1 = null;
+                    return;
                 }
-            }
-        };
-        glc glcVar2 = new glc(this) {
-            public final yk3 b;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(Object obj) {
-                byte b = r5;
-                e[] eVarArr2 = eVarArr;
-                long j2 = j;
-                yk3 yk3Var = this.b;
-                Runnable runnable = (Runnable) obj;
-                switch (b) {
-                    case 0:
-                        bm3 bm3Var = yk3Var.b;
-                        Boolean bool = bm3Var.H.has_username;
-                        if (bool != null && bool.booleanValue()) {
-                            Bundle bundle = new Bundle();
-                            bundle.putInt("step", 1);
-                            bundle.putLong("chat_id", j2);
-                            bundle.putBoolean("forcePublic", bm3Var.H.has_username.booleanValue());
-                            rj1 rj1Var = new rj1(bundle);
-                            rj1Var.v0 = new ka2(runnable, (byte) 18);
-                            bm3Var.presentFragment(rj1Var);
-                            eVarArr2[1] = rj1Var;
-                            return;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        t7 t7Var;
+        byte b = this.a;
+        int i2 = 0;
+        float f = 0.0f;
+        boolean z = this.b;
+        am3 am3Var = this.c;
+        switch (b) {
+            case 0:
+                am3Var.r3.e();
+                if (am3Var.y1 == animator) {
+                    am3Var.V4(false, true);
+                    if (z) {
+                        am3Var.f0[0].a.h1();
+                        pk3 pk3Var = am3Var.F0;
+                        if (pk3Var != null) {
+                            pk3Var.setVisibility(8);
                         }
-                        runnable.run();
-                        return;
-                    default:
-                        bm3 bm3Var2 = yk3Var.b;
-                        bm3Var2.m5(bm3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new gg3(yk3Var, eVarArr2, (byte) 5));
-                        return;
+                        am3Var.t3 = true;
+                        Activity parentActivity = am3Var.getParentActivity();
+                        i = ((e) am3Var).classGuid;
+                        am.Y2(parentActivity, i);
+                        am3Var.k0.setVisibility(8);
+                        sk3 sk3Var = am3Var.H3;
+                        if (sk3Var != null) {
+                            sk3Var.setVisibility(8);
+                        }
+                    } else {
+                        am3Var.u3 = false;
+                        hl3 hl3Var = am3Var.D0;
+                        if (hl3Var != null) {
+                            hl3Var.setVisibility(8);
+                        }
+                        nl3 nl3Var = am3Var.Y;
+                        if (nl3Var != null) {
+                            nl3Var.d();
+                        }
+                        hl3 hl3Var2 = am3Var.D0;
+                        if (hl3Var2 != null) {
+                            hl3Var2.D0.clear();
+                            hl3Var2.K();
+                        }
+                        wl3 wl3Var = am3Var.f0[0].a;
+                        if (wl3Var.h1) {
+                            wl3Var.h1 = false;
+                            wl3Var.P0(false);
+                        }
+                        am3Var.t3 = false;
+                        sk3 sk3Var2 = am3Var.H3;
+                        if (sk3Var2 != null) {
+                            sk3Var2.setVisibility(0);
+                        }
+                    }
+                    View view = am3Var.fragmentView;
+                    if (view != null) {
+                        view.requestLayout();
+                    }
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    am3Var.Y4(f);
+                    am3Var.f0[0].a.setVerticalScrollBarEnabled(true);
+                    hl3 hl3Var3 = am3Var.D0;
+                    if (hl3Var3 != null) {
+                        hl3Var3.setBackground(null);
+                    }
+                    am3Var.y1 = null;
+                    return;
                 }
-            }
-        };
-        de deVar = this.a;
-        Utilities.u(0, glcVar, glcVar2, new bdc(this, deVar, j, (byte) 2), new glc(this) {
-            public final yk3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(Object obj) {
-                boolean z;
-                byte b = r4;
-                yk3 yk3Var = this.b;
-                switch (b) {
-                    case 0:
-                        Runnable runnable = (Runnable) obj;
-                        bm3 bm3Var = yk3Var.b;
-                        if (bm3Var.H.bot_admin_rights != null) {
-                            TLRPC.User X1 = bm3Var.getMessagesController().X1(Long.valueOf(bm3Var.I));
-                            xi7 messagesController = bm3Var.getMessagesController();
-                            TLRPC.RequestPeerType requestPeerType = bm3Var.H;
-                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
-                            Boolean bool = requestPeerType.bot_participant;
-                            if (bool != null && bool.booleanValue()) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            boolean z2 = z;
-                            messagesController.e5(j, X1, tL_chatAdminRights, null, false, bm3Var, z2, true, null, runnable, new oe(runnable, (byte) 14));
-                            return;
-                        }
-                        runnable.run();
-                        return;
-                    default:
-                        Runnable runnable2 = (Runnable) obj;
-                        bm3 bm3Var2 = yk3Var.b;
-                        if (bm3Var2.H.user_admin_rights != null) {
-                            xi7 messagesController2 = bm3Var2.getMessagesController();
-                            long j2 = j;
-                            bm3Var2.getMessagesController().e5(j2, njc.h(bm3Var2.getAccountInstance().a).f(), pf2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, bm3Var2.H.user_admin_rights), null, false, bm3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
-                            return;
-                        }
-                        runnable2.run();
-                        return;
+                return;
+            case 1:
+                am3Var.V3 = null;
+                if (!z && (t7Var = am3Var.n0) != null) {
+                    t7Var.setVisibility(8);
+                    return;
                 }
-            }
-        }, new glc(this) {
-            public final yk3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(Object obj) {
-                boolean z;
-                byte b = r4;
-                yk3 yk3Var = this.b;
-                switch (b) {
-                    case 0:
-                        Runnable runnable = (Runnable) obj;
-                        bm3 bm3Var = yk3Var.b;
-                        if (bm3Var.H.bot_admin_rights != null) {
-                            TLRPC.User X1 = bm3Var.getMessagesController().X1(Long.valueOf(bm3Var.I));
-                            xi7 messagesController = bm3Var.getMessagesController();
-                            TLRPC.RequestPeerType requestPeerType = bm3Var.H;
-                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
-                            Boolean bool = requestPeerType.bot_participant;
-                            if (bool != null && bool.booleanValue()) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            boolean z2 = z;
-                            messagesController.e5(j, X1, tL_chatAdminRights, null, false, bm3Var, z2, true, null, runnable, new oe(runnable, (byte) 14));
-                            return;
-                        }
-                        runnable.run();
-                        return;
-                    default:
-                        Runnable runnable2 = (Runnable) obj;
-                        bm3 bm3Var2 = yk3Var.b;
-                        if (bm3Var2.H.user_admin_rights != null) {
-                            xi7 messagesController2 = bm3Var2.getMessagesController();
-                            long j2 = j;
-                            bm3Var2.getMessagesController().e5(j2, njc.h(bm3Var2.getAccountInstance().a).f(), pf2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, bm3Var2.H.user_admin_rights), null, false, bm3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
-                            return;
-                        }
-                        runnable2.run();
-                        return;
+                return;
+            default:
+                am3Var.J = null;
+                am3Var.L = z;
+                if (!z && !am3Var.M) {
+                    am3Var.F0.setVisibility(8);
                 }
-            }
-        }, new ddc(this, deVar, j, eVarArr, (byte) 3));
+                if (!z) {
+                    am3Var.X4(0.0f);
+                    am3Var.A3 = am.M(81.0f);
+                } else {
+                    am3Var.A3 = -am.M(81.0f);
+                    am3Var.X4(-am3Var.r3());
+                }
+                while (true) {
+                    zl3[] zl3VarArr = am3Var.f0;
+                    if (i2 < zl3VarArr.length) {
+                        zl3 zl3Var = zl3VarArr[i2];
+                        if (zl3Var != null) {
+                            zl3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        View view2 = am3Var.fragmentView;
+                        if (view2 != null) {
+                            view2.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                }
+                break;
+        }
     }
 }

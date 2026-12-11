@@ -1,29 +1,24 @@
 package defpackage;
+public final class z73 {
+    public final i89 a;
+    public final boolean b;
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
-public final class z73 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
-
-    public z73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    public z73(i89 i89Var, boolean z) {
+        this.a = i89Var;
+        this.b = z;
     }
 
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new ix2(this, runnable, (byte) 24));
-        Locale locale = Locale.ROOT;
-        long andIncrement = this.a.getAndIncrement();
-        newThread.setName(this.b + " Thread #" + andIncrement);
-        return newThread;
+    public final boolean equals(Object obj) {
+        if (obj instanceof z73) {
+            z73 z73Var = (z73) obj;
+            if (z73Var.a.equals(this.a) && z73Var.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

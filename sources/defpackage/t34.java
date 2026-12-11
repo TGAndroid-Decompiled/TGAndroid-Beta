@@ -1,31 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class t34 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
-
-    public t34(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+import android.content.Context;
+import android.view.View;
+public final class t34 extends whc {
+    public t34(Context context, int i, qkc qkcVar, vkc vkcVar, ewb ewbVar) {
+        super(context, i, -1, false, qkcVar, vkcVar, null, ewbVar, -1, 0);
+        this.z2 = true;
+        setOverScrollMode(2);
     }
 
-    public t34(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    public final void S1(View view) {
+        int i;
+        if (view != null) {
+            float M = am.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            if (x < M) {
+                i = (int) (x - M);
+            } else if (width2 > width) {
+                i = (int) (width2 - width);
+            } else {
+                i = 0;
+            }
+            if (i != 0) {
+                am.K(this, new pk7(this, view, i, (byte) 28));
+            }
+        }
     }
 }

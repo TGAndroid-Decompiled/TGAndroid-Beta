@@ -1,3 +1,4 @@
 package defpackage;
-public interface bw4 extends uv4 {
+public interface bw4 extends sv4 {
+    int getArity();
 }

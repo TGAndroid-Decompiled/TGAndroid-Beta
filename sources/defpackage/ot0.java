@@ -2,20 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ot0 implements mm1 {
+public final class ot0 implements jm1 {
     @Override
     public final long a() {
         return 0L;
     }
 
     @Override
-    public final boolean b0(pm1 pm1Var, float f, float f2) {
-        return false;
+    public final long c() {
+        return 0L;
     }
 
     @Override
-    public final long c() {
-        return 0L;
+    public final boolean e0(mm1 mm1Var, float f, float f2) {
+        return false;
     }
 
     @Override
@@ -33,19 +33,19 @@ public final class ot0 implements mm1 {
     }
 
     @Override
-    public final void I(pm1 pm1Var) {
+    public final void I(mm1 mm1Var) {
     }
 
     @Override
-    public final void W(pm1 pm1Var) {
+    public final void W(mm1 mm1Var) {
     }
 
     @Override
-    public final void h(pm1 pm1Var) {
+    public final void h(mm1 mm1Var) {
     }
 
     @Override
-    public final void n(pm1 pm1Var) {
+    public final void m(mm1 mm1Var) {
     }
 
     @Override
@@ -53,26 +53,26 @@ public final class ot0 implements mm1 {
     }
 
     @Override
-    public final void B(pm1 pm1Var, int i) {
+    public final void A(mm1 mm1Var, int i) {
     }
 
     @Override
-    public final void j(pm1 pm1Var, String str) {
+    public final void j(mm1 mm1Var, String str) {
     }
 
     @Override
-    public final void a0(pm1 pm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    public final void a0(mm1 mm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
     }
 
     @Override
-    public final void l(pm1 pm1Var, int i, int i2) {
+    public final void l(mm1 mm1Var, int i, int i2) {
     }
 
     @Override
-    public final void p(pm1 pm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    public final void p(mm1 mm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
     }
 
     @Override
-    public final void x(pm1 pm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void x(mm1 mm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

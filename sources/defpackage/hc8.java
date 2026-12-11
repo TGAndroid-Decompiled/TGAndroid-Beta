@@ -1,35 +1,17 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
-public final class hc8 implements NativeLifecycleLock.NativeRunnable {
+import android.view.View;
+public final class hc8 implements View.OnClickListener {
     public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final SessionDescription d;
+    public final zd8 b;
 
-    public hc8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+    public hc8(zd8 zd8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
+        this.b = zd8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
-                return;
-            default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
-                return;
-        }
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hc8.onClick(android.view.View):void");
     }
 }

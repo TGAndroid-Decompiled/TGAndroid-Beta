@@ -1,7 +1,7 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class dpc {
-    public Bitmap a;
-    public float b;
+public final class dpc implements lz7 {
+    @Override
+    public final fy2 a(fy2 fy2Var) {
+        return fy2Var;
+    }
 }

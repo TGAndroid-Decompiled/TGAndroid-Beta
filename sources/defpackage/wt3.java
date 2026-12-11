@@ -1,7 +1,12 @@
 package defpackage;
+public interface wt3 {
+    void I(int i, b57 b57Var);
 
-import android.os.Handler;
-public final class wt3 {
-    public Handler a;
-    public yt3 b;
+    void N(int i, b57 b57Var, pl2 pl2Var);
+
+    void a(int i, b57 b57Var, Exception exc);
+
+    void n(int i, b57 b57Var, int i2);
+
+    void y(int i, b57 b57Var);
 }

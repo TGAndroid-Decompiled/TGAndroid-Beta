@@ -1,56 +1,84 @@
 package defpackage;
 
 import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
-public final class ay8 implements xjb {
-    public final ProfileActivity a;
+public final class ay8 extends pf9 {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public ay8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public ay8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final bkb a(long j) {
-        float f;
-        ProfileActivity profileActivity = this.a;
-        if (j == profileActivity.a()) {
-            profileActivity.f0.setRoundRadiusForExpand((int) bm.U1(profileActivity.v2(), 0.0f, profileActivity.l2));
-            my8 my8Var = profileActivity.f0;
-            boolean c0 = we2.c0(profileActivity.F2);
-            if (my8Var != null && my8Var.getRootView() != null) {
-                float scaleX = ((View) my8Var.getParent()).getScaleX();
-                float f2 = my8Var.getImageReceiver().N0 * scaleX;
-                if (c0) {
-                    f = 0.32f * f2;
-                } else {
-                    f = f2;
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        View m;
+        byte b = this.a;
+        boolean z2 = true;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    am.w1(profileActivity.getParentActivity().getCurrentFocus());
+                    return;
                 }
-                zjb zjbVar = new zjb(my8Var, (byte) 0);
-                int[] iArr = new int[2];
-                float[] fArr = new float[2];
-                my8Var.getRootView().getLocationOnScreen(iArr);
-                bm.s1(my8Var, (ViewGroup) my8Var.getRootView(), fArr);
-                float f3 = (my8Var.getImageReceiver().L0 * scaleX) + iArr[0] + fArr[0];
-                float f4 = (my8Var.getImageReceiver().M0 * scaleX) + iArr[1] + fArr[1];
-                zjbVar.c.set(f3, f4, f3 + f2, f2 + f4);
-                zjbVar.e = my8Var.getImageReceiver();
-                zjbVar.b = f;
-                return zjbVar;
-            }
-            return null;
+                return;
+            default:
+                if (i == 1) {
+                    am.w1(profileActivity.getParentActivity().getCurrentFocus());
+                }
+                if (profileActivity.G0 && i != 2) {
+                    profileActivity.G0 = false;
+                }
+                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.L3(m, 0.0f);
+                }
+                xta xtaVar = profileActivity.U0;
+                if (xtaVar != null) {
+                    if (i != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    profileActivity.z1 = z;
+                    if (z || profileActivity.q2) {
+                        z2 = false;
+                    }
+                    xtaVar.setEnabled(z2);
+                }
+                sx8 sx8Var = profileActivity.O;
+                boolean z3 = profileActivity.a.J1;
+                sx8Var.getClass();
+                return;
         }
-        return null;
     }
 
     @Override
-    public final void b(long j, zya zyaVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.f0.setHasStories(profileActivity.X2());
-        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.n2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new sb6(profileActivity, (byte) 16));
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                xl5 xl5Var = profileActivity.X;
+                boolean z = true;
+                if (xl5Var != null) {
+                    xl5Var.f(true);
+                }
+                profileActivity.M1();
+                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
+                    profileActivity.i2(false);
+                }
+                sx8 sx8Var = profileActivity.O;
+                if (sx8Var.getY() > 0.0f) {
+                    z = false;
+                }
+                sx8Var.setPinnedToTop(z);
+                profileActivity.U3();
+                return;
+            default:
+                return;
         }
-        bm.g3(zyaVar, 30L);
     }
 }

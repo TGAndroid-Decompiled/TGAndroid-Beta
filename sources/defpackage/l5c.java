@@ -1,30 +1,35 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class l5c extends AnimatorListenerAdapter {
+import androidx.appcompat.widget.Toolbar;
+public final class l5c implements Runnable {
     public final byte a;
-    public final p5c b;
+    public final Toolbar b;
 
-    public l5c(p5c p5cVar, byte b) {
+    public l5c(Toolbar toolbar, byte b) {
         this.a = b;
-        this.b = p5cVar;
+        this.b = toolbar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
+        q77 q77Var;
         byte b = this.a;
-        p5c p5cVar = this.b;
+        Toolbar toolbar = this.b;
         switch (b) {
             case 0:
-                p5cVar.w = 0;
-                p5cVar.n.setVisibility(8);
-                return;
-            case 1:
-                p5cVar.w = 0;
+                n5c n5cVar = toolbar.f0;
+                if (n5cVar == null) {
+                    q77Var = null;
+                } else {
+                    q77Var = n5cVar.b;
+                }
+                if (q77Var != null) {
+                    q77Var.collapseActionView();
+                    return;
+                }
                 return;
             default:
-                p5cVar.G.setVisibility(8);
+                toolbar.m();
                 return;
         }
     }

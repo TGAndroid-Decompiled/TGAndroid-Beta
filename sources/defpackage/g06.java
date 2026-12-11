@@ -1,37 +1,26 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class g06 implements Iterator {
-    public static final g06 a;
-    public static final g06[] b;
+public abstract class g06 {
+    public static final Integer a;
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new g06[]{r0};
-    }
-
-    public static g06 valueOf(String str) {
-        return (g06) Enum.valueOf(g06.class, str);
-    }
-
-    public static g06[] values() {
-        return (g06[]) b.clone();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final void remove() {
-        p5f.o("no calls to next() since the last call to remove()", false);
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

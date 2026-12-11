@@ -32,7 +32,7 @@ public final class xc5 extends FrameLayout {
                 canvas.save();
                 float measuredHeight = (xe5Var.I4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / xe5Var.I4.getAvatarImageView().getMeasuredHeight());
                 float f = xe5Var.S3;
-                int M = (int) ((bm.M(13.0f) * f) + ((1.0f - xe5Var.S3) * measuredHeight));
+                int M = (int) ((am.M(13.0f) * f) + ((1.0f - xe5Var.S3) * measuredHeight));
                 int i = (int) ((1.0f - f) * measuredHeight);
                 xe5Var.I4.getAvatarWavesDrawable().a(canvas, xe5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, xe5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, this);
                 xe5Var.I4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
@@ -44,7 +44,7 @@ public final class xc5 extends FrameLayout {
                 canvas.save();
                 float measuredHeight2 = (xe5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / xe5Var.L4.getAvatarImageView().getMeasuredHeight());
                 float f2 = xe5Var.S3;
-                int M2 = (int) ((bm.M(13.0f) * f2) + ((1.0f - xe5Var.S3) * measuredHeight2));
+                int M2 = (int) ((am.M(13.0f) * f2) + ((1.0f - xe5Var.S3) * measuredHeight2));
                 int i2 = (int) ((1.0f - f2) * measuredHeight2);
                 xe5Var.L4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
                 xe5Var.L4.getAvatarImageView().t(M2, M2, i2, i2);
@@ -57,13 +57,13 @@ public final class xc5 extends FrameLayout {
         this.c.reset();
         RectF rectF = this.b;
         rectF.set(0.0f, 0.0f, getMeasuredHeight(), getMeasuredWidth());
-        this.c.addRoundRect(rectF, new float[]{bm.M(13.0f), bm.M(13.0f), bm.M(13.0f), bm.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+        this.c.addRoundRect(rectF, new float[]{am.M(13.0f), am.M(13.0f), am.M(13.0f), am.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
         canvas.save();
         canvas.clipPath(this.c);
         if (vc5Var.j1) {
             for (int i3 = 0; i3 < vc5Var.getChildCount(); i3++) {
                 view = vc5Var.getChildAt(i3);
-                if (view instanceof m19) {
+                if (view instanceof c19) {
                     break;
                 }
             }

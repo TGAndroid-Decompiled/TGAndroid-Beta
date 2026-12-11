@@ -1,10 +1,25 @@
 package defpackage;
-public final class w30 extends Exception {
-    public w30(String str, t30 t30Var) {
-        super(str + " " + t30Var);
-    }
 
-    public w30(t30 t30Var) {
-        this("Unhandled input format:", t30Var);
-    }
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public interface w30 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+
+    boolean a();
+
+    ByteBuffer b();
+
+    void c(u30 u30Var);
+
+    void d(ByteBuffer byteBuffer);
+
+    s30 e(s30 s30Var);
+
+    void f();
+
+    long g(long j);
+
+    boolean isActive();
+
+    void reset();
 }

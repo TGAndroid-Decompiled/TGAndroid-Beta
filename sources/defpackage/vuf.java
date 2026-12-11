@@ -1,42 +1,10 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class vuf extends h55 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        if (queryLocalInterface instanceof hqe) {
-            return (hqe) queryLocalInterface;
-        }
-        return new hqe(iBinder);
+public final class vuf {
+    public static void a(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
     }
 
-    @Override
-    public final ib4[] f() {
-        return esd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public static void b(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
     }
 }

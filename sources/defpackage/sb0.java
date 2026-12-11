@@ -1,5 +1,5 @@
 package defpackage;
-public final class sb0 extends wu9 {
+public final class sb0 extends nu9 {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class sb0 extends wu9 {
                     this.f = j;
                     return;
                 }
-                c9d.i("Null variantId");
+                t8d.i("Null variantId");
                 throw null;
             }
-            c9d.i("Null parameterKey");
+            t8d.i("Null parameterKey");
             throw null;
         }
-        c9d.i("Null rolloutId");
+        t8d.i("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof wu9) {
-                sb0 sb0Var = (sb0) ((wu9) obj);
+            if (obj instanceof nu9) {
+                sb0 sb0Var = (sb0) ((nu9) obj);
                 if (this.b.equals(sb0Var.b) && this.c.equals(sb0Var.c) && this.d.equals(sb0Var.d) && this.e.equals(sb0Var.e) && this.f == sb0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class sb0 extends wu9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return j07.p(sb, this.f, "}");
+        return xz6.p(sb, this.f, "}");
     }
 }

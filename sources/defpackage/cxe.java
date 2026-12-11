@@ -1,28 +1,17 @@
 package defpackage;
+public final class cxe implements fy7 {
+    public static final cxe a = new Object();
 
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-public abstract class cxe {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        au5 au5Var = cu5.b;
-        throw new j35(str, mh9.e);
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
     }
 
-    public static boolean b(String str) {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        a("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
-        a("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
-        int eglGetError = EGL14.eglGetError();
-        if (eglGetError == 12288) {
-            String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
-            if (eglQueryString == null || !eglQueryString.contains(str)) {
-                return false;
-            }
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        throw new j35("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), cu5.u(Integer.valueOf(eglGetError)));
+        throw new ClassCastException();
     }
 }

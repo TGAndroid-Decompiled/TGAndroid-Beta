@@ -1,59 +1,17 @@
 package defpackage;
+public final class h3f implements fy7 {
+    public static final h3f a = new Object();
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
-public abstract class h3f {
-    public static bm7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i <= 100) {
-            duplicate.position(duplicate.position() + 6);
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    int i3 = duplicate.getInt();
-                    duplicate.position(duplicate.position() + 4);
-                    j = duplicate.getInt() & 4294967295L;
-                    duplicate.position(duplicate.position() + 4);
-                    if (1835365473 == i3) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    j = -1;
-                    break;
-                }
-            }
-            if (j != -1) {
-                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-                duplicate.position(duplicate.position() + 12);
-                long j2 = duplicate.getInt() & 4294967295L;
-                for (int i4 = 0; i4 < j2; i4++) {
-                    int i5 = duplicate.getInt();
-                    long j3 = duplicate.getInt() & 4294967295L;
-                    duplicate.getInt();
-                    if (1164798569 == i5 || 1701669481 == i5) {
-                        duplicate.position((int) (j3 + j));
-                        ?? mqbVar = new mqb();
-                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                        mqbVar.b = duplicate;
-                        mqbVar.a = position;
-                        int i6 = position - duplicate.getInt(position);
-                        mqbVar.c = i6;
-                        mqbVar.d = mqbVar.b.getShort(i6);
-                        return mqbVar;
-                    }
-                }
-            }
-            hu3.d("Cannot read metadata.");
-            return null;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        hu3.d("Cannot read metadata.");
-        return null;
+        throw new ClassCastException();
     }
 }

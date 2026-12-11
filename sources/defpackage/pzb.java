@@ -1,63 +1,73 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class pzb extends FrameLayout {
-    public TextView a;
-    public ImageView b;
-    public boolean c;
+import sun.misc.Unsafe;
+public final class pzb extends x06 {
+    public static final long h = ay.a.objectFieldOffset(pzb.class.getDeclaredField("_state$volatile"));
+    private volatile int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public nr3 f;
 
-    public final void a(String str, boolean z, boolean z2) {
-        int i;
-        this.a.setText(str);
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
-        this.c = z2;
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (kh6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
-                i = bm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
-        }
+    public final boolean k() {
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+    public final void l(Throwable th) {
+        while (true) {
+            Unsafe unsafe = ay.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
+                    n(intVolatile);
+                    throw null;
+                }
+                return;
+            }
+            pzb pzbVar = this;
+            if (unsafe.compareAndSwapInt(pzbVar, h, intVolatile, 2)) {
+                pzbVar.e.interrupt();
+                unsafe.putIntVolatile(pzbVar, j, 3);
+                return;
+            }
+            this = pzbVar;
+        }
     }
 
-    public void setTypeChecked(boolean z) {
-        int i;
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
+    public final void m() {
+        pzb pzbVar;
+        while (true) {
+            Unsafe unsafe = ay.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
+                    } else {
+                        n(intVolatile);
+                        throw null;
+                    }
+                }
+                pzbVar = this;
+            } else {
+                pzbVar = this;
+                if (unsafe.compareAndSwapInt(pzbVar, j, intVolatile, 1)) {
+                    nr3 nr3Var = pzbVar.f;
+                    if (nr3Var != null) {
+                        nr3Var.dispose();
+                        return;
+                    }
+                    return;
+                }
+            }
+            this = pzbVar;
         }
-        imageView.setVisibility(i);
     }
 }

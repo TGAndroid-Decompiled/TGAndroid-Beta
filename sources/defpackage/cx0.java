@@ -28,14 +28,14 @@ public final class cx0 implements ValueAnimator.AnimatorUpdateListener {
                 paint.setColor(vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 fy0Var.F();
                 fy0Var.f.invalidate();
-                zw zwVar = fy0Var.Z0;
-                if (zwVar != null) {
-                    if (bm.B(paint.getColor()) <= 0.721f) {
+                yw ywVar = fy0Var.Z0;
+                if (ywVar != null) {
+                    if (am.B(paint.getColor()) <= 0.721f) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    zwVar.b(z, false);
+                    ywVar.b(z, false);
                     fy0Var.Z0.setBackgroundColor(paint.getColor());
                 }
                 fy0Var.K();

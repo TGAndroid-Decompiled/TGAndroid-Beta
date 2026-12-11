@@ -1,17 +1,6 @@
 package defpackage;
-public final class vve implements sy7 {
-    public static final vve a = new Object();
-
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class vve {
+    public static final java.io.Serializable a(defpackage.up4 r4, defpackage.vp4 r5, defpackage.dz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vve.a(up4, vp4, dz2):java.io.Serializable");
     }
 }

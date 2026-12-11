@@ -5,7 +5,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
-public final class e75 implements zkc {
+public final class e75 implements qkc {
     public final byte a;
     public final c b;
 
@@ -82,7 +82,7 @@ public final class e75 implements zkc {
                     c.m(sb2.toString());
                     return;
                 }
-                Utilities.d.b(new di4(cVar, updates, (byte) 19));
+                Utilities.d.b(new ci4(cVar, updates, (byte) 19));
                 return;
         }
     }

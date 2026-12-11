@@ -1,14 +1,14 @@
 package defpackage;
-public final class o80 implements sy7 {
+public final class o80 implements fy7 {
     public static final o80 a = new Object();
-    public static final ce4 b = new ce4("logSource", k10.n(k10.m(y49.class, new ty(1))));
-    public static final ce4 c = new ce4("logEventDropped", k10.n(k10.m(y49.class, new ty(2))));
+    public static final be4 b = new be4("logSource", j10.n(j10.m(n49.class, new sy(1))));
+    public static final be4 c = new be4("logEventDropped", j10.n(j10.m(n49.class, new sy(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        bk6 bk6Var = (bk6) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.a(b, bk6Var.a);
-        ty7Var.a(c, bk6Var.b);
+        ak6 ak6Var = (ak6) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, ak6Var.a);
+        gy7Var.a(c, ak6Var.b);
     }
 }

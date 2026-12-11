@@ -2,7 +2,7 @@ package defpackage;
 
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.common.api.Status;
-public final class i65 implements em9 {
+public final class i65 implements wl9 {
     public final Status a;
     public final GoogleSignInAccount b;
 

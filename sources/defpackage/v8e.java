@@ -1,143 +1,63 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
-public class v8e implements Iterable, Serializable {
-    public static final v8e c = new v8e(dhe.b);
-    public int a = 0;
-    public final byte[] b;
+import java.util.Arrays;
+public abstract class v8e {
+    public static final Class a;
+    public static final ybe b;
+    public static final ybe c;
+    public static final ybe d;
 
     static {
-        int i = a6e.a;
-    }
-
-    public v8e(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int k(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) < 0) {
-            if (i >= 0) {
-                if (i2 < i) {
-                    hu3.g(k10.h(i, i2, "Beginning index larger than ending index: ", ", "));
-                    return 0;
-                }
-                hu3.g(k10.h(i2, i3, "End index: ", " >= "));
-                return 0;
-            }
-            hu3.g(bh4.n(i, "Beginning index: ", " < 0"));
-            return 0;
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        return i4;
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new Object();
     }
 
-    public static v8e l(int i, int i2, byte[] bArr) {
-        k(i, i + i2, bArr.length);
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return new v8e(bArr2);
+    public static void a(ybe ybeVar, lwd lwdVar, lwd lwdVar2) {
+        ybeVar.getClass();
+        sbe sbeVar = lwdVar.zzjp;
+        sbe sbeVar2 = lwdVar2.zzjp;
+        if (!sbeVar2.equals(sbe.e)) {
+            int i = sbeVar.a + sbeVar2.a;
+            int[] copyOf = Arrays.copyOf(sbeVar.b, i);
+            System.arraycopy(sbeVar2.b, 0, copyOf, sbeVar.a, sbeVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(sbeVar.c, i);
+            System.arraycopy(sbeVar2.c, 0, copyOf2, sbeVar.a, sbeVar2.a);
+            sbeVar = new sbe(i, copyOf, copyOf2, true);
+        }
+        lwdVar.zzjp = sbeVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof v8e) && j() == ((v8e) obj).j()) {
-                if (j() != 0) {
-                    if (obj instanceof v8e) {
-                        v8e v8eVar = (v8e) obj;
-                        int i = this.a;
-                        int i2 = v8eVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int j = j();
-                            if (j <= v8eVar.j()) {
-                                if (j <= v8eVar.j()) {
-                                    byte[] bArr = v8eVar.b;
-                                    int i3 = 0;
-                                    int i4 = 0;
-                                    while (i3 < j) {
-                                        if (this.b[i3] == bArr[i4]) {
-                                            i3++;
-                                            i4++;
-                                        }
-                                    }
-                                    return true;
-                                }
-                                jh6.j(k10.h(j, v8eVar.j(), "Ran off end of other: 0, ", ", "));
-                                return false;
-                            }
-                            c9d.c(j, j());
-                            return false;
-                        }
-                    } else {
-                        return obj.equals(this);
-                    }
-                } else {
-                    return true;
-                }
+    public static ybe b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (ybe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
             }
-            return false;
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
+            return true;
         }
         return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int j = j();
-            int i2 = j;
-            for (int i3 = 0; i3 < j; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
-    }
-
-    public byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new t61(this);
-    }
-
-    public int j() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        v8e a8eVar;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int j = j();
-        if (j() <= 50) {
-            concat = lgf.a(this);
-        } else {
-            int k = k(0, 47, j());
-            if (k == 0) {
-                a8eVar = c;
-            } else {
-                a8eVar = new a8e(k, this.b);
-            }
-            concat = lgf.a(a8eVar).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(j);
-        sb.append(" contents=\"");
-        return k10.k(sb, concat, "\">");
     }
 }

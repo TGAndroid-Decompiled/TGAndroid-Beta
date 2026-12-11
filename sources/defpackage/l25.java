@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.tgnet.tl.TL_stars;
-public final class l25 extends yca {
+public final class l25 extends rca {
     public final a35 q2;
 
     public l25(a35 a35Var, Context context, int i, TL_stars.StarGift starGift, long j, g25 g25Var, boolean z, boolean z2) {

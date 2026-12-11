@@ -1,16 +1,37 @@
 package defpackage;
-public class ie3 {
-    public final ig9 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public abstract class ie3 {
+    public static final int[] a;
 
-    public ie3(ig9 ig9Var, int i, int i2, int i3, int i4) {
-        this.a = ig9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    static {
+        int[] iArr = new int[p86.values().length];
+        try {
+            iArr[p86.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[p86.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[p86.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[p86.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[p86.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[p86.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[p86.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

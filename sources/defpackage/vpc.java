@@ -1,28 +1,24 @@
 package defpackage;
-
-import android.view.View;
 public abstract class vpc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+    public final wpc a = new wpc();
+
+    public final void a() {
+        wpc wpcVar = this.a;
+        if (!wpcVar.d) {
+            wpcVar.d = true;
+            synchronized (wpcVar.a) {
+                for (AutoCloseable autoCloseable : wpcVar.b.values()) {
+                    wpc.a(autoCloseable);
+                }
+                for (AutoCloseable autoCloseable2 : wpcVar.c) {
+                    wpc.a(autoCloseable2);
+                }
+                wpcVar.c.clear();
+            }
+        }
+        b();
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    public void b() {
     }
 }

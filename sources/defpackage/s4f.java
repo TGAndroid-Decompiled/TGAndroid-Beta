@@ -1,41 +1,58 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import j$.util.Objects;
 public abstract class s4f {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+    public static int a(Context context, String str, int i, int i2, String str2) {
+        int noteProxyOpNoThrow;
+        if (context.checkPermission(str, i, i2) != -1) {
+            String permissionToOp = AppOpsManager.permissionToOp(str);
+            if (permissionToOp != null) {
+                if (str2 == null) {
+                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
+                    if (packagesForUid != null && packagesForUid.length > 0) {
+                        str2 = packagesForUid[0];
+                    }
+                }
+                int myUid = Process.myUid();
+                String packageName = context.getPackageName();
+                if (myUid == i2 && Objects.equals(packageName, str2)) {
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
+                        int callingUid = Binder.getCallingUid();
+                        int i3 = 1;
+                        if (appOpsManager == null) {
+                            noteProxyOpNoThrow = 1;
+                        } else {
+                            noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
+                        }
+                        if (noteProxyOpNoThrow == 0) {
+                            String i4 = sd.i(context);
+                            if (appOpsManager != null) {
+                                i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, i4);
+                            }
+                            noteProxyOpNoThrow = i3;
+                        }
+                    } else {
+                        noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                    }
+                } else {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                }
+                if (noteProxyOpNoThrow != 0) {
+                    return -2;
+                }
+            }
+            return 0;
+        }
+        return -1;
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2;
-        int i3 = b & 255;
-        int i4 = b & 3;
-        if (i4 != 0) {
-            i = 2;
-            if (i4 != 1 && i4 != 2) {
-                i = b2 & 63;
-            }
-        } else {
-            i = 1;
-        }
-        int i5 = i3 >> 3;
-        int i6 = i5 & 3;
-        if (i5 >= 16) {
-            i2 = 2500 << i6;
-        } else if (i5 >= 12) {
-            i2 = 10000 << (i5 & 1);
-        } else if (i6 == 3) {
-            i2 = 60000;
-        } else {
-            i2 = 10000 << i6;
-        }
-        return i * i2;
+    public static int b(Context context, String str) {
+        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
     }
 }

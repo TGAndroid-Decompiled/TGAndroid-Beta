@@ -1,21 +1,17 @@
 package defpackage;
-public abstract class tne {
-    public static cle a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return cle.NEVER;
-                    }
-                    return cle.FAST_IF_RADIO_AWAKE;
-                }
-                return cle.UNMETERED_OR_DAILY;
-            }
-            return cle.UNMETERED_ONLY;
+public final class tne implements fy7 {
+    public static final tne a = new Object();
+
+    static {
+        gwb.y(gwb.n(wkd.class, new tjd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return cle.DEFAULT;
+        throw new ClassCastException();
     }
 }

@@ -1,117 +1,76 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class r07 implements IBinder.DeathRecipient {
-    public final pu6 a = new pu6(this);
-    public ad3 b;
-    public qu6 c;
-    public final byte d;
-    public final cq e;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class r07 extends df9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final s07 r;
 
-    public r07(cq cqVar, byte b) {
-        this.d = b;
-        this.e = cqVar;
+    public r07(s07 s07Var) {
+        this.r = s07Var;
+        Context context = s07Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = p2f.d(context, 2130968868);
+        this.f = p2f.d(context, 2130968877);
+        this.h = p2f.d(context, 2130968874);
+        this.n = p2f.d(context, 2130968873);
+        D();
     }
 
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        cq cqVar = this.e;
-        switch (b) {
-            case 0:
-                u07 u07Var = (u07) cqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                u07Var.m0 = mediaDescriptionCompat;
-                u07Var.r();
-                u07Var.q(false);
-                return;
-            default:
-                p17 p17Var = (p17) cqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                p17Var.c0 = mediaDescriptionCompat;
-                p17Var.f();
-                p17Var.k();
-                return;
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        s07 s07Var = this.r;
+        arrayList.add(new p07(s07Var.n.getString(2131689641)));
+        ArrayList arrayList2 = s07Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new p07((p17) obj));
         }
-    }
-
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                u07 u07Var = (u07) this.e;
-                u07Var.l0 = playbackStateCompat;
-                u07Var.q(false);
-                return;
-            default:
-                return;
-        }
+        f();
     }
 
     @Override
-    public final void binderDied() {
-        e(8, null, null);
+    public final int b() {
+        return this.c.size();
     }
 
-    public final void d() {
-        byte b = this.d;
-        cq cqVar = this.e;
-        switch (b) {
-            case 0:
-                u07 u07Var = (u07) cqVar;
-                kt4 kt4Var = u07Var.j0;
-                if (kt4Var != null) {
-                    kt4Var.S(u07Var.k0);
-                    u07Var.j0 = null;
-                    return;
-                }
-                return;
-            default:
-                p17 p17Var = (p17) cqVar;
-                kt4 kt4Var2 = p17Var.a0;
-                if (kt4Var2 != null) {
-                    kt4Var2.S(p17Var.b0);
-                    p17Var.a0 = null;
-                    return;
-                }
-                return;
-        }
+    @Override
+    public final int d(int i) {
+        return ((p07) this.c.get(i)).b;
     }
 
-    public final void e(int i, Object obj, Bundle bundle) {
-        ad3 ad3Var = this.b;
-        if (ad3Var != null) {
-            Message obtainMessage = ad3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
+    @Override
+    public final void t(defpackage.zf9 r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r07.t(zf9, int):void");
     }
 
-    public final void f(Handler handler) {
-        if (handler == null) {
-            ad3 ad3Var = this.b;
-            if (ad3Var != null) {
-                ad3Var.b = false;
-                ad3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
+    @Override
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new q07(this, layoutInflater.inflate(2131492934, viewGroup, false));
             }
-            return;
+            xpb.b();
+            return null;
         }
-        ad3 ad3Var2 = new ad3(this, handler.getLooper());
-        this.b = ad3Var2;
-        ad3Var2.b = true;
-    }
-
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+        View inflate = layoutInflater.inflate(2131492933, viewGroup, false);
+        ?? zf9Var = new zf9(inflate);
+        zf9Var.v = (TextView) inflate.findViewById(2131296568);
+        return zf9Var;
     }
 }

@@ -1,23 +1,42 @@
 package defpackage;
-
-import android.view.View;
-public final class mn1 implements View.OnLongClickListener {
+public final class mn1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final a2a b;
 
-    public mn1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public mn1(a2a a2aVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = a2aVar;
     }
 
     @Override
-    public final boolean onLongClick(android.view.View r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mn1.onLongClick(android.view.View):boolean");
+    public final void run() {
+        byte b = this.a;
+        a2a a2aVar = this.b;
+        switch (b) {
+            case 0:
+                if (!a2aVar.N) {
+                    a2aVar.N = true;
+                    a2aVar.a(new mn1(a2aVar, (byte) 2), false);
+                    a2aVar.s.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                a2aVar.dismiss();
+                return;
+            case 2:
+                a2aVar.getClass();
+                am.f3(new mn1(a2aVar, (byte) 4));
+                return;
+            case 3:
+                am.f3(new mn1(a2aVar, (byte) 5));
+                return;
+            case 4:
+                a2aVar.c();
+                return;
+            default:
+                a2aVar.b();
+                return;
+        }
     }
 }

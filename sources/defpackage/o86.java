@@ -1,12 +1,37 @@
 package defpackage;
+public abstract class o86 {
+    public static final int[] a;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class o86 {
-    public static final h33 b = new h33("LibraryVersion", "", (byte) 1);
-    public static final o86 c = new o86();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
-
-    public final java.lang.String a(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o86.a(java.lang.String):java.lang.String");
+    static {
+        int[] iArr = new int[p86.values().length];
+        try {
+            iArr[p86.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[p86.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[p86.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[p86.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[p86.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[p86.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[p86.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

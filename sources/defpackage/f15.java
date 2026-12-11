@@ -13,7 +13,7 @@ public final class f15 extends ChatActivityEnterView {
 
     @Override
     public final void E0(Menu menu) {
-        kw1.E6(menu, null, false, false, false, false);
+        hw1.F6(menu, null, false, false, false, false);
     }
 
     @Override

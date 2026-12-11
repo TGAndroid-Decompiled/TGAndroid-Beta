@@ -1,17 +1,22 @@
 package defpackage;
+public final class dq5 {
+    public static final dq5 a;
+    public static final dq5 b;
+    public static final dq5[] c;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class dq5 extends ActionBarLayout {
-    public final m0 z1;
-
-    public dq5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
+    static {
+        ?? r0 = new Enum("BACK", 0);
+        a = r0;
+        ?? r1 = new Enum("MENU", 1);
+        b = r1;
+        c = new dq5[]{r0, r1};
     }
 
-    @Override
-    public final vy0 getBottomSheet() {
-        return ((vy0[]) this.z1.b)[0];
+    public static dq5 valueOf(String str) {
+        return (dq5) Enum.valueOf(dq5.class, str);
+    }
+
+    public static dq5[] values() {
+        return (dq5[]) c.clone();
     }
 }

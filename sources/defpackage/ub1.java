@@ -11,22 +11,22 @@ import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.widget.TextView;
 public final class ub1 extends TextView {
-    public yb6 a;
-    public jc6 b;
-    public final fc6 c;
+    public xb6 a;
+    public ic6 b;
+    public final ec6 c;
     public final Paint d;
 
     public ub1(Context context, Paint paint) {
         super(context);
         this.d = paint;
-        this.c = new fc6(this);
+        this.c = new ec6(this);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        yb6 yb6Var = this.a;
-        if (yb6Var != null) {
-            canvas.drawPath(yb6Var, this.d);
+        xb6 xb6Var = this.a;
+        if (xb6Var != null) {
+            canvas.drawPath(xb6Var, this.d);
         }
         if (this.c.g(canvas)) {
             invalidate();
@@ -42,32 +42,32 @@ public final class ub1 extends TextView {
         super.onMeasure(i, i2);
         if (getText() instanceof Spanned) {
             Spanned spanned = (Spanned) getText();
-            wgc[] wgcVarArr = (wgc[]) spanned.getSpans(0, spanned.length(), wgc.class);
-            if (wgcVarArr != null && wgcVarArr.length > 0) {
-                yb6 yb6Var = new yb6(true);
-                this.a = yb6Var;
-                yb6Var.n = false;
-                for (int i5 = 0; i5 < wgcVarArr.length; i5++) {
-                    int spanStart = spanned.getSpanStart(wgcVarArr[i5]);
-                    int spanEnd = spanned.getSpanEnd(wgcVarArr[i5]);
+            kgc[] kgcVarArr = (kgc[]) spanned.getSpans(0, spanned.length(), kgc.class);
+            if (kgcVarArr != null && kgcVarArr.length > 0) {
+                xb6 xb6Var = new xb6(true);
+                this.a = xb6Var;
+                xb6Var.n = false;
+                for (int i5 = 0; i5 < kgcVarArr.length; i5++) {
+                    int spanStart = spanned.getSpanStart(kgcVarArr[i5]);
+                    int spanEnd = spanned.getSpanEnd(kgcVarArr[i5]);
                     this.a.d(getLayout(), spanStart, 0.0f);
                     if (getText() != null) {
                         i3 = getPaint().baselineShift;
                     } else {
                         i3 = 0;
                     }
-                    yb6 yb6Var2 = this.a;
+                    xb6 xb6Var2 = this.a;
                     if (i3 != 0) {
                         if (i3 > 0) {
                             f = 5.0f;
                         } else {
                             f = -2.0f;
                         }
-                        i4 = bm.M(f) + i3;
+                        i4 = am.M(f) + i3;
                     } else {
                         i4 = 0;
                     }
-                    yb6Var2.o = i4;
+                    xb6Var2.o = i4;
                     getLayout().getSelectionPath(spanStart, spanEnd, this.a);
                 }
                 this.a.n = true;
@@ -81,7 +81,7 @@ public final class ub1 extends TextView {
         int x = (int) (motionEvent.getX() - 0.0f);
         int y = (int) (motionEvent.getY() - 0.0f);
         int action = motionEvent.getAction();
-        fc6 fc6Var = this.c;
+        ec6 ec6Var = this.c;
         if (action == 0 || motionEvent.getAction() == 1) {
             int lineForVertical = layout.getLineForVertical(y);
             float f = x;
@@ -91,23 +91,23 @@ public final class ub1 extends TextView {
                 Spannable spannable = (Spannable) layout.getText();
                 ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                 if (clickableSpanArr.length != 0) {
-                    fc6Var.e(true);
+                    ec6Var.e(true);
                     if (motionEvent.getAction() == 0) {
-                        jc6 jc6Var = new jc6(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                        this.b = jc6Var;
-                        jc6Var.d(771751935);
-                        fc6Var.a(this.b, null);
+                        ic6 ic6Var = new ic6(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
+                        this.b = ic6Var;
+                        ic6Var.d(771751935);
+                        ec6Var.a(this.b, null);
                         int spanStart = spannable.getSpanStart(this.b.i);
                         int spanEnd = spannable.getSpanEnd(this.b.i);
-                        yb6 b = this.b.b();
+                        xb6 b = this.b.b();
                         b.d(layout, spanStart, 0.0f);
                         layout.getSelectionPath(spanStart, spanEnd, b);
                         return true;
                     }
                     if (motionEvent.getAction() == 1) {
-                        jc6 jc6Var2 = this.b;
-                        if (jc6Var2 != null) {
-                            CharacterStyle characterStyle = jc6Var2.i;
+                        ic6 ic6Var2 = this.b;
+                        if (ic6Var2 != null) {
+                            CharacterStyle characterStyle = ic6Var2.i;
                             ClickableSpan clickableSpan = clickableSpanArr[0];
                             if (characterStyle == clickableSpan) {
                                 clickableSpan.onClick(this);
@@ -120,7 +120,7 @@ public final class ub1 extends TextView {
             }
         }
         if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            fc6Var.e(true);
+            ec6Var.e(true);
             this.b = null;
         }
         return super.onTouchEvent(motionEvent);

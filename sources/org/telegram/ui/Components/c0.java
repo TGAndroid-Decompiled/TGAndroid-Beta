@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class c0 extends gf9 {
+public final class c0 extends xe9 {
     public Context c;
     public ArrayList d;
 
     @Override
-    public final boolean D(ig9 ig9Var) {
+    public final boolean D(zf9 zf9Var) {
         return true;
     }
 
@@ -31,38 +31,38 @@ public final class c0 extends gf9 {
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         int c;
-        if (ig9Var.f == 0) {
+        if (zf9Var.f == 0) {
             boolean z = true;
-            nxb nxbVar = (nxb) ((ArrayList) this.d.get(i - 1)).get(0);
-            if (nxbVar.e == nwb.Ee) {
+            jxb jxbVar = (jxb) ((ArrayList) this.d.get(i - 1)).get(0);
+            if (jxbVar.e == jwb.Ee) {
                 c = 0;
             } else {
-                c = nxbVar.c();
+                c = jxbVar.c();
             }
-            ntb ntbVar = (ntb) ig9Var.a;
-            ntbVar.a.setText(s9f.c(nxbVar.e));
-            ntbVar.b = c;
+            itb itbVar = (itb) zf9Var.a;
+            itbVar.a.setText(j9f.c(jxbVar.e));
+            itbVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            ntbVar.setWillNotDraw(z);
-            ntbVar.invalidate();
+            itbVar.setWillNotDraw(z);
+            itbVar.invalidate();
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View ntbVar;
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        View itbVar;
         Context context = this.c;
         if (i != 0) {
-            ntbVar = new View(context);
-            ntbVar.setLayoutParams(new uf9(-1, bm.M(56.0f)));
+            itbVar = new View(context);
+            itbVar.setLayoutParams(new lf9(-1, am.M(56.0f)));
         } else {
-            ntbVar = new ntb(context);
-            ntbVar.setLayoutParams(new uf9(-1, -2));
+            itbVar = new itb(context);
+            itbVar.setLayoutParams(new lf9(-1, -2));
         }
-        return new ig9(ntbVar);
+        return new zf9(itbVar);
     }
 }

@@ -1,7 +1,4 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class cy6 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+public final class cy6 extends by6 {
+    public static final cy6 r = new by6(new ay6());
 }

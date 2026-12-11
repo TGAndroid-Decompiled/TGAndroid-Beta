@@ -1,85 +1,58 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-public final class l36 {
-    public final HashMap a = new HashMap();
-    public final short b;
+import android.view.View;
+public final class l36 implements View.OnClickListener {
+    public final byte a;
+    public final l46 b;
 
-    public l36(int i) {
-        this.b = i;
+    public l36(l46 l46Var, byte b) {
+        this.a = b;
+        this.b = l46Var;
     }
 
-    public static String b(int i, String str) {
-        if (str != null) {
-            str = str.trim();
-            if (str.length() > i) {
-                return str.substring(0, i);
-            }
-        }
-        return str;
-    }
-
-    public final synchronized Map a() {
-        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
-    }
-
-    public final synchronized boolean c(String str, String str2) {
-        boolean equals;
-        String b = b(this.b, str);
-        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
-            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
-            return false;
-        }
-        String b2 = b(this.b, str2);
-        String str3 = (String) this.a.get(b);
-        if (str3 == null) {
-            if (b2 == null) {
-                equals = true;
-            } else {
-                equals = false;
-            }
-        } else {
-            equals = str3.equals(b2);
-        }
-        if (equals) {
-            return false;
-        }
-        HashMap hashMap = this.a;
-        if (str2 == null) {
-            b2 = "";
-        }
-        hashMap.put(b, b2);
-        return true;
-    }
-
-    public final synchronized void d(Map map) {
-        String b;
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str != null) {
-                String b2 = b(this.b, str);
-                if (this.a.size() >= 64 && !this.a.containsKey(b2)) {
-                    i++;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        l46 l46Var = this.b;
+        switch (b) {
+            case 0:
+                if (l46Var.t0) {
+                    l46Var.n0(null, true);
+                    return;
                 } else {
-                    String str2 = (String) entry.getValue();
-                    HashMap hashMap = this.a;
-                    if (str2 == null) {
-                        b = "";
-                    } else {
-                        b = b(this.b, str2);
-                    }
-                    hashMap.put(b2, b);
+                    l46Var.y0(0);
+                    return;
                 }
-            } else {
-                throw new IllegalArgumentException("Custom attribute key must not be null.");
-            }
-        }
-        if (i > 0) {
-            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+            case 1:
+                int i = l46Var.G0;
+                l46Var.y0(1);
+                l46Var.postDelayed(new p36(l46Var, (byte) 1), 350L);
+                z36 z36Var = new z36(l46Var, l46Var.getContext(), l46Var.q1);
+                l46Var.A1 = z36Var;
+                z36Var.u1 = new s36(l46Var);
+                z36Var.E0(new d32(l46Var, (byte) 4));
+                z36Var.setOnDismissListener(new u36(l46Var, z36Var, i, (byte) 0));
+                z36Var.show();
+                l46Var.k0(true);
+                return;
+            case 2:
+                l46Var.a0();
+                o8 o8Var = l46Var.r1;
+                if (o8Var != null && o8Var.isShowing()) {
+                    l46Var.r1.d(true);
+                    return;
+                }
+                return;
+            case 3:
+                l46Var.h0();
+                return;
+            default:
+                l46Var.y0(2);
+                if (!(l46Var.s0 instanceof bub)) {
+                    l46Var.Z(true);
+                    return;
+                }
+                return;
         }
     }
 }

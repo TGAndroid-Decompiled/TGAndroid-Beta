@@ -1,32 +1,27 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class kp6 implements Runnable {
+public final class kp6 implements RequestDelegate {
     public final byte a;
-    public final aq6 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+    public final zp6 b;
 
-    public kp6(aq6 aq6Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+    public kp6(zp6 zp6Var, byte b) {
         this.a = b;
-        this.b = aq6Var;
-        this.c = tL_error;
-        this.d = tLObject;
+        this.b = zp6Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        aq6 aq6Var = this.b;
+        zp6 zp6Var = this.b;
         switch (b) {
             case 0:
-                aq6Var.g0(tLObject, tL_error);
+                am.f3(new jn6(zp6Var, tL_error, (byte) 2));
                 return;
             default:
-                aq6Var.getNotificationCenter().d(new kp6(aq6Var, tL_error, tLObject, (byte) 0));
+                am.f3(new jp6(zp6Var, tL_error, tLObject, (byte) 1));
                 return;
         }
     }

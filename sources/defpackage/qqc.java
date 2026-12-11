@@ -1,63 +1,61 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class qqc {
-    public static final sj a = new sj((byte) 20);
-    public static final sj b = new sj((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class qqc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final crc b;
 
-    public static void a(Canvas canvas, pb8 pb8Var, io7 io7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = pb8Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && pb8Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
+    public qqc(crc crcVar, byte b) {
+        this.a = b;
+        this.b = crcVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        crc crcVar = this.b;
+        switch (b) {
+            case 0:
+                crcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = crcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (crcVar.E) {
+                        crcVar.D(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        View view2 = viewArr[0];
+                        crcVar.D(view2, (-view2.getMeasuredWidth()) * floatValue);
+                    } else {
+                        crcVar.D(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        View view3 = viewArr[0];
+                        crcVar.D(view3, view3.getMeasuredWidth() * floatValue);
+                    }
+                    crcVar.c = floatValue;
+                    crcVar.v(true);
+                    sqc sqcVar = crcVar.N;
+                    if (sqcVar != null) {
+                        sqcVar.w.invalidate();
+                        crcVar.N.w.m1();
+                        crcVar.N.invalidate();
+                        return;
+                    }
+                    return;
                 }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(pb8Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-                }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                io7Var.a(canvas);
-                canvas.restoreToCount(save);
                 return;
-            }
-            io7Var.a(canvas);
-            return;
+            case 1:
+                crcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                crcVar.O.onAnimationUpdate(valueAnimator);
+                crcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                crcVar.N.w.m1();
+                crcVar.N.invalidate();
+                return;
+            default:
+                crcVar.getClass();
+                crcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
         }
-        io7Var.a(canvas);
     }
 }

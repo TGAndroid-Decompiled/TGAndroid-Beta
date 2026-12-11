@@ -1,34 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gv1 implements Runnable {
+import android.view.View;
+public final class gv1 implements ukc {
     public final byte a;
-    public final uv1 b;
-    public final TLRPC.Chat c;
+    public final bkb b;
+    public final View c;
+    public final vy0 d;
 
-    public gv1(uv1 uv1Var, TLRPC.Chat chat, byte b) {
+    public gv1(vy0 vy0Var, bkb bkbVar, View view, byte b) {
         this.a = b;
-        this.b = uv1Var;
-        this.c = chat;
+        this.d = vy0Var;
+        this.b = bkbVar;
+        this.c = view;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        uv1 uv1Var = this.b;
+        ujb ujbVar = null;
+        View view = this.c;
+        bkb bkbVar = this.b;
+        vy0 vy0Var = this.d;
         switch (b) {
             case 0:
-                m41.b0(uv1Var.a).Q(2131623990, 36, kh6.a0(null, null, 2131742327, chat.title)).k(true);
-                return;
-            case 1:
-                uv1Var.l(chat);
-                return;
-            case 2:
-                uv1Var.a(chat);
+                lv1 lv1Var = (lv1) vy0Var;
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    am.f3(new ek1(lv1Var, l2, (byte) 24));
+                    lv1Var.dismiss();
+                    bkbVar.Y(null);
+                } else {
+                    if ((view instanceof jma) && view.isAttachedToWindow()) {
+                        ujbVar = wjb.b((jma) view);
+                    }
+                    bkbVar.Y(ujbVar);
+                }
+                am.f3(runnable);
                 return;
             default:
-                uv1Var.a.Aa(chat);
+                d3b d3bVar = (d3b) vy0Var;
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l4 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    am.f3(new zpa(d3bVar, l4, (byte) 8));
+                    bkbVar.Y(null);
+                    e1b e1bVar = d3bVar.U2;
+                    if (e1bVar != null) {
+                        e1bVar.dismiss();
+                        d3bVar.U2 = null;
+                    }
+                } else {
+                    if ((view instanceof jma) && view.isAttachedToWindow()) {
+                        ujbVar = wjb.b((jma) view);
+                    }
+                    bkbVar.Y(ujbVar);
+                }
+                am.f3(runnable2);
                 return;
         }
     }

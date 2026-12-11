@@ -3,32 +3,32 @@ package defpackage;
 import android.text.Editable;
 import android.text.style.CharacterStyle;
 import android.view.Surface;
-public final class n01 implements y01, iw3, uv2 {
+public final class n01 implements y01, gw3, sv2 {
     public final byte a;
     public final Object b;
     public final int c;
     public final int d;
     public final Object e;
 
-    public n01(jw3 jw3Var, int i, int i2, k92 k92Var) {
+    public n01(hw3 hw3Var, int i, int i2, i92 i92Var) {
         this.a = (byte) 2;
-        this.b = jw3Var;
+        this.b = hw3Var;
         this.c = i;
         this.d = i2;
-        this.e = k92Var;
+        this.e = i92Var;
     }
 
     @Override
     public final void a(String str) {
-        jw3 jw3Var = (jw3) this.b;
-        k92 k92Var = (k92) this.e;
-        Editable text = jw3Var.getText();
+        hw3 hw3Var = (hw3) this.b;
+        i92 i92Var = (i92) this.e;
+        Editable text = hw3Var.getText();
         int i = this.c;
         int i2 = this.d;
         CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
         if (characterStyleArr != null && characterStyleArr.length > 0) {
             for (CharacterStyle characterStyle : characterStyleArr) {
-                if (!(characterStyle instanceof bn) && !(characterStyle instanceof x99)) {
+                if (!(characterStyle instanceof an) && !(characterStyle instanceof o99)) {
                     int spanStart = text.getSpanStart(characterStyle);
                     int spanEnd = text.getSpanEnd(characterStyle);
                     text.removeSpan(characterStyle);
@@ -42,32 +42,32 @@ public final class n01 implements y01, iw3, uv2 {
             }
         }
         try {
-            text.setSpan(jw3Var.C(str), i, i2, 33);
+            text.setSpan(hw3Var.C(str), i, i2, 33);
         } catch (Exception unused) {
         }
-        hw3 hw3Var = jw3Var.U1;
-        if (hw3Var != null) {
-            hw3Var.o();
+        fw3 fw3Var = hw3Var.U1;
+        if (fw3Var != null) {
+            fw3Var.l();
         }
-        if (k92Var != null) {
-            k92Var.run();
+        if (i92Var != null) {
+            i92Var.run();
         }
     }
 
     @Override
     public final void accept(Object obj) {
-        k57 k57Var = (k57) this.b;
+        y47 y47Var = (y47) this.b;
         Surface surface = (Surface) this.e;
-        po8 po8Var = (po8) obj;
-        ((q37) k57Var.a.get()).getClass();
+        fo8 fo8Var = (fo8) obj;
+        ((e37) y47Var.a.get()).getClass();
         if (surface == null) {
-            po8Var.Q(null);
-            k57Var.n = null;
+            fo8Var.Q(null);
+            y47Var.n = null;
             return;
         }
-        i57 i57Var = new i57(surface, this.c, this.d);
-        k57Var.n = i57Var;
-        po8Var.Q(i57Var);
+        w47 w47Var = new w47(surface, this.c, this.d);
+        y47Var.n = w47Var;
+        fo8Var.Q(w47Var);
     }
 
     @Override
@@ -95,9 +95,9 @@ public final class n01 implements y01, iw3, uv2 {
         this.d = i2;
     }
 
-    public n01(k57 k57Var, Surface surface, int i, int i2) {
+    public n01(y47 y47Var, Surface surface, int i, int i2) {
         this.a = (byte) 3;
-        this.b = k57Var;
+        this.b = y47Var;
         this.e = surface;
         this.c = i;
         this.d = i2;

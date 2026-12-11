@@ -1,5 +1,12 @@
 package defpackage;
+public final class phe {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import java.io.IOException;
-public class phe extends IOException {
+    public phe(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
 }

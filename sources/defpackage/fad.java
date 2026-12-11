@@ -1,263 +1,200 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.Map;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
-public final class fad implements Runnable {
-    public final byte a;
-    public final z b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+public final class fad extends Layout {
+    public final ead a;
 
-    public fad(z zVar, byte b) {
-        this.a = b;
-        this.b = zVar;
+    public fad(ead eadVar) {
+        super(eadVar.a, gad.b, Math.max(1, eadVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = eadVar;
     }
 
-    private final void a() {
-        had hadVar;
-        JSONObject jSONObject;
-        y9d y9dVar;
-        y9d y9dVar2;
-        dad dadVar;
-        z zVar;
-        boolean z;
-        String str;
-        p9d g;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        z zVar2 = this.b;
-        synchronized (zVar2.s) {
-            hadVar = zVar2.O;
-            zVar2.O = null;
-            jSONObject = zVar2.P;
-            zVar2.P = null;
-            zVar2.Q = false;
-        }
-        if (zVar2.A) {
-            if (hadVar != null) {
-                hadVar.a.b();
-                return;
-            }
-            return;
-        }
-        if (hadVar != null && (i3 = zVar2.M) != 0 && Math.abs(hadVar.d - i3) > 1) {
-            hadVar.a.b();
-            zVar2.K = false;
-            hadVar = null;
-        }
-        if (hadVar != null) {
-            zVar2.N = hadVar;
-            zVar2.K = false;
-            y9d y9dVar3 = zVar2.R;
-            if (y9dVar3 != null) {
-                y9dVar3.h(zVar2);
-            }
-        }
-        if (jSONObject != null && (y9dVar = zVar2.R) != null) {
-            String str2 = y9dVar.a;
-            if (y9dVar.d != null) {
-                p9d g2 = s9d.g(y9dVar);
-                if (o21.a && g2 != null) {
-                    int optInt = jSONObject.optInt("throttled");
-                    double optDouble = jSONObject.optDouble("jsMs", 0.0d);
-                    double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
-                    z = true;
-                    str = str2;
-                    double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    int i4 = g2.F;
-                    int i5 = y9dVar.p;
-                    if (i4 == i5 && optInt >= (i2 = g2.G)) {
-                        d = optDouble3;
-                        i = i2;
-                        y9dVar2 = y9dVar;
-                    } else {
-                        g2.F = i5;
-                        i = 0;
-                        g2.G = 0;
-                        y9dVar2 = y9dVar;
-                        d = optDouble3;
-                        g2.J = 0.0d;
-                        g2.I = 0.0d;
-                        g2.H = 0.0d;
-                        g2.K = elapsedRealtime;
-                    }
-                    if (optInt > i) {
-                        if (elapsedRealtime - g2.K >= 5000) {
-                            StringBuilder p = js8.p("widget ", str, " held by the CPU quota: ");
-                            p.append(optInt - g2.G);
-                            p.append(" tasks deferred in ");
-                            p.append(elapsedRealtime - g2.K);
-                            p.append(" ms (JavaScript ");
-                            p.append(Math.round(optDouble - g2.H));
-                            p.append(" ms, validator ");
-                            p.append(Math.round(optDouble2 - g2.I));
-                            p.append(" ms, layout queries ");
-                            p.append(Math.round(d - g2.J));
-                            p.append(" ms; ");
-                            p.append(optInt);
-                            p.append(" deferred in all); last: ");
-                            p.append(jSONObject.optString("throttle"));
-                            mf4.b(p.toString());
-                            g2.G = optInt;
-                        }
-                    }
-                    g2.H = optDouble;
-                    g2.I = optDouble2;
-                    g2.J = d;
-                    g2.K = elapsedRealtime;
-                } else {
-                    y9dVar2 = y9dVar;
-                    z = true;
-                    str = str2;
+    @Override
+    public final int getBottomPadding() {
+        return 0;
+    }
+
+    @Override
+    public final int getEllipsisCount(int i) {
+        return 0;
+    }
+
+    @Override
+    public final int getEllipsisStart(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            ead eadVar = this.a;
+            float[][] fArr = eadVar.g;
+            if (i2 < fArr.length) {
+                int i3 = i2 + 1;
+                if (i < eadVar.e[i3]) {
+                    return i2;
                 }
-                String optString = jSONObject.optString("dead");
-                if (!TextUtils.isEmpty(optString) && (g = s9d.g(y9dVar2)) != null) {
-                    int i6 = g.E;
-                    int i7 = y9dVar2.p;
-                    if (i6 != i7) {
-                        g.E = i7;
-                        g.D++;
-                        g.L = z;
-                        StringBuilder p2 = js8.p("widget ", str, " stopped (");
-                        p2.append(g.D);
-                        p2.append("): ");
-                        p2.append(optString);
-                        mf4.b(p2.toString());
-                        s9d.s(g);
-                        s9d.b();
-                    }
-                }
+                i2 = i3;
             } else {
-                y9dVar2 = y9dVar;
-            }
-            if (jSONObject.optBoolean("loaded") && y9dVar2.f != null && (zVar = y9dVar2.e) != null) {
-                y9dVar2.h(zVar);
-            } else if (y9dVar2.f() && (dadVar = y9dVar2.g) != null) {
-                cad cadVar = dadVar.a;
-                cadVar.j();
-                cadVar.i();
+                return fArr.length - 1;
             }
         }
     }
 
     @Override
-    public final void run() {
-        HashMap hashMap;
-        p9d g;
-        String str;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                this.b.e();
-                return;
-            case 2:
-                z zVar = this.b;
-                zVar.r.set(true);
-                zVar.e();
-                return;
-            case 3:
-                z zVar2 = this.b;
-                zVar2.a0 = false;
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0 && zVar2.o.get()) {
-                    if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
-                        zVar2.c.f(j);
-                        return;
-                    }
-                    zVar2.a0 = true;
-                    zVar2.a.postDelayed(zVar2.b0, 5000L);
-                    return;
+    public final float getLineLeft(int i) {
+        float[][] fArr = this.a.g;
+        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
+    }
+
+    @Override
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override
+    public final float getLineRight(int i) {
+        float[][] fArr = this.a.g;
+        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
+        return fArr2[fArr2.length - 1];
+    }
+
+    @Override
+    public final int getLineStart(int i) {
+        ead eadVar = this.a;
+        return eadVar.e[Math.max(0, Math.min(i, eadVar.g.length))];
+    }
+
+    @Override
+    public final int getLineTop(int i) {
+        ead eadVar = this.a;
+        return eadVar.f[Math.max(0, Math.min(i, eadVar.g.length))];
+    }
+
+    @Override
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override
+    public final int getOffsetForHorizontal(int i, float f) {
+        float[][] fArr;
+        ead eadVar = this.a;
+        int max = Math.max(0, Math.min(i, eadVar.g.length - 1));
+        float[] fArr2 = eadVar.g[max];
+        int[] iArr = eadVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
+                    i3 = i5;
                 }
-                return;
-            case 4:
-                z zVar3 = this.b;
-                long j2 = zVar3.v;
-                long nanoTime = System.nanoTime();
-                long max = (long) (1.0E9d / Math.max(30.0f, bm.r));
-                if (!zVar3.A && j2 != 0 && zVar3.L && zVar3.p.get() && nanoTime - zVar3.c0 >= (max * 9) / 10 && zVar3.o.compareAndSet(false, true)) {
-                    zVar3.p.set(false);
-                    zVar3.c0 = nanoTime;
-                    zVar3.Z = SystemClock.uptimeMillis();
-                    if (!zVar3.a0) {
-                        zVar3.a0 = true;
-                        zVar3.a.postDelayed(zVar3.b0, 5000L);
-                    }
-                    zVar3.c.j(j2, ((float) (nanoTime - zVar3.m)) / 1000000.0f, true, false, false);
-                    return;
-                }
-                zVar3.e();
-                return;
-            case 5:
-                z zVar4 = this.b;
-                zVar4.y.set(false);
-                float f = zVar4.x;
-                if (!zVar4.A) {
-                    zVar4.a.removeCallbacks(zVar4.X);
-                    int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                    if (i > 0) {
-                        zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
-                        return;
-                    } else if (i == 0) {
-                        zVar4.e();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                z zVar5 = this.b;
-                synchronized (zVar5.w) {
-                    hashMap = new HashMap(zVar5.w);
-                    zVar5.w.clear();
-                }
-                if (zVar5.T != null) {
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        y9d y9dVar = zVar5.T;
-                        String str2 = (String) entry.getKey();
-                        JSONObject jSONObject = (JSONObject) entry.getValue();
-                        if (y9dVar.d != null && (g = s9d.g(y9dVar)) != null) {
-                            String a = g.a();
-                            JSONObject jSONObject2 = (JSONObject) s9d.c.get(a);
-                            if (jSONObject2 == null) {
-                                jSONObject2 = new JSONObject();
-                            }
-                            try {
-                                jSONObject2.put(str2, jSONObject);
-                            } catch (Exception unused) {
-                            }
-                            s9d.c.put(a, jSONObject2);
-                            for (p9d p9dVar : s9d.a.values()) {
-                                if (p9dVar.v != null && a.equals(p9dVar.a())) {
-                                    y9d y9dVar2 = p9dVar.v;
-                                    try {
-                                        str = kh6.D0().y.toLanguageTag();
-                                    } catch (Exception unused2) {
-                                        str = null;
-                                    }
-                                    String jSONObject3 = jSONObject2.toString();
-                                    y9dVar2.s = str;
-                                    y9dVar2.t = jSONObject3;
-                                }
-                            }
-                            if ("local".equals(str2)) {
-                                s9d.d.put(a, g);
-                                mta mtaVar = s9d.e;
-                                bm.r(mtaVar);
-                                bm.g3(mtaVar, 1000L);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
+            }
         }
+        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(eadVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
+        }
+        return iArr[max] + i3;
+    }
+
+    @Override
+    public final int getParagraphDirection(int i) {
+        return 1;
+    }
+
+    @Override
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        ead eadVar = this.a;
+        float[] fArr = eadVar.g[lineForOffset];
+        return fArr[Math.max(0, Math.min(i - eadVar.e[lineForOffset], fArr.length - 1))];
+    }
+
+    @Override
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override
+    public final void getSelectionPath(int i, int i2, Path path) {
+        float lineLeft;
+        float lineRight;
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                if (i3 == lineForOffset) {
+                    lineLeft = getPrimaryHorizontal(i);
+                } else {
+                    lineLeft = getLineLeft(i3);
+                }
+                float f = lineLeft;
+                if (i3 == lineForOffset2) {
+                    lineRight = getPrimaryHorizontal(i2);
+                } else {
+                    lineRight = getLineRight(i3);
+                }
+                float f2 = lineRight;
+                if (f2 > f) {
+                    path2 = path;
+                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
+            }
+        }
+    }
+
+    @Override
+    public final int getTopPadding() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
     }
 }

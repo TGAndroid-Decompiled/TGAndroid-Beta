@@ -1,83 +1,50 @@
 package defpackage;
-public abstract class vwd {
-    public static final int a = 0;
 
-    static {
-        int i = axd.D;
+import java.util.Iterator;
+import java.util.Map;
+public final class vwd extends cwd {
+    public final dxd s;
+
+    public vwd(dxd dxdVar) {
+        super((byte) 4);
+        this.s = dxdVar;
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = tud.a;
-            if (str.length() > 40) {
-                return str.substring(0, 40);
-            }
-            return str;
-        } catch (Throwable th) {
-            tud.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
+    @Override
+    public final nvd B() {
+        return new pwd(this);
     }
 
-    public static ave b(int i, int i2, pj0 pj0Var, String str, yxe yxeVar) {
-        try {
-            hwe s = axe.s();
-            int i3 = pj0Var.a;
-            s.b();
-            axe.r((axe) s.b, i3);
-            String str2 = pj0Var.c;
-            s.b();
-            axe.o((axe) s.b, str2);
-            int i4 = pj0Var.b;
-            if (i4 != 0) {
-                s.b();
-                axe.p((axe) s.b, i4);
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object obj2 = this.s.get(entry.getKey());
+            if (obj2 != null && obj2.equals(entry.getValue())) {
+                return true;
             }
-            if (i != 0) {
-                s.b();
-                axe.q((axe) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                axe.n((axe) s.b, str);
-            }
-            oue u = ave.u();
-            u.c(s);
-            u.b();
-            ave.t((ave) u.b, i2);
-            if (!yxeVar.equals(yxe.BROADCAST_ACTION_UNSPECIFIED)) {
-                u.b();
-                ave.p((ave) u.b, yxeVar);
-            }
-            return (ave) u.a();
-        } catch (Throwable th) {
-            tud.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
+            return false;
         }
+        return false;
     }
 
-    public static awe c(int i, yxe yxeVar) {
-        try {
-            ive s = awe.s();
-            s.b();
-            awe.r((awe) s.b, i);
-            if (!yxeVar.equals(yxe.BROADCAST_ACTION_UNSPECIFIED)) {
-                s.b();
-                awe.o((awe) s.b, yxeVar);
-            }
-            return (awe) s.a();
-        } catch (Exception e) {
-            tud.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
-        }
+    @Override
+    public final int hashCode() {
+        return zef.a(this.s.entrySet());
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override
+    public final bic u() {
+        return A().listIterator(0);
     }
 }

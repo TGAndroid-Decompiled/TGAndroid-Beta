@@ -1,69 +1,37 @@
 package defpackage;
+public final class qt1 implements Runnable {
+    public final byte a;
+    public final rt1 b;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class qt1 extends nc9 {
-    public final int[] n1;
-    public ValueAnimator o1;
-    public boolean p1;
-    public final kw1 q1;
-
-    public qt1(kw1 kw1Var, kw1 kw1Var2, Activity activity, int i, iwb iwbVar) {
-        super(3, i, iwbVar, activity, kw1Var2);
-        this.q1 = kw1Var;
-        this.n1 = new int[2];
-        this.p1 = true;
+    public qt1(rt1 rt1Var, byte b) {
+        this.a = b;
+        this.b = rt1Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        aVar = ((e) this.q1).actionBar;
-        t7 j = aVar.u(null).j(28);
-        if (j != null) {
-            int[] iArr = this.n1;
-            getLocationInWindow(iArr);
-            float x = getX();
-            float width = getWidth() + x;
-            j.getLocationInWindow(iArr);
-            float width2 = (j.getWidth() / 2.0f) + iArr[0];
-            int M = bm.M(20.0f);
-            boolean z2 = kh6.a0;
-            if (z2) {
-                i5 = -1;
-            } else {
-                i5 = 1;
-            }
-            float f = width2 + (M * i5);
-            boolean z3 = this.p1;
-            if (z2) {
-                q(!z3, f - x);
-            } else {
-                q(!z3, f - width);
-            }
-            this.p1 = false;
+    public final void run() {
+        byte b = this.a;
+        rt1 rt1Var = this.b;
+        switch (b) {
+            case 0:
+                ws1 ws1Var = rt1Var.I.a0;
+                if (ws1Var != null) {
+                    ws1Var.n1();
+                    return;
+                }
+                return;
+            default:
+                ws1 ws1Var2 = rt1Var.I.a0;
+                if (ws1Var2 != null) {
+                    ws1Var2.U0 = false;
+                    tz1 tz1Var = ws1Var2.V0;
+                    if (tz1Var != null) {
+                        tz1Var.t(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    public final void q(boolean z, float f) {
-        ValueAnimator valueAnimator = this.o1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o1 = null;
-        }
-        if (!z) {
-            setBubbleOffset(f);
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
-        this.o1 = ofFloat;
-        ofFloat.addUpdateListener(new eq1(this, (byte) 1));
-        this.o1.setInterpolator(t63.h);
-        this.o1.setDuration(420L);
-        this.o1.start();
     }
 }

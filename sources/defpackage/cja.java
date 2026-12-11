@@ -1,82 +1,57 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-public final class cja extends AbstractSet {
-    public final ou5 a;
-    public final ou5 b;
+import android.view.View;
+import android.widget.Toast;
+public final class cja implements View.OnClickListener {
+    public final byte a;
+    public final mja b;
 
-    public cja(ou5 ou5Var, ou5 ou5Var2) {
-        this.a = ou5Var;
-        this.b = ou5Var2;
+    public cja(mja mjaVar, byte b) {
+        this.a = b;
+        this.b = mjaVar;
     }
 
     @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.a.contains(obj) && this.b.contains(obj)) {
-            return true;
+    public final void onClick(View view) {
+        byte b = this.a;
+        mja mjaVar = this.b;
+        switch (b) {
+            case 0:
+                v11.u(mjaVar.getParentActivity(), mjaVar.getMessagesController().n4.y2.f);
+                mjaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                return;
+            case 1:
+                mjaVar.getClass();
+                mjaVar.presentFragment(new w8(3));
+                return;
+            case 2:
+                mjaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                return;
+            case 3:
+                mjaVar.getClass();
+                mjaVar.presentFragment(new tfc(8, null));
+                return;
+            case 4:
+                mjaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                return;
+            case 5:
+                mjaVar.e0();
+                return;
+            default:
+                int i = mjaVar.R + 1;
+                mjaVar.R = i;
+                if (i < 2) {
+                    boolean z = o21.a;
+                    try {
+                        Toast.makeText(mjaVar.getParentActivity(), jh6.M0(2131751584, null), 0).show();
+                        return;
+                    } catch (Exception e) {
+                        lf4.g(e, true);
+                        return;
+                    }
+                }
+                mjaVar.presentFragment(new thc());
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d06(this);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.contains(obj)) {
-                i++;
-            }
-        }
-        return i;
     }
 }

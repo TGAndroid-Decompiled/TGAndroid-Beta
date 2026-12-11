@@ -1,19 +1,15 @@
 package defpackage;
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.view.View;
 public abstract class k6f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = f69.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
-        }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+    public abstract void a();
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void d(View view) {
     }
 }

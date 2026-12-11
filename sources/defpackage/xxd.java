@@ -1,89 +1,50 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class xxd implements u0e {
-    public static final Object d = new Object();
-    public static final c86 e = new c86(p2e.class, (byte) 3);
-    public static final boolean f;
-    public static final dff h;
-    public volatile Object a;
-    public volatile jxd b;
-    public volatile rxd c;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class xxd extends scd {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    static {
-        boolean z;
-        Object obj;
-        Throwable th;
-        Throwable th2;
-        ?? r0;
-        Object obj2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property != null && !property.contains("Android")) {
-            try {
-                obj2 = new Object();
-            } catch (NoClassDefFoundError unused2) {
-                obj2 = new Object();
-            }
-        } else {
-            try {
-                obj2 = new Object();
-            } catch (Error | Exception e2) {
-                try {
-                    obj = new Object();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    obj = new Object();
-                }
-                th = th3;
-                th2 = e2;
-                r0 = obj;
-            }
-        }
-        th = null;
-        th2 = null;
-        r0 = obj2;
-        h = r0;
-        if (th != null) {
-            c86 c86Var = e;
-            Logger c = c86Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            c86Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
-    }
-
-    public final void a(rxd rxdVar) {
-        rxdVar.a = null;
-        while (true) {
-            rxd rxdVar2 = this.c;
-            if (rxdVar2 != rxd.c) {
-                rxd rxdVar3 = null;
-                while (rxdVar2 != null) {
-                    rxd rxdVar4 = rxdVar2.b;
-                    if (rxdVar2.a != null) {
-                        rxdVar3 = rxdVar2;
-                    } else if (rxdVar3 != null) {
-                        rxdVar3.b = rxdVar4;
-                        if (rxdVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, rxdVar2, rxdVar4)) {
-                    }
-                    rxdVar2 = rxdVar4;
-                }
+    public xxd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
                 return;
-            }
-            return;
+            default:
+                this.c = taskCompletionSource;
+                return;
         }
     }
 
-    public abstract Throwable d();
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
+                }
+                hud.b(parcel);
+                z8f.a((Status) hud.a(parcel, Status.CREATOR), (Location) hud.a(parcel, Location.CREATOR), taskCompletionSource);
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                kj6 kj6Var = (kj6) hud.a(parcel, kj6.CREATOR);
+                hud.b(parcel);
+                Status status = kj6Var.a;
+                ?? obj = new Object();
+                obj.a = kj6Var;
+                z8f.a(status, obj, taskCompletionSource);
+                return true;
+        }
+    }
 }

@@ -1,91 +1,138 @@
 package defpackage;
 
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
-import java.util.Set;
-public final class ura extends lob implements vv4 {
-    public xra a;
-    public rp7 b;
+public final class ura extends hob implements rv4 {
+    public final byte a;
+    public Object b;
+    public final wra c;
+
+    public ura(wra wraVar, dz2 dz2Var, byte b) {
+        super(2, dz2Var);
+        this.a = b;
+        this.c = wraVar;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        ?? lobVar = new lob(3, (gz2) obj3);
-        lobVar.a = (xra) obj;
-        lobVar.b = (rp7) obj2;
-        return lobVar.invokeSuspend(whc.a);
+    public final dz2 create(Object obj, dz2 dz2Var) {
+        byte b = this.a;
+        wra wraVar = this.c;
+        switch (b) {
+            case 0:
+                ura uraVar = new ura(wraVar, dz2Var, (byte) 0);
+                uraVar.b = obj;
+                return uraVar;
+            default:
+                ura uraVar2 = new ura(wraVar, dz2Var, (byte) 1);
+                uraVar2.b = obj;
+                return uraVar2;
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        mhc mhcVar = mhc.a;
+        gha ghaVar = (gha) obj;
+        dz2 dz2Var = (dz2) obj2;
+        switch (b) {
+            case 0:
+                return ((ura) create(ghaVar, dz2Var)).invokeSuspend(mhcVar);
+            default:
+                return ((ura) create(ghaVar, dz2Var)).invokeSuspend(mhcVar);
+        }
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        f7f.b(obj);
-        xra xraVar = this.a;
-        rp7 rp7Var = this.b;
-        Set<as8> keySet = rp7Var.a().keySet();
-        ArrayList arrayList = new ArrayList(un2.c(keySet, 10));
-        for (as8 as8Var : keySet) {
-            arrayList.add(as8Var.a);
+        boolean z;
+        kha khaVar;
+        b58 b58Var;
+        byte b = this.a;
+        wra wraVar = this.c;
+        switch (b) {
+            case 0:
+                w6f.b(obj);
+                wraVar.d.getClass();
+                return gha.a((gha) this.b, null, b0c.a(), null, 5);
+            default:
+                w6f.b(obj);
+                gha ghaVar = (gha) this.b;
+                dw8 dw8Var = wraVar.f;
+                boolean d = wraVar.d(ghaVar);
+                Map map = ghaVar.c;
+                if (map != null) {
+                    dw8Var.getClass();
+                    z = false;
+                    if (!dw8Var.f) {
+                        ArrayList d2 = t4.d(dw8Var.a);
+                        ArrayList arrayList = new ArrayList();
+                        int size = d2.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = d2.get(i);
+                            i++;
+                            ew8 ew8Var = (ew8) obj2;
+                            bw8 bw8Var = (bw8) map.get(ew8Var.a);
+                            if (bw8Var != null) {
+                                b58Var = new b58(ew8Var, bw8Var);
+                            } else {
+                                b58Var = null;
+                            }
+                            if (b58Var != null) {
+                                arrayList.add(b58Var);
+                            }
+                        }
+                        if (!arrayList.isEmpty()) {
+                            int size2 = arrayList.size();
+                            int i2 = 0;
+                            while (i2 < size2) {
+                                Object obj3 = arrayList.get(i2);
+                                i2++;
+                                b58 b58Var2 = (b58) obj3;
+                                ew8 ew8Var2 = (ew8) b58Var2.a;
+                                bw8 bw8Var2 = (bw8) b58Var2.b;
+                                boolean a = fx5.a(dw8Var.a(), ew8Var2.a);
+                                int i3 = ew8Var2.b;
+                                if (a) {
+                                    if (i3 == bw8Var2.a && fx5.a((String) dw8Var.d.getValue(), bw8Var2.b)) {
+                                    }
+                                } else if (i3 != bw8Var2.a) {
+                                }
+                            }
+                        }
+                        z = true;
+                    }
+                    if (z) {
+                        Log.d("FirebaseSessions", "Cold app start detected");
+                    }
+                } else {
+                    Log.d("FirebaseSessions", "No process data map");
+                    z = true;
+                }
+                boolean c = wraVar.c(ghaVar);
+                if (z) {
+                    map = dw8Var.b(i54.a);
+                } else if (c) {
+                    map = dw8Var.b(map);
+                }
+                if (z) {
+                    khaVar = null;
+                } else {
+                    khaVar = ghaVar.a;
+                }
+                if (!d && !z) {
+                    if (c) {
+                        return gha.a(ghaVar, null, null, dw8Var.b(map), 3);
+                    }
+                    return ghaVar;
+                }
+                kha a2 = wraVar.b.a(khaVar);
+                qha qhaVar = wraVar.c;
+                q3e.b(nne.a(qhaVar.e), new oha(qhaVar, a2, null));
+                dw8Var.f = true;
+                return new gha(a2, null, map);
         }
-        Map<String, ?> all = xraVar.a.getAll();
-        all.getClass();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it = all.entrySet().iterator();
-        while (true) {
-            boolean z = true;
-            if (!it.hasNext()) {
-                break;
-            }
-            Map.Entry<String, ?> next = it.next();
-            String key = next.getKey();
-            LinkedHashSet linkedHashSet = xraVar.b;
-            if (linkedHashSet != null) {
-                z = linkedHashSet.contains(key);
-            }
-            if (z) {
-                linkedHashMap.put(next.getKey(), next.getValue());
-            }
-        }
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(sq6.b(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Object key2 = entry.getKey();
-            Object value = entry.getValue();
-            if (value instanceof Set) {
-                value = sn2.m((Iterable) value);
-            }
-            linkedHashMap2.put(key2, value);
-        }
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
-            if (!arrayList.contains((String) entry2.getKey())) {
-                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
-            }
-        }
-        rp7 rp7Var2 = new rp7(new LinkedHashMap(rp7Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
-            String str = (String) entry3.getKey();
-            Object value2 = entry3.getValue();
-            if (value2 instanceof Boolean) {
-                str.getClass();
-                rp7Var2.d(new as8(str), value2);
-            } else if (value2 instanceof Float) {
-                str.getClass();
-                rp7Var2.d(new as8(str), value2);
-            } else if (value2 instanceof Integer) {
-                str.getClass();
-                rp7Var2.d(new as8(str), value2);
-            } else if (value2 instanceof Long) {
-                str.getClass();
-                rp7Var2.d(new as8(str), value2);
-            } else if (value2 instanceof String) {
-                str.getClass();
-                rp7Var2.d(new as8(str), value2);
-            } else if (value2 instanceof Set) {
-                str.getClass();
-                rp7Var2.d(new as8(str), (Set) value2);
-            }
-        }
-        return new rp7(new LinkedHashMap(rp7Var2.a()), true);
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class y3e {
-    public static final x26 a(x26 x26Var) {
-        x26Var.getClass();
-        if (x26Var.d().c()) {
-            return x26Var;
+public final class y3e implements fy7 {
+    public static final y3e a = new Object();
+
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return new vx7(x26Var);
+        throw new ClassCastException();
     }
 }

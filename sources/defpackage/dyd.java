@@ -1,30 +1,19 @@
 package defpackage;
-public final class dyd extends lic {
-    public static final Object c = new Object();
-    public Object b;
 
-    public dyd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class dyd extends n0f {
+    public final TaskCompletionSource b;
+
+    public dyd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
-        }
-        return false;
+    public final void t(lje ljeVar) {
+        z8f.a(ljeVar.a, Boolean.TRUE, this.b);
     }
 
     @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        pb5.o();
-        return null;
+    public final void zze() {
     }
 }

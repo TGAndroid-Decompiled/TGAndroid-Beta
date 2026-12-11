@@ -18,7 +18,7 @@ public final class nc5 extends TextView {
     public final void onDraw(Canvas canvas) {
         RectF rectF = this.a;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.b.V2);
+        canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), this.b.V2);
         super.onDraw(canvas);
     }
 }

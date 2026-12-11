@@ -15,7 +15,7 @@ import android.graphics.Region;
 import android.graphics.SweepGradient;
 import android.os.Build;
 public final class o45 {
-    public static final hx4 h = new hx4(4194304, (byte) 1);
+    public static final fx4 h = new fx4(4194304, (byte) 1);
     public static final float[] i = new float[8];
     public static final n45 j = new n45();
     public final long[] a = new long[4];
@@ -196,8 +196,8 @@ public final class o45 {
         long[] jArr2 = this.a;
         if (m45Var == null || jArr2[i2] != a) {
             Long valueOf = Long.valueOf(a);
-            hx4 hx4Var = h;
-            m45Var = (m45) hx4Var.get(valueOf);
+            fx4 fx4Var = h;
+            m45Var = (m45) fx4Var.get(valueOf);
             if (m45Var == null) {
                 if (i2 == 2) {
                     i4 = ((int) Math.ceil(f7)) + 2;
@@ -297,8 +297,8 @@ public final class o45 {
                 } else {
                     i9 = 1;
                 }
-                m45 m45Var2 = new m45(new NinePatch(createBitmap, a4f.c(i13, i15, i14, i14 + i9, 0, 0, 0, 0, 1).array(), null), null, i4, createBitmap.getByteCount());
-                hx4Var.put(Long.valueOf(j2), m45Var2);
+                m45 m45Var2 = new m45(new NinePatch(createBitmap, r3f.c(i13, i15, i14, i14 + i9, 0, 0, 0, 0, 1).array(), null), null, i4, createBitmap.getByteCount());
+                fx4Var.put(Long.valueOf(j2), m45Var2);
                 m45Var = m45Var2;
             } else {
                 j2 = a;
@@ -339,8 +339,8 @@ public final class o45 {
         long[] jArr2 = this.a;
         if (m45Var == null || jArr2[i2] != a) {
             Long valueOf = Long.valueOf(a);
-            hx4 hx4Var = h;
-            m45Var = (m45) hx4Var.get(valueOf);
+            fx4 fx4Var = h;
+            m45Var = (m45) fx4Var.get(valueOf);
             if (m45Var == null) {
                 int round3 = Math.round(f);
                 int round4 = Math.round(f2);
@@ -390,7 +390,7 @@ public final class o45 {
                 canvas2.restore();
                 createBitmap.prepareToDraw();
                 m45 m45Var2 = new m45(null, createBitmap, i4, createBitmap.getByteCount());
-                hx4Var.put(Long.valueOf(a), m45Var2);
+                fx4Var.put(Long.valueOf(a), m45Var2);
                 m45Var = m45Var2;
             } else {
                 jArr = jArr2;

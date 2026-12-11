@@ -20,7 +20,7 @@ public final class v25 extends View {
     }
 
     public final void a(int i, int i2) {
-        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, bm.M(48.0f), bm.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, am.M(48.0f), am.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
     public final void b(String str, boolean z) {
@@ -49,7 +49,7 @@ public final class v25 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(50.0f), bm.M(50.0f));
+        setMeasuredDimension(am.M(50.0f), am.M(50.0f));
     }
 
     public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {

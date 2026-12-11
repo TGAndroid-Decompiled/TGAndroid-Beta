@@ -1,3 +1,8 @@
 package defpackage;
-public final class nl9 extends ap {
+
+import android.util.LongSparseArray;
+public abstract class nl9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

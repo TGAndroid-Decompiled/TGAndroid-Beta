@@ -1,18 +1,10 @@
 package defpackage;
+public abstract class krc implements jrc {
+    @Override
+    public void a() {
+    }
 
-import java.util.ArrayList;
-public interface krc {
-    void N(ArrayList arrayList);
-
-    void W();
-
-    void a(float f);
-
-    boolean b();
-
-    void c(int i, boolean z);
-
-    void i();
-
-    boolean z(int i);
+    @Override
+    public void b() {
+    }
 }

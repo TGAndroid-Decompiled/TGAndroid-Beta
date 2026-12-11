@@ -1,76 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class at1 extends vw1 {
-    public pg0 e;
-    public int f;
-    public final boolean h;
-    public final kw1 n;
+public final class at1 extends nw1 {
+    public final hw1 N;
 
-    public at1(kw1 kw1Var, Context context, boolean z) {
-        super(context);
-        this.n = kw1Var;
-        this.h = z;
+    public at1(hw1 hw1Var, Context context, ewb ewbVar, ur1 ur1Var, tm0 tm0Var) {
+        super(context, ewbVar, ur1Var, tm0Var);
+        this.N = hw1Var;
     }
 
     @Override
-    public final void d() {
-        int i;
-        try {
-            int themedColor = this.n.getThemedColor(nwb.nf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        nwb.H1(drawable, 436207615 & themedColor, true);
-                    }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
-                        getTextView().setTextColor(themedColor);
-                        return;
-                    }
-                }
-            }
-            if (this.h) {
-                i = bm.M(4.0f);
-            } else {
-                i = 0;
-            }
-            int i2 = i;
-            pg0 W = nwb.W(bm.M(19.0f), themedColor & 436207615, i2, bm.M(3.0f), 0, bm.M(3.0f));
-            this.e = W;
-            setBackground(W);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() == null) {
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
+    public final void setVisibility(int i) {
+        boolean z;
+        super.setVisibility(i);
+        vtf vtfVar = this.N.Kd;
+        boolean z2 = false;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void setEditButton(boolean z) {
-        int i;
-        super.setEditButton(z);
-        if (this.h) {
-            TextView textView = getTextView();
-            if (z) {
-                i = bm.M(116.0f);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            textView.setMaxWidth(i);
+        if (getMeasuredWidth() > 0) {
+            z2 = true;
         }
+        vtfVar.s(3, z, z2);
     }
 }

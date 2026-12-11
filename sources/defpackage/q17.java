@@ -1,35 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class q17 implements Runnable {
-    public final byte a;
-    public final cv4 b;
-    public final x07 c;
-    public final ArrayList d;
-    public final s17 e;
-
-    public q17(s17 s17Var, cv4 cv4Var, x07 x07Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = s17Var;
-        this.b = cv4Var;
-        this.c = x07Var;
-        this.d = arrayList;
+import android.media.MediaRoute2Info;
+import java.util.Set;
+public abstract class q17 {
+    public static void a(MediaRoute2Info.Builder builder, l07 l07Var) {
+        if (l07Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(l07Var.a());
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        x07 x07Var = this.c;
-        s17 s17Var = this.e;
-        cv4 cv4Var = this.b;
-        switch (b) {
-            case 0:
-                cv4Var.c0(s17Var, x07Var, arrayList);
-                return;
-            default:
-                cv4Var.c0(s17Var, x07Var, arrayList);
-                return;
-        }
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

@@ -1,48 +1,45 @@
 package defpackage;
+public final class bc7 extends xc2 {
+    public Runnable W;
 
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.EditText;
-public final class bc7 implements Runnable {
-    public final byte a;
-    public final pc7 b;
-    public final EditText c;
-
-    public bc7(pc7 pc7Var, EditText editText, byte b) {
-        this.a = b;
-        this.b = pc7Var;
-        this.c = editText;
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            am.r(runnable);
+            this.W = null;
+        }
+        ac7 ac7Var = new ac7(this, (byte) 0);
+        this.W = ac7Var;
+        am.f3(ac7Var);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        EditText editText = this.c;
-        pc7 pc7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!pc7Var.t0) {
-                    try {
-                        Window window = pc7Var.getWindow();
-                        WindowManager.LayoutParams attributes = window.getAttributes();
-                        attributes.flags &= -131073;
-                        window.setAttributes(attributes);
-                        pc7Var.t0 = true;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                    }
-                }
-                bm.g3(new bc7(pc7Var, editText, (byte) 1), 100L);
-                return;
-            default:
-                bm.H3(editText);
-                if (pc7Var.W != null) {
-                    pc7Var.b(pc7Var.r0);
-                    pc7Var.X.setScaleX(pc7Var.W.getScaleX());
-                    pc7Var.X.setScaleY(pc7Var.W.getScaleY());
-                    return;
-                }
-                return;
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            am.r(runnable);
+            this.W = null;
         }
+        if (o21.a) {
+            lf4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            am.r(runnable);
+        }
+        ac7 ac7Var = new ac7(this, (byte) 1);
+        this.W = ac7Var;
+        am.f3(ac7Var);
+    }
+
+    @Override
+    public final void F() {
     }
 }

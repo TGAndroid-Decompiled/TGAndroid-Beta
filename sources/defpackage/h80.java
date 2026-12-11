@@ -1,8 +1,8 @@
 package defpackage;
 public interface h80 {
-    void B();
-
     void dismiss();
 
-    void l(int i, int i2);
+    void p(int i, int i2);
+
+    void v();
 }

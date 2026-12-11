@@ -35,7 +35,7 @@ public final class l15 extends View {
         super.onDetachedFromWindow();
         k15 k15Var = this.a;
         k15Var.d.K();
-        bn.release((View) null, k15Var.q);
+        an.release((View) null, k15Var.q);
         k15Var.q = null;
     }
 

@@ -7,7 +7,7 @@ public final class s45 implements q45 {
     public int b;
 
     @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
         canvas.drawRect(f, f2, f3, f4, this.a);
     }
 

@@ -1,20 +1,15 @@
 package defpackage;
-public final class jf3 extends xp {
-    public final byte c;
+public final class jf3 implements gr8 {
+    public final uf3 a;
+    public final pf3 b;
 
-    @Override
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+    public jf3(uf3 uf3Var, pf3 pf3Var) {
+        this.a = uf3Var;
+        this.b = pf3Var;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    public final boolean apply(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jf3.apply(java.lang.Object):boolean");
     }
 }

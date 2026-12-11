@@ -3,17 +3,17 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tv0 implements glc {
+public final class tv0 implements xkc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public tv0(ChatActivityEnterView chatActivityEnterView, pa7 pa7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
+    public tv0(ChatActivityEnterView chatActivityEnterView, ca7 ca7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
         this.a = (byte) 3;
         this.b = chatActivityEnterView;
-        this.c = pa7Var;
+        this.c = ca7Var;
         this.e = tL_buttonTypeRequestPeer;
         this.d = user;
     }

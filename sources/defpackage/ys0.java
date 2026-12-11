@@ -12,7 +12,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 public final class ys0 extends View {
-    public final qm0 a;
+    public final rm0 a;
     public final TextPaint b;
     public final TextPaint c;
     public final RectF d;
@@ -24,7 +24,7 @@ public final class ys0 extends View {
     public float s;
     public final zs0 w;
 
-    public ys0(zs0 zs0Var, Context context, nh0 nh0Var) {
+    public ys0(zs0 zs0Var, Context context, oh0 oh0Var) {
         super(context);
         this.w = zs0Var;
         TextPaint textPaint = new TextPaint(1);
@@ -34,12 +34,12 @@ public final class ys0 extends View {
         this.d = new RectF();
         this.e = new RectF();
         this.s = 1.0f;
-        qm0 c = nh0Var.c.c(this, null, false);
+        rm0 c = oh0Var.c.c(this, null, false);
         this.a = c;
-        c.s(bm.M(23.0f));
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(16.0f));
-        textPaint2.setTextSize(bm.M(13.0f));
+        c.s(am.M(23.0f));
+        textPaint.setTypeface(am.o());
+        textPaint.setTextSize(am.M(16.0f));
+        textPaint2.setTextSize(am.M(13.0f));
         setOnClickListener(new k1(this, (byte) 22));
     }
 
@@ -54,18 +54,18 @@ public final class ys0 extends View {
     }
 
     public final void b() {
-        xta xtaVar;
-        xta xtaVar2;
-        xta xtaVar3;
+        qta qtaVar;
+        qta qtaVar2;
+        qta qtaVar3;
         zs0 zs0Var = this.w;
-        xtaVar = ((e) zs0Var).simpleActionBar;
-        View backButton = xtaVar.getBackButton();
+        qtaVar = ((e) zs0Var).simpleActionBar;
+        View backButton = qtaVar.getBackButton();
         if (backButton != null && this.f != null) {
-            xtaVar2 = ((e) zs0Var).simpleActionBar;
-            if (xtaVar2.getHeight() != 0) {
-                xtaVar3 = ((e) zs0Var).simpleActionBar;
-                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + xtaVar3.getTop();
-                float max = (Math.max(this.n, this.r) + bm.M(36.0f)) / 2.0f;
+            qtaVar2 = ((e) zs0Var).simpleActionBar;
+            if (qtaVar2.getHeight() != 0) {
+                qtaVar3 = ((e) zs0Var).simpleActionBar;
+                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + qtaVar3.getTop();
+                float max = (Math.max(this.n, this.r) + am.M(36.0f)) / 2.0f;
                 float height2 = backButton.getHeight() / 2.0f;
                 float f = height + height2;
                 this.d.set((getWidth() / 2.0f) - max, height - height2, (getWidth() / 2.0f) + max, f);
@@ -80,25 +80,25 @@ public final class ys0 extends View {
         String i;
         zs0 zs0Var = this.w;
         TLRPC.User X1 = zs0Var.getMessagesController().X1(Long.valueOf(zs0Var.a));
-        int themedColor = zs0Var.getThemedColor(nwb.G6);
+        int themedColor = zs0Var.getThemedColor(jwb.G6);
         TextPaint textPaint = this.b;
         textPaint.setColor(themedColor);
-        int themedColor2 = zs0Var.getThemedColor(nwb.y6);
+        int themedColor2 = zs0Var.getThemedColor(jwb.y6);
         TextPaint textPaint2 = this.c;
         textPaint2.setColor(themedColor2);
         if (X1 == null) {
             r = "";
             p = null;
         } else {
-            r = bkc.r(X1);
-            p = bkc.p(X1);
+            r = rjc.r(X1);
+            p = rjc.p(X1);
         }
         if (TextUtils.isEmpty(p)) {
-            i = kh6.M0(2131753142, null);
+            i = jh6.M0(2131753143, null);
         } else {
-            i = k10.i("@", p);
+            i = j10.i("@", p);
         }
-        float d = k10.d(156.0f, getWidth(), bm.M(40.0f));
+        float d = j10.d(156.0f, getWidth(), am.M(40.0f));
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
         CharSequence ellipsize2 = TextUtils.ellipsize(i, textPaint2, d, truncateAt);
@@ -132,9 +132,9 @@ public final class ys0 extends View {
                 if (dqVar != null) {
                     if (zs0Var.w) {
                         float f9 = zs0Var.x;
-                        float interpolation = t63.g.getInterpolation(Math.min(1.0f, 1.15f * f9));
+                        float interpolation = r63.g.getInterpolation(Math.min(1.0f, 1.15f * f9));
                         RectF rectF4 = (RectF) dqVar.a;
-                        rectF3.set(bm.U1(rectF4.left, rectF2.left, interpolation), bm.U1(rectF4.top, rectF2.top, interpolation), bm.U1(rectF4.right, rectF2.right, interpolation), bm.U1(rectF4.bottom, rectF2.bottom, interpolation));
+                        rectF3.set(am.U1(rectF4.left, rectF2.left, interpolation), am.U1(rectF4.top, rectF2.top, interpolation), am.U1(rectF4.right, rectF2.right, interpolation), am.U1(rectF4.bottom, rectF2.bottom, interpolation));
                         f = f9;
                         f2 = interpolation;
                     } else {
@@ -145,11 +145,11 @@ public final class ys0 extends View {
                     f = 1.0f;
                     f2 = 1.0f;
                 }
-                int M = bm.M(6.0f);
-                qm0 qm0Var = this.a;
-                qm0Var.s(rectF3.height() / 2.0f);
-                qm0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
-                qm0Var.draw(canvas2);
+                int M = am.M(6.0f);
+                rm0 rm0Var = this.a;
+                rm0Var.s(rectF3.height() / 2.0f);
+                rm0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
+                rm0Var.draw(canvas2);
                 float centerY = rectF3.centerY() - ((this.h.getHeight() + this.f.getHeight()) / 2.0f);
                 float centerX = rectF3.centerX() - (this.n / 2.0f);
                 float centerX2 = rectF3.centerX() - (this.r / 2.0f);
@@ -166,15 +166,15 @@ public final class ys0 extends View {
                         textPaint = textPaint3;
                         rectF = rectF5;
                         f4 = 0.0f;
-                        a(canvas, ((cs1) dqVar.f).e, (RectF) dqVar.b, f10, min, bm.U1(1.0f, 0.6f, 1.0f - min));
-                        a(canvas, ((cs1) dqVar.f).getSubtitleTextView(), (RectF) dqVar.d, f10, min, 1.0f);
+                        a(canvas, ((as1) dqVar.f).e, (RectF) dqVar.b, f10, min, am.U1(1.0f, 0.6f, 1.0f - min));
+                        a(canvas, ((as1) dqVar.f).getSubtitleTextView(), (RectF) dqVar.d, f10, min, 1.0f);
                     } else {
                         textPaint = textPaint3;
                         f4 = 0.0f;
                         f3 = 2.0f;
                         rectF = rectF5;
                     }
-                    qua titleTextView = ((cs1) dqVar.f).getTitleTextView();
+                    kua titleTextView = ((as1) dqVar.f).getTitleTextView();
                     float textSize = titleTextView.getTextPaint().getTextSize();
                     if (textSize > f4) {
                         f5 = textPaint.getTextSize() / textSize;
@@ -184,8 +184,8 @@ public final class ys0 extends View {
                     float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
                     float centerY2 = rectF.centerY();
                     float height = (this.f.getHeight() / f3) + centerY;
-                    float U1 = bm.U1(textWidth, rectF3.centerX(), f2);
-                    float U12 = bm.U1(centerY2, height, f2);
+                    float U1 = am.U1(textWidth, rectF3.centerX(), f2);
+                    float U12 = am.U1(centerY2, height, f2);
                     float f11 = 1.0f;
                     float min2 = Math.min(1.0f, 2.4f * f);
                     if (min2 < 1.0f) {
@@ -194,7 +194,7 @@ public final class ys0 extends View {
                         f6 = f5;
                         canvas2 = canvas;
                         canvas2.saveLayerAlpha(rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, (int) ((1.0f - min2) * 255.0f));
-                        float U13 = bm.U1(1.0f, f6, f2);
+                        float U13 = am.U1(1.0f, f6, f2);
                         canvas2.translate(U1, f7);
                         canvas2.scale(U13, U13);
                         canvas2.translate(-((titleTextView.getTextWidth() / f3) + titleTextView.getPaddingLeft()), (-rectF.height()) / f3);
@@ -207,7 +207,7 @@ public final class ys0 extends View {
                         f8 = f;
                         canvas2 = canvas;
                     }
-                    this.s = bm.U1(f11 / f6, f11, f2);
+                    this.s = am.U1(f11 / f6, f11, f2);
                     centerX = U1 - (this.n / f3);
                     centerY = f7 - (this.f.getHeight() / f3);
                     textPaint.setAlpha((int) (min2 * 255.0f));

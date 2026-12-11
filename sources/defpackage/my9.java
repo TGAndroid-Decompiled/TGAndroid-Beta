@@ -1,38 +1,12 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class my9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dz9 b;
-
-    public my9(dz9 dz9Var, byte b) {
-        this.a = b;
-        this.b = dz9Var;
-    }
-
+import android.view.View;
+public final class my9 extends tm0 {
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dz9 dz9Var = this.b;
-        switch (b) {
-            case 0:
-                dz9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                dz9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 2:
-                dz9Var.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dz9Var.f.requestLayout();
-                return;
-            default:
-                dz9Var.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xta xtaVar = dz9Var.F;
-                if (xtaVar.getTitleTextView() != null) {
-                    xtaVar.getTitleTextView().invalidate();
-                    return;
-                }
-                return;
-        }
+    public final rm0 c(View view, jm0 jm0Var, boolean z) {
+        rm0 c = super.c(view, jm0Var, z);
+        c.Q = new l45(am.O(1.1f), (Math.round(68.85f) << 24) | 16777215, am.O(1.05f), (Math.round(58.65f) << 24) | 16777215, am.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

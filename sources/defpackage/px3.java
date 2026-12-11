@@ -2,78 +2,87 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-import android.view.OrientationEventListener;
-import org.telegram.ui.PhotoViewer;
-public final class px3 extends OrientationEventListener {
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.webkit.WebView;
+public final class px3 extends WebView {
     public final byte a;
-    public final Object b;
+    public final Context b;
+    public final KeyEvent.Callback c;
 
-    public px3(byte b, Context context, Object obj) {
+    public px3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
         super(context);
         this.a = b;
-        this.b = obj;
+        this.c = callback;
+        this.b = context2;
     }
 
     @Override
-    public final void onOrientationChanged(int i) {
-        Activity activity;
-        ak8 ak8Var;
-        Activity activity2;
-        byte b;
-        byte b2 = this.a;
-        Object obj = this.b;
-        switch (b2) {
-            case 0:
-                wx3 wx3Var = (wx3) obj;
-                p7d p7dVar = wx3Var.i1;
-                if (wx3Var.v1 != null && p7dVar.getVisibility() == 0 && (activity = wx3Var.o1) != null && p7dVar.U && wx3Var.C1) {
-                    if (i >= 240 && i <= 300) {
-                        wx3Var.D1 = true;
-                        return;
-                    } else if (wx3Var.D1 && i > 0) {
-                        if (i >= 330 || i <= 30) {
-                            activity.setRequestedOrientation(wx3Var.B1);
-                            wx3Var.C1 = false;
-                            wx3Var.D1 = false;
-                            return;
-                        }
-                        return;
-                    } else {
-                        return;
-                    }
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.draw(canvas);
+                ViewParent parent = getParent();
+                ck8 ck8Var = (ck8) this.c;
+                if (parent != ck8Var && ck8Var.h.getVisibility() == 0) {
+                    canvas.drawColor(-16777216);
+                    ck8Var.j(canvas, getWidth(), getHeight());
+                    return;
                 }
                 return;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (photoViewer.W3 != null && (ak8Var = photoViewer.z2) != null && ak8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
-                    if (b == 1) {
-                        if (i >= 240 && i <= 300) {
-                            photoViewer.Z3 = true;
-                            return;
-                        } else if (photoViewer.Z3 && i > 0) {
-                            if (i >= 330 || i <= 30) {
-                                activity2.setRequestedOrientation(photoViewer.X3);
-                                photoViewer.Y3 = (byte) 0;
-                                photoViewer.Z3 = false;
-                                return;
-                            }
-                            return;
-                        } else {
-                            return;
-                        }
-                    } else if (i > 0 && (i >= 330 || i <= 30)) {
-                        photoViewer.Z3 = true;
-                        return;
-                    } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
-                        activity2.setRequestedOrientation(photoViewer.X3);
-                        photoViewer.Y3 = (byte) 0;
-                        photoViewer.Z3 = false;
-                        return;
+                super.draw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                am.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                am.u(this.b, true);
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                am.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                am.u(this.b, false);
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (onTouchEvent) {
+                    int action = motionEvent.getAction();
+                    tx3 tx3Var = (tx3) this.c;
+                    if (action == 1) {
+                        tx3Var.C0 = false;
                     } else {
-                        return;
+                        tx3Var.C0 = true;
                     }
                 }
-                return;
+                return onTouchEvent;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

@@ -1,31 +1,82 @@
 package defpackage;
-public final class via implements Runnable {
-    public final byte a;
-    public final wia b;
 
-    public via(wia wiaVar, byte b) {
-        this.a = b;
-        this.b = wiaVar;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+public final class via extends AbstractSet {
+    public final nu5 a;
+    public final nu5 b;
+
+    public via(nu5 nu5Var, nu5 nu5Var2) {
+        this.a = nu5Var;
+        this.b = nu5Var2;
     }
 
     @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        wia wiaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = wiaVar.b.text;
-                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = kh6.M0(2131754704, null);
-                } else {
-                    str = kh6.M0(2131751063, null) + "\n" + wiaVar.b.text;
-                }
-                dk.r0(wiaVar.c, kh6.M0(2131753879, null), str, null);
-                return;
-            default:
-                dk.r0(wiaVar.c, kh6.M0(2131753879, null), kh6.M0(2131751063, null), null);
-                return;
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.a.contains(obj) && this.b.contains(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new b06(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.contains(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 }

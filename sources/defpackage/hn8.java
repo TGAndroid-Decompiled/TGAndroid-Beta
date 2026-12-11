@@ -1,8 +1,13 @@
 package defpackage;
-public final class hn8 extends ln8 {
-    @Override
-    public void u(jn8 jn8Var, w07 w07Var) {
-        super.u(jn8Var, w07Var);
-        w07Var.a.putInt("deviceType", jn8Var.a.getDeviceType());
+
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+public abstract class hn8 {
+    public static Bundle a(PlaybackState playbackState) {
+        return playbackState.getExtras();
+    }
+
+    public static void b(PlaybackState.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
     }
 }

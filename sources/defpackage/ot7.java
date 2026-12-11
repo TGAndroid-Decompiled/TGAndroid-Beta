@@ -1,103 +1,71 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-public final class ot7 implements RequestDelegate {
+public final class ot7 implements Runnable {
     public final byte a;
-    public final int b;
-    public final glc c;
+    public final tt7 b;
+    public final TLRPC.Message c;
 
-    public ot7(int i, glc glcVar, byte b) {
+    public ot7(tt7 tt7Var, TLRPC.Message message, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = glcVar;
+        this.b = tt7Var;
+        this.c = message;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final glc glcVar = this.c;
-        final int i = this.b;
+        TLRPC.Message message = this.c;
+        tt7 tt7Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TL_feed.FeedSettings feedSettings;
-                        boolean z;
-                        byte b2 = r4;
-                        glc glcVar2 = glcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_feed.FeedMessages) {
-                                    feedSettings = qt7.p((TL_feed.FeedMessages) tLObject2);
-                                } else {
-                                    feedSettings = null;
-                                }
-                                qt7.a(i2, feedSettings);
-                                if (feedSettings != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                glcVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z2) {
-                                    qt7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (glcVar2 != null) {
-                                    glcVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
+                if (tt7Var.e(message, tt7.l(tt7Var.a))) {
+                    tt7Var.b.a(message);
+                    return;
+                } else {
+                    tt7Var.b(message, new ot7(tt7Var, message, (byte) 3));
+                    return;
+                }
+            case 1:
+                tt7Var.getClass();
+                tt7Var.b(message, new ot7(tt7Var, message, (byte) 2));
+                return;
+            case 2:
+                ArrayList arrayList = tt7Var.i;
+                HashSet hashSet = tt7Var.e;
+                nr7 nr7Var = tt7Var.b;
+                String l = tt7.l(tt7Var.a);
+                if (tt7Var.e(message, l)) {
+                    nr7Var.a(message);
+                    return;
+                }
+                String a = tt7.a(message, l);
+                if (tt7Var.m((String) tt7Var.c.get(tt7.g(message)), l) && !tt7Var.f.contains(a) && !hashSet.contains(a)) {
+                    hashSet.add(a);
+                    arrayList.add(message);
+                    nr7Var.a(message);
+                    tt7Var.k = message.message.length() + tt7Var.k;
+                    if (arrayList.size() < 20 && tt7Var.k < 32000) {
+                        if (tt7Var.j == null) {
+                            qa7 qa7Var = new qa7(tt7Var, (byte) 19);
+                            tt7Var.j = qa7Var;
+                            am.g3(qa7Var, 80L);
+                            return;
                         }
+                        return;
                     }
-                });
+                    qa7 qa7Var2 = tt7Var.j;
+                    if (qa7Var2 != null) {
+                        am.r(qa7Var2);
+                    }
+                    tt7Var.c();
+                    return;
+                }
                 return;
             default:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TL_feed.FeedSettings feedSettings;
-                        boolean z;
-                        byte b2 = r4;
-                        glc glcVar2 = glcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_feed.FeedMessages) {
-                                    feedSettings = qt7.p((TL_feed.FeedMessages) tLObject2);
-                                } else {
-                                    feedSettings = null;
-                                }
-                                qt7.a(i2, feedSettings);
-                                if (feedSettings != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                glcVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z2) {
-                                    qt7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (glcVar2 != null) {
-                                    glcVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                tt7Var.b.a(message);
                 return;
         }
     }

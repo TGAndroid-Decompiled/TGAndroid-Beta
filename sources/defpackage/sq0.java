@@ -1,270 +1,140 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.Pair;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
-public final class sq0 extends z21 {
-    public final iwb a;
-    public final qq0 b;
-    public final rq0 c;
-    public final TextView d;
-    public final TextView e;
-    public tq0 f;
-    public int h;
+public final class sq0 extends Drawable {
+    public final ImageView a;
+    public final Paint b;
+    public final RectF c;
+    public final long d;
+    public final Drawable e;
+    public boolean f;
+    public float g;
+    public boolean h;
+    public final fn i;
+    public final fn j;
+    public final fn k;
+    public z99 l;
 
-    public sq0(Context context, iwb iwbVar) {
-        super(context, iwbVar);
-        this.h = 0;
-        this.a = iwbVar;
-        qq0 qq0Var = new qq0(bm.M(10.0f));
-        qq0Var.a.setColor(nwb.w0(nwb.uj, iwbVar));
-        this.b = qq0Var;
-        setBackground(qq0Var);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        rq0 rq0Var = new rq0(context, imageView);
-        this.c = rq0Var;
-        imageView.setImageDrawable(rq0Var);
-        addView(imageView, k1f.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, k1f.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        int i = nwb.wj;
-        lxb.X(textView, i, iwbVar);
-        textView.setTypeface(bm.o());
-        TextView m = js8.m(linearLayout, textView, k1f.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.e = m;
-        m.setTextSize(1, 13.0f);
-        lxb.X(m, i, iwbVar);
-        linearLayout.addView(m, k1f.t(-1, -2, 55, 0, 0, 0, 0));
+    public sq0(Context context, ImageView imageView) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.h = false;
+        tz tzVar = new tz(this, (byte) 22);
+        r63 r63Var = r63.h;
+        this.i = new fn(tzVar, 320L, r63Var, 0);
+        this.j = new fn(new tz(this, (byte) 22), 320L, r63Var, 0);
+        this.k = new fn(new tz(this, (byte) 22), 320L, r63Var, 0);
+        this.a = imageView;
+        this.d = System.currentTimeMillis();
+        this.e = j10.e(context, 2131232712);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(am.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    private void setButton(int i) {
-        if (this.h != i) {
-            this.h = i;
-            if (i == 0) {
-                setButton((y21) null);
-                return;
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        z99 z99Var;
+        int i;
+        Canvas canvas2 = canvas;
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        float d = this.k.d(this.h);
+        float f3 = 0.0f;
+        char c = 2;
+        if (d < 1.0f) {
+            float f4 = 1.0f - d;
+            float f5 = (0.4f * f4) + 0.6f;
+            canvas2.save();
+            float f6 = centerX;
+            float f7 = centerY;
+            canvas2.scale(f5, f5, f6, f7);
+            Drawable drawable = this.e;
+            drawable.setBounds(kq1.A(2, centerX, drawable), kq1.z(2, centerY, drawable), kq1.x(2, centerX, drawable), kq1.k(2, centerY, drawable));
+            drawable.setAlpha((int) (f4 * 255.0f));
+            drawable.draw(canvas2);
+            float M = am.M(14.0f);
+            int r1 = jwb.r1(0.2f * f4, -1);
+            Paint paint = this.b;
+            paint.setColor(r1);
+            canvas2.drawCircle(f6, f7, M, paint);
+            float f8 = f4 * 1.0f;
+            paint.setColor(jwb.r1(f8, -1));
+            float f9 = f6 - M;
+            f2 = 255.0f;
+            float f10 = f7 - M;
+            float f11 = f6 + M;
+            float f12 = f7 + M;
+            RectF rectF = this.c;
+            rectF.set(f9, f10, f11, f12);
+            float d2 = this.i.d(this.f);
+            paint.setColor(jwb.r1((1.0f - d2) * f4 * 0.15f, -1));
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.d;
+            canvas2.drawArc(rectF, (-(((((float) ((currentTimeMillis - j) % 600)) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
+            float currentTimeMillis2 = (((float) (System.currentTimeMillis() - j)) * 0.45f) % 5400.0f;
+            float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
+            int i2 = 0;
+            while (i2 < 4) {
+                eb4 eb4Var = bk2.h;
+                float f13 = f3;
+                eb4Var.getInterpolation((currentTimeMillis2 - (i2 * 1350)) / 667.0f);
+                max += eb4Var.getInterpolation((currentTimeMillis2 - (i + 667)) / 667.0f) * 250.0f;
+                i2++;
+                f3 = f13;
+                c = c;
             }
-            iwb iwbVar = this.a;
-            if (i == 1) {
-                c41 c41Var = new c41(iwbVar, getContext(), true);
-                c41Var.e(kh6.M0(2131753060, null));
-                c41Var.b = new Runnable(this) {
-                    public final sq0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        File file;
-                        byte b = r2;
-                        sq0 sq0Var = this.b;
-                        switch (b) {
-                            case 0:
-                                e41 bulletin = sq0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                tq0 tq0Var = sq0Var.f;
-                                if (tq0Var != null) {
-                                    tq0Var.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                e41 bulletin2 = sq0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                tq0 tq0Var2 = sq0Var.f;
-                                if (tq0Var2 != null && (file = tq0Var2.d) != null && file.exists()) {
-                                    File file2 = tq0Var2.d;
-                                    bm.v2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    c41Var.d = getBulletin();
-                }
-                setButton(c41Var);
-            } else if (i == 2) {
-                c41 c41Var2 = new c41(iwbVar, getContext(), true);
-                c41Var2.e(kh6.M0(2131753059, null));
-                c41Var2.b = new Runnable(this) {
-                    public final sq0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        File file;
-                        byte b = r2;
-                        sq0 sq0Var = this.b;
-                        switch (b) {
-                            case 0:
-                                e41 bulletin = sq0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                tq0 tq0Var = sq0Var.f;
-                                if (tq0Var != null) {
-                                    tq0Var.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                e41 bulletin2 = sq0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                tq0 tq0Var2 = sq0Var.f;
-                                if (tq0Var2 != null && (file = tq0Var2.d) != null && file.exists()) {
-                                    File file2 = tq0Var2.d;
-                                    bm.v2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    c41Var2.d = getBulletin();
-                }
-                setButton(c41Var2);
-            }
-        }
-    }
-
-    public final boolean g(tq0 tq0Var) {
-        boolean z;
-        tq0 tq0Var2 = this.f;
-        rq0 rq0Var = this.c;
-        if (tq0Var2 != tq0Var) {
-            gn gnVar = rq0Var.k;
-            rq0Var.h = false;
-            gnVar.getClass();
-            gnVar.e(true, 0.0f);
-            ia9 ia9Var = rq0Var.l;
-            if (ia9Var != null) {
-                ia9Var.y(true);
-                rq0Var.l = null;
-            }
-            gn gnVar2 = rq0Var.i;
-            rq0Var.f = false;
-            gnVar2.getClass();
-            gnVar2.e(true, 0.0f);
-        }
-        this.f = tq0Var;
-        this.d.setText(tq0Var.c);
-        boolean c = tq0Var.c();
-        TextView textView = this.e;
-        if (c) {
-            Pair b = tq0Var.b();
-            rq0Var.getClass();
-            if (((Long) b.second).longValue() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            rq0Var.f = z;
-            if (z) {
-                rq0Var.g = Utilities.i(((float) ((Long) b.first).longValue()) / ((float) ((Long) b.second).longValue()), 1.0f, 0.0f);
-            }
-            rq0Var.invalidateSelf();
-            if (((Long) b.first).longValue() <= 0) {
-                textView.setText(kh6.M0(2131753057, null));
-            } else {
-                int i = (((Long) b.second).longValue() > 0L ? 1 : (((Long) b.second).longValue() == 0L ? 0 : -1));
-                Object obj = b.first;
-                if (i <= 0) {
-                    textView.setText(bm.j0(((Long) obj).longValue(), false, false));
-                } else {
-                    textView.setText(bm.j0(((Long) obj).longValue(), false, false) + " / " + bm.j0(((Long) b.second).longValue(), false, false));
-                }
-            }
-            setButton(1);
-            return false;
-        } else if (tq0Var.i) {
-            e41 bulletin = getBulletin();
-            if (bulletin != null) {
-                bulletin.b();
-            }
-            return true;
+            f = f3;
+            paint.setColor(jwb.r1(f8, -1));
+            canvas2 = canvas;
+            canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.e(false, this.g)) * (-360.0f) * d2, false, paint);
+            invalidateSelf();
+            canvas2.restore();
         } else {
-            if (tq0Var.h) {
-                textView.setText(kh6.M0(2131753058, null));
-                setButton(2);
-                if (!rq0Var.h) {
-                    rq0Var.h = true;
-                    ia9 ia9Var2 = new ia9(2131623990, bm.M(40.0f), bm.M(40.0f));
-                    rq0Var.l = ia9Var2;
-                    ia9Var2.N(rq0Var.a);
-                    rq0Var.l.F(true);
-                    rq0Var.l.start();
-                    rq0Var.g = 1.0f;
-                }
-                e41 bulletin2 = getBulletin();
-                if (bulletin2 != null) {
-                    bulletin2.i(false);
-                    bulletin2.j = 5000;
-                    bulletin2.i(true);
-                }
-            }
-            return false;
+            f = 0.0f;
+            f2 = 255.0f;
+        }
+        if (d > f && (z99Var = this.l) != null) {
+            int i3 = z99Var.b / 2;
+            int i4 = z99Var.c / 2;
+            z99Var.setBounds(centerX - i3, centerY - i4, i3 + centerX, i4 + centerY);
+            this.l.setAlpha((int) (d * f2));
+            this.l.draw(canvas2);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(68.0f), 1073741824));
-    }
-
-    public void setArrow(int i) {
-        boolean z;
-        qq0 qq0Var = this.b;
-        qq0Var.getClass();
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        qq0Var.e = z;
-        if (z) {
-            qq0Var.f = i;
-        }
-        qq0Var.invalidateSelf();
+    public final int getIntrinsicHeight() {
+        return am.M(40.0f);
     }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        qq0 qq0Var = this.b;
-        if (qq0Var != null) {
-            try {
-                qq0Var.a.setColor(nwb.w0(nwb.uj, this.a));
-                qq0Var.invalidateSelf();
-            } catch (Exception e) {
-                mf4.g(e, true);
-            }
-        }
+    public final int getIntrinsicWidth() {
+        return am.M(40.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

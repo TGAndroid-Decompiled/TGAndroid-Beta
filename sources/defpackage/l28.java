@@ -1,51 +1,38 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class l28 extends gf9 {
-    public k77 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class l28 extends View {
+    public int a;
+    public float b;
+    public final m28 c;
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        if (ig9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(ig9Var);
+    public l28(m28 m28Var, Context context) {
+        super(context);
+        this.c = m28Var;
+        setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
+        setLayoutParams(new lf9(-2, 0));
     }
 
     @Override
-    public final int b() {
-        k77 k77Var = this.c;
-        int K = k77Var.K();
-        k77Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        m28 m28Var = this.c;
+        Paint paint = m28Var.h3;
+        m28Var.g3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + am.M(3.0f)) * this.b;
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        if (i > 0) {
-            this.c.t(ig9Var, i - 1);
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        m28.H1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - am.M(2.0f), paint);
         }
-    }
-
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-            this.e = wbVar;
-            return new ig9(wbVar);
-        }
-        return this.c.x(viewGroup, i);
     }
 }

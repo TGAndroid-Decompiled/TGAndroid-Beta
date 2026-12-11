@@ -3,73 +3,73 @@ package defpackage;
 import org.telegram.ui.Wallet.c;
 public final class j75 implements Runnable {
     public final byte a;
-    public final zkc b;
+    public final qkc b;
 
-    public j75(c cVar, zkc zkcVar) {
+    public j75(c cVar, qkc qkcVar) {
         this.a = (byte) 0;
-        this.b = zkcVar;
+        this.b = qkcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zkc zkcVar = this.b;
+        qkc qkcVar = this.b;
         switch (b) {
             case 0:
                 c.m("getSecretPhrase: password request closed without a result");
-                zkcVar.a(null, "WALLET_SEND_CANCELLED");
+                qkcVar.a(null, "WALLET_SEND_CANCELLED");
                 return;
             case 1:
-                zkcVar.a(null, "CANCELLED");
+                qkcVar.a(null, "CANCELLED");
                 return;
             case 2:
-                zkcVar.a(null, "EMPTY");
+                qkcVar.a(null, "EMPTY");
                 return;
             case 3:
-                zkcVar.a(Boolean.FALSE, null);
+                qkcVar.a(Boolean.FALSE, null);
                 return;
             case 4:
-                zkcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                qkcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
                 return;
             case 5:
-                zkcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                qkcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
                 return;
             case 6:
-                mf4.b("StarsController.buy onCanceled");
-                bm.f3(new j75(zkcVar, (byte) 3));
+                lf4.b("StarsController.buy onCanceled");
+                am.f3(new j75(qkcVar, (byte) 3));
                 return;
             case 7:
-                zkcVar.a(null, Boolean.FALSE);
+                qkcVar.a(null, Boolean.FALSE);
                 return;
             case 8:
-                zkcVar.a(null, "Wallet engine is closed");
+                qkcVar.a(null, "Wallet engine is closed");
                 return;
             case 9:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 return;
             case 10:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 return;
             case 11:
-                zkcVar.a(null, "Recovery phrase is required");
+                qkcVar.a(null, "Recovery phrase is required");
                 return;
             case 12:
-                zkcVar.a(null, "Transaction hash is required");
+                qkcVar.a(null, "Transaction hash is required");
                 return;
             case 13:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 return;
             case 14:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 return;
             default:
-                zkcVar.a(null, "NO_WALLET_ENGINE");
+                qkcVar.a(null, "NO_WALLET_ENGINE");
                 return;
         }
     }
 
-    public j75(zkc zkcVar, byte b) {
+    public j75(qkc qkcVar, byte b) {
         this.a = b;
-        this.b = zkcVar;
+        this.b = qkcVar;
     }
 }

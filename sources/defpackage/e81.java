@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class e81 extends na {
+public final class e81 extends ma {
     public final int c;
     public String d;
     public String e;

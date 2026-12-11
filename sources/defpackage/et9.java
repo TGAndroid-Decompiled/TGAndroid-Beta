@@ -1,119 +1,114 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
 import org.telegram.tgnet.tl.TL_iv;
-public final class et9 {
-    public final TL_iv.RichText a;
-    public final IdentityHashMap b;
-    public final int c;
-    public final int d;
+public final class et9 implements on9 {
+    public final nt9 a;
+    public final kt9 b;
 
-    public et9(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
-        this.a = richText;
-        this.b = identityHashMap;
-        this.c = i;
-        this.d = i2;
+    public et9(kt9 kt9Var, nt9 nt9Var) {
+        this.b = kt9Var;
+        this.a = nt9Var;
     }
 
-    public static et9 a(bt9 bt9Var, hr hrVar) {
-        IdentityHashMap identityHashMap = new IdentityHashMap();
-        vr9 vr9Var = (vr9) hrVar.c;
-        SpannableStringBuilder o = bt9Var.o(vr9Var.a, vr9Var.b, identityHashMap);
-        Spanned spanned = (Spanned) hrVar.d;
-        int spanEnd = spanned.getSpanEnd(vr9Var);
-        int i = hrVar.b;
-        int i2 = spanEnd - i;
-        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
-            return new et9(vr9Var.a, identityHashMap, o.length(), vr9Var.b);
+    @Override
+    public final void G(CharSequence charSequence) {
+        jp9 jp9Var = this.b.F;
+        if (jp9Var != null && charSequence != null && charSequence.length() > 0) {
+            jp9Var.a.B4(charSequence.toString());
         }
-        mf4.d("RichQuote: laid out text doesn't match the formatted one");
-        return null;
     }
 
-    public final TL_iv.RichText b(int i, int i2) {
-        int max = Math.max(0, i);
-        int i3 = this.c;
-        int min = Math.min(i3, i2);
-        if (max >= min) {
-            return null;
+    @Override
+    public final void I(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            krb.d(pagetablecell, editable);
         }
-        TL_iv.RichText richText = this.a;
-        if (max == 0 && min == i3) {
-            return richText;
+        kt9 kt9Var = this.b;
+        kt9Var.w.requestLayout();
+        jp9 jp9Var = kt9Var.F;
+        if (jp9Var != null && kt9Var.a != null) {
+            jp9Var.a();
         }
-        return c(richText, max, min);
     }
 
-    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
-        int[] iArr;
-        int i3;
-        int i4;
-        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
-            if (i > i3 || i4 > i2) {
-                if (richText instanceof TL_iv.textPlain) {
-                    String str = ((TL_iv.textPlain) richText).text;
-                    if (str != null && str.length() == i4 - i3) {
-                        int max = Math.max(i, i3) - i3;
-                        int min = Math.min(i2, i4) - i3;
-                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
-                            max--;
-                        }
-                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
-                            min++;
-                        }
-                        TL_iv.textPlain textplain = new TL_iv.textPlain();
-                        textplain.text = str.substring(max, min);
-                        return textplain;
-                    }
-                } else if (richText instanceof TL_iv.textConcat) {
-                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
-                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
-                    int size = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        TL_iv.RichText richText2 = arrayList2.get(i5);
-                        i5++;
-                        TL_iv.RichText c = c(richText2, i, i2);
-                        if (c != null) {
-                            arrayList.add(c);
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        if (arrayList.size() == 1) {
-                            return arrayList.get(0);
-                        }
-                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
-                        textconcat.texts = arrayList;
-                        return textconcat;
-                    }
-                } else {
-                    if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
-                        TL_iv.RichText richText3 = richText.text;
-                        if (richText3 != null) {
-                            TL_iv.RichText c2 = c(richText3, i, i2);
-                            if (c2 != null) {
-                                try {
-                                    richText = (TL_iv.RichText) TLObject.deepCopy(richText, new mc8((byte) 25));
-                                } catch (Exception e) {
-                                    mf4.g(e, true);
-                                    richText = null;
-                                }
-                                if (richText != null) {
-                                    richText.text = c2;
-                                }
-                            }
+    @Override
+    public final boolean O(boolean z) {
+        return this.b.u(this.a, z);
+    }
+
+    @Override
+    public final void d(pn9 pn9Var) {
+        jp9 jp9Var = this.b.F;
+        if (jp9Var != null) {
+            cq9 cq9Var = jp9Var.a;
+            cq9Var.p4(pn9Var);
+            cq9Var.q3.j(pn9Var, true);
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        kt9 kt9Var = this.b;
+        jp9 jp9Var = kt9Var.F;
+        if (jp9Var != null && kt9Var.a != null) {
+            return jp9Var.a.c5();
+        }
+        return false;
+    }
+
+    @Override
+    public final void k(int i, int i2) {
+        oo9 oo9Var;
+        kt9 kt9Var = this.b;
+        jp9 jp9Var = kt9Var.F;
+        if (jp9Var != null && kt9Var.a != null && (oo9Var = jp9Var.a.S3) != null) {
+            oo9Var.f(i, i2);
+        }
+    }
+
+    @Override
+    public final void n(final pn9 pn9Var, final int i, final int i2) {
+        jp9 jp9Var;
+        final lub textSelectionHelper;
+        final int l;
+        kt9 kt9Var = this.b;
+        if (!kt9Var.H && i != i2 && (jp9Var = kt9Var.F) != null && (textSelectionHelper = jp9Var.a.getTextSelectionHelper()) != null) {
+            if ((!textSelectionHelper.w() || textSelectionHelper.W != kt9Var) && (l = kt9Var.l(this.a.b)) >= 0) {
+                kt9Var.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        kt9 kt9Var2 = et9.this.b;
+                        pn9 pn9Var2 = pn9Var;
+                        int length = pn9Var2.length();
+                        int i3 = i2;
+                        if (length >= i3 && pn9Var2.getSelectionStart() != pn9Var2.getSelectionEnd() && textSelectionHelper.i0(kt9Var2, l, i, i3)) {
+                            kt9Var2.H = true;
+                            pn9Var2.setSelection(i3);
+                            kt9Var2.H = false;
                         }
                     }
-                    return richText;
-                }
+                });
             }
-            return richText;
         }
-        return null;
+    }
+
+    @Override
+    public final boolean x(pn9 pn9Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean z(pn9 pn9Var) {
+        return false;
+    }
+
+    @Override
+    public final void A() {
+    }
+
+    @Override
+    public final void M(pn9 pn9Var) {
     }
 }

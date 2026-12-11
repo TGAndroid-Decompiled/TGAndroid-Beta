@@ -1,71 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yj9 extends ak9 implements s83 {
-    public final f7a f;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+public abstract class yj9 {
+    public static final long[] a;
 
-    public yj9(ur4 ur4Var, cu5 cu5Var, f7a f7aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(ur4Var, cu5Var, f7aVar, arrayList, arrayList2, arrayList3);
-        this.f = f7aVar;
-    }
-
-    @Override
-    public final long I(long j, long j2) {
-        return this.f.g(j, j2);
-    }
-
-    @Override
-    public final boolean R() {
-        return this.f.j();
-    }
-
-    @Override
-    public final long U() {
-        return this.f.d;
-    }
-
-    @Override
-    public final long X(long j) {
-        return this.f.e(j);
-    }
-
-    @Override
-    public final long Z(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override
-    public final long e(long j) {
-        return this.f.h(j);
-    }
-
-    @Override
-    public final long j(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override
-    public final long r(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override
-    public final long u(long j, long j2) {
-        f7a f7aVar = this.f;
-        if (f7aVar.f != null) {
-            return -9223372036854775807L;
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
+                    }
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
+                }
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            odc.g("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (o21.a) {
+                lf4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
         }
-        long c = f7aVar.c(j, j2) + f7aVar.d(j, j2);
-        return (f7aVar.f(c, j) + f7aVar.h(c)) - f7aVar.i;
-    }
-
-    @Override
-    public final ua9 v(long j) {
-        return this.f.i(this, j);
-    }
-
-    @Override
-    public final s83 b() {
-        return this;
     }
 }

@@ -1,19 +1,16 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
 public abstract class fxe {
-    public abstract void b();
-
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    public static int b(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        return a(hashCode);
     }
 }

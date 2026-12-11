@@ -1,53 +1,47 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class di6 extends yf9 {
-    public final byte a;
-    public final qi6 b;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class di6 extends d6 {
+    public final pi6 a;
 
-    public di6(qi6 qi6Var, byte b) {
-        this.a = b;
-        this.b = qi6Var;
+    public di6(pi6 pi6Var) {
+        this.a = pi6Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        boolean z = true;
-        qi6 qi6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && qi6Var.u0 && qi6Var.v0) {
-                    bm.w1(qi6Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                qi6Var.N = z;
-                if (!z && qi6Var.I != null) {
-                    qi6Var.I = null;
-                    return;
-                }
-                return;
+    public final void b(int i) {
+        pi6 pi6Var = this.a;
+        if (i == -1) {
+            pi6Var.finishFragment();
+            return;
         }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                qi6 qi6Var = this.b;
-                qi6Var.N0(false);
-                if (qi6Var.I != null) {
-                    qi6Var.K += i2;
-                    return;
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = pi6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                pi6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                lf4.g(e, true);
+            }
+        } else if (i == 5) {
+            pi6Var.D0(false);
+        } else if (i == 6) {
+            pi6Var.C0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && pi6Var.F != null) {
+            pi6Var.E0();
+            a65 a65Var = pi6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
                 }
-                return;
-            default:
-                return;
+            }
+            a65Var.j(i2);
         }
     }
 }

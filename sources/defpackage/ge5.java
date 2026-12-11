@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.LaunchActivity;
-public final class ge5 extends hf9 {
+public final class ge5 extends ye9 {
     public final LongSparseIntArray g3;
     public final xe5 h3;
 
@@ -50,7 +50,7 @@ public final class ge5 extends hf9 {
             int childCount = ge5Var.getChildCount();
             for (int i6 = 0; i6 < childCount; i6++) {
                 View childAt = ge5Var.getChildAt(i6);
-                ig9 H = ge5Var.H(childAt);
+                zf9 H = ge5Var.H(childAt);
                 if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
                     ne5Var.J = Math.max(ne5Var.J, childAt.getY() + childAt.getMeasuredHeight());
                     ne5Var.K = Math.min(ne5Var.K, Math.max(0.0f, childAt.getY()));

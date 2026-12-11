@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.PopupNotificationActivity;
-public final class ha1 extends hva {
+public final class ha1 extends bva {
     public final byte T;
     public Object U;
 
@@ -47,8 +47,8 @@ public final class ha1 extends hva {
     public final void addView(View view) {
         switch (this.T) {
             case 2:
-                if (view instanceof a54) {
-                    ViewGroup.LayoutParams layoutParams = ((a54) view).getLayoutParams();
+                if (view instanceof y44) {
+                    ViewGroup.LayoutParams layoutParams = ((y44) view).getLayoutParams();
                     if (layoutParams == null) {
                         layoutParams = new FrameLayout.LayoutParams(-1, -2);
                     }
@@ -72,12 +72,12 @@ public final class ha1 extends hva {
                 super.dispatchDraw(canvas);
                 return;
             case 8:
-                tja tjaVar = (tja) this.U;
-                tjaVar.p0();
+                mja mjaVar = (mja) this.U;
+                mjaVar.q0();
                 super.dispatchDraw(canvas);
-                tja.Z(tjaVar).g();
-                if (!tjaVar.O) {
-                    bm.P(canvas, this, tjaVar.getThemedColor(nwb.d6), tjaVar.e0, 1.0f);
+                mja.a0(mjaVar).g();
+                if (!mjaVar.O) {
+                    am.P(canvas, this, mjaVar.getThemedColor(jwb.d6), mjaVar.e0, 1.0f);
                     return;
                 }
                 return;
@@ -91,7 +91,7 @@ public final class ha1 extends hva {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.T) {
             case 6:
-                if (motionEvent.getY() < ((lb7) this.U).U) {
+                if (motionEvent.getY() < ((ya7) this.U).U) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -104,8 +104,8 @@ public final class ha1 extends hva {
     public final Drawable getNewDrawable() {
         switch (this.T) {
             case 3:
-                if (bna.C0) {
-                    int x0 = nwb.x0(null, nwb.ua, false);
+                if (uma.C0) {
+                    int x0 = jwb.x0(null, jwb.ua, false);
                     ColorDrawable colorDrawable = (ColorDrawable) this.U;
                     if (colorDrawable == null || colorDrawable.getColor() != x0) {
                         this.U = new ColorDrawable(x0);
@@ -114,7 +114,7 @@ public final class ha1 extends hva {
                 }
                 return super.getNewDrawable();
             case 6:
-                Drawable m = ((iw1) ((lb7) this.U).d0.G).m();
+                Drawable m = ((fw1) ((ya7) this.U).d0.G).m();
                 if (m == null) {
                     return super.getNewDrawable();
                 }
@@ -128,7 +128,7 @@ public final class ha1 extends hva {
     public final boolean getNewDrawableMotion() {
         switch (this.T) {
             case 3:
-                if (!bna.C0 && super.getNewDrawableMotion()) {
+                if (!uma.C0 && super.getNewDrawableMotion()) {
                     return true;
                 }
                 return false;
@@ -145,16 +145,16 @@ public final class ha1 extends hva {
     @Override
     public final void onMeasure(int i, int i2) {
         int i3;
-        int i4 = 8;
+        int i4;
         int i5 = 0;
         switch (this.T) {
             case 0:
-                ((ta1) this.U).c0();
+                ((ta1) this.U).d0();
                 super.onMeasure(i, i2);
                 return;
             case 1:
                 ContactsActivity contactsActivity = (ContactsActivity) this.U;
-                measureChildWithMargins(ContactsActivity.a0(contactsActivity), i, 0, i2, 0);
+                measureChildWithMargins(ContactsActivity.b0(contactsActivity), i, 0, i2, 0);
                 ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = contactsActivity.d.getPaddingTop() + ((ViewGroup.MarginLayoutParams) contactsActivity.d.getLayoutParams()).topMargin;
                 super.onMeasure(i, i2);
                 return;
@@ -166,52 +166,52 @@ public final class ha1 extends hva {
                 super.onMeasure(i, i2);
                 return;
             case 4:
-                pb6 pb6Var = (pb6) this.U;
+                ob6 ob6Var = (ob6) this.U;
                 super.onMeasure(i, i2);
                 J();
                 int i6 = this.f;
-                if (i6 != 0 && i6 < bm.M(20.0f)) {
-                    pb6Var.G.clearFocus();
-                    pb6Var.L.clearFocus();
+                if (i6 != 0 && i6 < am.M(20.0f)) {
+                    ob6Var.G.clearFocus();
+                    ob6Var.L.clearFocus();
                 }
-                FrameLayout frameLayout = pb6Var.I;
-                if (this.f <= bm.M(20.0f)) {
-                    i4 = 0;
+                FrameLayout frameLayout = ob6Var.I;
+                if (this.f > am.M(20.0f)) {
+                    i5 = 8;
                 }
-                frameLayout.setVisibility(i4);
+                frameLayout.setVisibility(i5);
                 return;
             case 5:
                 nn6 nn6Var = (nn6) this.U;
                 ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) nn6Var.O.getLayoutParams();
-                if (nn6Var.s1()) {
-                    i3 = bm.M(226.0f);
+                if (nn6Var.t1()) {
+                    i3 = am.M(226.0f);
                 } else {
                     i3 = 0;
                 }
-                if (nn6Var.s1() && J() > bm.M(20.0f)) {
+                if (nn6Var.t1() && J() > am.M(20.0f)) {
                     i3 -= J();
                 }
                 e41 e41Var = e41.x;
                 if (e41Var != null && e41Var.m) {
                     super.onMeasure(i, i2);
-                    marginLayoutParams.bottomMargin = k10.A(10.0f, e41.x.e.getMeasuredHeight() + bm.M(14.0f), i3);
+                    marginLayoutParams.bottomMargin = j10.A(10.0f, e41.x.e.getMeasuredHeight() + am.M(14.0f), i3);
                 } else {
-                    marginLayoutParams.bottomMargin = bm.M(14.0f) + i3;
+                    marginLayoutParams.bottomMargin = am.M(14.0f) + i3;
                 }
-                if (!bm.R1()) {
-                    i5 = bm.m;
+                if (!am.R1()) {
+                    i5 = am.m;
                 }
-                ((ViewGroup.MarginLayoutParams) nn6Var.V.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) nn6Var.X.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) nn6Var.W.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) nn6Var.V.getLayoutParams()).topMargin = am.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) nn6Var.X.getLayoutParams()).topMargin = am.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) nn6Var.W.getLayoutParams()).topMargin = am.M(16.0f) + i5;
                 TextView textView = nn6Var.i0;
                 if (textView != null) {
-                    ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
+                    ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = am.M(16.0f) + i5;
                 }
                 if (nn6Var.p0.getMinimumHeight() != i5) {
                     nn6Var.p0.setMinimumHeight(i5);
                 }
-                if (J() > bm.M(20.0f) && nn6Var.c.getVisibility() != 8 && !bm.D1() && !nn6Var.b0) {
+                if (J() > am.M(20.0f) && nn6Var.c.getVisibility() != 8 && !am.D1() && !nn6Var.b0) {
                     ValueAnimator valueAnimator = nn6Var.d;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
@@ -227,7 +227,7 @@ public final class ha1 extends hva {
                 int size = View.MeasureSpec.getSize(i);
                 int size2 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size, size2);
-                if (J() <= bm.M(20.0f)) {
+                if (J() <= am.M(20.0f)) {
                     size2 -= popupNotificationActivity.b.getEmojiPadding();
                 }
                 int i7 = size2;
@@ -240,14 +240,34 @@ public final class ha1 extends hva {
                         } else if (childAt == popupNotificationActivity.b.C2) {
                             measureChildWithMargins(childAt, i, 0, i2, 0);
                         } else {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(bm.M(10.0f), bm.M(2.0f) + i7), 1073741824));
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(am.M(10.0f), am.M(2.0f) + i7), 1073741824));
                         }
                     }
                 }
                 return;
             case 9:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((esb) this.U).c.getMeasuredHeight() + bm.M(24.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((asb) this.U).c.getMeasuredHeight() + am.M(24.0f));
+                return;
+            case 10:
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                tfc tfcVar = (tfc) this.U;
+                if (tfcVar.b0.getVisibility() != 8 && J() < am.M(20.0f)) {
+                    i4 = size4 - (am.M(230.0f) + tfc.d0(tfcVar).d);
+                } else {
+                    i4 = size4;
+                }
+                tfcVar.w.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+                tfcVar.b0.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(230.0f), 1073741824));
+                while (i5 < getChildCount()) {
+                    View childAt2 = getChildAt(i5);
+                    if (childAt2 != tfcVar.w && childAt2 != tfcVar.b0 && childAt2.getVisibility() != 8) {
+                        childAt2.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 1073741824));
+                    }
+                    i5++;
+                }
                 return;
         }
     }
@@ -257,10 +277,10 @@ public final class ha1 extends hva {
         switch (this.T) {
             case 8:
                 try {
-                    ((tja) this.U).q0();
+                    ((mja) this.U).r0();
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             default:
@@ -268,8 +288,8 @@ public final class ha1 extends hva {
         }
     }
 
-    public ha1(Context context, jq5 jq5Var) {
-        super(context, jq5Var);
+    public ha1(Context context, iq5 iq5Var) {
+        super(context, iq5Var);
         this.T = (byte) 3;
     }
 }

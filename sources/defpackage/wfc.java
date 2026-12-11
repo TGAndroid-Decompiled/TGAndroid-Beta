@@ -1,35 +1,41 @@
 package defpackage;
-public final class wfc implements vd {
-    public final byte a;
-    public final fgc b;
 
-    public wfc(fgc fgcVar, byte b) {
-        this.a = b;
-        this.b = fgcVar;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class wfc {
+    public static final bbf a;
+    public static final fo6 b;
+
+    static {
+        qaf.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new bbf();
+        } else if (i >= 28) {
+            a = new zfc();
+        } else if (i >= 26) {
+            a = new zfc();
+        } else {
+            if (i >= 24) {
+                if (yfc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new bbf();
+                }
+            }
+            a = new bbf();
+        }
+        b = new fo6(16);
+        Trace.endSection();
     }
 
-    @Override
-    public final void m(de deVar, int i) {
-        byte b = this.a;
-        fgc fgcVar = this.b;
-        switch (b) {
-            case 0:
-                fgcVar.finishFragment();
-                return;
-            case 1:
-                fgcVar.G0();
-                fgcVar.finishFragment();
-                return;
-            case 2:
-                fgcVar.S = "";
-                fgcVar.J0(false);
-                return;
-            case 3:
-                fgcVar.o0();
-                return;
-            default:
-                fgcVar.u0();
-                return;
-        }
+    public static android.graphics.Typeface a(android.content.Context r12, defpackage.jr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.hr r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wfc.a(android.content.Context, jr4, android.content.res.Resources, int, java.lang.String, int, int, hr):android.graphics.Typeface");
+    }
+
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.animation.ValueAnimator;
 import java.util.HashSet;
-public final class ne5 extends je3 {
+public final class ne5 extends he3 {
     public float F;
     public ValueAnimator G;
     public final HashSet H = new HashSet();
@@ -38,10 +38,10 @@ public final class ne5 extends je3 {
             this.F = 0.0f;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.G = ofFloat;
-            ofFloat.addUpdateListener(new gc4(this, (byte) 18));
-            this.G.addListener(new cx4(this, (byte) 5));
+            ofFloat.addUpdateListener(new wc4(this, (byte) 16));
+            this.G.addListener(new ax4(this, (byte) 5));
             this.G.setDuration(350L);
-            this.G.setInterpolator(t63.f);
+            this.G.setInterpolator(r63.f);
             this.G.start();
             xe5 xe5Var = this.L;
             xe5Var.F1.invalidate();

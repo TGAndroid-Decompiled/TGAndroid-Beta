@@ -1,25 +1,36 @@
 package defpackage;
-public final class su8 {
-    public static final su8 a;
-    public static final su8 b;
-    public static final su8 c;
-    public static final su8[] d;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        ?? r1 = new Enum("VERY_LOW", 1);
-        b = r1;
-        ?? r3 = new Enum("HIGHEST", 2);
-        c = r3;
-        d = new su8[]{r0, r1, r3};
+import java.util.Arrays;
+public final class su8 extends jr5 {
+    public final String b;
+    public final byte[] c;
+
+    public su8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
     }
 
-    public static su8 valueOf(String str) {
-        return (su8) Enum.valueOf(su8.class, str);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && su8.class == obj.getClass()) {
+                su8 su8Var = (su8) obj;
+                if (this.b.equals(su8Var.b) && Arrays.equals(this.c, su8Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public static su8[] values() {
-        return (su8[]) d.clone();
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + ku2.i(527, 31, this.b);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

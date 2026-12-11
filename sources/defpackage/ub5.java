@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ub5 implements zkc {
+public final class ub5 implements qkc {
     public final byte a;
     public final xe5 b;
 
@@ -19,15 +19,15 @@ public final class ub5 implements zkc {
         switch (b) {
             case 0:
                 if (updates != null) {
-                    xi7.s1(xe5Var.j1.a).Z3(updates, false);
+                    li7.s1(xe5Var.j1.a).Z3(updates, false);
                 } else {
                     xe5Var.getClass();
                 }
-                bm.f3(new lb5(xe5Var, (byte) 8));
+                am.f3(new lb5(xe5Var, (byte) 8));
                 return;
             default:
                 if (updates != null) {
-                    xi7.s1(xe5Var.j1.a).Z3(updates, false);
+                    li7.s1(xe5Var.j1.a).Z3(updates, false);
                     return;
                 }
                 return;

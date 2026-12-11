@@ -31,7 +31,7 @@ public final class be5 extends o8 {
         arrayList.add(ObjectAnimator.ofInt(xe5Var.H4, so.b, 0));
         xe5Var.P4.playTogether(arrayList);
         xe5Var.P4.setDuration(220L);
-        xe5Var.P4.addListener(new cx4(this, (byte) 4));
+        xe5Var.P4.addListener(new ax4(this, (byte) 4));
         xe5Var.P4.start();
     }
 }

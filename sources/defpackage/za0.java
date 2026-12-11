@@ -5,7 +5,7 @@ import java.util.HashMap;
 public final class za0 {
     public final String a;
     public final Integer b;
-    public final v54 c;
+    public final t54 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -14,10 +14,10 @@ public final class za0 {
     public final byte[] i;
     public final byte[] j;
 
-    public za0(String str, Integer num, v54 v54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public za0(String str, Integer num, t54 t54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = v54Var;
+        this.c = t54Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -53,18 +53,18 @@ public final class za0 {
             obj.b = this.h;
             obj.i = this.i;
             obj.j = this.j;
-            v54 v54Var = this.c;
-            if (v54Var != null) {
-                obj.e = v54Var;
+            t54 t54Var = this.c;
+            if (t54Var != null) {
+                obj.e = t54Var;
                 obj.f = Long.valueOf(this.d);
                 obj.g = Long.valueOf(this.e);
                 obj.h = new HashMap(this.f);
                 return obj;
             }
-            c9d.i("Null encodedPayload");
+            t8d.i("Null encodedPayload");
             return null;
         }
-        c9d.i("Null transportName");
+        t8d.i("Null transportName");
         return null;
     }
 

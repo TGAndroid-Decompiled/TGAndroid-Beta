@@ -15,9 +15,9 @@ public final class cu implements Runnable {
     public final Object h;
     public final Object n;
 
-    public cu(u11 u11Var, de[] deVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+    public cu(u11 u11Var, ce[] ceVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
         this.e = u11Var;
-        this.f = deVarArr;
+        this.f = ceVarArr;
         this.b = tLObject;
         this.c = i;
         this.h = uri;
@@ -30,12 +30,12 @@ public final class cu implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.cu.run():void");
     }
 
-    public cu(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, pa7 pa7Var, boolean z, String str) {
+    public cu(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, ca7 ca7Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = pa7Var;
+        this.h = ca7Var;
         this.d = z;
         this.n = str;
     }

@@ -1,16 +1,15 @@
 package defpackage;
-public final class jw5 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
 
-    public jw5(int i, int i2, long j, long j2, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-    }
+import android.app.Activity;
+import android.view.View;
+public interface jw5 {
+    void H(vt6 vt6Var, wmc wmcVar, boolean z, int i, boolean z2, long j);
+
+    int getClassGuid();
+
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    boolean z();
 }

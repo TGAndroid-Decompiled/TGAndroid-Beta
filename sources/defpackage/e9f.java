@@ -1,16 +1,27 @@
 package defpackage;
+
+import android.content.Context;
+import android.widget.TextView;
 public abstract class e9f {
-    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e9f.a(java.lang.String, long, long, long):long");
+    public static hc6 a(Context context, float f, int i, boolean z, ewb ewbVar) {
+        int i2 = jwb.Xc;
+        hc6 hc6Var = new hc6(context, null);
+        hc6Var.setTextSize(1, f);
+        hxb.X(hc6Var, i, ewbVar);
+        hxb.G(hc6Var, i2, ewbVar);
+        if (z) {
+            hc6Var.setTypeface(am.o());
+        }
+        return hc6Var;
     }
 
-    public static int b(int i, int i2, String str) {
-        int i3;
-        if ((i2 & 8) != 0) {
-            i3 = Integer.MAX_VALUE;
-        } else {
-            i3 = 2097150;
+    public static TextView b(Context context, float f, int i, boolean z, ewb ewbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        hxb.X(textView, i, ewbVar);
+        if (z) {
+            textView.setTypeface(am.o());
         }
-        return (int) a(str, i, 1L, i3);
+        return textView;
     }
 }

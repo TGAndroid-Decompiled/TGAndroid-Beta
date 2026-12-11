@@ -1,22 +1,19 @@
 package defpackage;
-public final class eq5 {
-    public static final eq5 a;
-    public static final eq5 b;
-    public static final eq5[] c;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new eq5[]{r0, r1};
-    }
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface eq5 {
+    void a(float f);
 
-    public static eq5 valueOf(String str) {
-        return (eq5) Enum.valueOf(eq5.class, str);
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    public static eq5[] values() {
-        return (eq5[]) c.clone();
-    }
+    void e(int[] iArr);
+
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
+
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, fq5 fq5Var);
 }

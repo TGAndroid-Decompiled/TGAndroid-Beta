@@ -17,8 +17,8 @@ public final class uc5 extends ad0 {
         vc5 vc5Var = xe5Var.h1;
         long dialogId = vc5Var.getDialogId();
         if (dialogId > 0) {
-            TLRPC.User X1 = xi7.s1(k5Var.a).X1(Long.valueOf(dialogId));
-            vc5Var.H(null, ws5.m(k5Var.a, 0, X1), ws5.m(k5Var.a, 1, X1), false);
+            TLRPC.User X1 = li7.s1(k5Var.a).X1(Long.valueOf(dialogId));
+            vc5Var.H(null, vs5.m(k5Var.a, 0, X1), vs5.m(k5Var.a, 1, X1), false);
         }
     }
 }

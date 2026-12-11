@@ -1,153 +1,212 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public abstract class mw9 extends FrameLayout {
-    public ValueAnimator E;
-    public float F;
-    public final lw9 a;
-    public final File b;
-    public long c;
-    public long d;
-    public final Paint e;
-    public final Paint f;
-    public final jw9 h;
-    public yp0 n;
-    public fd1 r;
-    public float s;
-    public nx9 w;
-    public ValueAnimator x;
-    public boolean y;
+import android.location.Location;
+import java.util.ArrayList;
+import org.telegram.ui.Components.r;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.webrtc.ScreenCapturerAndroid;
+public final class mw9 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public mw9(Context context) {
-        super(context);
-        this.c = -1L;
-        this.d = -1L;
-        this.e = new Paint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new jw9(this, (byte) 0);
-        this.s = 1.0f;
-        this.y = false;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.b = pgb.w(njc.t0, "mp4");
-        lw9 lw9Var = new lw9(this, context);
-        this.a = lw9Var;
-        lw9Var.setScaleX(0.0f);
-        lw9Var.setScaleY(0.0f);
-        addView(lw9Var);
-        lw9Var.setDelegate(new kw9(this));
-        lw9Var.initTexture();
-        setWillNotDraw(false);
+    public mw9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(boolean z) {
-        fd1 fd1Var = this.r;
-        if (fd1Var != null) {
-            fd1Var.run();
-            this.r = null;
-        }
-        bm.r(this.h);
-        this.a.destroy(true, null);
-        try {
-            this.b.delete();
-        } catch (Exception unused) {
-        }
-        if (z) {
-            if (getParent() instanceof ViewGroup) {
-                ((ViewGroup) getParent()).removeView(this);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                r rVar = (r) ((dd3) obj).b;
+                rVar.s0 = true;
+                lf4.b("RoundVideo camera flip first frame: elapsedMs=" + r.b(rVar));
+                rVar.n(true);
+                rVar.q();
                 return;
-            }
-            return;
+            case 1:
+                ((qx9) obj).a.C(false);
+                return;
+            case 2:
+                tx9 tx9Var = ((sx9) obj).a;
+                if (!tx9Var.w && tx9Var.V != null) {
+                    lf4.b("[LivePlayer] stream asks to rejoin");
+                    tx9Var.X = true;
+                    tx9Var.n();
+                    return;
+                }
+                return;
+            case 3:
+                ay9 ay9Var = ((yx9) obj).a;
+                if (!ay9Var.w && ay9Var.O != null) {
+                    lf4.b("[LivePlayer] stream asks to rejoin");
+                    ay9Var.K();
+                    return;
+                }
+                return;
+            case 4:
+                tf6 tf6Var = ((zx9) obj).a.Y;
+                if (tf6Var != null) {
+                    tf6Var.run();
+                    return;
+                }
+                return;
+            case 5:
+                yy9 yy9Var = ((vy9) obj).h;
+                dm8 dm8Var = yy9Var.a;
+                if (dm8Var != null) {
+                    dm8Var.e();
+                }
+                xy9 xy9Var = yy9Var.f;
+                if (xy9Var != null) {
+                    xy9Var.a();
+                    return;
+                }
+                return;
+            case 6:
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
+                saveToGallerySettingsActivity.w.clear();
+                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
+                saveToGallerySettingsActivity.f0();
+                return;
+            case 7:
+                ScreenCapturerAndroid.a((ScreenCapturerAndroid) obj);
+                return;
+            case 8:
+                jj5 jj5Var = (jj5) obj;
+                jj5Var.dismiss();
+                v11.u(jj5Var.getContext(), jh6.M0(2131746276, null));
+                return;
+            case 9:
+                p3a p3aVar = (p3a) obj;
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                int i = p3aVar.d;
+                gf4.H(i).z(arrayList);
+                gf4.H(i).R(arrayList2);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    gf4.H(i);
+                    if (gf4.O(((ca7) arrayList.get(i2)).k, false, true).exists()) {
+                        arrayList3.add((ca7) arrayList.get(i2));
+                    }
+                }
+                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                    gf4.H(i);
+                    if (!gf4.O(((ca7) arrayList2.get(i3)).k, false, true).exists()) {
+                        arrayList4.add((ca7) arrayList2.get(i3));
+                    }
+                }
+                am.f3(new ep9(p3aVar, arrayList3, arrayList4, (byte) 11));
+                return;
+            case 10:
+                ((s3a) obj).invalidateSelf();
+                return;
+            case 11:
+                ((d4a) obj).f.setVisibility(8);
+                return;
+            case 12:
+                ((hl3) obj).o();
+                return;
+            case 13:
+                l5a l5aVar = (l5a) obj;
+                ArrayList arrayList5 = l5aVar.f;
+                if (!arrayList5.isEmpty()) {
+                    l5aVar.getMessagesController().Y3(arrayList5, null, null, false, 0);
+                    arrayList5.clear();
+                    return;
+                }
+                return;
+            case 14:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((hj8) obj).c;
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
+                return;
+            case 15:
+                z5a z5aVar = (z5a) ((q79) obj).b;
+                z5aVar.R = true;
+                z5aVar.O.invalidate();
+                z5aVar.c.invalidate();
+                return;
+            case 16:
+                ((c6a) obj).k();
+                return;
+            case 17:
+                td2 td2Var = ((o6a) obj).n;
+                if (td2Var != null) {
+                    td2Var.invalidate();
+                    return;
+                }
+                return;
+            case 18:
+                t6a t6aVar = (t6a) obj;
+                t6aVar.q = false;
+                t6aVar.b.run();
+                return;
+            case 19:
+                am.S3(((v7a) obj).c, true, true);
+                return;
+            case 20:
+                rhc rhcVar = ((s9a) obj).Z1;
+                if (rhcVar != null) {
+                    rhcVar.O(true);
+                    return;
+                }
+                return;
+            case 21:
+                ((l9a) obj).a();
+                return;
+            case 22:
+                ((laa) obj).f();
+                return;
+            case 23:
+                new os8(((mba) obj).d.L.f, 14, false).show();
+                return;
+            case 24:
+                int i4 = qba.c0;
+                new os8(((qba) obj).L.f, 14, false).show();
+                return;
+            case 25:
+                am.H3(((yba) obj).i1);
+                return;
+            case 26:
+                am.f3((hda) obj);
+                return;
+            case 27:
+                ((lcb) obj).a(null);
+                return;
+            case 28:
+                ifa ifaVar = (ifa) obj;
+                ifaVar.getNotificationCenter().a(ifaVar, 141);
+                ifaVar.getNotificationCenter().a(ifaVar, 143);
+                ifaVar.getNotificationCenter().a(ifaVar, 142);
+                ifaVar.getNotificationCenter().a(ifaVar, 147);
+                ifaVar.getNotificationCenter().a(ifaVar, 148);
+                ifaVar.getNotificationCenter().a(ifaVar, 149);
+                ifaVar.getNotificationCenter().a(ifaVar, 139);
+                ifaVar.getNotificationCenter().a(ifaVar, 138);
+                ifaVar.getNotificationCenter().a(ifaVar, 145);
+                ifaVar.getNotificationCenter().a(ifaVar, 146);
+                return;
+            default:
+                dq dqVar = (dq) obj;
+                efa efaVar = (efa) dqVar.a;
+                Location location = (Location) dqVar.f;
+                if (location != null) {
+                    efaVar.K(location);
+                } else {
+                    efaVar.H();
+                }
+                dqVar.c();
+                return;
         }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new f09(this, (byte) 18));
-        this.E.addListener(new h39(this, (byte) 8));
-        this.E.setInterpolator(t63.h);
-        this.E.setDuration(280L);
-        this.E.start();
-    }
-
-    public final long b() {
-        if (this.c < 0) {
-            return 0L;
-        }
-        long j = this.d;
-        if (j < 0) {
-            j = System.currentTimeMillis();
-        }
-        return Math.min(59500L, j - this.c);
-    }
-
-    public abstract void c();
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = bm.P;
-        lw9 lw9Var = this.a;
-        rectF.set(((1.0f - lw9Var.getScaleX()) * (lw9Var.getWidth() / 2.0f)) + lw9Var.getX(), ((1.0f - lw9Var.getScaleY()) * (lw9Var.getHeight() / 2.0f)) + lw9Var.getY(), (lw9Var.getX() + lw9Var.getWidth()) - ((1.0f - lw9Var.getScaleX()) * (lw9Var.getWidth() / 2.0f)), (lw9Var.getY() + lw9Var.getHeight()) - ((1.0f - lw9Var.getScaleY()) * (lw9Var.getHeight() / 2.0f)));
-        int r1 = nwb.r1(this.s, 536870912);
-        Paint paint = this.e;
-        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), r1);
-        paint.setAlpha((int) (this.s * 255.0f));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
-        super.dispatchDraw(canvas);
-        nx9 nx9Var = this.w;
-        if (nx9Var != null && nx9Var.getWidth() > 0 && this.w.getHeight() > 0) {
-            canvas.save();
-            canvas.translate(rectF.left, rectF.top);
-            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
-            float alpha = this.w.getAlpha();
-            this.w.setDraw(true);
-            this.w.setAlpha(1.0f - this.s);
-            this.w.draw(canvas);
-            this.w.setAlpha(alpha);
-            this.w.setDraw(false);
-            canvas.restore();
-        }
-        if (this.c > 0) {
-            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
-            Paint paint2 = this.f;
-            paint2.setStrokeWidth(bm.M(3.33f));
-            paint2.setColor(nwb.r1(this.s, -1090519041));
-            paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.33f), nwb.r1(this.s, 536870912));
-            rectF.inset(-bm.M(7.665f), -bm.M(7.665f));
-            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
-            if (this.d <= 0) {
-                invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        lw9 lw9Var = this.a;
-        int measuredWidth = ((i3 - i) - lw9Var.getMeasuredWidth()) - bm.M(16.0f);
-        int M = bm.M(72.0f);
-        lw9Var.layout(measuredWidth, M, lw9Var.getMeasuredWidth() + measuredWidth, lw9Var.getMeasuredHeight() + M);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int min = (int) (Math.min(size, size2) * 0.43f);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-        setMeasuredDimension(size, size2);
     }
 }

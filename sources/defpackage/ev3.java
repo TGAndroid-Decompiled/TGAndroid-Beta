@@ -1,3 +1,6 @@
 package defpackage;
-public final class ev3 extends Exception {
+
+import android.content.Context;
+public interface ev3 {
+    zd0 a(Context context, String str, dv3 dv3Var);
 }

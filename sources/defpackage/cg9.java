@@ -1,19 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cg9 extends x1 {
-    public static final Parcelable.Creator<cg9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
+import android.view.View;
+public interface cg9 {
+    boolean A0(int i);
 
-    public cg9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? tf9.class.getClassLoader() : classLoader);
-    }
+    boolean C(int i);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
-    }
+    void q(boolean z);
+
+    void r0(View view, boolean z);
 }

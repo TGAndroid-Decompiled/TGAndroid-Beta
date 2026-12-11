@@ -1,9 +1,13 @@
 package defpackage;
-public final class gu7 extends RuntimeException {
-    public Throwable a;
 
+import android.content.AsyncQueryHandler;
+import android.os.Message;
+public final class gu7 extends AsyncQueryHandler {
     @Override
-    public final Throwable getCause() {
-        return this.a;
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
     }
 }

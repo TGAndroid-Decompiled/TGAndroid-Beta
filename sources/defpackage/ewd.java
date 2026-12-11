@@ -1,40 +1,17 @@
 package defpackage;
+public final class ewd implements fy7 {
+    public static final ewd a = new Object();
 
-import java.util.Iterator;
-public final class ewd extends ttd {
-    public final transient nwd c;
-    public final transient hwd d;
-
-    public ewd(nwd nwdVar, hwd hwdVar) {
-        this.c = nwdVar;
-        this.d = hwdVar;
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final btd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+        throw new ClassCastException();
     }
 }

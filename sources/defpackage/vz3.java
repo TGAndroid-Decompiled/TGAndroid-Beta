@@ -1,32 +1,17 @@
 package defpackage;
 
-import java.util.concurrent.ThreadPoolExecutor;
-public final class vz3 extends jte {
-    public final jte a;
-    public final ThreadPoolExecutor b;
-
-    public vz3(jte jteVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = jteVar;
-        this.b = threadPoolExecutor;
-    }
+import android.text.Editable;
+public final class vz3 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile vz3 b;
+    public static Class c;
 
     @Override
-    public final void a(Throwable th) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.a(th);
-        } finally {
-            threadPoolExecutor.shutdown();
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new nwa(cls, charSequence);
         }
-    }
-
-    @Override
-    public final void b(t7d t7dVar) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.b(t7dVar);
-        } finally {
-            threadPoolExecutor.shutdown();
-        }
+        return super.newEditable(charSequence);
     }
 }

@@ -1,43 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-public final class gc7 extends l02 {
-    public final boolean A0;
-    public final pc7 B0;
-    public final l02 z0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gc7 implements RequestDelegate {
+    public final byte a;
+    public final nc7 b;
 
-    public gc7(pc7 pc7Var, Context context, int i, iwb iwbVar, l02 l02Var, boolean z) {
-        super(i, iwbVar, context, false);
-        this.B0 = pc7Var;
-        this.z0 = l02Var;
-        this.A0 = z;
+    public gc7(nc7 nc7Var, byte b) {
+        this.a = b;
+        this.b = nc7Var;
     }
 
     @Override
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override
-    public final boolean f() {
-        if (this.A0 && this.B0.u0 && this.w <= 0) {
-            return false;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final nc7 nc7Var = this.b;
+        switch (b) {
+            case 0:
+                am.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nc7 nc7Var2 = nc7Var;
+                        switch (b2) {
+                            case 0:
+                                nc7Var2.h0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                nc7Var2.f0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                nc7Var2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                am.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nc7 nc7Var2 = nc7Var;
+                        switch (b2) {
+                            case 0:
+                                nc7Var2.h0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                nc7Var2.f0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                nc7Var2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                am.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nc7 nc7Var2 = nc7Var;
+                        switch (b2) {
+                            case 0:
+                                nc7Var2.h0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                nc7Var2.f0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                nc7Var2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.z0.j();
     }
 }

@@ -1,18 +1,30 @@
 package defpackage;
+public final class nvb implements Runnable {
+    public final byte a;
+    public final pvb b;
+    public final ovb c;
 
-import org.telegram.messenger.voip.OrientationHelper;
-public final class nvb extends OrientationHelper {
-    public final pvb a;
-
-    public nvb(pvb pvbVar) {
-        this.a = pvbVar;
+    public nvb(pvb pvbVar, ovb ovbVar, byte b) {
+        this.a = b;
+        this.b = pvbVar;
+        this.c = ovbVar;
     }
 
     @Override
-    public final void onOrientationUpdate(int i) {
-        pvb pvbVar = this.a;
-        if (!pvbVar.x) {
-            pvbVar.f();
+    public final void run() {
+        byte b = this.a;
+        ovb ovbVar = this.c;
+        pvb pvbVar = this.b;
+        switch (b) {
+            case 0:
+                pvbVar.a(ovbVar);
+                return;
+            case 1:
+                pvbVar.a(ovbVar);
+                return;
+            default:
+                pvbVar.a(ovbVar);
+                return;
         }
     }
 }

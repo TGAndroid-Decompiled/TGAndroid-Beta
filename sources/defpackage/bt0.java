@@ -35,8 +35,8 @@ public final class bt0 implements SensorEventListener {
                         jSONObject.put("x", -this.c[0]);
                         jSONObject.put("y", -this.c[1]);
                         jSONObject.put("z", -this.c[2]);
-                        vw0 vw0Var = ft0Var.k;
-                        vw0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        uw0 uw0Var = ft0Var.k;
+                        uw0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
                         return;
                     } catch (Exception unused) {
                         return;
@@ -52,8 +52,8 @@ public final class bt0 implements SensorEventListener {
                         jSONObject2.put("x", fArr[0]);
                         jSONObject2.put("y", fArr[1]);
                         jSONObject2.put("z", fArr[2]);
-                        vw0 vw0Var2 = ft0Var.k;
-                        vw0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                        uw0 uw0Var2 = ft0Var.k;
+                        uw0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
                     } catch (Exception unused2) {
                     }
                     fArr[0] = 0.0f;
@@ -76,9 +76,9 @@ public final class bt0 implements SensorEventListener {
         ft0 ft0Var = this.d;
         switch (b) {
             case 0:
-                bz bzVar = ft0Var.m;
-                if (bzVar != null) {
-                    bm.r(bzVar);
+                tz tzVar = ft0Var.m;
+                if (tzVar != null) {
+                    am.r(tzVar);
                     ft0Var.m = null;
                 }
                 if (!ft0Var.l && ft0Var.k != null) {
@@ -86,9 +86,9 @@ public final class bt0 implements SensorEventListener {
                     this.c = sensorEvent.values;
                     long j = ft0Var.c;
                     if (currentTimeMillis < j) {
-                        bz bzVar2 = new bz(this, (byte) 29);
-                        ft0Var.m = bzVar2;
-                        bm.g3(bzVar2, j - currentTimeMillis);
+                        tz tzVar2 = new tz(this, (byte) 28);
+                        ft0Var.m = tzVar2;
+                        am.g3(tzVar2, j - currentTimeMillis);
                         return;
                     }
                     c();
@@ -96,9 +96,9 @@ public final class bt0 implements SensorEventListener {
                 }
                 return;
             default:
-                ct0 ct0Var = ft0Var.o;
-                if (ct0Var != null) {
-                    bm.r(ct0Var);
+                tz tzVar3 = ft0Var.o;
+                if (tzVar3 != null) {
+                    am.r(tzVar3);
                     ft0Var.o = null;
                 }
                 if (!ft0Var.l && ft0Var.k != null) {
@@ -111,9 +111,9 @@ public final class bt0 implements SensorEventListener {
                     long currentTimeMillis2 = System.currentTimeMillis() - this.b;
                     long j2 = ft0Var.e;
                     if (currentTimeMillis2 < j2) {
-                        ct0 ct0Var2 = new ct0(this, (byte) 0);
-                        ft0Var.o = ct0Var2;
-                        bm.g3(ct0Var2, j2 - currentTimeMillis2);
+                        tz tzVar4 = new tz(this, (byte) 29);
+                        ft0Var.o = tzVar4;
+                        am.g3(tzVar4, j2 - currentTimeMillis2);
                         return;
                     }
                     c();

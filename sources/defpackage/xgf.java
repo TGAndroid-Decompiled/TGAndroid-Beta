@@ -1,21 +1,34 @@
 package defpackage;
-public final class xgf extends qsf {
+public final class xgf extends isf {
     private static final xgf zzb;
     private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
+    private String zze = "";
+    private String zzf = "";
 
     static {
-        ?? qsfVar = new qsf();
-        zzb = qsfVar;
-        qsf.e(xgf.class, qsfVar);
+        xgf xgfVar = new xgf();
+        zzb = xgfVar;
+        isf.e(xgf.class, xgfVar);
+    }
+
+    public static ugf l() {
+        return (ugf) zzb.j();
+    }
+
+    public static void m(xgf xgfVar, String str) {
+        str.getClass();
+        xgfVar.zzd |= 1;
+        xgfVar.zze = str;
+    }
+
+    public static void n(xgf xgfVar, String str) {
+        str.getClass();
+        xgfVar.zzd |= 2;
+        xgfVar.zzf = str;
     }
 
     @Override
-    public final Object h(int i, qsf qsfVar) {
+    public final Object h(int i, isf isfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -26,11 +39,11 @@ public final class xgf extends qsf {
                         }
                         return zzb;
                     }
-                    return new psf(zzb);
+                    return new hsf(zzb);
                 }
-                return new qsf();
+                return new xgf();
             }
-            return new nuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

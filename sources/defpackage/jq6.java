@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class jq6 {
+
+import java.util.Map;
+public interface jq6 extends Map {
+    Object a();
 }

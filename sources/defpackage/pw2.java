@@ -1,41 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ContactsActivity;
-public final class pw2 extends uw2 {
-    public final ContactsActivity P;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class pw2 implements TextWatcher {
+    public final EditTextBoldCursor a;
 
-    public pw2(ContactsActivity contactsActivity, Context context, int i, boolean z, wn6 wn6Var, int i2) {
-        super(context, i, z, wn6Var, i2);
-        this.P = contactsActivity;
+    public pw2(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 
     @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pw2.R():int");
-    }
-
-    @Override
-    public final void f() {
-        boolean z = false;
-        X(false);
-        ContactsActivity contactsActivity = this.P;
-        hf9 hf9Var = contactsActivity.d;
-        if (hf9Var != null && hf9Var.getAdapter() == this) {
-            int b = b();
-            boolean z2 = contactsActivity.G;
-            hf9 hf9Var2 = contactsActivity.d;
-            if (z2) {
-                if (b != 2) {
-                    z = true;
+    public final void afterTextChanged(Editable editable) {
+        try {
+            String obj = editable.toString();
+            if (!obj.isEmpty()) {
+                int intValue = Utilities.z(obj).intValue();
+                EditTextBoldCursor editTextBoldCursor = this.a;
+                if (intValue < 0) {
+                    editTextBoldCursor.setText("0");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (intValue > 300) {
+                    editTextBoldCursor.setText("300");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (!obj.equals(String.valueOf(intValue))) {
+                    editTextBoldCursor.setText(String.valueOf(intValue));
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 }
-                hf9Var2.setFastScrollVisible(z);
-                return;
             }
-            if (b != 0) {
-                z = true;
-            }
-            hf9Var2.setFastScrollVisible(z);
+        } catch (Exception e) {
+            lf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

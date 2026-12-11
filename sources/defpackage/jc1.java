@@ -18,7 +18,7 @@ public final class jc1 extends Drawable {
         this.b = paint;
         Paint paint2 = new Paint();
         this.c = paint2;
-        paint2.setStrokeWidth(bm.M(1.0f));
+        paint2.setStrokeWidth(am.M(1.0f));
         if (z) {
             paint.setColor(-14865331);
             paint2.setColor(-15854042);
@@ -50,12 +50,12 @@ public final class jc1 extends Drawable {
                 if (chatActivityEnterView.V0 != null) {
                     paint.setAlpha(Math.round(chatActivityEnterView.r4 * 102.0f));
                     float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + nwb.i3.getIntrinsicHeight();
-                    ez1 ez1Var = chatActivityEnterView.F0;
-                    if (ez1Var == null) {
+                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + jwb.i3.getIntrinsicHeight();
+                    az1 az1Var = chatActivityEnterView.F0;
+                    if (az1Var == null) {
                         offsetY = 0.0f;
                     } else {
-                        offsetY = ez1Var.getOffsetY();
+                        offsetY = az1Var.getOffsetY();
                     }
                     canvas.drawRect(0.0f, 0.0f, width, y + offsetY, paint);
                     return;
@@ -64,7 +64,7 @@ public final class jc1 extends Drawable {
             case 2:
                 Paint paint2 = (Paint) obj;
                 canvas.drawRect(getBounds(), (Paint) obj2);
-                int M = bm.M(9.0f);
+                int M = am.M(9.0f);
                 int width2 = getBounds().width() / M;
                 int height = getBounds().height() / M;
                 int i = getBounds().left;
@@ -84,8 +84,8 @@ public final class jc1 extends Drawable {
                 }
                 return;
             case 3:
-                dtb dtbVar = (dtb) obj2;
-                dtbVar.c(getBounds().centerX() - (dtbVar.c / 2.0f), getBounds().centerY(), 1.0f, nwb.w0(nwb.G6, (iwb) obj), canvas);
+                ysb ysbVar = (ysb) obj2;
+                ysbVar.c(getBounds().centerX() - (ysbVar.c / 2.0f), getBounds().centerY(), 1.0f, jwb.w0(jwb.G6, (ewb) obj), canvas);
                 return;
             default:
                 ImageReceiver imageReceiver = (ImageReceiver) obj2;
@@ -93,8 +93,8 @@ public final class jc1 extends Drawable {
                 Drawable drawable = (Drawable) obj;
                 int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
                 int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-                int y2 = (int) nq1.y(imageReceiver.N0, intrinsicWidth, 2.0f, imageReceiver.L0);
-                int interpolation = (int) ((((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0) - ((1.0f - t63.k.getInterpolation(imageReceiver.i1)) * bm.M(16.0f)));
+                int y2 = (int) kq1.y(imageReceiver.N0, intrinsicWidth, 2.0f, imageReceiver.L0);
+                int interpolation = (int) ((((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0) - ((1.0f - r63.k.getInterpolation(imageReceiver.i1)) * am.M(16.0f)));
                 drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.i1 * 5.0f) * 255.0f));
                 drawable.setBounds(y2, interpolation, intrinsicWidth + y2, intrinsicHeight + interpolation);
                 drawable.draw(canvas);
@@ -149,7 +149,7 @@ public final class jc1 extends Drawable {
     public final void onBoundsChange(Rect rect) {
         switch (this.a) {
             case 4:
-                ((ImageReceiver) this.b).i0(bm.M(2.0f) + rect.left, bm.M(2.0f) + rect.top, js8.D(2.0f, rect.left, rect.right - bm.M(2.0f)), js8.D(2.0f, rect.top, rect.bottom - bm.M(2.0f)));
+                ((ImageReceiver) this.b).i0(am.M(2.0f) + rect.left, am.M(2.0f) + rect.top, zr8.D(2.0f, rect.left, rect.right - am.M(2.0f)), zr8.D(2.0f, rect.top, rect.bottom - am.M(2.0f)));
                 return;
             default:
                 super.onBoundsChange(rect);

@@ -2,98 +2,123 @@ package defpackage;
 
 import java.io.DataInputStream;
 import java.io.EOFException;
-public final class uo6 extends vo6 {
-    public final byte g;
+public abstract class uo6 {
+    public final byte a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public uo6(r61 r61Var, vo6 vo6Var, String str, byte b) {
-        super(r61Var, vo6Var, str);
-        this.g = b;
+    public uo6(r61 r61Var, uo6 uo6Var, String str) {
+        this.a = (byte) 0;
+        this.b = r61Var;
+        this.c = uo6Var;
+        this.d = str;
+        this.e = new DataInputStream(r61Var);
     }
 
-    public static void h(StringBuffer stringBuffer, vo6 vo6Var) {
-        vo6 vo6Var2 = (vo6) vo6Var.c;
-        if (vo6Var2 != null) {
-            h(stringBuffer, vo6Var2);
-            stringBuffer.append("/");
+    public void a(hzd hzdVar) {
+        hzdVar.v(this);
+    }
+
+    public final void b(uo6 uo6Var) {
+        uo6Var.g();
+        uo6Var.e(this);
+        uo6 uo6Var2 = (uo6) this.d;
+        if (uo6Var2 != null) {
+            uo6Var2.f = uo6Var;
+            uo6Var.e = uo6Var2;
+            this.d = uo6Var;
+            return;
         }
-        stringBuffer.append((String) vo6Var.d);
+        this.c = uo6Var;
+        this.d = uo6Var;
     }
 
-    public final long i() {
-        return ((ta9) ((r61) this.b)).e();
-    }
-
-    public final boolean j() {
-        long j;
-        uo6 uo6Var = (uo6) this.f;
-        if (uo6Var != null) {
-            j = uo6Var.i();
-        } else {
-            j = 0;
-        }
-        if (j < i()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final uo6 k(String str) {
-        while (i() > 0) {
-            uo6 c = c();
-            if (((String) c.d).matches(str)) {
-                return c;
+    public final to6 c() {
+        ka9 ka9Var;
+        r61 r61Var = (r61) this.b;
+        DataInputStream dataInputStream = (DataInputStream) this.e;
+        to6 to6Var = (to6) this.f;
+        if (to6Var != null) {
+            while (to6Var.i() > 0) {
+                if (((ka9) ((r61) to6Var.b)).skip(to6Var.i()) == 0) {
+                    throw new EOFException("Cannot skip atom");
+                }
             }
         }
-        hu3.d("atom type mismatch, not found: ".concat(str));
+        int readInt = dataInputStream.readInt();
+        byte[] bArr = new byte[4];
+        dataInputStream.readFully(bArr);
+        String str = new String(bArr, "ISO8859_1");
+        if (readInt == 1) {
+            ka9Var = new ka9(r61Var, 16L, dataInputStream.readLong() - 16);
+        } else {
+            ka9Var = new ka9(r61Var, 8L, readInt - 8);
+        }
+        to6 to6Var2 = new to6(ka9Var, this, str, (byte) 0);
+        this.f = to6Var2;
+        return to6Var2;
+    }
+
+    public final to6 d(String str) {
+        to6 c = c();
+        String str2 = (String) c.d;
+        if (str2.matches(str)) {
+            return c;
+        }
+        fu3.d(ah4.q("atom type mismatch, expected ", str, ", got ", str2));
         return null;
     }
 
-    public final short l() {
-        return ((DataInputStream) this.e).readShort();
+    public void e(uo6 uo6Var) {
+        this.b = uo6Var;
     }
 
-    public final String m() {
-        byte[] bArr = new byte[(int) i()];
-        ((DataInputStream) this.e).readFully(bArr);
-        String str = new String(bArr, "UTF-8");
-        int indexOf = str.indexOf(0);
-        if (indexOf < 0) {
-            return str;
-        }
-        return str.substring(0, indexOf);
+    public String f() {
+        return "";
     }
 
-    public final void n(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
-            if (skipBytes > 0) {
-                i2 += skipBytes;
-            } else {
-                throw new EOFException();
+    public final void g() {
+        uo6 uo6Var = (uo6) this.e;
+        if (uo6Var != null) {
+            uo6Var.f = (uo6) this.f;
+        } else {
+            uo6 uo6Var2 = (uo6) this.b;
+            if (uo6Var2 != null) {
+                uo6Var2.c = (uo6) this.f;
             }
         }
+        uo6 uo6Var3 = (uo6) this.f;
+        if (uo6Var3 != null) {
+            uo6Var3.e = uo6Var;
+        } else {
+            uo6 uo6Var4 = (uo6) this.b;
+            if (uo6Var4 != null) {
+                uo6Var4.d = uo6Var;
+            }
+        }
+        this.b = null;
+        this.f = null;
+        this.e = null;
     }
 
-    @Override
-    public final String toString() {
-        switch (this.g) {
-            case 0:
-                StringBuffer stringBuffer = new StringBuffer();
-                h(stringBuffer, this);
-                stringBuffer.append("[off=");
-                long j = ((r61) ((vo6) this.c).b).b;
-                r61 r61Var = (r61) this.b;
-                stringBuffer.append(j - r61Var.b);
-                stringBuffer.append(",pos=");
-                stringBuffer.append(r61Var.b);
-                stringBuffer.append(",len=");
-                ta9 ta9Var = (ta9) r61Var;
-                stringBuffer.append(ta9Var.e() + ta9Var.b);
-                stringBuffer.append("]");
-                return stringBuffer.toString();
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return getClass().getSimpleName() + "{" + f() + "}";
             default:
-                return j07.p(new StringBuilder("mp4[pos="), ((r61) this.b).b, "]");
+                return super.toString();
         }
+    }
+
+    public uo6() {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 }

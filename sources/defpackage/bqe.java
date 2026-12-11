@@ -1,14 +1,17 @@
 package defpackage;
+public final class bqe implements fy7 {
+    public static final bqe a = new Object();
 
-import java.util.concurrent.Executor;
-public final class bqe {
-    public static final bqe d = new bqe(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public bqe c;
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
+    }
 
-    public bqe(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

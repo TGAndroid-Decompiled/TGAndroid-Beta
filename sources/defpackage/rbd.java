@@ -1,50 +1,30 @@
 package defpackage;
+public final class rbd implements xkc {
+    public final byte a;
+    public final Object b;
 
-import android.view.WindowInsets;
-public abstract class rbd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 != 128) {
-                                                if (i3 == 512) {
-                                                    statusBars = WindowInsets.Type.systemOverlays();
-                                                }
-                                            } else {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
+    public rbd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
+            case 0:
+                tbd tbdVar = (tbd) obj2;
+                if (((g36) obj) == g36.d && ((b = tbdVar.s) == 2 || b == 3)) {
+                    tbdVar.s = (byte) 1;
                 }
-                i2 |= statusBars;
-            }
+                tbdVar.h.run();
+                return;
+            default:
+                Object[] objArr = (Object[]) obj;
+                ((xh3) obj2).k0(true);
+                return;
         }
-        return i2;
     }
 }

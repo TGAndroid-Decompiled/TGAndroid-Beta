@@ -1,12 +1,11 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class gw8 implements RendererCommon.RendererEvents {
-    @Override
-    public final void onFirstFrameRendered() {
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+import android.app.Activity;
+import android.app.Application;
+public abstract class gw8 {
+    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
+        activity.getClass();
+        activityLifecycleCallbacks.getClass();
+        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
     }
 }

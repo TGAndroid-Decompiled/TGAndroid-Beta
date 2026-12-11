@@ -1,67 +1,52 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.DataAutoDownloadActivity;
-public final class w83 extends tr6 {
-    public final int e;
-    public final wtb f;
-    public final ktb[] h;
-    public final AnimatorSet[] n;
-    public final DataAutoDownloadActivity r;
+import android.content.SharedPreferences;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class w83 {
+    public final SharedPreferences a;
+    public final sl4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public w83(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, wtb wtbVar, ktb[] ktbVarArr, AnimatorSet[] animatorSetArr) {
-        super(activity);
-        int i2;
-        int i3;
-        int i4;
-        this.r = dataAutoDownloadActivity;
-        this.e = i;
-        this.f = wtbVar;
-        this.h = ktbVarArr;
-        this.n = animatorSetArr;
-        setWillNotDraw(false);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        lxb.X(textView, nwb.j5, null);
-        js8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (kh6.a0) {
-            i2 = 5;
+    public w83(defpackage.sl4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w83.<init>(sl4):void");
+    }
+
+    public final synchronized boolean a() {
+        boolean z;
+        String str;
+        String str2;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
         } else {
-            i2 = 3;
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
         }
-        textView.setGravity(i2 | 48);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setImportantForAccessibility(2);
-        if (kh6.a0) {
-            i3 = 5;
+        if (z) {
+            str = "ENABLED";
         } else {
-            i3 = 3;
+            str = "DISABLED";
         }
-        addView(textView, k1f.d(-1, -1.0f, i3 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        lxb.X(textView2, nwb.n5, null);
-        js8.w(textView2, 1, 16.0f, 1, 1);
-        textView2.setSingleLine(true);
-        if (kh6.a0) {
-            i4 = 3;
+        if (this.g == null) {
+            str2 = "global Firebase setting";
+        } else if (this.f) {
+            str2 = "firebase_crashlytics_collection_enabled manifest flag";
         } else {
-            i4 = 5;
+            str2 = "API";
         }
-        textView2.setGravity(i4 | 48);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, k1f.d(-2, -1.0f, (kh6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-        k01 k01Var = new k01(activity);
-        this.c = k01Var;
-        k01Var.setReportChanges(true);
-        k01Var.setDelegate(new wr3(this, (byte) 18));
-        k01Var.setImportantForAccessibility(2);
-        addView(k01Var, k1f.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
-        setImportantForAccessibility(1);
-        setAccessibilityDelegate(k01Var.getSeekBarAccessibilityDelegate());
+        String j = j10.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

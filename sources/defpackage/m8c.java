@@ -1,50 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class m8c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final z8c b;
+import android.widget.EditText;
+import androidx.recyclerview.widget.RecyclerView;
+public final class m8c extends pf9 {
+    public final int a;
+    public final long b;
+    public final s8c c;
 
-    public m8c(z8c z8cVar, byte b) {
-        this.a = b;
-        this.b = z8cVar;
+    public m8c(s8c s8cVar, int i, long j) {
+        this.c = s8cVar;
+        this.a = i;
+        this.b = j;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        z8c z8cVar = this.b;
-        switch (b) {
-            case 0:
-                z8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    public final void a(RecyclerView recyclerView, int i) {
+        EditText editText = this.c.w;
+        if (i == 1 && editText.hasFocus()) {
+            am.w1(editText);
+            editText.clearFocus();
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        s8c s8cVar = this.c;
+        s8cVar.o();
+        pa6 pa6Var = (pa6) recyclerView.getLayoutManager();
+        if (pa6Var != null && pa6Var.M0() >= s8cVar.s.c.size() - 3) {
+            if (s8cVar.i()) {
+                s8cVar.j();
                 return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z8cVar.a0 = floatValue;
-                dxb dxbVar = z8cVar.S;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                dxbVar.setVisibility(i);
-                dxbVar.setAlpha(floatValue);
-                dxbVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
-                z8cVar.b(floatValue);
-                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) z8cVar.r.getLayoutParams()).topMargin = M;
-                View view = z8cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                z8cVar.h.requestLayout();
+            }
+            boolean z = s8cVar.d;
+            int i3 = this.a;
+            if (z) {
+                li7.s1(i3).F1().g(false);
                 return;
-            default:
-                z8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+            }
+            z6c z6cVar = li7.s1(i3).j4;
+            long j = -this.b;
+            if (!z6cVar.e(j)) {
+                z6cVar.o(j);
+            }
         }
     }
 }

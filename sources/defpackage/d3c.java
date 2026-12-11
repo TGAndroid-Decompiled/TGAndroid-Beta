@@ -1,16 +1,11 @@
 package defpackage;
-public enum d3c extends g5c {
+public enum d3c extends a5c {
     public d3c() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        if (ul1Var.m('-')) {
-            q2cVar.f('-');
-            q2cVar.a(g5c.N);
-            return;
-        }
-        q2cVar.c = g5c.f;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a5c.b(k2cVar, rl1Var, a5c.L);
     }
 }

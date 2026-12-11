@@ -1,15 +1,24 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class s7f {
-    public static n0a a(byte[] bArr, Parcelable.Creator creator) {
-        o5f.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        n0a n0aVar = (n0a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return n0aVar;
+    public final byte a = 1;
+
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = mg9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
+        }
     }
 }

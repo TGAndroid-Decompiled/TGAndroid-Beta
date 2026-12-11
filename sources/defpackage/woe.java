@@ -1,20 +1,17 @@
 package defpackage;
-public interface woe {
-    void a(Object obj, byte[] bArr, int i, int i2, mr6 mr6Var);
+public final class woe implements fy7 {
+    public static final woe a = new Object();
 
-    void b(Object obj, ehd ehdVar);
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+    }
 
-    boolean c(yfe yfeVar, yfe yfeVar2);
-
-    int d(yfe yfeVar);
-
-    boolean e(Object obj);
-
-    int f(yfe yfeVar);
-
-    yfe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

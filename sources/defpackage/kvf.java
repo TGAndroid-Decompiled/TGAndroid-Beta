@@ -1,48 +1,32 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class kvf implements erd {
-    public transient tdf a;
-    public transient e3 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kvf extends c4 {
+    public static final Parcelable.Creator<kvf> CREATOR = new jid((byte) 7);
+    public final boolean a;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            rvf rvfVar = (rvf) this;
-            e3 e3Var2 = new e3(rvfVar, rvfVar.c, (byte) 1);
-            this.b = e3Var2;
-            return e3Var2;
-        }
-        return e3Var;
-    }
-
-    public final Set b() {
-        tdf tdfVar = this.a;
-        if (tdfVar == null) {
-            rvf rvfVar = (rvf) this;
-            tdf tdfVar2 = new tdf(rvfVar, rvfVar.c);
-            this.a = tdfVar2;
-            return tdfVar2;
-        }
-        return tdfVar;
+    public kvf(boolean z) {
+        this.a = z;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof erd)) {
+        if (!(obj instanceof kvf) || this.a != ((kvf) obj).a) {
             return false;
         }
-        return a().equals(((kvf) ((erd) obj)).a());
+        return true;
     }
 
     public final int hashCode() {
-        return ((lr2) ((e3) a()).d).hashCode();
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    public final String toString() {
-        return ((lr2) ((e3) a()).d).toString();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

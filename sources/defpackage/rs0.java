@@ -1,41 +1,49 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-public final class rs0 extends wz0 {
-    public final int O1;
-    public final String P1;
-    public bic Q1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class rs0 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
 
-    public rs0(e eVar, String str, sg2 sg2Var) {
-        super(eVar, true, false, eVar.getResourceProvider());
-        new FrameLayout(getContext());
-        new ImageView(getContext());
-        this.O1 = eVar.getCurrentAccount();
-        this.P1 = str;
-        R0();
-        this.q1 = 0.6f;
-        this.t1 = true;
-        this.u1 = true;
-        G();
-        O0();
-        hf9 hf9Var = this.j1;
-        int i = this.s0;
-        hf9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new l0(this, sg2Var, (byte) 3));
+    public rs0(Context context) {
+        super(context);
+        int i;
+        setPadding(am.M(22.0f), 0, am.M(22.0f), 0);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        hxb.X(textView, jwb.j5, null);
+        if (jh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        addView(textView, b1f.t(-1, -2, 51, 0, 7, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        hxb.X(textView2, jwb.q5, null);
+        textView2.setGravity(jh6.a0 ? 5 : 3);
+        addView(textView2, b1f.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
     @Override
-    public final gf9 B0(hf9 hf9Var) {
-        bic bicVar = new bic(hf9Var, getContext(), this.O1, 0, false, new xq0(this, (byte) 1), this.H0);
-        this.Q1 = bicVar;
-        bicVar.r = false;
-        return bicVar;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), jwb.j0);
+        }
     }
 
     @Override
-    public final CharSequence E0() {
-        return this.P1;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(56.0f), 1073741824));
     }
 }

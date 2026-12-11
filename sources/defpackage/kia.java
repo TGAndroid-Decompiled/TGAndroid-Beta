@@ -1,35 +1,36 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public final class kia {
-    public static final String b;
-    public static final String c;
-    public final lia a;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
+public final class kia implements ud {
+    public final byte a;
+    public final SessionsActivity b;
 
-    static {
-        zy6.a("media3.session");
-        String str = wkc.a;
-        b = "0";
-        c = "1";
+    public kia(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    public kia(int i, String str, k57 k57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new lia(i, str, k57Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kia)) {
-            return false;
+    @Override
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    lf4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.k0();
+                return;
         }
-        return this.a.equals(((kia) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

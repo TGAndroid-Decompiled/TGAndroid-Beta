@@ -1,42 +1,174 @@
 package defpackage;
 
-import android.os.Looper;
-public final class pi9 implements Runnable {
-    public final byte a;
-    public final qi9 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class pi9 extends Drawable {
+    public final ql3 e;
+    public final ql3 f;
+    public float h;
+    public float i;
+    public final Rect a = new Rect();
+    public final r63 b = nv3.b;
+    public final int c = am.M(24.0f);
+    public final int d = am.M(24.0f);
+    public long g = -1;
 
-    public pi9(qi9 qi9Var, byte b) {
-        this.a = b;
-        this.b = qi9Var;
+    public pi9() {
+        ql3 ql3Var = new ql3((byte) 2);
+        this.e = ql3Var;
+        ql3Var.b.setColor(-2130706433);
+        ql3 ql3Var2 = new ql3((byte) 2);
+        this.f = ql3Var2;
+        ql3Var2.b.setColor(-2130706433);
+    }
+
+    public final void a(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        Rect rect = this.a;
+        rect.left = (int) (am.M(2.0f) * this.h);
+        int M = bounds.bottom - ((int) (am.M(6.0f) * this.i));
+        rect.bottom = M;
+        rect.right = bounds.right - rect.left;
+        rect.top = M - ((int) (am.M(4.0f) * this.i));
+        ql3 ql3Var = this.f;
+        ql3Var.setBounds(rect);
+        ql3Var.draw(canvas);
+        int M2 = am.M(12.0f);
+        rect.right = M2;
+        rect.left = M2;
+        int M3 = am.M(8.0f);
+        rect.bottom = M3;
+        rect.top = M3;
+        rect.inset(-am.M(am.X1(interpolation, 10, 11)), -am.M(am.X1(interpolation, 2, 3)));
+        ql3 ql3Var2 = this.e;
+        ql3Var2.setBounds(rect);
+        ql3Var2.setAlpha(am.X1(interpolation, 128, 255));
+        ql3Var2.draw(canvas);
+    }
+
+    public final void b(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        Rect rect = this.a;
+        rect.left = (int) (am.M(2.0f) * this.h);
+        int M = bounds.bottom - ((int) (am.M(6.0f) * this.i));
+        rect.bottom = M;
+        rect.right = bounds.right - rect.left;
+        rect.top = M - ((int) (am.M(4.0f) * this.i));
+        rect.offset(0, am.M(am.X1(interpolation, 0, -8)));
+        ql3 ql3Var = this.f;
+        ql3Var.setBounds(rect);
+        ql3Var.draw(canvas);
+        rect.left = (int) (am.O(am.X1(interpolation, 1, 2)) * this.h);
+        int O = (int) (am.O(am.X1(interpolation, 5, 6)) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (am.O(am.X1(interpolation, 6, 4)) * this.i));
+        rect.offset(0, am.M(am.X1(interpolation, 0, 8)));
+        ql3 ql3Var2 = this.e;
+        ql3Var2.setBounds(rect);
+        ql3Var2.setAlpha(255);
+        ql3Var2.draw(canvas);
+    }
+
+    public final void c(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        Rect rect = this.a;
+        rect.left = (int) (am.M(2.0f) * this.h);
+        int M = bounds.bottom - ((int) (am.M(6.0f) * this.i));
+        rect.bottom = M;
+        rect.right = bounds.right - rect.left;
+        rect.top = M - ((int) (am.M(4.0f) * this.i));
+        rect.offset(0, am.M(-8.0f));
+        ql3 ql3Var = this.f;
+        ql3Var.setBounds(rect);
+        ql3Var.draw(canvas);
+        rect.left = (int) (am.O(2.0f) * this.h);
+        int O = (int) (am.O(6.0f) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (am.O(4.0f) * this.i));
+        rect.offset(0, am.M(8.0f));
+        ql3 ql3Var2 = this.e;
+        ql3Var2.setBounds(rect);
+        ql3Var2.setAlpha(am.X1(interpolation, 255, 128));
+        ql3Var2.draw(canvas);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qi9 qi9Var = this.b;
-        switch (b) {
-            case 0:
-                va7 va7Var = qi9Var.x;
-                pi9 pi9Var = qi9Var.s;
-                if (pi9Var != null) {
-                    qi9Var.cancelRunnable(pi9Var);
-                    qi9Var.s = null;
+    public final void draw(Canvas canvas) {
+        if (this.g > 0) {
+            int currentTimeMillis = (int) (System.currentTimeMillis() - this.g);
+            int i = currentTimeMillis - 300;
+            if (i >= 0) {
+                if (i < 150) {
+                    a(canvas, i / 150.0f);
+                } else {
+                    int i2 = currentTimeMillis - 750;
+                    if (i2 >= 0) {
+                        if (i2 < 200) {
+                            b(canvas, i2 / 200.0f);
+                        } else {
+                            int i3 = currentTimeMillis - 1250;
+                            if (i3 >= 0) {
+                                if (i3 < 150) {
+                                    c(canvas, i3 / 150.0f);
+                                } else {
+                                    c(canvas, 1.0f);
+                                    if (currentTimeMillis - 1400 >= 100) {
+                                        this.g = System.currentTimeMillis();
+                                    }
+                                }
+                            } else {
+                                b(canvas, 1.0f);
+                            }
+                        }
+                    } else {
+                        a(canvas, 1.0f);
+                    }
                 }
-                qi9Var.cancelRunnable(va7Var);
-                qi9Var.postRunnable(va7Var);
-                return;
-            case 1:
-                qi9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            default:
-                qi9Var.s = null;
-                qi9Var.x.run();
-                return;
+            } else {
+                a(canvas, 0.0f);
+            }
+            invalidateSelf();
+            return;
         }
+        a(canvas, 0.0f);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.d;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.c;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.h = rect.width() / this.c;
+        this.i = rect.height() / this.d;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.e.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

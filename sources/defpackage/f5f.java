@@ -1,56 +1,93 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class f5f extends v4f {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+public abstract class f5f {
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        ih6.i(str);
+    }
 
-    @Override
-    public final void a(j1f j1fVar, j1f j1fVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) fef.l(j1fVar2, j);
-        int size = list.size();
-        List list2 = (List) fef.l(j1fVar, j);
-        if (list2.isEmpty()) {
-            if (list2 instanceof a5f) {
-                list2 = new l4f(size);
-            } else if ((list2 instanceof u9f) && (list2 instanceof g3f)) {
-                list2 = ((g3f) list2).zza(size);
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        dc8.i();
+    }
+
+    public static void c(boolean z, String str, Object... objArr) {
+        if (z) {
+            return;
+        }
+        throw new IllegalArgumentException(String.format(str, objArr));
+    }
+
+    public static void d(Handler handler) {
+        String str;
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != handler.getLooper()) {
+            if (myLooper != null) {
+                str = myLooper.getThread().getName();
             } else {
-                list2 = new ArrayList(size);
+                str = "null current looper";
             }
-            fef.d(j, j1fVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                fef.d(j, j1fVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof qdf) {
-                qdf qdfVar = (qdf) list2;
-                List l4fVar = new l4f(qdfVar.a.size() + size);
-                l4fVar.addAll(qdfVar);
-                fef.d(j, j1fVar, l4fVar);
-                arrayList = l4fVar;
-            } else if ((list2 instanceof u9f) && (list2 instanceof g3f)) {
-                g3f g3fVar = (g3f) list2;
-                if (!g3fVar.zza()) {
-                    list2 = g3fVar.zza(list2.size() + size);
-                    fef.d(j, j1fVar, list2);
-                }
-            }
-            list2 = arrayList;
+            String name = handler.getLooper().getThread().getName();
+            int length = String.valueOf(name).length();
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
+            xz6.u(sb, "Must be called on ", name, " thread, but got ", str);
+            odc.h(sb, ".");
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+    }
+
+    public static void e(String str) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            return;
         }
-        if (size2 > 0) {
-            list = list2;
+        xpb.d(str);
+    }
+
+    public static void f(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            return;
         }
-        fef.d(j, j1fVar, list);
+        ih6.i("Given String is empty or null");
+    }
+
+    public static void g(String str, String str2) {
+        if (!TextUtils.isEmpty(str)) {
+            return;
+        }
+        ih6.i(str2);
+    }
+
+    public static void h(Object obj) {
+        if (obj != null) {
+            return;
+        }
+        t8d.i("null reference");
+    }
+
+    public static void i(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        t8d.i(str);
+    }
+
+    public static void j(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        xpb.d(str);
+    }
+
+    public static void k(boolean z) {
+        if (z) {
+            return;
+        }
+        xpb.b();
     }
 }

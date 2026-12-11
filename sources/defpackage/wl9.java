@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.content.res.Resources;
-public abstract class wl9 extends Resources {
+import com.google.android.gms.common.api.Status;
+public interface wl9 {
+    Status a();
 }

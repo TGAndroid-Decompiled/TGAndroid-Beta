@@ -1,25 +1,16 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class awc extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
+import java.util.ArrayList;
+public final class awc {
+    public final String a;
+    public final ArrayList b;
+    public final int c;
+    public final yq2 d;
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(dwc.L3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
-                return;
-            default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(pwc.b2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
-                return;
-        }
+    public awc(String str, ArrayList arrayList, int i, yq2 yq2Var) {
+        this.a = str;
+        this.b = arrayList;
+        this.c = i;
+        this.d = yq2Var;
     }
 }

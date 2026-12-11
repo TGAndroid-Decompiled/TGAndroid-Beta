@@ -10,11 +10,11 @@ public final class vv0 implements DialogInterface.OnDismissListener {
     public final Object d;
     public final Object e;
 
-    public vv0(zw0 zw0Var, boolean[] zArr, xw0 xw0Var, String str) {
+    public vv0(zw0 zw0Var, boolean[] zArr, ww0 ww0Var, String str) {
         this.a = (byte) 0;
         this.c = zw0Var;
         this.b = zArr;
-        this.d = xw0Var;
+        this.d = ww0Var;
         this.e = str;
     }
 
@@ -28,11 +28,11 @@ public final class vv0 implements DialogInterface.OnDismissListener {
         switch (b) {
             case 0:
                 zw0 zw0Var = (zw0) obj3;
-                xw0 xw0Var = (xw0) obj2;
+                ww0 ww0Var = (ww0) obj2;
                 String str = (String) obj;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    zw0Var.u(xw0Var, "requested_chat_failed", zw0.x(str, "req_id"));
+                    zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str, "req_id"));
                     return;
                 }
                 return;
@@ -51,7 +51,7 @@ public final class vv0 implements DialogInterface.OnDismissListener {
                     vy0Var.dismiss();
                     vy0VarArr[0] = null;
                 }
-                ny7.a = null;
+                ay7.a = null;
                 vy0 vy0Var2 = vy0VarArr2[0];
                 if (vy0Var2 != null) {
                     vy0Var2.dismiss();
@@ -60,13 +60,13 @@ public final class vv0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 2:
-                glc glcVar = (glc) obj3;
+                xkc xkcVar = (xkc) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                zkc zkcVar = (zkc) obj;
-                if (glcVar != null && !zArr[0]) {
-                    glcVar.a(Boolean.FALSE);
+                qkc qkcVar = (qkc) obj;
+                if (xkcVar != null && !zArr[0]) {
+                    xkcVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        zkcVar.a("cancelled", 0L);
+                        qkcVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         return;
                     }
@@ -74,13 +74,13 @@ public final class vv0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             default:
-                glc glcVar2 = (glc) obj3;
+                xkc xkcVar2 = (xkc) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                glc glcVar3 = (glc) obj;
-                if (glcVar2 != null && !zArr[0]) {
-                    glcVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && glcVar3 != null) {
-                        glcVar3.a("cancelled");
+                xkc xkcVar3 = (xkc) obj;
+                if (xkcVar2 != null && !zArr[0]) {
+                    xkcVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && xkcVar3 != null) {
+                        xkcVar3.a("cancelled");
                         zArr3[0] = true;
                         return;
                     }
@@ -90,9 +90,9 @@ public final class vv0 implements DialogInterface.OnDismissListener {
         }
     }
 
-    public vv0(s5b s5bVar, glc glcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public vv0(o5b o5bVar, xkc xkcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = glcVar;
+        this.c = xkcVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;

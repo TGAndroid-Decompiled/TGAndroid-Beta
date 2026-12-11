@@ -1,10 +1,6 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public interface ll0 {
-    int a(Bitmap bitmap);
-
-    void b();
-
-    void c();
+public final class ll0 {
+    public byte a = 100;
+    public boolean b = false;
+    public boolean c;
 }

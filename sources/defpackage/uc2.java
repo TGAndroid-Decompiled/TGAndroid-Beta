@@ -3,60 +3,61 @@ package defpackage;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
 public final class uc2 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final ig9 c;
-    public final zc2 d;
+    public final byte a;
+    public final fe3 b;
+    public final ViewPropertyAnimator c;
+    public final View d;
+    public final xc2 e;
 
-    public uc2(zc2 zc2Var, ig9 ig9Var, View view) {
-        this.d = zc2Var;
-        this.c = ig9Var;
-        this.b = view;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(1.0f);
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public uc2(xc2 xc2Var, fe3 fe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = xc2Var;
+        this.b = fe3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ig9 ig9Var = this.c;
-        zc2 zc2Var = this.d;
-        View view = this.b;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        xc2 xc2Var = this.e;
+        fe3 fe3Var = this.b;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
+                viewPropertyAnimator.setListener(null);
                 view.setAlpha(1.0f);
                 view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof td2) {
+                    ((td2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
                 view.setTranslationY(0.0f);
-                view.setTranslationY(0.0f);
-                if (zc2Var.y.remove(ig9Var)) {
-                    zc2Var.u(ig9Var);
-                    zc2Var.G();
+                if (xc2Var.B.remove(fe3Var.a)) {
+                    xc2Var.d(fe3Var.a);
+                    xc2Var.G();
                     return;
                 }
                 return;
             default:
-                animator.removeAllListeners();
+                viewPropertyAnimator.setListener(null);
                 view.setAlpha(1.0f);
                 view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationX(0.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof td2) {
+                    ((td2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
                 view.setTranslationY(0.0f);
-                if (zc2Var.A.remove(ig9Var)) {
-                    zc2Var.d(ig9Var);
-                    zc2Var.G();
+                if (xc2Var.B.remove(fe3Var.b)) {
+                    xc2Var.d(fe3Var.b);
+                    xc2Var.G();
                     return;
                 }
                 return;
@@ -67,19 +68,11 @@ public final class uc2 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
+                zf9 zf9Var = this.b.a;
                 return;
             default:
-                super.onAnimationStart(animator);
+                zf9 zf9Var2 = this.b.b;
                 return;
         }
-    }
-
-    public uc2(zc2 zc2Var, View view, ig9 ig9Var) {
-        this.d = zc2Var;
-        this.b = view;
-        this.c = ig9Var;
-    }
-
-    private final void a(Animator animator) {
     }
 }

@@ -1,36 +1,43 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public abstract class cbd {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+import android.view.WindowInsets;
+public class cbd extends bbd {
+    public xv5 n;
 
-    public cbd(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public cbd(kbd kbdVar, WindowInsets windowInsets) {
+        super(kbdVar, windowInsets);
+        this.n = null;
     }
 
-    public long a() {
-        return this.d;
+    @Override
+    public kbd b() {
+        return kbd.h(null, this.c.consumeStableInsets());
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
+    @Override
+    public kbd c() {
+        return kbd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final xv5 i() {
+        xv5 xv5Var = this.n;
+        if (xv5Var == null) {
+            WindowInsets windowInsets = this.c;
+            xv5 b = xv5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
-        return f;
+        return xv5Var;
     }
 
-    public int c() {
-        return this.a;
+    @Override
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
-    public void d(float f) {
-        this.b = f;
+    @Override
+    public void s(xv5 xv5Var) {
+        this.n = xv5Var;
     }
 }

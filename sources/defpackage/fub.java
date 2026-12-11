@@ -1,105 +1,277 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class fub extends q64 {
-    public final Paint n;
-    private Path r;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import j$.util.Objects;
+import java.io.IOException;
+public final class fub extends ei0 implements Handler.Callback {
+    public final wcf K;
+    public final zb3 L;
+    public v63 M;
+    public final q79 N;
+    public boolean O;
+    public byte P;
+    public smb Q;
+    public xmb R;
+    public ymb S;
+    public ymb T;
+    public int U;
+    public final Handler V;
+    public final v84 W;
+    public final bq4 X;
+    public boolean Y;
+    public boolean Z;
+    public sr4 a0;
+    public long b0;
+    public long c0;
 
-    public fub(gub gubVar, Context context) {
-        super(gubVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public fub(v84 v84Var, Looper looper) {
+        super(3);
+        Handler handler;
+        q79 q79Var = umb.A;
+        this.W = v84Var;
+        if (looper == null) {
+            handler = null;
+        } else {
+            String str = nkc.a;
+            handler = new Handler(looper, this);
+        }
+        this.V = handler;
+        this.N = q79Var;
+        this.K = new wcf((byte) 16);
+        this.L = new zb3(1, 0);
+        this.X = new bq4((byte) 2);
+        this.c0 = -9223372036854775807L;
+        this.b0 = -9223372036854775807L;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = bm.M(19.5f);
-        float M2 = bm.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float y = nq1.y(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
-            return 2;
-        }
-        return 0;
+    public final void B(long r23, long r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fub.B(long, long):void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    public final int G(sr4 sr4Var) {
+        int i;
+        boolean equals = Objects.equals(sr4Var.t, "application/x-media3-cues");
+        String str = sr4Var.t;
+        if (!equals) {
+            q79 q79Var = this.N;
+            q79Var.getClass();
+            if (!((rrf) q79Var.b).j(sr4Var) && !Objects.equals(str, "application/cea-608") && !Objects.equals(str, "application/x-mp4-cea-608") && !Objects.equals(str, "application/cea-708")) {
+                if (tl7.l(str)) {
+                    return xz6.a(1, 0, 0, 0);
+                }
+                return xz6.a(0, 0, 0, 0);
+            }
+        }
+        if (sr4Var.X == 0) {
+            i = 4;
+        } else {
+            i = 2;
+        }
+        return xz6.a(i, 0, 0, 0);
+    }
+
+    public final void K() {
+        boolean z;
+        if (!Objects.equals(this.a0.t, "application/cea-608") && !Objects.equals(this.a0.t, "application/x-mp4-cea-608") && !Objects.equals(this.a0.t, "application/cea-708")) {
+            z = false;
+        } else {
+            z = true;
+        }
+        String str = this.a0.t;
+        if (z) {
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        xpb.d(k8f.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
+    }
+
+    public final void L() {
+        zt5 zt5Var = bu5.b;
+        u63 u63Var = new u63(N(this.b0), dh9.e);
+        Handler handler = this.V;
+        if (handler != null) {
+            handler.obtainMessage(1, u63Var).sendToTarget();
         } else {
-            canvas2 = canvas;
+            P(u63Var);
         }
-        float O = bm.O(5.66f);
-        float M = bm.M(2.0f) + O + bm.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = bm.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = bm.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    }
+
+    public final long M() {
+        if (this.U == -1) {
+            return Long.MAX_VALUE;
+        }
+        this.S.getClass();
+        if (this.U >= this.S.s()) {
+            return Long.MAX_VALUE;
+        }
+        return this.S.i(this.U);
+    }
+
+    public final long N(long j) {
+        boolean z;
+        if (j != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        g5f.p(z);
+        return j - this.w;
+    }
+
+    public final void O() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fub.O():void");
+    }
+
+    public final void P(u63 u63Var) {
+        dh9 dh9Var = u63Var.a;
+        v84 v84Var = this.W;
+        v84Var.a.m.e(27, new lw3(dh9Var, (byte) 15));
+        a94 a94Var = v84Var.a;
+        a94Var.e0 = u63Var;
+        a94Var.m.e(27, new lw3(u63Var, (byte) 12));
+    }
+
+    public final void Q() {
+        this.R = null;
+        this.U = -1;
+        ymb ymbVar = this.S;
+        if (ymbVar != null) {
+            ymbVar.release();
+            this.S = null;
+        }
+        ymb ymbVar2 = this.T;
+        if (ymbVar2 != null) {
+            ymbVar2.release();
+            this.T = null;
+        }
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        if (message.what == 1) {
+            P((u63) message.obj);
+            return true;
+        }
+        xpb.b();
+        return false;
+    }
+
+    @Override
+    public final String i() {
+        return "TextRenderer";
+    }
+
+    @Override
+    public final boolean n() {
+        return this.Z;
+    }
+
+    @Override
+    public final boolean o() {
+        sr4 sr4Var = this.a0;
+        if (sr4Var != null) {
+            if (Objects.equals(sr4Var.t, "application/x-media3-cues")) {
+                v63 v63Var = this.M;
+                v63Var.getClass();
+                if (v63Var.a(this.b0) == Long.MIN_VALUE) {
+                    try {
+                        o0a o0aVar = this.r;
+                        o0aVar.getClass();
+                        o0aVar.f();
+                        return true;
+                    } catch (IOException unused) {
+                        return false;
+                    }
+                }
+            } else if (!this.Z) {
+                if (this.Y) {
+                    ymb ymbVar = this.S;
+                    long j = this.b0;
+                    if (ymbVar == null || ymbVar.s() <= 0 || ymbVar.i(ymbVar.s() - 1) <= j) {
+                        ymb ymbVar2 = this.T;
+                        long j2 = this.b0;
+                        if ((ymbVar2 == null || ymbVar2.s() <= 0 || ymbVar2.i(ymbVar2.s() - 1) <= j2) && this.R != null) {
+                            return false;
+                        }
+                    }
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void q() {
+        this.a0 = null;
+        this.c0 = -9223372036854775807L;
+        L();
+        this.b0 = -9223372036854775807L;
+        if (this.Q != null) {
+            Q();
+            smb smbVar = this.Q;
+            smbVar.getClass();
+            smbVar.release();
+            this.Q = null;
+            this.P = (byte) 0;
+        }
+    }
+
+    @Override
+    public final void s(long j, boolean z, boolean z2) {
+        this.b0 = j;
+        v63 v63Var = this.M;
+        if (v63Var != null) {
+            v63Var.clear();
+        }
+        L();
+        this.Y = false;
+        this.Z = false;
+        this.c0 = -9223372036854775807L;
+        sr4 sr4Var = this.a0;
+        if (sr4Var != null && !Objects.equals(sr4Var.t, "application/x-media3-cues")) {
+            if (this.P != 0) {
+                Q();
+                smb smbVar = this.Q;
+                smbVar.getClass();
+                smbVar.release();
+                this.Q = null;
+                this.P = (byte) 0;
+                O();
+                return;
+            }
+            Q();
+            smb smbVar2 = this.Q;
+            smbVar2.getClass();
+            smbVar2.flush();
+            smbVar2.a(this.x);
+        }
+    }
+
+    @Override
+    public final void y(sr4[] sr4VarArr, long j, long j2, b57 b57Var) {
+        v63 xp7Var;
+        sr4 sr4Var = sr4VarArr[0];
+        this.a0 = sr4Var;
+        if (!Objects.equals(sr4Var.t, "application/x-media3-cues")) {
+            K();
+            if (this.Q != null) {
+                this.P = (byte) 1;
+                return;
+            } else {
+                O();
+                return;
+            }
+        }
+        if (this.a0.U == 1) {
+            xp7Var = new l87();
+        } else {
+            xp7Var = new xp7((byte) 2);
+        }
+        this.M = xp7Var;
     }
 }

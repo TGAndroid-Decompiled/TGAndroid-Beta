@@ -1,29 +1,42 @@
 package defpackage;
 
-import android.util.Pair;
-public final class w57 implements Runnable {
-    public final byte a;
-    public final x57 b;
-    public final Pair c;
+import org.telegram.tgnet.TLRPC;
+public final class w57 {
+    public byte a = 0;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public float f;
+    public TLRPC.Photo g;
+    public TLRPC.Document h;
+    public TLRPC.Document i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
 
-    public w57(x57 x57Var, Pair pair, byte b) {
-        this.a = b;
-        this.b = x57Var;
-        this.c = pair;
+    public final boolean a() {
+        if (this.a == 1) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Pair pair = this.c;
-        x57 x57Var = this.b;
-        switch (b) {
-            case 0:
-                x57Var.b.i.I(((Integer) pair.first).intValue(), (n57) pair.second);
-                return;
-            default:
-                x57Var.b.i.y(((Integer) pair.first).intValue(), (n57) pair.second);
-                return;
+    public final boolean b() {
+        if (this.a == 2) {
+            if (!this.b && !this.c && !this.d) {
+                if (this.g != null) {
+                    return true;
+                }
+                return false;
+            } else if (this.h != null) {
+                return true;
+            } else {
+                return false;
+            }
         }
+        return false;
     }
 }

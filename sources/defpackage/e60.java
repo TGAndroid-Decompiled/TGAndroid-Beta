@@ -1,3 +1,3 @@
 package defpackage;
-public class e60 extends emb {
+public class e60 extends zlb {
 }

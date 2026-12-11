@@ -1,21 +1,33 @@
 package defpackage;
-public final class rq4 implements glc {
-    public final byte a = 0;
-    public final xx1 b;
-    public final jq5 c;
 
-    public rq4(xx1 xx1Var, jq5 jq5Var) {
-        this.b = xx1Var;
-        this.c = jq5Var;
+import android.animation.ValueAnimator;
+public final class rq4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final tq4 b;
+
+    public rq4(tq4 tq4Var, byte b) {
+        this.a = b;
+        this.b = tq4Var;
     }
 
     @Override
-    public final void a(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rq4.a(java.lang.Object):void");
-    }
-
-    public rq4(jq5 jq5Var, xx1 xx1Var) {
-        this.c = jq5Var;
-        this.b = xx1Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tq4 tq4Var = this.b;
+        switch (b) {
+            case 0:
+                tq4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tq4Var.invalidate();
+                return;
+            case 1:
+                tq4Var.getClass();
+                tq4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                tq4Var.invalidate();
+                return;
+            default:
+                tq4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tq4Var.invalidate();
+                return;
+        }
     }
 }

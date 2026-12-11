@@ -1,32 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ji6 extends kra {
-    public final qi6 C2;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class ji6 extends o8 {
+    public final pi6 p;
 
-    public ji6(qi6 qi6Var, Context context, cra craVar, qi6 qi6Var2, ii6 ii6Var, iwb iwbVar) {
-        super(context, 0L, craVar, 0, null, null, null, 8, 0, qi6Var2, ii6Var, 0, iwbVar, null);
-        this.C2 = qi6Var;
+    public ji6(pi6 pi6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = pi6Var;
     }
 
     @Override
-    public final boolean I() {
-        return true;
-    }
-
-    @Override
-    public final int M0() {
-        return 32;
-    }
-
-    @Override
-    public final int d1() {
-        return 3;
-    }
-
-    @Override
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.C2.T0;
+    public final void dismiss() {
+        d(true);
+        this.p.P0 = null;
     }
 }

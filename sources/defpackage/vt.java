@@ -3,7 +3,7 @@ package defpackage;
 import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.o;
-public final class vt implements cm8, xe9, m8 {
+public final class vt implements sl8, oe9, m8 {
     public final o a;
 
     public vt(o oVar) {
@@ -19,9 +19,9 @@ public final class vt implements cm8, xe9, m8 {
 
     @Override
     public final boolean d(int i, View view) {
-        if (view instanceof fw) {
-            wx wxVar = ((fw) view).n;
-            this.a.X(wxVar.a.articles.get(wxVar.b).url);
+        if (view instanceof ew) {
+            vx vxVar = ((ew) view).n;
+            this.a.X(vxVar.a.articles.get(vxVar.b).url);
             return true;
         }
         return false;

@@ -1,4 +1,4 @@
 package defpackage;
-public interface gk2 extends u26 {
+public interface gk2 extends s26 {
     Class a();
 }

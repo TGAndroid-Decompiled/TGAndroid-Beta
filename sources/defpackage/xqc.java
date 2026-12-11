@@ -1,16 +1,13 @@
 package defpackage;
+public final class xqc extends he3 {
+    public final brc F;
 
-import org.telegram.ui.ActionBar.e;
-public final class xqc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float g;
+    public xqc(brc brcVar) {
+        this.F = brcVar;
+    }
 
-    public xqc(e eVar) {
-        this.a = eVar;
+    @Override
+    public final void P(zf9 zf9Var) {
+        this.F.invalidate();
     }
 }

@@ -1,31 +1,83 @@
 package defpackage;
-public final class c26 implements Runnable {
-    public final byte a;
-    public final d26 b;
-    public final boolean c;
-    public final boolean d;
 
-    public c26(d26 d26Var, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = d26Var;
-        this.c = z;
-        this.d = z2;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+public final class c26 implements iv3 {
+    public final byte a;
+    public String b;
+
+    public c26(String str) {
+        this.a = (byte) 0;
+        str.getClass();
+        this.b = str;
+    }
+
+    public static CharSequence c(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
+        }
+        return obj.toString();
+    }
+
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(c(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(c(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            k47.b(e);
+        }
+    }
+
+    public final String b(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        a(sb, it);
+        return sb.toString();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        boolean z2 = this.c;
-        d26 d26Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new c26(d26Var, z2, z, (byte) 1));
-                return;
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final int f(int i) {
+        return -1;
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final boolean s(int i) {
+        return false;
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b;
             default:
-                d26Var.setJoinRequest(z2);
-                d26Var.setJoinToSend(z);
-                return;
+                return super.toString();
         }
+    }
+
+    public c26(byte b) {
+        this.a = b;
     }
 }

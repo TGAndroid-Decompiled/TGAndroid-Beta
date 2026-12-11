@@ -1,10 +1,7 @@
 package defpackage;
-public final class cmb {
-    public final String a;
-    public final String b;
-
-    public cmb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+public final class cmb extends s7f {
+    public static final cmb b = new s7f();
+    public static final cmb c = new s7f();
+    public static final cmb d = new s7f();
+    public static final cmb e = new s7f();
 }

@@ -22,7 +22,7 @@ public final class eu implements ValueAnimator.AnimatorUpdateListener {
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * bm.M(51.0f)) + oVar.q0);
+                oVar.r0.setTranslationY(((1.0f - floatValue) * am.M(51.0f)) + oVar.q0);
                 return;
         }
     }

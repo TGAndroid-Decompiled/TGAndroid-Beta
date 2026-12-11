@@ -1,18 +1,67 @@
 package defpackage;
-public final class eu2 extends au2 {
-    public float d;
 
-    public final fu2 u(ou2 ou2Var) {
-        boolean z;
-        float f = this.d;
-        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
-            z = true;
-        } else {
-            z = false;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class eu2 extends cu2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
+
+    public eu2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
+    }
+
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
+                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+                if (max != this.f) {
+                    this.f = max;
+                    editor.putFloat(e(), max);
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        r(z, Float.valueOf(f));
-        fu2 fu2Var = new fu2(s(), this.a, this.d);
-        q(ou2Var, fu2Var);
-        return fu2Var;
+        return false;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            float f = this.f;
+            float f2 = this.d;
+            if (f != f2) {
+                this.f = f2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            lf4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final float f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

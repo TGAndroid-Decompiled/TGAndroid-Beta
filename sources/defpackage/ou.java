@@ -24,9 +24,9 @@ public final class ou implements Runnable {
     public final Object h;
     public final Object n;
 
-    public ou(de deVar, u11 u11Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
+    public ou(ce ceVar, u11 u11Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
         this.a = (byte) 8;
-        this.e = deVar;
+        this.e = ceVar;
         this.f = u11Var;
         this.c = tLObject;
         this.d = i;
@@ -40,9 +40,9 @@ public final class ou implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ou.run():void");
     }
 
-    public ou(de deVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
+    public ou(ce ceVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
         this.a = (byte) 18;
-        this.e = deVar;
+        this.e = ceVar;
         this.c = tLObject;
         this.d = i;
         this.f = document;
@@ -51,42 +51,42 @@ public final class ou implements Runnable {
         this.n = tL_stickers_addStickerToSet;
     }
 
-    public ou(zw0 zw0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, vw0 vw0Var, xw0 xw0Var) {
+    public ou(zw0 zw0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, uw0 uw0Var, ww0 ww0Var) {
         this.a = (byte) 1;
         this.e = zw0Var;
         this.b = str;
         this.c = tLObject;
         this.f = tL_error;
         this.d = i;
-        this.h = vw0Var;
-        this.n = xw0Var;
+        this.h = uw0Var;
+        this.n = ww0Var;
     }
 
-    public ou(wm6 wm6Var, String str, pj0 pj0Var, List list, String str2, String str3, int i) {
+    public ou(wm6 wm6Var, String str, qj0 qj0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
         this.e = wm6Var;
         this.b = str;
-        this.f = pj0Var;
+        this.f = qj0Var;
         this.c = list;
         this.h = str2;
         this.n = str3;
         this.d = i;
     }
 
-    public ou(g77 g77Var, int i, ArrayList arrayList, wn6 wn6Var, TLRPC.TL_error tL_error, TLObject tLObject, xi7 xi7Var) {
+    public ou(u67 u67Var, int i, ArrayList arrayList, vn6 vn6Var, TLRPC.TL_error tL_error, TLObject tLObject, li7 li7Var) {
         this.a = (byte) 14;
-        this.e = g77Var;
+        this.e = u67Var;
         this.d = i;
         this.f = arrayList;
-        this.b = wn6Var;
+        this.b = vn6Var;
         this.h = tL_error;
         this.c = tLObject;
-        this.n = xi7Var;
+        this.n = li7Var;
     }
 
-    public ou(zu7 zu7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public ou(nu7 nu7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = zu7Var;
+        this.e = nu7Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -95,14 +95,14 @@ public final class ou implements Runnable {
         this.b = str;
     }
 
-    public ou(goa goaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, iwb iwbVar, e eVar) {
+    public ou(aoa aoaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, ewb ewbVar, e eVar) {
         this.a = (byte) 16;
-        this.e = goaVar;
+        this.e = aoaVar;
         this.d = i;
         this.b = str;
         this.f = tL_starGiftCollection;
         this.c = context;
-        this.h = iwbVar;
+        this.h = ewbVar;
         this.n = eVar;
     }
 
@@ -128,18 +128,18 @@ public final class ou implements Runnable {
         this.n = obj6;
     }
 
-    public ou(TLObject tLObject, de deVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, iwb iwbVar, th5 th5Var) {
+    public ou(TLObject tLObject, ce ceVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, ewb ewbVar, th5 th5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
-        this.e = deVar;
+        this.e = ceVar;
         this.f = context;
         this.d = i;
         this.b = exportgroupcallinvite;
-        this.h = iwbVar;
+        this.h = ewbVar;
         this.n = th5Var;
     }
 
-    public ou(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, yo1 yo1Var) {
+    public ou(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, wo1 wo1Var) {
         this.a = (byte) 5;
         this.e = tL_error;
         this.c = tLObject;
@@ -147,49 +147,49 @@ public final class ou implements Runnable {
         this.d = i;
         this.b = atomicInteger;
         this.h = arrayList2;
-        this.n = yo1Var;
+        this.n = wo1Var;
     }
 
-    public ou(c cVar, nwc nwcVar, xu9 xu9Var, ArrayList arrayList, ArrayList arrayList2, int i, hwc hwcVar) {
+    public ou(c cVar, ewc ewcVar, a55 a55Var, ArrayList arrayList, ArrayList arrayList2, int i, yvc yvcVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = nwcVar;
-        this.c = xu9Var;
+        this.f = ewcVar;
+        this.c = a55Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = hwcVar;
+        this.n = yvcVar;
     }
 
-    public ou(LaunchActivity launchActivity, TLObject tLObject, int i, bm3 bm3Var, e eVar, TLRPC.User user, String str) {
+    public ou(LaunchActivity launchActivity, TLObject tLObject, int i, am3 am3Var, e eVar, TLRPC.User user, String str) {
         this.a = (byte) 10;
         this.e = launchActivity;
         this.c = tLObject;
         this.d = i;
-        this.f = bm3Var;
+        this.f = am3Var;
         this.h = eVar;
         this.n = user;
         this.b = str;
     }
 
-    public ou(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, de deVar, g76 g76Var, String str) {
-        this.a = (byte) 12;
-        this.e = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.h = deVar;
-        this.n = g76Var;
-        this.b = str;
-    }
-
-    public ou(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, g76 g76Var, int i, String str) {
+    public ou(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, ce ceVar, b76 b76Var, String str) {
         this.a = (byte) 11;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
+        this.d = i;
+        this.h = ceVar;
+        this.n = b76Var;
+        this.b = str;
+    }
+
+    public ou(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, b76 b76Var, int i, String str) {
+        this.a = (byte) 12;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
         this.h = tL_inputInvoiceSlug;
-        this.n = g76Var;
+        this.n = b76Var;
         this.d = i;
         this.b = str;
     }

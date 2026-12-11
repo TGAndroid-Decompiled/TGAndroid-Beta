@@ -1,32 +1,32 @@
 package defpackage;
-public final class jn7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class jn7 implements q6a {
+    public final long a;
+    public final kn7[] b;
+    public final int c;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.e = 0.0f;
+    public jn7(long j, kn7[] kn7VarArr, int i) {
+        this.a = j;
+        this.b = kn7VarArr;
+        this.c = i;
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
-        }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.p6a f(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jn7.f(long):p6a");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

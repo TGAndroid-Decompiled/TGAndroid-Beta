@@ -1,182 +1,103 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-public final class m0c extends o0c {
-    public final mh9 e;
-    public final mh9 f;
-    public final int[] g;
-    public final int[] h;
-    public final gu5 i;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+public final class m0c {
+    public final fn a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final t0c l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
 
-    public m0c(mh9 mh9Var, mh9 mh9Var2, int[] iArr) {
-        boolean z;
-        int i;
-        int i2;
-        mh9 mh9Var3 = mh9Var;
-        int i3 = mh9Var3.d;
-        int i4 = mh9Var3.d;
-        int i5 = 1;
-        if (i3 == iArr.length) {
-            z = true;
+    public m0c(t0c t0cVar, String str, int i) {
+        long j;
+        this.l = t0cVar;
+        this.a = new fn(t0cVar, 0L, 600L, r63.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            lf4.g(e, true);
+        }
+        o0c o0cVar = t0cVar.h;
+        if (o0cVar != null) {
+            j = o0cVar.e;
+        } else if (!t0cVar.s.isEmpty()) {
+            j = t0cVar.getBaseDuration();
+        } else if (t0cVar.F) {
+            j = t0cVar.I;
         } else {
-            z = false;
+            j = this.h * 1000;
         }
-        p5f.f(z);
-        this.g = iArr;
-        this.h = new int[iArr.length];
-        for (int i6 = 0; i6 < iArr.length; i6++) {
-            this.h[iArr[i6]] = i6;
-        }
-        zt5 p = cu5.p();
-        int i7 = 0;
-        while (i7 < i4) {
-            n0c n0cVar = (n0c) mh9Var3.get(i7);
-            if (i4 > i5 && Objects.equals(n0cVar.a, n0c.p)) {
-                n0c n0cVar2 = new n0c();
-                i = i7;
-                i2 = i4;
-                n0cVar2.b(new Object(), n0cVar.b, n0cVar.c, n0cVar.d, n0cVar.e, n0cVar.f, n0cVar.g, n0cVar.h, n0cVar.i, n0cVar.k, n0cVar.l, n0cVar.m, n0cVar.n, n0cVar.o);
-                n0cVar2.j = n0cVar.j;
-                n0cVar = n0cVar2;
+        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, t0cVar.getMaxScrollDuration()))) * i) / Math.round(am.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h > 0 && this.g != null) {
+            if (!"audio/mpeg".equals(str2) && !"audio/mp3".equals(str2) && !"audio/mp4a".equals(str2) && !"audio/mp4a-latm".equals(str2)) {
+                Utilities.h.b(new hub(this, (byte) 8));
             } else {
-                i = i7;
-                i2 = i4;
-            }
-            p.c(n0cVar);
-            i7 = i + 1;
-            mh9Var3 = mh9Var;
-            i4 = i2;
-            i5 = 1;
-        }
-        this.e = p.f();
-        zt5 p2 = cu5.p();
-        HashMap hashMap = new HashMap(j2f.a(mh9Var2.d));
-        for (int i8 = 0; i8 < mh9Var2.d; i8++) {
-            l0c l0cVar = (l0c) mh9Var2.get(i8);
-            if (l0cVar.b == null) {
-                l0c l0cVar2 = new l0c();
-                Object obj = l0cVar.a;
-                Object obj2 = new Object();
-                int i9 = l0cVar.c;
-                long j = l0cVar.d;
-                long j2 = l0cVar.e;
-                ga gaVar = ga.c;
-                l0cVar2.h(obj, obj2, i9, j, j2, l0cVar.f);
-                l0cVar = l0cVar2;
-            }
-            p2.c(l0cVar);
-            Object obj3 = l0cVar.b;
-            obj3.getClass();
-            if (!hashMap.containsKey(obj3)) {
-                hashMap.put(obj3, Integer.valueOf(i8));
+                this.k = new FfmpegAudioWaveformLoader(str, min, new p7b(this, (byte) 7));
             }
         }
-        this.f = p2.f();
-        this.i = gu5.b(hashMap);
     }
 
-    @Override
-    public final int a(boolean z) {
-        if (p()) {
-            return -1;
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
         }
-        if (!z) {
-            return 0;
+        Utilities.h.a(new hub(this, (byte) 8));
+        synchronized (this.i) {
+            this.j = true;
         }
-        return this.g[0];
     }
 
-    @Override
-    public final int b(Object obj) {
-        Integer num = (Integer) this.i.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    @Override
-    public final int c(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        mh9 mh9Var = this.e;
-        if (z) {
-            return this.g[mh9Var.d - 1];
-        }
-        return mh9Var.d - 1;
-    }
-
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == c(z)) {
-            if (i2 == 2) {
-                return a(z);
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
             }
-            return -1;
-        } else if (z) {
-            return this.g[this.h[i] + 1];
-        } else {
-            return i + 1;
-        }
-    }
-
-    @Override
-    public final l0c f(int i, l0c l0cVar, boolean z) {
-        l0c l0cVar2 = (l0c) this.f.get(i);
-        Object obj = l0cVar2.a;
-        Object obj2 = l0cVar2.b;
-        int i2 = l0cVar2.c;
-        long j = l0cVar2.d;
-        long j2 = l0cVar2.e;
-        ga gaVar = ga.c;
-        l0cVar.h(obj, obj2, i2, j, j2, l0cVar2.f);
-        return l0cVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.f.d;
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == a(z)) {
-            if (i2 == 2) {
-                return c(z);
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
             }
-            return -1;
-        } else if (z) {
-            return this.g[this.h[i] - 1];
-        } else {
-            return i - 1;
         }
-    }
-
-    @Override
-    public final Object l(int i) {
-        Object obj = ((l0c) this.f.get(i)).b;
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final n0c m(int i, n0c n0cVar, long j) {
-        n0c n0cVar2 = (n0c) this.e.get(i);
-        n0cVar.b(n0cVar2.a, n0cVar2.b, n0cVar2.c, n0cVar2.d, n0cVar2.e, n0cVar2.f, n0cVar2.g, n0cVar2.h, n0cVar2.i, n0cVar2.k, n0cVar2.l, n0cVar2.m, n0cVar2.n, n0cVar2.o);
-        n0cVar.j = n0cVar2.j;
-        return n0cVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.e.d;
+        this.c += i;
+        this.l.invalidate();
     }
 }

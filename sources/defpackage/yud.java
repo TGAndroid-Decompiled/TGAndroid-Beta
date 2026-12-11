@@ -1,18 +1,16 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
-public final class yud extends ClassLoader {
+import android.os.IBinder;
+import android.os.IInterface;
+public final class yud implements q6e, IInterface {
+    public final IBinder a;
+
+    public yud(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
-                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-                return e1e.class;
-            }
-            return e1e.class;
-        }
-        return super.loadClass(str, z);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

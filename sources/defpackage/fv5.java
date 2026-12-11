@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.List;
 public interface fv5 {
-    List a();
-
-    Object b(Context context);
+    void a(String str, uo6 uo6Var);
 }

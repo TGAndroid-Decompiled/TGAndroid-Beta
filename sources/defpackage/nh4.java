@@ -1,56 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class nh4 extends FrameLayout {
-    public float[] E;
-    public FrameLayout a;
-    public qua b;
-    public qua c;
-    public ImageView d;
-    public mh4 e;
-    public ac f;
-    public ac h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class nh4 implements ud {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        FrameLayout frameLayout3 = frameLayout;
-        while (frameLayout3 != frameLayout2) {
-            float y = frameLayout3.getY() + f;
-            f2 += frameLayout3.getX();
-            if (frameLayout3 instanceof ScrollView) {
-                y -= frameLayout3.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout3.getParent() instanceof View)) {
-                break;
-            }
-            ?? r3 = (View) frameLayout3.getParent();
-            boolean z = r3 instanceof ViewGroup;
-            frameLayout3 = r3;
-            if (!z) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public nh4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(127.0f), 1073741824));
+    public final void p(ce ceVar, int i) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                am.w1(editTextBoldCursor);
+                return;
+            case 1:
+                am.w1(editTextBoldCursor);
+                return;
+            case 2:
+                am.w1(editTextBoldCursor);
+                return;
+            case 3:
+                am.w1(editTextBoldCursor);
+                return;
+            case 4:
+                am.w1(editTextBoldCursor);
+                return;
+            default:
+                am.w1(editTextBoldCursor);
+                return;
+        }
     }
 }

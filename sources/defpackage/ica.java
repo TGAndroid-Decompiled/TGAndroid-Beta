@@ -1,45 +1,40 @@
 package defpackage;
+public final class ica implements Runnable {
+    public final byte a;
+    public final rca b;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import sun.misc.Unsafe;
-public class ica {
-    public static final AtomicLongFieldUpdater b;
-    public static final AtomicLongFieldUpdater c;
-    public static final AtomicIntegerFieldUpdater d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    private volatile int _availablePermits$volatile;
-    public final fc1 a;
-    private volatile long deqIdx$volatile;
-    private volatile long enqIdx$volatile;
-    private volatile Object head$volatile;
-    private volatile Object tail$volatile;
-
-    static {
-        Unsafe unsafe = cy.a;
-        f = unsafe.objectFieldOffset(ica.class.getDeclaredField("head$volatile"));
-        b = AtomicLongFieldUpdater.newUpdater(ica.class, "deqIdx$volatile");
-        g = unsafe.objectFieldOffset(ica.class.getDeclaredField("tail$volatile"));
-        c = AtomicLongFieldUpdater.newUpdater(ica.class, "enqIdx$volatile");
-        d = AtomicIntegerFieldUpdater.newUpdater(ica.class, "_availablePermits$volatile");
-        e = unsafe.objectFieldOffset(ica.class.getDeclaredField("_availablePermits$volatile"));
+    public ica(rca rcaVar, byte b) {
+        this.a = b;
+        this.b = rcaVar;
     }
 
-    public ica() {
-        kca kcaVar = new kca(0L, null, 2);
-        this.head$volatile = kcaVar;
-        this.tail$volatile = kcaVar;
-        this._availablePermits$volatile = 1;
-        this.a = new fc1(this, (byte) 2);
-    }
-
-    public final void a(defpackage.wp7 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ica.a(wp7):void");
-    }
-
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ica.b():void");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rca rcaVar = this.b;
+        switch (b) {
+            case 0:
+                rcaVar.V0(false);
+                return;
+            case 1:
+                rcaVar.V0(true);
+                return;
+            case 2:
+                d3b d3bVar = new d3b(rcaVar.getContext(), rcaVar.P1, rcaVar.Q1, rcaVar.H0, null);
+                long j = rcaVar.T1.id;
+                String str = rcaVar.W1;
+                d3bVar.l3 = true;
+                o5b.v(d3bVar.a, false).H(j, new yn9(d3bVar, str, (byte) 11));
+                return;
+            case 3:
+                o00.W0(rcaVar.H0, rcaVar.getContext(), rcaVar.T1);
+                return;
+            case 4:
+                new j7b(rcaVar.getContext(), rcaVar.H0).show();
+                return;
+            default:
+                rcaVar.dismiss();
+                return;
+        }
     }
 }

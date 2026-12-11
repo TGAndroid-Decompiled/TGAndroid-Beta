@@ -14,16 +14,16 @@ public final class zi2 implements Runnable {
         aj2 aj2Var = this.b;
         switch (b) {
             case 0:
-                za zaVar = aj2Var.a;
-                if (zaVar != null) {
-                    zaVar.h3.O(true);
+                ya yaVar = aj2Var.a;
+                if (yaVar != null) {
+                    yaVar.h3.O(true);
                     return;
                 }
                 return;
             default:
-                za zaVar2 = aj2Var.a;
-                if (zaVar2 != null) {
-                    zaVar2.h3.O(true);
+                ya yaVar2 = aj2Var.a;
+                if (yaVar2 != null) {
+                    yaVar2.h3.O(true);
                     return;
                 }
                 return;

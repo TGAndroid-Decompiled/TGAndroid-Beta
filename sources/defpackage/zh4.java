@@ -1,31 +1,23 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class zh4 implements glc {
+public final class zh4 implements Runnable {
     public final byte a;
-    public final zi4 b;
+    public final yi4 b;
 
-    public zh4(zi4 zi4Var, byte b) {
+    public zh4(yi4 yi4Var, byte b) {
         this.a = b;
-        this.b = zi4Var;
+        this.b = yi4Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        zi4 zi4Var = this.b;
+        yi4 yi4Var = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                zi4Var.finishFragment();
+                yi4Var.q0();
                 return;
-            case 1:
-            case 3:
-                zi4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                return;
-            case 2:
             default:
-                zi4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                yi4Var.p0();
                 return;
         }
     }

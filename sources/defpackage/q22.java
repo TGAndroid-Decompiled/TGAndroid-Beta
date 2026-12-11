@@ -1,55 +1,65 @@
 package defpackage;
-public final class q22 extends d6 {
-    public final byte a;
-    public final f32 b;
 
-    public q22(f32 f32Var, byte b) {
-        this.a = b;
-        this.b = f32Var;
+import android.content.Context;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class q22 extends s22 {
+    public TLRPC.User b;
+    public TLRPC.TL_attachMenuBot c;
+    public final b32 d;
+
+    public q22(b32 b32Var, Context context) {
+        super(context);
+        this.d = b32Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        ewb ewbVar = b32Var.a;
+        y45 y45Var = new y45(context);
+        y45Var.d = ewbVar;
+        y45Var.U = true;
+        TextView textView = y45Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(am.M(8.0f), 0, am.M(8.0f), 0);
+        y45Var.b.setVisibility(8);
+        y45Var.b(false);
+        lf0 lf0Var = new lf0(context);
+        y45Var.c = lf0Var;
+        y45Var.addView(lf0Var, b1f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        y45Var.x = jwb.w0(jwb.Rl, ewbVar);
+        y45Var.s = jwb.w0(jwb.Pl, ewbVar);
+        y45Var.w = jwb.w0(jwb.Ql, ewbVar);
+        y45Var.a();
+        this.a = y45Var;
+        y45Var.getBackupImageView().a.h1 = new ao0((byte) 29);
+        addView(this.a, b1f.c(-1.0f, -1));
+    }
+
+    public final void a(boolean z) {
+        boolean z2;
+        if (this.c != null && (-this.b.id) == this.d.f2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a.f(z2, z);
+        z99 y = this.a.getBackupImageView().getImageReceiver().y();
+        if (z) {
+            if (z2 && y != null) {
+                y.G(0);
+                y.L(-1);
+                y.P(false, 0.0f);
+                y.start();
+            }
+        } else if (y != null) {
+            y.stop();
+            y.P(false, 0.0f);
+        }
     }
 
     @Override
-    public final void b(int i) {
-        t22 t22Var;
-        byte b = this.a;
-        f32 f32Var = this.b;
-        switch (b) {
-            case 0:
-                t22 t22Var2 = f32Var.H1;
-                if (i == -1) {
-                    if (!t22Var2.r()) {
-                        f32Var.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                t22Var2.J(i);
-                return;
-            default:
-                xta xtaVar = f32Var.h2;
-                if (i == -100) {
-                    xtaVar.T(f32Var.l2, f32Var.q2);
-                    return;
-                } else if (i == -101) {
-                    f32Var.s2.callOnClick();
-                    return;
-                } else if (i == -102) {
-                    t7 t7Var = f32Var.u2;
-                    if (t7Var != null) {
-                        t7Var.callOnClick();
-                        return;
-                    }
-                    return;
-                } else if (i == -103) {
-                    xtaVar.T(f32Var.o2, f32Var.w2);
-                    return;
-                } else if (i != -1 && (t22Var = f32Var.j4) != null) {
-                    t22Var.J(i);
-                    return;
-                } else {
-                    f32Var.g2.getActionBarMenuOnItemClick().b(i);
-                    return;
-                }
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

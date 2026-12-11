@@ -1,29 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-public final class ruc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final VoIPService a;
-    public final int b;
+import android.animation.ValueAnimator;
+public final class ruc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final suc b;
 
-    public ruc(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    public ruc(suc sucVar, byte b) {
+        this.a = b;
+        this.b = sucVar;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
-    }
-
-    @Override
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        suc sucVar = this.b;
+        switch (b) {
+            case 0:
+                sucVar.getClass();
+                sucVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sucVar.a(sucVar.S, sucVar.T);
+                return;
+            default:
+                sucVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sucVar.invalidate();
+                return;
+        }
     }
 }

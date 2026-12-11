@@ -1,17 +1,17 @@
 package defpackage;
-public final class zsd implements sy7 {
-    public static final zsd a = new Object();
+public final class zsd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public zsd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(xz6.o(String.valueOf(obj), "=", String.valueOf(this.c), gwb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

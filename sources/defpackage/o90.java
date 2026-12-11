@@ -1,5 +1,5 @@
 package defpackage;
-public final class o90 extends h13 {
+public final class o90 extends f13 {
     public final String a;
     public final String b;
     public final String c;
@@ -14,8 +14,8 @@ public final class o90 extends h13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof h13) {
-            o90 o90Var = (o90) ((h13) obj);
+        if (obj instanceof f13) {
+            o90 o90Var = (o90) ((f13) obj);
             if (this.a.equals(o90Var.a) && this.b.equals(o90Var.b) && this.c.equals(o90Var.c)) {
                 return true;
             }
@@ -33,6 +33,6 @@ public final class o90 extends h13 {
         sb.append(", libraryName=");
         sb.append(this.b);
         sb.append(", buildId=");
-        return k10.k(sb, this.c, "}");
+        return j10.k(sb, this.c, "}");
     }
 }

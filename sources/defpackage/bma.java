@@ -2,9 +2,12 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class bma {
-    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
-    public TLObject b;
-    public int c;
-    public CharSequence d;
+public final class bma extends g3a {
+    @Override
+    public final boolean d(TLObject tLObject) {
+        if ((tLObject instanceof TLRPC.Chat) && !ve2.B((TLRPC.Chat) tLObject)) {
+            return false;
+        }
+        return true;
+    }
 }

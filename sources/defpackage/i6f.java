@@ -1,101 +1,32 @@
 package defpackage;
+public final class i6f implements r7f {
+    public r7f[] a;
 
-import java.nio.ByteBuffer;
-import java.util.UUID;
-public abstract class i6f {
-    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
-        int i;
-        int i2;
-        if (bArr != null) {
-            i = bArr.length;
-        } else {
-            i = 0;
-        }
-        int i3 = i + 32;
-        if (uuidArr != null) {
-            i3 += (uuidArr.length << 4) + 4;
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i3);
-        allocate.putInt(i3);
-        allocate.putInt(1886614376);
-        if (uuidArr != null) {
-            i2 = 16777216;
-        } else {
-            i2 = 0;
-        }
-        allocate.putInt(i2);
-        allocate.putLong(uuid.getMostSignificantBits());
-        allocate.putLong(uuid.getLeastSignificantBits());
-        if (uuidArr != null) {
-            allocate.putInt(uuidArr.length);
-            for (UUID uuid2 : uuidArr) {
-                allocate.putLong(uuid2.getMostSignificantBits());
-                allocate.putLong(uuid2.getLeastSignificantBits());
+    @Override
+    public final boolean zza(Class cls) {
+        for (r7f r7fVar : this.a) {
+            if (r7fVar.zza(cls)) {
+                return true;
             }
         }
-        if (bArr != null && bArr.length != 0) {
-            allocate.putInt(bArr.length);
-            allocate.put(bArr);
-        } else {
-            allocate.putInt(0);
-        }
-        return allocate.array();
+        return false;
     }
 
-    public static d69 b(byte[] bArr) {
-        UUID[] uuidArr;
-        z58 z58Var = new z58(bArr);
-        if (z58Var.c < 32) {
-            return null;
-        }
-        z58Var.N(0);
-        int a = z58Var.a();
-        int m = z58Var.m();
-        if (m != a) {
-            ood.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
-            return null;
-        }
-        int m2 = z58Var.m();
-        if (m2 != 1886614376) {
-            k10.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
-            return null;
-        }
-        int e = i01.e(z58Var.m());
-        if (e > 1) {
-            k10.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
-            return null;
-        }
-        UUID uuid = new UUID(z58Var.u(), z58Var.u());
-        if (e == 1) {
-            int E = z58Var.E();
-            uuidArr = new UUID[E];
-            for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(z58Var.u(), z58Var.u());
+    @Override
+    public final faf zzb(Class cls) {
+        r7f[] r7fVarArr;
+        String str;
+        for (r7f r7fVar : this.a) {
+            if (r7fVar.zza(cls)) {
+                return r7fVar.zzb(cls);
             }
+        }
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
         } else {
-            uuidArr = null;
+            str = new String("No factory is available for message type: ");
         }
-        int E2 = z58Var.E();
-        int a2 = z58Var.a();
-        if (E2 != a2) {
-            ood.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
-            return null;
-        }
-        byte[] bArr2 = new byte[E2];
-        z58Var.k(0, E2, bArr2);
-        return new d69(uuid, e, bArr2, uuidArr);
-    }
-
-    public static byte[] c(UUID uuid, byte[] bArr) {
-        d69 b = b(bArr);
-        if (b == null) {
-            return null;
-        }
-        UUID uuid2 = (UUID) b.c;
-        if (!uuid.equals(uuid2)) {
-            ood.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
-            return null;
-        }
-        return b.b;
+        throw new UnsupportedOperationException(str);
     }
 }

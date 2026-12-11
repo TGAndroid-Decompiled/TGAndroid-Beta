@@ -1,3 +1,7 @@
 package defpackage;
-public final class ald extends add implements kld {
+
+import java.io.Serializable;
+public final class ald extends xkd implements Serializable, isd {
+    public transient kr2 c;
+    public transient int d;
 }

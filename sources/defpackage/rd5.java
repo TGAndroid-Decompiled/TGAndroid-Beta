@@ -18,7 +18,7 @@ public final class rd5 extends a {
         super.dispatchDraw(canvas);
         if (getAdditionalSubtitleTextView().getVisibility() == 0) {
             canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - bm.M(1.0f));
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - am.M(1.0f));
             fj2 fj2Var = this.I1;
             fj2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
             fj2Var.draw(canvas);

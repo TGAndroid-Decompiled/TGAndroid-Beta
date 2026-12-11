@@ -1,12 +1,13 @@
 package defpackage;
 public abstract class qff {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+    public final byte a = 1;
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return ((cqf) this).b.toString();
+            default:
+                return super.toString();
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
     }
 }

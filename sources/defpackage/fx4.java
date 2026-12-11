@@ -1,59 +1,45 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class fx4 implements Runnable {
+import android.graphics.Bitmap;
+import android.util.LruCache;
+public final class fx4 extends LruCache {
     public final byte a;
-    public final gx4 b;
-    public final ix4 c;
 
-    public fx4(gx4 gx4Var, ix4 ix4Var, byte b) {
+    public fx4(int i, byte b) {
+        super(i);
         this.a = b;
-        this.b = gx4Var;
-        this.c = ix4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ix4 ix4Var = this.c;
-        gx4 gx4Var = this.b;
-        switch (b) {
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
             case 0:
-                cv cvVar = gx4Var.c.d;
-                cvVar.getClass();
-                int S = RecyclerView.S(ix4Var);
-                if (S != -1) {
-                    ve9 ve9Var = cvVar.U0;
-                    if (ve9Var != null) {
-                        ve9Var.d(S, ix4Var);
-                        return;
-                    }
-                    we9 we9Var = cvVar.V0;
-                    if (we9Var != null) {
-                        we9Var.c(0.0f, 0.0f, S, ix4Var);
-                        return;
-                    }
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                Bitmap bitmap2 = (Bitmap) obj3;
+                if (!bitmap.isRecycled() && !gx4.f0.containsKey(str)) {
+                    bitmap.recycle();
                     return;
                 }
                 return;
             default:
-                cv cvVar2 = gx4Var.c.d;
-                cvVar2.getClass();
-                int S2 = RecyclerView.S(ix4Var);
-                if (S2 != -1) {
-                    xe9 xe9Var = cvVar2.W0;
-                    if (xe9Var != null) {
-                        xe9Var.d(S2, ix4Var);
-                        return;
-                    }
-                    ye9 ye9Var = cvVar2.X0;
-                    if (ye9Var != null) {
-                        ye9Var.mo0c(0.0f, 0.0f, S2, ix4Var);
-                        return;
-                    }
-                    return;
-                }
+                super.entryRemoved(z, obj, obj2, obj3);
                 return;
+        }
+    }
+
+    @Override
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                Long l = (Long) obj;
+                return ((m45) obj2).d;
+            case 2:
+                Long l2 = (Long) obj;
+                hm8 hm8Var = (hm8) obj2;
+                return Math.max(1, mm8.a(hm8Var.q) + mm8.a(hm8Var.o) + mm8.a(hm8Var.n) + mm8.a(hm8Var.m) + mm8.a(hm8Var.l) + mm8.a(hm8Var.k) + mm8.a(hm8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
     }
 }

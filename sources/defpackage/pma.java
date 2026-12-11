@@ -1,112 +1,75 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-public final class pma extends Drawable {
-    public final Paint a;
-    public final ia9 b;
-    public final Drawable c;
-    public final iwb d;
-    public int e;
-    public int f;
-    public int g;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class pma extends FrameLayout {
+    public final lf0 a;
+    public final hma b;
+    public final TextView c;
+    public long d;
+    public long e;
+    public final int f;
+    public final ewb h;
 
-    public pma(Context context, View view, boolean z, int i, iwb iwbVar) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.g = 255;
-        this.d = iwbVar;
-        this.e = nwb.w0(nwb.Wk, iwbVar);
-        this.f = nwb.w0(nwb.Xk, iwbVar);
-        paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    public pma(Context context, ewb ewbVar) {
+        super(context);
+        this.f = djc.t0;
+        this.h = ewbVar;
+        setWillNotDraw(false);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        lf0Var.setRoundRadius(am.M(28.0f));
+        addView(lf0Var, b1f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        hxb.X(textView, jwb.j5, ewbVar);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(2);
+        textView.setGravity(49);
+        textView.setLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, b1f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        this.b = new hma(this, ewbVar, (byte) 1);
+        int i = jwb.i6;
+        Drawable Y = jwb.Y(jwb.x0(null, i, false), am.M(2.0f), am.M(2.0f));
+        dxb M = hxb.M(i);
+        setBackground(Y);
+        hxb.j(this, Y, null, M, null);
+    }
+
+    public long getCurrentDialog() {
+        return this.d;
+    }
+
+    public long getCurrentTopic() {
+        return this.e;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(103.0f), 1073741824));
+    }
+
+    public void setAsNewBotForumTopic(boolean z) {
+        int i;
         if (z) {
-            ia9 ia9Var = new ia9(2131624235, bm.M(42.0f), bm.M(42.0f), true, null);
-            this.b = ia9Var;
-            ia9Var.N(view);
-            bm.g3(new lm1(ia9Var, (byte) 8), 450L);
-            this.c = null;
-            return;
-        }
-        this.b = null;
-        Drawable e = k10.e(context, i);
-        this.c = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        iwb iwbVar = this.d;
-        try {
-            int w0 = nwb.w0(nwb.Wk, iwbVar);
-            int w02 = nwb.w0(nwb.Xk, iwbVar);
-            if (w0 != this.e || w02 != this.f) {
-                this.e = w0;
-                this.f = w02;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{w0, w02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
-        paint.setAlpha(this.g);
-        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
-        canvas.drawRoundRect(rectF, min, min, paint);
-        canvas.restore();
-        Drawable drawable = this.b;
-        if (drawable != null) {
-            f = 20.0f;
+            i = 2131745085;
         } else {
-            f = 15.0f;
+            i = 2131745084;
         }
-        int M = bm.M(f);
-        Rect rect = bm.Q;
-        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-        if (drawable == null) {
-            drawable = this.c;
-        }
-        if (drawable != null) {
-            drawable.setBounds(rect);
-            drawable.setAlpha(this.g);
-            drawable.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(56.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(56.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setText(jh6.M0(i, null));
+        lf0 lf0Var = this.a;
+        lf0Var.setAnimatedEmojiDrawable(null);
+        wr4 wr4Var = new wr4(wr4.k[0]);
+        j86 j86Var = new j86(1, null);
+        j86Var.a("");
+        j86Var.i = 1.8f;
+        zo2 zo2Var = new zo2(wr4Var, j86Var, 0, 0);
+        zo2Var.x = true;
+        lf0Var.setImageDrawable(zo2Var);
     }
 }

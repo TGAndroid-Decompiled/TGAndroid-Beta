@@ -1,87 +1,68 @@
 package defpackage;
 
 import android.view.View;
+import java.util.List;
 public final class na6 {
-    public au2 a;
+    public boolean a;
     public int b;
     public int c;
-    public boolean d;
-    public boolean e;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public final void a() {
-        int j;
-        boolean z = this.d;
-        au2 au2Var = this.a;
-        if (z) {
-            j = au2Var.f();
-        } else {
-            j = au2Var.j();
-        }
-        this.c = j;
-    }
-
-    public final void b(int i, View view) {
-        int k;
-        au2 au2Var = this.a;
-        int i2 = 0;
-        if (Integer.MIN_VALUE == au2Var.a) {
-            k = 0;
-        } else {
-            k = au2Var.k() - au2Var.a;
-        }
-        if (k >= 0) {
-            boolean z = this.d;
-            au2 au2Var2 = this.a;
-            if (z) {
-                int a = au2Var2.a(view);
-                au2 au2Var3 = this.a;
-                if (Integer.MIN_VALUE != au2Var3.a) {
-                    i2 = au2Var3.k() - au2Var3.a;
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((zf9) this.k.get(i2)).a;
+            lf9 lf9Var = (lf9) view3.getLayoutParams();
+            if (view3 != view && !lf9Var.a.j() && (b = (lf9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
                 }
-                this.c = i2 + a;
-            } else {
-                this.c = au2Var2.d(view);
+                i = b;
             }
-            this.b = i;
-            return;
         }
-        this.b = i;
-        boolean z2 = this.d;
-        au2 au2Var4 = this.a;
-        if (z2) {
-            int f = (au2Var4.f() - k) - this.a.a(view);
-            this.c = this.a.f() - f;
-            if (f > 0) {
-                int b = this.c - this.a.b(view);
-                int j = this.a.j();
-                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
-                if (min < 0) {
-                    this.c = Math.min(f, -min) + this.c;
-                    return;
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((lf9) view2.getLayoutParams()).b();
+        }
+    }
+
+    public final boolean b(wf9 wf9Var) {
+        int i = this.d;
+        if (i >= 0 && i < wf9Var.b()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final View c(mj2 mj2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((zf9) this.k.get(i)).a;
+                lf9 lf9Var = (lf9) view.getLayoutParams();
+                if (!lf9Var.a.j() && this.d == lf9Var.b()) {
+                    a(view);
+                    return view;
                 }
-                return;
             }
-            return;
+            return null;
         }
-        int d = au2Var4.d(view);
-        int j2 = d - this.a.j();
-        this.c = d;
-        if (j2 > 0) {
-            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-            if (f2 < 0) {
-                this.c -= Math.min(j2, -f2);
-            }
-        }
-    }
-
-    public final void c() {
-        this.b = -1;
-        this.c = Integer.MIN_VALUE;
-        this.d = false;
-        this.e = false;
-    }
-
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+        View view2 = mj2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

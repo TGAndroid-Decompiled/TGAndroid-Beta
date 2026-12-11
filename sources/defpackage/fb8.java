@@ -1,180 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.View;
-public class fb8 extends View {
-    public final Paint E;
-    public boolean F;
-    public boolean G;
-    public int a;
-    public final iwb b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
-    public final fm h;
-    public final fm n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public RadialGradient y;
+import androidx.recyclerview.widget.RecyclerView;
+public final class fb8 extends pf9 {
+    public final boolean a;
+    public final lb8 b;
 
-    public fb8(Context context, iwb iwbVar) {
-        super(context);
-        this.c = 0.0f;
-        t63 t63Var = t63.h;
-        this.h = new fm(this, 350L, t63Var);
-        this.n = new fm(this, 350L, t63Var);
-        this.E = new Paint(1);
-        this.b = iwbVar;
-        this.a = nwb.w0(nwb.s8, iwbVar);
-        b(-1, -1, false);
+    public fb8(lb8 lb8Var, int i) {
+        this.b = lb8Var;
+        this.a = i;
     }
 
-    public final void b(int i, int i2, boolean z) {
-        oi7 oi7Var;
-        ni7 ni7Var = null;
-        if (i2 >= 0 && i >= 0 && (oi7Var = xi7.s1(i).I3) != null) {
-            ni7Var = oi7Var.d(i2);
-        }
-        c(ni7Var, z);
-    }
-
-    public final void c(ni7 ni7Var, boolean z) {
-        boolean o;
-        this.d = false;
-        iwb iwbVar = this.b;
-        if (ni7Var == null) {
-            this.d = true;
-            int w0 = nwb.w0(nwb.s8, iwbVar);
-            this.f = w0;
-            this.e = w0;
-        } else {
-            if (iwbVar != null) {
-                o = iwbVar.b();
-            } else {
-                o = nwb.I.o();
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        f5b f5bVar;
+        lb8 lb8Var = this.b;
+        lb8Var.h();
+        if (lb8Var.L != null) {
+            if (lb8Var.K != null && lb8Var.b()) {
+                lb8Var.K.p(false);
+                return;
             }
-            this.e = ni7Var.c(o);
-            this.f = ni7Var.d(o);
+            return;
         }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        int w0;
-        boolean z = this.d;
-        fm fmVar = this.n;
-        fm fmVar2 = this.h;
-        if (z && (this.e != (w0 = nwb.w0(nwb.s8, this.b)) || this.f != w0)) {
-            this.f = w0;
-            this.e = w0;
-            fmVar2.a(w0, true);
-            fmVar.a(w0, true);
-        }
-        int a = fmVar2.a(this.e, false);
-        int a2 = fmVar.a(this.f, false);
-        RadialGradient radialGradient = this.y;
-        Paint paint = this.E;
-        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
-            this.w = getWidth();
-            this.x = getHeight();
-            float f = this.w;
-            float f2 = f / 2.0f;
-            float f3 = this.x;
-            float f4 = f3 * 0.4f;
-            Typeface typeface = bm.a;
-            float f5 = f - 0.0f;
-            float f6 = f3 - 0.0f;
-            this.s = a2;
-            this.r = a;
-            RadialGradient radialGradient2 = new RadialGradient(f2, f4, ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.y = radialGradient2;
-            paint.setShader(radialGradient2);
-            a();
-        }
-        if (this.c < 1.0f && !this.F) {
-            canvas2 = canvas;
-            canvas2.drawColor(this.a);
+        sb8 sb8Var = lb8Var.q0;
+        if (this.a) {
+            f5bVar = sb8Var.c;
         } else {
-            canvas2 = canvas;
+            f5bVar = sb8Var.b;
         }
-        if (this.F) {
-            i = 255;
-        } else {
-            i = (int) (this.c * 255.0f);
+        if (f5bVar != null && lb8Var.b()) {
+            f5bVar.a();
         }
-        paint.setAlpha(i);
-        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-    }
-
-    public int getActionBarButtonColor() {
-        int i;
-        int i2 = nwb.v8;
-        iwb iwbVar = this.b;
-        int w0 = nwb.w0(i2, iwbVar);
-        if (this.d) {
-            i = nwb.w0(i2, iwbVar);
-        } else {
-            i = -1;
-        }
-        return vo2.f(this.c, w0, i);
-    }
-
-    public int getColor() {
-        return vo2.f(this.c, nwb.w0(nwb.s8, this.b), vo2.f(0.75f, this.h.c, this.n.c));
-    }
-
-    public int getTabsViewBackgroundColor() {
-        int a;
-        int a2;
-        int i = nwb.s8;
-        iwb iwbVar = this.b;
-        if (bm.B(nwb.w0(i, iwbVar)) > 0.721f) {
-            a = nwb.w0(nwb.v8, iwbVar);
-        } else {
-            a = nwb.a(0.08f, -0.08f, nwb.w0(i, iwbVar));
-        }
-        fm fmVar = this.h;
-        int i2 = fmVar.c;
-        fm fmVar2 = this.n;
-        if (bm.B(vo2.f(0.75f, i2, fmVar2.c)) > 0.721f) {
-            a2 = nwb.w0(nwb.v6, iwbVar);
-        } else {
-            a2 = nwb.a(0.08f, -0.08f, vo2.f(0.75f, fmVar.c, fmVar2.c));
-        }
-        return vo2.f(this.c, a, a2);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.G) {
-            i2 = js8.B(230.0f, bm.m, 1073741824);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setProgressToGradient(float f) {
-        if (Math.abs(this.c - f) > 0.001f) {
-            this.c = f;
-            a();
-            invalidate();
-        }
-    }
-
-    public void a() {
     }
 }

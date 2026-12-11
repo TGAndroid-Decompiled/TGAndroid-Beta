@@ -1,18 +1,24 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 public abstract class ncf {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            ssa.u(window);
-        } else if (i >= 30) {
-            ssa.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    public static boolean a() {
+        try {
+            Class cls = Integer.TYPE;
+            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            lf4.g(e, true);
+            return true;
         }
+    }
+
+    public static boolean b() {
+        return !TextUtils.isEmpty(am.m1("ro.miui.ui.version.name"));
     }
 }

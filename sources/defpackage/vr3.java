@@ -1,106 +1,220 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class vr3 {
-    public static tob a(int i) {
-        try {
-            tob tobVar = new tob();
-            mob mobVar = new mob(256.0f, 256.0f, 204.8f);
-            tobVar.a.add(mobVar);
-            tobVar.b.put(mobVar, new Paint(1));
-            tobVar.e = 512;
-            tobVar.f = 512;
-            tobVar.e(i, null, 0.65f, false);
-            return tobVar;
-        } catch (Exception e) {
-            mf4.g(e, true);
-            return null;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+public final class vr3 {
+    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(tl0.class, al5.class, xd4.class, qn5.class, svb.class, uc6.class, wu5.class));
+    public static final Map q;
+    public String a;
+    public boolean d;
+    public boolean h;
+    public final ArrayList i;
+    public final gv5 j;
+    public final ArrayList k;
+    public final sr3 l;
+    public final ArrayList n;
+    public final LinkedHashSet o;
+    public int b = 0;
+    public int c = 0;
+    public int e = 0;
+    public int f = 0;
+    public int g = 0;
+    public final LinkedHashMap m = new LinkedHashMap();
+
+    static {
+        HashMap hashMap = new HashMap();
+        hashMap.put(tl0.class, new ul0((byte) 0));
+        hashMap.put(al5.class, new ul0((byte) 2));
+        hashMap.put(xd4.class, new ul0((byte) 1));
+        hashMap.put(qn5.class, new ul0((byte) 3));
+        hashMap.put(svb.class, new ul0((byte) 8));
+        hashMap.put(uc6.class, new ul0((byte) 6));
+        hashMap.put(wu5.class, new ul0((byte) 4));
+        q = DesugarCollections.unmodifiableMap(hashMap);
+    }
+
+    public vr3(ArrayList arrayList, gv5 gv5Var, ArrayList arrayList2) {
+        ArrayList arrayList3 = new ArrayList();
+        this.n = arrayList3;
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        this.o = linkedHashSet;
+        this.i = arrayList;
+        this.j = gv5Var;
+        this.k = arrayList2;
+        sr3 sr3Var = new sr3((byte) 0);
+        this.l = sr3Var;
+        arrayList3.add(sr3Var);
+        linkedHashSet.add(sr3Var);
+    }
+
+    public final void a(y1 y1Var) {
+        while (!h().b(y1Var.e())) {
+            e(h());
         }
+        h().e().b(y1Var.e());
+        this.n.add(y1Var);
+        this.o.add(y1Var);
     }
 
-    public static tob b(int i) {
-        Path path = new Path();
-        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
-        path.close();
-        tob tobVar = new tob();
-        tobVar.a.add(path);
-        tobVar.b.put(path, new Paint(1));
-        tobVar.e = 512;
-        tobVar.f = 512;
-        tobVar.e(i, null, 1.0f, false);
-        return tobVar;
-    }
-
-    public static tob c(float f, int i) {
-        tob g = uob.g(2131624086, -65536);
-        if (g != null) {
-            g.e(i, null, f, false);
-        }
-        return g;
-    }
-
-    public static tob d(ArrayList arrayList, int i, float f, boolean z) {
+    public final void b(l58 l58Var) {
+        bc6 bc6Var = l58Var.b;
+        bc6Var.a();
+        ArrayList arrayList = bc6Var.c;
         int size = arrayList.size();
-        int i2 = 512;
-        int i3 = 512;
-        TLRPC.TL_photoPathSize tL_photoPathSize = null;
-        for (int i4 = 0; i4 < size; i4++) {
-            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
-            if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
-            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
-                i2 = photoSize.w;
-                i3 = photoSize.h;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ac6 ac6Var = (ac6) obj;
+            k58 k58Var = l58Var.a;
+            ac6Var.g();
+            uo6 uo6Var = (uo6) k58Var.e;
+            ac6Var.e = uo6Var;
+            if (uo6Var != null) {
+                uo6Var.f = ac6Var;
+            }
+            ac6Var.f = k58Var;
+            k58Var.e = ac6Var;
+            uo6 uo6Var2 = (uo6) k58Var.b;
+            ac6Var.b = uo6Var2;
+            if (((uo6) ac6Var.e) == null) {
+                uo6Var2.c = ac6Var;
+            }
+            String str = ac6Var.g;
+            LinkedHashMap linkedHashMap = this.m;
+            if (!linkedHashMap.containsKey(str)) {
+                linkedHashMap.put(str, ac6Var);
             }
         }
-        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
-            return null;
-        }
-        tob i5 = uob.i(i2, i3, tL_photoPathSize.svgPath);
-        if (i5 != null) {
-            i5.e(i, null, f, false);
-        }
-        return i5;
     }
 
-    public static tob e(TLRPC.Document document, int i, float f) {
-        return f(document, i, f, null);
+    public final void c() {
+        CharSequence subSequence;
+        if (this.d) {
+            String str = this.a;
+            CharSequence subSequence2 = str.subSequence(this.b + 1, str.length());
+            int i = 4 - (this.c % 4);
+            StringBuilder sb = new StringBuilder(subSequence2.length() + i);
+            for (int i2 = 0; i2 < i; i2++) {
+                sb.append(' ');
+            }
+            sb.append(subSequence2);
+            subSequence = sb.toString();
+        } else {
+            String str2 = this.a;
+            subSequence = str2.subSequence(this.b, str2.length());
+        }
+        h().a(subSequence);
     }
 
-    public static tob f(TLRPC.Document document, int i, float f, iwb iwbVar) {
-        int i2;
-        int i3;
-        if (document != null) {
-            int size = document.thumbs.size();
-            for (int i4 = 0; i4 < size; i4++) {
-                TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
-                if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                    int size2 = document.attributes.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
-                        if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                            i2 = documentAttribute.w;
-                            i3 = documentAttribute.h;
-                            break;
-                        }
-                    }
-                    i2 = 512;
-                    i3 = 512;
-                    if (i2 != 0 && i3 != 0) {
-                        tob i6 = uob.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
-                        if (i6 != null) {
-                            i6.e(i, iwbVar, f, false);
-                        }
-                        return i6;
-                    }
-                    return null;
+    public final void d() {
+        char charAt = this.a.charAt(this.b);
+        int i = this.b + 1;
+        if (charAt == '\t') {
+            this.b = i;
+            int i2 = this.c;
+            this.c = (4 - (i2 % 4)) + i2;
+            return;
+        }
+        this.b = i;
+        this.c++;
+    }
+
+    public final void e(y1 y1Var) {
+        if (h() == y1Var) {
+            ah4.v(1, this.n);
+        }
+        if (y1Var instanceof l58) {
+            b((l58) y1Var);
+        }
+        y1Var.d();
+    }
+
+    public final void f(ArrayList arrayList) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            e((y1) arrayList.get(size));
+        }
+    }
+
+    public final void g() {
+        int i = this.b;
+        int i2 = this.c;
+        this.h = true;
+        int length = this.a.length();
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = this.a.charAt(i);
+            if (charAt != '\t') {
+                if (charAt != ' ') {
+                    this.h = false;
+                    break;
+                } else {
+                    i++;
+                    i2++;
                 }
+            } else {
+                i++;
+                i2 += 4 - (i2 % 4);
             }
-            return null;
         }
-        return null;
+        this.e = i;
+        this.f = i2;
+        this.g = i2 - this.c;
+    }
+
+    public final y1 h() {
+        return (y1) j10.g(1, this.n);
+    }
+
+    public final void i(java.lang.String r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr3.i(java.lang.String):void");
+    }
+
+    public final void j(int i) {
+        int i2;
+        int i3 = this.f;
+        if (i >= i3) {
+            this.b = this.e;
+            this.c = i3;
+        }
+        int length = this.a.length();
+        while (true) {
+            i2 = this.c;
+            if (i2 >= i || this.b == length) {
+                break;
+            }
+            d();
+        }
+        if (i2 > i) {
+            this.b--;
+            this.c = i;
+            this.d = true;
+            return;
+        }
+        this.d = false;
+    }
+
+    public final void k(int i) {
+        int i2 = this.e;
+        if (i >= i2) {
+            this.b = i2;
+            this.c = this.f;
+        }
+        int length = this.a.length();
+        while (true) {
+            int i3 = this.b;
+            if (i3 >= i || i3 == length) {
+                break;
+            }
+            d();
+        }
+        this.d = false;
     }
 }

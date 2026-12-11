@@ -1,13 +1,14 @@
 package defpackage;
-public final class zt5 extends ut5 {
-    @Override
-    public final vt5 a(Object obj) {
-        c(obj);
-        return this;
+public final class zt5 extends v2 {
+    public final bu5 d;
+
+    public zt5(bu5 bu5Var, int i) {
+        super(bu5Var.size(), i);
+        this.d = bu5Var;
     }
 
-    public final mh9 f() {
-        this.c = true;
-        return cu5.o(this.b, this.a);
+    @Override
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class bkf extends psf {
+public abstract class bkf {
 }

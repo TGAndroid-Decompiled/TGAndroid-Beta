@@ -1,246 +1,91 @@
 package defpackage;
 
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class zr7 implements Runnable {
-    public final byte a;
-    public final zs7 b;
+public final class zr7 extends nk8 {
+    public ImageReceiver a;
+    public final int b;
+    public final ca7 c;
+    public final ms7 d;
 
-    public zr7(zs7 zs7Var, byte b) {
-        this.a = b;
-        this.b = zs7Var;
+    public zr7(ms7 ms7Var, int i, ca7 ca7Var) {
+        this.d = ms7Var;
+        this.b = i;
+        this.c = ca7Var;
     }
 
     @Override
-    public final void run() {
-        qad qadVar;
-        int i;
-        cp6 cp6Var;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        long j;
-        boolean z5;
-        vs7[] vs7VarArr;
-        at7 ad;
-        bt7[] bt7VarArr;
-        byte b = this.a;
-        boolean z6 = false;
-        boolean z7 = true;
-        zs7 zs7Var = this.b;
-        switch (b) {
-            case 0:
-                zs7Var.x0();
-                return;
-            case 1:
-                zs7Var.S = null;
-                zs7Var.s1(2, true);
-                return;
-            case 2:
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity != null) {
-                    qadVar = launchActivity.g1;
-                } else {
-                    qadVar = null;
+    public final void C() {
+        ImageReceiver imageReceiver = this.a;
+        if (imageReceiver != null) {
+            imageReceiver.v0(true, true);
+        }
+        this.a = null;
+    }
+
+    @Override
+    public final vk8 M(ca7 ca7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        lf0 lf0Var;
+        if (ca7Var != null) {
+            ms7 ms7Var = this.d;
+            is7[] is7VarArr = ms7Var.b;
+            int length = is7VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    break;
                 }
-                if ((qadVar == null || qadVar.c <= 0) && zs7Var.P != (i = zs7Var.Q)) {
-                    zs7Var.P = i;
-                    zs7Var.Z1(false);
-                    return;
-                }
-                return;
-            case 3:
-                zs7Var.S1();
-                return;
-            case 4:
-                zs7Var.l1();
-                return;
-            case 5:
-                zs7Var.e2();
-                zs7Var.V1(0);
-                zs7Var.b2(0, true);
-                zs7Var.D1(0);
-                zs7Var.B1(0);
-                return;
-            case 6:
-                zs7Var.e2();
-                zs7Var.V1(1);
-                zs7Var.b2(1, true);
-                zs7Var.D1(1);
-                zs7Var.B1(1);
-                return;
-            case 7:
-                zs7Var.getClass();
-                zs7Var.showDialog(new ys8((e) zs7Var, 3, true));
-                return;
-            case 8:
-                zs7Var.J0();
-                return;
-            case 9:
-                vs7[] vs7VarArr2 = zs7Var.b;
-                xd4 xd4Var = zs7Var.b0;
-                nd4[] nd4VarArr = zs7Var.Z;
-                if (zs7Var.getParentLayout() != null) {
-                    cp6Var = null;
-                    for (e eVar : zs7Var.getParentLayout().getFragmentStack()) {
-                        if (eVar instanceof cp6) {
-                            cp6Var = (cp6) eVar;
-                        }
-                    }
-                } else {
-                    cp6Var = null;
-                }
-                if (cp6Var != null && cp6Var.c0() == zs7Var) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (od4.e(cp6Var) && !od4.b(zs7Var)) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z && z2) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                xd4Var.c(z2, z3, z4, od4.l(zs7Var));
-                if (!z && zs7Var.d0) {
-                    xd4Var.b();
-                }
-                if (z && !zs7Var.d0) {
-                    for (bt7 bt7Var : zs7Var.s0) {
-                        if (bt7Var != null) {
-                            bt7Var.h = false;
-                        }
-                    }
-                }
-                zs7Var.d0 = z;
-                int i2 = 0;
-                boolean z8 = false;
-                while (i2 < nd4VarArr.length) {
-                    if (z2 && od4.d(vs7VarArr2[i2].g)) {
-                        z5 = z7;
-                    } else {
-                        z5 = z6;
-                    }
-                    z8 |= z5;
-                    if (z5) {
-                        bt7 g0 = zs7Var.g0(i2);
-                        ?? r12 = vs7VarArr2[i2].g;
-                        if (g0 != null && r12 != 0) {
-                            int paddingTop = r12.getPaddingTop();
-                            int height = r12.getHeight() - r12.getPaddingBottom();
-                            for (int i3 = z6; i3 < r12.getChildCount(); i3++) {
-                                View childAt = r12.getChildAt(i3);
-                                if ((childAt instanceof zb4) && childAt.getHeight() > 0) {
-                                    zb4 zb4Var = (zb4) childAt;
-                                    boolean z9 = z7;
-                                    if (!zb4Var.P) {
-                                        vs7VarArr = vs7VarArr2;
-                                        if (((Math.min(height, childAt.getBottom()) - Math.max(paddingTop, childAt.getTop())) << 1) >= childAt.getHeight() && (ad = zb4Var.getAd()) != null && !ad.k) {
-                                            ad.k = z9;
-                                            TLRPC.TL_messages_viewSponsoredMessage tL_messages_viewSponsoredMessage = new TLRPC.TL_messages_viewSponsoredMessage();
-                                            tL_messages_viewSponsoredMessage.random_id = ad.b.random_id;
-                                            ConnectionsManager.getInstance(g0.a).sendRequest(tL_messages_viewSponsoredMessage, null);
-                                        }
-                                        vs7VarArr2 = vs7VarArr;
-                                        z7 = true;
+                hs7 hs7Var = is7VarArr[i2].g;
+                if (hs7Var != null && hs7Var.H) {
+                    for (int i3 = 0; i3 < hs7Var.getChildCount(); i3++) {
+                        View childAt = hs7Var.getChildAt(i3);
+                        if (childAt instanceof oc4) {
+                            oc4 oc4Var = (oc4) childAt;
+                            ArrayList<ca7> media = oc4Var.getMedia();
+                            for (int i4 = 0; i4 < media.size(); i4++) {
+                                ca7 ca7Var2 = media.get(i4);
+                                if (ca7Var2.f1() == ca7Var.f1() && ca7.B0(ca7Var2.k) == ca7.B0(ca7Var.k)) {
+                                    ArrayList arrayList = oc4Var.M;
+                                    if (i4 >= 0 && i4 < arrayList.size()) {
+                                        lf0Var = (lf0) arrayList.get(i4);
+                                    } else {
+                                        lf0Var = null;
+                                    }
+                                    if (lf0Var != null && lf0Var.isAttachedToWindow() && lf0Var.getAlpha() > 0.0f) {
+                                        int[] iArr = new int[2];
+                                        lf0Var.getLocationInWindow(iArr);
+                                        vk8 vk8Var = new vk8();
+                                        vk8Var.b = iArr[0];
+                                        vk8Var.c = iArr[1];
+                                        vk8Var.d = hs7Var;
+                                        hs7Var.getLocationInWindow(iArr);
+                                        vk8Var.n = -iArr[1];
+                                        ImageReceiver imageReceiver = lf0Var.getImageReceiver();
+                                        vk8Var.a = imageReceiver;
+                                        vk8Var.e = imageReceiver.p();
+                                        vk8Var.h = vk8Var.a.z();
+                                        vk8Var.f = ca7.B0(ca7Var.k);
+                                        vk8Var.j = ms7Var.N0();
+                                        this.a = vk8Var.a;
+                                        return vk8Var;
                                     }
                                 }
-                                vs7VarArr = vs7VarArr2;
-                                vs7VarArr2 = vs7VarArr;
-                                z7 = true;
                             }
+                            continue;
                         }
                     }
-                    zs7Var.d2(i2);
-                    nd4VarArr[i2].a.b(z5);
-                    nd4VarArr[i2].a.c();
-                    i2++;
-                    vs7VarArr2 = vs7VarArr2;
-                    z6 = false;
-                    z7 = true;
+                    continue;
                 }
-                zr7 zr7Var = zs7Var.a0;
-                if (!z8 && !z3) {
-                    j = 400;
-                } else {
-                    j = 100;
-                }
-                bm.g3(zr7Var, j);
-                return;
-            case 10:
-                vs7[] vs7VarArr3 = zs7Var.b;
-                if (zs7Var.w0) {
-                    zs7Var.w0 = false;
-                    zs7Var.Y1(vs7VarArr3[0]);
-                    zs7Var.Y1(vs7VarArr3[1]);
-                    return;
-                }
-                return;
-            case 11:
-                zs7Var.n1();
-                return;
-            case 12:
-                zs7Var.m0(false);
-                return;
-            case 13:
-                if (zs7Var.q0) {
-                    zs7Var.q0 = false;
-                    zs7Var.p0 = false;
-                    zs7Var.Y1(zs7Var.b[0]);
-                    return;
-                }
-                return;
-            case 14:
-                zs7Var.getClass();
-                zs7Var.presentFragment(new xt7(new so4(zs7Var, (byte) 19)));
-                return;
-            case 15:
-                zs7Var.l0(true);
-                return;
-            case 16:
-                zs7Var.l0(false);
-                return;
-            case 17:
-                vs7[] vs7VarArr4 = zs7Var.b;
-                if (zs7Var.i0 != 0) {
-                    zs7Var.i0 = (byte) 0;
-                    zs7Var.Y1(vs7VarArr4[1]);
-                    HashSet hashSet = zs7Var.n0;
-                    if (hashSet != null) {
-                        if (hashSet.equals(zs7Var.U1())) {
-                            zs7Var.n0 = null;
-                            return;
-                        }
-                        us7 us7Var = vs7VarArr4[1].g;
-                        if (us7Var == null) {
-                            zs7Var.n0 = null;
-                            return;
-                        }
-                        us7Var.animate().cancel();
-                        us7Var.animate().alpha(0.0f).setDuration(160L).setInterpolator(t63.g).withEndAction(new sk7(zs7Var, us7Var, (byte) 11)).start();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                zs7Var.I.setVisibility(8);
-                return;
+                i2++;
+            }
         }
+        return null;
+    }
+
+    @Override
+    public final void Y(hw1 hw1Var) {
+        this.d.G1(hw1Var, this.b, this.c);
     }
 }

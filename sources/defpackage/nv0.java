@@ -36,52 +36,52 @@ public final class nv0 implements RequestDelegate {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                bm.f3(new ou((zw0) obj4, (String) obj, tLObject, tL_error, this.b, (vw0) obj2, (xw0) obj3));
+                am.f3(new ou((zw0) obj4, (String) obj, tLObject, tL_error, this.b, (uw0) obj2, (ww0) obj3));
                 return;
             case 1:
-                bm.f3(new of(tLObject, this.b, (de) obj4, (Context) obj, (iwb) obj2, (th5) obj3));
+                am.f3(new nf(tLObject, this.b, (ce) obj4, (Context) obj, (ewb) obj2, (th5) obj3));
                 return;
             case 2:
-                bm.f3(new of((ue2) obj4, this.b, tLObject, (yt0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
+                am.f3(new nf((te2) obj4, this.b, tLObject, (yt0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
                 return;
             case 3:
-                bm.f3(new ou(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (yo1) obj3));
+                am.f3(new ou(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (wo1) obj3));
                 return;
             case 4:
-                bm.f3(new ou((de) obj4, (u11) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
+                am.f3(new ou((ce) obj4, (u11) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
                 return;
             case 5:
-                String str = LaunchActivity.C1;
-                bm.f3(new ou((LaunchActivity) obj4, tLObject, (u11) obj2, tL_error, (xi7) obj3, this.b, (String) obj, (byte) 9));
+                String str = LaunchActivity.D1;
+                am.f3(new ou((LaunchActivity) obj4, tLObject, (u11) obj2, tL_error, (li7) obj3, this.b, (String) obj, (byte) 9));
                 return;
             case 6:
-                String str2 = LaunchActivity.C1;
-                bm.f3(new ou((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (g76) obj3, this.b, (String) obj));
+                String str2 = LaunchActivity.D1;
+                am.f3(new ou((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (b76) obj3, this.b, (String) obj));
                 return;
             case 7:
-                String str3 = LaunchActivity.C1;
-                bm.f3(new ou((LaunchActivity) obj4, tL_error, tLObject, this.b, (de) obj2, (g76) obj3, (String) obj));
+                String str3 = LaunchActivity.D1;
+                am.f3(new ou((LaunchActivity) obj4, tL_error, tLObject, this.b, (ce) obj2, (b76) obj3, (String) obj));
                 return;
             case 8:
-                bm.f3(new ou((g77) obj4, this.b, (ArrayList) obj, (wn6) obj2, tL_error, tLObject, (xi7) obj3));
+                am.f3(new ou((u67) obj4, this.b, (ArrayList) obj, (vn6) obj2, tL_error, tLObject, (li7) obj3));
                 return;
             case 9:
-                bm.f3(new of(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (mu1) obj2, (jq5) obj3, (byte) 8));
+                am.f3(new nf(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (ju1) obj2, (iq5) obj3, (byte) 8));
                 return;
             case 10:
-                bm.f3(new of((wq8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
+                am.f3(new nf((mq8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
                 return;
             case 11:
-                bm.f3(new of((l61) obj4, tLObject, (vy0[]) obj, (iwb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                am.f3(new nf((l61) obj4, tLObject, (vy0[]) obj, (ewb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 return;
             case 12:
-                bm.f3(new md7((l61) obj4, (vy0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 28));
+                am.f3(new ad7((l61) obj4, (vy0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 28));
                 return;
             case 13:
-                bm.f3(new ou((de) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
+                am.f3(new ou((ce) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 return;
             default:
-                bm.f3(new of((hgb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                am.f3(new nf((cgb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 return;
         }
     }
@@ -95,18 +95,18 @@ public final class nv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public nv0(l61 l61Var, vy0[] vy0VarArr, iwb iwbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public nv0(l61 l61Var, vy0[] vy0VarArr, ewb ewbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = l61Var;
         this.d = vy0VarArr;
-        this.e = iwbVar;
+        this.e = ewbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public nv0(hgb hgbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public nv0(cgb cgbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = hgbVar;
+        this.c = cgbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -131,12 +131,12 @@ public final class nv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public nv0(LaunchActivity launchActivity, int i, de deVar, g76 g76Var, String str) {
+    public nv0(LaunchActivity launchActivity, int i, ce ceVar, b76 b76Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
-        this.e = deVar;
-        this.f = g76Var;
+        this.e = ceVar;
+        this.f = b76Var;
         this.d = str;
     }
 

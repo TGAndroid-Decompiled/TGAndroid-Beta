@@ -1,16 +1,16 @@
 package defpackage;
-public final class wl2 extends vo6 {
+public final class wl2 extends uo6 {
     public final byte g;
     public String h;
 
     @Override
-    public final void a(ozd ozdVar) {
+    public final void a(hzd hzdVar) {
         switch (this.g) {
             case 0:
-                ozdVar.c(this);
+                hzdVar.c(this);
                 return;
             default:
-                ozdVar.q(this);
+                hzdVar.q(this);
                 return;
         }
     }

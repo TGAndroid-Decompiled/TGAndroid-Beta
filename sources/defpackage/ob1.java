@@ -25,7 +25,7 @@ public final class ob1 implements Runnable {
                 if (cameraView != null && cameraView.getCameraSession() != null) {
                     CameraController.getInstance().stopPreview(wb1Var.d.getCameraSession());
                 }
-                bm.f3(new ob1(wb1Var, (byte) 5));
+                am.f3(new ob1(wb1Var, (byte) 5));
                 return;
             case 1:
                 float f2 = wb1Var.a0;
@@ -42,21 +42,21 @@ public final class ob1 implements Runnable {
                     wb1Var.Z = ofFloat;
                     ofFloat.addUpdateListener(new pb1(wb1Var, (byte) 0));
                     wb1Var.Z.setDuration(Math.abs(wb1Var.a0 - wb1Var.b0) * 300.0f);
-                    wb1Var.Z.setInterpolator(t63.f);
+                    wb1Var.Z.setInterpolator(r63.f);
                     wb1Var.Z.start();
-                    fya fyaVar = wb1Var.c0;
-                    if (fyaVar != null) {
-                        fyaVar.d();
+                    zxa zxaVar = wb1Var.c0;
+                    if (zxaVar != null) {
+                        zxaVar.d();
                     }
                     boolean z = wb1Var.P;
                     float f3 = wb1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    fya fyaVar2 = new fya(new fo4(f3 * 500.0f));
-                    wb1Var.c0 = fyaVar2;
-                    fyaVar2.b(new qb1(wb1Var, (byte) 0));
-                    wb1Var.c0.m = new gya(500.0f);
+                    zxa zxaVar2 = new zxa(new eo4(f3 * 500.0f));
+                    wb1Var.c0 = zxaVar2;
+                    zxaVar2.b(new qb1(wb1Var, (byte) 0));
+                    wb1Var.c0.m = new aya(500.0f);
                     wb1Var.c0.m.a(1.0f);
                     wb1Var.c0.m.b(500.0f);
                     wb1Var.c0.h();
@@ -69,7 +69,7 @@ public final class ob1 implements Runnable {
                     wb1Var.P = false;
                     wb1Var.f0.run();
                     if (!wb1Var.P) {
-                        bm.g3(new ob1(wb1Var, (byte) 1), 500L);
+                        am.g3(new ob1(wb1Var, (byte) 1), 500L);
                         return;
                     }
                     return;
@@ -78,7 +78,7 @@ public final class ob1 implements Runnable {
             case 3:
                 CameraView cameraView2 = wb1Var.d;
                 if (cameraView2 != null) {
-                    wb1Var.h0(cameraView2.getTextureView().getBitmap());
+                    wb1Var.i0(cameraView2.getTextureView().getBitmap());
                     return;
                 }
                 return;
@@ -88,24 +88,24 @@ public final class ob1 implements Runnable {
             case 5:
                 vb1 vb1Var = wb1Var.O;
                 if (vb1Var != null) {
-                    vb1Var.C(wb1Var.T);
+                    vb1Var.A(wb1Var.T);
                 }
                 wb1Var.finishFragment();
                 return;
             case 6:
-                wb1Var.d0();
+                wb1Var.e0();
                 return;
             case 7:
-                wb1Var.W = new wl8((byte) 4);
+                wb1Var.W = new tf8((byte) 7);
                 Context context = a.b;
                 ?? obj = new Object();
                 obj.a = 256;
-                wb1Var.X = new ig0(new ipd(context, (v5f) obj));
+                wb1Var.X = new ig0(new bpd(context, (m5f) obj));
                 return;
             default:
                 if (wb1Var.h.getTag() != null) {
                     wb1Var.h.setTag(null);
-                    wb1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(t63.f).start();
+                    wb1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(r63.f).start();
                     return;
                 }
                 return;

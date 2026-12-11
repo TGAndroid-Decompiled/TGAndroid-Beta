@@ -1,17 +1,26 @@
 package defpackage;
-public final class pme implements sy7 {
-    public static final pme a = new Object();
-
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+public abstract class pme {
+    public static oz2 a(oz2 oz2Var, pz2 pz2Var) {
+        pz2Var.getClass();
+        if (fx5.a(oz2Var.getKey(), pz2Var)) {
+            return oz2Var;
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+    public static qz2 b(oz2 oz2Var, pz2 pz2Var) {
+        pz2Var.getClass();
+        if (fx5.a(oz2Var.getKey(), pz2Var)) {
+            return e54.a;
         }
-        throw new ClassCastException();
+        return oz2Var;
+    }
+
+    public static qz2 c(oz2 oz2Var, qz2 qz2Var) {
+        qz2Var.getClass();
+        if (qz2Var == e54.a) {
+            return oz2Var;
+        }
+        return (qz2) qz2Var.fold(oz2Var, new xo2((byte) 1));
     }
 }

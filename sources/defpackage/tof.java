@@ -1,10 +1,16 @@
 package defpackage;
-public final class tof {
-    public final ijf a;
-    public final jqf b;
 
-    public tof(yxa yxaVar) {
-        this.a = (ijf) yxaVar.b;
-        this.b = (jqf) yxaVar.c;
+import android.os.Build;
+public abstract class tof {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
     }
 }

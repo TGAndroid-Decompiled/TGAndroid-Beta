@@ -1,5 +1,5 @@
 package defpackage;
-public final class fb5 extends uf9 {
+public final class fb5 extends lf9 {
     public int e;
     public int f;
 

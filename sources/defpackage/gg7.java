@@ -1,75 +1,73 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gg7 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
+public final class gg7 implements qkc {
+    public final byte a = 0;
+    public final boolean b;
+    public final long c;
+    public final nu7 d;
     public final Object e;
     public final Object f;
 
-    public gg7(q5b q5bVar, TLObject tLObject, xi7 xi7Var, TLRPC.TL_error tL_error, long j) {
-        this.a = (byte) 20;
-        this.e = q5bVar;
-        this.c = tLObject;
-        this.d = xi7Var;
-        this.f = tL_error;
-        this.b = j;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gg7.a():void");
+    public gg7(li7 li7Var, long j, e eVar, TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights, boolean z) {
+        this.d = li7Var;
+        this.c = j;
+        this.e = eVar;
+        this.f = tL_messages_editChatDefaultBannedRights;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gg7.run():void");
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.f;
+        boolean z = this.b;
+        Object obj4 = this.e;
+        nu7 nu7Var = this.d;
+        switch (b) {
+            case 0:
+                li7 li7Var = (li7) nu7Var;
+                e eVar = (e) obj4;
+                TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights = (TLRPC.TL_messages_editChatDefaultBannedRights) obj3;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    li7Var.getClass();
+                    am.g3(new id7(li7Var, this.c, (byte) 20), 1000L);
+                    return;
+                }
+                ck.c0(li7Var.currentAccount, tL_error, eVar, tL_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
+                return;
+            default:
+                p2d p2dVar = (p2d) nu7Var;
+                String str = (String) obj4;
+                c cVar = (c) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (str2 != null) {
+                    p2dVar.e0.setLoading(false);
+                    m41.b0(p2dVar).f0(str2, false);
+                    return;
+                }
+                wallettransaction.peer = c.h(p2dVar.f, p2dVar.h, p2dVar.n);
+                wallettransaction.comment = str;
+                wallettransaction.comment_encrypted = z;
+                wallettransaction.date = p2dVar.getConnectionsManager().getCurrentTime();
+                am.w1(p2dVar.I);
+                hzc.M0(p2dVar.getParentActivity(), p2dVar.getCurrentAccount(), wallettransaction, new g2d(p2dVar, cVar, this.c, (byte) 1), new e2d(p2dVar, (byte) 4), p2dVar.o0(), null, p2dVar.getResourceProvider());
+                am.g3(new c2d(p2dVar, (byte) 3), 1000L);
+                return;
+        }
     }
 
-    public gg7(tu0 tu0Var, de deVar, TLObject tLObject, long j, glc glcVar) {
-        this.a = (byte) 1;
-        this.d = tu0Var;
-        this.e = deVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = glcVar;
-    }
-
-    public gg7(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public gg7(Object obj, Object obj2, long j, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public gg7(Object obj, Object obj2, Object obj3, long j, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.b = j;
-        this.f = obj4;
-    }
-
-    public gg7(Object obj, Object obj2, Object obj3, Object obj4, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-        this.b = j;
+    public gg7(p2d p2dVar, String str, boolean z, c cVar, long j) {
+        this.d = p2dVar;
+        this.e = str;
+        this.b = z;
+        this.f = cVar;
+        this.c = j;
     }
 }

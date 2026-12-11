@@ -1,12 +1,17 @@
 package defpackage;
-public final class ete {
-    public final Long a;
-    public final wue b;
-    public final Boolean c;
+public final class ete implements fy7 {
+    public static final ete a = new Object();
 
-    public ete(z0e z0eVar) {
-        this.a = (Long) z0eVar.b;
-        this.b = (wue) z0eVar.c;
-        this.c = (Boolean) z0eVar.d;
+    static {
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

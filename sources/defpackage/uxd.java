@@ -1,17 +1,15 @@
 package defpackage;
-public final class uxd implements sy7 {
-    public static final uxd a = new Object();
+public final class uxd {
+    public static final uxd a;
+    public static final uxd[] b;
 
     static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new uxd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static uxd[] values() {
+        return (uxd[]) b.clone();
     }
 }

@@ -1,72 +1,59 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 public final class fd implements Runnable {
     public final byte a;
-    public final de b;
+    public final View b;
 
-    public fd(de deVar, byte b) {
+    public fd(View view, byte b) {
         this.a = b;
-        this.b = deVar;
+        this.b = view;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        de deVar = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                deVar.dismiss();
-                return;
-            case 1:
-                if (!deVar.isShowing()) {
-                    try {
-                        deVar.show();
-                        return;
-                    } catch (Exception unused) {
+                if (view instanceof hvb) {
+                    hvb hvbVar = (hvb) view;
+                    if (!hvbVar.a) {
+                        hvbVar.a = true;
+                        hvbVar.invalidate();
                         return;
                     }
+                    return;
                 }
+                return;
+            case 1:
+                view.setBackgroundDrawable(null);
                 return;
             case 2:
-                int i = de.k1;
-                deVar.c();
+            case 4:
+                view.callOnClick();
                 return;
             case 3:
-                try {
-                    deVar.dismiss();
-                    return;
-                } catch (Exception e) {
-                    mf4.g(e, true);
-                    return;
-                }
-            case 4:
-                deVar.dismiss();
+                view.performClick();
                 return;
             case 5:
-                deVar.dismiss();
+                view.invalidate();
                 return;
             case 6:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    deVar.dismiss();
-                    return;
-                } catch (Exception e2) {
-                    mf4.g(e2, true);
-                    return;
-                }
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
+                return;
+            case 7:
+                uma.H(0);
+                ((avb) view).c.c(jh6.M0(2131743973, null), true, true);
+                return;
+            case 8:
+                uma.H(1);
+                ((avb) view).c.c(jh6.M0(2131743972, null), true, true);
+                return;
             default:
-                deVar.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    e41 Q = m41.b0(S).Q(2131624012, 36, kh6.M0(2131748287, null));
-                    Q.u = true;
-                    Q.j();
-                    return;
-                }
+                uma.H(2);
+                ((avb) view).c.c(jh6.M0(2131743971, null), true, true);
                 return;
         }
     }

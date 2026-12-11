@@ -1,186 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class zxb extends hf9 {
-    public boolean g3;
-    public float h3;
-    public final dzb i3;
+import org.telegram.ui.Components.p;
+public final class zxb implements View.OnClickListener {
+    public final byte a;
+    public int b = 0;
+    public final zyb c;
 
-    public zxb(dzb dzbVar, Context context) {
-        super(context, null);
-        this.i3 = dzbVar;
+    public zxb(zyb zybVar, byte b) {
+        this.a = b;
+        this.c = zybVar;
     }
 
     @Override
-    public final boolean K0(View view) {
-        ig9 U;
-        zxb zxbVar = this.i3.w0;
-        View G = zxbVar.G(view);
-        if (G == null) {
-            U = null;
-        } else {
-            U = zxbVar.U(G);
-        }
-        if (U != null && U.f == 2) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ig9 U;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (view instanceof vd2) {
-            vd2 vd2Var = (vd2) view;
-            vd2Var.getMessageObject();
-            ImageReceiver avatarImage = vd2Var.getAvatarImage();
-            if (avatarImage != null) {
-                int top = view.getTop();
-                boolean I2 = vd2Var.I2();
-                dzb dzbVar = this.i3;
-                if (I2 && (U = dzbVar.w0.U(view)) != null) {
-                    if (dzbVar.w0.L(U.b() - 1) != null) {
-                        avatarImage.M0 = -bm.M(1000.0f);
-                        avatarImage.h(canvas, null);
-                        return drawChild;
-                    }
-                }
-                float translationX = vd2Var.getTranslationX();
-                int layoutHeight = vd2Var.getLayoutHeight() + view.getTop();
-                int measuredHeight = dzbVar.w0.getMeasuredHeight() - dzbVar.w0.getPaddingBottom();
-                if (layoutHeight > measuredHeight) {
-                    layoutHeight = measuredHeight;
-                }
-                if (vd2Var.J2() && (r11 = dzbVar.w0.U(view)) != null) {
-                    int i = 0;
-                    while (i < 20) {
-                        i++;
-                        ig9 U2 = dzbVar.w0.L(U2.b() + 1);
-                        if (U2 == null) {
-                            break;
-                        }
-                        View view2 = U2.a;
-                        int top2 = view2.getTop();
-                        if (layoutHeight - bm.M(48.0f) < view2.getBottom()) {
-                            translationX = Math.min(view2.getTranslationX(), translationX);
-                        }
-                        if ((view2 instanceof vd2) && ((vd2) view2).J2()) {
-                            top = top2;
-                        } else {
-                            top = top2;
-                            break;
+    public final void onClick(View view) {
+        byte b = this.a;
+        zyb zybVar = this.c;
+        switch (b) {
+            case 0:
+                zybVar.H0.setRotation(this.b);
+                this.b -= 45;
+                zybVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(r63.g).start();
+                pyb[] pybVarArr = zybVar.y0;
+                pyb pybVar = pybVarArr[0];
+                if (pybVar != null) {
+                    Drawable background = pybVar.getBackground();
+                    if (background instanceof xm7) {
+                        ((xm7) background).x(false);
+                    } else {
+                        hwb hwbVar = zybVar.w;
+                        if (zybVar.b == 2) {
+                            zybVar.j1 += 45;
+                            while (true) {
+                                int i = zybVar.j1;
+                                if (i >= 360) {
+                                    zybVar.j1 = i - 360;
+                                } else {
+                                    zybVar.g1(zybVar.b1, 0, true);
+                                }
+                            }
+                        } else if (hwbVar != null) {
+                            hwbVar.n += 45;
+                            while (true) {
+                                int i2 = hwbVar.n;
+                                if (i2 >= 360) {
+                                    hwbVar.n = i2 - 360;
+                                } else {
+                                    jwb.t1(false, false);
+                                }
+                            }
                         }
                     }
                 }
-                if (layoutHeight - bm.M(48.0f) < top) {
-                    layoutHeight = bm.M(48.0f) + top;
-                }
-                int i2 = (translationX > 0.0f ? 1 : (translationX == 0.0f ? 0 : -1));
-                if (i2 != 0) {
-                    canvas.save();
-                    canvas.translate(translationX, 0.0f);
-                }
-                avatarImage.M0 = layoutHeight - bm.M(44.0f);
-                avatarImage.h(canvas, null);
-                if (i2 != 0) {
-                    canvas.restore();
-                }
-            }
-        }
-        return drawChild;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i3.X0();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        dzb dzbVar = this.i3;
-        if (action == 1) {
-            if (!dzbVar.t0 && (dzbVar.D1 instanceof g5d) && dzbVar.N0[0].getVisibility() == 0) {
-                dzbVar.k1(0, false, true);
-            }
-            dzbVar.t0 = false;
-        }
-        if (dzbVar.c2) {
-            if (motionEvent.getAction() == 0) {
-                this.h3 = motionEvent.getX();
-                motionEvent.getY();
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                this.g3 = true;
-            } else if (motionEvent.getAction() == 2) {
-                if (!this.g3 && Math.abs(this.h3 - motionEvent.getX()) > bm.e) {
-                    if (getParent() != null) {
-                        getParent().requestDisallowInterceptTouchEvent(true);
+                pyb pybVar2 = pybVarArr[1];
+                if (pybVar2 != null) {
+                    Drawable background2 = pybVar2.getBackground();
+                    if (background2 instanceof xm7) {
+                        ((xm7) background2).x(false);
+                        return;
                     }
-                    this.g3 = true;
+                    return;
                 }
-            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-                this.g3 = false;
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
+                return;
+            default:
+                wvb wvbVar = zybVar.T;
+                zybVar.I0.setRotation(this.b);
+                this.b -= 45;
+                zybVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(r63.g).start();
+                hwb hwbVar2 = zybVar.w;
+                if (hwbVar2.i) {
+                    if (wvbVar.j() != null) {
+                        wvbVar.j().x(false);
+                        return;
+                    }
+                    return;
                 }
-            }
-            dzbVar.U1.a(motionEvent);
-        }
-        if (!this.g3 && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void r1(View view, float f, float f2, boolean z) {
-        if (z && (view instanceof vd2) && !((vd2) view).C2(f)) {
-            return;
-        }
-        super.r1(view, f, f2, z);
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        dzb dzbVar = this.i3;
-        int i = 0;
-        if (dzbVar.L0 != null) {
-            int i2 = 0;
-            while (true) {
-                j4d[] j4dVarArr = dzbVar.L0;
-                if (i2 >= j4dVarArr.length) {
-                    break;
+                int i3 = hwbVar2.h;
+                int i4 = hwbVar2.e;
+                if (i3 != 0) {
+                    if (i4 == 0) {
+                        i4 = hwbVar2.c;
+                    }
+                    hwbVar2.e = hwbVar2.f;
+                    hwbVar2.f = hwbVar2.g;
+                    hwbVar2.g = i3;
+                    hwbVar2.h = i4;
+                    i3 = i4;
+                } else {
+                    if (i4 == 0) {
+                        i4 = hwbVar2.c;
+                    }
+                    hwbVar2.e = hwbVar2.f;
+                    hwbVar2.f = hwbVar2.g;
+                    hwbVar2.g = i4;
                 }
-                j4dVarArr[i2].invalidate();
-                i2++;
-            }
-        }
-        if (dzbVar.M0 != null) {
-            while (true) {
-                j4d[] j4dVarArr2 = dzbVar.M0;
-                if (i >= j4dVarArr2.length) {
-                    break;
+                zybVar.X.e(i3, 3);
+                zybVar.X.e(hwbVar2.g, 2);
+                zybVar.X.e(hwbVar2.f, 1);
+                p pVar = zybVar.X;
+                int i5 = hwbVar2.e;
+                if (i5 == 0) {
+                    i5 = hwbVar2.c;
                 }
-                j4dVarArr2[i].invalidate();
-                i++;
-            }
-        }
-        cyb cybVar = dzbVar.F0;
-        if (cybVar != null) {
-            cybVar.invalidate();
-        }
-        cyb cybVar2 = dzbVar.G0;
-        if (cybVar2 != null) {
-            cybVar2.invalidate();
+                pVar.e(i5, 0);
+                zybVar.M0[1].b(0, hwbVar2.e);
+                zybVar.M0[1].b(1, hwbVar2.f);
+                zybVar.M0[1].b(2, hwbVar2.g);
+                zybVar.M0[1].b(3, hwbVar2.h);
+                jwb.t1(true, true);
+                zybVar.w0.m1();
+                return;
         }
     }
 }

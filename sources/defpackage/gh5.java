@@ -10,9 +10,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
-public abstract class gh5 extends FrameLayout implements fwb {
-    public qua a;
-    public qua b;
+public abstract class gh5 extends FrameLayout implements bwb {
+    public kua a;
+    public kua b;
     public ImageView c;
     public ImageView d;
     public byte e;
@@ -22,31 +22,31 @@ public abstract class gh5 extends FrameLayout implements fwb {
     public Paint r;
 
     public final void a(int i, int i2) {
-        qua quaVar = this.a;
-        lxb.q(quaVar);
+        kua kuaVar = this.a;
+        hxb.q(kuaVar);
         ImageView imageView = this.c;
-        lxb.q(imageView);
-        quaVar.setTextColor(i2);
-        quaVar.setTag(null);
+        hxb.q(imageView);
+        kuaVar.setTextColor(i2);
+        kuaVar.setTag(null);
         imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
         imageView.setTag(null);
     }
 
     public final void b(int i, String str, boolean z) {
         this.a.l(str, false);
-        qua quaVar = this.b;
-        quaVar.l(null, false);
+        kua kuaVar = this.b;
+        kuaVar.l(null, false);
         ImageView imageView = this.c;
         imageView.setImageResource(i);
         imageView.setVisibility(0);
-        quaVar.setVisibility(8);
+        kuaVar.setVisibility(8);
         this.d.setVisibility(8);
-        imageView.setPadding(0, bm.M(7.0f), 0, 0);
+        imageView.setPadding(0, am.M(7.0f), 0, 0);
         this.f = z;
         setWillNotDraw(!z);
     }
 
-    public qua getTextView() {
+    public kua getTextView() {
         return this.a;
     }
 
@@ -54,7 +54,7 @@ public abstract class gh5 extends FrameLayout implements fwb {
         return this.d;
     }
 
-    public qua getValueTextView() {
+    public kua getValueTextView() {
         return this.b;
     }
 
@@ -66,7 +66,7 @@ public abstract class gh5 extends FrameLayout implements fwb {
         ImageView imageView = this.c;
         if (this.f) {
             float f2 = 20.0f;
-            if (kh6.a0) {
+            if (jh6.a0) {
                 M = 0.0f;
             } else {
                 if (imageView.getVisibility() == 0) {
@@ -74,16 +74,16 @@ public abstract class gh5 extends FrameLayout implements fwb {
                 } else {
                     f = 20.0f;
                 }
-                M = bm.M(f);
+                M = am.M(f);
             }
             float f3 = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (kh6.a0) {
+            if (jh6.a0) {
                 if (imageView.getVisibility() == 0) {
                     f2 = 68.0f;
                 }
-                i = bm.M(f2);
+                i = am.M(f2);
             } else {
                 i = 0;
             }
@@ -115,52 +115,52 @@ public abstract class gh5 extends FrameLayout implements fwb {
         float f2;
         byte b = this.n;
         byte b2 = this.e;
-        qua quaVar = this.a;
+        kua kuaVar = this.a;
         ImageView imageView = this.d;
         ImageView imageView2 = this.c;
         int i6 = i4 - i2;
         int i7 = i3 - i;
-        qua quaVar2 = this.b;
-        int textHeight = (i6 - quaVar2.getTextHeight()) / 2;
-        if (kh6.a0) {
-            i5 = bm.M(b2);
+        kua kuaVar2 = this.b;
+        int textHeight = (i6 - kuaVar2.getTextHeight()) / 2;
+        if (jh6.a0) {
+            i5 = am.M(b2);
         } else {
             i5 = 0;
         }
-        quaVar2.layout(i5, textHeight, quaVar2.getMeasuredWidth() + i5, quaVar2.getMeasuredHeight() + textHeight);
-        int textHeight2 = (i6 - quaVar.getTextHeight()) / 2;
-        if (kh6.a0) {
-            int measuredWidth3 = getMeasuredWidth() - quaVar.getMeasuredWidth();
+        kuaVar2.layout(i5, textHeight, kuaVar2.getMeasuredWidth() + i5, kuaVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i6 - kuaVar.getTextHeight()) / 2;
+        if (jh6.a0) {
+            int measuredWidth3 = getMeasuredWidth() - kuaVar.getMeasuredWidth();
             if (imageView2.getVisibility() == 0) {
                 f2 = this.h;
             } else {
                 f2 = b2;
             }
-            M = measuredWidth3 - bm.M(f2);
+            M = measuredWidth3 - am.M(f2);
         } else {
             if (imageView2.getVisibility() == 0) {
                 f = this.h;
             } else {
                 f = b2;
             }
-            M = bm.M(f);
+            M = am.M(f);
         }
-        quaVar.layout(M, textHeight2, quaVar.getMeasuredWidth() + M, quaVar.getMeasuredHeight() + textHeight2);
+        kuaVar.layout(M, textHeight2, kuaVar.getMeasuredWidth() + M, kuaVar.getMeasuredHeight() + textHeight2);
         if (imageView2.getVisibility() == 0) {
-            int M2 = bm.M(5.0f);
-            if (!kh6.a0) {
-                measuredWidth2 = bm.M(b);
+            int M2 = am.M(5.0f);
+            if (!jh6.a0) {
+                measuredWidth2 = am.M(b);
             } else {
-                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - bm.M(b);
+                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - am.M(b);
             }
             imageView2.layout(measuredWidth2, M2, imageView2.getMeasuredWidth() + measuredWidth2, imageView2.getMeasuredHeight() + M2);
         }
         if (imageView.getVisibility() == 0) {
             int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
-            if (kh6.a0) {
-                measuredWidth = bm.M(23.0f);
+            if (jh6.a0) {
+                measuredWidth = am.M(23.0f);
             } else {
-                measuredWidth = (i7 - imageView.getMeasuredWidth()) - bm.M(23.0f);
+                measuredWidth = (i7 - imageView.getMeasuredWidth()) - am.M(23.0f);
             }
             imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
         }
@@ -170,11 +170,11 @@ public abstract class gh5 extends FrameLayout implements fwb {
     public void onMeasure(int i, int i2) {
         ImageView imageView = this.d;
         int size = View.MeasureSpec.getSize(i);
-        int M = bm.M(48.0f);
-        qua quaVar = this.b;
+        int M = am.M(48.0f);
+        kua kuaVar = this.b;
         byte b = this.e;
-        quaVar.measure(js8.f(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - bm.M(b + 71)) - quaVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
+        kuaVar.measure(zr8.f(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(am.M(20.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - am.M(b + 71)) - kuaVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(am.M(20.0f), 1073741824));
         ImageView imageView2 = this.c;
         if (imageView2.getVisibility() == 0) {
             imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
@@ -182,7 +182,7 @@ public abstract class gh5 extends FrameLayout implements fwb {
         if (imageView.getVisibility() == 0) {
             imageView.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
         }
-        setMeasuredDimension(size, bm.M(50.0f) + (this.f ? 1 : 0));
+        setMeasuredDimension(size, am.M(50.0f) + (this.f ? 1 : 0));
     }
 
     public void setOffsetFromImage(int i) {
@@ -190,18 +190,18 @@ public abstract class gh5 extends FrameLayout implements fwb {
     }
 
     public void setTextColor(int i) {
-        qua quaVar = this.a;
-        lxb.q(quaVar);
-        quaVar.setTextColor(i);
+        kua kuaVar = this.a;
+        hxb.q(kuaVar);
+        kuaVar.setTextColor(i);
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.r.setColor(nwb.x0(null, nwb.Vg, false));
+            this.r.setColor(jwb.x0(null, jwb.Vg, false));
             invalidate();
         } catch (Exception e) {
-            mf4.g(e, true);
+            lf4.g(e, true);
         }
     }
 

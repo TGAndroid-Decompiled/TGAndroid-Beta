@@ -1,185 +1,90 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ProfileActivity;
-public final class x09 extends View {
-    public static final String[] s = {"🎉", "🎆", "🎈"};
-    public final ProfileActivity a;
-    public u09 b;
-    public u09 c;
-    public final PointF d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public long n;
-    public boolean r;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class x09 implements kqc {
+    public final e19 a;
 
-    public x09(ProfileActivity profileActivity, u09 u09Var) {
-        super(profileActivity.getParentActivity());
-        this.d = new PointF();
-        this.h = 1.0f;
-        this.r = false;
-        this.a = profileActivity;
-        this.b = u09Var;
+    public x09(e19 e19Var) {
+        this.a = e19Var;
     }
 
-    public final boolean a() {
-        u09 u09Var = this.b;
-        if (!u09Var.b || this.h < 1.0f) {
-            return false;
+    @Override
+    public final void a(int i) {
+        boolean z;
+        e19 e19Var = this.a;
+        int i2 = e19Var.p1;
+        int i3 = 0;
+        if (i >= i2) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (u09Var.c.y() != null) {
-            this.b.c.y().J(0, false, false);
-            this.b.c.y().D(true);
+        if (i != i2) {
+            e19Var.p1 = i;
         }
-        this.r = true;
-        this.h = 0.0f;
-        invalidate();
-        return true;
-    }
-
-    public final void b(u09 u09Var) {
-        if (this.b != u09Var && u09Var != null) {
-            ArrayList arrayList = u09Var.e;
-            if (this.r) {
-                this.c = u09Var;
-                return;
+        th7 th7Var = e19Var.T0;
+        if (th7Var != null) {
+            d19 d19Var = e19Var.E0;
+            if (d19Var != null) {
+                i3 = d19Var.j();
             }
-            if (this.f) {
-                for (int i = 0; i < this.b.e.size(); i++) {
-                    ((w09) this.b.e.get(i)).p0(null);
-                }
-                this.f = false;
-            }
-            u09 u09Var2 = this.b;
-            ArrayList arrayList2 = u09Var2.j;
-            arrayList2.remove(this);
-            if (arrayList2.isEmpty() && u09Var2.i) {
-                u09Var2.b(true);
-                u09Var2.i = false;
-            }
-            this.b = u09Var;
-            if (!this.f) {
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((w09) arrayList.get(i2)).p0(this);
-                }
-                this.f = true;
-            }
+            th7Var.b(i - i3, z);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.j.add(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.f) {
-            for (int i = 0; i < this.b.e.size(); i++) {
-                ((w09) this.b.e.get(i)).p0(null);
+    public final void b(float f, int i, int i2) {
+        vs5 vs5Var;
+        e19 e19Var = this.a;
+        e19Var.B(f, i);
+        if (i2 == 0) {
+            int k = e19Var.E0.k(i);
+            if (e19Var.j1) {
+                k--;
             }
-            this.f = false;
-        }
-        u09 u09Var = this.b;
-        ArrayList arrayList = u09Var.j;
-        arrayList.remove(this);
-        if (arrayList.isEmpty() && u09Var.i) {
-            u09Var.b(true);
-            u09Var.i = false;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.b.b) {
-            boolean z = true;
-            if (!this.f) {
-                for (int i = 0; i < this.b.e.size(); i++) {
-                    ((w09) this.b.e.get(i)).p0(this);
-                }
-                this.f = true;
-                if (!this.e) {
-                    this.e = true;
-                    post(new mk8(this, (byte) 25));
-                }
-            }
-            if (!this.r) {
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            this.h = Utilities.i(this.h + (((float) Utilities.k(currentTimeMillis - this.n, 20L, 0L)) / 4200.0f), 1.0f, 0.0f);
-            this.n = currentTimeMillis;
-            ProfileActivity profileActivity = this.a;
-            dy8 dy8Var = profileActivity.a;
-            int i2 = profileActivity.V2;
-            PointF pointF = this.d;
-            float f = 2.0f;
-            if (i2 >= 0) {
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= dy8Var.getChildCount()) {
-                        break;
+            e19Var.getCurrentItemView();
+            int childCount = e19Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = e19Var.getChildAt(i3);
+                if (childAt instanceof lf0) {
+                    d19 d19Var = e19Var.E0;
+                    int k2 = d19Var.k(d19Var.d.indexOf(childAt));
+                    if (e19Var.j1) {
+                        k2--;
                     }
-                    View childAt = dy8Var.getChildAt(i3);
-                    if (i2 == RecyclerView.S(childAt) && (childAt instanceof qtb)) {
-                        dya dyaVar = ((qtb) childAt).a;
-                        pointF.set(dyaVar.getX() + childAt.getX() + dy8Var.getX() + bm.M(12.0f), (dyaVar.getMeasuredHeight() / 2.0f) + dyaVar.getY() + childAt.getY() + dy8Var.getY());
-                        break;
+                    ImageReceiver imageReceiver = ((lf0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < e19Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            vs5 vs5Var2 = (vs5) e19Var.X0.get(k2);
+                            if (vs5Var2 != null) {
+                                gf4 H = gf4.H(e19Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vs5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    gf4.K.b(new g04(H, tL_fileLocationToBeDeprecated, (byte) 20));
+                                }
+                            }
+                        } else if (z) {
+                            en m = imageReceiver.m();
+                            if (m != null && (vs5Var = (vs5) e19Var.X0.get(k2)) != null) {
+                                m.y(vs5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
+                        }
                     }
-                    i3++;
                 }
             }
-            float f2 = hy3.f();
-            this.b.c.i0((getWidth() - bm.M(f2)) / 2.0f, Math.max(0.0f, pointF.y - (bm.M(f2) * 0.5f)), bm.M(f2), bm.M(f2));
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, getWidth() / 2.0f, 0.0f);
-            u09 u09Var = null;
-            this.b.c.h(canvas, null);
-            this.b.c.setAlpha(1.0f - ((this.h - 0.9f) / 0.1f));
-            canvas.restore();
-            int M = bm.M(110.0f);
-            int size = this.b.d.size() - 1;
-            while (size >= 0) {
-                w09 w09Var = (w09) this.b.d.get(size);
-                float f3 = size;
-                float s2 = bm.s(this.h, f3, this.b.d.size(), 1.8f);
-                float f4 = M;
-                boolean z2 = z;
-                float f5 = f4 * 0.88f;
-                float c = k10.c(f5, this.b.d.size() - 1, getWidth(), f);
-                float f6 = pointF.x;
-                float f7 = f;
-                float f8 = pointF.y;
-                float f9 = ((c - f6) * s2) + (f5 * f3) + f6;
-                double d = this.h;
-                PointF pointF2 = pointF;
-                float interpolation = t63.h.getInterpolation(Utilities.i(s2 / 0.4f, 1.0f, 0.0f));
-                float f10 = (f4 / f7) * interpolation;
-                float f11 = f4 * interpolation;
-                w09Var.i0(f9 - f10, (f8 - ((f8 + f4) * ((float) Math.pow(d, 2.0d)))) - f10, f11, f11);
-                w09Var.h(canvas, null);
-                size--;
-                u09Var = null;
-                pointF = pointF2;
-                z = z2;
-                f = f7;
-            }
-            u09 u09Var2 = u09Var;
-            if (this.h >= 1.0f) {
-                this.r = false;
-                b(this.c);
-                this.c = u09Var2;
-                return;
-            }
-            invalidate();
         }
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

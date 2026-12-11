@@ -1,27 +1,71 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class x3a implements View.OnClickListener {
-    public final wy0 a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class x3a extends EditTextBoldCursor {
+    public final em N1;
+    public int O1;
+    public final ho P1;
+    public final ewb Q1;
 
-    public x3a(wy0 wy0Var) {
-        this.a = wy0Var;
+    public x3a(Context context, ewb ewbVar) {
+        super(context);
+        this.Q1 = ewbVar;
+        this.N1 = new em(this);
+        ho hoVar = new ho(false, true, true);
+        this.P1 = hoVar;
+        hoVar.n(0.2f, 160L, r63.h);
+        hoVar.w(am.M(15.33f));
+        hoVar.setCallback(this);
+        hoVar.b = 5;
     }
 
     @Override
-    public final void onClick(View view) {
-        y3a y3aVar = (y3a) this.a.d;
-        for (int i = 0; i < y3aVar.e.size(); i++) {
-            pa7 pa7Var = (pa7) y3aVar.e.get(i);
-            boolean z = y3aVar.I;
-            int i2 = njc.t0;
-            if (z) {
-                hf4.H(k5.a(i2).a).g(pa7Var.F0());
-            } else {
-                hf4.H(k5.a(i2).a).Z(pa7Var.F0(), pa7Var, 0, 0);
-                ws3.q(y3aVar.d).y();
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.O1 < 0) {
+            i = jwb.p7;
+        } else {
+            i = jwb.P5;
         }
-        y3aVar.d(true);
+        int a = this.N1.a(jwb.w0(i, this.Q1), false);
+        ho hoVar = this.P1;
+        hoVar.u(a);
+        hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        hoVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        ho hoVar = this.P1;
+        if (hoVar != null) {
+            this.O1 = 12 - charSequence.length();
+            hoVar.a();
+            if (this.O1 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.O1);
+            }
+            hoVar.t(valueOf, true, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
-public final class jp9 implements glc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class jp9 {
+    public final cq9 a;
 
-    public jp9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public jp9(cq9 cq9Var) {
+        this.a = cq9Var;
     }
 
-    @Override
-    public final void a(java.lang.Object r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jp9.a(java.lang.Object):void");
+    public final void a() {
+        cq9 cq9Var = this.a;
+        oo9 oo9Var = cq9Var.S3;
+        if (oo9Var != null) {
+            oo9Var.g();
+        }
+        cq9Var.q3.onContentChanged();
     }
 }

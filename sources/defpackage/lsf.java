@@ -1,4 +1,3 @@
 package defpackage;
-public interface lsf {
-    oy zza();
+public interface lsf extends qsf {
 }

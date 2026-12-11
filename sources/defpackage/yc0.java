@@ -10,8 +10,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 public abstract class yc0 extends FrameLayout {
     public final xc0 E;
-    public qm a;
-    public qm b;
+    public pm a;
+    public pm b;
     public lf0 c;
     public lf0 d;
     public r65 e;
@@ -26,25 +26,25 @@ public abstract class yc0 extends FrameLayout {
 
     public yc0(Context context) {
         super(context);
-        int i = njc.t0;
+        int i = djc.t0;
         this.r = i;
         this.s = 0;
         this.w = 0;
         this.x = 1.0f;
-        this.E = new xc0((p72) this);
+        this.E = new xc0((m72) this);
         TLRPC.TL_emojiList a = a(i);
         this.n = a;
         this.c = new lf0(context);
         this.d = new lf0(context);
-        addView(this.c, k1f.e(50, 50, 1));
-        addView(this.d, k1f.e(50, 50, 1));
+        addView(this.c, b1f.e(50, 50, 1));
+        addView(this.d, b1f.e(50, 50, 1));
         if (!a.document_id.isEmpty()) {
-            qm qmVar = new qm(4, i, a.document_id.get(0).longValue());
-            this.a = qmVar;
-            this.c.setAnimatedEmojiDrawable(qmVar);
+            pm pmVar = new pm(4, i, a.document_id.get(0).longValue());
+            this.a = pmVar;
+            this.c.setAnimatedEmojiDrawable(pmVar);
             b();
         }
-        int[] iArr = wc0.d0[this.s];
+        int[] iArr = wc0.f0[this.s];
         int i2 = iArr[0];
         int i3 = iArr[1];
         int i4 = iArr[2];
@@ -55,22 +55,22 @@ public abstract class yc0 extends FrameLayout {
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setTextSize(1, 12.0f);
-        lxb.X(textView, nwb.J7, null);
-        textView.setTypeface(bm.o());
+        hxb.X(textView, jwb.J7, null);
+        textView.setTypeface(am.o());
         textView.setGravity(17);
-        textView.setText(kh6.M0(2131743385, null));
-        addView(textView, k1f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        textView.setText(jh6.M0(2131743371, null));
+        addView(textView, b1f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 
     public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = dy6.d0(i).N1;
+        TLRPC.TL_emojiList tL_emojiList = rx6.d0(i).N1;
         if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
             return tL_emojiList;
         }
-        ArrayList t0 = dy6.d0(i).t0(5);
+        ArrayList t0 = rx6.d0(i).t0(5);
         TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
         if (t0.isEmpty()) {
-            ArrayList arrayList = dy6.d0(i).t0[1];
+            ArrayList arrayList = rx6.d0(i).t0[1];
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
                 TLRPC.Document document = stickerSetCovered.cover;
@@ -104,10 +104,10 @@ public abstract class yc0 extends FrameLayout {
             this.y = true;
             return;
         }
-        qm qmVar = new qm(4, this.r, tL_emojiList.document_id.get(i).longValue());
-        this.b = qmVar;
-        qmVar.m = true;
-        qmVar.u();
+        pm pmVar = new pm(4, this.r, tL_emojiList.document_id.get(i).longValue());
+        this.b = pmVar;
+        pmVar.m = true;
+        pmVar.u();
     }
 
     @Override
@@ -130,7 +130,7 @@ public abstract class yc0 extends FrameLayout {
             this.c.setScaleY(1.0f);
             this.d.setAlpha(0.0f);
         } else {
-            float interpolation = t63.f.getInterpolation(f);
+            float interpolation = r63.f.getInterpolation(f);
             this.e.c.setAlpha(255);
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
             this.f.c.setAlpha((int) (255.0f * interpolation));
@@ -157,13 +157,13 @@ public abstract class yc0 extends FrameLayout {
         super.dispatchDraw(canvas);
     }
 
-    public qm getAnimatedEmoji() {
+    public pm getAnimatedEmoji() {
         return this.a;
     }
 
     public rc0 getBackgroundGradient() {
         ?? obj = new Object();
-        int[] iArr = wc0.d0[this.s];
+        int[] iArr = wc0.f0[this.s];
         obj.c = iArr[0];
         obj.d = iArr[1];
         obj.e = iArr[2];
@@ -174,13 +174,13 @@ public abstract class yc0 extends FrameLayout {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bm.g3(this.E, 1000L);
+        am.g3(this.E, 1000L);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        bm.r(this.E);
+        am.r(this.E);
     }
 
     @Override

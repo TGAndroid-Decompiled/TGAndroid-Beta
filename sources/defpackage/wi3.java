@@ -1,25 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class wi3 extends na {
-    public final long c;
+import android.animation.ValueAnimator;
+public final class wi3 implements Runnable {
+    public final byte a;
+    public final xi3 b;
 
-    public wi3(long j) {
-        super(0, false);
-        this.c = j;
+    public wi3(xi3 xi3Var, byte b) {
+        this.a = b;
+        this.b = xi3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xi3 xi3Var = this.b;
+        switch (b) {
+            case 0:
+                pk3 pk3Var = xi3Var.c0;
+                ValueAnimator valueAnimator = pk3Var.k0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                pk3Var.l0 = null;
+                return;
+            default:
+                xi3Var.x = false;
+                xi3Var.invalidate();
+                return;
         }
-        if ((obj instanceof wi3) && this.c == ((wi3) obj).c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
     }
 }

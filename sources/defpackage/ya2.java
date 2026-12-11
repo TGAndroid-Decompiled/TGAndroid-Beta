@@ -1,48 +1,45 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ya2 implements Runnable {
-    public final byte a;
-    public final eb2 b;
+public final class ya2 extends nk8 {
+    public final cb2 a;
 
-    public ya2(eb2 eb2Var, byte b) {
-        this.a = b;
-        this.b = eb2Var;
+    public ya2(cb2 cb2Var) {
+        this.a = cb2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 0:
-                eb2Var.l0();
-                return;
-            case 1:
-                eb2Var.k0();
-                return;
-            case 2:
-                eb2Var.b.dismiss();
-                eb2Var.finishFragment();
-                return;
-            case 3:
-                eb2Var.N.setChecked(eb2Var.x0.autotranslation);
-                return;
-            default:
-                eb2Var.e.setImageDrawable(eb2Var.r);
-                eb2Var.c0.o(2131232057, kh6.M0(2131752170, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = eb2Var.D0;
-                if (user != null) {
-                    user.photo = null;
-                    eb2Var.getMessagesController().j4(eb2Var.D0, true, false);
-                }
-                eb2Var.P0 = true;
-                if (eb2Var.S0 == null) {
-                    eb2Var.S0 = new ia9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
-                }
-                eb2Var.c0.e.setTranslationX(-bm.M(8.0f));
-                eb2Var.c0.e.setAnimation(eb2Var.S0);
-                return;
+    public final void F() {
+        this.a.e.getImageReceiver().v0(true, true);
+    }
+
+    @Override
+    public final defpackage.vk8 M(defpackage.ca7 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ya2.M(ca7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):vk8");
+    }
+
+    @Override
+    public final boolean N() {
+        cb2 cb2Var = this.a;
+        long j = cb2Var.C0;
+        if (j == 0) {
+            return true;
         }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        tL_photos_updateProfilePhoto.bot = cb2Var.getMessagesController().o1(j);
+        tL_photos_updateProfilePhoto.flags |= 2;
+        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
+        cb2Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new sf(this, (byte) 12));
+        return false;
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.s.p(str, str2, z);
+    }
+
+    @Override
+    public final int x() {
+        return 1;
     }
 }

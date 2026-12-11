@@ -32,7 +32,7 @@ public final class l05 implements View.OnFocusChangeListener {
                     q05Var.B = z;
                     EditTextBoldCursor editTextBoldCursor2 = q05Var.m;
                     if (z) {
-                        i = bm.M(28.0f);
+                        i = am.M(28.0f);
                     } else {
                         i = 0;
                     }
@@ -44,9 +44,9 @@ public final class l05 implements View.OnFocusChangeListener {
                         q05Var.o.setAlpha(0.0f);
                         q05Var.o.setScaleX(0.6f);
                         q05Var.o.setScaleY(0.6f);
-                        q05Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(t63.h).withEndAction(null).start();
+                        q05Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(r63.h).withEndAction(null).start();
                     } else {
-                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(t63.h).withEndAction(new i05(q05Var, (byte) 0)).start();
+                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(r63.h).withEndAction(new h05(q05Var, (byte) 1)).start();
                     }
                 }
                 q05Var.l();

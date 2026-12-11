@@ -1,27 +1,79 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class kka extends e {
-    @Override
-    public final Context getContext() {
-        return bm.X(LaunchActivity.H1);
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
+import java.lang.ref.WeakReference;
+public final class kka {
+    public static final Matrix e = new Matrix();
+    public static final float[] f = new float[4];
+    public final Shader.TileMode a;
+    public WeakReference b;
+    public boolean c;
+    public BitmapShader d;
+
+    public kka(Shader.TileMode tileMode) {
+        this.a = tileMode;
     }
 
-    @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = bm.X(a.b);
-        if (X == null) {
-            return LaunchActivity.H1;
+    public static boolean a(float f2) {
+        if (Math.abs(f2 - 1.0f) <= 1.0E-4f) {
+            return true;
         }
-        return X;
+        return false;
+    }
+
+    public static void d(Matrix matrix, float[] fArr) {
+        Matrix matrix2 = e;
+        matrix.invert(matrix2);
+        float[] fArr2 = f;
+        fArr2[0] = 0.0f;
+        fArr2[1] = 0.0f;
+        fArr2[2] = 1.0f;
+        fArr2[3] = 1.0f;
+        matrix2.mapPoints(fArr2);
+        fArr[0] = fArr2[2] - fArr2[0];
+        fArr[1] = fArr2[3] - fArr2[1];
+        fArr[2] = fArr2[0];
+        fArr[3] = fArr2[1];
+    }
+
+    public final void b(boolean z) {
+        int i;
+        if (this.c != z) {
+            this.c = z;
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
+                if (z) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                bitmapShader.setFilterMode(i);
+            }
+        }
+    }
+
+    public final boolean c(Bitmap bitmap) {
+        int i;
+        WeakReference weakReference;
+        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
+            return false;
+        }
+        this.b = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (this.c) {
+                i = 1;
+            } else {
+                i = 2;
+            }
+            bitmapShader.setFilterMode(i);
+        }
+        return true;
     }
 }

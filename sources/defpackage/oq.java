@@ -10,10 +10,10 @@ public final class oq extends RatingBar {
 
     public oq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968908);
-        qzb.a(getContext(), this);
+        lzb.a(getContext(), this);
         jj2 jj2Var = new jj2(this, (byte) 1);
         this.a = jj2Var;
-        jj2Var.v(attributeSet, 2130968908);
+        jj2Var.B(attributeSet, 2130968908);
     }
 
     @Override

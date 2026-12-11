@@ -1,358 +1,196 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public abstract class bkc {
-    public static boolean A(long j) {
-        if (j != 708513 && j != 1271266957) {
-            return false;
-        }
-        return true;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public class bkc extends FrameLayout {
+    public ValueAnimator a;
+    public float b;
+    public boolean c;
+    public Boolean d;
+    public final ekc e;
+
+    public bkc(ekc ekcVar, Context context) {
+        super(context);
+        this.e = ekcVar;
+        this.c = false;
     }
 
-    public static boolean B(TLRPC.User user) {
-        if (user != null) {
-            long j = user.id;
-            if (j == 708513 || j == 1271266957) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public static boolean C(long j) {
-        if (j != 333000 && j != 777000 && j != 42777) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean D(TLRPC.User user) {
-        if (user != null) {
-            if ((user instanceof TLRPC.TL_userSelf_old3) || user.self) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean a(TLRPC.UserFull userFull, TL_account.RequirementToContact requirementToContact) {
-        if (requirementToContact instanceof TL_account.requirementToContactEmpty) {
-            if (userFull.contact_require_premium || userFull.send_paid_messages_stars != 0) {
-                userFull.contact_require_premium = false;
-                userFull.flags2 &= -16385;
-                userFull.send_paid_messages_stars = 0L;
-                return true;
-            }
-        } else if (requirementToContact instanceof TL_account.requirementToContactPremium) {
-            if (!userFull.contact_require_premium || userFull.send_paid_messages_stars != 0) {
-                userFull.contact_require_premium = true;
-                userFull.flags2 &= -16385;
-                userFull.send_paid_messages_stars = 0L;
-                return true;
-            }
-        } else if (requirementToContact instanceof TL_account.requirementToContactPaidMessages) {
-            long j = ((TL_account.requirementToContactPaidMessages) requirementToContact).stars_amount;
-            if (userFull.contact_require_premium || userFull.send_paid_messages_stars != j) {
-                userFull.contact_require_premium = false;
-                userFull.flags2 |= 16384;
-                userFull.send_paid_messages_stars = j;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static boolean b(long j) {
-        return c(xi7.s1(njc.t0).Y1(j));
-    }
-
-    public static boolean c(TLRPC.UserFull userFull) {
-        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
-        if (userFull == null || userFull.id == njc.h(njc.t0).e() || (disallowedGiftsSettings = userFull.disallowed_stargifts) == null || !disallowedGiftsSettings.disallow_limited_stargifts || !disallowedGiftsSettings.disallow_unlimited_stargifts || !disallowedGiftsSettings.disallow_unique_stargifts || !disallowedGiftsSettings.disallow_premium_gifts) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean d(TL_account.RequirementToContact requirementToContact, TL_account.RequirementToContact requirementToContact2) {
-        if (requirementToContact instanceof TL_account.requirementToContactEmpty) {
-            requirementToContact = null;
-        }
-        if (requirementToContact2 instanceof TL_account.requirementToContactEmpty) {
-            requirementToContact2 = null;
-        }
-        if (requirementToContact == null) {
-            if (requirementToContact2 == null) {
-                return true;
-            }
-        } else if (requirementToContact2 != null) {
-            if ((requirementToContact instanceof TL_account.requirementToContactPremium) && (requirementToContact2 instanceof TL_account.requirementToContactPremium)) {
-                return true;
-            }
-            if (!(requirementToContact instanceof TL_account.requirementToContactPaidMessages) || !(requirementToContact2 instanceof TL_account.requirementToContactPaidMessages) || ((TL_account.requirementToContactPaidMessages) requirementToContact).stars_amount != ((TL_account.requirementToContactPaidMessages) requirementToContact2).stars_amount) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static String e(TLRPC.User user) {
-        String p = p(user);
-        if (p != null) {
-            String lowerCase = p.toLowerCase(Locale.ROOT);
-            if (lowerCase.endsWith("agent")) {
-                return kh6.M0(2131752918, null);
-            }
-            if (lowerCase.endsWith("game")) {
-                return kh6.M0(2131752916, null);
-            }
-            if (lowerCase.endsWith("app")) {
-                return kh6.M0(2131752917, null);
-            }
-            if (lowerCase.endsWith("ai")) {
-                return kh6.M0(2131752919, null);
-            }
-            if (lowerCase.endsWith("gay")) {
-                return kh6.M0(2131752915, null);
-            }
-        }
-        return kh6.M0(2131753142, null);
-    }
-
-    public static int f(TLRPC.User user) {
-        if (user == null) {
-            return 0;
-        }
-        TLRPC.PeerColor peerColor = user.color;
-        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 1) != 0) {
-            return peerColor.color;
-        }
-        return (int) (user.id % 7);
-    }
-
-    public static long g(TLRPC.User user) {
-        if (user != null) {
-            TLRPC.PeerColor peerColor = user.color;
-            if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 2) != 0) {
-                return peerColor.background_emoji_id;
-            }
-            return 0L;
-        }
-        return 0L;
-    }
-
-    public static Long h(TLRPC.EmojiStatus emojiStatus) {
-        if (emojiStatus == null) {
-            return null;
-        }
-        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
-            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
-            if ((tL_emojiStatus.flags & 1) != 0 && tL_emojiStatus.until <= ((int) (System.currentTimeMillis() / 1000))) {
-                return null;
-            }
-            return Long.valueOf(tL_emojiStatus.document_id);
-        } else if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return null;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        int i2;
+        int i3;
+        boolean z;
+        boolean z2;
+        canvas.save();
+        ekc ekcVar = this.e;
+        Drawable drawable = ekcVar.m1;
+        RectF rectF = ekcVar.s1;
+        int M = am.M(6.0f) + (ekcVar.t1 - ekcVar.r0);
+        int M2 = (ekcVar.t1 - ekcVar.r0) - am.M(13.0f);
+        int M3 = am.M(50.0f) + getMeasuredHeight();
+        int i4 = ekcVar.r0;
+        int i5 = am.m;
+        int i6 = M2 + i5;
+        int i7 = M + i5;
+        int i8 = (M3 + i4) - i5;
+        float translationY = getTranslationY() + i4 + i6;
+        int i9 = am.m;
+        boolean z3 = true;
+        if (translationY < (i9 << 1)) {
+            int min = (int) Math.min(i9, ((i - i6) - ekcVar.r0) - getTranslationY());
+            i6 -= min;
+            i8 += min;
+            f = 1.0f - Math.min(1.0f, (min << 1) / am.m);
         } else {
-            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-            if ((tL_emojiStatusCollectible.flags & 1) != 0 && tL_emojiStatusCollectible.until <= ((int) (System.currentTimeMillis() / 1000))) {
-                return null;
-            }
-            return Long.valueOf(tL_emojiStatusCollectible.document_id);
+            f = 1.0f;
         }
-    }
-
-    public static Long i(TLRPC.User user) {
-        if (user == null) {
-            return null;
-        }
-        return h(user.emoji_status);
-    }
-
-    public static String j(TLRPC.User user) {
-        return k(user, true);
-    }
-
-    public static String k(TLRPC.User user, boolean z) {
-        if (user != null && !z(user)) {
-            String str = user.first_name;
-            if (TextUtils.isEmpty(str)) {
-                str = user.last_name;
-            } else if (!z && str.length() <= 2) {
-                return sx2.m(0, user.first_name, user.last_name);
-            }
-            if (!TextUtils.isEmpty(str)) {
-                return str;
-            }
-            return kh6.M0(2131749066, null);
-        }
-        return "DELETED";
-    }
-
-    public static String l(TLRPC.User user) {
-        if (user != null && !z(user)) {
-            String str = user.first_name;
-            if (TextUtils.isEmpty(str)) {
-                str = user.last_name;
-            }
-            if (str == null) {
-                return kh6.M0(2131749066, null);
-            }
-            int indexOf = str.indexOf(" ", 2);
-            if (indexOf >= 0) {
-                return str.substring(0, indexOf);
-            }
-            return str;
-        }
-        return kh6.M0(2131749066, null);
-    }
-
-    public static long m(TLRPC.User user) {
-        TLRPC.PeerColor peerColor = user.profile_color;
-        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 2) != 0) {
-            return peerColor.background_emoji_id;
-        }
-        return 0L;
-    }
-
-    public static int n(TLRPC.User user) {
-        if (user == null) {
-            return 0;
-        }
-        TLRPC.PeerColor peerColor = user.profile_color;
-        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 1) != 0) {
-            return peerColor.color;
-        }
-        return -1;
-    }
-
-    public static long o(TLRPC.User user) {
-        if (user != null) {
-            TLRPC.EmojiStatus emojiStatus = user.emoji_status;
-            if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
-                return ((TLRPC.TL_emojiStatusCollectible) emojiStatus).pattern_document_id;
-            }
-            TLRPC.PeerColor peerColor = user.profile_color;
-            if (peerColor != null && (peerColor.flags & 2) != 0) {
-                return peerColor.background_emoji_id;
-            }
-            return 0L;
-        }
-        return 0L;
-    }
-
-    public static String p(TLRPC.User user) {
-        if (user != null) {
-            if (!TextUtils.isEmpty(user.username)) {
-                return user.username;
-            }
-            if (user.usernames != null) {
-                for (int i = 0; i < user.usernames.size(); i++) {
-                    TLRPC.TL_username tL_username = user.usernames.get(i);
-                    if (tL_username != null && ((tL_username.active || tL_username.editable) && !TextUtils.isEmpty(tL_username.username))) {
-                        return tL_username.username;
-                    }
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static TL_account.RequirementToContact q(TLRPC.UserFull userFull) {
-        if (userFull.send_paid_messages_stars != 0) {
-            TL_account.requirementToContactPaidMessages requirementtocontactpaidmessages = new TL_account.requirementToContactPaidMessages();
-            requirementtocontactpaidmessages.stars_amount = userFull.send_paid_messages_stars;
-            return requirementtocontactpaidmessages;
-        } else if (userFull.contact_require_premium) {
-            return new TL_account.requirementToContactPremium();
+        float translationY2 = getTranslationY() + ekcVar.r0 + i6;
+        float f2 = am.m;
+        if (translationY2 < f2) {
+            i3 = (int) Math.min(f2, ((i2 - i6) - ekcVar.r0) - getTranslationY());
         } else {
-            return null;
+            i3 = 0;
         }
-    }
-
-    public static String r(TLRPC.User user) {
-        if (user != null && !z(user)) {
-            String F2 = bm.F2(bm.D2(sx2.m(0, user.first_name, user.last_name)));
-            if (F2.length() == 0 && !TextUtils.isEmpty(user.phone)) {
-                return kwb.k(new StringBuilder("+"), user.phone, ze8.g());
+        drawable.setBounds(0, i6, getMeasuredWidth(), i8);
+        drawable.draw(canvas);
+        if (!ekcVar.I1) {
+            if (f != 1.0f) {
+                jwb.s0.setColor(ekcVar.v1);
+                rectF.set(ekcVar.s0, ekcVar.r0 + i6, getMeasuredWidth() - ekcVar.s0, am.M(24.0f) + ekcVar.r0 + i6);
+                canvas.drawRoundRect(rectF, am.M(12.0f) * f, am.M(12.0f) * f, jwb.s0);
             }
-            return F2;
+            int M4 = am.M(36.0f);
+            rectF.set((getMeasuredWidth() - M4) / 2, i7, (getMeasuredWidth() + M4) / 2, am.M(4.0f) + i7);
+            jwb.s0.setColor(jwb.x0(null, ekcVar.y1, false));
+            canvas.drawRoundRect(rectF, am.M(2.0f), am.M(2.0f), jwb.s0);
         }
-        return kh6.M0(2131749066, null);
+        if (i3 > 0) {
+            jwb.s0.setColor(ekcVar.v1);
+        }
+        if (i3 > am.m / 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            if (am.B(jwb.w0(jwb.h5, ekcVar.H0)) > 0.721f) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (am.B(jwb.v(jwb.w0(jwb.s8, ekcVar.H0), 855638016)) <= 0.721f) {
+                z3 = false;
+            }
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            am.q3(ekcVar.getWindow(), z2);
+        }
+        canvas.restore();
     }
 
-    public static boolean s(TLRPC.UserFull userFull) {
-        TLRPC.Photo photo;
-        if (userFull != null && (photo = userFull.fallback_photo) != null && !(photo instanceof TLRPC.TL_photoEmpty)) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean t(String str, TLRPC.User user) {
-        if (user != null && str != null) {
-            if (str.equalsIgnoreCase(user.username)) {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            ekc ekcVar = this.e;
+            if (y < ekcVar.t1) {
+                ekcVar.dismiss();
                 return true;
             }
-            if (user.usernames != null) {
-                for (int i = 0; i < user.usernames.size(); i++) {
-                    TLRPC.TL_username tL_username = user.usernames.get(i);
-                    if (tL_username != null && tL_username.active && str.equalsIgnoreCase(tL_username.username)) {
-                        return true;
-                    }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.G0();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int size = View.MeasureSpec.getSize(i2);
+        this.c = true;
+        ekc ekcVar = this.e;
+        k3a k3aVar = ekcVar.j1;
+        int i3 = ekcVar.s0;
+        setPadding(i3, am.m, i3, 0);
+        this.c = false;
+        int paddingTop = size - getPaddingTop();
+        if (ekcVar.d) {
+            M = am.M(8.0f);
+            ekcVar.n0(false);
+            int i4 = ekcVar.t1;
+            if (i4 != 0) {
+                float f = i4;
+                this.b = f;
+                setTranslationY(f);
+                ValueAnimator valueAnimator = this.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    this.a.cancel();
                 }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
+                this.a = ofFloat;
+                ofFloat.addUpdateListener(new pmb(this, (byte) 16));
+                this.a.setDuration(250L);
+                this.a.setInterpolator(jb.w);
+                this.a.addListener(new ocb(this, (byte) 20));
+                this.a.start();
+            } else if (this.a != null) {
+                setTranslationY(this.b);
             }
+        } else {
+            M = (paddingTop - ((paddingTop / 5) * 3)) + am.M(8.0f);
+            ekcVar.p0 = true;
         }
-        return false;
+        if (k3aVar.getPaddingTop() != M) {
+            this.c = true;
+            k3aVar.setPadding(0, M, 0, 0);
+            this.c = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
     }
 
-    public static boolean u(TLRPC.User user) {
-        if (user != null && user.id == 2666000) {
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.e.I && super.onTouchEvent(motionEvent)) {
             return true;
         }
         return false;
     }
 
-    public static boolean v(TLRPC.User user) {
-        if (user != null && user.bot) {
-            return true;
+    @Override
+    public final void requestLayout() {
+        if (this.c) {
+            return;
         }
-        return false;
+        super.requestLayout();
     }
 
-    public static boolean w(TLRPC.User user) {
-        if (user != null && user.bot_forum_view) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean x(TLRPC.User user) {
-        if (user != null && user.bot_forum_view && user.bot_forum_can_manage_topics) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean y(TLRPC.User user) {
-        if (!(user instanceof TLRPC.TL_userContact_old2) && !user.contact && !user.mutual_contact) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean z(TLRPC.User user) {
-        if (user != null && !(user instanceof TLRPC.TL_userDeleted_old2) && !(user instanceof TLRPC.TL_userEmpty) && !user.deleted) {
-            return false;
-        }
-        return true;
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
     }
 }

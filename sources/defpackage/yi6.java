@@ -1,29 +1,49 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class yi6 implements Runnable {
     public final byte a;
-    public final ej6 b;
-    public final Integer c;
+    public final dj6 b;
+    public final cj6 c;
 
-    public yi6(ej6 ej6Var, Integer num, byte b) {
+    public yi6(dj6 dj6Var, cj6 cj6Var, byte b) {
         this.a = b;
-        this.b = ej6Var;
-        this.c = num;
+        this.b = dj6Var;
+        this.c = cj6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Integer num = this.c;
-        ej6 ej6Var = this.b;
+        cj6 cj6Var = this.c;
+        dj6 dj6Var = this.b;
         switch (b) {
             case 0:
-                if (!ej6Var.b.isEmpty()) {
-                    bm.f3(new yi6(ej6Var, num, (byte) 1));
-                    return;
+                ArrayList arrayList = dj6Var.J;
+                arrayList.remove(cj6Var);
+                dj6Var.K.l(cj6Var.a);
+                if (arrayList.isEmpty()) {
+                    dj6.s();
                 }
+                ru7.e().k(286, new Object[0]);
+                return;
+            case 1:
+                ArrayList arrayList2 = dj6Var.J;
+                arrayList2.remove(cj6Var);
+                dj6Var.K.l(cj6Var.a);
+                if (arrayList2.isEmpty()) {
+                    dj6.s();
+                }
+                ru7.e().k(286, new Object[0]);
                 return;
             default:
-                ej6Var.getNotificationCenter().k(79, num);
+                ArrayList arrayList3 = dj6Var.J;
+                arrayList3.remove(cj6Var);
+                dj6Var.K.l(cj6Var.a);
+                if (arrayList3.isEmpty()) {
+                    dj6.s();
+                }
+                ru7.e().k(286, new Object[0]);
                 return;
         }
     }

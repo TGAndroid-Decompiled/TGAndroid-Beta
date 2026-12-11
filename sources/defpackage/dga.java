@@ -1,17 +1,26 @@
 package defpackage;
-public final class dga implements xp4 {
-    public final tw8 a;
 
-    public dga(tw8 tw8Var) {
-        this.a = tw8Var;
+import java.util.Iterator;
+public final class dga implements xfa {
+    public final byte a;
+    public final Object b;
+
+    public dga(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final Object c(Object obj, gz2 gz2Var) {
-        Object a = this.a.e.a(gz2Var, obj);
-        if (a == c03.a) {
-            return a;
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.c = ((d16) obj).create(obj2, obj2);
+                return obj2;
+            default:
+                return (Iterator) obj;
         }
-        return whc.a;
     }
 }

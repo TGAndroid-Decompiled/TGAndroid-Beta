@@ -1,40 +1,40 @@
 package defpackage;
-public final class p80 implements sy7 {
+public final class p80 implements fy7 {
     public static final p80 a = new Object();
-    public static final ce4 b = new ce4("projectNumber", k10.n(k10.m(y49.class, new ty(1))));
-    public static final ce4 c = new ce4("messageId", k10.n(k10.m(y49.class, new ty(2))));
-    public static final ce4 d = new ce4("instanceId", k10.n(k10.m(y49.class, new ty(3))));
-    public static final ce4 e = new ce4("messageType", k10.n(k10.m(y49.class, new ty(4))));
-    public static final ce4 f = new ce4("sdkPlatform", k10.n(k10.m(y49.class, new ty(5))));
-    public static final ce4 g = new ce4("packageName", k10.n(k10.m(y49.class, new ty(6))));
-    public static final ce4 h = new ce4("collapseKey", k10.n(k10.m(y49.class, new ty(7))));
-    public static final ce4 i = new ce4("priority", k10.n(k10.m(y49.class, new ty(8))));
-    public static final ce4 j = new ce4("ttl", k10.n(k10.m(y49.class, new ty(9))));
-    public static final ce4 k = new ce4("topic", k10.n(k10.m(y49.class, new ty(10))));
-    public static final ce4 l = new ce4("bulkId", k10.n(k10.m(y49.class, new ty(11))));
-    public static final ce4 m = new ce4("event", k10.n(k10.m(y49.class, new ty(12))));
-    public static final ce4 n = new ce4("analyticsLabel", k10.n(k10.m(y49.class, new ty(13))));
-    public static final ce4 o = new ce4("campaignId", k10.n(k10.m(y49.class, new ty(14))));
-    public static final ce4 p = new ce4("composerLabel", k10.n(k10.m(y49.class, new ty(15))));
+    public static final be4 b = new be4("projectNumber", j10.n(j10.m(n49.class, new sy(1))));
+    public static final be4 c = new be4("messageId", j10.n(j10.m(n49.class, new sy(2))));
+    public static final be4 d = new be4("instanceId", j10.n(j10.m(n49.class, new sy(3))));
+    public static final be4 e = new be4("messageType", j10.n(j10.m(n49.class, new sy(4))));
+    public static final be4 f = new be4("sdkPlatform", j10.n(j10.m(n49.class, new sy(5))));
+    public static final be4 g = new be4("packageName", j10.n(j10.m(n49.class, new sy(6))));
+    public static final be4 h = new be4("collapseKey", j10.n(j10.m(n49.class, new sy(7))));
+    public static final be4 i = new be4("priority", j10.n(j10.m(n49.class, new sy(8))));
+    public static final be4 j = new be4("ttl", j10.n(j10.m(n49.class, new sy(9))));
+    public static final be4 k = new be4("topic", j10.n(j10.m(n49.class, new sy(10))));
+    public static final be4 l = new be4("bulkId", j10.n(j10.m(n49.class, new sy(11))));
+    public static final be4 m = new be4("event", j10.n(j10.m(n49.class, new sy(12))));
+    public static final be4 n = new be4("analyticsLabel", j10.n(j10.m(n49.class, new sy(13))));
+    public static final be4 o = new be4("campaignId", j10.n(j10.m(n49.class, new sy(14))));
+    public static final be4 p = new be4("composerLabel", j10.n(j10.m(n49.class, new sy(15))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ql7 ql7Var = (ql7) obj;
-        ty7 ty7Var = (ty7) obj2;
-        ty7Var.g(b, ql7Var.a);
-        ty7Var.a(c, ql7Var.b);
-        ty7Var.a(d, ql7Var.c);
-        ty7Var.a(e, ql7Var.d);
-        ty7Var.a(f, pl7.ANDROID);
-        ty7Var.a(g, ql7Var.e);
-        ty7Var.a(h, ql7Var.f);
-        ty7Var.e(i, ql7Var.g);
-        ty7Var.e(j, ql7Var.h);
-        ty7Var.a(k, ql7Var.i);
-        ty7Var.g(l, 0L);
-        ty7Var.a(m, nl7.MESSAGE_DELIVERED);
-        ty7Var.a(n, ql7Var.j);
-        ty7Var.g(o, 0L);
-        ty7Var.a(p, ql7Var.k);
+        dl7 dl7Var = (dl7) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.g(b, dl7Var.a);
+        gy7Var.a(c, dl7Var.b);
+        gy7Var.a(d, dl7Var.c);
+        gy7Var.a(e, dl7Var.d);
+        gy7Var.a(f, cl7.ANDROID);
+        gy7Var.a(g, dl7Var.e);
+        gy7Var.a(h, dl7Var.f);
+        gy7Var.e(i, dl7Var.g);
+        gy7Var.e(j, dl7Var.h);
+        gy7Var.a(k, dl7Var.i);
+        gy7Var.g(l, 0L);
+        gy7Var.a(m, al7.MESSAGE_DELIVERED);
+        gy7Var.a(n, dl7Var.j);
+        gy7Var.g(o, 0L);
+        gy7Var.a(p, dl7Var.k);
     }
 }

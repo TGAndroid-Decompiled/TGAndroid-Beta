@@ -1,59 +1,121 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class phb extends gf9 {
-    public final qhb c;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class phb extends ma {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public phb(qhb qhbVar) {
-        this.c = qhbVar;
+    public phb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        if (ig9Var.f == 2) {
-            return true;
-        }
-        return false;
+    public static phb b(String str, CharSequence charSequence, int i) {
+        phb phbVar = new phb(9, false);
+        phbVar.e = str;
+        phbVar.f = charSequence;
+        phbVar.q = i;
+        return phbVar;
     }
 
-    @Override
-    public final int b() {
-        return this.c.i1.size() + 2;
+    public static phb c() {
+        return new phb(0, false);
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        return 2;
+    public static phb d() {
+        phb phbVar = new phb(-1, false);
+        phbVar.o = -1;
+        return phbVar;
     }
 
-    @Override
-    public final void t(defpackage.ig9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.phb.t(ig9, int):void");
+    public static phb e() {
+        return new phb(1, false);
     }
 
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int M;
-        qhb qhbVar = this.c;
-        if (i != 0 && i != 1) {
-            view = new jib(qhbVar.getContext(), qhbVar.H0);
-        } else {
-            view = new View(qhbVar.getContext());
-            if (i == 0) {
-                M = (bm.q.y + bm.m) - bm.M(306.0f);
-            } else {
-                M = bm.M(54.0f);
+    public static phb f() {
+        return new phb(2, false);
+    }
+
+    public static phb g(CharSequence charSequence) {
+        phb phbVar = new phb(6, false);
+        phbVar.e = charSequence;
+        return phbVar;
+    }
+
+    public static phb h(int i, int i2, boolean z) {
+        phb phbVar = new phb(3, false);
+        phbVar.i = i;
+        phbVar.k = z;
+        phbVar.j = i2;
+        return phbVar;
+    }
+
+    public static phb i(TLRPC.User user, boolean z, boolean z2) {
+        phb phbVar = new phb(3, true);
+        phbVar.g = user;
+        phbVar.k = z;
+        phbVar.l = z2;
+        return phbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && phb.class == obj.getClass()) {
+                phb phbVar = (phb) obj;
+                int i = this.a;
+                if (i == phbVar.a) {
+                    if (i != -1 || (this.o == phbVar.o && this.p == phbVar.p)) {
+                        if (i != 3 || (this.g == phbVar.g && this.h == phbVar.h && this.i == phbVar.i && this.j == phbVar.j && this.k == phbVar.k && this.m == phbVar.m && this.n == phbVar.n)) {
+                            if (i != 0 || this.c == phbVar.c) {
+                                if (i != 2 || TextUtils.equals(this.e, phbVar.e)) {
+                                    if (this.a != 8 || TextUtils.equals(this.e, phbVar.e)) {
+                                        int i2 = this.a;
+                                        if ((i2 != 4 && i2 != 11) || (TextUtils.equals(this.e, phbVar.e) && TextUtils.equals(this.f, phbVar.f))) {
+                                            if (this.a != 6 || (TextUtils.equals(this.e, phbVar.e) && this.c == phbVar.c)) {
+                                                if (this.a != 7 || (this.c == phbVar.c && TextUtils.equals(this.e, phbVar.e) && this.k == phbVar.k)) {
+                                                    if (this.a != 9 || (this.q == phbVar.q && this.d == phbVar.d && TextUtils.equals(this.e, phbVar.e) && TextUtils.equals(this.f, phbVar.f))) {
+                                                        if (this.a != 10 || this.q == phbVar.q) {
+                                                            return true;
+                                                        }
+                                                        return false;
+                                                    }
+                                                    return false;
+                                                }
+                                                return false;
+                                            }
+                                            return false;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
             }
-            view.setLayoutParams(new uf9(-1, M));
+            return false;
         }
-        return new ig9(view);
+        return true;
     }
 }

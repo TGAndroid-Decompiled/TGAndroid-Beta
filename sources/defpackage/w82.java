@@ -1,8 +1,24 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public interface w82 {
-    void c(TLRPC.MessageMedia messageMedia, Editable editable, jp8 jp8Var, ArrayList arrayList, boolean z, int i, long j);
+import android.content.Context;
+import android.view.View;
+public final class w82 extends qa6 {
+    public final d42 r;
+
+    public w82(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
+    }
+
+    @Override
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        a92 a92Var = (a92) this.r.V;
+        return gp9.f(8.0f, a92Var.L.getPaddingTop() - a92Var.d.T.c, k);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
+    }
 }

@@ -17,12 +17,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
-public final class lj2 extends pq7 {
+public final class lj2 extends cq7 {
     public static final nj2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
-    public final t32 f;
-    public final kjf g;
+    public final p32 f;
+    public final cjf g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -44,8 +44,8 @@ public final class lj2 extends pq7 {
         this.i = null;
         this.j = false;
         this.k = new AtomicInteger();
-        this.f = new t32((byte) 13);
-        this.g = new kjf((byte) 19);
+        this.f = new p32((byte) 13);
+        this.g = new cjf((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -65,22 +65,22 @@ public final class lj2 extends pq7 {
                     }
                 }
             } catch (SocketException e) {
-                mf4.g(e, true);
+                lf4.g(e, true);
             }
         }
         return (String.valueOf(ipAddress & 255) + '.' + ((ipAddress >> 8) & 255) + '.' + ((ipAddress >> 16) & 255) + '.' + ((ipAddress >> 24) & 255)).concat(":61578");
     }
 
     public static String i(String str, String str2) {
-        return bh4.y("http://", str, str2);
+        return ah4.y("http://", str, str2);
     }
 
     @Override
-    public final nq7 d(lq7 lq7Var) {
+    public final aq7 d(yp7 yp7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder m2 = op9.m(incrementAndGet, "Request ", " ");
-        switch (lq7Var.g) {
+        StringBuilder m2 = gp9.m(incrementAndGet, "Request ", " ");
+        switch (yp7Var.g) {
             case 1:
                 str = "GET";
                 break;
@@ -135,26 +135,26 @@ public final class lj2 extends pq7 {
         }
         m2.append(str);
         m2.append(" ");
-        m2.append(lq7Var.f);
+        m2.append(yp7Var.f);
         m2.append(" ");
-        m2.append((String) lq7Var.i.get("range"));
+        m2.append((String) yp7Var.i.get("range"));
         Log.d("CAST_SERVER", m2.toString());
         try {
-            nq7 j = j(lq7Var);
-            p02 p02Var = j.e;
-            p02Var.put("Access-Control-Allow-Origin", "*");
-            p02Var.put("Access-Control-Max-Age", "3628800");
-            p02Var.put("Access-Control-Allow-Methods", "*");
-            p02Var.put("Access-Control-Allow-Headers", "*");
+            aq7 j = j(yp7Var);
+            m02 m02Var = j.e;
+            m02Var.put("Access-Control-Allow-Origin", "*");
+            m02Var.put("Access-Control-Max-Age", "3628800");
+            m02Var.put("Access-Control-Allow-Methods", "*");
+            m02Var.put("Access-Control-Allow-Headers", "*");
             return j;
         } catch (Throwable unused) {
             Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            nq7 b = pq7.b(29, "text/plain", "Error reading file");
-            p02 p02Var2 = b.e;
-            p02Var2.put("Access-Control-Allow-Origin", "*");
-            p02Var2.put("Access-Control-Max-Age", "3628800");
-            p02Var2.put("Access-Control-Allow-Methods", "*");
-            p02Var2.put("Access-Control-Allow-Headers", "*");
+            aq7 b = cq7.b(29, "text/plain", "Error reading file");
+            m02 m02Var2 = b.e;
+            m02Var2.put("Access-Control-Allow-Origin", "*");
+            m02Var2.put("Access-Control-Max-Age", "3628800");
+            m02Var2.put("Access-Control-Allow-Methods", "*");
+            m02Var2.put("Access-Control-Allow-Headers", "*");
             return b;
         }
     }
@@ -165,23 +165,23 @@ public final class lj2 extends pq7 {
         if (isEmpty) {
             if (z) {
                 try {
-                    pq7.c(this.a);
+                    cq7.c(this.a);
                     ArrayList arrayList = new ArrayList((List) this.c.c);
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        hq7 hq7Var = (hq7) obj;
-                        pq7.c(hq7Var.a);
-                        pq7.c(hq7Var.b);
+                        up7 up7Var = (up7) obj;
+                        cq7.c(up7Var.a);
+                        cq7.c(up7Var.b);
                     }
                     Thread thread = this.b;
                     if (thread != null) {
                         thread.join();
                     }
                 } catch (Exception e) {
-                    pq7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
+                    cq7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
                 }
                 this.j = false;
             }
@@ -190,13 +190,13 @@ public final class lj2 extends pq7 {
                 e();
                 this.j = true;
             } catch (IOException e2) {
-                bqb.f(e2);
+                xpb.f(e2);
             }
         }
     }
 
-    public final defpackage.nq7 j(defpackage.lq7 r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.j(lq7):nq7");
+    public final defpackage.aq7 j(defpackage.yp7 r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.j(yp7):aq7");
     }
 
     public final void k(File file, String str) {

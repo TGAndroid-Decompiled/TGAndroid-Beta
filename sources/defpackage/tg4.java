@@ -1,61 +1,52 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.LinkedList;
-public final class tg4 extends z1 {
-    public static final so4 d;
-    public static final so4 e;
-    public String a;
-    public long b;
-    public LinkedList c;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+public final class tg4 implements Runnable {
+    public final byte a;
+    public final xg4 b;
 
-    static {
-        cb4 cb4Var = new cb4(tg4.class, "FileTypeBox.java");
-        d = cb4Var.e(cb4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
-        cb4Var.e(cb4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
-        cb4Var.e(cb4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
-        e = cb4Var.e(cb4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
-        cb4Var.e(cb4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
-        cb4Var.e(cb4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
+    public tg4(xg4 xg4Var, byte b) {
+        this.a = b;
+        this.b = xg4Var;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = lze.b(byteBuffer);
-        this.b = lze.g(byteBuffer);
-        int remaining = byteBuffer.remaining() / 4;
-        this.c = new LinkedList();
-        for (int i = 0; i < remaining; i++) {
-            this.c.add(lze.b(byteBuffer));
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        int i2 = 1;
+        xg4 xg4Var = this.b;
+        switch (b) {
+            case 0:
+                xg4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                xg4Var.i = a.p();
+                if (o21.a) {
+                    lf4.b("start upload on slow network = " + xg4Var.i);
+                }
+                if (!xg4Var.i) {
+                    i2 = 8;
+                }
+                while (i < i2) {
+                    xg4Var.d();
+                    i++;
+                }
+                xg4Var.e();
+                return;
+            case 1:
+                SparseIntArray sparseIntArray = xg4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(xg4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
+                return;
+            case 2:
+                xg4Var.q.clear();
+                return;
+            default:
+                xg4Var.e();
+                return;
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(fz5.d(this.a));
-        byteBuffer.putInt((int) this.b);
-        for (String str : this.c) {
-            byteBuffer.put(fz5.d(str));
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.c.size() << 2) + 8;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
-        nq1.s(cb4.b(d, this, this));
-        sb.append(this.a);
-        sb.append(";minorVersion=");
-        nq1.s(cb4.b(e, this, this));
-        sb.append(this.b);
-        for (String str : this.c) {
-            sb.append(";compatibleBrand=");
-            sb.append(str);
-        }
-        sb.append("]");
-        return sb.toString();
     }
 }

@@ -1,36 +1,30 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class xx8 implements Runnable {
+public final class xx8 implements RequestDelegate {
     public final byte a;
-    public final TLRPC.User b;
+    public final zx8 b;
 
-    public xx8(TLRPC.User user, byte b) {
+    public xx8(zx8 zx8Var, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = zx8Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        zx8 zx8Var = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.s7;
-                bm.g("@" + bkc.p(user));
-                return;
-            case 1:
-                cu8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                cu8.b1(new ArrayList(Arrays.asList(user)));
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                zx8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new xx8(zx8Var, (byte) 1));
                 return;
             default:
-                cu8.b1(new ArrayList(Arrays.asList(user)));
+                zx8Var.c.getMessagesController().a3(true);
                 return;
         }
     }

@@ -1,26 +1,25 @@
 package defpackage;
 public final class rp2 implements Runnable {
     public final byte a;
-    public final xp2 b;
-    public final long c;
+    public final wp2 b;
 
-    public rp2(xp2 xp2Var, long j, byte b) {
+    public rp2(wp2 wp2Var, byte b) {
         this.a = b;
-        this.b = xp2Var;
-        this.c = j;
+        this.b = wp2Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        xp2 xp2Var = this.b;
+        wp2 wp2Var = this.b;
         switch (b) {
             case 0:
-                xp2Var.a0(j);
+                wp2Var.c0();
                 return;
             default:
-                xp2Var.presentFragment(kw1.ga(j));
+                ru7 notificationCenter = wp2Var.getNotificationCenter();
+                int i = li7.w5;
+                notificationCenter.k(2, 8192);
                 return;
         }
     }

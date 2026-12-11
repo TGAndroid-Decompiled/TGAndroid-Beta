@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class spf {
+
+import java.io.Closeable;
+import java.util.HashMap;
+public abstract class spf implements Closeable {
+    public static final HashMap a = new HashMap();
 }

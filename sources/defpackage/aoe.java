@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class aoe {
-    public static dsa a;
+public final class aoe implements fy7 {
+    public static final aoe a = new Object();
 
-    public static final void a() {
-        try {
-            dsa dsaVar = a;
-            if (dsaVar == null) {
-                dsaVar = (dsa) ((c83) ((sm4) sl4.c().b(sm4.class))).o.mo9get();
-                dsaVar.getClass();
-                a = dsaVar;
-            }
-            if (dsaVar != null) {
-                if (dsaVar.i) {
-                    if (dsaVar != null) {
-                        dsaVar.a();
-                        return;
-                    } else {
-                        hx5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            hx5.e("sharedSessionRepository");
+    static {
+        gwb.y(gwb.q(ayd.class, new swd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

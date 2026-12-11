@@ -1,53 +1,55 @@
 package defpackage;
-public final class ra3 extends lob implements tv4 {
-    public final byte a;
+public final class ra3 extends hob implements dv4 {
+    public final byte a = 0;
     public byte b;
-    public boolean c;
-    public final xa3 d;
-    public final int e;
-    public Object f;
+    public final va3 c;
+    public Object d;
+    public final Object e;
+    public final Object f;
 
-    public ra3(xa3 xa3Var, int i, gz2 gz2Var, byte b) {
-        super(2, gz2Var);
-        this.a = b;
-        this.d = xa3Var;
-        this.e = i;
+    public ra3(jg9 jg9Var, va3 va3Var, hg9 hg9Var, dz2 dz2Var) {
+        super(1, dz2Var);
+        this.e = jg9Var;
+        this.c = va3Var;
+        this.f = hg9Var;
     }
 
     @Override
-    public final gz2 create(Object obj, gz2 gz2Var) {
+    public final dz2 create(dz2 dz2Var) {
         byte b = this.a;
-        int i = this.e;
-        xa3 xa3Var = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        va3 va3Var = this.c;
         switch (b) {
             case 0:
-                ra3 ra3Var = new ra3(xa3Var, i, gz2Var, (byte) 0);
-                ra3Var.c = ((Boolean) obj).booleanValue();
-                return ra3Var;
+                return new ra3((jg9) obj2, va3Var, (hg9) obj, dz2Var);
             default:
-                ra3 ra3Var2 = new ra3(xa3Var, i, gz2Var, (byte) 1);
-                ra3Var2.c = ((Boolean) obj).booleanValue();
-                return ra3Var2;
+                return new ra3(va3Var, (qz2) obj2, (rv4) obj, dz2Var);
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
+    public final Object invoke(Object obj) {
         byte b = this.a;
-        whc whcVar = whc.a;
-        Boolean bool = (Boolean) obj;
-        bool.booleanValue();
-        gz2 gz2Var = (gz2) obj2;
+        mhc mhcVar = mhc.a;
+        dz2 dz2Var = (dz2) obj;
         switch (b) {
             case 0:
-                return ((ra3) create(bool, gz2Var)).invokeSuspend(whcVar);
+                return ((ra3) create(dz2Var)).invokeSuspend(mhcVar);
             default:
-                return ((ra3) create(bool, gz2Var)).invokeSuspend(whcVar);
+                return ((ra3) create(dz2Var)).invokeSuspend(mhcVar);
         }
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ra3.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public ra3(va3 va3Var, qz2 qz2Var, rv4 rv4Var, dz2 dz2Var) {
+        super(1, dz2Var);
+        this.c = va3Var;
+        this.e = qz2Var;
+        this.f = rv4Var;
     }
 }

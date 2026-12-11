@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class c01 implements ez7 {
+public final class c01 implements ry7 {
     public long a;
     public long b;
     public Object c;
@@ -9,29 +9,29 @@ public final class c01 implements ez7 {
 
     public c01(long j, int i) {
         boolean z;
-        if (((hk) this.c) == null) {
+        if (((gk) this.c) == null) {
             z = true;
         } else {
             z = false;
         }
-        p5f.p(z);
+        g5f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
-    public final w6a C() {
+    public final q6a C() {
         boolean z;
         if (this.a != -1) {
             z = true;
         } else {
             z = false;
         }
-        p5f.p(z);
-        return new yd0((on4) this.c, this.a, (byte) 1);
+        g5f.p(z);
+        return new yd0((nn4) this.c, this.a, (byte) 1);
     }
 
-    public final pd4 a(int i, long j) {
+    public final od4 a(int i, long j) {
         boolean z;
         String str;
         boolean z2;
@@ -48,13 +48,13 @@ public final class c01 implements ez7 {
             }
             z |= z2;
         }
-        pd4 pd4Var = (pd4) this.c;
+        od4 od4Var = (od4) this.c;
         if (z) {
             str = "opened";
         } else {
             str = "neighbour";
         }
-        return new pd4(pd4Var.a, pd4Var.b, str);
+        return new od4(od4Var.a, od4Var.b, str);
     }
 
     public final void b(Exception exc) {
@@ -64,7 +64,7 @@ public final class c01 implements ez7 {
             this.c = exc;
         }
         if (this.a == -9223372036854775807L) {
-            ((u50) ((sc3) this.d).r).getClass();
+            ((u50) ((qc3) this.d).r).getClass();
             synchronized (s50.s) {
                 if (s50.u > 0) {
                     z = true;
@@ -92,13 +92,13 @@ public final class c01 implements ez7 {
     }
 
     @Override
-    public final void f0(long j) {
-        long[] jArr = (long[]) ((i37) this.d).b;
-        this.b = jArr[wkc.f(jArr, j, true)];
+    public final void h0(long j) {
+        long[] jArr = (long[]) ((w27) this.d).b;
+        this.b = jArr[nkc.f(jArr, j, true)];
     }
 
     @Override
-    public final long o(md3 md3Var) {
+    public final long o(kd3 kd3Var) {
         long j = this.b;
         if (j < 0) {
             return -1L;
@@ -115,8 +115,8 @@ public final class c01 implements ez7 {
         this.b = j2;
     }
 
-    public c01(sc3 sc3Var) {
-        this.d = sc3Var;
+    public c01(qc3 qc3Var) {
+        this.d = qc3Var;
         this.a = -9223372036854775807L;
         this.b = -9223372036854775807L;
     }

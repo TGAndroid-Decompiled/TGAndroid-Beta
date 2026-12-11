@@ -1,5 +1,5 @@
 package defpackage;
-public final class ys extends na {
+public final class ys extends ma {
     public final String c;
     public final byte d;
 

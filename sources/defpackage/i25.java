@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class i25 implements glc {
+public final class i25 implements xkc {
     public final byte a;
     public final e b;
 
@@ -25,10 +25,10 @@ public final class i25 implements glc {
                 Long l = (Long) obj;
                 if (!eVar.isFinished) {
                     if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.a3(l.longValue()), true);
+                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
                         return;
                     } else {
-                        bm.f3(new lm6((byte) 18));
+                        am.f3(new km6((byte) 18));
                         return;
                     }
                 }

@@ -1,10 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface cdb {
-    boolean b();
-
-    boolean c();
-
-    void e(TLRPC.Document document, String str, Object obj, la7 la7Var, boolean z, boolean z2, int i, int i2);
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class cdb extends AlertDialog$Builder {
+    public ArrayList c;
+    public boolean d;
+    public e e;
 }

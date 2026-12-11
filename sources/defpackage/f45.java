@@ -5,7 +5,7 @@ public final class f45 {
 
     public f45(int i) {
         if (i != -1 && i <= 0) {
-            jh6.j("height must be positive or -1");
+            ih6.i("height must be positive or -1");
             throw null;
         } else {
             this.a = i;

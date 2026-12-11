@@ -66,19 +66,19 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public vob getSwatch() {
-        return new vob(this.a, this.b, a(this.a));
+    public rob getSwatch() {
+        return new rob(this.a, this.b, a(this.a));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        canvas.drawRoundRect(null, bm.M(6.0f), bm.M(6.0f), null);
+        canvas.drawRoundRect(null, am.M(6.0f), am.M(6.0f), null);
         throw null;
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        new LinearGradient(bm.M(56.0f), 0.0f, (i3 - i) - bm.M(56.0f), 0.0f, d, e, Shader.TileMode.REPEAT);
+        new LinearGradient(am.M(56.0f), 0.0f, (i3 - i) - am.M(56.0f), 0.0f, d, e, Shader.TileMode.REPEAT);
         throw null;
     }
 
@@ -101,9 +101,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(vob vobVar) {
-        setLocation(vobVar.b);
-        setWeight(vobVar.c);
+    public void setSwatch(rob robVar) {
+        setLocation(robVar.b);
+        setWeight(robVar.c);
     }
 
     public void setUndoEnabled(boolean z) {

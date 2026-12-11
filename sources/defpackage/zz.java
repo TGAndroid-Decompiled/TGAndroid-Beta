@@ -1,299 +1,204 @@
 package defpackage;
-public final class zz implements a31 {
-    public final byte a;
 
-    public zz(byte b) {
-        this.a = b;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class zz extends hw3 {
+    public final byte f2;
+    public final Object g2;
+
+    public zz(Context context, ewb ewbVar, Drawable drawable) {
+        super(context, ewbVar);
+        this.f2 = (byte) 0;
+        this.g2 = drawable;
     }
 
     @Override
-    public final boolean a() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void c(e41 e41Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        int i2;
-        int M;
-        switch (this.a) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.f2) {
             case 0:
-                return bm.M(64.0f);
-            case 1:
-            case 2:
-            case 3:
-            case 8:
-            case 14:
-            case 15:
-            case 16:
-                return 0;
-            case 4:
-                return bm.M(51.0f);
-            case 5:
-                return bm.M(126.0f);
-            case 6:
-                i2 = bm.n;
-                M = bm.M(64.0f);
-                break;
-            case 7:
-                i2 = bm.n;
-                M = bm.M(60.0f);
-                break;
-            case 9:
-                i2 = bm.n;
-                M = bm.M(16.0f);
-                break;
-            case 10:
-                return bm.M(62.0f);
-            case 11:
-                return bm.M(74.0f);
-            case 12:
-                return bm.M(68.0f);
-            case 13:
-                return bm.M(64.0f);
+                super.dispatchDraw(canvas);
+                Drawable drawable = (Drawable) this.g2;
+                drawable.setBounds(0, am.M(8.0f), am.M(20.0f), am.M(28.0f));
+                drawable.draw(canvas);
+                return;
             default:
-                return bm.M(80.0f);
-        }
-        return M + i2;
-    }
-
-    @Override
-    public final boolean f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            default:
-                return false;
-            case 10:
-            case 15:
-            case 16:
-                return true;
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void g(e41 e41Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 15:
-            default:
-                return 0;
+    public final int e() {
+        switch (this.f2) {
             case 1:
-                return bm.m;
             case 2:
-                return bm.m;
-            case 3:
-                return bm.m;
-            case 8:
-                return bm.m;
-            case 14:
-                return bm.m;
-            case 16:
-                return bm.M(56.0f);
+                return 3;
+            default:
+                return super.e();
         }
     }
 
-    private final void A(e41 e41Var) {
+    @Override
+    public final void invalidate() {
+        switch (this.f2) {
+            case 3:
+                if (!do5.b) {
+                    super.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
-    private final void B(e41 e41Var) {
+    @Override
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        switch (this.f2) {
+            case 1:
+                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+                editorInfo.imeOptions &= -1073741825;
+                return onCreateInputConnection;
+            case 2:
+                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
+                if (((qp8) this.g2).s) {
+                    editorInfo.imeOptions &= -1073741825;
+                }
+                return onCreateInputConnection2;
+            default:
+                return super.onCreateInputConnection(editorInfo);
+        }
     }
 
-    private final void C(e41 e41Var) {
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.f2;
+        Object obj = this.g2;
+        switch (b) {
+            case 2:
+                super.onFocusChanged(z, i, rect);
+                ((qp8) obj).j(z);
+                return;
+            case 3:
+                if (z) {
+                    ((v7a) obj).G.p();
+                    am.g3(new r8a(this, (byte) 0), 200L);
+                }
+                super.onFocusChanged(z, i, rect);
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                return;
+        }
     }
 
-    private final void D(e41 e41Var) {
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.f2) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                postOnAnimation(new wp1(this, (byte) 1));
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
     }
 
-    private final void E(e41 e41Var) {
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        switch (this.f2) {
+            case 2:
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && am.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                    CharSequence text = primaryClip.getItemAt(0).getText();
+                    ArrayList arrayList = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    for (int i2 = 0; i2 < text.length(); i2++) {
+                        char charAt = text.charAt(i2);
+                        if (charAt == '\n') {
+                            arrayList.add(sb.toString());
+                            sb.setLength(0);
+                        } else {
+                            sb.append(charAt);
+                        }
+                    }
+                    if (!TextUtils.isEmpty(sb)) {
+                        arrayList.add(sb);
+                    }
+                    if (((qp8) this.g2).m(arrayList)) {
+                        return true;
+                    }
+                }
+                return super.onTextContextMenuItem(i);
+            default:
+                return super.onTextContextMenuItem(i);
+        }
     }
 
-    private final void F(e41 e41Var) {
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.f2;
+        Object obj = this.g2;
+        switch (b) {
+            case 2:
+                if (!isEnabled()) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    ((qp8) obj).l(this);
+                }
+                return super.onTouchEvent(motionEvent);
+            case 3:
+                if (motionEvent.getAction() == 1 && ((v7a) obj).G.t()) {
+                    am.g3(new r8a(this, (byte) 1), 200L);
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 
-    private final void G(e41 e41Var) {
+    @Override
+    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
+        switch (this.f2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback, i);
+                ((qp8) this.g2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback, i);
+        }
     }
 
-    private final void H(e41 e41Var) {
+    public zz(FrameLayout frameLayout, Context context, ewb ewbVar, byte b) {
+        super(context, ewbVar);
+        this.f2 = b;
+        this.g2 = frameLayout;
     }
 
-    private final void I(e41 e41Var) {
-    }
-
-    private final void J(e41 e41Var) {
-    }
-
-    private final void K(e41 e41Var) {
-    }
-
-    private final void L(e41 e41Var) {
-    }
-
-    private final void M(e41 e41Var) {
-    }
-
-    private final void N(e41 e41Var) {
-    }
-
-    private final void O(e41 e41Var) {
-    }
-
-    private final void P(e41 e41Var) {
-    }
-
-    private final void Q(e41 e41Var) {
-    }
-
-    private final void R(e41 e41Var) {
-    }
-
-    private final void S(e41 e41Var) {
-    }
-
-    private final void T(e41 e41Var) {
-    }
-
-    private final void U(e41 e41Var) {
-    }
-
-    private final void V(e41 e41Var) {
-    }
-
-    private final void W(e41 e41Var) {
-    }
-
-    private final void X(e41 e41Var) {
-    }
-
-    private final void Y(e41 e41Var) {
-    }
-
-    private final void Z(e41 e41Var) {
-    }
-
-    private final void a0(e41 e41Var) {
-    }
-
-    private final void b0(e41 e41Var) {
-    }
-
-    private final void c0(e41 e41Var) {
-    }
-
-    private final void d0(e41 e41Var) {
-    }
-
-    private final void e0(e41 e41Var) {
-    }
-
-    private final void f0(e41 e41Var) {
-    }
-
-    private final void g0(e41 e41Var) {
-    }
-
-    private final void h0(e41 e41Var) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void i0(e41 e41Var) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void j0(e41 e41Var) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
+    @Override
+    public final ActionMode startActionMode(ActionMode.Callback callback) {
+        switch (this.f2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback);
+                ((qp8) this.g2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback);
+        }
     }
 }

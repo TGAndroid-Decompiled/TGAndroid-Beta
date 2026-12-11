@@ -1,98 +1,18 @@
 package defpackage;
+public final class zbe implements fy7 {
+    public static final zbe a = new Object();
+    public static final be4 b = new be4("inferenceCommonLogEvent", j10.n(gwb.o(zld.class, new rkd(1))));
+    public static final be4 c = new be4("options", j10.n(gwb.o(zld.class, new rkd(2))));
+    public static final be4 d = new be4("identifyLanguageResult", j10.n(gwb.o(zld.class, new rkd(3))));
+    public static final be4 e = new be4("identifyPossibleLanguagesResult", j10.n(gwb.o(zld.class, new rkd(4))));
 
-import java.util.Arrays;
-public final class zbe {
-    public static final zbe e = new zbe(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public boolean d;
-
-    public zbe(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.d = z;
-    }
-
-    public static zbe b() {
-        return new zbe(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        int i2;
-        if (this.d) {
-            int i3 = this.a;
-            int[] iArr = this.b;
-            if (i3 == iArr.length) {
-                if (i3 < 4) {
-                    i2 = 8;
-                } else {
-                    i2 = i3 >> 1;
-                }
-                int i4 = i3 + i2;
-                this.b = Arrays.copyOf(iArr, i4);
-                this.c = Arrays.copyOf(this.c, i4);
-            }
-            int[] iArr2 = this.b;
-            int i5 = this.a;
-            iArr2[i5] = i;
-            this.c[i5] = obj;
-            this.a = i5 + 1;
-            return;
-        }
-        c9d.b();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof zbe)) {
-            return false;
-        }
-        zbe zbeVar = (zbe) obj;
-        int i = this.a;
-        if (i == zbeVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = zbeVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    if (iArr[i2] != iArr2[i2]) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = zbeVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        u1f u1fVar = (u1f) obj;
+        gy7 gy7Var = (gy7) obj2;
+        gy7Var.a(b, u1fVar.a);
+        gy7Var.a(c, u1fVar.b);
+        gy7Var.a(d, u1fVar.c);
+        gy7Var.a(e, null);
     }
 }

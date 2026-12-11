@@ -1,49 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class p9c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class p9c extends fgc {
+    public static final int b = 0;
 
-    public p9c(Context context) {
-        this.a = k10.e(context, 2131231912);
+    static {
+        fgc.h(new fgc());
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.b;
-        canvas.drawRoundRect(this.c, bm.M(10.0f), bm.M(10.0f), paint);
-        this.a.draw(canvas);
+    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+        boolean z2;
+        q9c q9cVar = (q9c) view;
+        boolean z3 = false;
+        if (ggcVar.s) {
+            q9cVar.e();
+        } else {
+            Object obj = ggcVar.H;
+            if (obj == null) {
+                if (ggcVar.C == -2) {
+                    q9cVar.b(ggcVar.r, ggcVar.e);
+                } else {
+                    if ((ggcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    q9cVar.c(z2, ggcVar.r, ggcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (!ggcVar.J) {
+                    q9cVar.f((TLRPC.TL_forumTopic) obj, ggcVar.e);
+                } else {
+                    q9cVar.a(ggcVar.y, (TLRPC.TL_forumTopic) obj, ggcVar.e);
+                }
+            }
+        }
+        if (whcVar != null && whcVar.l3 && q9cVar.F) {
+            z3 = true;
+        }
+        q9cVar.setReorder(z3);
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - bm.M(12.0f);
-        int centerY = rect.centerY() - bm.M(12.0f);
-        this.a.setBounds(centerX, centerY, bm.M(24.0f) + centerX, bm.M(24.0f) + centerY);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+        return new q9c(i, ewbVar, context);
     }
 }

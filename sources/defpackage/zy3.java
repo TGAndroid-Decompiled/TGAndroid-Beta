@@ -1,179 +1,168 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
-public final class zy3 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+public final class zy3 extends uy3 {
+    public final py3 b;
+    public final yy3 c;
+    public final gb5 d;
+    public final wy3 e;
+    public final dz3 f;
+    public byte h;
+    public float n;
+    public boolean r;
+    public final kz3 s;
 
-    public zy3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public zy3(kz3 kz3Var, Context context) {
+        super(context);
+        this.s = kz3Var;
+        this.h = (byte) 8;
+        this.n = -1.0f;
+        this.r = false;
+        py3 py3Var = new py3(context);
+        this.b = py3Var;
+        yy3 yy3Var = new yy3(this);
+        this.c = yy3Var;
+        py3Var.setAdapter(yy3Var);
+        gb5 gb5Var = new gb5(this.h);
+        this.d = gb5Var;
+        py3Var.setLayoutManager(gb5Var);
+        py3Var.setClipToPadding(true);
+        py3Var.setVerticalScrollBarEnabled(false);
+        gb5Var.O = new js1(this, (byte) 4);
+        py3Var.setOnItemClickListener(new u(this, (byte) 23));
+        py3Var.setOnScrollListener(new pq2(this, (byte) 8));
+        he3 he3Var = new he3();
+        he3Var.c = (short) 220;
+        he3Var.e = (short) 220;
+        he3Var.f = (short) 160;
+        he3Var.g = (short) 160;
+        he3Var.i = r63.g;
+        py3Var.setItemAnimator(he3Var);
+        addView(py3Var, b1f.c(-1.0f, -1));
+        int i = kz3.y1;
+        dz3 dz3Var = new dz3(context, kz3Var.H0);
+        this.f = dz3Var;
+        dz3Var.x = new ia2(this, (byte) 23);
+        addView(dz3Var, b1f.e(-1, -2, 48));
+        wy3 wy3Var = new wy3(this, context, kz3Var.H0);
+        this.e = wy3Var;
+        addView(wy3Var, b1f.c(36.0f, -1));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new nx2((az3) obj2, (String) obj, tLObject, (byte) 19));
-                return;
-            case 1:
-                bm.f3(new i04((th4) obj2, (de) obj, (byte) 27));
-                return;
-            case 2:
-                bm.f3(new di4((zi4) obj2, (de) obj, (byte) 1));
-                return;
-            case 3:
-                bm.f3(new ii4((ti4) obj2, tL_error, (ri4) obj, (byte) 1));
-                return;
-            case 4:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
-                filtersSetupActivity.getClass();
-                bm.f3(new di4(filtersSetupActivity, (TLRPC.TL_messages_toggleDialogFilterTags) obj, (byte) 5));
-                return;
-            case 5:
-                bm.f3(new np1((zq4) obj2, tL_error, tLObject, (glc) obj, false, (byte) 20));
-                return;
-            case 6:
-                bm.f3(new di4((zq4) obj2, (Pair) obj, (byte) 11));
-                return;
-            case 7:
-                bm.f3(new ii4((byte) 8, (lx4) obj2, (xi7) obj, tLObject));
-                return;
-            case 8:
-                bm.f3(new ii4((d25) obj2, (String) obj, tLObject, (byte) 9));
-                return;
-            case 9:
-                bm.f3(new tb5((ie5) obj2, tL_error, tLObject, (String) obj, (byte) 3));
-                return;
-            case 10:
-                wi5 wi5Var = (wi5) obj2;
-                if (Objects.equals(wi5Var.a.e, (String) obj)) {
-                    bm.f3(new ui5(wi5Var, tLObject, (byte) 1));
-                    return;
-                }
-                return;
-            case 11:
-                bm.f3(new tb5((fj5) obj2, tL_error, tLObject, (TLRPC.TL_channels_getParticipants) obj, (byte) 6));
-                return;
-            case 12:
-                mx5 mx5Var = (mx5) obj2;
-                String str = (String) obj;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    if (!vector.objects.isEmpty()) {
-                        TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
-                        if (langPackString instanceof TLRPC.TL_langPackString) {
-                            bm.f3(new ii4(mx5Var, (TLRPC.TL_langPackString) langPackString, str, (byte) 26));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 13:
-                String str2 = LaunchActivity.C1;
-                bm.f3(new tb5((de) obj2, tLObject, (w8) obj, tL_error, (byte) 10));
-                return;
-            case 14:
-                String str3 = LaunchActivity.C1;
-                bm.f3(new ry5((LaunchActivity) obj2, tLObject, (mwb) obj, false, (byte) 5));
-                return;
-            case 15:
-                bm.f3(new tb5((cb6) obj2, (TLRPC.TL_chatInviteExported) obj, tL_error, tLObject, (byte) 11));
-                return;
-            case 16:
-                bm.f3(new ry5((xb6) obj2, tLObject, (String) obj, false, (byte) 11));
-                return;
-            case 17:
-                bm.f3(new ry5((ub6) obj2, tLObject, (TLRPC.User) obj, false, (byte) 12));
-                return;
-            case 18:
-                bm.f3(new tb5((ub6) obj2, tLObject, (HashSet) obj, tL_error, (byte) 13));
-                return;
-            case 19:
-                nn6 nn6Var = (nn6) obj2;
-                Bundle bundle = (Bundle) obj;
-                if (tLObject != null && !(((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
-                    bm.f3(new ry5(nn6Var, bundle, tLObject, (byte) 21));
-                    return;
-                } else {
-                    bm.f3(new fk6(nn6Var, (byte) 2));
-                    return;
-                }
-            case 20:
-                bm.f3(new tb5((tl6) obj2, tLObject, (String) obj, tL_error, (byte) 17));
-                return;
-            case 21:
-                bm.f3(new ry5((rm6) obj2, tL_error, (TL_account.confirmPhone) obj, (byte) 25));
-                return;
-            case 22:
-                bm.f3(new fn6((mn6) obj2, tLObject, (HashMap) obj, (byte) 0));
-                return;
-            case 23:
-                bm.f3(new tb5((mn6) obj2, tL_error, tLObject, (String) obj, (byte) 21));
-                return;
-            case 24:
-                dy6 dy6Var = (dy6) obj2;
-                TLRPC.TL_messages_saveGif tL_messages_saveGif = (TLRPC.TL_messages_saveGif) obj;
-                if (tL_error != null && ig4.r(tL_error.text)) {
-                    dy6Var.getFileRefController().u(new Object[]{tL_messages_saveGif}, "gif");
-                    return;
-                }
-                return;
-            case 25:
-                bm.f3(new fn6((dy6) obj2, tLObject, (TLRPC.Document) obj, (byte) 6));
-                return;
-            case 26:
-                dy6 dy6Var2 = (dy6) obj2;
-                v15 v15Var = (v15) obj;
-                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
-                    dy6Var2.x1(null, 0L, currentTimeMillis, false);
-                } else if (tLObject instanceof TLRPC.TL_attachMenuBots) {
-                    TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) tLObject;
-                    dy6Var2.x1(tL_attachMenuBots, tL_attachMenuBots.hash, currentTimeMillis, false);
-                }
-                if (v15Var != null) {
-                    bm.f3(v15Var);
-                    return;
-                }
-                return;
-            case 27:
-                bm.f3(new fn6((byte) 14, (k77) obj2, (String) obj, tLObject));
-                return;
-            case 28:
-                bm.f3(new fn6((xi7) obj2, tLObject, (ArrayList) obj, (byte) 17));
-                return;
-            default:
-                xi7 xi7Var = (xi7) obj2;
-                sp2 sp2Var = (sp2) obj;
-                if (tL_error == null) {
-                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
-                    if (sp2Var != null) {
-                        bm.f3(sp2Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a(int i) {
+        boolean z;
+        byte b;
+        this.a = i;
+        int i2 = 0;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.b.h3 = z;
+        if (i == 0) {
+            b = 8;
+        } else {
+            b = 5;
+        }
+        this.h = b;
+        this.d.x1(b);
+        boolean z2 = this.r;
+        yy3 yy3Var = this.c;
+        if (!z2) {
+            yy3Var.D(null);
+        }
+        kz3 kz3Var = this.s;
+        int i3 = kz3Var.i1;
+        dz3 dz3Var = this.f;
+        if (i3 >= 0) {
+            dz3Var.s = true;
+            dz3Var.e.setText("");
+            dz3Var.s = false;
+            cz3 cz3Var = dz3Var.h;
+            if (cz3Var != null) {
+                cz3Var.O1(kz3Var.i1);
+                dz3Var.h.M1();
+                if (dz3Var.h.getSelectedCategory() != null) {
+                    yy3Var.I = dz3Var.h.getSelectedCategory().a;
+                    fy3 fy3Var = yy3Var.N;
+                    am.r(fy3Var);
+                    am.f3(fy3Var);
+                }
+            }
+        } else if (!TextUtils.isEmpty(kz3Var.h1)) {
+            dz3Var.e.setText(kz3Var.h1);
+            cz3 cz3Var2 = dz3Var.h;
+            if (cz3Var2 != null) {
+                cz3Var2.P1(null);
+                dz3Var.h.N1();
+            }
+            am.r(yy3Var.N);
+            am.f3(yy3Var.N);
+        } else {
+            dz3Var.b();
+        }
+        dz3Var.a(i, kz3Var.p1);
+        rx6 d0 = rx6.d0(kz3Var.a);
+        if (i == 0) {
+            i2 = 5;
+        }
+        d0.D(i2);
+    }
+
+    @Override
+    public final float b() {
+        View childAt;
+        float f = this.n;
+        if (f >= 0.0f) {
+            return f;
+        }
+        int i = 0;
+        while (true) {
+            py3 py3Var = this.b;
+            if (i >= py3Var.getChildCount()) {
+                return 0.0f;
+            }
+            Object tag = py3Var.getChildAt(i).getTag();
+            if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
+                return j10.d(102.0f, childAt.getBottom(), 0);
+            }
+            i++;
+        }
+    }
+
+    @Override
+    public final void c() {
+        float max = Math.max(0.0f, b());
+        this.e.setTranslationY(am.M(16.0f) + max);
+        this.f.setTranslationY(am.M(52.0f) + max);
+        py3 py3Var = this.b;
+        py3Var.i3 = max + py3Var.getPaddingTop();
+        py3Var.j3 = py3Var.getHeight() - py3Var.getPaddingBottom();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int i3 = kz3.y1;
+        kz3 kz3Var = this.s;
+        int i4 = kz3Var.s0;
+        setPadding(i4, 0, i4, 0);
+        this.e.setTranslationY(am.M(16.0f));
+        this.f.setTranslationY(am.M(52.0f));
+        int M = am.M(5.0f);
+        int M2 = am.M(102.0f);
+        int M3 = am.M(5.0f);
+        int i5 = am.n;
+        if (kz3Var.o1) {
+            f = 0.0f;
+        } else {
+            f = 40.0f;
+        }
+        this.b.setPadding(M, M2, M3, am.M(f) + i5);
+        super.onMeasure(i, i2);
     }
 }

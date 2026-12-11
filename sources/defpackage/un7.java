@@ -1,45 +1,27 @@
 package defpackage;
+public final class un7 implements Runnable {
+    public final byte a;
+    public final co7 b;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class un7 extends zz5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
-
-    public un7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public un7(co7 co7Var, byte b) {
+        this.a = b;
+        this.b = co7Var;
     }
 
     @Override
-    public final String toString() {
-        return zz5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final un7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            un7 un7Var = (un7) arrayList.get(i2);
-            if (un7Var.b == i) {
-                return un7Var;
-            }
+    public final void run() {
+        byte b = this.a;
+        co7 co7Var = this.b;
+        switch (b) {
+            case 0:
+                co7Var.dismiss();
+                return;
+            case 1:
+                co7Var.W0(true, false);
+                return;
+            default:
+                co7Var.W0(true, false);
+                return;
         }
-        return null;
-    }
-
-    public final vn7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            vn7 vn7Var = (vn7) arrayList.get(i2);
-            if (vn7Var.b == i) {
-                return vn7Var;
-            }
-        }
-        return null;
     }
 }

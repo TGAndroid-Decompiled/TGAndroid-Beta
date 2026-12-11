@@ -1,42 +1,17 @@
 package defpackage;
+public final class k2e implements fy7 {
+    public static final k2e a = new Object();
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class k2e {
-    public static kve a;
-
-    public static dl0 a(Bitmap bitmap) {
-        try {
-            kve kveVar = a;
-            o5f.i(kveVar, "IBitmapDescriptorFactory is not initialized");
-            tje tjeVar = (tje) kveVar;
-            Parcel R = tjeVar.R();
-            oud.b(R, bitmap);
-            Parcel Q = tjeVar.Q(R, 6);
-            nq5 T = uy7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            c9d.j(e);
-            return null;
-        }
+    static {
+        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
     }
 
-    public static dl0 b(int i) {
-        try {
-            kve kveVar = a;
-            o5f.i(kveVar, "IBitmapDescriptorFactory is not initialized");
-            tje tjeVar = (tje) kveVar;
-            Parcel R = tjeVar.R();
-            R.writeInt(i);
-            Parcel Q = tjeVar.Q(R, 1);
-            nq5 T = uy7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            c9d.j(e);
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

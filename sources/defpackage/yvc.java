@@ -1,74 +1,104 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.Inflater;
-public final class yvc implements fnb {
-    public static final y63 e;
-    public final z58 a = new z58();
-    public final z58 b = new z58();
-    public final xvc c;
-    public Inflater d;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class yvc implements xkc {
+    public final byte a;
+    public final dwc b;
+    public final String[] c;
 
-    static {
-        au5 au5Var = cu5.b;
-        e = new y63(-9223372036854775807L, -9223372036854775807L, mh9.e);
+    public yvc(dwc dwcVar, String[] strArr, byte b) {
+        this.a = b;
+        this.b = dwcVar;
+        this.c = strArr;
     }
 
-    public yvc(List list) {
-        String[] split;
-        int i;
-        xvc xvcVar = new xvc();
-        this.c = xvcVar;
-        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
-        String str = wkc.a;
-        for (String str2 : trim.split("\\r?\\n", -1)) {
-            if (str2.startsWith("palette: ")) {
-                String[] split2 = str2.substring(9).split(",", -1);
-                xvcVar.f = new int[split2.length];
-                for (int i2 = 0; i2 < split2.length; i2++) {
-                    int[] iArr = xvcVar.f;
-                    try {
-                        i = Integer.parseInt(split2[i2].trim(), 16);
-                    } catch (RuntimeException e2) {
-                        ood.g("VobsubParser", "Parsing color failed", e2);
-                        i = 0;
-                    }
-                    iArr[i2] = i;
+    @Override
+    public final void a(Object obj) {
+        lq3 lq3Var;
+        boolean z;
+        lq3 lq3Var2;
+        gwc gwcVar;
+        byte b = this.a;
+        boolean z2 = true;
+        String[] strArr = this.c;
+        dwc dwcVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                if (num.intValue() == 0) {
+                    DictationAsr.n0(true);
+                    return;
                 }
-            } else if (str2.startsWith("size: ")) {
-                String[] split3 = str2.substring(6).trim().split("x", -1);
-                if (split3.length != 2) {
-                    ood.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                String str = strArr[num.intValue() - 1];
+                uo3 V = DictationAsr.V(str);
+                if (V == null || DictationAsr.B(V)) {
+                    z2 = false;
+                }
+                DictationAsr.m0(str);
+                DictationAsr.u(V, str);
+                if (z2 && dwcVar.c == 2 && dwcVar.Y == null && dwcVar.g0 == null) {
+                    dwcVar.N.clear();
+                    dwcVar.p();
+                }
+                String L = kp3.L(str);
+                dwcVar.n0 = L;
+                uvc uvcVar = dwcVar.L;
+                if (uvcVar != null) {
+                    uvcVar.setLanguage(L);
+                }
+                if (dwcVar.c == 2 && (lq3Var = dwcVar.f) != null) {
+                    lq3Var.l(str);
+                }
+                dwcVar.u();
+                return;
+            default:
+                dwcVar.getClass();
+                if (num.intValue() == 0) {
+                    DictationAsr.n0(true);
+                    return;
+                }
+                String str2 = strArr[num.intValue() - 1];
+                uo3 V2 = DictationAsr.V(str2);
+                if (V2 != null && !DictationAsr.B(V2)) {
+                    z = true;
                 } else {
-                    try {
-                        xvcVar.g = Integer.parseInt(split3[0]);
-                        xvcVar.h = Integer.parseInt(split3[1]);
-                        xvcVar.d = true;
-                    } catch (RuntimeException e3) {
-                        ood.g("VobsubParser", "Parsing IDX failed", e3);
-                    }
+                    z = false;
                 }
-            }
+                DictationAsr.m0(str2);
+                DictationAsr.u(V2, str2);
+                if (z && dwcVar.c == 2 && (gwcVar = dwcVar.h) != null) {
+                    dwcVar.n = "";
+                    if (gwcVar.S1) {
+                        gwcVar.A1 = null;
+                    }
+                    gwcVar.n0 = "";
+                    gwcVar.B1 = -1;
+                    gwcVar.o0 = null;
+                    gwcVar.r0.clear();
+                    gwcVar.X0 = true;
+                    gwcVar.G0 = 0.0f;
+                    gwcVar.F0 = 0.0f;
+                    gwcVar.H0 = 0.0f;
+                    gwcVar.I0 = 0.0f;
+                    gwcVar.K0 = -1.0f;
+                    gwcVar.J0 = -1.0f;
+                    gwcVar.M0 = -1.0f;
+                    gwcVar.O0 = false;
+                    gwcVar.V0 = 0L;
+                    gwcVar.W0 = 0.0f;
+                    gwcVar.D0 = true;
+                    gwcVar.c1 = true;
+                    gwcVar.invalidate();
+                }
+                gwc gwcVar2 = dwcVar.h;
+                if (gwcVar2 != null) {
+                    gwcVar2.setLanguage(kp3.L(str2));
+                }
+                if (dwcVar.c == 2 && (lq3Var2 = dwcVar.f) != null) {
+                    lq3Var2.l(str2);
+                }
+                dwcVar.u();
+                return;
         }
-    }
-
-    @Override
-    public final vmb h(int i, int i2, byte[] bArr) {
-        return op9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void m(byte[] r26, int r27, int r28, defpackage.enb r29, defpackage.uv2 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yvc.m(byte[], int, int, enb, uv2):void");
-    }
-
-    @Override
-    public final int r() {
-        return 2;
-    }
-
-    @Override
-    public final void reset() {
     }
 }

@@ -1,11 +1,6 @@
 package defpackage;
-public final class ms4 {
-    public float[] a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public byte e;
-    public int[] f;
-    public float[] g;
-    public float[] h;
+public final class ms4 implements w86 {
+    @Override
+    public final void b(z86 z86Var, p86 p86Var) {
+    }
 }

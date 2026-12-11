@@ -1,5 +1,7 @@
 package defpackage;
-
-import android.view.View;
-public final class x04 extends View {
+public final class x04 {
+    public String a;
+    public float b;
+    public float c;
+    public boolean d;
 }

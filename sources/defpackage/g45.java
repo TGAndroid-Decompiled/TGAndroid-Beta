@@ -50,7 +50,7 @@ public abstract class g45 {
         if (colorFilter == null) {
             float f11 = round / 48.0f;
             if (z) {
-                f10 = pp3.e(vo2.f(f11, -14717953, -7447553));
+                f10 = op3.e(vo2.f(f11, -14717953, -7447553));
             } else {
                 f10 = vo2.f(f11, e, f);
             }

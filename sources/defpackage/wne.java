@@ -1,17 +1,12 @@
 package defpackage;
-public final class wne implements sy7 {
-    public static final wne a = new Object();
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class wne {
+    public static final wne c = new wne();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final a55 a = new a55((byte) 2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.ooe a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wne.a(java.lang.Class):ooe");
     }
 }

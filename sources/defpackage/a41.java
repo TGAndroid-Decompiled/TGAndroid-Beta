@@ -10,26 +10,26 @@ public class a41 extends z21 {
     public final TextView b;
     public final TextView c;
 
-    public a41(Context context, iwb iwbVar) {
-        super(context, iwbVar);
-        int i = nwb.wj;
+    public a41(Context context, ewb ewbVar) {
+        super(context, ewbVar);
+        int i = jwb.wj;
         getThemedColor(i);
         lf0 lf0Var = new lf0(context);
         this.a = lf0Var;
-        addView(lf0Var, k1f.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        addView(lf0Var, b1f.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, k1f.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        addView(linearLayout, b1f.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setSingleLine();
-        bh4.w(textView, i, iwbVar, 1, 14.0f);
+        ah4.w(textView, i, ewbVar, 1, 14.0f);
         linearLayout.addView(textView);
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setMaxLines(2);
-        lxb.X(textView2, i, iwbVar);
-        lxb.G(textView2, nwb.vj, iwbVar);
+        hxb.X(textView2, i, ewbVar);
+        hxb.G(textView2, jwb.vj, ewbVar);
         textView2.setMovementMethod(new LinkMovementMethod());
         textView2.setTypeface(Typeface.SANS_SERIF);
         textView2.setTextSize(1, 13.0f);

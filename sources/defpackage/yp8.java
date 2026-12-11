@@ -3,208 +3,76 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class yp8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final Switch d;
-    public boolean e;
-    public boolean f;
-    public final iwb h;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class yp8 extends td2 {
+    private final Path Yd;
+    public final Paint Zd;
+    public final byte[] ae;
+    public final int be;
+    public final int ce;
+    public final aq8 de;
 
-    public yp8(Context context, iwb iwbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
+    public yp8(aq8 aq8Var, Context context, int i, ewb ewbVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, ewbVar);
+        this.de = aq8Var;
+        this.ae = bArr;
+        this.be = i2;
+        this.ce = i3;
+        this.Yd = new Path();
+        this.Zd = new Paint(1);
+    }
+
+    @Override
+    public final void k1(Canvas canvas) {
+        this.U4 = 0;
+        this.V4 = this.S4.size() - 1;
+        this.W4 = (-am.M(7.0f)) * this.de.E;
+        super.k1(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
         float f;
-        float f2;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        this.h = iwbVar;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (kh6.a0) {
-            i = 5;
+        canvas.save();
+        int a2 = a2(this.ae);
+        float Z1 = Z1(a2);
+        float Y1 = Y1(a2);
+        RectF rectF = am.P;
+        rectF.set(getPollButtonsLeft(), Z1, getPollButtonsRight(), Y1);
+        float f2 = rectF.top;
+        float M = am.M(3.0f);
+        aq8 aq8Var = this.de;
+        if (aq8Var.W) {
+            f = -am.M(3.0f);
         } else {
-            i = 3;
+            f = 0.0f;
         }
-        addView(imageView, k1f.d(28, 28.0f, i | 48, 18.0f, 16.0f, 18.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        lxb.X(textView, nwb.G6, iwbVar);
-        js8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (kh6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
+        rectF.top = am.U1(M, f, aq8Var.E) + f2;
+        float f3 = rectF.bottom;
+        boolean z = aq8Var.W;
+        float M2 = am.M(3.0f);
+        if (!z) {
+            M2 = am.U1(M2, 0.0f, aq8Var.E);
         }
-        textView.setGravity(i2 | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = kh6.a0;
-        if (z) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i6 = i3 | 48;
-        if (z) {
-            f = 66.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 66.0f;
-        }
-        addView(textView, k1f.d(-1, -2.0f, i6, f, 8.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        lxb.X(textView2, nwb.z6, iwbVar);
-        textView2.setTextSize(1, 13.0f);
-        if (kh6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        textView2.setGravity(i4);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setLineSpacing(bm.M(1.66f), 1.0f);
-        boolean z2 = kh6.a0;
-        if (z2) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        int i7 = i5 | 48;
-        if (z2) {
-            f3 = 66.0f;
-        } else {
-            f3 = 64.0f;
-        }
-        if (z2) {
-            f4 = 64.0f;
-        } else {
-            f4 = 66.0f;
-        }
-        addView(textView2, k1f.d(-2, -2.0f, i7, f3, 31.0f, f4, 10.0f));
-        Switch r3 = new Switch(context, iwbVar);
-        this.d = r3;
-        int i8 = nwb.M6;
-        int i9 = nwb.N6;
-        int i10 = nwb.d6;
-        r3.d(i8, i9, i10, i10);
-        addView(r3, k1f.d(37, 40.0f, (kh6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
-        r3.setFocusable(false);
-    }
-
-    public final void a(String str, String str2, cr5 cr5Var, int i, boolean z) {
-        boolean o;
-        this.a.setText(str);
-        iwb iwbVar = this.h;
-        if (iwbVar != null) {
-            o = iwbVar.b();
-        } else {
-            o = nwb.I.o();
-        }
-        mb7 mb7Var = new mb7((byte) 1);
-        mb7Var.b(cr5Var.a, cr5Var.b);
-        mb7Var.b = o;
-        ImageView imageView = this.c;
-        imageView.setBackground(mb7Var);
-        imageView.setImageResource(i);
-        boolean z2 = this.e;
-        Switch r0 = this.d;
-        r0.b(0, z, z2);
-        this.b.setText(str2);
-        r0.setContentDescription(str);
+        rectF.bottom = f3 + M2;
+        this.Yd.rewind();
+        this.Yd.addRoundRect(rectF, am.M(8.0f), am.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Zd;
+        paint.setColor(0);
+        paint.setShadowLayer(am.M(2.0f), 0.0f, am.M(0.66f), jwb.r1(aq8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), paint);
+        canvas.clipPath(this.Yd);
+        e1(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint;
-        float M;
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            iwb iwbVar = this.h;
-            if (iwbVar != null) {
-                paint = iwbVar.e("paintDivider");
-            } else {
-                paint = nwb.j0;
-            }
-            if (paint == null) {
-                paint = nwb.j0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (kh6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = bm.M(19.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (kh6.a0) {
-                    i = bm.M(19.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
-            }
-        }
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.be, this.ce);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        TextView textView = this.b;
-        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
-    }
-
-    public void setAnimationsEnabled(boolean z) {
-        this.e = z;
-    }
-
-    public void setChecked(boolean z) {
-        this.d.b(0, z, true);
-    }
-
-    public void setDivider(boolean z) {
-        this.f = z;
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final void setPressed(boolean z) {
     }
 }

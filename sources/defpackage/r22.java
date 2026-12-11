@@ -1,85 +1,58 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class r22 implements ch8 {
-    public boolean a;
-    public final HashMap b;
-    public final ArrayList c;
-    public final f32 d;
+import android.content.Context;
+import android.widget.TextView;
+public final class r22 extends s22 {
+    public byte b;
+    public final b32 c;
 
-    public r22(f32 f32Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = f32Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public r22(b32 b32Var, Context context) {
+        super(context);
+        this.c = b32Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        ewb ewbVar = b32Var.a;
+        y45 y45Var = new y45(context);
+        y45Var.d = ewbVar;
+        y45Var.R = true;
+        y45Var.U = true;
+        TextView textView = y45Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(am.M(8.0f), 0, am.M(8.0f), 0);
+        y45Var.b(false);
+        y45Var.b.setLayoutParams(b1f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        y45Var.x = jwb.w0(jwb.Rl, ewbVar);
+        y45Var.s = jwb.w0(jwb.Pl, ewbVar);
+        y45Var.w = jwb.w0(jwb.Ql, ewbVar);
+        y45Var.a();
+        this.a = y45Var;
+        addView(y45Var, b1f.c(-1.0f, -1));
     }
 
-    @Override
-    public final boolean e() {
-        return true;
+    public final void a(int i, String str, x45 x45Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(x45Var);
+        this.b = i;
     }
 
-    @Override
-    public final void z(int i, boolean z, boolean z2) {
-        String str;
-        if (!z) {
-            HashMap hashMap = this.b;
-            if (!hashMap.isEmpty() && !this.a) {
-                this.a = true;
-                ArrayList arrayList = new ArrayList();
-                int i2 = 0;
-                while (true) {
-                    ArrayList arrayList2 = this.c;
-                    if (i2 < arrayList2.size()) {
-                        Object obj = hashMap.get(arrayList2.get(i2));
-                        ?? obj2 = new Object();
-                        arrayList.add(obj2);
-                        lu6 lu6Var = (lu6) obj;
-                        String str2 = lu6Var.h;
-                        if (str2 != null) {
-                            obj2.c = str2;
-                        } else {
-                            obj2.l = lu6Var;
-                        }
-                        obj2.e = lu6Var.c;
-                        obj2.k = lu6Var.s;
-                        CharSequence charSequence = lu6Var.I;
-                        if (charSequence != null) {
-                            str = charSequence.toString();
-                        } else {
-                            str = null;
-                        }
-                        obj2.d = str;
-                        obj2.i = lu6Var.n;
-                        obj2.j = lu6Var.r;
-                        obj2.h = lu6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = lu6Var.N;
-                        if (botInlineResult != null && lu6Var.H) {
-                            obj2.m = botInlineResult;
-                            obj2.n = lu6Var.O;
-                        }
-                        System.currentTimeMillis();
-                        i2++;
-                    } else {
-                        ((kw1) this.d.k1).v6(i, arrayList, z2);
-                        return;
-                    }
-                }
-            }
+    public final void b(boolean z) {
+        boolean z2;
+        if (this.b == this.c.f2) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        this.a.f(z2, z);
     }
 
     @Override
-    public final void g() {
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final void k(Editable editable) {
-    }
-
-    @Override
-    public final void v() {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
     }
 }

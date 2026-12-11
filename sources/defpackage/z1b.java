@@ -1,164 +1,290 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
-public final class z1b {
-    public final a2b a;
-    public x0b d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class z1b extends FrameLayout {
+    public final r25 a;
+    public final FrameLayout b;
+    public final lf0 c;
+    public final TextView d;
+    public final FrameLayout e;
+    public final ImageView f;
+    public TL_stars.StarGift h;
+    public boolean n;
 
-    public z1b(a2b a2bVar) {
-        this.a = a2bVar;
+    public z1b(Context context) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, b1f.d(-1, -1.0f, 119, 6.0f, 6.0f, 6.0f, 6.0f));
+        frameLayout.setBackground(jwb.b0(am.M(18.0f), jwb.r1(0.12f, -4530177)));
+        frameLayout.setForeground(new p2b(am.M(18.0f), 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(2131231083);
+        imageView.setScaleX(1.25f);
+        imageView.setScaleY(1.25f);
+        frameLayout.addView(imageView, b1f.e(24, 24, 17));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.b = frameLayout2;
+        r25 r25Var = new r25(frameLayout2, null, false);
+        this.a = r25Var;
+        frameLayout2.setBackground(r25Var);
+        r25Var.t = am.M(18.0f);
+        r25Var.w = false;
+        frameLayout.addView(frameLayout2, b1f.e(-1, -1, 119));
+        frameLayout2.setAlpha(0.0f);
+        frameLayout2.setScaleX(0.6f);
+        frameLayout2.setScaleY(0.6f);
+        lf0 lf0Var = new lf0(context);
+        this.c = lf0Var;
+        frameLayout2.addView(lf0Var, b1f.e(52, 52, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setPadding(am.M(5.0f), 0, am.M(5.0f), 0);
+        textView.setGravity(17);
+        textView.setTypeface(am.o());
+        textView.setTextSize(1, 10.0f);
+        textView.setTextColor(-1);
+        textView.setAlpha(0.0f);
+        addView(textView, b1f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.e = frameLayout3;
+        frameLayout3.setAlpha(0.0f);
+        addView(frameLayout3, b1f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setImageResource(2131232106);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        frameLayout3.addView(imageView2, b1f.e(12, 12, 17));
+        b(false, false);
     }
 
-    public final void a(int i) {
-        this.b.add(new y1b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
-    }
-
-    public final void b() {
-        x0b x0bVar;
-        boolean z = this.e;
-        a2b a2bVar = this.a;
-        if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                y1b y1bVar = (y1b) arrayList.get(this.c);
-                boolean z2 = true;
-                this.c++;
-                int i2 = y1bVar.a;
-                int i3 = y1bVar.e;
-                float f = y1bVar.b;
-                byte b = y1bVar.d;
-                int F = js8.F(i2);
-                if (F != 0) {
-                    if (F != 1) {
-                        if (F != 2) {
-                            if (F != 3) {
-                                if (F != 4) {
-                                    if (F == 5) {
-                                        if (f <= 0.0f) {
-                                            z2 = false;
-                                        }
-                                        a2bVar.f = z2;
-                                        b();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                this.l = true;
-                                e2b e2bVar = y1bVar.g;
-                                int i4 = a2b.K;
-                                ValueAnimator valueAnimator = a2bVar.H;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    a2bVar.H = null;
-                                }
-                                RectF rectF = new RectF();
-                                rectF.left = e2bVar.getX() - a2bVar.getX();
-                                rectF.top = e2bVar.getY() - a2bVar.getY();
-                                rectF.right = rectF.left + e2bVar.getWidth();
-                                rectF.bottom = rectF.top + e2bVar.getHeight();
-                                bm.E2(e2bVar);
-                                int childCount = a2bVar.getChildCount();
-                                a2bVar.addView(e2bVar, k1f.e(64, 64, 17));
-                                a2bVar.w.add(Integer.valueOf(i3));
-                                a2bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                                a2bVar.y.put(Integer.valueOf(childCount), rectF);
-                                a2bVar.G = childCount;
-                                a2bVar.F = 0.0f;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                a2bVar.H = ofFloat;
-                                ofFloat.addUpdateListener(new y8a(a2bVar, (byte) 16));
-                                a2bVar.H.addListener(new h39(a2bVar, (byte) 26));
-                                a2bVar.H.setDuration(b << 4);
-                                a2bVar.H.setInterpolator(t63.h);
-                                a2bVar.H.start();
-                                return;
-                            }
-                            System.arraycopy(a2bVar.c, 0, this.h, 0, 16);
-                            float f2 = y1bVar.f;
-                            float[] fArr = new float[16];
-                            Matrix.setIdentityM(fArr, 0);
-                            if (f2 != 0.0f) {
-                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                            }
-                            if (i3 != 0) {
-                                if (i3 != 1) {
-                                    if (i3 != 2) {
-                                        if (i3 != 3) {
-                                            if (i3 == 4) {
-                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                                            }
-                                        } else {
-                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                                        }
-                                    } else {
-                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                                    }
-                                } else {
-                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                                }
-                            } else {
-                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                            }
-                            this.i = fArr;
-                            this.g = b;
-                            this.f = b;
-                            this.j = a2bVar.d;
-                            this.k = a2bVar.e;
-                            return;
-                        }
-                        this.f = b;
-                        this.g = b;
-                        return;
-                    }
-                    a2bVar.d = (y1bVar.c * 0.01f) + a2bVar.d;
-                    a2bVar.e = (f * 0.01f) + a2bVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
-                    return;
-                }
-                qz8 qz8Var = y1bVar.h;
-                if (qz8Var != null) {
-                    qz8Var.run();
-                }
-                b();
-                return;
-            }
+    public final void a(TL_stars.StarGift starGift, boolean z) {
+        boolean z2;
+        this.h = starGift;
+        if (starGift != null) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) o5b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            r25 r25Var = this.a;
+            r25Var.e(stargiftattributebackdrop);
+            r25Var.f((TL_stars.starGiftAttributePattern) o5b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
+            t7b.f1(this.c.getImageReceiver(), ((TL_stars.starGiftAttributeModel) o5b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class)).document, 52);
+            int a = jwb.a(-0.05f, -0.15f, jwb.r1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
+            String K0 = ec.K0(starGift.craft_chance_permille);
+            TextView textView = this.d;
+            textView.setText(K0);
+            textView.setBackground(new p2b(am.M(10.0f), a));
+            this.e.setBackground(new p2b(am.M(10.0f), a));
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        a2bVar.I = null;
-        if (!this.e && (x0bVar = this.d) != null) {
-            x0bVar.run();
-        }
+        b(z2, z);
     }
 
-    public final void c(float f, float f2) {
-        this.b.add(new y1b(2, f, f2, 0, -1, 0.0f, null, null));
-    }
-
-    public final void d(boolean z) {
+    public final void b(final boolean z, boolean z2) {
         float f;
+        float f2;
+        float f3;
+        int i;
+        float f4;
+        float f5;
+        int i2;
+        float f6;
+        FrameLayout frameLayout = this.b;
+        frameLayout.animate().cancel();
+        TextView textView = this.d;
+        textView.animate().cancel();
+        FrameLayout frameLayout2 = this.e;
+        frameLayout2.animate().cancel();
+        float f7 = 0.6f;
+        float f8 = 0.0f;
+        int i3 = 0;
+        if (!z2) {
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            frameLayout.setVisibility(i);
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.6f;
+            }
+            frameLayout.setScaleX(f4);
+            if (z) {
+                f7 = 1.0f;
+            }
+            frameLayout.setScaleY(f7);
+            if (z) {
+                f5 = 1.0f;
+            } else {
+                f5 = 0.0f;
+            }
+            frameLayout.setAlpha(f5);
+            if (z) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            textView.setVisibility(i2);
+            if (z) {
+                f6 = 1.0f;
+            } else {
+                f6 = 0.0f;
+            }
+            textView.setAlpha(f6);
+            if (!z) {
+                i3 = 8;
+            }
+            frameLayout2.setVisibility(i3);
+            if (z) {
+                f8 = 1.0f;
+            }
+            frameLayout2.setAlpha(f8);
+            return;
+        }
+        frameLayout.setVisibility(0);
+        ViewPropertyAnimator animate = frameLayout.animate();
         if (z) {
             f = 1.0f;
         } else {
-            f = -1.0f;
+            f = 0.6f;
         }
-        this.b.add(new y1b(6, f, 0.0f, 0, -1, 0.0f, null, null));
+        ViewPropertyAnimator scaleX = animate.scaleX(f);
+        if (z) {
+            f7 = 1.0f;
+        }
+        ViewPropertyAnimator scaleY = scaleX.scaleY(f7);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        ViewPropertyAnimator alpha = scaleY.alpha(f2);
+        r63 r63Var = r63.h;
+        alpha.setInterpolator(r63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final z1b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+        textView.setVisibility(0);
+        ViewPropertyAnimator animate2 = textView.animate();
+        if (z) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.0f;
+        }
+        animate2.alpha(f3).setInterpolator(r63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final z1b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+        frameLayout2.setVisibility(0);
+        ViewPropertyAnimator animate3 = frameLayout2.animate();
+        if (z) {
+            f8 = 1.0f;
+        }
+        animate3.alpha(f8).setInterpolator(r63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final z1b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
     }
 
-    public final void e(e2b e2bVar, int i, float f) {
-        this.b.add(new y1b(5, 0.0f, 0.0f, 32, i, f, e2bVar, null));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(76.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(76.0f), 1073741824));
     }
 }

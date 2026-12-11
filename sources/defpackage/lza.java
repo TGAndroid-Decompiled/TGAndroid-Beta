@@ -1,27 +1,17 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class lza extends bic {
-    public final qza Q;
+public final class lza implements View.OnClickListener {
+    public final byte a;
+    public final d3b b;
 
-    public lza(qza qzaVar, hf9 hf9Var, Context context, int i, mq8 mq8Var, iwb iwbVar) {
-        super(hf9Var, context, i, 0, true, mq8Var, iwbVar);
-        this.Q = qzaVar;
+    public lza(d3b d3bVar, byte b) {
+        this.a = b;
+        this.b = d3bVar;
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
-        super.t(ig9Var, i);
-        View view = ig9Var.a;
-        if (!(view instanceof oza)) {
-            return;
-        }
-        oza ozaVar = (oza) view;
-        mza mzaVar = ozaVar.w;
-        boolean V0 = this.Q.V0(mzaVar);
-        ozaVar.c.g(V0, false);
-        ozaVar.r.a(V0, false);
-        ozaVar.setOnClickListener(new px8(this, mzaVar, (byte) 20));
+    public final void onClick(android.view.View r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lza.onClick(android.view.View):void");
     }
 }

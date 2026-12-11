@@ -1,10 +1,10 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class fpd implements Closeable {
-    public static final fpd a = new Object();
+import java.util.ArrayList;
+public interface fpd {
+    ArrayList d(vv5 vv5Var);
 
-    @Override
-    public final void close() {
-    }
+    void zzb();
+
+    void zzc();
 }

@@ -64,18 +64,18 @@ public class EncryptedFileInputStream extends FileInputStream {
         return super.skip(j);
     }
 
-    public static void decryptBytesWithKeyFile(byte[] bArr, int i, int i2, m6a m6aVar) {
-        Utilities.b(bArr, m6aVar.a, m6aVar.b, i, i2, 0, 0);
+    public static void decryptBytesWithKeyFile(byte[] bArr, int i, int i2, e6a e6aVar) {
+        Utilities.b(bArr, e6aVar.a, e6aVar.b, i, i2, 0, 0);
     }
 
-    public EncryptedFileInputStream(File file, m6a m6aVar) {
+    public EncryptedFileInputStream(File file, e6a e6aVar) {
         super(file);
         byte[] bArr = new byte[32];
         this.key = bArr;
         this.iv = new byte[16];
         this.currentMode = 1;
-        System.arraycopy(m6aVar.a, 0, bArr, 0, 32);
-        byte[] bArr2 = m6aVar.b;
+        System.arraycopy(e6aVar.a, 0, bArr, 0, 32);
+        byte[] bArr2 = e6aVar.b;
         byte[] bArr3 = this.iv;
         System.arraycopy(bArr2, 0, bArr3, 0, bArr3.length);
     }

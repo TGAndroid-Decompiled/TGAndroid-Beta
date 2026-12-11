@@ -1,29 +1,30 @@
 package defpackage;
-public final class b86 implements g59 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile g59 b;
 
-    public b86(g59 g59Var) {
-        this.b = g59Var;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class b86 implements v49 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        for (v49 v49Var : this.a) {
+            this.b.add(v49Var.get());
+        }
+        this.a = null;
     }
 
     @Override
     public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 == obj3) {
+        if (this.b == null) {
             synchronized (this) {
-                obj = this.a;
-                if (obj == obj3) {
-                    obj = this.b.get();
-                    this.a = obj;
-                    this.b = null;
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
                 }
             }
-            return obj;
         }
-        return obj2;
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

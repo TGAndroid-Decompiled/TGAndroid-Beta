@@ -1,96 +1,65 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class f79 extends mf9 {
-    public final y79 c;
+import android.content.Context;
+import android.graphics.Bitmap;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class f79 implements Runnable {
+    public final byte a;
+    public final i79 b;
 
-    public f79(y79 y79Var) {
-        this.c = y79Var;
+    public f79(i79 i79Var, byte b) {
+        this.a = b;
+        this.b = i79Var;
     }
 
     @Override
-    public final int b() {
-        return this.c.s;
-    }
-
-    @Override
-    public final int d(int i) {
-        y79 y79Var = this.c;
-        j79 j79Var = (j79) y79Var.n.get(y79Var.f(i));
-        if (j79Var.b != null && i == j79Var.d) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        String str;
-        int i2;
-        y79 y79Var = this.c;
-        j79 j79Var = (j79) y79Var.n.get(y79Var.f(i));
-        int i3 = ig9Var.f;
-        View view = ig9Var.a;
-        int i4 = 1;
-        int i5 = 0;
-        if (i3 == 0) {
-            i79 i79Var = (i79) view;
-            String str2 = j79Var.b;
-            if (y79Var.x || j79Var.a != 2) {
-                i4 = 0;
-            }
-            TextView textView = i79Var.b;
-            TextView textView2 = i79Var.a;
-            if (str2 != null) {
-                str = str2.replace('\n', ' ');
-            } else {
-                str = null;
-            }
-            textView2.setText(str);
-            textView2.setTextColor(i79Var.c.y);
-            if (i4 != 0) {
-                i2 = 0;
-            } else {
-                i2 = 8;
-            }
-            textView.setVisibility(i2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            int M = bm.M(15.0f);
-            if (i4 != 0) {
-                i5 = bm.M(6.0f) + bm.M(20.0f) + bm.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString())));
-            }
-            int i6 = M + i5;
-            if (layoutParams.rightMargin != i6) {
-                layoutParams.rightMargin = i6;
-                textView2.setLayoutParams(layoutParams);
+    public final void run() {
+        byte b = this.a;
+        i79 i79Var = this.b;
+        switch (b) {
+            case 0:
+                i79Var.g();
+                i79Var.a.F(i79Var);
                 return;
-            }
-            return;
+            case 1:
+                ig0 ig0Var = i79Var.j0;
+                if (ig0Var != null) {
+                    ig0Var.d();
+                    i79Var.j0 = null;
+                }
+                Bitmap bitmap = i79Var.l0;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    i79Var.l0 = null;
+                }
+                i79Var.g0.quitSafely();
+                return;
+            case 2:
+                try {
+                    Context context = a.b;
+                    ?? obj = new Object();
+                    obj.a = 256;
+                    i79Var.j0 = new ig0(new bpd(context, (m5f) obj));
+                } catch (Throwable th) {
+                    lf4.g(th, true);
+                }
+                i79Var.k0 = new tf8((byte) 7);
+                return;
+            default:
+                if (!i79Var.W && !i79Var.V && i79Var.b == null && CameraView.isCameraAllowed()) {
+                    CameraController.getInstance().initCamera(null);
+                    CameraView cameraView = new CameraView(i79Var.getContext(), false);
+                    cameraView.setUseMaxPreview(true);
+                    cameraView.setOptimizeForBarcode(true);
+                    cameraView.setAlpha(0.0f);
+                    cameraView.setDelegate(new ld8(i79Var, cameraView, (byte) 17));
+                    i79Var.b = cameraView;
+                    i79Var.addView(cameraView, 0, b1f.c(-1.0f, -1));
+                    return;
+                }
+                return;
         }
-        ArrayList arrayList = j79Var.c;
-        int i7 = i - j79Var.d;
-        if (j79Var.b == null) {
-            i4 = 0;
-        }
-        ((g79) view).set((TLRPC.Document) arrayList.get(i7 - i4));
-    }
-
-    @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        View g79Var;
-        y79 y79Var = this.c;
-        if (i == 0) {
-            g79Var = new i79(y79Var, viewGroup.getContext());
-            g79Var.setLayoutParams(new uf9(-1, bm.M(44.0f)));
-        } else {
-            g79Var = new g79(viewGroup.getContext(), y79Var.a);
-            g79Var.setLayoutParams(new uf9(-1, -2));
-        }
-        return new ig9(g79Var);
     }
 }

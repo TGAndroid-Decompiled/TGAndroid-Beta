@@ -1,17 +1,22 @@
 package defpackage;
-public final class ywd implements sy7 {
-    public static final ywd a = new Object();
+public final class ywd {
+    public static final ywd c;
+    public static final ywd d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+        if (qxd.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new ywd(false, null);
+        c = new ywd(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ywd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

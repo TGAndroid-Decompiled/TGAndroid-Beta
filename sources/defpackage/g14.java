@@ -1,18 +1,18 @@
 package defpackage;
-public final class g14 extends dt8 {
-    @Override
-    public final void invalidate() {
-        if (eo5.b(this)) {
-            return;
-        }
-        super.invalidate();
+
+import android.content.Context;
+import android.view.MotionEvent;
+public final class g14 extends f14 {
+    public final h14 P;
+
+    public g14(h14 h14Var, Context context, int i) {
+        super(h14Var.s, context, i);
+        this.P = h14Var;
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (eo5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.P.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

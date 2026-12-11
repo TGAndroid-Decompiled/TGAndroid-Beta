@@ -1,9 +1,13 @@
 package defpackage;
 
 import android.app.Notification;
-import android.graphics.drawable.Icon;
+import android.app.Person;
 public abstract class iv7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
+    }
+
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

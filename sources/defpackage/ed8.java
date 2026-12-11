@@ -1,40 +1,46 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class ed8 implements r77 {
-    public final ie8 a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class ed8 implements dc9 {
+    public final zd8 a;
 
-    public ed8(ie8 ie8Var) {
-        this.a = ie8Var;
+    public ed8(zd8 zd8Var) {
+        this.a = zd8Var;
     }
 
     @Override
-    public final void G(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        ie8 ie8Var = this.a;
-        dk.X(ie8Var.c2, ie8Var.b1, 1, new x42(this, botInlineResult, z, i, (byte) 1));
+    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
+        p98 p98Var = new p98(this, sc9Var, view, (byte) 1);
+        if (!z) {
+            this.a.X(p98Var);
+        } else {
+            p98Var.run();
+        }
     }
 
     @Override
-    public final void G0(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.B1.x1(i, i2, charSequence, z);
+    public final boolean n() {
+        return true;
     }
 
     @Override
-    public final void M0(String str) {
-        bd8 bd8Var = this.a.B1;
-        bd8Var.a0();
-        bd8Var.V0.d(str);
+    public final boolean o() {
+        ((lkb) this.a.q1).b(false);
+        return false;
     }
 
     @Override
-    public final Paint.FontMetricsInt g0() {
-        return this.a.B1.getEditField().getPaint().getFontMetricsInt();
+    public final boolean y() {
+        return false;
     }
 
     @Override
-    public final void u0(TLRPC.TL_document tL_document, String str, Object obj) {
-        ie8 ie8Var = this.a;
-        dk.X(ie8Var.c2, ie8Var.b1, 1, new tv0(this, tL_document, str, obj, (byte) 14));
+    public final void t() {
+    }
+
+    @Override
+    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

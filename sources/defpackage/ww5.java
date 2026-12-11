@@ -1,20 +1,34 @@
 package defpackage;
-public final class ww5 implements x26 {
-    public static final ww5 a = new Object();
-    public static final ru8 b = new ru8("kotlin.Int", qu8.d);
+public final class ww5 {
+    public final int a;
+    public final int b;
 
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        k40Var.d(((Number) obj).intValue());
+    public ww5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final Object c(duf dufVar) {
-        return Integer.valueOf(dufVar.d());
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ww5.class == obj.getClass()) {
+            ww5 ww5Var = (ww5) obj;
+            if (this.a == ww5Var.a && this.b == ww5Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final oga d() {
-        return b;
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return gp9.l(sb, this.b, ")");
     }
 }

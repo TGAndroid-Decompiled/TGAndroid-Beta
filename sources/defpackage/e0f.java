@@ -1,38 +1,43 @@
 package defpackage;
-public abstract class e0f {
-    public static final int[] a;
-    public static final int[] b;
 
-    static {
-        int[] iArr = new int[l3f.values().length];
-        b = iArr;
-        try {
-            iArr[l3f.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[l3f.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            l3f l3fVar = l3f.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[js8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class e0f extends bff {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
+
+    public e0f(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
+    }
+
+    @Override
+    public final void a(mdf mdfVar, mdf mdfVar2) {
+        this.b.lazySet(mdfVar, mdfVar2);
+    }
+
+    @Override
+    public final void b(mdf mdfVar, Thread thread) {
+        this.a.lazySet(mdfVar, thread);
+    }
+
+    @Override
+    public final boolean c(mif mifVar, tpe tpeVar, tpe tpeVar2) {
+        return tgf.a(this.d, mifVar, tpeVar, tpeVar2);
+    }
+
+    @Override
+    public final boolean d(mif mifVar, Object obj, Object obj2) {
+        return tgf.a(this.e, mifVar, obj, obj2);
+    }
+
+    @Override
+    public final boolean e(mif mifVar, mdf mdfVar, mdf mdfVar2) {
+        return tgf.a(this.c, mifVar, mdfVar, mdfVar2);
     }
 }

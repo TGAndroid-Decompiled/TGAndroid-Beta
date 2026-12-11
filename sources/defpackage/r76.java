@@ -1,20 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class r76 implements View.OnLayoutChangeListener {
-    public boolean a;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class r76 implements OnBackInvokedCallback {
+    public final LaunchActivity a;
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        if (i4 - i2 > i3 - i) {
-            z = true;
+    public r76(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void onBackInvoked() {
+        boolean R1 = am.R1();
+        LaunchActivity launchActivity = this.a;
+        if (R1) {
+            launchActivity.onBackPressed();
+        } else if (!launchActivity.d0(true)) {
         } else {
-            z = false;
-        }
-        if (z != this.a) {
-            bm.f3(new qo3(this, (byte) 23));
-            this.a = z;
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout != null) {
+                if (!actionBarLayout.j1) {
+                    actionBarLayout.F();
+                    return;
+                }
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+                return;
+            }
+            launchActivity.onBackPressed();
         }
     }
 }

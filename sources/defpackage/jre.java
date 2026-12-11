@@ -1,17 +1,28 @@
 package defpackage;
-public final class jre implements sy7 {
-    public static final jre a = new Object();
 
-    static {
-        kwb.y(kwb.q(hyd.class, new zwd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class jre extends c4 {
+    public static final Parcelable.Creator<jre> CREATOR = new fce((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public jre(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        i7f.p(parcel, 4, this.c);
+        i7f.s(parcel, r);
     }
 }

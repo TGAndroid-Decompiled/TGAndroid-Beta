@@ -1,77 +1,99 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class r3a implements Runnable {
-    public final byte a = 1;
-    public final y3a b;
-    public final String c;
-    public final ArrayList d;
-    public final ArrayList e;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class r3a extends FrameLayout implements bwb {
+    public final View a;
+    public final ImageView b;
+    public final f7 c;
+    public final gu0 d;
+    public final ewb e;
 
-    public r3a(y3a y3aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = y3aVar;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
+    public r3a(Context context, float f, ewb ewbVar) {
+        super(context);
+        this.e = ewbVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(jwb.b0(am.M(18.0f), jwb.w0(jwb.O5, ewbVar)));
+        addView(view, b1f.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(2131232764);
+        hxb.s(imageView, jwb.Q5, ewbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, b1f.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        f7 f7Var = new f7(this, (byte) 4);
+        this.c = f7Var;
+        imageView2.setImageDrawable(f7Var);
+        f7Var.f = am.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, b1f.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new mt8(this, (byte) 20));
+        gu0 gu0Var = new gu0(this, context);
+        this.d = gu0Var;
+        gu0Var.setTextSize(1, 16.0f);
+        hxb.D(gu0Var, jwb.P5, ewbVar);
+        hxb.X(gu0Var, jwb.R5, ewbVar);
+        gu0Var.setBackgroundDrawable(null);
+        gu0Var.setPadding(0, 0, 0, 0);
+        gu0Var.setMaxLines(1);
+        gu0Var.setLines(1);
+        gu0Var.setSingleLine(true);
+        gu0Var.setGravity(b1f.y() | 16);
+        gu0Var.setImeOptions(268435459);
+        hxb.l(gu0Var, 30, jwb.Bi, ewbVar);
+        gu0Var.setCursorSize(am.M(20.0f));
+        gu0Var.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(gu0Var, b1f.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        gu0Var.addTextChangedListener(new rl6(this, (byte) 10));
+        gu0Var.setOnEditorActionListener(new t6(this, (byte) 23));
+    }
+
+    public abstract void a(String str);
+
+    public ql2 getProgressDrawable() {
+        return this.c;
+    }
+
+    public View getSearchBackground() {
+        return this.a;
+    }
+
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
+    }
+
+    public void setHint(String str) {
+        this.d.setHint(str);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        y3a y3aVar = this.b;
-        switch (b) {
-            case 0:
-                int i = y3aVar.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String C = hf4.C(((pa7) arrayList2.get(i2)).F0());
-                    if (C != null && C.toLowerCase().contains(str)) {
-                        pa7 pa7Var = new pa7(i, ((pa7) arrayList2.get(i2)).k, false, false);
-                        pa7Var.z0 = ((pa7) arrayList2.get(i2)).z0;
-                        pa7Var.L5(y3aVar.L, true);
-                        arrayList3.add(pa7Var);
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String C2 = hf4.C(((pa7) arrayList.get(i3)).F0());
-                    if (C2 != null && C2.toLowerCase().contains(str)) {
-                        pa7 pa7Var2 = new pa7(i, ((pa7) arrayList.get(i3)).k, false, false);
-                        pa7Var2.z0 = ((pa7) arrayList.get(i3)).z0;
-                        pa7Var2.L5(y3aVar.L, true);
-                        arrayList4.add(pa7Var2);
-                    }
-                }
-                bm.f3(new r3a(y3aVar, str, arrayList3, arrayList4));
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                jwb.C1(jwb.w0(jwb.O5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                lf4.g(e, true);
                 return;
-            default:
-                kbb kbbVar = y3aVar.a;
-                if (str.equals(y3aVar.M)) {
-                    if (y3aVar.r == 0) {
-                        y3aVar.O.b(0);
-                    }
-                    y3aVar.e(arrayList2, arrayList, true);
-                    if (y3aVar.r == 0) {
-                        kbbVar.e(false, true);
-                        ic6 ic6Var = kbbVar.e;
-                        kbbVar.d.setText(kh6.M0(2131745464, null));
-                        ic6Var.setVisibility(0);
-                        ic6Var.setText(kh6.M0(2131745471, null));
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
         }
+        invalidate();
     }
 
-    public r3a(y3a y3aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = y3aVar;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

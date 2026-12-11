@@ -32,6 +32,6 @@ public final class f05 extends View {
         }
         RectF rectF = this.b;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
+        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint);
     }
 }

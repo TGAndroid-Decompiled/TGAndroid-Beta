@@ -2,68 +2,112 @@ package defpackage;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
-public final class em0 implements Runnable {
-    public boolean a;
-    public int b;
-    public int c;
-    public final fm0 d;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class em0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    public em0(fm0 fm0Var) {
-        this.d = fm0Var;
+    public static void a(ko5 ko5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(ko5Var, canvas, rectF, view, viewGroup, 255);
     }
 
-    @Override
-    public final void run() {
-        int i;
-        Bitmap bitmap;
-        fm0 fm0Var = this.d;
-        Paint paint = fm0Var.w;
-        if (fm0Var.f == null) {
-            fm0Var.f = new Bitmap[2];
-            fm0Var.i = new Canvas[2];
-        }
-        int i2 = (int) (this.b / 15.0f);
-        for (int i3 = 0; i3 < 2; i3++) {
-            if (i3 == 0) {
-                i = fm0Var.s;
-            } else {
-                i = this.c;
-            }
-            int i4 = (int) (i / 15.0f);
-            Bitmap bitmap2 = fm0Var.f[i3];
-            if (bitmap2 != null && ((bitmap2.getHeight() != i4 || fm0Var.f[i3].getWidth() != i2) && (bitmap = fm0Var.f[i3]) != null)) {
-                bitmap.recycle();
-                fm0Var.f[i3] = null;
-            }
-            System.currentTimeMillis();
-            Bitmap[] bitmapArr = fm0Var.f;
-            if (bitmapArr[i3] == null) {
-                try {
-                    bitmapArr[i3] = Bitmap.createBitmap(i2, i4, Bitmap.Config.ARGB_8888);
-                    fm0Var.i[i3] = new Canvas(fm0Var.f[i3]);
-                    fm0Var.i[i3].scale(i2 / fm0Var.e[i3].getWidth(), i4 / fm0Var.e[i3].getHeight());
-                } catch (Throwable th) {
-                    mf4.g(th, true);
+    public static void b(ko5 ko5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        boolean z;
+        if (i > 0 && ko5Var != null) {
+            RectF rectF2 = c;
+            if (frc.c(view, viewGroup, rectF2)) {
+                float f2 = rectF2.left;
+                float f3 = rectF2.top;
+                RectF rectF3 = b;
+                rectF3.set(rectF);
+                rectF3.offset(-f2, -f3);
+                boolean z2 = true;
+                if (f2 == 0.0f && f3 == 0.0f) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (i == 255) {
+                    z2 = false;
+                }
+                if (z) {
+                    canvas.save();
+                    canvas.translate(f2, f3);
+                }
+                if (z2) {
+                    canvas.saveLayerAlpha(rectF3, i);
+                }
+                ko5Var.f(canvas, rectF3);
+                if (z2) {
+                    canvas.restore();
+                }
+                if (z) {
+                    canvas.restore();
                 }
             }
-            Bitmap[] bitmapArr2 = fm0Var.f;
-            if (i3 == 1) {
-                bitmapArr2[i3].eraseColor(nwb.w0(nwb.d6, fm0Var.y));
-            } else {
-                bitmapArr2[i3].eraseColor(0);
+        }
+    }
+
+    public static void c(Canvas canvas, RectF rectF, View view, o22 o22Var) {
+        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
+            int i = f;
+            ArrayList arrayList = d;
+            if (i == arrayList.size()) {
+                arrayList.add(new RectF());
             }
-            paint.setAlpha(255);
-            Utilities.stackBlurBitmap(fm0Var.e[i3], 15);
-            Canvas canvas = fm0Var.i[i3];
-            if (canvas != null) {
-                canvas.drawBitmap(fm0Var.e[i3], 0.0f, 0.0f, paint);
-            }
-            if (this.a) {
-                return;
+            int i2 = f;
+            f = i2 + 1;
+            RectF rectF2 = (RectF) arrayList.get(i2);
+            int save = canvas.save();
+            try {
+                canvas.translate(view.getLeft(), view.getTop());
+                rectF2.set(rectF);
+                rectF2.offset(-view.getLeft(), -view.getTop());
+                Matrix matrix = view.getMatrix();
+                if (!matrix.isIdentity()) {
+                    canvas.concat(matrix);
+                    Matrix matrix2 = e;
+                    if (matrix.invert(matrix2)) {
+                        matrix2.mapRect(rectF2);
+                    }
+                }
+                int scrollX = view.getScrollX();
+                int scrollY = view.getScrollY();
+                if (scrollX != 0 || scrollY != 0) {
+                    canvas.translate(-scrollX, -scrollY);
+                    rectF2.offset(scrollX, scrollY);
+                }
+                float alpha = view.getAlpha();
+                if (alpha < 1.0f) {
+                    canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
+                }
+                o22Var.a(canvas, rectF2);
+            } finally {
+                canvas.restoreToCount(save);
+                f--;
             }
         }
-        bm.f3(new bz(this, (byte) 14));
+    }
+
+    public static void d(r45 r45Var, View view) {
+        Bitmap bitmap;
+        if (r45Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = r45Var.d) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
+            Matrix matrix = a;
+            matrix.reset();
+            matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+            r45Var.b.set(matrix);
+        }
+    }
+
+    public static dm0 e(rm0 rm0Var, int i, int i2) {
+        return new dm0(i, i2, rm0Var);
     }
 }

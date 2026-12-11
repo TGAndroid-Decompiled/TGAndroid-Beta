@@ -1,59 +1,47 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class iyb extends AnimatorListenerAdapter {
+import android.graphics.Point;
+public final class iyb extends p1e {
     public final byte a;
-    public final dzb b;
+    public final nu7 b;
 
-    public iyb(dzb dzbVar, byte b) {
+    public iyb(nu7 nu7Var, byte b) {
         this.a = b;
-        this.b = dzbVar;
+        this.b = nu7Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dzb dzbVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                dzbVar.z0.invalidate();
-                dzbVar.y0[1].setVisibility(8);
-                dzbVar.e2 = null;
-                return;
+    public final void a() {
+        switch (this.a) {
             case 1:
-                dzbVar.D0 = null;
-                return;
-            case 2:
-                if (dzbVar.F0.getTag() == null) {
-                    dzbVar.F0.setVisibility(4);
-                }
-                dzbVar.J0 = null;
-                return;
-            case 3:
-                if (dzbVar.G0.getTag() == null) {
-                    dzbVar.G0.setVisibility(4);
-                }
-                dzbVar.K0 = null;
-                return;
-            case 4:
-                ri1 ri1Var = dzbVar.j2;
-                if (ri1Var != null) {
-                    if (ri1Var.getParent() != null) {
-                        ((ViewGroup) dzbVar.j2.getParent()).removeView(dzbVar.j2);
-                    }
-                    dzbVar.j2 = null;
-                }
-                dzbVar.l2 = null;
-                super.onAnimationEnd(animator);
+                ((vsc) this.b).w.invalidate();
                 return;
             default:
-                if (!dzbVar.r1.b()) {
-                    dzbVar.T1.setVisibility(8);
+                return;
+        }
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = am.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((zyb) this.b).z0.invalidate();
                     return;
                 }
+                return;
+            default:
                 return;
         }
     }

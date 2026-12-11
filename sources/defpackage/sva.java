@@ -1,196 +1,219 @@
 package defpackage;
 
+import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.Iterator;
-public final class sva extends bm9 implements tv4 {
-    public Object b;
-    public Iterator c;
-    public int d;
-    public int e;
-    public byte f;
-    public Object h;
-    public final Iterator n;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class sva extends AbstractMap {
+    public static final int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile kt d;
+    public Map e;
 
-    public sva(Iterator it, gz2 gz2Var) {
-        super(2, gz2Var);
-        this.n = it;
+    public static sva g() {
+        ?? abstractMap = new AbstractMap();
+        abstractMap.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        abstractMap.b = map;
+        abstractMap.e = map;
+        return abstractMap;
     }
 
-    @Override
-    public final gz2 create(Object obj, gz2 gz2Var) {
-        sva svaVar = new sva(this.n, gz2Var);
-        svaVar.h = obj;
-        return svaVar;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((sva) create((gga) obj, (gz2) obj2)).invokeSuspend(whc.a);
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b;
+    public final int b(Comparable comparable) {
         int i;
-        int i2;
-        ArrayList arrayList;
-        Iterator it;
-        int i3;
-        int i4;
-        int i5;
-        qu9 qu9Var;
-        Object[] array;
-        gga ggaVar = (gga) this.h;
-        byte b2 = this.f;
-        boolean z = true;
-        c03 c03Var = c03.a;
-        if (b2 != 0) {
-            if (b2 != 1) {
-                if (b2 != 2) {
-                    if (b2 != 3) {
-                        if (b2 != 4) {
-                            if (b2 == 5) {
-                                qu9 qu9Var2 = (qu9) this.b;
-                            } else {
-                                bqb.d("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                        } else {
-                            i4 = this.e;
-                            i5 = this.d;
-                            qu9Var = (qu9) this.b;
-                            f7f.b(obj);
-                            qu9Var.i();
-                        }
-                    } else {
-                        i4 = this.e;
-                        int i6 = this.d;
-                        Iterator it2 = this.c;
-                        qu9 qu9Var3 = (qu9) this.b;
-                        f7f.b(obj);
-                        qu9Var3.i();
-                        while (true) {
-                            int i7 = qu9Var3.b;
-                            Object[] objArr = qu9Var3.a;
-                            if (it2.hasNext()) {
-                                Object next = it2.next();
-                                boolean z2 = z;
-                                if (qu9Var3.h() != i7) {
-                                    int i8 = qu9Var3.c;
-                                    int i9 = qu9Var3.d;
-                                    objArr[(i8 + i9) % i7] = next;
-                                    qu9Var3.d = i9 + 1;
-                                    if (qu9Var3.h() == i7) {
-                                        if (qu9Var3.d < 20) {
-                                            int i10 = i7 + (i7 >> 1) + 1;
-                                            if (i10 > 20) {
-                                                i10 = 20;
-                                            }
-                                            if (qu9Var3.c == 0) {
-                                                array = Arrays.copyOf(objArr, i10);
-                                            } else {
-                                                array = qu9Var3.toArray(new Object[i10]);
-                                            }
-                                            qu9Var3 = new qu9(qu9Var3.d, array);
-                                        } else {
-                                            ArrayList arrayList2 = new ArrayList(qu9Var3);
-                                            this.h = ggaVar;
-                                            this.b = qu9Var3;
-                                            this.c = it2;
-                                            this.d = i6;
-                                            this.e = i4;
-                                            this.f = (byte) 3;
-                                            ggaVar.c(arrayList2, this);
-                                            return c03Var;
-                                        }
-                                    }
-                                    z = z2;
-                                } else {
-                                    bqb.d("ring buffer is full");
-                                    return null;
-                                }
-                            } else {
-                                i5 = i6;
-                                qu9Var = qu9Var3;
-                                break;
-                            }
-                        }
-                    }
-                    if (qu9Var.d > 20) {
-                        ArrayList arrayList3 = new ArrayList(qu9Var);
-                        this.h = ggaVar;
-                        this.b = qu9Var;
-                        this.c = null;
-                        this.d = i5;
-                        this.e = i4;
-                        this.f = (byte) 4;
-                        ggaVar.c(arrayList3, this);
-                        return c03Var;
-                    }
-                    if (!qu9Var.isEmpty()) {
-                        this.h = null;
-                        this.b = null;
-                        this.c = null;
-                        this.d = i5;
-                        this.e = i4;
-                        this.f = (byte) 5;
-                        ggaVar.c(qu9Var, this);
-                        return c03Var;
-                    }
-                    return whc.a;
-                }
-                ArrayList arrayList4 = (ArrayList) this.b;
-                f7f.b(obj);
-                return whc.a;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((tva) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            } else if (compareTo == 0) {
+                return i2;
             }
-            b = 1;
-            i = this.e;
-            int i11 = this.d;
-            Iterator it3 = this.c;
-            ArrayList arrayList5 = (ArrayList) this.b;
-            f7f.b(obj);
-            arrayList = new ArrayList(20);
-            it = it3;
-            i3 = i11;
-            i2 = i;
-        } else {
-            b = 1;
-            f7f.b(obj);
-            i = 0;
-            i2 = 0;
-            arrayList = new ArrayList(20);
-            it = this.n;
-            i3 = 20;
         }
-        while (it.hasNext()) {
-            Object next2 = it.next();
-            if (i > 0) {
-                i--;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((tva) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else if (compareTo2 > 0) {
+                i3 = i4 + 1;
             } else {
-                arrayList.add(next2);
-                if (arrayList.size() == 20) {
-                    this.h = ggaVar;
-                    this.b = arrayList;
-                    this.c = it;
-                    this.d = i3;
-                    this.e = i2;
-                    this.f = b;
-                    ggaVar.c(arrayList, this);
-                    return c03Var;
-                }
+                return i4;
             }
         }
-        if (!arrayList.isEmpty()) {
-            this.h = null;
-            this.b = null;
-            this.c = null;
-            this.d = i3;
-            this.e = i2;
-            this.f = (byte) 2;
-            ggaVar.c(arrayList, this);
-            return c03Var;
+        i = i3 + 1;
+        return -i;
+    }
+
+    public final void c() {
+        if (!this.c) {
+            return;
         }
-        return whc.a;
+        t8d.b();
+    }
+
+    @Override
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (!this.b.isEmpty()) {
+            this.b.clear();
+        }
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        if (this.b.isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return this.b.entrySet();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new kt(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (!(obj instanceof sva)) {
+                return super.equals(obj);
+            }
+            sva svaVar = (sva) obj;
+            int size = size();
+            if (size == svaVar.size()) {
+                int size2 = this.a.size();
+                if (size2 != svaVar.a.size()) {
+                    return ((AbstractSet) entrySet()).equals(svaVar.entrySet());
+                }
+                for (int i = 0; i < size2; i++) {
+                    if (d(i).equals(svaVar.d(i))) {
+                    }
+                }
+                if (size2 != size) {
+                    return this.b.equals(svaVar.b);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((tva) this.a.get(b)).b;
+        }
+        return this.b.get(comparable);
+    }
+
+    @Override
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((tva) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            tva tvaVar = (tva) this.a.remove(15);
+            f().put(tvaVar.a, tvaVar.b);
+        }
+        this.a.add(i, new tva(this, comparable, obj));
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((tva) this.a.get(i2)).hashCode();
+        }
+        if (this.b.size() > 0) {
+            return this.b.hashCode() + i;
+        }
+        return i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((tva) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new tva(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

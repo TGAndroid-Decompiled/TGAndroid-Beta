@@ -1,17 +1,16 @@
 package defpackage;
-public final class y4f implements sy7 {
-    public static final y4f a = new Object();
+public final class y4f {
+    public final Long a;
+    public final l6f b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    static {
-        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public y4f(ao2 ao2Var) {
+        this.a = (Long) ao2Var.b;
+        this.b = (l6f) ao2Var.c;
+        this.c = (Boolean) ao2Var.d;
+        this.d = (Boolean) ao2Var.e;
+        this.e = (Boolean) ao2Var.f;
     }
 }

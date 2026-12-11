@@ -1,99 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-public final class x76 {
-    public final byte a = 0;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+import android.content.ComponentName;
+import android.content.Context;
+public enum x76 {
+    DEFAULT("DefaultIcon", 2131231496, 2131558426, 2131754222, false),
+    VINTAGE("VintageIcon", 2131231491, 2131558419, 2131754218, false),
+    AQUA("AquaIcon", 2131231485, 2131558426, 2131754224, false),
+    PREMIUM("PremiumIcon", 2131231482, 2131558407, 2131754220, true),
+    TURBO("TurboIcon", 2131231488, 2131558414, 2131754219, true),
+    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
+    
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
 
-    public x76(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    x76(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName == null) {
+            String packageName = context.getPackageName();
+            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
+            this.f = componentName2;
+            return componentName2;
         }
-    }
-
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.C1;
-                        int i4 = launchActivity.B1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.B1 = i5;
-                        i46 i46Var = launchActivity.v0;
-                        if (i46Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            i46Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    tlc tlcVar = (tlc) obj;
-                    if (z) {
-                        i = tlcVar.b + 1;
-                        tlcVar.b = i;
-                    } else {
-                        i = tlcVar.b - 1;
-                        tlcVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (tlcVar.a != z2) {
-                        tlcVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((j1c) tlcVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    public x76(tlc tlcVar) {
-        this.d = tlcVar;
+        return componentName;
     }
 }

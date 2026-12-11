@@ -1,121 +1,297 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class mvc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Object b;
+public final class mvc extends View {
+    public ValueAnimator E;
+    public final rrc F;
+    public ValueAnimator G;
+    public float H;
+    public float I;
+    public float J;
+    public z99 a;
+    public z99 b;
+    public z99 c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path h;
+    public final int n;
+    public int r;
+    public int s;
+    public boolean w;
+    public int x;
+    public lvc y;
 
-    public mvc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mvc(Context context, rrc rrcVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.h = new Path();
+        int M = am.M(26.0f);
+        this.n = M;
+        this.r = M;
+        this.s = 0;
+        this.w = false;
+        this.x = 0;
+        this.H = 1.0f;
+        this.F = rrcVar;
+        rrcVar.a(this);
+        setLayerType(1, null);
+        paint2.setColor(-1);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint3.setColor(-16777216);
+        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
+        paint3.setAlpha(35);
+    }
+
+    private void setPressedBtn(boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.H;
+        if (z) {
+            f = 0.8f;
+        } else {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.G = ofFloat;
+        ofFloat.addUpdateListener(new jvc(this, (byte) 0));
+        this.G.setDuration(150L);
+        this.G.start();
+    }
+
+    public final void a(int i, boolean z, boolean z2) {
+        ValueAnimator ofInt;
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            this.E.removeAllUpdateListeners();
+            this.E.cancel();
+            z2 = false;
+        }
+        int i2 = this.n;
+        if (z2) {
+            z99 z99Var = this.c;
+            ValueAnimator valueAnimator2 = this.E;
+            if (z99Var != null) {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.E.cancel();
+                }
+                if (z) {
+                    ofInt = ValueAnimator.ofInt(20, 100);
+                } else {
+                    ofInt = ValueAnimator.ofInt(100, 20);
+                }
+                this.E = ofInt;
+                ofInt.addUpdateListener(new jvc(this, (byte) 1));
+                this.E.setDuration(200L);
+                this.E.start();
+                if (i == 2) {
+                    this.c.J(0, false, false);
+                    this.c.start();
+                }
+            } else {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.E.cancel();
+                }
+                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
+                this.E = ofInt2;
+                if (z) {
+                    this.r = i2;
+                    ofInt2.addUpdateListener(new jvc(this, (byte) 2));
+                    this.E.addListener(new kvc(this, (byte) 0));
+                    this.E.setDuration(200L);
+                    this.E.start();
+                    this.b.J(0, false, false);
+                    this.b.start();
+                } else {
+                    this.s = i2;
+                    ofInt2.addUpdateListener(new jvc(this, (byte) 3));
+                    this.E.setDuration(200L);
+                    this.E.addListener(new kvc(this, (byte) 1));
+                    this.E.start();
+                }
+            }
+        } else if (z) {
+            this.s = i2;
+            this.r = 0;
+            this.x = 100;
+            if (i == 3 || i == 1) {
+                z99 z99Var2 = this.b;
+                z99Var2.J(z99Var2.e[0] - 1, false, false);
+            }
+        } else {
+            this.s = 0;
+            this.r = i2;
+            this.x = 20;
+        }
+        this.w = z;
+        invalidate();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        boolean z2;
         int i;
         int i2;
-        byte b = this.a;
-        int i3 = 4;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ovc ovcVar = (ovc) obj;
-                AnimatorSet animatorSet = ovcVar.R;
-                ovcVar.K = false;
-                ovcVar.U.e = false;
-                if (ovcVar.V && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
+        canvas.save();
+        float f = this.H;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
+        rrc rrcVar = this.F;
+        int i3 = rrcVar.g;
+        Paint paint = rrcVar.j;
+        dq dqVar = rrcVar.a;
+        float f2 = rrcVar.g;
+        float f3 = 1.12f * f2;
+        float f4 = -x;
+        float f5 = -y;
+        dqVar.l(f4 - ((f3 - rrcVar.f) / 2.0f), f5 - ((f3 - f2) / 2.0f), (i3 * 1.12f) / ((Bitmap) dqVar.c).getHeight(), rrcVar.h);
+        rrcVar.c.j(f4, f5, rrcVar.f - x, rrcVar.g - y);
+        z99 z99Var = this.c;
+        Paint paint2 = this.e;
+        Paint paint3 = this.d;
+        int i4 = this.n;
+        if (z99Var != null) {
+            if (this.x > 20) {
+                Paint paint4 = this.f;
+                paint4.setAlpha((int) ((i2 * 35) / 100.0f));
+                paint2.setAlpha((int) ((this.x * 255) / 100.0f));
+                canvas.drawCircle(width, height, i4, paint2);
+                this.c.m(canvas, paint3, false, 0L, 0);
+                this.c.m(canvas, paint4, false, 0L, 0);
+                return;
+            }
+            float f6 = i4;
+            if (!rrcVar.i) {
+                paint = (Paint) dqVar.a;
+            }
+            canvas.drawCircle(width, height, f6, paint);
+            if (rrcVar.e) {
+                canvas.drawCircle(width, height, f6, (Paint) rrcVar.c.a);
+            }
+            this.c.draw(canvas);
+        } else if (this.b != null && this.a != null) {
+            int i5 = this.r;
+            if (i5 == i4 && this.s == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i6 = this.s;
+            if (i6 == i4 && i5 == 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (i6 == i4 && i5 > 0 && i5 != i4) {
+                canvas.drawCircle(width, height, i6, paint2);
+                canvas.drawCircle(width, height, this.r, paint3);
+                this.b.setAlpha(255);
+                i = i4;
+                this.b.m(canvas, paint3, false, 0L, 0);
+                this.b.setAlpha(35);
+                this.b.draw(canvas);
+                this.h.reset();
+                this.h.addCircle(width, height, this.r, Path.Direction.CW);
+                canvas.clipPath(this.h);
+                canvas.drawCircle(width, height, this.r, paint3);
+            } else {
+                i = i4;
+            }
+            if (z || this.r > 0) {
+                float f7 = this.r;
+                if (!rrcVar.i) {
+                    paint = (Paint) dqVar.a;
                 }
-                ovcVar.c();
-                return;
-            case 1:
-                ((wvc) obj).e.setVisibility(8);
-                return;
-            case 2:
-                ((txc) obj).f();
-                return;
-            case 3:
-                ozc ozcVar = (ozc) obj;
-                if (ozcVar.S0 == animator) {
-                    ozcVar.S0 = null;
-                    return;
+                canvas.drawCircle(width, height, f7, paint);
+                if (rrcVar.e) {
+                    canvas.drawCircle(width, height, this.r, (Paint) rrcVar.c.a);
                 }
-                return;
-            case 4:
-                mzc mzcVar = (mzc) obj;
-                mzcVar.n = false;
-                mzcVar.r = null;
-                mzcVar.c.setLayerType(0, null);
-                return;
-            case 5:
-                vzc vzcVar = (vzc) obj;
-                vzcVar.O = 0.0f;
-                vzcVar.P = 0.0f;
-                vzcVar.c0 = null;
-                return;
-            case 6:
-                v0d v0dVar = (v0d) obj;
-                v0dVar.J = null;
-                v0dVar.j0 = 1.0f;
-                v0dVar.i0 = 0.0f;
-                v0dVar.h0 = 0.0f;
-                v0dVar.b();
-                return;
-            case 7:
-                i2d i2dVar = (i2d) obj;
-                EditTextBoldCursor editTextBoldCursor = i2dVar.b;
-                if (i2dVar.s == animator) {
-                    i2dVar.s = null;
-                    View view = i2dVar.a;
-                    if (i2dVar.E) {
-                        i = 4;
-                    } else {
-                        i = 0;
-                    }
-                    view.setVisibility(i);
-                    if (i2dVar.E) {
-                        i3 = 0;
-                    }
-                    editTextBoldCursor.setVisibility(i3);
-                    if (i2dVar.E && !i2dVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        bm.H3(editTextBoldCursor);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 8:
-                z2d z2dVar = (z2d) obj;
-                z2dVar.n = null;
-                v0d v0dVar2 = z2dVar.d;
-                if (z2dVar.x) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                v0dVar2.setVisibility(i2);
-                TextView textView = z2dVar.f;
-                if (z2dVar.y) {
-                    i3 = 0;
-                }
-                textView.setVisibility(i3);
-                return;
-            case 9:
-                ((p7d) obj).f0 = null;
-                return;
-            case 10:
-                ((q8d) ((pv) obj).b).c.setVisibility(4);
-                return;
-            default:
-                ((wcd) obj).L = null;
-                return;
+                this.a.draw(canvas);
+            }
+            if (z2 || (this.s > 0 && this.r == i)) {
+                this.h.reset();
+                this.h.addCircle(width, height, this.s, Path.Direction.CW);
+                canvas.clipPath(this.h);
+                canvas.drawCircle(width, height, this.s, paint2);
+                this.b.setAlpha(255);
+                this.b.m(canvas, paint3, false, 0L, 0);
+                this.b.setAlpha(35);
+                this.b.draw(canvas);
+            }
+            canvas.restore();
         }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        lvc lvcVar;
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            boolean z2 = false;
+            if (action != 1) {
+                if (action == 3) {
+                    setPressedBtn(false);
+                    return true;
+                }
+            } else {
+                setPressedBtn(false);
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                float f = this.I;
+                float f2 = this.J;
+                float abs = Math.abs(f - x);
+                float abs2 = Math.abs(f2 - y);
+                if (abs <= am.M(48.0f) && abs2 <= am.M(48.0f)) {
+                    int i = this.r;
+                    int i2 = this.n;
+                    if (i == i2 && this.s == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (this.s == i2 && i == 0) {
+                        z2 = true;
+                    }
+                    if ((z || z2) && (lvcVar = this.y) != null) {
+                        lvcVar.c(this);
+                    }
+                }
+            }
+            return true;
+        }
+        setPressedBtn(true);
+        this.I = motionEvent.getX();
+        this.J = motionEvent.getY();
+        return true;
+    }
+
+    public void setOnBtnClickedListener(lvc lvcVar) {
+        this.y = lvcVar;
     }
 }

@@ -17,16 +17,16 @@ public abstract class l01 extends FrameLayout {
         super(context);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, k1f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, b1f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
         k01 k01Var = new k01(context, true, null, (byte) 0);
         this.d = k01Var;
         k01Var.setReportChanges(true);
-        k01Var.setDelegate(new a55(this, (byte) 10));
+        k01Var.setDelegate(new no6(this));
         k01Var.setImportantForAccessibility(2);
-        addView(k01Var, k1f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        addView(k01Var, b1f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
-        addView(imageView2, k1f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        addView(imageView2, b1f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
         imageView.setImageResource(2131232085);
         imageView2.setImageResource(2131232084);
         this.a = (byte) 48;
@@ -35,10 +35,10 @@ public abstract class l01 extends FrameLayout {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = nwb.m6;
+        int i = jwb.m6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        lxb.s(this.b, i, null, mode);
-        lxb.s(this.c, i, null, mode);
+        hxb.s(this.b, i, null, mode);
+        hxb.s(this.c, i, null, mode);
     }
 
     @Override
@@ -49,7 +49,7 @@ public abstract class l01 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(am.M(this.a), 1073741824));
     }
 
     @Override

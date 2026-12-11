@@ -1,35 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-public final class t9b {
-    public boolean a;
-    public String b;
-    public long c;
-    public am1 d;
-    public am1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+import org.telegram.tgnet.TLRPC;
+public final class t9b extends of2 {
+    public final boolean[] d1;
+    public final cab e1;
+    public final v9b f1;
 
-    public t9b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public t9b(v9b v9bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, cab cabVar) {
+        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
+        this.f1 = v9bVar;
+        this.d1 = zArr;
+        this.e1 = cabVar;
     }
 
-    public final void a(int i, int i2, int i3, ykc ykcVar) {
-        if (!this.k) {
-            this.k = true;
-            TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-            tL_loadAsyncGraph.token = this.f;
-            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new u0b(this, ykcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            cab cabVar = this.e1;
+            if (m41.a(cabVar)) {
+                m41.C(this.f1.a.first_name, cabVar).j();
+            }
         }
     }
 }

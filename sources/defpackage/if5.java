@@ -1,5 +1,5 @@
 package defpackage;
-public final class if5 extends ig9 {
+public final class if5 extends zf9 {
     public final jf5 v;
 
     public if5(jf5 jf5Var) {

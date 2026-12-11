@@ -5,8 +5,8 @@ public final class z71 extends vy0 {
     public static final int i1 = 0;
     public final byte h1;
 
-    public z71(int i, iwb iwbVar, Context context, boolean z) {
-        super(i, iwbVar, context, z);
+    public z71(int i, ewb ewbVar, Context context, boolean z) {
+        super(i, ewbVar, context, z);
         this.h1 = (byte) 2;
     }
 
@@ -26,14 +26,14 @@ public final class z71 extends vy0 {
             case 2:
                 super.l0();
                 try {
-                    int w0 = nwb.w0(nwb.h5, this.H0);
+                    int w0 = jwb.w0(jwb.h5, this.H0);
                     if (this.F0 != w0) {
-                        H(w0);
+                        G(w0);
                         return;
                     }
                     return;
                 } catch (Exception e) {
-                    mf4.g(e, true);
+                    lf4.g(e, true);
                     return;
                 }
             default:

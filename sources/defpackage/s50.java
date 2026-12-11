@@ -12,14 +12,14 @@ public final class s50 {
     public static ScheduledExecutorService t;
     public static int u;
     public final AudioTrack a;
-    public final a20 b;
-    public final oo6 c;
+    public final z10 b;
+    public final no6 c;
     public n50 d;
     public final v50 e;
     public final boolean f;
     public final int g;
     public final r50 h;
-    public final xd6 i = new xd6(Thread.currentThread());
+    public final wd6 i = new wd6(Thread.currentThread());
     public boolean j;
     public long k;
     public long l;
@@ -30,25 +30,25 @@ public final class s50 {
     public int q;
     public boolean r;
 
-    public s50(AudioTrack audioTrack, a20 a20Var, oo6 oo6Var, ipb ipbVar) {
+    public s50(AudioTrack audioTrack, z10 z10Var, no6 no6Var, epb epbVar) {
         int i;
         r50 r50Var;
         this.a = audioTrack;
-        this.b = a20Var;
-        this.c = oo6Var;
-        int i2 = a20Var.a;
-        boolean N = wkc.N(i2);
+        this.b = z10Var;
+        this.c = no6Var;
+        int i2 = z10Var.a;
+        boolean N = nkc.N(i2);
         this.f = N;
         if (N) {
-            i = wkc.u(i2) * Integer.bitCount(a20Var.c);
+            i = nkc.u(i2) * Integer.bitCount(z10Var.c);
             this.g = i;
         } else {
             i = -1;
             this.g = -1;
         }
-        this.e = new v50(new a55(this, (byte) 7), ipbVar, audioTrack, a20Var.a, i, a20Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && oo6Var != null) {
-            this.d = new n50(audioTrack, oo6Var);
+        this.e = new v50(new a55(this), epbVar, audioTrack, z10Var.a, i, z10Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && no6Var != null) {
+            this.d = new n50(audioTrack, no6Var);
         }
         if (c()) {
             r50Var = new r50(this);
@@ -66,7 +66,7 @@ public final class s50 {
         if (this.f) {
             long j = this.k;
             long j2 = this.g;
-            String str = wkc.a;
+            String str = nkc.a;
             return ((j + j2) - 1) / j2;
         }
         return this.l;
@@ -99,10 +99,10 @@ public final class s50 {
         }
     }
 
-    public final void f(jo8 jo8Var) {
+    public final void f(zn8 zn8Var) {
         LogSessionId logSessionId;
         if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = jo8Var.a();
+            LogSessionId a = zn8Var.a();
             logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
             if (!a.equals(logSessionId)) {
                 this.a.setLogSessionId(a);
@@ -113,22 +113,22 @@ public final class s50 {
     public final boolean g(long j, int i, ByteBuffer byteBuffer) {
         AudioTrack audioTrack;
         int write;
-        oo6 oo6Var;
+        no6 no6Var;
         u50 u50Var;
-        e10 e10Var;
+        d10 d10Var;
         boolean z;
         int i2;
         boolean z2;
         long j2 = j;
-        a20 a20Var = this.b;
+        z10 z10Var = this.b;
         boolean z3 = this.f;
         if (!z3 && this.p == 0) {
-            this.p = sc3.k(a20Var.a, byteBuffer);
+            this.p = qc3.k(z10Var.a, byteBuffer);
         }
-        xd6 xd6Var = this.i;
-        xd6Var.getClass();
+        wd6 wd6Var = this.i;
+        wd6Var.getClass();
         Thread currentThread = Thread.currentThread();
-        Thread thread = xd6Var.a;
+        Thread thread = wd6Var.a;
         AudioTrack audioTrack2 = this.a;
         boolean z4 = false;
         if (currentThread == thread) {
@@ -139,7 +139,7 @@ public final class s50 {
             } else {
                 boolean z5 = this.r;
                 audioTrack = audioTrack2;
-                if (b > wkc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
+                if (b > nkc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
                     z = true;
                 } else {
                     z = false;
@@ -158,13 +158,13 @@ public final class s50 {
             }
             this.q = i2;
             if (z2) {
-                xd6Var.e(-1, new g10((byte) 2));
+                wd6Var.e(-1, new f10((byte) 2));
             }
         } else {
             audioTrack = audioTrack2;
         }
         int remaining = byteBuffer.remaining();
-        if (a20Var.d) {
+        if (z10Var.d) {
             if (j2 == Long.MIN_VALUE) {
                 j2 = this.m;
             } else {
@@ -211,12 +211,12 @@ public final class s50 {
             if ((Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32) {
                 z4 = true;
             }
-            if (z4 && (oo6Var = this.c) != null && (e10Var = (u50Var = (u50) oo6Var.a).h) != null) {
-                b10 b10Var = b10.f;
-                u50Var.g = b10Var;
-                e10Var.n(b10Var);
+            if (z4 && (no6Var = this.c) != null && (d10Var = (u50Var = (u50) no6Var.a).h) != null) {
+                a10 a10Var = a10.f;
+                u50Var.g = a10Var;
+                d10Var.n(a10Var);
             }
-            throw new u10(write, z4);
+            throw new t10(write, z4);
         }
         if (write == remaining) {
             z4 = true;

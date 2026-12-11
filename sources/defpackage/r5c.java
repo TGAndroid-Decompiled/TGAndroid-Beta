@@ -1,36 +1,28 @@
 package defpackage;
+public final class r5c extends krc {
+    public boolean a = false;
+    public final byte b;
+    public final s5c c;
 
-import androidx.appcompat.widget.Toolbar;
-public final class r5c implements Runnable {
-    public final byte a;
-    public final Toolbar b;
-
-    public r5c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    public r5c(s5c s5cVar, int i) {
+        this.c = s5cVar;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        c87 c87Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                t5c t5cVar = toolbar.f0;
-                if (t5cVar == null) {
-                    c87Var = null;
-                } else {
-                    c87Var = t5cVar.b;
-                }
-                if (c87Var != null) {
-                    c87Var.collapseActionView();
-                    return;
-                }
-                return;
-            default:
-                toolbar.m();
-                return;
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override
+    public final void c() {
+        if (!this.a) {
+            this.c.a.setVisibility(this.b);
         }
     }
 }

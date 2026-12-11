@@ -38,7 +38,7 @@ public final class k15 extends Drawable {
     public StaticLayout n;
     public float o;
     public float p;
-    public xm q;
+    public wm q;
     public View r;
     public int s;
     public int t;
@@ -49,16 +49,16 @@ public final class k15 extends Drawable {
         this.c = textPaint;
         ImageReceiver imageReceiver = new ImageReceiver(null);
         this.d = imageReceiver;
-        this.e = new zc0((iwb) null);
-        int M = bm.M(10.66f);
+        this.e = new zc0((ewb) null);
+        int M = am.M(10.66f);
         this.f = M << 1;
-        this.g = bm.M(4.0f);
-        this.h = bm.O(15.33f);
-        this.i = bm.O(7.33f);
-        this.j = bm.M(8.0f);
-        this.k = (int) bm.O(22.66f);
-        t63 t63Var = t63.f;
-        textPaint.setTextSize(bm.M(12.0f));
+        this.g = am.M(4.0f);
+        this.h = am.O(15.33f);
+        this.i = am.O(7.33f);
+        this.j = am.M(8.0f);
+        this.k = (int) am.O(22.66f);
+        r63 r63Var = r63.f;
+        textPaint.setTextSize(am.M(12.0f));
         textPaint.setColor(-1);
         imageReceiver.q0(M);
     }
@@ -73,7 +73,7 @@ public final class k15 extends Drawable {
             drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
             drawable.draw(canvas);
             int i = (intrinsicHeight << 2) / 144;
-            this.a = a4f.a(createBitmap, new Rect((intrinsicWidth * 27) / 168, i, (intrinsicWidth * 5) / 168, i), (intrinsicWidth * 94) / 168, (intrinsicHeight * 71) / 144);
+            this.a = r3f.a(createBitmap, new Rect((intrinsicWidth * 27) / 168, i, (intrinsicWidth * 5) / 168, i), (intrinsicWidth * 94) / 168, (intrinsicHeight * 71) / 144);
         }
         if (this.b == null) {
             Drawable drawable2 = a.b.getResources().getDrawable(2131231224);
@@ -90,7 +90,7 @@ public final class k15 extends Drawable {
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
             canvas2.drawRect(0.0f, 0.0f, f, f2, paint);
             int i2 = (intrinsicHeight2 << 2) / 144;
-            this.b = a4f.a(createBitmap2, new Rect((intrinsicWidth2 * 27) / 168, i2, (intrinsicWidth2 * 5) / 168, i2), (intrinsicWidth2 * 94) / 168, (intrinsicHeight2 * 71) / 144);
+            this.b = r3f.a(createBitmap2, new Rect((intrinsicWidth2 * 27) / 168, i2, (intrinsicWidth2 * 5) / 168, i2), (intrinsicWidth2 * 94) / 168, (intrinsicHeight2 * 71) / 144);
         }
     }
 
@@ -161,9 +161,9 @@ public final class k15 extends Drawable {
             boolean z2 = tLObject instanceof TLRPC.User;
             ImageReceiver imageReceiver = this.d;
             if (z2) {
-                imageReceiver.d0(ws5.l(njc.t0, 1, (TLRPC.User) tLObject), "48_48", zc0Var, null, null, 0);
+                imageReceiver.d0(vs5.l(djc.t0, 1, (TLRPC.User) tLObject), "48_48", zc0Var, null, null, 0);
             } else if (tLObject instanceof TLRPC.Chat) {
-                imageReceiver.d0(ws5.a(1, (TLRPC.Chat) tLObject), "48_48", zc0Var, null, null, 0);
+                imageReceiver.d0(vs5.a(1, (TLRPC.Chat) tLObject), "48_48", zc0Var, null, null, 0);
             } else {
                 imageReceiver.g0(zc0Var);
             }
@@ -194,7 +194,7 @@ public final class k15 extends Drawable {
         } else {
             i = 0;
         }
-        mt3.g(ninePatchDrawable, i3 + i, bounds.top, bounds.right, bounds.bottom);
+        kt3.g(ninePatchDrawable, i3 + i, bounds.top, bounds.right, bounds.bottom);
         this.a.draw(canvas);
         NinePatchDrawable ninePatchDrawable2 = this.b;
         int i6 = bounds.left;
@@ -203,7 +203,7 @@ public final class k15 extends Drawable {
         } else {
             i2 = 0;
         }
-        mt3.g(ninePatchDrawable2, i6 + i2, bounds.top, bounds.right, bounds.bottom);
+        kt3.g(ninePatchDrawable2, i6 + i2, bounds.top, bounds.right, bounds.bottom);
         this.b.draw(canvas);
         if (this.n != null) {
             canvas.save();
@@ -211,9 +211,9 @@ public final class k15 extends Drawable {
             this.n.draw(canvas);
             View view = this.r;
             if (view != null && (this.m instanceof Spanned)) {
-                xm update = bn.update(0, view, false, this.q, this.n);
+                wm update = an.update(0, view, false, this.q, this.n);
                 this.q = update;
-                bn.drawAnimatedEmojis(canvas, this.n, update, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, null);
+                an.drawAnimatedEmojis(canvas, this.n, update, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, null);
             }
             canvas.restore();
         }

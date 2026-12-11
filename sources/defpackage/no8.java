@@ -1,33 +1,104 @@
 package defpackage;
 
-import android.os.Looper;
-public final class no8 {
-    public final mo8 a;
-    public final l94 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class no8 extends cp8 implements za4 {
+    public final on0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    public no8(l94 l94Var, mo8 mo8Var, o0c o0cVar, int i, Looper looper) {
-        this.b = l94Var;
-        this.a = mo8Var;
-        this.e = looper;
+    public no8(Context context, ewb ewbVar) {
+        super(ewbVar);
+        this.d = new on0(0, this, r63.h, 320L, false);
+        this.e = new int[]{16842910, 16842919};
+        this.f = j10.e(context, 2131232514);
+        this.h = new TextPaint(jwb.P2);
+        int w0 = jwb.w0(jwb.i6, ewbVar);
+        if (this.b != w0) {
+            jwb.H1(this.a, w0, false);
+            this.b = w0;
+        }
+        b();
+        c();
     }
 
-    public final synchronized void a(boolean z) {
-        notifyAll();
+    @Override
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
     }
 
     public final void b() {
-        p5f.p(!this.f);
-        this.f = true;
-        l94 l94Var = this.b;
-        if (!l94Var.a0 && l94Var.r.getThread().isAlive()) {
-            l94Var.h.c(14, this).b();
+        Drawable drawable = this.f;
+        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        TextPaint textPaint = this.h;
+        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        kt3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(am.M(44.0f) + bounds.left, am.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = am.M(22.33f) + rect.left;
+        am.M(27.0f);
+        kt3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - am.M(56.0f);
+        if (this.n != null && this.r == width) {
             return;
         }
-        ood.f("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-        a(false);
+        this.r = width;
+        this.n = new StaticLayout(jh6.M0(2131746842, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override
+    public final void q(int i, float f, float f2, ab4 ab4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override
+    public final void I(float f, int i) {
     }
 }

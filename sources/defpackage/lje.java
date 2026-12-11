@@ -1,17 +1,25 @@
 package defpackage;
-public final class lje implements sy7 {
-    public static final lje a = new Object();
 
-    static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class lje extends c4 implements wl9 {
+    public static final Parcelable.Creator<lje> CREATOR = new fce((byte) 20);
+    public final Status a;
+
+    public lje(Status status) {
+        this.a = status;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.k(parcel, 1, this.a, i);
+        i7f.s(parcel, r);
     }
 }

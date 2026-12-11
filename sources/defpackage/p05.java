@@ -1,25 +1,25 @@
 package defpackage;
 
 import android.graphics.Color;
-public final class p05 implements im0 {
+public final class p05 implements jm0 {
     public float a;
     public final Object b;
 
-    public p05(wm0 wm0Var) {
+    public p05(xm0 xm0Var) {
         this.a = 1.0f;
-        this.b = wm0Var;
+        this.b = xm0Var;
     }
 
     @Override
-    public final int C0() {
-        wm0 wm0Var = (wm0) this.b;
-        return wm0Var.a(wm0Var.d);
+    public final int F0() {
+        xm0 xm0Var = (xm0) this.b;
+        return xm0Var.a(xm0Var.d);
     }
 
     @Override
-    public final int E1() {
-        wm0 wm0Var = (wm0) this.b;
-        int a = wm0Var.a(wm0Var.b);
+    public final int F1() {
+        xm0 xm0Var = (xm0) this.b;
+        int a = xm0Var.a(xm0Var.b);
         if (this.a >= 1.0f) {
             return a;
         }
@@ -27,44 +27,44 @@ public final class p05 implements im0 {
     }
 
     @Override
-    public final float G0() {
-        return ((wm0) this.b).r;
+    public final float H0() {
+        return ((xm0) this.b).r;
     }
 
     @Override
-    public final float I0() {
-        return ((wm0) this.b).n;
+    public final float J0() {
+        return ((xm0) this.b).n;
     }
 
     @Override
     public final int U() {
-        wm0 wm0Var = (wm0) this.b;
-        return wm0Var.a(wm0Var.c);
+        xm0 xm0Var = (xm0) this.b;
+        return xm0Var.a(xm0Var.c);
     }
 
     @Override
-    public final int Z1() {
-        wm0 wm0Var = (wm0) this.b;
-        return wm0Var.a(wm0Var.e);
+    public final int b2() {
+        xm0 xm0Var = (xm0) this.b;
+        return xm0Var.a(xm0Var.e);
     }
 
     @Override
-    public final int p0() {
-        return 0;
-    }
-
-    @Override
-    public final float q1() {
+    public final float r1() {
         return 0.0f;
     }
 
     @Override
-    public final int r1() {
+    public final int s1() {
         return 0;
     }
 
-    public p05(np5 np5Var, float f) {
-        this.b = np5Var;
+    @Override
+    public final int t0() {
+        return 0;
+    }
+
+    public p05(mp5 mp5Var, float f) {
+        this.b = mp5Var;
         this.a = f;
     }
 }

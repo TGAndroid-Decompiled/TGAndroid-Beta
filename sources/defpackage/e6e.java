@@ -1,32 +1,17 @@
 package defpackage;
+public final class e6e implements fy7 {
+    public static final e6e a = new Object();
 
-import java.util.Arrays;
-public final class e6e {
-    public final ijf a;
-    public final Boolean b;
-    public final jqf c;
-
-    public e6e(z0e z0eVar) {
-        this.a = (ijf) z0eVar.b;
-        this.b = (Boolean) z0eVar.c;
-        this.c = (jqf) z0eVar.d;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        if (!(obj instanceof e6e)) {
-            return false;
-        }
-        e6e e6eVar = (e6e) obj;
-        if (m4f.a(this.a, e6eVar.a) && m4f.a(this.b, e6eVar.b) && m4f.a(null, null) && m4f.a(this.c, e6eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

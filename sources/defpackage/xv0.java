@@ -3,20 +3,20 @@ package defpackage;
 import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
-public final class xv0 implements zu7, av7 {
+public final class xv0 implements nu7, ou7 {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public xv0(dv7 dv7Var, zu7 zu7Var) {
+    public xv0(ru7 ru7Var, nu7 nu7Var) {
         this.a = (byte) 2;
-        this.b = new t7d(dv7Var, this);
-        this.c = new WeakReference(zu7Var);
+        this.b = new k7d(ru7Var, this);
+        this.c = new WeakReference(nu7Var);
     }
 
     @Override
     public final void a() {
-        ((t7d) this.b).a();
+        ((k7d) this.b).a();
     }
 
     @Override
@@ -30,17 +30,17 @@ public final class xv0 implements zu7, av7 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        dv7.e().n(this, 312);
+                        ru7.e().n(this, 312);
                         zw0 zw0Var = (zw0) obj2;
                         if (iArr[0] == 0) {
                             Activity activity = zw0Var.a0;
                             if (activity != null) {
-                                zw0Var.h0 = wb1.j0(activity, 3, new a55(zw0Var, (byte) 9));
+                                zw0Var.h0 = wb1.k0(activity, 3, new no6(zw0Var));
                                 return;
                             }
                             return;
                         }
-                        zw0Var.u((xw0) obj, "scan_qr_popup_closed", new JSONObject());
+                        zw0Var.u((ww0) obj, "scan_qr_popup_closed", new JSONObject());
                         return;
                     }
                     return;
@@ -48,27 +48,27 @@ public final class xv0 implements zu7, av7 {
                 return;
             case 1:
                 if (i == 280) {
-                    ((de) obj).dismiss();
-                    dv7.e().n(this, i);
-                    bm.g3(new k75(this, (byte) 24), 100L);
+                    ((ce) obj).dismiss();
+                    ru7.e().n(this, i);
+                    am.g3(new cb5(this, (byte) 22), 100L);
                     return;
                 }
                 return;
             default:
-                zu7 zu7Var = (zu7) ((WeakReference) obj2).get();
-                if (zu7Var != null) {
-                    zu7Var.didReceivedNotification(i, i2, objArr);
+                nu7 nu7Var = (nu7) ((WeakReference) obj2).get();
+                if (nu7Var != null) {
+                    nu7Var.didReceivedNotification(i, i2, objArr);
                     return;
                 }
-                mf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                lf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
                 a();
                 return;
         }
     }
 
-    public xv0(zu7 zu7Var, Object obj, byte b) {
+    public xv0(nu7 nu7Var, Object obj, byte b) {
         this.a = b;
-        this.c = zu7Var;
+        this.c = nu7Var;
         this.b = obj;
     }
 }

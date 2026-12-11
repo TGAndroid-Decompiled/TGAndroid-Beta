@@ -58,7 +58,7 @@ public final class i45 {
         if (i >= 0 && i < this.b) {
             return (RectF) this.a.get(i);
         }
-        jh6.g(this.b, op9.m(i, "index=", ", size="));
+        ih6.g(this.b, gp9.m(i, "index=", ", size="));
         return null;
     }
 
@@ -75,7 +75,7 @@ public final class i45 {
             this.b = i3;
             return;
         }
-        jh6.g(this.b, op9.m(i, "index=", ", size="));
+        ih6.g(this.b, gp9.m(i, "index=", ", size="));
     }
 
     public final boolean equals(Object obj) {

@@ -1,34 +1,39 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class o7a implements vd, ke9 {
-    public final m9a a;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLRPC;
+public final class o7a implements xkc {
+    public final byte a;
+    public final LinkedHashSet b;
+    public final Runnable c;
 
-    public o7a(m9a m9aVar) {
-        this.a = m9aVar;
+    public o7a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = linkedHashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final void e() {
-        this.a.l();
-    }
-
-    @Override
-    public final void m(de deVar, int i) {
-        m9a m9aVar = this.a;
-        int i2 = m9aVar.W;
-        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
-        dy6 d0 = dy6.d0(i2);
-        ArrayList[] arrayListArr = d0.F0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        LinkedHashSet linkedHashSet = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null) {
+                    linkedHashSet.addAll(arrayList);
+                }
+                runnable.run();
+                return;
+            default:
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
+                }
+                runnable.run();
+                return;
         }
-        d0.E0[0] = 0;
-        d0.getMessagesStorage().a.b(new cv6(d0, (byte) 9));
-        ArrayList arrayList2 = arrayListArr[0];
-        m9aVar.B(false, true, true);
     }
 }

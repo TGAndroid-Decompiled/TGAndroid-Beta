@@ -1,157 +1,88 @@
 package defpackage;
 
-import android.app.KeyguardManager;
 import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
 import android.os.Build;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public final class ok0 {
-    public final nk0 a;
-    public final BiometricManager b;
-    public final fl0 c;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class ok0 implements ds6, qz3, gdd {
+    public final Context a;
 
-    public ok0(nk0 nk0Var) {
-        BiometricManager biometricManager;
-        Context context = nk0Var.a;
-        this.a = nk0Var;
+    public ok0(Context context, byte b) {
+        switch (b) {
+            case 1:
+                context.getClass();
+                this.a = context;
+                return;
+            case 2:
+            default:
+                this.a = context.getApplicationContext();
+                return;
+            case 3:
+                this.a = context.getApplicationContext();
+                return;
+        }
+    }
+
+    @Override
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final es6 b(dq dqVar) {
+        Context context;
         int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            biometricManager = lk0.b(context);
-        } else {
-            biometricManager = null;
+        if (i >= 31 || ((context = this.a) != null && i >= 28 && context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
+            int h = tl7.h(((sr4) dqVar.c).t);
+            hod.e("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(nkc.K(h)));
+            ny nyVar = new ny(new my(h, (byte) 0), new my(h, (byte) 1));
+            nyVar.b = true;
+            return nyVar.b(dqVar);
         }
-        this.b = biometricManager;
-        this.c = i <= 29 ? new fl0(context, (byte) 1) : null;
+        return new hm7((byte) 27).b(dqVar);
     }
 
-    public final int a(int i) {
-        boolean b;
-        boolean b2;
-        BiometricPrompt.CryptoObject b3;
-        boolean b4;
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = 1;
-        if (i2 >= 30) {
-            BiometricManager biometricManager = this.b;
-            if (biometricManager == null) {
-                Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                return 1;
-            }
-            return mk0.a(biometricManager, i);
-        } else if (!q1e.c(i)) {
-            return -2;
+    @Override
+    public final void c(bte bteVar) {
+        pt2 pt2Var = new pt2("EmojiCompatInitializer", (byte) 0);
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), pt2Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        threadPoolExecutor.execute(new d13(this, bteVar, threadPoolExecutor, (byte) 19));
+    }
+
+    public final Object d(Context context, z33 z33Var, z68 z68Var) {
+        gc1 gc1Var = new gc1(1, zye.a(z68Var));
+        gc1Var.s();
+        CancellationSignal cancellationSignal = new CancellationSignal();
+        gc1Var.u(new m43(cancellationSignal, (byte) 0));
+        no6 no6Var = new no6(gc1Var);
+        sc scVar = new sc((byte) 1);
+        context.getClass();
+        q43 a = c53.a(new c53(this.a, (byte) 0), z33Var);
+        if (a == null) {
+            no6Var.D(new a33("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+        } else if (context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
+            no6Var.D(new a33("createCredential is not supported on this device", (byte) 3));
         } else {
-            if (i != 0) {
-                nk0 nk0Var = this.a;
-                Context context = nk0Var.a;
-                if (j36.a(context) != null) {
-                    int i4 = 0;
-                    if (q1e.b(i)) {
-                        KeyguardManager a = j36.a(context);
-                        if (a == null) {
-                            b4 = false;
-                        } else {
-                            b4 = j36.b(a);
-                        }
-                        if (b4) {
-                            return 0;
-                        }
-                        return 11;
-                    } else if (i2 == 29) {
-                        if ((i & 255) == 255) {
-                            BiometricManager biometricManager2 = this.b;
-                            if (biometricManager2 == null) {
-                                Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                                return 1;
-                            }
-                            return lk0.a(biometricManager2);
-                        }
-                        Method c = lk0.c();
-                        if (c != null && (b3 = gpe.b(gpe.a())) != null) {
-                            try {
-                                Object invoke = c.invoke(this.b, b3);
-                                if (invoke instanceof Integer) {
-                                    return ((Integer) invoke).intValue();
-                                }
-                                Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
-                            } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-                                Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
-                            }
-                        }
-                        BiometricManager biometricManager3 = this.b;
-                        if (biometricManager3 == null) {
-                            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                        } else {
-                            i3 = lk0.a(biometricManager3);
-                        }
-                        String str = Build.MODEL;
-                        if (Build.VERSION.SDK_INT < 30 && str != null) {
-                            for (String str2 : context.getResources().getStringArray(2130903041)) {
-                                if (str.equals(str2)) {
-                                    return i3;
-                                }
-                            }
-                        }
-                        if (i3 == 0) {
-                            KeyguardManager a2 = j36.a(nk0Var.a);
-                            if (a2 == null) {
-                                b2 = false;
-                            } else {
-                                b2 = j36.b(a2);
-                            }
-                            if (!b2) {
-                                i4 = b();
-                            } else if (b() != 0) {
-                                i4 = -1;
-                            }
-                            return i4;
-                        }
-                        return i3;
-                    } else if (i2 == 28) {
-                        if (context == null || context.getPackageManager() == null || !h28.a(context.getPackageManager())) {
-                            return 12;
-                        }
-                        KeyguardManager a3 = j36.a(nk0Var.a);
-                        if (a3 == null) {
-                            b = false;
-                        } else {
-                            b = j36.b(a3);
-                        }
-                        if (!b) {
-                            return b();
-                        }
-                        if (b() == 0) {
-                            return 0;
-                        }
-                        return -1;
-                    } else {
-                        return b();
-                    }
-                }
-            }
-            return 12;
+            a.onCreateCredential(context, z33Var, cancellationSignal, scVar, no6Var);
+        }
+        return gc1Var.q();
+    }
+
+    public final void e(Context context, az4 az4Var, CancellationSignal cancellationSignal, Executor executor, n43 n43Var) {
+        executor.getClass();
+        q43 a = c53.a(new c53(context, (byte) 0), az4Var);
+        if (a == null) {
+            n43Var.D(new xy4("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+        } else {
+            a.onGetCredential(context, az4Var, cancellationSignal, executor, n43Var);
         }
     }
 
-    public final int b() {
-        fl0 fl0Var = this.c;
-        if (fl0Var == null) {
-            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
-            return 1;
-        }
-        Context context = fl0Var.a;
-        FingerprintManager c = ml4.c(context);
-        if (c != null && ml4.e(c)) {
-            FingerprintManager c2 = ml4.c(context);
-            if (c2 != null && ml4.d(c2)) {
-                return 0;
-            }
-            return 11;
-        }
-        return 12;
+    public ok0(Context context, int i) {
+        this.a = context;
     }
 }

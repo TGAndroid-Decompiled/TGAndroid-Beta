@@ -1,15 +1,15 @@
 package defpackage;
-public final class boe implements sy7 {
+public final class boe implements fy7 {
     public static final boe a = new Object();
 
     static {
-        kwb.y(kwb.n(eld.class, new bkd(1)));
+        gwb.y(gwb.p(wvd.class, new rtd(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
+            gy7 gy7Var = (gy7) obj2;
             throw null;
         }
         throw new ClassCastException();

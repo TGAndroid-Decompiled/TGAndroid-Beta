@@ -13,18 +13,18 @@ public final class xl2 extends nm2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new fya(this, nm2.e2);
-        this.S1 = new fya(this, nm2.f2);
-        this.T1 = new fya(this, nm2.g2);
-        this.U1 = new fya(this, nm2.h2);
+        this.R1 = new zxa(this, nm2.e2);
+        this.S1 = new zxa(this, nm2.f2);
+        this.T1 = new zxa(this, nm2.g2);
+        this.U1 = new zxa(this, nm2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        lxb.X(this, nwb.G6, null);
+        hxb.X(this, jwb.G6, null);
         setMovementMethod(null);
-        addTextChangedListener(new d7(this, (byte) 14));
+        addTextChangedListener(new d7(this, (byte) 13));
     }
 
     @Override

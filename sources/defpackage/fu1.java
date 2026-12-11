@@ -1,45 +1,17 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class fu1 extends xk8 {
-    public final ArrayList a;
-    public final boolean[] b;
-    public final kw1 c;
+import android.app.Activity;
+public final class fu1 extends xl5 {
+    public final hw1 l1;
 
-    public fu1(kw1 kw1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = kw1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public fu1(hw1 hw1Var, Activity activity) {
+        super(activity, 3);
+        this.l1 = hw1Var;
     }
 
     @Override
-    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
-        }
-        this.c.Cb(i2, arrayList, z, z2);
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final zs5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int D(int i, gnc gncVar) {
-        return i;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - am.M(120.0f)) + this.l1.R1);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class mpf extends nif {
+public abstract class mpf {
 }

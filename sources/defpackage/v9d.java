@@ -1,113 +1,484 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
-public final class v9d implements ServiceConnection, IBinder.DeathRecipient {
-    public final x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile xq5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
+import android.view.MotionEvent;
+import org.telegram.utils.twidget.p;
+import org.telegram.utils.twidget.z;
+public final class v9d {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public byte H;
+    public int I;
+    public float J;
+    public float K;
+    public int L;
+    public long M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public int R;
+    public final u9d a;
+    public final float b;
+    public final Handler c = new Handler(Looper.getMainLooper());
+    public final Paint d;
+    public final Matrix e;
+    public final float[] f;
+    public final float[] g;
+    private final Path h;
+    public final RectF i;
+    public final float[] j;
+    public final t9d k;
+    public final t9d l;
+    public final p m;
+    public final t9d n;
+    public z9d o;
+    public q9d p;
+    public boolean q;
     public boolean r;
     public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final e2d y = new e2d(this, (byte) 13);
+    public long t;
+    public float u;
+    public float v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
 
-    public v9d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
+    public v9d(u9d u9dVar, float f) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.e = new Matrix();
+        this.f = new float[9];
+        this.g = new float[7];
+        this.h = new Path();
+        this.i = new RectF();
+        this.j = new float[8];
+        this.k = new Runnable(this) {
+            public final v9d b;
 
-    @Override
-    public final void binderDied() {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.r(this, "no binding");
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        xq5 xq5Var;
-        String str;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
+            {
+                this.b = this;
             }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof xq5)) {
-                    xq5Var = (xq5) queryLocalInterface;
+
+            @Override
+            public final void run() {
+                q9d q9dVar;
+                byte b = r2;
+                v9d v9dVar = this.b;
+                switch (b) {
+                    case 0:
+                        v9dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (v9dVar.w && v9dVar.x) {
+                            v9dVar.a(v9dVar.m.f(SystemClock.uptimeMillis()));
+                            v9dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (v9dVar.o != null && (q9dVar = v9dVar.p) != null) {
+                            z9d d = q9dVar.d();
+                            z9d z9dVar = v9dVar.o;
+                            if (d == z9dVar) {
+                                z9dVar.a.f();
+                                v9dVar.a.i();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.l = new Runnable(this) {
+            public final v9d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                q9d q9dVar;
+                byte b = r2;
+                v9d v9dVar = this.b;
+                switch (b) {
+                    case 0:
+                        v9dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (v9dVar.w && v9dVar.x) {
+                            v9dVar.a(v9dVar.m.f(SystemClock.uptimeMillis()));
+                            v9dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (v9dVar.o != null && (q9dVar = v9dVar.p) != null) {
+                            z9d d = q9dVar.d();
+                            z9d z9dVar = v9dVar.o;
+                            if (d == z9dVar) {
+                                z9dVar.a.f();
+                                v9dVar.a.i();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.m = new Object();
+        this.n = new Runnable(this) {
+            public final v9d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                q9d q9dVar;
+                byte b = r2;
+                v9d v9dVar = this.b;
+                switch (b) {
+                    case 0:
+                        v9dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (v9dVar.w && v9dVar.x) {
+                            v9dVar.a(v9dVar.m.f(SystemClock.uptimeMillis()));
+                            v9dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (v9dVar.o != null && (q9dVar = v9dVar.p) != null) {
+                            z9d d = q9dVar.d();
+                            z9d z9dVar = v9dVar.o;
+                            if (d == z9dVar) {
+                                z9dVar.a.f();
+                                v9dVar.a.i();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.L = -1;
+        this.a = u9dVar;
+        this.b = f;
+        paint.setTextSize(f * 14.0f);
+        paint.setColor(-8355712);
+    }
+
+    public static int k(MotionEvent motionEvent) {
+        int i;
+        int i2;
+        int i3;
+        int metaState = motionEvent.getMetaState();
+        int i4 = 0;
+        if ((metaState & 2) != 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        if ((metaState & 4096) != 0) {
+            i2 = 2;
+        } else {
+            i2 = 0;
+        }
+        int i5 = i | i2;
+        if ((65536 & metaState) != 0) {
+            i3 = 4;
+        } else {
+            i3 = 0;
+        }
+        int i6 = i5 | i3;
+        if ((metaState & 1) != 0) {
+            i4 = 8;
+        }
+        return i6 | i4;
+    }
+
+    public final void a(int i) {
+        if (i != -1) {
+            this.L = i;
+            if ((i & 32) != 0 && !this.A) {
+                this.A = true;
+                q9d q9dVar = this.p;
+                float f = this.P;
+                float f2 = this.Q;
+                boolean z = this.E;
+                int i2 = this.I;
+                byte b = this.H;
+                z zVar = q9dVar.e;
+                if (zVar != null) {
+                    zVar.i(3, f, f2, 0, true, z, i2, b);
+                }
+            }
+            int i3 = i & 3;
+            u9d u9dVar = this.a;
+            if (i3 == 2) {
+                h();
+                if (((i >> 6) & 7) == 1 && !this.D) {
+                    this.D = true;
+                    u9dVar.d();
+                }
+            } else if (i3 == 1 && o() && !this.C) {
+                if (this.B) {
+                    u9dVar.b(true);
                 } else {
-                    ?? obj = new Object();
-                    obj.a = iBinder;
-                    xq5Var = obj;
+                    i();
                 }
-                try {
-                    try {
-                        xq5Var.v(o.b());
-                        this.d = xq5Var;
-                        if (o21.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            if (this.b) {
-                                str = " (app zygote)";
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                xq5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.E.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.E.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.E.p(this);
-                    }
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
             }
         }
     }
 
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.r(this, "died");
+    public final void b(q9d q9dVar) {
+        if (this.p != q9dVar) {
+            r();
+            this.p = q9dVar;
+            if (q9dVar == null) {
+                return;
+            }
+            q9dVar.g = this;
+            q9dVar.l(this.q);
+        }
+    }
+
+    public final boolean c(android.graphics.Canvas r26, int r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9d.c(android.graphics.Canvas, int):boolean");
+    }
+
+    public final void d() {
+        if (!this.F) {
+            return;
+        }
+        this.F = false;
+        q9d q9dVar = this.p;
+        if (q9dVar != null && !this.r) {
+            float f = this.J;
+            float f2 = this.K;
+            z zVar = q9dVar.e;
+            if (zVar != null) {
+                long j = zVar.v;
+                if (!zVar.A && j != 0) {
+                    zVar.c.e(j, 1, f, f2, 0);
+                }
+            }
+        }
+        this.a.setCursor("auto");
+    }
+
+    public final void e() {
+        t9d t9dVar = this.k;
+        Handler handler = this.c;
+        handler.removeCallbacks(t9dVar);
+        handler.removeCallbacks(this.l);
+        this.w = false;
+        this.x = false;
+    }
+
+    public final void f() {
+        q9d q9dVar;
+        if (this.G) {
+            this.G = false;
+            this.A = true;
+        }
+        if (this.w && !this.A && (q9dVar = this.p) != null) {
+            this.A = true;
+            float f = this.P;
+            float f2 = this.Q;
+            boolean z = this.E;
+            int i = this.I;
+            byte b = this.H;
+            z zVar = q9dVar.e;
+            if (zVar != null) {
+                zVar.i(3, f, f2, 0, true, z, i, b);
+            }
+        }
+    }
+
+    public final void g() {
+        if (this.G) {
+            this.G = false;
+            q9d q9dVar = this.p;
+            if (q9dVar != null) {
+                float f = this.N;
+                float f2 = this.O;
+                boolean z = this.E;
+                int i = this.I;
+                byte b = this.H;
+                z zVar = q9dVar.e;
+                if (zVar != null) {
+                    zVar.i(0, f, f2, 0, true, z, i, b);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        if (!this.C) {
+            this.C = true;
+            if (this.B) {
+                this.a.b(false);
+            }
+        }
+    }
+
+    public final void i() {
+        if (!this.B && !this.C) {
+            this.B = true;
+            this.a.b(true);
+        }
+    }
+
+    public final float j(float f) {
+        int i;
+        if (jh6.a0 && (i = this.R) > 0) {
+            return (i / this.b) - f;
+        }
+        return f;
+    }
+
+    public final void l(boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        boolean z5;
+        if (this.w && !this.x) {
+            this.c.removeCallbacks(this.k);
+            this.x = true;
+            int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
+            boolean z6 = false;
+            if ((b & 2048) != 0) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            if (z && !z4) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            this.y = z5;
+            if (z3 && !z4) {
+                z6 = true;
+            }
+            this.z = z6;
+            a(b);
+            if (this.P != this.N || this.Q != this.O) {
+                a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
+            }
+            if (!this.y && !this.z && !this.E) {
+                h();
+            } else {
+                i();
+                if ((this.y || this.E) && !this.C) {
+                    this.a.b(true);
+                }
+            }
+            p();
+        }
+    }
+
+    public final void m(MotionEvent motionEvent, boolean z) {
+        q9d q9dVar;
+        z zVar;
+        float f = this.b;
+        int actionMasked = motionEvent.getActionMasked();
+        if (z && actionMasked != 10 && (q9dVar = this.p) != null && !this.r && (zVar = q9dVar.e) != null && zVar.I) {
+            this.F = true;
+            this.J = motionEvent.getX() / f;
+            float y = motionEvent.getY() / f;
+            this.K = y;
+            q9d q9dVar2 = this.p;
+            float f2 = this.J;
+            int k = k(motionEvent);
+            z zVar2 = q9dVar2.e;
+            if (zVar2 != null) {
+                long j = zVar2.v;
+                if (!zVar2.A && j != 0) {
+                    zVar2.c.e(j, 0, f2, y, k);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        d();
+    }
+
+    public final boolean n(android.view.MotionEvent r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9d.n(android.view.MotionEvent):boolean");
+    }
+
+    public final boolean o() {
+        int i = this.L;
+        int i2 = (i >> 2) & 7;
+        if ((i & 3) == 1) {
+            if (i2 == 4 || i2 == 5 || i2 == 3) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void p() {
+        Handler handler = this.c;
+        t9d t9dVar = this.l;
+        handler.removeCallbacks(t9dVar);
+        double c = this.m.c();
+        if (this.w && c >= 0.0d) {
+            handler.postDelayed(t9dVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
+        }
+    }
+
+    public final void q(boolean z) {
+        if (this.q != z) {
+            this.q = z;
+            q9d q9dVar = this.p;
+            if (q9dVar != null && !this.r) {
+                q9dVar.l(z);
+            }
+        }
+    }
+
+    public final void r() {
+        if (this.p == null) {
+            return;
+        }
+        if (this.r) {
+            this.r = false;
+            this.p = null;
+            return;
+        }
+        f();
+        d();
+        this.p.l(false);
+        q9d q9dVar = this.p;
+        if (q9dVar.g == this) {
+            q9dVar.g = null;
+        }
+        this.p = null;
+        this.c.removeCallbacks(this.n);
+        this.o = null;
+        e();
+        this.m.e();
     }
 }

@@ -1,22 +1,29 @@
 package defpackage;
+public final class ke8 implements nu7 {
+    public final int a;
+    public final xkc b;
+    public final nu7[] c;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ke8 extends c4 {
-    public static final Parcelable.Creator<ke8> CREATOR = new e37((byte) 8);
-    public final PendingIntent a;
-
-    public ke8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    public ke8(int i, xkc xkcVar, nu7[] nu7VarArr) {
+        this.a = i;
+        this.b = xkcVar;
+        this.c = nu7VarArr;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = r7f.r(parcel, 20293);
-        r7f.k(parcel, 1, this.a, i);
-        r7f.s(parcel, r);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ru7.u5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            String[] strArr = (String[]) objArr[1];
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                xkc xkcVar = this.b;
+                if (xkcVar != null) {
+                    xkcVar.a(iArr);
+                }
+                ru7.e().n(this.c[0], i3);
+            }
+        }
     }
 }

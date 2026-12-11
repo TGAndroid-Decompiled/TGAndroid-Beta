@@ -1,17 +1,46 @@
 package defpackage;
+public final class dhe extends jhe {
+    public final transient int r;
+    public final transient int s;
+    public final jhe w;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class dhe {
-    public static final Charset a;
-    public static final byte[] b;
+    public dhe(jhe jheVar, int i, int i2) {
+        super((byte) 5);
+        this.w = jheVar;
+        this.r = i;
+        this.s = i2;
+    }
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+    @Override
+    public final Object get(int i) {
+        lff.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override
+    public final jhe subList(int i, int i2) {
+        lff.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,233 +1,163 @@
 package defpackage;
 
-import android.os.Build;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class nh0 {
-    public final y35 a;
-    public final s45 b;
-    public final sm0 c;
-    public final sm0 d;
-    public final sm0 e;
-    public final t45 f;
-    public final sm0 g;
-    public final m35 h;
-    public final v45 i;
-    public final v45 j;
-    public Runnable k;
-    public final q45 l;
-    public boolean m;
-    public FrameLayout n;
-    public ViewGroup o;
-    public lo5 p;
+import j$.util.Objects;
+import org.telegram.ui.ProfileActivity;
+public final class nh0 implements ko5 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public nh0(y35 y35Var, v35 v35Var) {
-        this.a = y35Var;
-        y35Var.a = new lh0(this, (byte) 0);
-        s45 s45Var = new s45();
-        this.b = s45Var;
-        s45Var.a(v35Var.g());
-        y35Var.G.add(new w35(s45Var, v35Var));
-        this.d = new sm0(s45Var, s45Var, s45Var);
-        if (Build.VERSION.SDK_INT >= 31) {
-            m35 m35Var = new m35();
-            this.h = m35Var;
-            v45 v45Var = new v45(s45Var);
-            v45Var.f = s45Var;
-            v45Var.h = m35Var.d(2);
-            this.i = v45Var;
-            v45 v45Var2 = new v45(s45Var);
-            this.j = v45Var2;
-            v45Var2.f = s45Var;
-            v45Var2.h = m35Var.d(3);
-            sm0 sm0Var = new sm0(v45Var, v45Var2, s45Var);
-            this.c = sm0Var;
-            sm0Var.j = y35Var;
-            sm0Var.k = true;
-            t45 t45Var = new t45(v45Var, v45Var2);
-            this.f = t45Var;
-            sm0 sm0Var2 = new sm0(v45Var2, v45Var2, s45Var);
-            this.g = sm0Var2;
-            sm0Var2.j = y35Var;
-            sm0 sm0Var3 = new sm0(t45Var, v45Var2, s45Var);
-            this.e = sm0Var3;
-            sm0Var3.j = y35Var;
-            sm0Var3.k = true;
-            this.l = m35Var.d(1);
-            return;
-        }
-        this.l = u45.a;
-        this.h = null;
-        this.i = null;
-        this.j = null;
-        sm0 sm0Var4 = new sm0(s45Var, s45Var, s45Var);
-        this.c = sm0Var4;
-        sm0Var4.j = y35Var;
-        this.f = null;
-        this.e = sm0Var4;
-        this.g = sm0Var4;
+    public nh0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public static e45 a(y35 y35Var, q45 q45Var, s45 s45Var, View view) {
-        e45 e45Var = new e45(q45Var);
-        f45 f45Var = new f45(bm.M(32.0f));
-        f45 f45Var2 = new f45(bm.M(56.0f));
-        f45 f45Var3 = new f45(bm.M(48.0f));
-        if (e45Var.y != 1) {
-            e45Var.y = 1;
-            e45Var.w = true;
-            e45Var.x = true;
-            e45Var.invalidateSelf();
-        }
-        e45Var.H = s45Var;
-        e45Var.w = true;
-        e45Var.updateColors();
-        e45Var.invalidateSelf();
-        e45Var.J = (short) 160;
-        s45 s45Var2 = e45Var.H;
-        if (s45Var2 != null) {
-            e45Var.I = nwb.r1(0.627451f, s45Var2.b);
-        }
-        e45Var.w = true;
-        e45Var.invalidateSelf();
-        e45Var.E = f45Var;
-        e45Var.w = true;
-        e45Var.invalidateSelf();
-        e45Var.F = f45Var2;
-        e45Var.w = true;
-        e45Var.invalidateSelf();
-        e45Var.L = (short) 210;
-        s45 s45Var3 = e45Var.H;
-        if (s45Var3 != null) {
-            e45Var.K = nwb.r1(0.8235294f, s45Var3.b);
-        }
-        e45Var.x = true;
-        e45Var.invalidateSelf();
-        e45Var.G = f45Var3;
-        e45Var.x = true;
-        e45Var.invalidateSelf();
-        y35Var.c.add(new x35(view, e45Var));
-        return e45Var;
+    @Override
+    public final void a(anb anbVar, RectF rectF) {
+        byte b = this.a;
+        anbVar.b = true;
     }
 
-    public static e45 c(y35 y35Var, q45 q45Var, s45 s45Var, View view, int i, int i2, int i3) {
-        e45 e45Var = new e45(q45Var);
-        if (e45Var.y != 4) {
-            e45Var.y = 4;
-            e45Var.w = true;
-            e45Var.x = true;
-            e45Var.invalidateSelf();
-        }
-        e45Var.H = s45Var;
-        e45Var.w = true;
-        e45Var.updateColors();
-        e45Var.invalidateSelf();
-        e45Var.J = (short) 160;
-        s45 s45Var2 = e45Var.H;
-        if (s45Var2 != null) {
-            e45Var.I = nwb.r1(0.627451f, s45Var2.b);
-        }
-        e45Var.w = true;
-        e45Var.invalidateSelf();
-        e45Var.E = new f45(i);
-        e45Var.w = true;
-        e45Var.invalidateSelf();
-        e45Var.F = new f45(i2);
-        e45Var.w = true;
-        e45Var.invalidateSelf();
-        e45Var.L = (short) 210;
-        s45 s45Var3 = e45Var.H;
-        if (s45Var3 != null) {
-            e45Var.K = nwb.r1(0.8235294f, s45Var3.b);
-        }
-        e45Var.x = true;
-        e45Var.invalidateSelf();
-        e45Var.G = new f45(i3);
-        e45Var.x = true;
-        e45Var.invalidateSelf();
-        y35Var.c.add(new x35(view, e45Var));
-        return e45Var;
-    }
-
-    public static int g(int i) {
-        return Math.max(bm.M(8.0f), bm.M(48.0f) - i);
-    }
-
-    public static int h(int i) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        return bm.M(7.0f) + ((i + currentActionBarHeight) - ((currentActionBarHeight - bm.M(46.0f)) / 2));
-    }
-
-    public static void i(ViewGroup viewGroup, int i, int i2, int i3, int i4) {
-        int i5 = -g(i);
-        int i6 = -g(i2);
-        bm.y3(viewGroup, 0, i5, 0, i6);
-        viewGroup.setPadding(0, (i + i3) - i5, 0, (i2 + i4) - i6);
-    }
-
-    public final e45 b(View view) {
-        return a(this.a, this.l, this.b, view);
-    }
-
-    public final e45 d(View view) {
-        return c(this.a, this.l, this.b, view, bm.M(28.0f), bm.M(40.0f), bm.M(30.0f));
-    }
-
-    public final v45 e() {
-        if (y35.f().a) {
-            return this.j;
-        }
-        return null;
-    }
-
-    public final v45 f() {
-        if (y35.f().a) {
-            return this.i;
-        }
-        return null;
-    }
-
-    public final void j(FrameLayout frameLayout, hf9 hf9Var, View view, iwb iwbVar) {
-        this.n = frameLayout;
-        this.o = hf9Var;
-        hf9Var.setCaptureSectionsDecoratorAllowed(true);
-        this.p = new mh0(hf9Var, frameLayout, (byte) 1);
-        this.a.b(hf9Var);
-        hf9Var.setClipToPadding(false);
-        l(frameLayout, view, iwbVar);
-    }
-
-    public final void k(FrameLayout frameLayout, View view, iwb iwbVar) {
-        this.n = frameLayout;
-        this.o = null;
-        l(frameLayout, view, iwbVar);
-    }
-
-    public final void l(FrameLayout frameLayout, View view, iwb iwbVar) {
-        if (view != null) {
-            bm.E2(view);
-            frameLayout.addView(view, k1f.e(-1, -2, 48));
-            boolean z = view instanceof xta;
-            sm0 sm0Var = this.c;
-            if (z) {
-                xta xtaVar = (xta) view;
-                xtaVar.setExtraHeight(bm.M(6.0f));
-                wm0 l = v2e.l(iwbVar);
-                xtaVar.a0 = sm0Var;
-                xtaVar.b0 = l;
-                xtaVar.B();
-                xtaVar.B0 = this.e;
-                xtaVar.C0 = this.f;
-            } else if (view instanceof a) {
-                a aVar = (a) view;
-                aVar.setAddToContainer(false);
-                aVar.setCenterTitleAndGlass(true);
-                aVar.setExtraHeight(bm.M(6.0f));
-                aVar.U0 = true;
-                aVar.T(sm0Var, v2e.l(iwbVar), false);
-            }
+    @Override
+    public final void f(Canvas canvas, RectF rectF) {
+        RectF rectF2;
+        float f;
+        float f2;
+        float f3;
+        Canvas canvas2 = canvas;
+        RectF rectF3 = rectF;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                c6a c6aVar = (c6a) obj2;
+                em0.a(c6aVar, canvas2, rectF3, c6aVar, (FrameLayout) obj);
+                return;
+            case 1:
+                ye9 ye9Var = (ye9) obj2;
+                em0.a(ye9Var, canvas2, rectF3, ye9Var, (FrameLayout) obj);
+                return;
+            case 2:
+                ((ju0) obj2).f.d(canvas2, rectF3, (ee) obj);
+                return;
+            case 3:
+                ((i81) obj2).c0.d(canvas2, rectF3, (mh0) obj);
+                return;
+            case 4:
+                hb3 hb3Var = (hb3) obj2;
+                b6 b6Var = (b6) obj;
+                int childCount = hb3Var.a.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    View childAt = hb3Var.a.getChildAt(i);
+                    if (childAt instanceof ye9) {
+                        ye9 ye9Var2 = (ye9) childAt;
+                        em0.a(ye9Var2, canvas2, rectF3, ye9Var2, b6Var);
+                    }
+                }
+                return;
+            case 5:
+                ((gk5) obj2).n.x(canvas2, rectF3, (FrameLayout) obj);
+                return;
+            case 6:
+                ((zr6) obj2).S.x(canvas2, rectF3, (u76) obj);
+                return;
+            case 7:
+                ms7 ms7Var = (ms7) obj2;
+                u76 u76Var = (u76) obj;
+                is7[] is7VarArr = ms7Var.b;
+                int length = is7VarArr.length;
+                int i2 = 0;
+                while (i2 < length) {
+                    is7 is7Var = is7VarArr[i2];
+                    hs7 hs7Var = is7Var.g;
+                    if (hs7Var != null && hs7Var.H && hs7Var.getVisibility() == 0 && hs7Var.getAlpha() > 0.0f) {
+                        float alpha = hs7Var.getAlpha();
+                        if (is7Var != is7VarArr[2]) {
+                            if (ms7Var.x.getVisibility() == 0 && ms7Var.x.getAlpha() > 0.0f) {
+                                alpha *= ms7Var.x.getAlpha();
+                            }
+                        }
+                        rectF2 = rectF3;
+                        em0.b(hs7Var, canvas2, rectF2, hs7Var, u76Var, (int) (Math.min(1.0f, alpha) * 255.0f));
+                        i2++;
+                        rectF3 = rectF2;
+                    }
+                    rectF2 = rectF3;
+                    i2++;
+                    rectF3 = rectF2;
+                }
+                return;
+            case 8:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                tpc tpcVar = (tpc) obj;
+                RectF rectF4 = ProfileActivity.s7;
+                i09 i09Var = profileActivity.G5;
+                Paint paint = profileActivity.m7;
+                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
+                float g2 = profileActivity.g2();
+                int i3 = (g2 > 0.0f ? 1 : (g2 == 0.0f ? 0 : -1));
+                if (i3 > 0) {
+                    i09Var.a(canvas2, g2);
+                }
+                sx8 sx8Var = profileActivity.O;
+                if (sx8Var != null && sx8Var.getParent() == profileActivity.a) {
+                    f = profileActivity.n6;
+                } else {
+                    f = 0.0f;
+                }
+                int i4 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+                if (i4 < 0) {
+                    h09 h09Var = profileActivity.d1;
+                    RectF rectF5 = ProfileActivity.s7;
+                    if (frc.c(h09Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
+                        em0.a(new ic0(profileActivity, (byte) 9), canvas2, rectF3, profileActivity.d1, viewGroup);
+                    }
+                    ux8 ux8Var = profileActivity.a;
+                    Objects.requireNonNull(ux8Var);
+                    f2 = 255.0f;
+                    em0.a(new ic0(ux8Var, (byte) 10), canvas2, rectF3, profileActivity.a, viewGroup);
+                    tpcVar.f(canvas2, rectF3);
+                } else {
+                    f2 = 255.0f;
+                }
+                if (f > 0.0f) {
+                    if (i4 < 0) {
+                        f3 = profileActivity.O.getY() + profileActivity.a.getY();
+                    } else {
+                        f3 = Float.MAX_VALUE;
+                    }
+                    if (i3 > 0) {
+                        canvas2.save();
+                        canvas2.clipRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, f3));
+                        i09Var.a(canvas2, f);
+                        canvas2.restore();
+                    }
+                    if (g2 < 1.0f) {
+                        paint.setColor(jwb.w0(jwb.a7, profileActivity.A0));
+                        paint.setAlpha((int) ((1.0f - g2) * f * f2));
+                        canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, f3), paint);
+                        canvas2 = canvas;
+                    }
+                }
+                profileActivity.O.x(canvas2, rectF3, viewGroup);
+                ProfileActivity.L1(profileActivity.u0, canvas2, rectF3, viewGroup);
+                ProfileActivity.L1(profileActivity.o0, canvas2, rectF3, viewGroup);
+                ProfileActivity.L1(profileActivity.n0, canvas2, rectF3, viewGroup);
+                return;
+            case 9:
+                ((t7b) obj2).V.d(canvas2, rectF3, (o6b) obj);
+                return;
+            default:
+                ((cqb) obj2).V.d(canvas2, rectF3, (o6b) obj);
+                return;
         }
     }
 }

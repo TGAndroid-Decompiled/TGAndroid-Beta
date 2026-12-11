@@ -1,7 +1,8 @@
 package defpackage;
 
+import android.content.DialogInterface;
 import android.webkit.JsResult;
-public final class ow0 implements vd {
+public final class ow0 implements DialogInterface.OnDismissListener {
     public final byte a;
     public final boolean[] b;
     public final JsResult c;
@@ -13,7 +14,7 @@ public final class ow0 implements vd {
     }
 
     @Override
-    public final void m(de deVar, int i) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         JsResult jsResult = this.c;
         boolean[] zArr = this.b;
@@ -25,17 +26,10 @@ public final class ow0 implements vd {
                     return;
                 }
                 return;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    return;
-                }
-                return;
             default:
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    jsResult.confirm();
+                    jsResult.cancel();
                     return;
                 }
                 return;

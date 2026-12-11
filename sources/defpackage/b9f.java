@@ -1,17 +1,17 @@
 package defpackage;
+public final class b9f implements fy7 {
+    public static final b9f a = new Object();
 
-import java.io.Serializable;
-public abstract class b9f {
-    public static znb a(znb znbVar) {
-        if (!(znbVar instanceof bob)) {
-            if (znbVar instanceof aob) {
-                return znbVar;
-            }
-            if (znbVar instanceof Serializable) {
-                return new aob(znbVar);
-            }
-            return new bob(znbVar);
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return znbVar;
+        throw new ClassCastException();
     }
 }

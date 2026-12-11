@@ -2,162 +2,55 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class a39 extends LinearLayout implements fwb {
-    public final nz8 a;
-    public final qg6 b;
-    public final ImageReceiver c;
-    public final TextView d;
-    public boolean e;
+import android.graphics.RectF;
+public final class a39 extends btb {
+    public final e8b b0;
+    public final int c0;
+    public final ok8 d0;
 
-    public a39(Context context, nz8 nz8Var) {
-        super(context);
-        int i;
+    public a39(Context context, int i, ez8 ez8Var) {
+        super(context, ez8Var);
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        this.a = nz8Var;
-        setOrientation(1);
-        qg6 qg6Var = new qg6();
-        this.b = qg6Var;
-        int i6 = nwb.G6;
-        int w0 = nwb.w0(i6, nz8Var);
-        qg6Var.g(nwb.r1(0.05f, w0), nwb.r1(0.15f, w0), nwb.r1(0.1f, w0), nwb.r1(0.3f, w0));
-        qg6Var.j(4.0f);
-        qg6Var.x.setStrokeWidth(bm.M(1.0f));
-        imageReceiver.q0(bm.M(4.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        if (kh6.a0) {
-            i = 5;
+        this.b0 = new e8b(1, 15);
+        this.d0 = new ok8(this, (byte) 26);
+        if (i == 1) {
+            i2 = jwb.Uk;
         } else {
-            i = 3;
+            i2 = jwb.Bk;
         }
-        textView.setGravity(i);
-        lxb.X(textView, i6, nz8Var);
-        textView.setTextSize(1, 16.0f);
-        boolean z = kh6.a0;
-        if (z) {
-            i2 = 70;
-        } else {
-            i2 = 18;
-        }
-        if (z) {
-            i3 = 18;
-        } else {
-            i3 = 70;
-        }
-        addView(textView, k1f.t(-1, -2, 55, i2, 10, i3, 4));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(kh6.a0 ? 5 : 3);
-        lxb.X(textView2, nwb.z6, nz8Var);
-        textView2.setText(kh6.M0(2131752663, null));
-        textView2.setTextSize(1, 13.0f);
-        boolean z2 = kh6.a0;
-        if (z2) {
-            i4 = 70;
-        } else {
-            i4 = 18;
-        }
-        if (z2) {
-            i5 = 18;
-        } else {
-            i5 = 70;
-        }
-        addView(textView2, k1f.t(-1, -2, 55, i4, 0, i5, 8));
-        setWillNotDraw(false);
-    }
-
-    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
-        if (tL_businessLocation != null) {
-            this.d.setText(tL_businessLocation.address);
-            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
-            ImageReceiver imageReceiver = this.c;
-            if (geoPoint != null) {
-                imageReceiver.c0(ws5.p(q6d.b(tL_businessLocation.geo_point, bm.M(44.0f), bm.M(44.0f), 15, Math.min(2, (int) Math.ceil(bm.p)))), "44_44", this.b, 0L, null, null, 0);
-            } else {
-                imageReceiver.g0(null);
-            }
-        }
-        this.e = z;
-        setPadding(0, 0, 0, z ? 1 : 0);
-        invalidate();
+        this.c0 = i2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int width;
-        float f;
-        if (kh6.a0) {
-            width = bm.M(16.0f);
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = ae6.e(131072);
+        ok8 ok8Var = this.d0;
+        if (e) {
+            e8b e8bVar = this.b0;
+            e8bVar.d();
+            e8bVar.a(canvas, jwb.x0(null, this.c0, false));
+            hj2.d().a(15, ok8Var);
         } else {
-            width = getWidth() - bm.M(60.0f);
+            hj2.d().g(ok8Var);
         }
-        float f2 = width;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.i0(f2, bm.M(8.0f), bm.M(44.0f), bm.M(44.0f));
-        imageReceiver.h(canvas, null);
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint V0 = nwb.V0("paintDivider", this.a);
-            if (V0 == null) {
-                V0 = nwb.j0;
-            }
-            Paint paint = V0;
-            float f3 = 21.33f;
-            if (kh6.a0) {
-                f = 0.0f;
-            } else {
-                f = 21.33f;
-            }
-            float M = bm.M(f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            int width2 = getWidth();
-            if (!kh6.a0) {
-                f3 = 0.0f;
-            }
-            canvas.drawRect(M, measuredHeight, width2 - bm.M(f3), getMeasuredHeight(), paint);
-        }
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        hj2.d().g(this.d0);
     }
 
     @Override
-    public final void updateColors() {
-        qg6 qg6Var = this.b;
-        if (qg6Var != null) {
-            try {
-                int w0 = nwb.w0(nwb.G6, this.a);
-                qg6Var.g(nwb.r1(0.05f, w0), nwb.r1(0.15f, w0), nwb.r1(0.1f, w0), nwb.r1(0.3f, w0));
-                invalidate();
-            } catch (Exception e) {
-                mf4.g(e, true);
-            }
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ca9 ca9Var = this.e;
+        float width = (ca9Var.getWidth() / 2.0f) + ca9Var.getX();
+        float y = ca9Var.getY();
+        float height = ((ca9Var.getHeight() / 2.0f) + (y + ca9Var.getPaddingTop())) - am.M(3.0f);
+        RectF rectF = am.P;
+        rectF.set(width - am.M(16.0f), height - am.M(16.0f), width + am.M(16.0f), height + am.M(16.0f));
+        this.b0.g(rectF);
     }
 }

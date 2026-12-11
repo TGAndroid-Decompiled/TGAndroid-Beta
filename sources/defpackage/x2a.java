@@ -1,47 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class x2a extends an {
-    public final gn d;
-    public final int e;
-    public final ScrollSlidingTextTabStrip f;
+import java.util.ArrayList;
+public final class x2a implements f3a {
+    public final mw2 a;
 
-    public x2a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new gn(360L, this, t63.h);
+    public x2a(mw2 mw2Var) {
+        this.a = mw2Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(this.f.o0);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (bm.U1(1.0f, 0.5f, d) * 255.0f));
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
-        if (i > 0) {
-            canvas2.restore();
+    public final boolean A1(int i) {
+        return true;
+    }
+
+    @Override
+    public final vn6 D0() {
+        return null;
+    }
+
+    @Override
+    public final vn6 W0() {
+        return null;
+    }
+
+    @Override
+    public final void o(int i) {
+        mw2 mw2Var = this.a;
+        mw2Var.f();
+        if (i != 0) {
+            mw2Var.F();
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.f.r == this.e) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setSelected(z);
+    public final void X1(ArrayList arrayList) {
     }
 }

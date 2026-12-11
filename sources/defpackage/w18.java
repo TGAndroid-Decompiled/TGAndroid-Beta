@@ -1,8 +1,8 @@
 package defpackage;
 
-import java.util.Comparator;
-public abstract class w18 implements Comparator {
-    public w18 a() {
-        return new om9(this);
+import android.content.pm.PackageManager;
+public abstract class w18 {
+    public static boolean a(PackageManager packageManager) {
+        return packageManager.hasSystemFeature("android.hardware.fingerprint");
     }
 }

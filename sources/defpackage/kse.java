@@ -1,8 +1,17 @@
 package defpackage;
+public final class kse implements fy7 {
+    public static final kse a = new Object();
 
-import java.io.IOException;
-public final class kse extends IOException {
-    public kse(Exception exc) {
-        super("Error in decoding CborValue from bytes", exc);
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

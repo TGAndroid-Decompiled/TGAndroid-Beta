@@ -1,246 +1,123 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import org.telegram.messenger.a;
 public abstract class k7f {
-    public static ow9 a(File file, zv9 zv9Var, long j, long j2, boolean z, nw9 nw9Var) {
-        MediaFormat mediaFormat;
-        long j3;
-        long j4;
-        String str;
-        String str2;
-        MediaFormat mediaFormat2;
+    public static y0a a;
+    public static y0a b;
+    public static y0a c;
+
+    public static y0a a(int i) {
+        if (i == 1) {
+            return a;
+        }
+        if (i == 2) {
+            return b;
+        }
+        if (i == 4) {
+            return c;
+        }
+        return null;
+    }
+
+    public static void b(SharedPreferences sharedPreferences) {
+        int i;
+        boolean z;
         boolean z2;
-        zv9 zv9Var2 = zv9Var;
-        long max = Math.max(0L, j * 1000);
-        long max2 = Math.max(max, j2 * 1000);
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        try {
-            mediaExtractor.setDataSource(file.getAbsolutePath());
-            int d = d(mediaExtractor, true);
-            int d2 = d(mediaExtractor, false);
-            if (d >= 0 && (!z || d2 >= 0)) {
-                MediaFormat trackFormat = mediaExtractor.getTrackFormat(d);
-                if (z) {
-                    mediaFormat = mediaExtractor.getTrackFormat(d2);
-                } else {
-                    mediaFormat = null;
-                }
-                mediaExtractor.release();
-                int i = nw9Var.c;
-                synchronized (zv9Var) {
-                    zv9Var2.t = i;
-                }
-                if (mediaFormat != null) {
-                    zv9Var2.n(mediaFormat, false);
-                }
-                mediaExtractor = new MediaExtractor();
-                try {
-                    mediaExtractor.setDataSource(file.getAbsolutePath());
-                    int d3 = d(mediaExtractor, true);
-                    long j5 = Long.MAX_VALUE;
-                    if (d3 >= 0) {
-                        mediaExtractor.selectTrack(d3);
-                        j3 = Long.MIN_VALUE;
-                        while (true) {
-                            if (mediaExtractor.getSampleTime() < 0) {
-                                break;
-                            }
-                            long sampleTime = mediaExtractor.getSampleTime();
-                            if ((mediaExtractor.getSampleFlags() & 1) != 0) {
-                                z2 = true;
-                            } else {
-                                z2 = false;
-                            }
-                            if (sampleTime >= max2) {
-                                break;
-                            }
-                            if (z2) {
-                                if (sampleTime <= max) {
-                                    j3 = sampleTime;
-                                } else {
-                                    j5 = sampleTime;
-                                    break;
-                                }
-                            }
-                            mediaExtractor.advance();
-                        }
-                    } else {
-                        j3 = Long.MIN_VALUE;
-                    }
-                    mediaExtractor.release();
-                    long[] jArr = {j3, j5};
-                    long j6 = jArr[0];
-                    long j7 = jArr[1];
-                    if (j6 != Long.MIN_VALUE) {
-                        if (j6 == max) {
-                            zv9Var2.n(trackFormat, true);
-                            b(file, zv9Var2, max, max, max2);
-                            str2 = "copy";
-                            j4 = 0;
-                        } else {
-                            long min = Math.min(j7, max2);
-                            kv9 kv9Var = new kv9((byte) 2);
-                            j4 = 0;
-                            n7f.c(file, j6, max, min, nw9Var.a, nw9Var.b, nw9Var.c, kv9Var);
-                            if (((MediaFormat) kv9Var.d) != null && !((ArrayList) kv9Var.b).isEmpty()) {
-                                boolean m = zv9.m(trackFormat, (MediaFormat) kv9Var.d, "csd-0", "csd-1");
-                                if (min >= max2) {
-                                    if (m) {
-                                        mediaFormat2 = trackFormat;
-                                    } else {
-                                        mediaFormat2 = (MediaFormat) kv9Var.d;
-                                    }
-                                    zv9Var2.n(mediaFormat2, true);
-                                    e(zv9Var2, kv9Var, max);
-                                    str2 = "reencode-range-in-gop";
-                                    max = max;
-                                } else {
-                                    if (m) {
-                                        zv9Var2.n(trackFormat, true);
-                                        e(zv9Var2, kv9Var, max);
-                                        b(file, zv9Var2, j7, max, max2);
-                                        max = max;
-                                        str = "reencode-head";
-                                    } else {
-                                        max = max;
-                                        n7f.c(file, j6, max, max2, nw9Var.a, nw9Var.b, nw9Var.c, new xi2(zv9Var2, max, (byte) 6));
-                                        str = "reencode-all";
-                                    }
-                                    str2 = str;
-                                }
-                            } else {
-                                hu3.d("Re-encoded trim start produced no frames");
-                                return null;
-                            }
-                        }
-                        if (z) {
-                            mediaExtractor = new MediaExtractor();
-                            MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
-                            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(2097152);
-                            try {
-                                mediaExtractor.setDataSource(file.getAbsolutePath());
-                                int d4 = d(mediaExtractor, false);
-                                if (d4 >= 0) {
-                                    mediaExtractor.selectTrack(d4);
-                                    mediaExtractor.seekTo(max, 2);
-                                    while (mediaExtractor.getSampleTime() >= j4 && mediaExtractor.getSampleTime() < max) {
-                                        mediaExtractor.advance();
-                                    }
-                                    while (mediaExtractor.getSampleTime() >= j4 && mediaExtractor.getSampleTime() < max2) {
-                                        allocateDirect.clear();
-                                        int readSampleData = mediaExtractor.readSampleData(allocateDirect, 0);
-                                        if (readSampleData < 0) {
-                                            break;
-                                        }
-                                        bufferInfo.set(0, readSampleData, mediaExtractor.getSampleTime(), mediaExtractor.getSampleFlags());
-                                        zv9Var2.q(false, allocateDirect, bufferInfo, -max);
-                                        mediaExtractor.advance();
-                                        zv9Var2 = zv9Var;
-                                    }
-                                } else {
-                                    throw new IOException("Source track disappeared");
-                                }
-                            } finally {
-                            }
-                        }
-                        return new ow9(max / 1000, zv9Var.h(), str2);
-                    }
-                    hu3.d("Trim range has no video sync sample");
-                    return null;
-                } finally {
-                }
-            }
-            throw new IOException("Source file has no required tracks");
-        } finally {
-        }
-    }
-
-    public static void b(File file, zv9 zv9Var, long j, long j2, long j3) {
-        ByteBuffer byteBuffer;
-        MediaCodec.BufferInfo bufferInfo;
-        zv9 zv9Var2;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(2097152);
-        try {
-            mediaExtractor.setDataSource(file.getAbsolutePath());
-            int d = d(mediaExtractor, true);
-            if (d >= 0) {
-                mediaExtractor.selectTrack(d);
-                mediaExtractor.seekTo(j, 0);
-                while (mediaExtractor.getSampleTime() >= 0) {
-                    long sampleTime = mediaExtractor.getSampleTime();
-                    if (sampleTime >= j3) {
-                        break;
-                    }
-                    if (sampleTime >= j) {
-                        allocateDirect.clear();
-                        int readSampleData = mediaExtractor.readSampleData(allocateDirect, 0);
-                        if (readSampleData < 0) {
-                            break;
-                        }
-                        bufferInfo2.set(0, readSampleData, sampleTime, mediaExtractor.getSampleFlags());
-                        byteBuffer = allocateDirect;
-                        bufferInfo = bufferInfo2;
-                        zv9Var2 = zv9Var;
-                        zv9Var2.q(true, byteBuffer, bufferInfo, -j2);
-                    } else {
-                        byteBuffer = allocateDirect;
-                        bufferInfo = bufferInfo2;
-                        zv9Var2 = zv9Var;
-                    }
-                    mediaExtractor.advance();
-                    zv9Var = zv9Var2;
-                    allocateDirect = byteBuffer;
-                    bufferInfo2 = bufferInfo;
-                }
-                return;
-            }
-            throw new IOException("Source track disappeared");
-        } finally {
-            mediaExtractor.release();
-        }
-    }
-
-    public static void c(File file) {
-        try {
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "rw");
-            randomAccessFile.setLength(0L);
-            randomAccessFile.close();
-        } catch (IOException unused) {
-        }
-        if (file.exists()) {
-            file.delete();
-        }
-    }
-
-    public static int d(MediaExtractor mediaExtractor, boolean z) {
-        String str;
-        if (z) {
-            str = "video/";
+        boolean z3 = false;
+        if (sharedPreferences.getBoolean("save_gallery", false) && o21.b) {
+            i = 7;
         } else {
-            str = "audio/";
+            i = sharedPreferences.getInt("save_gallery_flags", -1);
         }
-        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
-            String string = mediaExtractor.getTrackFormat(i).getString("mime");
-            if (string != null && string.startsWith(str)) {
-                return i;
+        if (i != -1) {
+            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
+            ?? x0aVar = new x0a();
+            a = x0aVar;
+            if ((i & 1) != 0) {
+                z = true;
+            } else {
+                z = false;
             }
+            x0aVar.b = z;
+            x0aVar.a = z;
+            x0aVar.c = 104857600L;
+            x0aVar.e("user", sharedPreferences);
+            ?? x0aVar2 = new x0a();
+            b = x0aVar2;
+            y0a y0aVar = a;
+            if ((i & 2) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            y0aVar.b = z2;
+            x0aVar2.a = z2;
+            x0aVar2.c = 104857600L;
+            x0aVar2.e("groups", sharedPreferences);
+            ?? x0aVar3 = new x0a();
+            c = x0aVar3;
+            if ((i & 4) != 0) {
+                z3 = true;
+            }
+            x0aVar3.b = z3;
+            x0aVar3.a = z3;
+            x0aVar3.c = 104857600L;
+            x0aVar3.e("channels", sharedPreferences);
+        } else {
+            a = y0a.d("user", sharedPreferences);
+            b = y0a.d("groups", sharedPreferences);
+            c = y0a.d("channels", sharedPreferences);
         }
-        return -1;
+        a.d = (byte) 1;
+        b.d = (byte) 2;
+        c.d = (byte) 4;
     }
 
-    public static void e(zv9 zv9Var, kv9 kv9Var, long j) {
-        ArrayList arrayList = (ArrayList) kv9Var.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            zv9Var.q(true, (ByteBuffer) arrayList.get(i), (MediaCodec.BufferInfo) ((ArrayList) kv9Var.c).get(i), -j);
+    public static LongSparseArray c(SharedPreferences sharedPreferences) {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        int i = sharedPreferences.getInt("count", 0);
+        for (int i2 = 0; i2 < i; i2++) {
+            ?? x0aVar = new x0a();
+            x0aVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
+            x0aVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
+            x0aVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
+            x0aVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
+            long j = x0aVar.d;
+            if (j != 0) {
+                longSparseArray.put(j, x0aVar);
+            }
+        }
+        return longSparseArray;
+    }
+
+    public static boolean d(int r7, defpackage.rf4 r8, defpackage.ca7 r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k7f.d(int, rf4, ca7, int):boolean");
+    }
+
+    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
+        sharedPreferences.edit().clear().apply();
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putInt("count", longSparseArray.size());
+        for (int i = 0; i < longSparseArray.size(); i++) {
+            w0a w0aVar = (w0a) longSparseArray.valueAt(i);
+            edit.putLong(kq1.p(i, "_dialog_id"), w0aVar.d);
+            edit.putBoolean(i + "_photo", w0aVar.a);
+            edit.putBoolean(i + "_video", w0aVar.b);
+            edit.putLong(i + "_limitVideo", w0aVar.c);
+        }
+        edit.apply();
+    }
+
+    public static void f(int i) {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        if (i == 1) {
+            a.e("user", sharedPreferences);
+        } else if (i == 2) {
+            b.e("groups", sharedPreferences);
+        } else if (i == 4) {
+            c.e("channels", sharedPreferences);
         }
     }
 }

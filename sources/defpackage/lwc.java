@@ -1,11 +1,14 @@
 package defpackage;
 public final class lwc {
-    public String a;
-    public long b;
-    public long c = -1;
+    public static final String b;
+    public final String a;
 
-    public lwc(String str, long j) {
+    static {
+        String str = nkc.a;
+        b = "0";
+    }
+
+    public lwc(String str) {
         this.a = str;
-        this.b = j;
     }
 }

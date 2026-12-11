@@ -1,32 +1,39 @@
 package defpackage;
-public abstract class gm9 {
-    public final float a;
-    public final float b;
 
-    public gm9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+import java.io.Serializable;
+public final class gm9 extends l18 implements Serializable {
+    public final l18 a;
+
+    public gm9(l18 l18Var) {
+        this.a = l18Var;
     }
 
-    public static float a(gm9 gm9Var, gm9 gm9Var2) {
-        return n2f.a(gm9Var.a, gm9Var.b, gm9Var2.a, gm9Var2.b);
+    @Override
+    public final l18 a() {
+        return this.a;
     }
 
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
     public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
         if (obj instanceof gm9) {
-            gm9 gm9Var = (gm9) obj;
-            if (this.a == gm9Var.a && this.b == gm9Var.b) {
-                return true;
-            }
+            return this.a.equals(((gm9) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+        return -this.a.hashCode();
     }
 
     public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+        return this.a + ".reverse()";
     }
 }

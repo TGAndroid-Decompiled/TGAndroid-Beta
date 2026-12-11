@@ -10,18 +10,18 @@ public final class r11 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final qj9 f;
+    public final hj9 f;
 
-    public r11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, qj9 qj9Var) {
+    public r11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, hj9 hj9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = qj9Var;
+        this.f = hj9Var;
     }
 
-    public final qh a(z01 z01Var, y01 y01Var) {
+    public final ph a(z01 z01Var, y01 y01Var) {
         int i;
         TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
         TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
@@ -42,7 +42,7 @@ public final class r11 {
             i = 131072;
         }
         tL_upload_getFile.limit = i;
-        return new qh(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new q11(this, y01Var, (byte) 0), 2, 2, this.c), (byte) 2);
+        return new ph(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new q11(this, y01Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
     public final void b(m01 m01Var) {
@@ -54,6 +54,6 @@ public final class r11 {
         }
         TL_phone.getGroupCallStreamChannels getgroupcallstreamchannels = new TL_phone.getGroupCallStreamChannels();
         getgroupcallstreamchannels.call = this.b;
-        ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new o(this, m01Var, (byte) 29), 2, 2, this.c);
+        ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new m9d(this, m01Var), 2, 2, this.c);
     }
 }

@@ -1,39 +1,17 @@
 package defpackage;
+public final class e0e implements fy7 {
+    public static final e0e a = new Object();
 
-import java.io.Serializable;
-public final class e0e extends hzd implements Serializable {
-    public final hzd a;
-
-    public e0e(hzd hzdVar) {
-        this.a = hzdVar;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
     @Override
-    public final hzd a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        if (obj instanceof e0e) {
-            return this.a.equals(((e0e) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

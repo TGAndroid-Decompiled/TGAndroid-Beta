@@ -1,50 +1,10 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class ne9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final View b;
-    final Path c;
-    public final RectF d;
-    public final hf9 e;
+public interface ne9 {
+    void O(View view, float f, float f2);
 
-    public ne9(hf9 hf9Var, View view, Path path, RectF rectF) {
-        this.e = hf9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
-    }
+    void c(float f, float f2, int i, View view);
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int w0 = nwb.w0(nwb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(vo2.o(w0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+    boolean o0(View view);
 }

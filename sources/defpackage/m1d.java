@@ -1,60 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class m1d extends View {
-    public final t1d a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class m1d implements Runnable {
+    public final byte a;
+    public final n1d b;
 
-    public m1d(t1d t1dVar, Context context) {
-        super(context);
-        this.a = t1dVar;
+    public m1d(n1d n1dVar, byte b) {
+        this.a = b;
+        this.b = n1dVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float pow;
-        float f;
-        Canvas canvas2;
-        float f2;
-        float f3;
-        t1d t1dVar = this.a;
-        if (t1dVar.Z0 > 0.0f) {
-            boolean z = t1dVar.Y0;
-            float f4 = t1dVar.V0;
-            if (z) {
-                pow = kwb.B(f4, 2.0f, 3.0f, f4 * f4);
-            } else {
-                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
-            }
-            boolean z2 = t1dVar.Y0;
-            if (!z2 && pow < 1.0f) {
-                f = t1dVar.Z0 * 1.2f * pow;
-            } else {
-                f = -1.0f;
-            }
-            float f5 = f;
-            s1d s1dVar = t1dVar.T0;
-            if (s1dVar != null && pow < 1.0f) {
-                if (z2) {
-                    f3 = 1.0f - pow;
-                } else {
-                    f3 = 1.0f;
-                }
-                canvas2 = canvas;
-                t1dVar.t(canvas2, s1dVar, f3, f5, true);
-            } else {
-                canvas2 = canvas;
-            }
-            s1d s1dVar2 = t1dVar.U0;
-            if (s1dVar2 != null) {
-                if (t1dVar.Y0) {
-                    f2 = pow;
-                } else {
-                    f2 = 1.0f;
-                }
-                t1dVar.t(canvas2, s1dVar2, f2, f5, false);
-            }
+    public final void run() {
+        byte b = this.a;
+        n1d n1dVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, n1dVar.getResourceProvider(), n1dVar.getParentActivity());
+                alertDialog$Builder.a.U = jh6.M0(2131742694, null);
+                j10.u(null, 2131747489, alertDialog$Builder, null);
+                return;
+            default:
+                n1dVar.e0();
+                return;
         }
     }
 }

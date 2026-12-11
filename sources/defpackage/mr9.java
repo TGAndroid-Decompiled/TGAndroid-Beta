@@ -1,258 +1,283 @@
 package defpackage;
 
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class mr9 implements zu7 {
-    public int E;
-    public volatile String F;
-    public String G;
-    public TLRPC.InputFile H;
-    public boolean I;
+import org.telegram.tgnet.tl.TL_iv;
+public final class mr9 extends View implements kub {
+    public boolean E;
+    public b59 F;
     public final int a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final TLRPC.Document r;
-    public final lr9 s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+    public ewb b;
+    public ca7 c;
+    public TL_iv.RichMessage d;
+    public us9 e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public boolean s;
+    public lub w;
+    public int x;
+    public int y;
 
-    public mr9(int i, String str, boolean z, int i2, int i3, int i4, wp9 wp9Var) {
+    public mr9(int i, ewb ewbVar, Context context) {
+        super(context);
+        this.x = -1;
+        this.y = -1;
+        this.E = true;
         this.a = i;
-        this.b = str;
-        this.c = z;
-        this.d = false;
-        this.e = false;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = null;
-        this.s = wp9Var;
+        this.b = ewbVar;
+        ru7.i(this);
     }
 
-    public final void a(String str) {
-        int i;
-        boolean z;
-        if (!this.x && !this.y) {
-            this.F = str;
-            dv7 f = dv7.f(this.a);
-            f.a(this, dv7.W1);
-            f.a(this, dv7.X1);
-            f.a(this, dv7.Y1);
-            if (this.c) {
-                i = 33554432;
-            } else if (this.d) {
-                i = 50331648;
-            } else if (this.e) {
-                i = 67108864;
-            } else {
-                i = 16777216;
-            }
-            hf4 H = hf4.H(this.a);
-            String str2 = this.F;
-            if (!this.c && !this.d && !this.e) {
-                z = true;
-            } else {
-                z = false;
-            }
-            H.j0(false, i, str2, z);
-        }
-    }
-
-    public final void b() {
-        if (!this.y && !this.x) {
-            this.x = true;
-            try {
-                if (this.F != null) {
-                    hf4.H(this.a).b(this.F, false);
-                }
-            } catch (Throwable unused) {
-            }
-            if (this.E != 0) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.E, true);
-                this.E = 0;
-            }
-            e();
-        }
-    }
-
-    public final void c(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2) {
-        String str;
-        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
-        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
-        if (this.c) {
-            TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-            tL_inputMediaUploadedDocument.file = inputFile;
-            tL_inputMediaUploadedDocument.mime_type = "video/mp4";
-            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
-            tL_documentAttributeVideo.supports_streaming = true;
-            tL_documentAttributeVideo.duration = this.n;
-            tL_documentAttributeVideo.w = this.f;
-            tL_documentAttributeVideo.h = this.h;
-            tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
-            tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
-        } else {
-            boolean z = this.d;
-            boolean z2 = this.e;
-            if (!z && !z2) {
-                TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
-                tL_inputMediaUploadedPhoto.file = inputFile;
-                tL_messages_uploadMedia.media = tL_inputMediaUploadedPhoto;
-            } else {
-                TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument2 = new TLRPC.TL_inputMediaUploadedDocument();
-                tL_inputMediaUploadedDocument2.file = inputFile;
-                TLRPC.Document document = this.r;
-                if (z2) {
-                    str = "application/octet-stream";
-                } else if (document == null || (str = document.mime_type) == null) {
-                    str = "audio/mpeg";
-                }
-                tL_inputMediaUploadedDocument2.mime_type = str;
-                if (document != null) {
-                    if (z2) {
-                        ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
-                            i++;
-                            TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
-                            if (documentAttribute2 instanceof TLRPC.TL_documentAttributeFilename) {
-                                tL_inputMediaUploadedDocument2.attributes.add(documentAttribute2);
-                            }
-                        }
-                    } else {
-                        tL_inputMediaUploadedDocument2.attributes.addAll(document.attributes);
-                    }
-                }
-                if (z2) {
-                    tL_inputMediaUploadedDocument2.force_file = true;
-                    if (inputFile2 != null) {
-                        tL_inputMediaUploadedDocument2.thumb = inputFile2;
-                        tL_inputMediaUploadedDocument2.flags |= 4;
-                    }
-                }
-                tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument2;
-            }
-        }
-        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new z65(this, (byte) 28));
-    }
-
-    public final void d() {
-        int i;
-        int i2;
-        if (!this.w && !this.x && !this.y) {
-            this.w = true;
-            if (this.c) {
-                lr9 lr9Var = this.s;
-                int i3 = this.f;
-                if (i3 > 0 && (i2 = this.h) > 0) {
-                    lr9Var.b(i3, i2);
-                }
-                a(this.b);
-            } else if (this.e) {
-                Utilities.e.b(new kr9(this, (byte) 0));
-            } else if (this.d) {
-                a(this.b);
-            } else {
-                try {
-                    BitmapFactory.Options options = new BitmapFactory.Options();
-                    options.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(this.b, options);
-                    int i4 = options.outWidth;
-                    if (i4 > 0 && (i = options.outHeight) > 0) {
-                        this.s.b(i4, i);
-                    }
-                } catch (Exception unused) {
-                }
-                Utilities.e.b(new kr9(this, (byte) 1));
+    @Override
+    public final void j(ArrayList arrayList) {
+        if (this.e != null) {
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                arrayList.add(new zs9((vub) this.e.n.get(i3), i, i2, (byte) 3));
             }
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        float f;
-        TLRPC.InputFile inputFile;
-        if (i2 == this.a && !this.x && !this.y) {
-            String str = (String) objArr[0];
-            if (this.F != null && this.F.equals(str)) {
-                if (i == dv7.W1) {
-                    TLRPC.InputFile inputFile2 = (TLRPC.InputFile) objArr[1];
-                    if (this.e && !this.I && !TextUtils.isEmpty(this.G)) {
-                        this.H = inputFile2;
-                        this.I = true;
-                        this.F = this.G;
-                        hf4.H(this.a).j0(false, 16777216, this.F, true);
-                    } else if (this.e && this.I) {
-                        c(this.H, inputFile2);
-                    } else {
-                        c(inputFile2, null);
-                    }
-                } else if (i == dv7.X1) {
-                    if (this.e && this.I && (inputFile = this.H) != null) {
-                        c(inputFile, null);
-                        return;
-                    }
-                    this.y = true;
-                    e();
-                    this.s.a();
-                } else if (i == dv7.Y1) {
-                    long longValue = ((Long) objArr[1]).longValue();
-                    long longValue2 = ((Long) objArr[2]).longValue();
-                    lr9 lr9Var = this.s;
-                    if (!this.I) {
-                        if (longValue2 > 0) {
-                            f = ((float) longValue) / ((float) longValue2);
-                        } else {
-                            f = 0.0f;
-                        }
-                        lr9Var.g(f);
-                    }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        us9 us9Var = this.e;
+        if (us9Var != null) {
+            us9Var.b(this);
+            this.e.a0(0);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        us9 us9Var = this.e;
+        if (us9Var != null) {
+            us9Var.f(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        int i;
+        boolean z2;
+        if (this.e != null) {
+            float height = (getHeight() - this.h) - this.r;
+            if (this.e.t() > (getHeight() - this.h) - this.r) {
+                z = true;
+            } else {
+                z = false;
+            }
+            canvas.save();
+            if (z) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            }
+            canvas.translate(this.f, this.h);
+            us9 us9Var = this.e;
+            us9Var.R(this.f, Math.max(0, (getWidth() - this.e.C) - this.f));
+            TextPaint textPaint = us9Var.w;
+            if (us9Var.D()) {
+                i = jwb.Yc;
+            } else {
+                i = jwb.Xc;
+            }
+            textPaint.linkColor = jwb.w0(i, us9Var.D);
+            if (height > 0.0f) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            us9Var.h(canvas, null, z2, 0.0f, height);
+            if (this.e.B()) {
+                this.e.i(canvas, null);
+            }
+            if (z) {
+                canvas.translate(-this.f, -this.h);
+                canvas.save();
+                RectF rectF = am.P;
+                rectF.set(0.0f, getHeight() - am.M(24.0f), getWidth(), getHeight());
+                this.e.z.r(canvas, rectF, 3, 1.0f);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.restore();
+            lub lubVar = this.w;
+            if (lubVar != null && lubVar.w()) {
+                int i2 = this.f;
+                int i3 = this.h;
+                for (int i4 = 0; i4 < this.e.n.size(); i4++) {
+                    vub vubVar = (vub) this.e.n.get(i4);
+                    canvas.save();
+                    canvas.translate(vubVar.getX() + i2, vubVar.getY() + i3);
+                    this.w.Y(canvas, this, i4);
+                    canvas.restore();
                 }
             }
         }
     }
 
-    public final void e() {
-        dv7 f = dv7.f(this.a);
-        f.n(this, dv7.W1);
-        f.n(this, dv7.X1);
-        f.n(this, dv7.Y1);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TL_iv.RichMessage richMessage;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (size - this.f) - this.n;
+        int i4 = 0;
+        if (i3 > 0 && (richMessage = this.d) != null) {
+            us9 us9Var = this.e;
+            if (us9Var == null || us9Var.K(richMessage, i3)) {
+                us9 us9Var2 = this.e;
+                if (us9Var2 != null) {
+                    us9Var2.f(this);
+                }
+                us9 us9Var3 = new us9(this.c, i3, (us9) null);
+                this.e = us9Var3;
+                us9Var3.O = this.s;
+                us9Var3.D = this.b;
+                us9Var3.v = true;
+                us9Var3.c(null, null);
+                if (isAttachedToWindow()) {
+                    this.e.b(this);
+                    this.e.a0(0);
+                }
+            }
+        } else {
+            this.e = null;
+        }
+        us9 us9Var4 = this.e;
+        if (us9Var4 != null) {
+            i4 = us9Var4.t();
+        }
+        int i5 = i4 + this.h + this.r;
+        int i6 = this.y;
+        if (i6 > 0 && i5 > i6) {
+            i5 = i6;
+        }
+        int i7 = this.x;
+        if (i7 > 0 && i5 < i7) {
+            i5 = i7;
+        }
+        int mode = View.MeasureSpec.getMode(i2);
+        if (mode != Integer.MIN_VALUE) {
+            if (mode == 1073741824) {
+                i5 = View.MeasureSpec.getSize(i2);
+            }
+        } else {
+            i5 = Math.min(i5, View.MeasureSpec.getSize(i2));
+        }
+        setMeasuredDimension(size, i5);
     }
 
-    public mr9(int i, String str, TLRPC.Document document, vp9 vp9Var) {
-        this.a = i;
-        this.b = str;
-        this.c = false;
-        this.d = true;
-        this.e = false;
-        this.f = 0;
-        this.h = 0;
-        this.n = 0;
-        this.r = document;
-        this.s = vp9Var;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Runnable runnable;
+        if (!this.E) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.w != null) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if ((action == 1 || action == 2 || action == 3) && (runnable = this.F) != null) {
+                    removeCallbacks(runnable);
+                }
+            } else {
+                this.w.j0(this, (int) motionEvent.getX(), (int) motionEvent.getY());
+                b59 b59Var = this.F;
+                if (b59Var == null) {
+                    b59Var = new b59(this, (byte) 22);
+                    this.F = b59Var;
+                }
+                removeCallbacks(b59Var);
+                postDelayed(this.F, ViewConfiguration.getLongPressTimeout());
+            }
+        }
+        if (this.e != null) {
+            motionEvent.offsetLocation(-this.f, -this.h);
+            boolean L = this.e.L(motionEvent);
+            motionEvent.offsetLocation(this.f, this.h);
+            if (L) {
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public mr9(int i, String str, TLRPC.Document document, up9 up9Var) {
-        this.a = i;
-        this.b = str;
-        this.c = false;
-        this.d = false;
-        this.e = true;
-        this.f = 0;
-        this.h = 0;
-        this.n = 0;
-        this.r = document;
-        this.s = up9Var;
+    public void set(TL_iv.RichMessage richMessage) {
+        if (this.d == richMessage) {
+            return;
+        }
+        this.d = richMessage;
+        ca7 ca7Var = this.c;
+        if (ca7Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            ca7 ca7Var2 = new ca7(this.a, tL_message, false, false);
+            this.c = ca7Var2;
+            ca7Var = ca7Var2;
+        }
+        ca7Var.k.rich_message = richMessage;
+        us9 us9Var = this.e;
+        if (us9Var != null) {
+            us9Var.f(this);
+        }
+        this.e = null;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setAllowActions(boolean z) {
+        this.E = z;
+    }
+
+    public void setMaxHeight(int i) {
+        this.y = i;
+    }
+
+    public void setMinHeight(int i) {
+        this.x = i;
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        if (this.f == i && this.h == i2 && this.n == i3 && this.r == i4) {
+            return;
+        }
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setResourcesProvider(ewb ewbVar) {
+        this.b = ewbVar;
+        us9 us9Var = this.e;
+        if (us9Var != null) {
+            us9Var.D = ewbVar;
+        }
+    }
+
+    public void setTextSelectionHelper(lub lubVar) {
+        this.w = lubVar;
+    }
+
+    public void setTranslationLoading(boolean z) {
+        this.s = z;
+        us9 us9Var = this.e;
+        if (us9Var != null) {
+            us9Var.O = z;
+        }
+        invalidate();
     }
 }

@@ -11,11 +11,11 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.SortedSet;
 public final class g3 extends j3 implements NavigableMap {
-    public final fp7 n;
+    public final so7 n;
 
-    public g3(fp7 fp7Var, NavigableMap navigableMap) {
-        super(fp7Var, navigableMap);
-        this.n = fp7Var;
+    public g3(so7 so7Var, NavigableMap navigableMap) {
+        super(so7Var, navigableMap);
+        this.n = so7Var;
     }
 
     @Override
@@ -52,7 +52,7 @@ public final class g3 extends j3 implements NavigableMap {
         return new g3(this.n, e().descendingMap());
     }
 
-    public final xt5 f(Iterator it) {
+    public final wt5 f(Iterator it) {
         if (!it.hasNext()) {
             return null;
         }
@@ -60,7 +60,7 @@ public final class g3 extends j3 implements NavigableMap {
         Collection m = this.n.m();
         m.addAll((Collection) entry.getValue());
         it.remove();
-        return new xt5(entry.getKey(), DesugarCollections.unmodifiableList((List) m));
+        return new wt5(entry.getKey(), DesugarCollections.unmodifiableList((List) m));
     }
 
     @Override

@@ -1,18 +1,22 @@
 package defpackage;
-public final class zt7 implements w46, v46 {
-    public final tv0 a;
+public final class zt7 implements nr3, vi2 {
+    public static final zt7 a = new Object();
 
-    public zt7(tv0 tv0Var) {
-        this.a = tv0Var;
+    @Override
+    public final boolean a(Throwable th) {
+        return false;
     }
 
     @Override
-    public final void a(String str) {
-        bm.f3(new sk7(this.a, str, (byte) 17));
+    public final t06 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
     }
 
     @Override
-    public final void l(Exception exc) {
-        bm.f3(new o97(this.a, (byte) 22));
+    public final void dispose() {
     }
 }

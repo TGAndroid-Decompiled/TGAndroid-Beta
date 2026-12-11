@@ -1,93 +1,88 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class itc implements p16, vd {
-    public final TLRPC.User a;
-    public final TLRPC.Chat b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final Activity h;
-    public final e n;
-    public final k5 r;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class itc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public rrc n;
+    public TextPaint r;
 
-    public itc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
-        this.a = user;
-        this.b = chat;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.h = activity;
-        this.n = eVar;
-        this.r = k5Var;
-    }
-
-    @Override
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.d;
-        Activity activity = this.h;
-        k5 k5Var = this.r;
-        TLRPC.Chat chat = this.b;
-        String str = this.c;
-        if (z4 && z2) {
-            xe5.N0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
             return;
         }
-        TLRPC.User user = this.a;
-        boolean z5 = this.e;
-        boolean z6 = this.f;
-        e eVar = this.n;
-        if (!z && str != null) {
-            otc otcVar = new otc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
-            if (eVar != null) {
-                eVar.showDialog(otcVar);
+        htc htcVar = new htc(getContext(), this.n, i);
+        htcVar.a = str2;
+        int M = am.q.x - am.M(120.0f);
+        TextView textView = htcVar.c;
+        StaticLayout c = u8b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        htcVar.b.setImageResource(i);
+        hashMap.put(str2, htcVar);
+        if (this.e) {
+            this.b.add(htcVar);
+            return;
+        }
+        this.f = true;
+        addView(htcVar, b1f.t(-2, -2, 1, 4, 0, 0, 4));
+    }
+
+    public final CharSequence b(String str) {
+        if (str == null) {
+            return "";
+        }
+        return TextUtils.ellipsize(str, this.r, am.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        htc htcVar = (htc) this.a.remove(str);
+        this.n.m.remove(htcVar);
+        if (htcVar != null) {
+            if (this.e) {
+                if (!this.b.remove(htcVar)) {
+                    this.c.add(htcVar);
+                    return;
+                }
                 return;
             }
-            return;
+            this.f = true;
+            removeView(htcVar);
         }
-        ptc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
     }
 
-    @Override
-    public final void m(de deVar, int i) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        final TLRPC.User user = this.a;
-        final TLRPC.Chat chat = this.b;
-        final String str = this.c;
-        final boolean z = this.d;
-        final boolean z2 = this.e;
-        final boolean z3 = this.f;
-        final Activity activity = this.h;
-        final e eVar = this.n;
-        final k5 k5Var = this.r;
-        if (sharedInstance != null) {
-            VoIPService.getSharedInstance().hangUp(new Runnable() {
-                @Override
-                public final void run() {
-                    ptc.a = 0L;
-                    ptc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
-                }
-            });
+    public int getChildsHight() {
+        int i;
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            i = am.M(16.0f);
         } else {
-            ptc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+            i = 0;
         }
+        return gp9.y(32.0f, childCount, i);
     }
 
-    public itc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
-        this.d = z;
-        this.h = activity;
-        this.r = k5Var;
-        this.b = chat;
-        this.c = str;
-        this.a = user;
-        this.e = z2;
-        this.f = z3;
-        this.n = eVar;
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

@@ -1,76 +1,36 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.net.Uri;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
 import org.telegram.tgnet.TLRPC;
 public final class hfa {
-    public String a;
-    public TLRPC.InputPeer g;
-    public long h;
-    public long i;
-    public long j;
-    public long k;
-    public int l;
-    public double m;
-    public long n;
-    public long o;
-    public final qfa q;
-    public ArrayList b = new ArrayList();
-    public final HashSet c = new HashSet();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList f = new ArrayList();
-    public int p = Integer.MAX_VALUE;
-
-    public hfa(qfa qfaVar) {
-        this.q = qfaVar;
-    }
-
-    public final void a(String str, long j, float f) {
-        this.d.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.e;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            this.i = ((Long) entry.getValue()).longValue() + this.i;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!str.equals(this.a)) {
-            long j2 = this.i;
-            long j3 = this.o;
-            if (j2 != j3) {
-                long j4 = this.n;
-                if (elapsedRealtime != j4) {
-                    double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
-                    double d2 = this.m;
-                    if (d2 == 0.0d) {
-                        this.m = d;
-                    } else {
-                        d = (d * 0.01d) + (0.99d * d2);
-                        this.m = d;
-                    }
-                    this.p = (int) (((this.h - j2) * 1000) / d);
-                    this.o = j2;
-                    this.n = elapsedRealtime;
-                }
-            }
-        }
-        int i = (int) ((((float) this.i) / ((float) this.h)) * 100.0f);
-        if (this.l != i) {
-            this.l = i;
-            this.q.getNotificationCenter().k(dv7.x1, Long.valueOf(this.j));
-        }
-    }
-
-    public final void b(int i) {
-        qfa qfaVar = this.q;
-        if (i == 100) {
-            qfaVar.E.l(this.j);
-        }
-        qfaVar.getNotificationCenter().k(dv7.x1, Long.valueOf(this.j));
-    }
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public wmc k;
+    public zt6 l;
+    public TLRPC.BotInlineResult m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public TLRPC.VideoSize v;
+    public long w;
+    public boolean x;
+    public vt6 y;
+    public long z;
 }

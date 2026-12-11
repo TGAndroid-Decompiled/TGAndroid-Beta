@@ -1,115 +1,96 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
-public final class wdc extends View {
-    public final ia9 a;
-    public final ho b;
-    public final Paint c;
-    public final Paint d;
-    public final e61 e;
-    public boolean f;
-    public final gn h;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public class wdc extends vy0 {
+    public final int h1;
+    public final GradientDrawable i1;
+    public final kec j1;
+    public int k1;
 
-    public wdc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new e61(this);
-        t63 t63Var = t63.h;
-        this.h = new gn(this, 0L, 240L, t63Var);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(2.66f));
-        paint.setShadowLayer(bm.O(3.0f), 0.0f, bm.M(1.66f), 805306368);
-        paint2.setColor(855638016);
-        ia9 ia9Var = new ia9(2131624044, bm.M(48.0f), bm.M(48.0f), true, null);
-        this.a = ia9Var;
-        ia9Var.N(this);
-        ia9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        ia9Var.h = true;
-        ia9Var.L(0);
-        ia9Var.F(true);
-        ia9Var.start();
-        ho hoVar = new ho(true, true, false);
-        this.b = hoVar;
-        hoVar.n(0.3f, 250L, t63Var);
-        hoVar.N = bm.q.x;
-        hoVar.w(bm.M(14.0f));
-        hoVar.u(-1);
-        hoVar.s(bm.O(1.33f), bm.M(1.0f), 1073741824);
-        hoVar.t(kh6.M0(2131743533, null), true, true);
-        hoVar.b = 17;
-    }
-
-    public final void a(boolean z, boolean z2) {
-        int i;
-        this.e.c(z);
-        if (!z && !z2) {
-            i = 2131743533;
-        } else {
-            i = 2131743532;
-        }
-        boolean z3 = true;
-        this.b.t(kh6.M0(i, null), true, true);
-        int i2 = 0;
-        if (!z || z2) {
-            z3 = false;
-        }
-        this.f = z3;
-        ia9 ia9Var = this.a;
-        if (z3) {
-            if (ia9Var.b0 > 34) {
-                ia9Var.J(0, false, false);
-            }
-            ia9Var.L(33);
-            ia9Var.start();
-        } else {
-            if (z2) {
-                i2 = 66;
-            }
-            ia9Var.L(i2);
-            ia9Var.start();
-        }
-        invalidate();
+    public wdc(Context context, e eVar, kec kecVar, ewb ewbVar) {
+        super(1, ewbVar, context, true);
+        this.h1 = am.M(12.0f);
+        this.i1 = new GradientDrawable();
+        vdc vdcVar = new vdc(this, context);
+        vdcVar.addView(kecVar, b1f.c(-1.0f, -1));
+        this.b = vdcVar;
+        this.j1 = kecVar;
+        kecVar.setParentFragment(eVar);
+        kecVar.setOnScrollListener(new tdc(this));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = bm.M(30.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float d = (this.h.d(this.f) * bm.M(3.0f)) + M;
-        canvas.drawCircle(width, height, d, this.d);
-        canvas.drawCircle(width, height, d, this.c);
-        float M2 = bm.M(48.0f) / 2.0f;
-        ia9 ia9Var = this.a;
-        ia9Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
-        ia9Var.draw(canvas);
-        int width2 = getWidth();
-        int height2 = getHeight();
-        ho hoVar = this.b;
-        hoVar.setBounds(0, (int) (height + M + bm.M(7.0f)), width2, height2);
-        hoVar.draw(canvas);
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(i, bm.M(120.0f));
+    public final ArrayList P() {
+        ArrayList arrayList = new ArrayList();
+        kec kecVar = this.j1;
+        Objects.requireNonNull(kecVar);
+        b20 b20Var = new b20(kecVar, (byte) 24);
+        zdc zdcVar = kecVar.h;
+        arrayList.add(new jxb(zdcVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.O5));
+        arrayList.add(new jxb(zdcVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.Q5));
+        jec jecVar = kecVar.s;
+        aec aecVar = kecVar.n;
+        jecVar.getClass();
+        ob4.a(arrayList, b20Var);
+        arrayList.add(new jxb(aecVar, 4, new Class[]{lb4.class}, new String[]{"delButton"}, (Drawable[]) null, (ixb) null, jwb.Gi));
+        arrayList.add(new jxb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, jwb.Ci));
+        arrayList.add(new jxb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, jwb.Fi));
+        hdb hdbVar = kecVar.w;
+        hdbVar.getClass();
+        ob4.a(arrayList, b20Var);
+        int i = jwb.Lf;
+        arrayList.add(new jxb(aecVar, 4, new Class[]{bcb.class}, new String[]{"textView"}, (Drawable[]) null, (ixb) null, i));
+        arrayList.add(new jxb(aecVar, 4, new Class[]{bcb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (ixb) null, i));
+        arrayList.add(new jxb(aecVar, 8, new Class[]{bcb.class}, new String[]{"buttonView"}, (Drawable[]) null, (ixb) null, jwb.Nf));
+        arrayList.add(new jxb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, jwb.Mf));
+        arrayList.add(new jxb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i));
+        ImageView imageView = hdbVar.M;
+        int i2 = jwb.Df;
+        arrayList.add(new jxb(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, i2));
+        arrayList.add(new jxb(hdbVar.N, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, i2));
+        arrayList.add(new jxb(kecVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.V5));
+        arrayList.add(new jxb(kecVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.h5));
+        return arrayList;
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public void dismiss() {
+        super.dismiss();
+        kec kecVar = this.j1;
+        ru7 f = ru7.f(kecVar.a);
+        f.n(kecVar, ru7.z0);
+        f.n(kecVar, ru7.B0);
+        ru7.e().k(ru7.m1, 2);
+    }
+
+    @Override
+    public final void n0(boolean z) {
+        this.p0 = true;
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        ru7.e().k(ru7.l1, 2);
+    }
+
+    @Override
+    public final void y(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(jwb.xj));
+        hashSet.add(Integer.valueOf(jwb.h5));
     }
 }

@@ -140,10 +140,10 @@ public class WebRtcAudioRecord {
         this.threadChecker = threadChecker;
         threadChecker.detachThread();
         if (z && !WebRtcAudioEffects.isAcousticEchoCancelerSupported()) {
-            jh6.j("HW AEC not supported");
+            ih6.i("HW AEC not supported");
             throw null;
         } else if (z2 && !WebRtcAudioEffects.isNoiseSuppressorSupported()) {
-            jh6.j("HW NS not supported");
+            ih6.i("HW NS not supported");
             throw null;
         } else {
             this.context = context;
@@ -164,7 +164,7 @@ public class WebRtcAudioRecord {
         if (z) {
             return;
         }
-        w47.b("Expected condition to be true");
+        k47.b("Expected condition to be true");
     }
 
     private static String audioStateToString(int i) {
@@ -239,7 +239,7 @@ public class WebRtcAudioRecord {
                 i2 = 4;
                 if (i != 4) {
                     if (i != 13) {
-                        jh6.j(op9.k(i, "Bad audio format "));
+                        ih6.i(gp9.k(i, "Bad audio format "));
                         return 0;
                     }
                 }
@@ -332,7 +332,7 @@ public class WebRtcAudioRecord {
                         return -1;
                     }
                 }
-                reportWebRtcAudioRecordInitError(op9.k(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
+                reportWebRtcAudioRecordInitError(gp9.k(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
                 return -1;
             } catch (OutOfMemoryError | RuntimeException e5) {
                 reportWebRtcAudioRecordInitError("allocateDirect failed: " + e5.getMessage());
@@ -357,7 +357,7 @@ public class WebRtcAudioRecord {
         assertTrue(!list.isEmpty());
         Logging.d("WebRtcAudioRecordExternal", "AudioRecordingConfigurations: ");
         for (AudioRecordingConfiguration audioRecordingConfiguration : list) {
-            AudioRecordingConfiguration b = ffc.b(audioRecordingConfiguration);
+            AudioRecordingConfiguration b = odc.b(audioRecordingConfiguration);
             StringBuilder sb = new StringBuilder("  client audio source=");
             sb.append(WebRtcAudioUtils.audioSourceToString(b.getClientAudioSource()));
             sb.append(", client session id=");
@@ -566,7 +566,7 @@ public class WebRtcAudioRecord {
     private static boolean verifyAudioConfig(int i, int i2, AudioFormat audioFormat, AudioDeviceInfo audioDeviceInfo, List<AudioRecordingConfiguration> list) {
         assertTrue(!list.isEmpty());
         for (AudioRecordingConfiguration audioRecordingConfiguration : list) {
-            AudioRecordingConfiguration b = ffc.b(audioRecordingConfiguration);
+            AudioRecordingConfiguration b = odc.b(audioRecordingConfiguration);
             AudioDeviceInfo audioDevice = b.getAudioDevice();
             if (audioDevice != null && b.getClientAudioSource() == i && b.getClientAudioSessionId() == i2 && b.getClientFormat().getEncoding() == audioFormat.getEncoding() && b.getClientFormat().getSampleRate() == audioFormat.getSampleRate() && b.getClientFormat().getChannelMask() == audioFormat.getChannelMask() && b.getClientFormat().getChannelIndexMask() == audioFormat.getChannelIndexMask() && b.getFormat().getEncoding() != 0 && b.getFormat().getSampleRate() > 0 && (b.getFormat().getChannelMask() != 0 || b.getFormat().getChannelIndexMask() != 0)) {
                 if (checkDeviceMatch(audioDevice, audioDeviceInfo)) {

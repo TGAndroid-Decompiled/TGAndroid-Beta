@@ -49,7 +49,7 @@ public final class o05 extends FrameLayout {
         switch (this.a) {
             case 1:
                 super.onAttachedToWindow();
-                e41.a(((qab) this.c).c, new ez(this, (byte) 19));
+                e41.a(((mab) this.c).c, new cz(this, (byte) 20));
                 return;
             default:
                 super.onAttachedToWindow();
@@ -62,7 +62,7 @@ public final class o05 extends FrameLayout {
         switch (this.a) {
             case 1:
                 super.onDetachedFromWindow();
-                e41.h(((qab) this.c).c);
+                e41.h(((mab) this.c).c);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -74,7 +74,7 @@ public final class o05 extends FrameLayout {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         switch (this.a) {
             case 0:
-                int round = Math.round(bm.M(4.0f) * this.b);
+                int round = Math.round(am.M(4.0f) * this.b);
                 LinearLayout linearLayout = (LinearLayout) this.c;
                 linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
                 return;
@@ -90,7 +90,7 @@ public final class o05 extends FrameLayout {
             case 0:
                 LinearLayout linearLayout = (LinearLayout) this.c;
                 linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                setMeasuredDimension(Math.round((bm.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                setMeasuredDimension(Math.round((am.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -98,9 +98,9 @@ public final class o05 extends FrameLayout {
         }
     }
 
-    public o05(qab qabVar, Context context, float f) {
+    public o05(mab mabVar, Context context, float f) {
         super(context);
-        this.c = qabVar;
+        this.c = mabVar;
         this.b = f;
     }
 }

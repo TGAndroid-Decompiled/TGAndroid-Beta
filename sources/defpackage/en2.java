@@ -4,24 +4,24 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.widget.FrameLayout;
 public final class en2 extends FrameLayout {
-    public final ex a;
+    public final dx a;
     public an2 b;
-    public glc c;
+    public xkc c;
     public float d;
     public boolean e;
     public ValueAnimator f;
 
-    public en2(Activity activity, zn4 zn4Var) {
+    public en2(Activity activity, yn4 yn4Var) {
         super(activity);
-        ex exVar = new ex(this, activity);
-        this.a = exVar;
-        exVar.setAdapter(new cn2(this, activity, zn4Var, (byte) 0));
-        exVar.setLayoutManager(new ra6(0, false));
-        exVar.setClipToPadding(false);
-        exVar.setVisibility(8);
-        exVar.setWillNotDraw(false);
-        exVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(exVar, k1f.c(56.0f, -1));
+        dx dxVar = new dx(this, activity);
+        this.a = dxVar;
+        dxVar.setAdapter(new cn2(this, activity, yn4Var, (byte) 0));
+        dxVar.setLayoutManager(new pa6(0, false));
+        dxVar.setClipToPadding(false);
+        dxVar.setVisibility(8);
+        dxVar.setWillNotDraw(false);
+        dxVar.setOnItemClickListener(new u(this, (byte) 14));
+        addView(dxVar, b1f.c(56.0f, -1));
     }
 
     public final void a(boolean z, boolean z2) {
@@ -35,18 +35,18 @@ public final class en2 extends FrameLayout {
         this.e = z;
         float f = 0.0f;
         int i = 0;
-        ex exVar = this.a;
+        dx dxVar = this.a;
         if (z2) {
-            exVar.setVisibility(0);
+            dxVar.setVisibility(0);
             float f2 = this.d;
             if (z) {
                 f = 1.0f;
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
             this.f = ofFloat;
-            ofFloat.addUpdateListener(new eq1(this, (byte) 17));
+            ofFloat.addUpdateListener(new h02(this, (byte) 15));
             this.f.addListener(new a8((byte) 21, this, z));
-            this.f.setInterpolator(t63.h);
+            this.f.setInterpolator(r63.h);
             this.f.setDuration(340L);
             this.f.start();
             return;
@@ -55,19 +55,19 @@ public final class en2 extends FrameLayout {
             f = 1.0f;
         }
         this.d = f;
-        exVar.invalidate();
+        dxVar.invalidate();
         if (!z) {
             i = 8;
         }
-        exVar.setVisibility(i);
+        dxVar.setVisibility(i);
     }
 
-    public void setOnLayoutClick(glc glcVar) {
-        this.c = glcVar;
+    public void setOnLayoutClick(xkc xkcVar) {
+        this.c = xkcVar;
     }
 
     public void setSelected(an2 an2Var) {
         this.b = an2Var;
-        bm.Y3(this.a);
+        am.Y3(this.a);
     }
 }

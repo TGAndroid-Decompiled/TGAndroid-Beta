@@ -6,14 +6,14 @@ import android.media.AudioTrack;
 import android.os.Handler;
 public final class n50 {
     public final AudioTrack a;
-    public final oo6 b;
+    public final no6 b;
     public final Handler c;
     public l50 d;
 
-    public n50(AudioTrack audioTrack, oo6 oo6Var) {
+    public n50(AudioTrack audioTrack, no6 no6Var) {
         this.a = audioTrack;
-        this.b = oo6Var;
-        Handler q = wkc.q(null);
+        this.b = no6Var;
+        Handler q = nkc.q(null);
         this.c = q;
         ?? r0 = new AudioRouting.OnRoutingChangedListener() {
             @Override
@@ -37,7 +37,7 @@ public final class n50 {
     public final void a(AudioRouting audioRouting) {
         AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
         if (routedDevice != null) {
-            this.c.post(new f40(this, routedDevice, (byte) 4));
+            this.c.post(new d40(this, routedDevice, (byte) 4));
         }
     }
 

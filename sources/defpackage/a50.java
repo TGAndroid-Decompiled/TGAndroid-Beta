@@ -1,14 +1,14 @@
 package defpackage;
 public final class a50 extends Exception {
-    public final ur4 a;
+    public final sr4 a;
 
-    public a50(Exception exc, ur4 ur4Var) {
+    public a50(Exception exc, sr4 sr4Var) {
         super(exc);
-        this.a = ur4Var;
+        this.a = sr4Var;
     }
 
-    public a50(String str, ur4 ur4Var) {
+    public a50(String str, sr4 sr4Var) {
         super(str);
-        this.a = ur4Var;
+        this.a = sr4Var;
     }
 }

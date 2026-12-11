@@ -1,85 +1,101 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.LaunchActivity;
-public final class d78 extends Dialog {
-    public final FrameLayout a;
-    public final c78 b;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class d78 implements View.OnClickListener {
+    public final byte a;
+    public final m88 b;
 
-    public d78(LaunchActivity launchActivity) {
-        super(launchActivity, 2131755352);
-        bm.T(getWindow());
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        yt7 yt7Var = new yt7((byte) 25);
-        WeakHashMap weakHashMap = aqc.a;
-        spc.i(frameLayout, yt7Var);
-        c78 c78Var = new c78(this, launchActivity);
-        this.b = c78Var;
-        frameLayout.addView(c78Var, k1f.e(-1, -1, 119));
-    }
-
-    public static void a(d78 d78Var) {
-        super.dismiss();
+    public d78(m88 m88Var, byte b) {
+        this.a = b;
+        this.b = m88Var;
     }
 
     @Override
-    public final void dismiss() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
+    public final void onClick(View view) {
+        byte b = this.a;
+        m88 m88Var = this.b;
+        switch (b) {
+            case 0:
+                m88Var.T0 = (byte) 2;
+                m88Var.H1();
+                return;
+            case 1:
+                m88Var.X0();
+                return;
+            case 2:
+                m88Var.T0 = (byte) 3;
+                m88Var.H1();
+                return;
+            case 3:
+                m88Var.T0 = (byte) 1;
+                m88Var.H1();
+                return;
+            case 4:
+                m88Var.T0 = (byte) 4;
+                m88Var.H1();
+                return;
+            case 5:
+                if (m88Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
+                    m88Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
+                    return;
+                }
+                wb1 wb1Var = new wb1(0);
+                wb1Var.O = new fj4(m88Var, (byte) 24);
+                m88Var.presentFragment(wb1Var);
+                return;
+            case 6:
+                m88Var.f = true;
+                m88Var.M.callOnClick();
+                m88Var.f = false;
+                return;
+            case 7:
+                m88Var.T0 = (byte) 0;
+                m88Var.H1();
+                return;
+            case 8:
+                m88Var.T0 = (byte) 4;
+                m88Var.H1();
+                return;
+            case 9:
+                m88Var.X0();
+                return;
+            case 10:
+                m88Var.u1();
+                return;
+            case 11:
+                m88Var.t1();
+                return;
+            case 12:
+                m88Var.G1();
+                return;
+            case 13:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(m88Var.getParentActivity());
+                String M0 = jh6.M0(2131743804, null);
+                ce ceVar = alertDialog$Builder.a;
+                ceVar.S = M0;
+                ceVar.U = jh6.M0(2131743805, null);
+                alertDialog$Builder.j(jh6.M0(2131751557, null), new f78(m88Var, (byte) 5));
+                alertDialog$Builder.g(jh6.M0(2131752564, null), null);
+                m88Var.showDialog(ceVar);
+                TextView textView = (TextView) ceVar.d(-1);
+                if (textView != null) {
+                    hxb.X(textView, jwb.q7, null);
+                    return;
+                }
+                return;
+            case 14:
+                m88Var.G1();
+                return;
+            case 15:
+                m88Var.w1();
+                return;
+            default:
+                m88Var.f = true;
+                m88Var.M.callOnClick();
+                m88Var.f = false;
+                return;
         }
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        LaunchActivity launchActivity;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-                launchActivity.moveTaskToBack(true);
-            }
-            return true;
-        }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onBackPressed() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        FrameLayout frameLayout = this.a;
-        setContentView(frameLayout, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.flags = i;
-        attributes.softInputMode = 16;
-        boolean z = o21.a;
-        attributes.flags = i | 8192;
-        bm.i2();
-        attributes.flags |= -2013198976;
-        window.setAttributes(attributes);
-        frameLayout.setSystemUiVisibility(256);
-        bm.l3(this, false);
     }
 }

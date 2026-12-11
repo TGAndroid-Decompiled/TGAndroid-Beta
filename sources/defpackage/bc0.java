@@ -5,29 +5,29 @@ import java.util.Arrays;
 public final class bc0 {
     public final String a;
     public final byte[] b;
-    public final su8 c;
+    public final ju8 c;
 
-    public bc0(String str, byte[] bArr, su8 su8Var) {
+    public bc0(String str, byte[] bArr, ju8 ju8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = su8Var;
+        this.c = ju8Var;
     }
 
-    public static j37 a() {
-        j37 j37Var = new j37((byte) 8);
-        j37Var.d = su8.a;
-        return j37Var;
+    public static x27 a() {
+        x27 x27Var = new x27((byte) 8);
+        x27Var.d = ju8.a;
+        return x27Var;
     }
 
-    public final bc0 b(su8 su8Var) {
-        j37 a = a();
-        a.p0(this.a);
-        if (su8Var != null) {
-            a.d = su8Var;
+    public final bc0 b(ju8 ju8Var) {
+        x27 a = a();
+        a.m0(this.a);
+        if (ju8Var != null) {
+            a.d = ju8Var;
             a.c = this.b;
-            return a.q();
+            return a.u();
         }
-        c9d.i("Null priority");
+        t8d.i("Null priority");
         return null;
     }
 
@@ -61,6 +61,6 @@ public final class bc0 {
         sb.append(", ");
         sb.append(this.c);
         sb.append(", ");
-        return k10.k(sb, encodeToString, ")");
+        return j10.k(sb, encodeToString, ")");
     }
 }

@@ -1,39 +1,24 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class kid {
-    public Boolean a;
-    public boolean b;
-    public final qh0 c;
-    public final int d;
-    public final Bundle e;
-    public final qh0 f;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kid extends c4 {
+    public static final Parcelable.Creator<kid> CREATOR = new ytd((byte) 4);
+    public final PointF[] a;
+    public final int b;
 
-    public kid(qh0 qh0Var, int i, Bundle bundle) {
-        this.f = qh0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = qh0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public kid(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(bv2 bv2Var);
-
-    public final void c() {
-        d();
-        qh0 qh0Var = this.c;
-        synchronized (qh0Var.q) {
-            qh0Var.q.remove(this);
-        }
-    }
-
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.o(parcel, 2, this.a, i);
+        i7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        i7f.s(parcel, r);
     }
 }

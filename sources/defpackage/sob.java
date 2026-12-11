@@ -1,15 +1,24 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class sob {
-    public final HashMap a = new HashMap();
+import org.telegram.messenger.a;
+public final class sob implements kx7, mx7 {
+    public final uob a;
 
-    public sob(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
+    @Override
+    public final String d(int i) {
+        return this.a.n[i];
+    }
+
+    @Override
+    public final void i(ox7 ox7Var, int i) {
+        uob uobVar = this.a;
+        uobVar.b();
+        uma.m1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", uma.m1).apply();
+        uobVar.invalidate();
+        try {
+            ox7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
     }
 }

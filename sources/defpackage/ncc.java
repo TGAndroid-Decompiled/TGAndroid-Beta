@@ -1,151 +1,44 @@
 package defpackage;
+public final class ncc implements Runnable {
+    public final byte a;
+    public final hdc b;
+    public final String c;
+    public final ca7 d;
+    public final long e;
+    public final int f;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class ncc extends wz0 {
-    public ImageView O1;
-    public FrameLayout P1;
-    public l61 Q1;
-    public CharSequence R1;
-    public boolean S1;
-    public CharSequence T1;
-    public ew3 U1;
-    public String V1;
-    public String W1;
-    public int X1;
-    public String[] Y1;
-    public String[] Z1;
-    public bic a2;
-    public boolean b2;
-    public int c2;
-    public int d2;
-    public int e2;
-
-    @Override
-    public final gf9 B0(hf9 hf9Var) {
-        bic bicVar = new bic(hf9Var, getContext(), this.a, 0, true, new gcc(this, (byte) 0), this.H0);
-        this.a2 = bicVar;
-        bicVar.r = false;
-        return bicVar;
+    public ncc(hdc hdcVar, String str, ca7 ca7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = hdcVar;
+        this.c = str;
+        this.d = ca7Var;
+        this.e = j;
+        this.f = i;
     }
 
     @Override
-    public final CharSequence E0() {
-        return "Translate";
-    }
-
-    @Override
-    public final void G0(float f) {
-        ImageView imageView = this.O1;
-        float f2 = 1.0f - f;
-        imageView.setAlpha(f2);
-        imageView.setScaleX(bm.U1(0.6f, 1.0f, f2));
-        imageView.setScaleY(bm.U1(0.6f, 1.0f, f2));
-    }
-
-    public final void T0(wz5 wz5Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = nwb.E8;
-        int i2 = nwb.F8;
-        c8 c8Var = new c8(1, this.H0, getContext(), false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.setText(str);
-        c8Var.setChecked(z);
-        c8Var.d(nwb.w0(i, this.H0), nwb.w0(i2, this.H0));
-        c8Var.setSelectorColor(nwb.r1(0.12f, nwb.w0(i, this.H0)));
-        c8Var.setOnClickListener(new q(wz5Var, z, runnable, (byte) 1));
-        linearLayout.addView(c8Var, k1f.o(-1, -2));
-    }
-
-    public final void U0() {
-        if (this.c2 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
-            this.c2 = -1;
-        }
-    }
-
-    public final void V0() {
-        String charSequence;
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {this.R1};
-        tL_textWithEntities.entities = dy6.d0(this.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
-        } else {
-            charSequence = charSequence2.toString();
-        }
-        tL_textWithEntities.text = charSequence;
-        if (this.U1 != null) {
-            this.Q1.setLoading(true);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) kh6.M0(2131748514, null));
-        spannableStringBuilder.setSpan(new tg6(null, bm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
-        this.T1 = spannableStringBuilder;
-        this.S1 = true;
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        tL_messages_translateText.to_lang = this.W1;
-        tL_messages_translateText.flags |= 2;
-        tL_messages_translateText.text.add(tL_textWithEntities);
-        int i = this.X1;
-        if (i != 1) {
-            tL_messages_translateText.flags |= 4;
-            tL_messages_translateText.tone = this.Y1[i];
-        }
-        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new tc((byte) 0), new gcc(this, (byte) 1));
-        this.a2.O(true);
-    }
-
-    @Override
-    public final void b0() {
-        super.b0();
-        ValueAnimator valueAnimator = this.N0;
-        FrameLayout frameLayout = this.P1;
-        if (valueAnimator != null) {
-            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
-        } else {
-            frameLayout.setTranslationY(0.0f);
-        }
-    }
-
-    @Override
-    public final void l0() {
-        FrameLayout frameLayout = this.P1;
-        try {
-            super.l0();
-            int w0 = nwb.w0(nwb.a7, this.H0);
-            if (w0 != this.e2) {
-                this.e2 = w0;
-                o0(w0);
-            }
-            if (frameLayout != null && (frameLayout.getBackground() instanceof GradientDrawable) && w0 != this.d2) {
-                this.d2 = w0;
-                ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{nwb.r1(0.0f, w0), w0, w0});
-            }
-        } catch (Exception e) {
-            mf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        l61 l61Var = this.Q1;
-        super.show();
-        sz0 sz0Var = this.k1;
-        if (sz0Var != null) {
-            sz0Var.setTitle("Translate");
-        }
-        this.a2.O(false);
-        V0();
-        if (this.U1 != null) {
-            l61Var.setText("Use This Translation");
-            l61Var.setOnClickListener(new fcc(this, (byte) 3));
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        switch (b) {
+            case 0:
+                hdc hdcVar = this.b;
+                ca7 ca7Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                q0f.b(str, new rcc(hdcVar, ca7Var, j, i), new rcc(hdcVar, ca7Var, j, i), false);
+                return;
+            default:
+                if (str == null) {
+                    str = "und";
+                }
+                ca7 ca7Var2 = this.d;
+                ca7Var2.k.originalLanguage = str;
+                hdc hdcVar2 = this.b;
+                hdcVar2.getMessagesStorage().a2(this.e, ca7Var2.k);
+                hdcVar2.x.remove(Integer.valueOf(this.f));
+                hdcVar2.f(ca7Var2);
+                return;
         }
     }
 }

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public final class m35 {
     public static final ColorMatrixColorFilter v = new ColorMatrixColorFilter(new ColorMatrix());
     public int b;
-    public lo5 c;
+    public ko5 c;
     public FrameLayout d;
     public boolean j;
     public ColorMatrixColorFilter k;
@@ -24,7 +24,7 @@ public final class m35 {
     public int t;
     public int u;
     public final ArrayList a = new ArrayList();
-    public final RenderNode e = hm1.m();
+    public final RenderNode e = em1.m();
     public final l35 f = new l35(this, 1);
     public final l35 g = new l35(this, 2);
     public final l35 h = new l35(this, 3);
@@ -50,12 +50,12 @@ public final class m35 {
         for (int i3 = 0; i3 < this.b; i3++) {
             k35 k35Var = (k35) this.a.get(i3);
             if (RectF.intersects(k35Var.a, rectF)) {
-                if (bh4.c(i)) {
+                if (ah4.c(i)) {
                     rectF2 = k35Var.d;
                 } else {
                     rectF2 = k35Var.c;
                 }
-                if (bh4.c(i)) {
+                if (ah4.c(i)) {
                     b = k35Var.p;
                 } else {
                     b = k35Var.o;
@@ -82,12 +82,12 @@ public final class m35 {
         for (int i2 = 0; i2 < this.b; i2++) {
             k35 k35Var = (k35) this.a.get(i2);
             if (k35Var.a.intersects(f, f2, f3, f4)) {
-                if (bh4.c(i)) {
+                if (ah4.c(i)) {
                     rectF = k35Var.d;
                 } else {
                     rectF = k35Var.c;
                 }
-                if (bh4.c(i)) {
+                if (ah4.c(i)) {
                     b = k35Var.p;
                 } else {
                     b = k35Var.o;
@@ -105,7 +105,7 @@ public final class m35 {
     }
 
     public final l35 d(int i) {
-        int F = js8.F(i);
+        int F = zr8.F(i);
         if (F != 0) {
             if (F != 1) {
                 if (F != 2) {
@@ -113,7 +113,7 @@ public final class m35 {
                         this.j = true;
                         return this.i;
                     }
-                    jh6.j("Unknown source index: ".concat(bh4.B(i)));
+                    ih6.i("Unknown source index: ".concat(ah4.B(i)));
                     return null;
                 }
                 return this.h;
@@ -140,7 +140,7 @@ public final class m35 {
             ArrayList arrayList = this.a;
             if (i2 < i3) {
                 k35 k35Var2 = (k35) arrayList.get(i2);
-                lo5 lo5Var = this.c;
+                ko5 ko5Var = this.c;
                 boolean z = this.j;
                 int width = this.d.getWidth();
                 int height = this.d.getHeight();
@@ -153,14 +153,14 @@ public final class m35 {
                     ceil = 0;
                 } else {
                     i = i2;
-                    ceil = ((int) Math.ceil(kwb.z(f7, 0.57735f, 0.5f, 3.0f))) * b;
+                    ceil = ((int) Math.ceil(gwb.z(f7, 0.57735f, 0.5f, 3.0f))) * b;
                 }
                 float f8 = k35Var2.t;
                 byte b2 = k35Var2.p;
                 if (f8 <= 0.0f) {
                     ceil2 = 0;
                 } else {
-                    ceil2 = ((int) Math.ceil(kwb.z(f8, 0.57735f, 0.5f, 3.0f))) * b2;
+                    ceil2 = ((int) Math.ceil(gwb.z(f8, 0.57735f, 0.5f, 3.0f))) * b2;
                 }
                 RectF rectF3 = k35Var2.r;
                 rectF3.set(k35Var2.a);
@@ -212,7 +212,7 @@ public final class m35 {
                     float f15 = 1.0f / k35Var.o;
                     beginRecording.scale(f15, f15, 0.0f, 0.0f);
                     beginRecording.translate(-rectF.left, -rectF.top);
-                    lo5Var.f(beginRecording, rectF);
+                    ko5Var.f(beginRecording, rectF);
                     beginRecording.restore();
                     k35Var.e.endRecording();
                     k35Var.f.setPosition(0, 0, k35Var.k, k35Var.l);
@@ -251,7 +251,7 @@ public final class m35 {
                     }
                     i2 = i + 1;
                 } else {
-                    jh6.j("n must be positive");
+                    ih6.i("n must be positive");
                     return;
                 }
             } else {
@@ -268,8 +268,8 @@ public final class m35 {
                     beginRecording4.scale(f22, f22);
                     beginRecording4.drawRenderNode(k35Var3.e);
                     beginRecording4.restore();
-                    beginRecording4.drawRect(k35Var3.a, nwb.Hm);
-                    beginRecording4.drawRect(rectF5, nwb.Gm);
+                    beginRecording4.drawRect(k35Var3.a, jwb.Hm);
+                    beginRecording4.drawRect(rectF5, jwb.Gm);
                 }
                 this.e.endRecording();
                 return;

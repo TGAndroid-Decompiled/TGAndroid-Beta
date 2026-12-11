@@ -1,180 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public class fhb extends View {
-    public final boolean E;
-    public boolean F;
-    public long G;
-    private final Path H;
-    public final n7b I;
-    public final gn a;
-    public final TL_stories.MediaArea b;
-    public final Paint c;
-    public final Paint d;
-    public LinearGradient e;
-    public LinearGradient f;
-    public final Matrix h;
-    public final pg0 n;
-    public final e61 r;
-    public final boolean s;
-    public final boolean w;
-    public final boolean x;
-    public final boolean y;
+import android.widget.TextView;
+public abstract class fhb extends FrameLayout implements xn4 {
+    public final ehb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public xkc x;
+    public xkc y;
 
-    public fhb(Context context, FrameLayout frameLayout, TL_stories.MediaArea mediaArea) {
-        super(context);
-        boolean z;
-        boolean z2;
-        boolean z3 = true;
-        this.c = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.h = new Matrix();
-        pg0 f0 = nwb.f0(1174405119, 2, -1);
-        this.n = f0;
-        this.r = new e61(this);
-        this.s = false;
-        this.w = false;
-        this.F = false;
-        this.H = new Path();
-        this.I = new n7b(this, (byte) 16);
-        this.b = mediaArea;
-        boolean z4 = mediaArea instanceof TL_stories.TL_mediaAreaGeoPoint;
-        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && !(mediaArea instanceof TL_stories.TL_mediaAreaUrl)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.s = z;
-        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        this.w = z2;
-        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && (mediaArea.coordinates.flags & 1) == 0) {
-            z3 = false;
-        }
-        this.x = z3;
-        this.E = z3;
-        this.y = z3;
-        this.a = new gn(frameLayout, 0L, 120L, new LinearInterpolator());
-        paint.setStyle(Paint.Style.STROKE);
-        f0.setCallback(this);
+    public fhb(Activity activity) {
+        super(activity);
+        ehb ehbVar = new ehb(this, activity);
+        this.a = ehbVar;
+        ehbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(am.o());
+        textView.setTextColor(-1);
+        textView.setText(jh6.M0(2131744204, null));
+        frameLayout.addView(textView, b1f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ehbVar.addView(frameLayout, b1f.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) {
+            public final fhb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                fhb fhbVar = this.b;
+                switch (b) {
+                    case 0:
+                        fhbVar.b(-1);
+                        return;
+                    case 1:
+                        fhbVar.b(0);
+                        return;
+                    default:
+                        fhbVar.b(1);
+                        return;
+                }
+            }
+        });
+        n7f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(am.o());
+        textView2.setTextColor(-1);
+        textView2.setText(jh6.M0(2131744158, null));
+        frameLayout2.addView(textView2, b1f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ehbVar.addView(frameLayout2, b1f.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
+            public final fhb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                fhb fhbVar = this.b;
+                switch (b) {
+                    case 0:
+                        fhbVar.b(-1);
+                        return;
+                    case 1:
+                        fhbVar.b(0);
+                        return;
+                    default:
+                        fhbVar.b(1);
+                        return;
+                }
+            }
+        });
+        n7f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(am.o());
+        textView3.setTextColor(-1);
+        textView3.setText(jh6.M0(2131744023, null));
+        frameLayout3.addView(textView3, b1f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ehbVar.addView(frameLayout3, b1f.t(-2, -1, 112, 0, 0, 0, 0));
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) {
+            public final fhb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                fhb fhbVar = this.b;
+                switch (b) {
+                    case 0:
+                        fhbVar.b(-1);
+                        return;
+                    case 1:
+                        fhbVar.b(0);
+                        return;
+                    default:
+                        fhbVar.b(1);
+                        return;
+                }
+            }
+        });
+        n7f.a(frameLayout3);
+        addView(ehbVar, b1f.e(-2, -1, 113));
     }
 
-    public final void b(Canvas canvas) {
-        if (!this.E) {
+    public final void a(int i) {
+        if (this.s == i) {
             return;
         }
-        float innerRadius = getInnerRadius();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.H.rewind();
-        this.H.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.H);
-        int width = getWidth();
-        int height = getHeight();
-        pg0 pg0Var = this.n;
-        pg0Var.setBounds(0, 0, width, height);
-        pg0Var.draw(canvas);
-        canvas.restore();
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new oaa(this, (byte) 27));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(r63.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            xkc xkcVar = this.x;
+            if (xkcVar != null) {
+                xkcVar.a(Integer.valueOf(i));
+            }
+        }
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        pg0 pg0Var = this.n;
-        e61 e61Var = this.r;
-        if (action == 0) {
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                Objects.requireNonNull(view);
-                e61Var.f = new gd(view, (byte) 5);
-            }
-            e61Var.c(true);
-            pg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            pg0Var.setState(new int[]{16842919, 16842910});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            e61Var.c(false);
-            pg0Var.setState(new int[0]);
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
-    }
-
-    public float getInnerRadius() {
-        TL_stories.MediaArea mediaArea;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates;
-        if ((getParent() instanceof View) && (mediaArea = this.b) != null && (mediaAreaCoordinates = mediaArea.coordinates) != null) {
-            if ((mediaAreaCoordinates.flags & 1) != 0) {
-                return (float) (((mediaAreaCoordinates.radius / 100.0d) * getWidth()) / getScaleX());
-            }
-            return getMeasuredHeight() * 0.2f;
-        }
-        return getMeasuredHeight() * 0.2f;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float innerRadius = getInnerRadius();
-        b(canvas);
-        if (this.w && this.F && this.e != null) {
-            float measuredWidth = getMeasuredWidth() * 0.7f;
-            float currentTimeMillis = ((float) (System.currentTimeMillis() - this.G)) / 600.0f;
-            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
-            if (currentTimeMillis >= 1.0f) {
-                this.F = false;
-                return;
-            }
-            Matrix matrix = this.h;
-            matrix.reset();
-            matrix.postScale(measuredWidth / 40.0f, 1.0f);
-            matrix.postTranslate(measuredWidth2, 0.0f);
-            this.e.setLocalMatrix(matrix);
-            LinearGradient linearGradient = this.e;
-            Paint paint = this.c;
-            paint.setShader(linearGradient);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
-            this.f.setLocalMatrix(matrix);
-            LinearGradient linearGradient2 = this.f;
-            Paint paint2 = this.d;
-            paint2.setShader(linearGradient2);
-            float O = bm.O(1.5f);
-            paint2.setStrokeWidth(O);
-            float f = O / 2.0f;
-            rectF.inset(f, f);
-            float f2 = innerRadius - f;
-            canvas.drawRoundRect(rectF, f2, f2, paint2);
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.n && !super.verifyDrawable(drawable)) {
+        if (((yib) this).E.H()) {
             return false;
         }
-        return true;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public void a(Canvas canvas) {
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(vo2.f(f, -1, -16777216));
+        this.e.setTextColor(vo2.f(f, -1, -16777216));
+        this.h.setTextColor(vo2.f(f, -1, -16777216));
+    }
+
+    public void setOnSwitchModeListener(xkc xkcVar) {
+        this.x = xkcVar;
+    }
+
+    public void setOnSwitchingModeListener(xkc xkcVar) {
+        this.y = xkcVar;
     }
 }

@@ -21,7 +21,7 @@ public final class j41 extends ClickableSpan {
 
     @Override
     public final void onClick(View view) {
-        pa7 pa7Var;
+        ca7 ca7Var;
         GroupCallMessage groupCallMessage;
         byte b = this.a;
         Object obj = this.b;
@@ -30,35 +30,35 @@ public final class j41 extends ClickableSpan {
                 ((m41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
             case 1:
-                eg1 eg1Var = (eg1) obj;
-                Context context = eg1Var.getContext();
-                v11.u(context, "https://fragment.com/username/" + ((fg1) eg1Var.N).e.r);
+                cg1 cg1Var = (cg1) obj;
+                Context context = cg1Var.getContext();
+                v11.u(context, "https://fragment.com/username/" + ((dg1) cg1Var.N).e.r);
                 return;
             case 2:
-                ((hh1) obj).finishFragment();
+                ((fh1) obj).finishFragment();
                 return;
             case 3:
-                ((cw0) obj).run();
+                ((xw0) obj).run();
                 return;
             case 4:
-                y52 y52Var = (y52) obj;
-                ozc.O0(y52Var.J, y52Var.c, y52Var.getContext());
+                u52 u52Var = (u52) obj;
+                hzc.P0(u52Var.J, u52Var.c, u52Var.getContext());
                 return;
             case 5:
-                qc4 qc4Var = (qc4) obj;
-                mc4 mc4Var = qc4Var.P;
-                if (mc4Var != null && (pa7Var = qc4Var.Q) != null) {
-                    us7 us7Var = (us7) mc4Var;
-                    if (us7Var.o3 == 0) {
-                        fu7 fu7Var = us7Var.F3.o0;
-                        TLRPC.Message message = pa7Var.k;
-                        fu7Var.getClass();
-                        String g = fu7.g(message);
-                        HashSet hashSet = fu7Var.h;
+                oc4 oc4Var = (oc4) obj;
+                kc4 kc4Var = oc4Var.P;
+                if (kc4Var != null && (ca7Var = oc4Var.Q) != null) {
+                    hs7 hs7Var = (hs7) kc4Var;
+                    if (hs7Var.o3 == 0) {
+                        tt7 tt7Var = hs7Var.F3.o0;
+                        TLRPC.Message message = ca7Var.k;
+                        tt7Var.getClass();
+                        String g = tt7.g(message);
+                        HashSet hashSet = tt7Var.h;
                         if (!hashSet.remove(g)) {
                             hashSet.add(g);
                         }
-                        fu7Var.b.a(message);
+                        tt7Var.b.a(message);
                         return;
                     }
                     return;
@@ -73,27 +73,27 @@ public final class j41 extends ClickableSpan {
                 }
                 return;
             case 7:
-                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
+                ((ActionBarLayout) ((LaunchActivity) obj).N()).R(new PremiumPreviewFragment(0, "gift"));
                 return;
             case 8:
-                fa6 fa6Var = ((x96) obj).c;
-                lo0.y0(fa6Var.n1, fa6Var.H0, fa6Var.R1, null);
+                da6 da6Var = ((v96) obj).c;
+                mo0.y0(da6Var.n1, da6Var.H0, da6Var.R1, null);
                 return;
             case 9:
-                ((am6) obj).p(false);
+                ((zl6) obj).p(false);
                 return;
             case 10:
                 return;
             case 11:
-                ((wjb) obj).S1.T();
+                ((rjb) obj).S1.T();
                 return;
             case 12:
-                a3d a3dVar = (a3d) obj;
-                ozc.O0(a3d.e0(a3dVar), a3dVar.getResourceProvider(), a3dVar.getParentActivity());
+                p2d p2dVar = (p2d) obj;
+                hzc.P0(p2d.f0(p2dVar), p2dVar.getResourceProvider(), p2dVar.getParentActivity());
                 return;
             default:
-                q3d q3dVar = (q3d) obj;
-                ozc.O0(q3d.d0(q3dVar), q3dVar.getResourceProvider(), q3dVar.getParentActivity());
+                g3d g3dVar = (g3d) obj;
+                hzc.P0(g3d.e0(g3dVar), g3dVar.getResourceProvider(), g3dVar.getParentActivity());
                 return;
         }
     }
@@ -120,11 +120,11 @@ public final class j41 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 return;
             case 4:
-                textPaint.setColor(nwb.w0(nwb.Di, ((y52) obj).c));
+                textPaint.setColor(jwb.w0(jwb.Di, ((u52) obj).c));
                 textPaint.setUnderlineText(false);
                 return;
             case 5:
-                textPaint.setColor(nwb.w0(nwb.J6, ((qc4) obj).b));
+                textPaint.setColor(jwb.w0(jwb.J6, ((oc4) obj).b));
                 textPaint.setUnderlineText(false);
                 return;
             case 6:
@@ -136,10 +136,10 @@ public final class j41 extends ClickableSpan {
             case 8:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                int i = nwb.Xc;
-                fa6 fa6Var = ((x96) obj).c;
-                int i2 = fa6.N2;
-                textPaint.setColor(nwb.w0(i, fa6Var.H0));
+                int i = jwb.Xc;
+                da6 da6Var = ((v96) obj).c;
+                int i2 = da6.N2;
+                textPaint.setColor(jwb.w0(i, da6Var.H0));
                 return;
             case 9:
                 super.updateDrawState(textPaint);
@@ -148,7 +148,7 @@ public final class j41 extends ClickableSpan {
             case 10:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                Integer num = ((lt8) obj).l2;
+                Integer num = ((bt8) obj).l2;
                 if (num != null) {
                     textPaint.setColor(num.intValue());
                     return;
@@ -158,11 +158,11 @@ public final class j41 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 return;
             case 12:
-                textPaint.setColor(((a3d) obj).getThemedColor(nwb.Di));
+                textPaint.setColor(((p2d) obj).getThemedColor(jwb.Di));
                 textPaint.setUnderlineText(false);
                 return;
             default:
-                textPaint.setColor(((q3d) obj).getThemedColor(nwb.Di));
+                textPaint.setColor(((g3d) obj).getThemedColor(jwb.Di));
                 textPaint.setUnderlineText(false);
                 return;
         }

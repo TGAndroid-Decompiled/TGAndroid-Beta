@@ -1,9 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import java.io.File;
+import java.util.Date;
 public abstract class vqe {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
+    }
+
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

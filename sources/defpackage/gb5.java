@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.WeakHashMap;
-public class gb5 extends ra6 {
+public class gb5 extends pa6 {
     public boolean I;
     public int J;
     public int[] K;
@@ -25,24 +25,24 @@ public class gb5 extends ra6 {
         this.J = -1;
         this.M = new SparseIntArray();
         this.N = new SparseIntArray();
-        this.O = new jf3((byte) 1);
+        this.O = new hf3((byte) 1);
         this.P = new Rect();
         x1(i);
     }
 
     @Override
-    public int H(mj2 mj2Var, fg9 fg9Var) {
+    public int H(mj2 mj2Var, wf9 wf9Var) {
         if (!this.o) {
             return this.J;
         }
-        if (fg9Var.b() < 1) {
+        if (wf9Var.b() < 1) {
             return 0;
         }
-        return s1(fg9Var.b() - 1, mj2Var, fg9Var) + 1;
+        return s1(wf9Var.b() - 1, mj2Var, wf9Var) + 1;
     }
 
     @Override
-    public final View P0(mj2 mj2Var, fg9 fg9Var, int i, int i2, int i3) {
+    public final View P0(mj2 mj2Var, wf9 wf9Var, int i, int i2, int i3) {
         int i4;
         F0();
         int j = this.q.j();
@@ -56,9 +56,9 @@ public class gb5 extends ra6 {
         View view2 = null;
         while (i != i2) {
             View q = q(i);
-            int G = tf9.G(q);
-            if (G >= 0 && G < i3 && t1(G, mj2Var, fg9Var) == 0) {
-                if (((uf9) q.getLayoutParams()).a.j()) {
+            int G = kf9.G(q);
+            if (G >= 0 && G < i3 && t1(G, mj2Var, wf9Var) == 0) {
+                if (((lf9) q.getLayoutParams()).a.j()) {
                     if (view2 == null) {
                         view2 = q;
                     }
@@ -79,12 +79,12 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public final android.view.View Q(android.view.View r23, int r24, defpackage.mj2 r25, defpackage.fg9 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb5.Q(android.view.View, int, mj2, fg9):android.view.View");
+    public final android.view.View Q(android.view.View r23, int r24, defpackage.mj2 r25, defpackage.wf9 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb5.Q(android.view.View, int, mj2, wf9):android.view.View");
     }
 
     @Override
-    public void S(mj2 mj2Var, fg9 fg9Var, View view, v4 v4Var) {
+    public void S(mj2 mj2Var, wf9 wf9Var, View view, v4 v4Var) {
         boolean z;
         boolean z2;
         AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
@@ -94,7 +94,7 @@ public class gb5 extends ra6 {
             return;
         }
         fb5 fb5Var = (fb5) layoutParams;
-        int s1 = s1(fb5Var.b(), mj2Var, fg9Var);
+        int s1 = s1(fb5Var.b(), mj2Var, wf9Var);
         boolean z3 = this.o;
         int i = fb5Var.e;
         int i2 = fb5Var.f;
@@ -142,8 +142,8 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public void Y0(defpackage.mj2 r18, defpackage.fg9 r19, defpackage.pa6 r20, defpackage.oa6 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb5.Y0(mj2, fg9, pa6, oa6):void");
+    public void Y0(defpackage.mj2 r18, defpackage.wf9 r19, defpackage.na6 r20, defpackage.ma6 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb5.Y0(mj2, wf9, na6, ma6):void");
     }
 
     @Override
@@ -153,47 +153,47 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public final void Z0(mj2 mj2Var, fg9 fg9Var, na6 na6Var, int i) {
+    public final void Z0(mj2 mj2Var, wf9 wf9Var, la6 la6Var, int i) {
         boolean z;
         y1();
-        if (fg9Var.b() > 0 && !fg9Var.g) {
+        if (wf9Var.b() > 0 && !wf9Var.g) {
             if (i == 1) {
                 z = true;
             } else {
                 z = false;
             }
-            int t1 = t1(na6Var.b, mj2Var, fg9Var);
+            int t1 = t1(la6Var.b, mj2Var, wf9Var);
             if (z) {
                 while (t1 > 0) {
-                    int i2 = na6Var.b;
+                    int i2 = la6Var.b;
                     if (i2 <= 0) {
                         break;
                     }
                     int i3 = i2 - 1;
-                    na6Var.b = i3;
-                    t1 = t1(i3, mj2Var, fg9Var);
+                    la6Var.b = i3;
+                    t1 = t1(i3, mj2Var, wf9Var);
                 }
             } else {
-                int b = fg9Var.b() - 1;
-                int i4 = na6Var.b;
+                int b = wf9Var.b() - 1;
+                int i4 = la6Var.b;
                 while (i4 < b) {
                     int i5 = i4 + 1;
-                    int t12 = t1(i5, mj2Var, fg9Var);
+                    int t12 = t1(i5, mj2Var, wf9Var);
                     if (t12 <= t1) {
                         break;
                     }
                     i4 = i5;
                     t1 = t12;
                 }
-                na6Var.b = i4;
+                la6Var.b = i4;
             }
         }
         q1();
     }
 
     @Override
-    public void a0(mj2 mj2Var, fg9 fg9Var) {
-        boolean z = fg9Var.g;
+    public void a0(mj2 mj2Var, wf9 wf9Var) {
+        boolean z = wf9Var.g;
         SparseIntArray sparseIntArray = this.N;
         SparseIntArray sparseIntArray2 = this.M;
         if (z) {
@@ -205,35 +205,35 @@ public class gb5 extends ra6 {
                 sparseIntArray.put(b, fb5Var.e);
             }
         }
-        super.a0(mj2Var, fg9Var);
+        super.a0(mj2Var, wf9Var);
         sparseIntArray2.clear();
         sparseIntArray.clear();
     }
 
     @Override
-    public final void b0(fg9 fg9Var) {
-        super.b0(fg9Var);
+    public final void b0(wf9 wf9Var) {
+        super.b0(wf9Var);
         this.I = false;
     }
 
     @Override
-    public final boolean f(uf9 uf9Var) {
-        return uf9Var instanceof fb5;
+    public final boolean f(lf9 lf9Var) {
+        return lf9Var instanceof fb5;
     }
 
     @Override
-    public final int h(fg9 fg9Var) {
-        return B0(fg9Var);
+    public final int h(wf9 wf9Var) {
+        return B0(wf9Var);
     }
 
     @Override
-    public final int i(fg9 fg9Var) {
-        return C0(fg9Var);
+    public final int i(wf9 wf9Var) {
+        return C0(wf9Var);
     }
 
     @Override
-    public int k(fg9 fg9Var) {
-        return B0(fg9Var);
+    public int k(wf9 wf9Var) {
+        return B0(wf9Var);
     }
 
     @Override
@@ -242,19 +242,19 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public int l(fg9 fg9Var) {
-        return C0(fg9Var);
+    public int l(wf9 wf9Var) {
+        return C0(wf9Var);
     }
 
     @Override
-    public final int l0(int i, mj2 mj2Var, fg9 fg9Var) {
+    public final int l0(int i, mj2 mj2Var, wf9 wf9Var) {
         y1();
         q1();
-        return super.l0(i, mj2Var, fg9Var);
+        return super.l0(i, mj2Var, wf9Var);
     }
 
     @Override
-    public final uf9 n() {
+    public final lf9 n() {
         if (!this.o) {
             return new fb5(-2, -1);
         }
@@ -262,21 +262,21 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public int n0(int i, mj2 mj2Var, fg9 fg9Var) {
+    public int n0(int i, mj2 mj2Var, wf9 wf9Var) {
         y1();
         q1();
-        return super.n0(i, mj2Var, fg9Var);
+        return super.n0(i, mj2Var, wf9Var);
     }
 
     @Override
-    public final uf9 o(Context context, AttributeSet attributeSet) {
-        ?? uf9Var = new uf9(context, attributeSet);
-        uf9Var.e = -1;
-        uf9Var.f = 0;
-        return uf9Var;
+    public final lf9 o(Context context, AttributeSet attributeSet) {
+        ?? lf9Var = new lf9(context, attributeSet);
+        lf9Var.e = -1;
+        lf9Var.f = 0;
+        return lf9Var;
     }
 
-    public final void o1(int i, mj2 mj2Var, fg9 fg9Var, boolean z) {
+    public final void o1(int i, mj2 mj2Var, wf9 wf9Var, boolean z) {
         int i2;
         int i3;
         int i4;
@@ -293,7 +293,7 @@ public class gb5 extends ra6 {
         while (i2 != i3) {
             View view = this.L[i2];
             fb5 fb5Var = (fb5) view.getLayoutParams();
-            int u1 = u1(((uf9) view.getLayoutParams()).b(), mj2Var, fg9Var);
+            int u1 = u1(((lf9) view.getLayoutParams()).b(), mj2Var, wf9Var);
             fb5Var.f = u1;
             fb5Var.e = i5;
             i5 += u1;
@@ -302,17 +302,17 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public final uf9 p(ViewGroup.LayoutParams layoutParams) {
+    public final lf9 p(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-            ?? uf9Var = new uf9((ViewGroup.MarginLayoutParams) layoutParams);
-            uf9Var.e = -1;
-            uf9Var.f = 0;
-            return uf9Var;
+            ?? lf9Var = new lf9((ViewGroup.MarginLayoutParams) layoutParams);
+            lf9Var.e = -1;
+            lf9Var.f = 0;
+            return lf9Var;
         }
-        ?? uf9Var2 = new uf9(layoutParams);
-        uf9Var2.e = -1;
-        uf9Var2.f = 0;
-        return uf9Var2;
+        ?? lf9Var2 = new lf9(layoutParams);
+        lf9Var2.e = -1;
+        lf9Var2.f = 0;
+        return lf9Var2;
     }
 
     public int[] p1(int i, int i2, int[] iArr) {
@@ -351,17 +351,17 @@ public class gb5 extends ra6 {
         if (this.o) {
             int height = rect.height() + B;
             RecyclerView recyclerView = this.b;
-            WeakHashMap weakHashMap = aqc.a;
-            g2 = tf9.g(i2, height, recyclerView.getMinimumHeight());
+            WeakHashMap weakHashMap = qpc.a;
+            g2 = kf9.g(i2, height, recyclerView.getMinimumHeight());
             int[] iArr = this.K;
-            g = tf9.g(i, iArr[iArr.length - 1] + D, this.b.getMinimumWidth());
+            g = kf9.g(i, iArr[iArr.length - 1] + D, this.b.getMinimumWidth());
         } else {
             int width = rect.width() + D;
             RecyclerView recyclerView2 = this.b;
-            WeakHashMap weakHashMap2 = aqc.a;
-            g = tf9.g(i, width, recyclerView2.getMinimumWidth());
+            WeakHashMap weakHashMap2 = qpc.a;
+            g = kf9.g(i, width, recyclerView2.getMinimumWidth());
             int[] iArr2 = this.K;
-            g2 = tf9.g(i2, iArr2[iArr2.length - 1] + B, this.b.getMinimumHeight());
+            g2 = kf9.g(i2, iArr2[iArr2.length - 1] + B, this.b.getMinimumHeight());
         }
         this.b.setMeasuredDimension(g, g2);
     }
@@ -384,8 +384,8 @@ public class gb5 extends ra6 {
         return iArr2[i2 + i] - iArr2[i];
     }
 
-    public final int s1(int i, mj2 mj2Var, fg9 fg9Var) {
-        if (!fg9Var.g) {
+    public final int s1(int i, mj2 mj2Var, wf9 wf9Var) {
+        if (!wf9Var.g) {
             return this.O.g(i, this.J);
         }
         int b = mj2Var.b(i);
@@ -396,8 +396,8 @@ public class gb5 extends ra6 {
         return this.O.g(b, this.J);
     }
 
-    public final int t1(int i, mj2 mj2Var, fg9 fg9Var) {
-        if (!fg9Var.g) {
+    public final int t1(int i, mj2 mj2Var, wf9 wf9Var) {
+        if (!wf9Var.g) {
             return this.O.h(i, this.J);
         }
         int i2 = this.N.get(i, -1);
@@ -413,18 +413,18 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public int u(mj2 mj2Var, fg9 fg9Var) {
+    public int u(mj2 mj2Var, wf9 wf9Var) {
         if (this.o) {
             return this.J;
         }
-        if (fg9Var.b() < 1) {
+        if (wf9Var.b() < 1) {
             return 0;
         }
-        return s1(fg9Var.b() - 1, mj2Var, fg9Var) + 1;
+        return s1(wf9Var.b() - 1, mj2Var, wf9Var) + 1;
     }
 
-    public final int u1(int i, mj2 mj2Var, fg9 fg9Var) {
-        if (!fg9Var.g) {
+    public final int u1(int i, mj2 mj2Var, wf9 wf9Var) {
+        if (!wf9Var.g) {
             return this.O.i(i);
         }
         int i2 = this.M.get(i, -1);
@@ -448,11 +448,11 @@ public class gb5 extends ra6 {
         int i5 = rect.left + rect.right + ((ViewGroup.MarginLayoutParams) fb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) fb5Var).rightMargin;
         int r1 = r1(fb5Var.e, fb5Var.f);
         if (this.o) {
-            i3 = tf9.s(false, r1, i, i5, ((ViewGroup.MarginLayoutParams) fb5Var).width);
-            i2 = tf9.s(true, this.q.k(), this.l, i4, ((ViewGroup.MarginLayoutParams) fb5Var).height);
+            i3 = kf9.s(false, r1, i, i5, ((ViewGroup.MarginLayoutParams) fb5Var).width);
+            i2 = kf9.s(true, this.q.k(), this.l, i4, ((ViewGroup.MarginLayoutParams) fb5Var).height);
         } else {
-            int s = tf9.s(false, r1, i, i4, ((ViewGroup.MarginLayoutParams) fb5Var).height);
-            int s2 = tf9.s(true, this.q.k(), this.k, i5, ((ViewGroup.MarginLayoutParams) fb5Var).width);
+            int s = kf9.s(false, r1, i, i4, ((ViewGroup.MarginLayoutParams) fb5Var).height);
+            int s2 = kf9.s(true, this.q.k(), this.k, i5, ((ViewGroup.MarginLayoutParams) fb5Var).width);
             i2 = s;
             i3 = s2;
         }
@@ -461,15 +461,15 @@ public class gb5 extends ra6 {
 
     public final void w1(int i, int i2, View view, boolean z) {
         boolean t0;
-        uf9 uf9Var = (uf9) view.getLayoutParams();
+        lf9 lf9Var = (lf9) view.getLayoutParams();
         if (z) {
-            if (this.g && tf9.M(view.getMeasuredWidth(), i, ((ViewGroup.MarginLayoutParams) uf9Var).width) && tf9.M(view.getMeasuredHeight(), i2, ((ViewGroup.MarginLayoutParams) uf9Var).height)) {
+            if (this.g && kf9.M(view.getMeasuredWidth(), i, ((ViewGroup.MarginLayoutParams) lf9Var).width) && kf9.M(view.getMeasuredHeight(), i2, ((ViewGroup.MarginLayoutParams) lf9Var).height)) {
                 t0 = false;
             } else {
                 t0 = true;
             }
         } else {
-            t0 = t0(view, i, i2, uf9Var);
+            t0 = t0(view, i, i2, lf9Var);
         }
         if (t0) {
             view.measure(i, i2);
@@ -495,7 +495,7 @@ public class gb5 extends ra6 {
             k0();
             return;
         }
-        jh6.j(op9.k(i, "Span count should be at least 1. Provided "));
+        ih6.i(gp9.k(i, "Span count should be at least 1. Provided "));
     }
 
     public final void y1() {
@@ -513,13 +513,13 @@ public class gb5 extends ra6 {
     }
 
     @Override
-    public final void z0(fg9 fg9Var, pa6 pa6Var, po poVar) {
+    public final void z0(wf9 wf9Var, na6 na6Var, po poVar) {
         int i = this.J;
-        for (int i2 = 0; i2 < this.J && pa6Var.b(fg9Var) && i > 0; i2++) {
-            int i3 = pa6Var.d;
-            poVar.b(i3, Math.max(0, pa6Var.g));
+        for (int i2 = 0; i2 < this.J && na6Var.b(wf9Var) && i > 0; i2++) {
+            int i3 = na6Var.d;
+            poVar.b(i3, Math.max(0, na6Var.g));
             i -= this.O.i(i3);
-            pa6Var.d += pa6Var.e;
+            na6Var.d += na6Var.e;
         }
     }
 
@@ -529,7 +529,7 @@ public class gb5 extends ra6 {
         this.J = -1;
         this.M = new SparseIntArray();
         this.N = new SparseIntArray();
-        this.O = new jf3((byte) 1);
+        this.O = new hf3((byte) 1);
         this.P = new Rect();
         x1(i);
     }

@@ -21,13 +21,13 @@ public final class ac1 implements SurfaceTexture.OnFrameAvailableListener {
                 CameraView.CameraGLThread.c((CameraView.CameraGLThread) obj, surfaceTexture);
                 return;
             case 1:
-                ((dj4) obj).b(false, true, true);
+                ((cj4) obj).b(false, true, true);
                 return;
             case 2:
-                lx9 lx9Var = (lx9) obj;
-                synchronized (lx9Var.b) {
-                    lx9Var.m = true;
-                    lx9Var.b.notifyAll();
+                cx9 cx9Var = (cx9) obj;
+                synchronized (cx9Var.b) {
+                    cx9Var.m = true;
+                    cx9Var.b.notifyAll();
                 }
                 return;
             default:

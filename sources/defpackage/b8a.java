@@ -1,95 +1,104 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class b8a implements ye9 {
-    public final int a;
-    public final Context b;
-    public final iwb c;
-    public final Integer d;
-    public final m9a e;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+public final class b8a extends g8a {
+    public final int o3;
+    public final e9a p3;
 
-    public b8a(m9a m9aVar, int i, Context context, iwb iwbVar, Integer num) {
-        this.e = m9aVar;
-        this.a = i;
-        this.b = context;
-        this.c = iwbVar;
-        this.d = num;
+    public b8a(e9a e9aVar, Context context, int i) {
+        super(e9aVar, context);
+        this.p3 = e9aVar;
+        this.o3 = i;
     }
 
     @Override
-    public final boolean mo0c(float f, float f2, int i, View view) {
-        m9a m9aVar = this.e;
-        int i2 = m9aVar.W;
-        int i3 = this.a;
-        if (i3 != 11 && i3 != 13 && m9aVar.i1 && (view instanceof u8a)) {
-            if (i3 != 1 && i3 != 8) {
-                u8a u8aVar = (u8a) view;
-                if (u8aVar.e != null && (i3 == 0 || i3 == 12 || i3 == 9 || i3 == 10)) {
-                    TL_stars.TL_starGiftUnique tL_starGiftUnique = u8aVar.w;
-                    a8a a8aVar = new a8a(this, this.b, m9aVar.V1, m9aVar, u8aVar, this.c, view, tL_starGiftUnique);
-                    m9aVar.Y0 = a8aVar;
-                    a8aVar.show();
-                    try {
-                        view.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    return true;
-                }
-            } else {
-                m9aVar.k();
-                try {
-                    m9aVar.performHapticFeedback(0);
-                } catch (Exception unused2) {
-                }
-                u8a u8aVar2 = (u8a) view;
-                if (!u8aVar2.s && !njc.h(i2).p()) {
-                    bn bnVar = u8aVar2.e;
-                    TLRPC.Document document = bnVar.document;
-                    if (document == null) {
-                        document = qm.e(i2, bnVar.documentId);
-                    }
-                    m9aVar.o(u8aVar2, Long.valueOf(u8aVar2.e.documentId), document, u8aVar2.w, null);
-                    return true;
-                }
-                m9aVar.T0 = u8aVar2;
-                m9aVar.V0 = 0.0f;
-                m9aVar.U0 = false;
-                if (u8aVar2.s) {
-                    m9a.c(m9aVar, null);
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) dy6.d0(i2).r.get(m9aVar.T0.y.f);
-                    if (tL_availableReaction != null) {
-                        m9aVar.W0.Z(ws5.b(tL_availableReaction.select_animation), "60_60_pcache", null, null, null, 0L, "tgs", m9aVar.T0.y, 0);
-                    }
+    public final void n0(int i) {
+        int i2;
+        e9a e9aVar = this.p3;
+        v7a v7aVar = e9aVar.g0;
+        if (i == 0) {
+            e9aVar.y1 = false;
+            if (e9aVar.a != -1 && v7aVar.getVisibility() == 0 && v7aVar.getTranslationY() > (-am.M(51.0f))) {
+                if (v7aVar.getTranslationY() > (-am.M(16.0f))) {
+                    i2 = 0;
                 } else {
-                    m9a.c(m9aVar, new qm(4, i2, m9aVar.T0.e.documentId));
+                    i2 = 1;
                 }
-                m9aVar.i0.invalidate();
-                m9aVar.l();
-                return true;
+                e9aVar.u(i2, 0);
             }
         }
-        return false;
     }
 
     @Override
-    public final void j() {
-        m9a m9aVar = this.e;
-        if (m9aVar.T0 != null) {
-            m9aVar.U0 = true;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(m9aVar.V0, 0.0f);
-            ofFloat.addUpdateListener(new f09(this, (byte) 29));
-            ofFloat.addListener(new h39(this, (byte) 14));
-            ofFloat.setDuration(150L);
-            ofFloat.setInterpolator(t63.f);
-            ofFloat.start();
+    public final void o0(int i) {
+        int i2;
+        m34 m34Var;
+        int min;
+        int i3;
+        int i4;
+        e9a e9aVar = this.p3;
+        e9aVar.f();
+        boolean z = false;
+        if (!e9aVar.y1) {
+            int H0 = e9aVar.s0.H0();
+            ArrayList arrayList = e9aVar.E0;
+            SparseIntArray sparseIntArray = e9aVar.x0;
+            if (H0 != -1) {
+                int i5 = 40;
+                if (arrayList.size() <= 40 || e9aVar.D0) {
+                    i5 = arrayList.size() + (e9aVar.O0 ? 1 : 0);
+                }
+                if (H0 > i5 && H0 > e9aVar.J0.size()) {
+                    int i6 = 0;
+                    while (true) {
+                        if (i6 >= sparseIntArray.size()) {
+                            break;
+                        }
+                        int keyAt = sparseIntArray.keyAt(i6);
+                        int valueAt = sparseIntArray.valueAt(i6);
+                        if (valueAt >= 0) {
+                            m34Var = (m34) e9aVar.N0.get(valueAt);
+                        } else {
+                            m34Var = null;
+                        }
+                        if (m34Var != null) {
+                            boolean z2 = m34Var.h;
+                            ArrayList arrayList2 = m34Var.c;
+                            if (z2) {
+                                min = arrayList2.size();
+                            } else {
+                                min = Math.min(24, arrayList2.size());
+                            }
+                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
+                                i14 i14Var = e9aVar.e0;
+                                if (i14Var.y != null) {
+                                    i3 = 1;
+                                } else {
+                                    i3 = 0;
+                                }
+                                if (i14Var.E != null && i14Var.b0) {
+                                    i4 = 1;
+                                } else {
+                                    i4 = 0;
+                                }
+                                i14Var.j(i4 + i3 + valueAt, true);
+                            }
+                        }
+                        i6++;
+                    }
+                } else {
+                    e9aVar.e0.j(0, true);
+                }
+            }
         }
-    }
-
-    @Override
-    public final void o(float f) {
+        e9aVar.C();
+        w7a w7aVar = e9aVar.f0;
+        if (e9aVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.o3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
+            z = true;
+        }
+        am.W3(w7aVar, z, 1.0f, true, true);
+        e9aVar.l();
     }
 }

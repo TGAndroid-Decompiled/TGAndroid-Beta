@@ -1,122 +1,108 @@
 package defpackage;
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.tl.TL_stories;
-public final class tm1 implements glc {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class tm1 implements Runnable {
     public final byte a;
-    public final kw1 b;
+    public final hw1 b;
+    public final boolean c;
 
-    public tm1(kw1 kw1Var, byte b) {
-        this.a = b;
-        this.b = kw1Var;
+    public tm1(hw1 hw1Var, int i) {
+        this.a = (byte) 4;
+        this.b = hw1Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        int i;
+        String str;
+        int i2;
+        int i3;
+        td2 td2Var;
+        ca7 messageObject;
         byte b = this.a;
-        kw1 kw1Var = this.b;
+        boolean z = this.c;
+        hw1 hw1Var = this.b;
         switch (b) {
             case 0:
-                kw1Var.Xb(true, false);
-                if (((Boolean) obj).booleanValue()) {
-                    kw1Var.finishFragment();
-                    return;
-                }
-                return;
-            case 1:
-                kw1Var.sa((String) obj, false);
-                return;
-            case 2:
-            case 9:
-                kw1Var.gc((bd7) obj);
-                return;
-            case 3:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null) {
-                    kw1Var.S1 = tL_premium_boostsStatus;
-                    kw1Var.getMessagesController().G0().b(kw1Var.l6, tL_premium_boostsStatus, new tm1(kw1Var, (byte) 4));
-                    return;
-                }
-                return;
-            case 4:
-                kw1Var.T1 = (hi1) obj;
-                return;
-            case 5:
-                View view = (View) obj;
-                if (view instanceof vd2) {
-                    vd2 vd2Var = (vd2) view;
-                    vd2Var.Y6 = kw1Var.R7();
-                    vd2Var.Z6 = kw1Var.e8();
-                    boolean d8 = kw1Var.d8();
-                    if (vd2Var.a7 != d8) {
-                        vd2Var.a7 = d8;
-                        kw1Var.A0.getClass();
-                        int S = RecyclerView.S(view);
-                        vd2Var.H6 = true;
-                        vd2Var.forceLayout();
-                        if (S >= 0) {
-                            kw1Var.D0.g(S);
+                hw1Var.e = hw1Var.getMessagesController().M0(Long.valueOf(hw1Var.e.id));
+                if (hw1Var.Z7()) {
+                    TLRPC.Chat chat = hw1Var.e;
+                    if (chat.in_news || !ve2.r0(chat)) {
+                        hw1Var.yb = false;
+                        if (z && !hw1Var.e.in_news) {
+                            hw1Var.Q4(true, false, true);
+                            return;
+                        }
+                        if (hw1Var.e.in_news) {
+                            i = 2131752490;
+                        } else {
+                            i = 2131752492;
+                        }
+                        hw1Var.ac(i);
+                        if (z && hw1Var.e.in_news) {
+                            pn1 pn1Var = hw1Var.Db;
+                            if (hw1Var.Z7() && !hw1Var.isFinishing()) {
+                                hw1Var.zb = true;
+                                am.r(pn1Var);
+                                am.g3(pn1Var, 3000L);
+                            }
                         }
                     }
-                    vd2Var.b7 = kw1Var.m7();
-                    int n7 = kw1Var.n7();
-                    if (vd2Var.c7 != n7) {
-                        vd2Var.c7 = n7;
-                        vd2Var.b4();
-                        vd2Var.invalidate();
-                        return;
-                    }
-                    return;
-                } else if (view instanceof pm1) {
-                    pm1 pm1Var = (pm1) view;
-                    pm1Var.e0 = kw1Var.R7();
-                    pm1Var.i0 = kw1Var.e8();
-                    kw1Var.d8();
-                    kw1Var.m7();
-                    int n72 = kw1Var.n7();
-                    if (pm1Var.j0 != n72) {
-                        pm1Var.j0 = n72;
-                        pm1Var.invalidate();
-                        return;
-                    }
-                    return;
-                } else if (view instanceof ah2) {
-                    ((ah2) view).getTextView().setTranslationX(kw1Var.n7() / 2.0f);
-                    return;
-                } else if (view instanceof wp0) {
-                    view.invalidate();
-                    return;
-                } else if (view instanceof mr0) {
-                    view.invalidate();
-                    return;
+                }
+                hw1Var.Rc(hw1Var.zb);
+                return;
+            case 1:
+                if (z) {
+                    str = "upload_speed";
                 } else {
-                    return;
+                    str = "download_speed";
                 }
-            case 6:
-                Long l = (Long) obj;
-                x9c x9cVar = kw1Var.g2;
-                if (x9cVar != null) {
-                    x9cVar.k(l.longValue(), true);
-                    return;
+                hw1Var.presentFragment(new PremiumPreviewFragment(0, str));
+                return;
+            case 2:
+                hw1Var.getNotificationsController().G(hw1Var.l6, 0L, !z ? 1 : 0);
+                hw1Var.Rc(false);
+                if (z) {
+                    i2 = 2131752304;
+                } else {
+                    i2 = 2131752382;
                 }
+                hw1Var.ac(i2);
                 return;
-            case 7:
-                ys2 ys2Var = kw1Var.f0;
-                ys2Var.c.add(((t7) obj).getIconView());
+            case 3:
+                hw1Var.getMessagesController().b(!z ? 1 : 0, 0, hw1Var.l6);
+                if (z) {
+                    i3 = 2131752234;
+                } else {
+                    i3 = 2131752427;
+                }
+                hw1Var.ac(i3);
                 return;
-            case 8:
-                bd7 bd7Var = (bd7) obj;
-                kw1 kw1Var2 = this.b;
-                kw1Var2.y5 = bd7Var;
-                kw1Var2.H5.k.suggested_post = bd7Var.c();
-                kw1Var2.bc(true, null, kw1Var2.H5, null, null, null, false, true);
+            case 4:
+                fs1 fs1Var = hw1Var.A0;
+                if (fs1Var != null) {
+                    int childCount = fs1Var.getChildCount();
+                    for (int i4 = 0; i4 < childCount; i4++) {
+                        View childAt = hw1Var.A0.getChildAt(i4);
+                        if ((childAt instanceof td2) && (messageObject = (td2Var = (td2) childAt).getMessageObject()) != null && messageObject.T(hw1Var.V3)) {
+                            td2Var.L3(z ? 1 : 0, true, true);
+                        }
+                    }
+                }
+                hw1Var.V3 = null;
                 return;
             default:
-                int intValue = ((Integer) obj).intValue();
-                int i = kw1.Md;
-                kw1Var.Ta(intValue);
+                hw1Var.jd(0, z);
                 return;
         }
+    }
+
+    public tm1(hw1 hw1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = hw1Var;
+        this.c = z;
     }
 }

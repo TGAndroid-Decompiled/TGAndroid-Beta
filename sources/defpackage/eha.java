@@ -1,36 +1,85 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
-public final class eha implements View.OnClickListener {
-    public final uia a;
-    public final TLRPC.TL_authorization b;
-    public final SessionsActivity c;
-    public final fha d;
+import java.util.Map;
+public final class eha implements ky4 {
+    public static final eha a;
+    private static final gga descriptor;
 
-    public eha(fha fhaVar, uia uiaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
-        this.d = fhaVar;
-        this.a = uiaVar;
-        this.b = tL_authorization;
-        this.c = sessionsActivity;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        lo8 lo8Var = new lo8("com.google.firebase.sessions.SessionData", obj, 3);
+        lo8Var.j("sessionDetails", false);
+        lo8Var.j("backgroundTime", true);
+        lo8Var.j("processDataMap", true);
+        descriptor = lo8Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = kh6.M0(2131743790, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.U = M0;
-        deVar.S = kh6.M0(2131754058, null);
-        alertDialog$Builder.j(kh6.M0(2131743795, null), new ic8(this, this.a, this.b, (byte) 12));
-        alertDialog$Builder.g(kh6.M0(2131752563, null), null);
-        this.c.showDialog(deVar);
-        TextView textView = (TextView) deVar.d(-1);
-        if (textView != null) {
-            lxb.X(textView, nwb.q7, null);
+    public final v26[] a() {
+        return new v26[]{iha.a, r3e.a(vzb.a), r3e.a((v26) gha.d[2].getValue())};
+    }
+
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        gha ghaVar = (gha) obj;
+        ghaVar.getClass();
+        gga ggaVar = descriptor;
+        k40 a2 = k40Var.a(ggaVar);
+        y76[] y76VarArr = gha.d;
+        iha ihaVar = iha.a;
+        kha khaVar = ghaVar.a;
+        Map map = ghaVar.c;
+        xzb xzbVar = ghaVar.b;
+        a2.i(ggaVar, 0, ihaVar, khaVar);
+        if (a2.p(ggaVar) || xzbVar != null) {
+            a2.h(ggaVar, 1, vzb.a, xzbVar);
         }
+        if (a2.p(ggaVar) || map != null) {
+            a2.h(ggaVar, 2, (v26) y76VarArr[2].getValue(), map);
+        }
+        a2.l(ggaVar);
+    }
+
+    @Override
+    public final Object c(vtf vtfVar) {
+        gga ggaVar = descriptor;
+        vtf b = vtfVar.b(ggaVar);
+        y76[] y76VarArr = gha.d;
+        kha khaVar = null;
+        boolean z = true;
+        int i = 0;
+        xzb xzbVar = null;
+        Map map = null;
+        while (z) {
+            int c = b.c(ggaVar);
+            if (c != -1) {
+                if (c != 0) {
+                    if (c != 1) {
+                        if (c == 2) {
+                            map = (Map) b.j(ggaVar, 2, (v26) y76VarArr[2].getValue(), map);
+                            i |= 4;
+                        } else {
+                            throw new m26(c);
+                        }
+                    } else {
+                        xzbVar = (xzb) b.j(ggaVar, 1, vzb.a, xzbVar);
+                        i |= 2;
+                    }
+                } else {
+                    khaVar = (kha) b.k(ggaVar, 0, iha.a, khaVar);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
+        }
+        b.o(ggaVar);
+        return new gha(i, khaVar, xzbVar, map);
+    }
+
+    @Override
+    public final gga d() {
+        return descriptor;
     }
 }

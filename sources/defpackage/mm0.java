@@ -1,75 +1,69 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
-public final class mm0 extends s2e {
-    public final Paint a = new Paint(1);
+import android.graphics.Shader;
+import java.lang.ref.WeakReference;
+public final class mm0 extends l2e {
+    public final Paint a;
     public final Paint b;
-    public final qm0 c;
+    public final Matrix c;
+    public WeakReference d;
+    public BitmapShader e;
+    public final rm0 f;
 
-    public mm0(qm0 qm0Var) {
-        this.c = qm0Var;
+    public mm0(rm0 rm0Var) {
+        this.f = rm0Var;
         Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Matrix();
+        this.d = new WeakReference(null);
+        paint.setFilterBitmap(true);
     }
 
     @Override
     public final void b(Canvas canvas, q45 q45Var) {
-        boolean z;
-        qm0 qm0Var = this.c;
-        pm0 pm0Var = qm0Var.T;
-        int i = qm0Var.c;
-        if (i != 0) {
-            int r1 = nwb.r1(i / 255.0f, qm0Var.y);
-            if (Color.alpha(qm0Var.x) > 0 && i == 255) {
-                float f = qm0Var.Z;
-                if (f > 0.0f) {
-                    float f2 = qm0Var.W;
-                    float f3 = qm0Var.X;
-                    float f4 = qm0Var.Y;
-                    int r12 = nwb.r1(f, qm0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, f3, f4, r12);
-                    pm0Var.d(canvas, paint, qm0Var.V);
-                }
-            }
-            Rect rect = pm0Var.m;
-            float f5 = rect.left;
-            float f6 = qm0Var.d;
-            float f7 = f5 + f6;
-            float f8 = rect.top;
-            float f9 = qm0Var.e;
-            float f10 = f8 + f9;
-            float f11 = rect.right;
-            float f12 = f11 + f6;
-            float f13 = rect.bottom;
-            float f14 = f13 + f9;
-            if (i != 255) {
-                z = true;
+        r45 r45Var = (r45) rm0.w(q45Var);
+        rm0 rm0Var = this.f;
+        qm0 qm0Var = rm0Var.T;
+        int i = rm0Var.c;
+        Bitmap bitmap = r45Var.d;
+        Object obj = this.d.get();
+        Paint paint = this.a;
+        if (bitmap != obj) {
+            this.d = new WeakReference(bitmap);
+            if (bitmap != null && !bitmap.isRecycled()) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
             } else {
-                z = false;
+                this.e = null;
+                paint.setShader(null);
             }
-            boolean z2 = z;
-            if (z2) {
-                canvas.saveLayerAlpha(f5, f8, f11, f13, i);
-            }
-            canvas.save();
-            canvas.clipPath(pm0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f7, -f10);
-            q45Var.J(f7, f10, f12, f14, canvas);
-            canvas.restore();
-            if (Color.alpha(r1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(r1);
-                pm0Var.c(canvas, paint2);
-            }
-            if (z2) {
-                canvas.restore();
-            }
+        }
+        if (Color.alpha(rm0Var.x) > 0) {
+            rm0Var.g0.c(canvas, 0);
+        }
+        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
+            Matrix matrix = r45Var.b;
+            Matrix matrix2 = this.c;
+            matrix2.set(matrix);
+            matrix2.postTranslate(-rm0Var.d, -rm0Var.e);
+            this.e.setLocalMatrix(matrix2);
+            paint.setAlpha(i);
+            qm0Var.c(canvas, paint);
+        }
+        int r1 = jwb.r1(i / 255.0f, rm0Var.y);
+        if (Color.alpha(r1) > 0) {
+            Paint paint2 = this.b;
+            paint2.setColor(r1);
+            qm0Var.c(canvas, paint2);
         }
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
-public final class jaf {
-    public static final ek6 k = new ek6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final nkd a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
+public final class jaf implements fy7 {
+    public static final jaf a = new Object();
 
-    public jaf(nkd nkdVar) {
-        this.a = nkdVar;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

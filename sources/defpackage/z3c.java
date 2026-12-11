@@ -1,34 +1,29 @@
 package defpackage;
-public enum z3c extends g5c {
+public enum z3c extends a5c {
     public z3c() {
-        super("AfterAttributeValue_quoted", 40);
+        super("Comment", 46);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        r3c r3cVar = g5c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                b3c b3cVar = g5c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        q2cVar.m(this);
-                        ul1Var.q();
-                        q2cVar.c = r3cVar;
-                        return;
-                    }
-                    q2cVar.l(this);
-                    q2cVar.c = b3cVar;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a2c a2cVar = k2cVar.n;
+        char i = rl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    a2cVar.e.append(rl1Var.g('-', 0));
                     return;
                 }
-                q2cVar.k();
-                q2cVar.c = b3cVar;
+                k2cVar.l(this);
+                k2cVar.i();
+                k2cVar.c = a5c.a;
                 return;
             }
-            q2cVar.c = g5c.f0;
+            k2cVar.a(a5c.l0);
             return;
         }
-        q2cVar.c = r3cVar;
+        k2cVar.m(this);
+        rl1Var.a();
+        a2cVar.e.append((char) 65533);
     }
 }

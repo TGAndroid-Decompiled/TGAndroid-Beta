@@ -1,25 +1,37 @@
 package defpackage;
-public abstract class vsf {
-    public static tcf a;
 
-    public static synchronized nsf a(bsf bsfVar) {
-        nsf nsfVar;
-        synchronized (vsf.class) {
-            tcf tcfVar = a;
-            if (tcfVar == null) {
-                tcfVar = new tcf((byte) 4);
-                a = tcfVar;
-            }
-            nsfVar = (nsf) tcfVar.c(bsfVar);
-        }
-        return nsfVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vsf extends c4 {
+    public static final Parcelable.Creator<vsf> CREATOR = new ktf((byte) 5);
+    public final boolean a;
+
+    public vsf(boolean z) {
+        this.a = z;
     }
 
-    public static synchronized nsf b() {
-        nsf a2;
-        synchronized (vsf.class) {
-            a2 = a(new Object());
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return a2;
+        if ((obj instanceof vsf) && this.a == ((vsf) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (this.a) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        i7f.s(parcel, r);
     }
 }

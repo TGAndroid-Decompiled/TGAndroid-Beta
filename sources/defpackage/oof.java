@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class oof {
+
+import android.os.IInterface;
+public interface oof extends IInterface {
 }

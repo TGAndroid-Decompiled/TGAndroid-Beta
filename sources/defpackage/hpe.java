@@ -1,17 +1,20 @@
 package defpackage;
-public final class hpe implements sy7 {
-    public static final hpe a = new Object();
 
-    static {
-        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hpe extends c4 {
+    public static final Parcelable.Creator<hpe> CREATOR = new fce((byte) 18);
+    public final int a;
+
+    public hpe(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = i7f.r(parcel, 20293);
+        i7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        i7f.s(parcel, r);
     }
 }

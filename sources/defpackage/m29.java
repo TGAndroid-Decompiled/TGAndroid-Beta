@@ -1,7 +1,8 @@
 package defpackage;
-public final class m29 extends gic {
-    @Override
-    public final Integer b1(int i) {
-        return 0;
+
+import android.view.Choreographer;
+public abstract class m29 {
+    public static void a(Runnable runnable) {
+        Choreographer.getInstance().postFrameCallback(new ru4(runnable, (byte) 2));
     }
 }

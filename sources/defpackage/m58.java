@@ -1,47 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class m58 implements Serializable {
-    public final Object a;
-    public final Object b;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class m58 {
+    public static final uz6 a = new uz6((byte) 5);
 
-    public m58(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public static defpackage.ap2 a(defpackage.xre r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m58.a(xre, boolean):ap2");
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static imc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(m58.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
+                }
+                throw new IllegalArgumentException("Invalid parcel");
+            }
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
         }
-        if (!(obj instanceof m58)) {
-            return false;
-        }
-        m58 m58Var = (m58) obj;
-        if (hx5.a(this.a, m58Var.a) && hx5.a(this.b, m58Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
     }
 }

@@ -31,7 +31,7 @@ public final class r45 implements q45 {
     }
 
     @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
         Bitmap bitmap = this.d;
         if (bitmap != null && !bitmap.isRecycled() && this.c != null) {
             Matrix matrix = this.e;

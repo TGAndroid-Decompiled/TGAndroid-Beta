@@ -1,33 +1,25 @@
 package defpackage;
-public abstract class bm9 extends yg0 implements dw4 {
-    public final byte a;
+public final class bm9 extends x06 {
+    public final y06 e;
 
-    public bm9(int i, gz2 gz2Var) {
-        super(gz2Var);
-        if (gz2Var != null && gz2Var.getContext() != g54.a) {
-            jh6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
+    public bm9(y06 y06Var) {
+        this.e = y06Var;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof xr2;
+        y06 y06Var = this.e;
+        if (z) {
+            y06Var.resumeWith(w6f.a(((xr2) v).a));
         } else {
-            this.a = i;
+            y06Var.resumeWith(cod.a(v));
         }
-    }
-
-    @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override
-    public final tz2 getContext() {
-        return g54.a;
-    }
-
-    @Override
-    public final String toString() {
-        if (getCompletion() == null) {
-            vg9.a.getClass();
-            return wg9.a(this);
-        }
-        return super.toString();
     }
 }

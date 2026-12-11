@@ -1,28 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class du9 extends rgc {
-    public static final int b = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class du9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final eu9 b;
 
-    static {
-        rgc.h(new rgc());
+    public du9(eu9 eu9Var, byte b) {
+        this.a = b;
+        this.b = eu9Var;
     }
 
     @Override
-    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
-        ((fu9) view).d((vl0) sgcVar.H, (cu9) sgcVar.I, sgcVar.s);
-    }
-
-    @Override
-    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
-        fu9 fu9Var = new fu9(context, iwbVar);
-        fu9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
-        return fu9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        eu9 eu9Var = this.b;
+        switch (b) {
+            case 0:
+                if (eu9Var.h != null) {
+                    eu9Var.h = null;
+                    eu9Var.e = 0.0f;
+                    eu9Var.g();
+                    eu9Var.n.e();
+                    zk3 zk3Var = eu9Var.a;
+                    if (zk3Var != null) {
+                        zk3Var.onPause();
+                        eu9Var.a.onFragmentDestroy();
+                        eu9Var.removeAllViews();
+                        eu9Var.a = null;
+                        ru7.e().k(274, new Object[0]);
+                    }
+                    eu9Var.d(false);
+                    return;
+                }
+                return;
+            default:
+                if (eu9Var.h != null) {
+                    eu9Var.h = null;
+                    eu9Var.d(true);
+                    return;
+                }
+                return;
+        }
     }
 }

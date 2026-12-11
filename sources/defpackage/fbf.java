@@ -1,37 +1,46 @@
 package defpackage;
 
-import java.util.Map;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
 public abstract class fbf {
-    public static efc a(efc efcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (efcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (efc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                efc efcVar2 = new efc();
-                int length = strArr.length;
-                while (i < length) {
-                    efcVar2.a((efc) map.get(strArr[i]));
-                    i++;
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                j65 a = j65.a(context);
+                if (packageInfo != null) {
+                    if (!j65.b(packageInfo, false)) {
+                        if (j65.b(packageInfo, true)) {
+                            if (!f65.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
                 }
-                return efcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                efcVar.a((efc) map.get(strArr[0]));
-                return efcVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    efcVar.a((efc) map.get(strArr[i]));
-                    i++;
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
                 }
             }
         }
-        return efcVar;
+        return false;
+    }
+
+    public static boolean b(int i, Context context, String str) {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) fcd.a(context).a.getSystemService("appops");
+            if (appOpsManager != null) {
+                appOpsManager.checkPackage(i, str);
+                return true;
+            }
+            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+        } catch (SecurityException unused) {
+            return false;
+        }
     }
 }

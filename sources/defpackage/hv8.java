@@ -1,29 +1,171 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PrivacyControlActivity;
-public final class hv8 implements vd {
-    public final byte a;
-    public final PrivacyControlActivity b;
+public final class hv8 extends FrameLayout {
+    public ff0 a;
+    public final td2 b;
+    public Drawable c;
+    public final Drawable d;
+    public final ca7 e;
+    public final PrivacyControlActivity f;
 
-    public hv8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public hv8(PrivacyControlActivity privacyControlActivity, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.f = privacyControlActivity;
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        this.d = jwb.X0(context, 2131231236, jwb.b7);
+        setPadding(0, am.M(11.0f), 0, am.M(11.0f));
+        i = ((e) privacyControlActivity).currentAccount;
+        li7 s1 = li7.s1(i);
+        i2 = ((e) privacyControlActivity).currentAccount;
+        TLRPC.User X1 = s1.X1(Long.valueOf(djc.h(i2).e()));
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.message = jh6.M0(2131746492, null);
+        tL_message.date = ((int) (System.currentTimeMillis() / 1000)) - 3540;
+        tL_message.dialog_id = 1L;
+        tL_message.flags = 261;
+        tL_message.from_id = new TLRPC.TL_peerUser();
+        tL_message.id = 1;
+        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
+        tL_message.fwd_from = tL_messageFwdHeader;
+        tL_messageFwdHeader.from_name = px2.m(0, X1.first_name, X1.last_name);
+        tL_message.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message.out = false;
+        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+        tL_message.peer_id = tL_peerUser;
+        i3 = ((e) privacyControlActivity).currentAccount;
+        tL_peerUser.user_id = djc.h(i3).e();
+        i4 = ((e) privacyControlActivity).currentAccount;
+        ca7 ca7Var = new ca7(i4, tL_message, true, false);
+        this.e = ca7Var;
+        ca7Var.T = 1L;
+        ca7Var.S1 = false;
+        i5 = ((e) privacyControlActivity).currentAccount;
+        td2 td2Var = new td2(context, i5);
+        this.b = td2Var;
+        td2Var.setDelegate(new cjf((byte) 23));
+        td2Var.h6 = false;
+        td2Var.setFullyDraw(true);
+        td2Var.A3(ca7Var, null, false, false, false, false);
+        addView(td2Var, b1f.o(-1, -2));
     }
 
     @Override
-    public final void m(de deVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.J0();
-                return;
-            case 1:
-                privacyControlActivity.finishFragment();
-                return;
-            default:
-                privacyControlActivity.finishFragment();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.f.Q0();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.Q0();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.Q0();
+        ff0 ff0Var = this.a;
+        if (ff0Var != null) {
+            ff0Var.dispose();
+            this.a = null;
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Drawable s0 = jwb.s0();
+        if (s0 != null && this.c != s0) {
+            ff0 ff0Var = this.a;
+            if (ff0Var != null) {
+                ff0Var.dispose();
+                this.a = null;
+            }
+            this.c = s0;
+        }
+        Drawable drawable = this.c;
+        if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof xm7)) {
+            if (drawable instanceof BitmapDrawable) {
+                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                    canvas.save();
+                    float f = 2.0f / am.p;
+                    canvas.scale(f, f);
+                    this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                } else {
+                    int measuredHeight = getMeasuredHeight();
+                    float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
+                    int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
+                    int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
+                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                    int i = (measuredHeight - ceil2) / 2;
+                    canvas.save();
+                    canvas.clipRect(0, 0, ceil, getMeasuredHeight());
+                    this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+                }
+                this.c.draw(canvas);
+                canvas.restore();
+            } else {
+                super.onDraw(canvas);
+            }
+        } else {
+            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            Drawable drawable2 = this.c;
+            if (drawable2 instanceof gf0) {
+                this.a = ((gf0) drawable2).b(canvas, this);
+            } else {
+                drawable2.draw(canvas);
+            }
+        }
+        if ((getParent() instanceof ye9) && ((ye9) getParent()).g1()) {
+            return;
+        }
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Drawable drawable3 = this.d;
+        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
+        drawable3.draw(canvas);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
     }
 }

@@ -1,46 +1,42 @@
 package defpackage;
-public final class a46 implements a58 {
-    public final byte a;
-    public final gub b;
-    public final float c;
 
-    public a46(gub gubVar, float f, byte b) {
-        this.a = b;
-        this.b = gubVar;
-        this.c = f;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class a46 extends hw1 {
+    public final l46 Zd;
+
+    public a46(l46 l46Var) {
+        super(null);
+        this.Zd = l46Var;
     }
 
     @Override
-    public final void Q(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        gub gubVar = this.b;
-        switch (b) {
-            case 0:
-                gubVar.B0 = true;
-                gubVar.setBaseFontSize((int) (f2 * f));
-                return;
-            default:
-                gubVar.B0 = true;
-                gubVar.setBaseFontSize((int) (f2 * f));
-                return;
-        }
+    public final boolean Y7() {
+        return false;
     }
 
     @Override
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return am.X(this.Zd.getContext());
+    }
+
+    @Override
+    public final ewb getResourceProvider() {
+        return this.Zd.q1;
+    }
+
+    @Override
+    public final TLRPC.User i() {
+        return djc.h(this.currentAccount).f();
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

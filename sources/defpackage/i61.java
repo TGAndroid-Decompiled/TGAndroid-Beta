@@ -6,8 +6,8 @@ import android.graphics.RectF;
 import android.text.SpannableString;
 import android.text.style.ReplacementSpan;
 public final class i61 extends ReplacementSpan {
-    public final iwb a;
-    public final dtb c;
+    public final ewb a;
+    public final ysb c;
     public final Runnable d;
     public e61 e;
     public Integer f;
@@ -15,32 +15,32 @@ public final class i61 extends ReplacementSpan {
     public final Paint b = new Paint(1);
     public float h = 0.15f;
 
-    public i61(String str, Runnable runnable, iwb iwbVar) {
-        this.a = iwbVar;
+    public i61(String str, Runnable runnable, ewb ewbVar) {
+        this.a = ewbVar;
         this.d = runnable;
-        this.c = new dtb(str, 12.0f, null);
+        this.c = new ysb(str, 12.0f, null);
     }
 
-    public static SpannableString b(String str, Runnable runnable, iwb iwbVar, Integer num) {
+    public static SpannableString b(String str, Runnable runnable, ewb ewbVar, Integer num) {
         SpannableString spannableString = new SpannableString("btn");
-        i61 i61Var = new i61(str, runnable, iwbVar);
+        i61 i61Var = new i61(str, runnable, ewbVar);
         spannableString.setSpan(i61Var, 0, spannableString.length(), 33);
         i61Var.f = num;
         return spannableString;
     }
 
     public final int a() {
-        return (int) (this.c.c + bm.M(14.0f));
+        return (int) (this.c.c + am.M(14.0f));
     }
 
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         float a;
         int w0;
-        float O = bm.O(17.0f);
+        float O = am.O(17.0f);
         float f2 = (i3 + i5) / 2.0f;
         float f3 = f + this.n;
-        RectF rectF = bm.P;
+        RectF rectF = am.P;
         float f4 = O / 2.0f;
         rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
         e61 e61Var = this.e;
@@ -55,14 +55,14 @@ public final class i61 extends ReplacementSpan {
         if (num != null) {
             w0 = num.intValue();
         } else {
-            w0 = nwb.w0(nwb.Di, this.a);
+            w0 = jwb.w0(jwb.Di, this.a);
         }
         int i6 = w0;
-        int r1 = nwb.r1(this.h, i6);
+        int r1 = jwb.r1(this.h, i6);
         Paint paint2 = this.b;
         paint2.setColor(r1);
         canvas.drawRoundRect(rectF, f4, f4, paint2);
-        this.c.c(f3 + bm.M(7.0f), f2, 1.0f, i6, canvas);
+        this.c.c(f3 + am.M(7.0f), f2, 1.0f, i6, canvas);
         canvas.restore();
     }
 

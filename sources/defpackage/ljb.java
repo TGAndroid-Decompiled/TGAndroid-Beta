@@ -1,43 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class ljb extends mu3 {
-    public final gkb c0;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class ljb extends View {
+    public final boolean a;
+    public final Canvas b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final Paint f;
+    public final Bitmap h;
+    public final Paint n;
+    public final float r;
+    public final float s;
+    public final bkb w;
 
-    public ljb(gkb gkbVar, Context context, boolean z) {
-        super(context, z);
-        this.c0 = gkbVar;
+    public ljb(bkb bkbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = bkbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
     @Override
-    public final void k0(boolean z) {
-        gkb gkbVar = this.c0;
-        gkbVar.p1.b(gkbVar.d1.getText());
-        gkbVar.p1.a(false, z, gkbVar.l0);
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        zd9 zd9Var = this.c0.P0;
-        if (zd9Var != null) {
-            zd9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
-        }
-    }
-
-    @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        gkb gkbVar = this.c0;
-        gkbVar.G0.setValue(isDual());
-        d2c d2cVar = gkbVar.G0;
-        if (isDual()) {
-            i = 2131754882;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        bkb bkbVar = this.w;
+        float f = bkbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
+            }
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
         } else {
-            i = 2131754883;
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
         }
-        d2cVar.setContentDescription(kh6.M0(i, null));
-        gkbVar.e0(gkbVar.B());
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        bkbVar.j1.draw(canvas);
+        canvas.restore();
     }
 }

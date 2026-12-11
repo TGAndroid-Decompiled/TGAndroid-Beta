@@ -1,252 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-public final class nz3 extends View {
-    public final iwb E;
-    public zkc F;
-    public int G;
-    public boolean H;
-    public long I;
-    public boolean J;
-    public final int a;
-    public final Drawable[] b;
-    public final Drawable c;
-    public final Drawable d;
-    public String e;
-    public boolean f;
-    public int h;
-    public final int[] n;
-    public final int[] r;
-    public final Paint s;
-    public final RectF w;
-    public final gn x;
-    public final gn y;
+import java.util.ArrayList;
+public final class nz3 extends bte {
+    public final mk a;
 
-    public nz3(Context context, iwb iwbVar) {
-        super(context);
-        float f;
-        if (bm.R1()) {
-            f = 40.0f;
-        } else {
-            f = 32.0f;
-        }
-        this.a = bm.M(f);
-        this.b = new Drawable[11];
-        this.n = new int[]{0, 0};
-        this.r = new int[]{0, 0};
-        this.s = new Paint(1);
-        this.w = new RectF();
-        t63 t63Var = t63.h;
-        this.x = new gn(125L, this, t63Var);
-        this.y = new gn(125L, this, t63Var);
-        this.G = -1;
-        this.H = true;
-        this.E = iwbVar;
-        this.c = getResources().getDrawable(2131232790);
-        this.d = getResources().getDrawable(2131232791);
-        a();
-    }
-
-    public final void a() {
-        int i = nwb.h5;
-        iwb iwbVar = this.E;
-        nwb.C1(nwb.w0(i, iwbVar), this.c);
-        nwb.C1(nwb.w0(i, iwbVar), this.d);
-        ot2.b.setColorFilter(new PorterDuffColorFilter(nwb.w0(nwb.Ef, iwbVar), PorterDuff.Mode.SRC_IN));
-    }
-
-    public String getEmoji() {
-        return this.e;
+    public nz3(mk mkVar) {
+        this.a = mkVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        gn gnVar;
-        float f;
-        int M2;
-        int X1;
-        nz3 nz3Var = this;
-        int measuredWidth = nz3Var.getMeasuredWidth();
-        int measuredHeight = nz3Var.getMeasuredHeight() - bm.M(2.0f);
-        Drawable drawable = nz3Var.c;
-        boolean z = false;
-        drawable.setBounds(0, 0, measuredWidth, measuredHeight);
-        drawable.draw(canvas);
-        int M3 = nz3Var.h - bm.M(9.0f);
-        int measuredHeight2 = nz3Var.getMeasuredHeight() - bm.M(6.34f);
-        int M4 = bm.M(9.0f) + nz3Var.h;
-        int measuredHeight3 = nz3Var.getMeasuredHeight();
-        Drawable drawable2 = nz3Var.d;
-        drawable2.setBounds(M3, measuredHeight2, M4, measuredHeight3);
-        drawable2.draw(canvas);
-        if (nz3Var.e != null) {
-            boolean z2 = nz3Var.f;
-            iwb iwbVar = nz3Var.E;
-            int[] iArr = nz3Var.n;
-            gn gnVar2 = nz3Var.x;
-            Paint paint = nz3Var.s;
-            Drawable[] drawableArr = nz3Var.b;
-            RectF rectF = nz3Var.w;
-            float f2 = 1.0f;
-            int i = nz3Var.a;
-            if (z2) {
-                int i2 = 0;
-                while (i2 < 2) {
-                    if (i2 == 0) {
-                        gnVar = gnVar2;
-                    } else {
-                        gnVar = nz3Var.y;
-                    }
-                    float e = gnVar.e(z, iArr[i2]);
-                    boolean z3 = z;
-                    float max = Math.max(0.0f, Math.min(f2, -e));
-                    rectF.set((int) ((i * (e + f2)) + bm.M((f * 4.0f) + (Math.max(0.0f, Math.min(f2, f)) * 3.0f) + 5.0f)), bm.X1(max, ((bm.M(f2) + i) * i2) + bm.M(3.0f), (nz3Var.getMeasuredHeight() - i) / 2), M2 + i, X1 + i);
-                    rectF.inset(bm.M(-2.0f), bm.M(max * (-2.0f)));
-                    paint.setColor(nwb.r1(bm.U1(f2, 0.5f, max), nwb.w0(nwb.i6, iwbVar)));
-                    canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-                    int i3 = z3;
-                    while (i3 < 5) {
-                        i3++;
-                        int i4 = (i2 * 5) + i3;
-                        int M5 = bm.M((i3 << 2) + 8) + (i * i3);
-                        int M6 = ((bm.M(f2) + i) * i2) + bm.M(3.0f);
-                        drawableArr[i4].setBounds(M5, M6, M5 + i, M6 + i);
-                        drawableArr[i4].draw(canvas);
-                        f2 = f2;
-                    }
-                    i2++;
-                    nz3Var = this;
-                    z = z3;
-                }
-                boolean z4 = z;
-                drawableArr[z4 ? 1 : 0].setBounds(bm.M(5.0f), (getMeasuredHeight() - i) / 2, bm.M(5.0f) + i, (getMeasuredHeight() + i) / 2);
-                drawableArr[z4 ? 1 : 0].draw(canvas);
-                canvas.drawRect(bm.M(8.45f) + i, bm.M(2.0f), op9.w(8.45f, i, 1), getMeasuredHeight() - bm.M(6.0f), nwb.j0);
-                return;
-            }
-            float e2 = gnVar2.e(false, iArr[0]);
-            float f3 = i;
-            int M7 = bm.M(5.0f);
-            float f4 = M7;
-            int i5 = M7 + i;
-            rectF.set((int) ((f3 * e2) + bm.M((e2 * 4.0f) + 5.0f)), f4, M + i, i5);
-            rectF.inset(bm.M(-2.0f), bm.M(-2.0f));
-            paint.setColor(nwb.w0(nwb.i6, iwbVar));
-            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-            for (int i6 = 0; i6 < 6; i6++) {
-                Drawable drawable3 = drawableArr[i6];
-                if (drawable3 != null) {
-                    int M8 = bm.M((i6 << 2) + 5) + (i * i6);
-                    float min = ((1.0f - (Math.min(0.5f, Math.abs(i6 - e2)) * 2.0f)) * 0.1f) + 0.9f;
-                    canvas.save();
-                    float f5 = f3 / 2.0f;
-                    canvas.scale(min, min, M8 + f5, f5 + f4);
-                    drawable3.setBounds(M8, M7, M8 + i, i5);
-                    drawable3.draw(canvas);
-                    canvas.restore();
-                }
-            }
-        }
+    public final void a(Throwable th) {
+        ((rz3) this.a.b).d(th);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int i;
-        int i2;
-        boolean z2;
-        int i3;
-        if (this.J) {
-            this.J = false;
-            return false;
-        } else if (!this.f) {
-            return super.onTouchEvent(motionEvent);
-        } else {
-            int i4 = 0;
-            while (true) {
-                Drawable[] drawableArr = this.b;
-                if (i4 < drawableArr.length) {
-                    if (drawableArr[i4].getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) || ((i3 = this.G) != -1 && ((i4 == 0 || ((i3 == 0 && i4 >= 1 && i4 <= 5) || (i3 == 1 && i4 >= 6 && i4 <= 10))) && ((int) motionEvent.getX()) >= drawableArr[i4].getBounds().left && ((int) motionEvent.getX()) <= drawableArr[i4].getBounds().right))) {
-                        break;
-                    }
-                    i4++;
-                } else {
-                    i4 = -1;
-                    break;
-                }
-            }
-            if (motionEvent.getAction() != 0 && motionEvent.getAction() != 2 && motionEvent.getAction() != 1) {
-                return false;
-            }
-            int action = motionEvent.getAction();
-            int[] iArr = this.n;
-            if (action == 0) {
-                this.G = -1;
-                this.I = System.currentTimeMillis();
-                if (iArr[0] == iArr[1]) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                this.H = z2;
-            }
-            int i5 = iArr[0];
-            int[] iArr2 = this.r;
-            iArr2[0] = i5;
-            iArr2[1] = iArr[1];
-            if (System.currentTimeMillis() - this.I > 300 && motionEvent.getAction() == 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (i4 == 0) {
-                iArr[0] = -1;
-                iArr[1] = -1;
-            } else if (i4 >= 1 && i4 <= 5 && ((i2 = this.G) == -1 || i2 == 0)) {
-                this.G = 0;
-                int i6 = i4 - 1;
-                iArr[0] = i6;
-                if (iArr[1] == -1 || (this.H && z)) {
-                    iArr[1] = i6;
-                }
-            } else if (i4 >= 6 && i4 <= 10 && ((i = this.G) == -1 || i == 1)) {
-                this.G = 1;
-                int i7 = i4 - 6;
-                iArr[1] = i7;
-                if (iArr[0] == -1 || (this.H && z)) {
-                    iArr[0] = i7;
-                }
-            }
-            if (iArr2[0] != iArr[0] || iArr2[1] != iArr[1]) {
-                bm.Z3(this);
-                zkc zkcVar = this.F;
-                if (zkcVar != null) {
-                    zkcVar.a(Integer.valueOf(iArr[0]), Integer.valueOf(iArr[1]));
-                }
-            }
-            invalidate();
-            if (motionEvent.getAction() == 1) {
-                this.G = -1;
-            }
-            return true;
+    public final void b(k7d k7dVar) {
+        mk mkVar = this.a;
+        mkVar.c = k7dVar;
+        mkVar.a = new jj2((k7d) mkVar.c, new pl2((byte) 19), ((rz3) mkVar.b).h);
+        rz3 rz3Var = (rz3) mkVar.b;
+        ArrayList arrayList = new ArrayList();
+        rz3Var.a.writeLock().lock();
+        try {
+            rz3Var.c = (byte) 1;
+            arrayList.addAll(rz3Var.b);
+            rz3Var.b.clear();
+            rz3Var.a.writeLock().unlock();
+            rz3Var.d.post(new pz3(arrayList, rz3Var.c, null));
+        } catch (Throwable th) {
+            rz3Var.a.writeLock().unlock();
+            throw th;
         }
-    }
-
-    public void setArrowX(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    public void setOnSelectionUpdateListener(zkc zkcVar) {
-        this.F = zkcVar;
     }
 }

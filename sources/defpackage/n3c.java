@@ -1,35 +1,59 @@
 package defpackage;
-public enum n3c extends g5c {
+public enum n3c extends a5c {
     public n3c() {
-        super("ScriptDataDoubleEscapedDash", 29);
+        super("AfterAttributeName", 35);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        l3c l3cVar = g5c.S;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        m3c m3cVar = a5c.Y;
         if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != 65535) {
-                        q2cVar.f(d);
-                        q2cVar.c = l3cVar;
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        v2c v2cVar = a5c.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                        break;
+                                    case '=':
+                                        k2cVar.c = a5c.a0;
+                                        return;
+                                    case '>':
+                                        k2cVar.k();
+                                        k2cVar.c = v2cVar;
+                                        return;
+                                    default:
+                                        k2cVar.i.A();
+                                        rl1Var.q();
+                                        k2cVar.c = m3cVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            k2cVar.l(this);
+                            k2cVar.c = v2cVar;
+                            return;
+                        }
+                    } else {
+                        k2cVar.c = a5c.f0;
                         return;
                     }
-                    q2cVar.l(this);
-                    q2cVar.c = g5c.a;
-                    return;
                 }
-                q2cVar.f(d);
-                q2cVar.c = g5c.V;
+                k2cVar.m(this);
+                k2cVar.i.A();
+                k2cVar.i.u(d);
+                k2cVar.c = m3cVar;
                 return;
             }
-            q2cVar.f(d);
-            q2cVar.c = g5c.U;
             return;
         }
-        q2cVar.m(this);
-        q2cVar.f((char) 65533);
-        q2cVar.c = l3cVar;
+        k2cVar.m(this);
+        k2cVar.i.u((char) 65533);
+        k2cVar.c = m3cVar;
     }
 }

@@ -1,20 +1,206 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
+import android.util.Log;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 public final class bf3 {
-    public static final Logger f = Logger.getLogger(udc.class.getName());
-    public final xo3 a;
-    public final Executor b;
-    public final yl7 c;
-    public final a0a d;
-    public final a0a e;
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public bf3(Executor executor, yl7 yl7Var, xo3 xo3Var, a0a a0aVar, a0a a0aVar2) {
-        this.b = executor;
-        this.c = yl7Var;
-        this.a = xo3Var;
-        this.d = a0aVar;
-        this.e = a0aVar2;
+    public bf3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        if (st4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            ListIterator listIterator = arrayList.listIterator(arrayList.size());
+            if (!listIterator.hasPrevious()) {
+                if (st4.K(2)) {
+                    Log.v("FragmentManager", "Executing operations from null to null");
+                }
+                if (!arrayList.isEmpty()) {
+                    twa twaVar = (twa) j10.g(1, arrayList);
+                    throw null;
+                }
+                throw new NoSuchElementException("List is empty.");
+            }
+            twa twaVar2 = (twa) listIterator.previous();
+            throw null;
+        }
+        twa twaVar3 = (twa) it.next();
+        throw null;
+    }
+
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                twa twaVar = (twa) obj;
+                if (this.b.isEmpty()) {
+                    twaVar.getClass();
+                } else {
+                    throw null;
+                }
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                twa twaVar2 = (twa) obj2;
+                if (this.d) {
+                    if (st4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + twaVar2);
+                    }
+                    twaVar2.b();
+                    throw null;
+                }
+                if (st4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + twaVar2);
+                }
+                twaVar2.a(this.a);
+                this.d = false;
+                this.c.add(twaVar2);
+            }
+            if (!this.b.isEmpty()) {
+                e();
+                ArrayList arrayList2 = new ArrayList(this.b);
+                if (arrayList2.isEmpty()) {
+                    return;
+                }
+                this.b.clear();
+                this.c.addAll(arrayList2);
+                if (st4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+                }
+                a(arrayList2, this.e);
+                throw null;
+            }
+        }
+    }
+
+    public final void c() {
+        String str;
+        String str2;
+        if (st4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((twa) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                twa twaVar = (twa) obj2;
+                if (st4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + twaVar);
+                }
+                twaVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((twa) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                twa twaVar2 = (twa) obj4;
+                if (st4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + twaVar2);
+                }
+                twaVar2.a(this.a);
+            }
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            ArrayList arrayList2 = new ArrayList();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((twa) obj).getClass();
+                yn2.d(null, arrayList2);
+            }
+            List k = sn2.k(sn2.m(arrayList2));
+            int size2 = k.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                swa swaVar = (swa) k.get(i2);
+                swaVar.getClass();
+                ViewGroup viewGroup = this.a;
+                viewGroup.getClass();
+                if (!swaVar.a) {
+                    swaVar.c(viewGroup);
+                }
+                swaVar.a = true;
+            }
+            return;
+        }
+        twa twaVar = (twa) arrayList.get(0);
+        throw null;
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((twa) obj).getClass();
+        }
     }
 }

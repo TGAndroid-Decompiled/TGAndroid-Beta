@@ -1,10 +1,10 @@
 package defpackage;
 public final class c65 {
     public final ao2 a;
-    public final vv2 b;
+    public final tv2 b;
 
-    public c65(ao2 ao2Var, vv2 vv2Var) {
+    public c65(ao2 ao2Var, tv2 tv2Var) {
         this.a = ao2Var;
-        this.b = vv2Var;
+        this.b = tv2Var;
     }
 }

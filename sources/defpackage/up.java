@@ -12,11 +12,11 @@ public abstract class up {
     public static OnBackInvokedCallback b(Object obj, aq aqVar) {
         Objects.requireNonNull(aqVar);
         tp tpVar = new tp(aqVar, (byte) 0);
-        vg.a(obj).registerOnBackInvokedCallback(1000000, tpVar);
+        ug.a(obj).registerOnBackInvokedCallback(1000000, tpVar);
         return tpVar;
     }
 
     public static void c(Object obj, Object obj2) {
-        vg.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+        ug.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

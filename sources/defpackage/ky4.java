@@ -1,6 +1,4 @@
 package defpackage;
-public final class ky4 implements b68 {
-    static {
-        ea4.a();
-    }
+public interface ky4 extends v26 {
+    v26[] a();
 }

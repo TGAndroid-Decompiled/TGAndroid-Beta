@@ -1,45 +1,32 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
+import android.graphics.PointF;
 public final class xt6 {
-    public final int a;
-    public final boolean b;
-    public final String c;
-    public final hu6 d;
-    public final AbstractList e;
-    public final uw4 f;
-    public final tm4 g;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public int h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public int n;
+    public float o;
+    public ay4 p = new ay4();
+    public float q;
+    public PointF r;
+    public float s;
+    public float t;
 
-    public xt6(uw4 uw4Var, tm4 tm4Var) {
-        boolean z;
-        hu6 hu6Var;
-        this.a = uw4Var.b;
-        this.c = uw4Var.c;
-        if (uw4Var.a == 2) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean a() {
+        if (Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f) {
+            return true;
         }
-        this.b = z;
-        xw4 xw4Var = uw4Var.d;
-        if (xw4Var != null) {
-            hu6Var = tm4Var.S(xw4Var);
-        } else {
-            hu6Var = null;
-        }
-        this.d = hu6Var;
-        this.e = new ox4(uw4Var.e, tm4Var);
-        this.f = uw4Var;
-        this.g = tm4Var;
-    }
-
-    public xt6() {
-        this.a = -1;
-        this.c = null;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = null;
-        this.g = null;
+        return false;
     }
 }

@@ -1,22 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class m76 implements mf2 {
-    public final bm3 a;
-    public final int b;
-
-    public m76(bm3 bm3Var, int i) {
-        this.a = bm3Var;
-        this.b = i;
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
+public final class m76 implements Consumer {
+    @Override
+    public final void accept(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.D1;
     }
 
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        dv7.f(this.b).k(dv7.s, new Object[0]);
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

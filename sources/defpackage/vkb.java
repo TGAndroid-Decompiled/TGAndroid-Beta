@@ -1,8 +1,11 @@
 package defpackage;
-public interface vkb {
-    void h(boolean z);
 
-    boolean o(long j, int i, int i2, int i3, wkb wkbVar);
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class vkb {
+    public abstract void a(Canvas canvas, float f);
 
-    void p(long j, int i, rd8 rd8Var);
+    public abstract void b(boolean z);
+
+    public abstract void c(View view);
 }

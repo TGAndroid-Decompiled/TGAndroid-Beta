@@ -1,22 +1,21 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class uj7 implements Runnable {
-    public final byte a = 2;
-    public final ml7 b;
+    public final byte a;
+    public final zk7 b;
     public final long c;
     public final long d;
     public final int e;
-    public final int f;
-    public final Object h;
 
-    public uj7(ml7 ml7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
-        this.b = ml7Var;
+    public uj7(zk7 zk7Var, long j, int i, long j2) {
+        this.a = (byte) 2;
+        this.b = zk7Var;
         this.c = j;
         this.e = i;
-        this.h = inputChannel;
-        this.f = i2;
         this.d = j2;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj7.a():void");
     }
 
     @Override
@@ -24,21 +23,19 @@ public final class uj7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.uj7.run():void");
     }
 
-    public uj7(ml7 ml7Var, long j, long j2, Integer num, int i, int i2) {
-        this.b = ml7Var;
+    public uj7(zk7 zk7Var, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.b = zk7Var;
+        this.e = i;
         this.c = j;
         this.d = j2;
-        this.h = num;
-        this.e = i;
-        this.f = i2;
     }
 
-    public uj7(d19 d19Var, int i, ml7 ml7Var, long j, long j2, int i2) {
-        this.h = d19Var;
-        this.e = i;
-        this.b = ml7Var;
+    public uj7(zk7 zk7Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.b = zk7Var;
         this.c = j;
         this.d = j2;
-        this.f = i2;
+        this.e = i;
     }
 }

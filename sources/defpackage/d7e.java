@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class d7e {
-    public static final d7e b;
-    public static final d7e c;
-    public final CancellationException a;
+public final class d7e implements fy7 {
+    public static final d7e a = new Object();
 
     static {
-        if (uif.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new d7e(null);
-        b = new d7e(null);
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
     }
 
-    public d7e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

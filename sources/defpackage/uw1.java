@@ -1,24 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-public final class uw1 extends LinearLayout {
-    public final vw1[] a;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class uw1 implements Runnable {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public uw1(Context context) {
-        super(context);
-        this.a = new vw1[2];
+    public uw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public final void a(at1 at1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = at1Var;
-            addView(at1Var, layoutParams);
-        }
-    }
-
-    public vw1[] getButtons() {
-        return this.a;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw1.run():void");
     }
 }

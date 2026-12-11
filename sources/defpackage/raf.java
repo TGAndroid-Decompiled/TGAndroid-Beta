@@ -1,107 +1,127 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
-public abstract class raf {
-    public static int[] a;
+import android.text.TextUtils;
+public final class raf implements uha {
+    public Object a;
 
-    public static int a(ArrayList arrayList, qd qdVar) {
-        int size = arrayList.size();
-        ArrayList arrayList2 = (ArrayList) qdVar.c;
-        int size2 = arrayList2.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList2.get(i);
-            i++;
-            i5c i5cVar = (i5c) obj;
-            ?? obj2 = new Object();
-            obj2.a = i5cVar.a;
-            obj2.b = i5cVar.b;
-            obj2.c = i5cVar.c;
-            obj2.d = new int[i5cVar.d.length];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = i5cVar.d;
-                if (i2 < iArr.length) {
-                    obj2.d[i2] = iArr[i2] + size;
-                    i2++;
-                }
-            }
-            arrayList.add(obj2);
-        }
-        return qdVar.b + size;
-    }
-
-    public static qd b(byte[] bArr) {
+    @Override
+    public final void a(nga ngaVar, int i) {
         boolean z;
-        if (c(0, 4, bArr) == -1242653582) {
-            int i = bArr[4];
-            if ((i & 128) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int i2 = i & 7;
-            int i3 = bArr[5] & 255;
-            int c = c(6, i2, bArr);
-            int i4 = 6 + i2;
-            int c2 = c(i4, i2, bArr);
-            int i5 = i4 + i2 + i2 + i3;
-            if (c2 == 1) {
-                int c3 = c(i5, i2, bArr);
-                int i6 = i5 + i2;
-                if (z) {
-                    i6 += i3 * c;
-                }
-                qd qdVar = new qd((byte) 18, false);
-                qdVar.c = new ArrayList();
-                qdVar.b = c3;
-                for (int i7 = 0; i7 < c; i7++) {
-                    ?? obj = new Object();
-                    int i8 = i6 + 1;
-                    int i9 = bArr[i6];
-                    obj.a = i9 & 255;
-                    int i10 = i6 + 2;
-                    int i11 = bArr[i8] & 255;
-                    obj.b = i11;
-                    if ((i9 & 16) == 0) {
-                        int i12 = i9 & 7;
-                        int i13 = (i11 + 1) / 2;
-                        byte[] bArr2 = new byte[i13];
-                        obj.c = bArr2;
-                        System.arraycopy(bArr, i10, bArr2, 0, i13);
-                        i6 = i10 + i13;
-                        obj.d = new int[i12];
-                        for (int i14 = 0; i14 < i12; i14++) {
-                            obj.d[i14] = c(i6, i2, bArr);
-                            i6 += i2;
-                        }
-                        ((ArrayList) qdVar.c).add(obj);
-                    } else {
-                        jh6.j("Cells with cached hashes are not supported");
-                        return null;
-                    }
-                }
-                return qdVar;
-            }
-            jh6.j("Expected one root cell");
-            return null;
+        we1 we1Var = (we1) ngaVar;
+        gm8 gm8Var = new gm8(9);
+        gm8Var.b = Integer.valueOf(i);
+        ao2 ao2Var = (ao2) this.a;
+        if (((fkd) ao2Var.c).c == 2) {
+            z = true;
+        } else {
+            z = false;
         }
-        jh6.j("Unsupported BOC");
-        return null;
+        gm8Var.c = Boolean.valueOf(z);
+        ao2.L(ao2Var, new lvf(gm8Var));
+        ao2Var.N();
     }
 
-    public static int c(int i, int i2, byte[] bArr) {
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 = (i3 << 8) | (bArr[i + i4] & 255);
+    @Override
+    public final void b(nga ngaVar) {
+        boolean z;
+        we1 we1Var = (we1) ngaVar;
+        gm8 gm8Var = new gm8(2);
+        ao2 ao2Var = (ao2) this.a;
+        if (((fkd) ao2Var.c).c == 2) {
+            z = true;
+        } else {
+            z = false;
         }
-        return i3;
+        gm8Var.c = Boolean.valueOf(z);
+        ao2.L(ao2Var, new lvf(gm8Var));
+        avf avfVar = (avf) ao2Var.e;
+        f5f.h(avfVar);
+        avfVar.a(we1Var);
+        we1Var.l = (ykd) ao2Var.f;
     }
 
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= 0; i3--) {
-            byteArrayOutputStream.write((i >>> (i3 << 3)) & 255);
+    @Override
+    public final void d(nga ngaVar, int i) {
+        gm8 gm8Var = new gm8(6);
+        gm8Var.b = Integer.valueOf(i);
+        lvf lvfVar = new lvf(gm8Var);
+        ao2 ao2Var = (ao2) this.a;
+        ao2.L(ao2Var, lvfVar);
+        avf avfVar = (avf) ao2Var.e;
+        f5f.h(avfVar);
+        avfVar.a((we1) ngaVar);
+    }
+
+    @Override
+    public final void e(nga ngaVar) {
+        we1 we1Var = (we1) ngaVar;
+    }
+
+    @Override
+    public final void i(nga ngaVar, boolean z) {
+        lvf lvfVar = new lvf(new gm8(4));
+        ao2 ao2Var = (ao2) this.a;
+        ao2.L(ao2Var, lvfVar);
+        avf avfVar = (avf) ao2Var.e;
+        f5f.h(avfVar);
+        avfVar.a((we1) ngaVar);
+    }
+
+    @Override
+    public final void j(nga ngaVar, int i) {
+        we1 we1Var = (we1) ngaVar;
+        gm8 gm8Var = new gm8(8);
+        gm8Var.b = Integer.valueOf(i);
+        lvf lvfVar = new lvf(gm8Var);
+        ao2 ao2Var = (ao2) this.a;
+        ao2.L(ao2Var, lvfVar);
+        ao2Var.N();
+    }
+
+    @Override
+    public final void k(nga ngaVar, int i) {
+        we1 we1Var = (we1) ngaVar;
+        gm8 gm8Var = new gm8(5);
+        gm8Var.b = Integer.valueOf(i);
+        lvf lvfVar = new lvf(gm8Var);
+        ao2 ao2Var = (ao2) this.a;
+        ao2.L(ao2Var, lvfVar);
+        ao2Var.N();
+    }
+
+    @Override
+    public final void m(nga ngaVar, String str) {
+        lvf lvfVar = new lvf(new gm8(7));
+        ao2 ao2Var = (ao2) this.a;
+        ao2.L(ao2Var, lvfVar);
+        avf avfVar = (avf) ao2Var.e;
+        f5f.h(avfVar);
+        avfVar.a((we1) ngaVar);
+        avf avfVar2 = (avf) ao2Var.e;
+        f5f.h(avfVar2);
+        String str2 = avfVar2.k;
+        if (str2 == null) {
+            avfVar2.k = str;
+        } else if (!TextUtils.equals(str, str2)) {
+            avfVar2.b(4);
+        }
+    }
+
+    @Override
+    public final void o(nga ngaVar, String str) {
+        lvf lvfVar = new lvf(new gm8(4));
+        ao2 ao2Var = (ao2) this.a;
+        ao2.L(ao2Var, lvfVar);
+        avf avfVar = (avf) ao2Var.e;
+        f5f.h(avfVar);
+        avfVar.a((we1) ngaVar);
+        avf avfVar2 = (avf) ao2Var.e;
+        f5f.h(avfVar2);
+        String str2 = avfVar2.k;
+        if (str2 == null) {
+            avfVar2.k = str;
+        } else if (!TextUtils.equals(str, str2)) {
+            avfVar2.b(4);
         }
     }
 }

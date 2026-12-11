@@ -1,24 +1,17 @@
 package defpackage;
 
 import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
+import java.util.AbstractSequentialList;
 import java.util.List;
 import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class zd6 extends AbstractList implements RandomAccess, Serializable {
+public final class zd6 extends AbstractSequentialList implements Serializable {
     public final List a;
-    public final pv4 b;
+    public final nv4 b;
 
-    public zd6(List list, pv4 pv4Var) {
+    public zd6(List list, nv4 nv4Var) {
         list.getClass();
         this.a = list;
-        this.b = pv4Var;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+        this.b = nv4Var;
     }
 
     @Override
@@ -27,18 +20,8 @@ public final class zd6 extends AbstractList implements RandomAccess, Serializabl
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator();
-    }
-
-    @Override
     public final ListIterator listIterator(int i) {
-        return new yd6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
+        return new xd6(this, this.a.listIterator(i), (byte) 1);
     }
 
     @Override

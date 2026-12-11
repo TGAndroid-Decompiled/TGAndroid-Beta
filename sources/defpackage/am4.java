@@ -22,12 +22,12 @@ public final class am4 implements bm4 {
     public static final Object l = new Object();
     public final sl4 a;
     public final yl4 b;
-    public final dq4 c;
-    public final klc d;
-    public final b86 e;
+    public final bq4 c;
+    public final blc d;
+    public final z76 e;
     public final Object f;
     public final ExecutorService g;
-    public final nga h;
+    public final fga h;
     public String i;
     public final HashSet j;
     public final ArrayList k;
@@ -36,38 +36,38 @@ public final class am4 implements bm4 {
         new AtomicInteger(1);
     }
 
-    public am4(sl4 sl4Var, g59 g59Var, ExecutorService executorService, nga ngaVar) {
+    public am4(sl4 sl4Var, v49 v49Var, ExecutorService executorService, fga fgaVar) {
         sl4Var.a();
-        yl4 yl4Var = new yl4(sl4Var.a, g59Var);
-        dq4 dq4Var = new dq4(sl4Var);
-        yje yjeVar = yje.E;
-        yje yjeVar2 = yjeVar;
-        if (yjeVar == null) {
+        yl4 yl4Var = new yl4(sl4Var.a, v49Var);
+        bq4 bq4Var = new bq4(sl4Var);
+        rje rjeVar = rje.E;
+        rje rjeVar2 = rjeVar;
+        if (rjeVar == null) {
             ?? obj = new Object();
-            yje.E = obj;
-            yjeVar2 = obj;
+            rje.E = obj;
+            rjeVar2 = obj;
         }
-        klc klcVar = klc.c;
-        if (klcVar == null) {
-            klcVar = new klc(yjeVar2);
-            klc.c = klcVar;
+        blc blcVar = blc.c;
+        if (blcVar == null) {
+            blcVar = new blc(rjeVar2);
+            blc.c = blcVar;
         }
-        b86 b86Var = new b86(new ss2(sl4Var, (byte) 2));
+        z76 z76Var = new z76(new rs2(sl4Var, (byte) 2));
         this.f = new Object();
         this.j = new HashSet();
         this.k = new ArrayList();
         this.a = sl4Var;
         this.b = yl4Var;
-        this.c = dq4Var;
-        this.d = klcVar;
-        this.e = b86Var;
+        this.c = bq4Var;
+        this.d = blcVar;
+        this.e = z76Var;
         this.g = executorService;
-        this.h = ngaVar;
+        this.h = fgaVar;
     }
 
-    public final void a(x8b x8bVar) {
+    public final void a(s8b s8bVar) {
         synchronized (this.f) {
-            this.k.add(x8bVar);
+            this.k.add(s8bVar);
         }
     }
 
@@ -105,31 +105,31 @@ public final class am4 implements bm4 {
     }
 
     public final void c() {
-        qb0 A;
+        qb0 D;
         synchronized (l) {
             sl4 sl4Var = this.a;
             sl4Var.a();
-            i37 c = i37.c(sl4Var.a);
-            A = this.c.A();
-            int i = A.b;
+            w27 d = w27.d(sl4Var.a);
+            D = this.c.D();
+            int i = D.b;
             boolean z = true;
             if (i != 2 && i != 1) {
                 z = false;
             }
             if (z) {
-                String i2 = i(A);
-                dq4 dq4Var = this.c;
-                pb0 a = A.a();
+                String i2 = i(D);
+                bq4 bq4Var = this.c;
+                pb0 a = D.a();
                 a.a = i2;
                 a.b = 3;
-                A = a.a();
-                dq4Var.r(A);
+                D = a.a();
+                bq4Var.v(D);
             }
-            if (c != null) {
-                c.O();
+            if (d != null) {
+                d.N();
             }
         }
-        l(A);
+        l(D);
         this.h.execute(new zl4(this, (byte) 2));
     }
 
@@ -147,8 +147,8 @@ public final class am4 implements bm4 {
         String str4 = sl4Var.c.h;
         String str5 = qb0Var.d;
         yl4 yl4Var = this.b;
-        df1 df1Var = yl4Var.c;
-        if (df1Var.c()) {
+        cf1 cf1Var = yl4Var.c;
+        if (cf1Var.c()) {
             URL a = yl4.a("projects/" + str4 + "/installations/" + str3 + "/authTokens:generate");
             for (int i = 0; i <= 1; i++) {
                 TrafficStats.setThreadStatsTag(32771);
@@ -159,7 +159,7 @@ public final class am4 implements bm4 {
                     c.setDoOutput(true);
                     yl4.h(c);
                     responseCode = c.getResponseCode();
-                    df1Var.e(responseCode);
+                    cf1Var.e(responseCode);
                     if (responseCode >= 200 && responseCode < 300) {
                         z = true;
                     } else {
@@ -218,7 +218,7 @@ public final class am4 implements bm4 {
                         throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
                     }
                 }
-                int F = js8.F(ac0Var.c);
+                int F = zr8.F(ac0Var.c);
                 if (F != 0) {
                     if (F != 1) {
                         if (F == 2) {
@@ -259,7 +259,7 @@ public final class am4 implements bm4 {
             return Tasks.forResult(str);
         }
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new fz4(taskCompletionSource));
+        a(new dz4(taskCompletionSource));
         Task task = taskCompletionSource.getTask();
         this.g.execute(new zl4(this, (byte) 0));
         return task;
@@ -268,7 +268,7 @@ public final class am4 implements bm4 {
     public final Task f() {
         h();
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new wy4(this.d, taskCompletionSource));
+        a(new uy4(this.d, taskCompletionSource));
         Task task = taskCompletionSource.getTask();
         this.g.execute(new zl4(this, (byte) 1));
         return task;
@@ -278,10 +278,10 @@ public final class am4 implements bm4 {
         synchronized (l) {
             sl4 sl4Var = this.a;
             sl4Var.a();
-            i37 c = i37.c(sl4Var.a);
-            this.c.r(qb0Var);
-            if (c != null) {
-                c.O();
+            w27 d = w27.d(sl4Var.a);
+            this.c.v(qb0Var);
+            if (d != null) {
+                d.N();
             }
         }
     }
@@ -289,17 +289,17 @@ public final class am4 implements bm4 {
     public final void h() {
         sl4 sl4Var = this.a;
         sl4Var.a();
-        o5f.g(sl4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        f5f.g(sl4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
         sl4Var.a();
-        o5f.g(sl4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        f5f.g(sl4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
         sl4Var.a();
-        o5f.g(sl4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        f5f.g(sl4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
         sl4Var.a();
         String str = sl4Var.c.b;
-        Pattern pattern = klc.b;
-        o5f.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
+        Pattern pattern = blc.b;
+        f5f.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
         sl4Var.a();
-        o5f.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", klc.b.matcher(sl4Var.c.a).matches());
+        f5f.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", blc.b.matcher(sl4Var.c.a).matches());
     }
 
     public final java.lang.String i(defpackage.qb0 r5) {
@@ -313,16 +313,16 @@ public final class am4 implements bm4 {
         String str = qb0Var.a;
         String str2 = null;
         if (str != null && str.length() == 11) {
-            qr5 qr5Var = (qr5) this.e.get();
-            qr5Var.getClass();
-            String[] strArr = qr5.e;
+            pr5 pr5Var = (pr5) this.e.get();
+            pr5Var.getClass();
+            String[] strArr = pr5.e;
             int length = strArr.length;
             int i = 0;
             while (true) {
                 if (i >= length) {
                     break;
                 }
-                String str3 = (String) qr5Var.a.b(new as8(bh4.q("|T|", qr5Var.b, "|", strArr[i])), null);
+                String str3 = (String) pr5Var.a.b(new qr8(ah4.q("|T|", pr5Var.b, "|", strArr[i])), null);
                 if (str3 != null && !str3.isEmpty()) {
                     if (str3.startsWith("{")) {
                         try {
@@ -345,8 +345,8 @@ public final class am4 implements bm4 {
         sl4Var.a();
         String str6 = sl4Var.c.b;
         yl4 yl4Var = this.b;
-        df1 df1Var = yl4Var.c;
-        if (df1Var.c()) {
+        cf1 cf1Var = yl4Var.c;
+        if (cf1Var.c()) {
             URL a = yl4.a("projects/" + str5 + "/installations");
             for (int i2 = 0; i2 <= 1; i2++) {
                 TrafficStats.setThreadStatsTag(32769);
@@ -359,7 +359,7 @@ public final class am4 implements bm4 {
                     }
                     yl4.g(c, str, str6);
                     responseCode = c.getResponseCode();
-                    df1Var.e(responseCode);
+                    cf1Var.e(responseCode);
                     if (responseCode >= 200 && responseCode < 300) {
                         z = true;
                     } else {
@@ -392,7 +392,7 @@ public final class am4 implements bm4 {
                         throw new d50("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
                     }
                 }
-                int F = js8.F(e.e);
+                int F = zr8.F(e.e);
                 if (F != 0) {
                     if (F == 1) {
                         pb0 a2 = qb0Var.a();
@@ -427,7 +427,7 @@ public final class am4 implements bm4 {
         synchronized (this.f) {
             Iterator it = this.k.iterator();
             while (it.hasNext()) {
-                if (((x8b) it.next()).a(exc)) {
+                if (((s8b) it.next()).a(exc)) {
                     it.remove();
                 }
             }
@@ -438,7 +438,7 @@ public final class am4 implements bm4 {
         synchronized (this.f) {
             Iterator it = this.k.iterator();
             while (it.hasNext()) {
-                if (((x8b) it.next()).b(qb0Var)) {
+                if (((s8b) it.next()).b(qb0Var)) {
                     it.remove();
                 }
             }

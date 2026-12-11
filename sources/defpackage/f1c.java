@@ -1,217 +1,174 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-public final class f1c extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final iwb j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import j$.time.Instant;
+import j$.time.ZoneId;
+import j$.time.format.TextStyle;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class f1c {
+    public static volatile f1c[] e = new f1c[4];
+    public static final Object[] f = new Object[4];
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
 
-    public f1c(Context context, iwb iwbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = iwbVar;
-        textPaint.setTypeface(bm.q1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(bm.M(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public static f1c a(int i) {
-        f1c f1cVar = new f1c(a.b, null);
-        f1cVar.b(i);
-        f1cVar.l = true;
-        return f1cVar;
-    }
-
-    public final void b(int i) {
-        int i2;
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(2131232075).mutate();
-            } else {
-                if (i == 0) {
-                    i2 = 2131232240;
-                } else {
-                    i2 = 2131232241;
-                }
-                Drawable mutate = context.getDrawable(i2).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i3 = this.f;
-            if (i3 >= 1 && i3 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745352, null));
-                }
-            } else if (i3 >= 60 && i3 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745354, null));
-                }
-            } else if (i3 >= 3600 && i3 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745355, null));
-                }
-            } else if (i3 >= 86400 && i3 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745356, null));
-                }
-            } else if (i3 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745351, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i3 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745353, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(kh6.M0(2131745350, null));
-                }
-            }
-            String str = valueOf;
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(bm.M(11.0f));
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > bm.M(13.0f)) {
-                textPaint.setTextSize(bm.M(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > bm.M(13.0f)) {
-                textPaint.setTextSize(bm.M(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                mf4.g(e, true);
-            }
-            invalidateSelf();
+    static {
+        for (int i = 0; i < 4; i++) {
+            f[i] = new Object();
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int M = bm.M(23.0f);
-        int M2 = bm.M(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        int i = -1;
-        TextPaint textPaint = this.a;
-        iwb iwbVar = this.j;
+    public f1c(int i) {
+        this.a = i;
+    }
+
+    public static f1c b(int i) {
+        f1c f1cVar;
+        f1c f1cVar2 = e[i];
+        if (f1cVar2 == null) {
+            synchronized (f[i]) {
+                f1cVar = e[i];
+                if (f1cVar == null) {
+                    f1c[] f1cVarArr = e;
+                    f1c f1cVar3 = new f1c(i);
+                    f1cVarArr[i] = f1cVar3;
+                    f1cVar = f1cVar3;
+                }
+            }
+            return f1cVar;
+        }
+        return f1cVar2;
+    }
+
+    public static String e(TLRPC.TL_timezone tL_timezone, boolean z) {
+        if (tL_timezone == null) {
+            return null;
+        }
+        String str = tL_timezone.name;
         if (z) {
-            textPaint.setColor(-1);
-        } else if (!this.l) {
-            if (!this.k) {
-                paint.setColor(nwb.w0(nwb.s8, iwbVar));
-            }
-            textPaint.setColor(nwb.w0(nwb.A8, iwbVar));
-        } else {
-            textPaint.setColor(nwb.w0(nwb.F8, iwbVar));
+            return str + ", " + f(tL_timezone);
         }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int w0 = nwb.w0(nwb.A8, iwbVar);
-                if (this.h != w0) {
-                    this.h = w0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+        return str;
+    }
+
+    public static String f(TLRPC.TL_timezone tL_timezone) {
+        String str;
+        String str2;
+        int i = tL_timezone.utc_offset;
+        if (i == 0) {
+            return "GMT";
+        }
+        if (i < 0) {
+            str = "-";
+        } else {
+            str = "+";
+        }
+        String concat = "GMT".concat(str);
+        int abs = Math.abs(tL_timezone.utc_offset) / 60;
+        int i2 = abs / 60;
+        int i3 = abs % 60;
+        StringBuilder sb = new StringBuilder(concat);
+        String str3 = "";
+        if (i2 >= 10) {
+            str2 = "";
+        } else {
+            str2 = "0";
+        }
+        sb.append(str2);
+        sb.append(i2);
+        StringBuilder sb2 = new StringBuilder(sb.toString().concat(":"));
+        if (i3 < 10) {
+            str3 = "0";
+        }
+        sb2.append(str3);
+        sb2.append(i3);
+        return sb2.toString();
+    }
+
+    public final TLRPC.TL_timezone a(String str) {
+        if (str != null) {
+            g();
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.d;
+                if (i < arrayList.size()) {
+                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(i);
+                    if (TextUtils.equals(tL_timezone.id, str)) {
+                        return tL_timezone;
+                    }
+                    i++;
+                } else {
+                    return null;
                 }
             }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
-            } else {
-                Rect rect = bm.Q;
-                rect.set(getBounds().centerX() - bm.M(10.5f), getBounds().centerY() - bm.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - bm.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - bm.M(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
-            }
-        }
-        if (this.f != 0 && this.c != null) {
-            if (bm.p != 3.0f) {
-                i = 0;
-            }
-            canvas.save();
-            if (this.m) {
-                canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-                this.c.draw(canvas);
-            } else {
-                canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
-                this.c.draw(canvas);
-            }
-            canvas.restore();
+        } else {
+            return null;
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(23.0f);
+    public final java.lang.String c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f1c.c():java.lang.String");
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(23.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
+    public final String d(String str, boolean z) {
+        String str2;
+        TLRPC.TL_timezone a = a(str);
+        if (a != null) {
+            return e(a, z);
         }
+        ZoneId of = ZoneId.of(str);
+        String str3 = "";
+        if (of == null) {
+            return "";
+        }
+        if (z) {
+            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, jh6.D0().y);
+            str2 = "GMT";
+            if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
+                str2 = "GMT".concat(displayName);
+            }
+        } else {
+            str2 = null;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(of.getId().replace("/", ", ").replace("_", " "));
+        if (str2 != null) {
+            str3 = ", ".concat(str2);
+        }
+        sb.append(str3);
+        return sb.toString();
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public final void g() {
+        if (!this.b && !this.c) {
+            this.b = true;
+            int i = this.a;
+            SharedPreferences sharedPreferences = li7.s1(i).a4;
+            TLRPC.help_timezonesList help_timezoneslist = null;
+            String string = sharedPreferences.getString("timezones", null);
+            int i2 = 0;
+            if (string != null) {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                help_timezoneslist = TLRPC.help_timezonesList.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+            }
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            if (help_timezoneslist != null) {
+                arrayList.addAll(help_timezoneslist.timezones);
+            }
+            ru7.f(i).k(ru7.u3, new Object[0]);
+            TLRPC.TL_help_getTimezonesList tL_help_getTimezonesList = new TLRPC.TL_help_getTimezonesList();
+            if (help_timezoneslist != null) {
+                i2 = help_timezoneslist.hash;
+            }
+            tL_help_getTimezonesList.hash = i2;
+            ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new g1b(this, sharedPreferences, (byte) 15));
+        }
     }
 }

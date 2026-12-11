@@ -1,35 +1,32 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class pz3 extends jte {
-    public final nk a;
+import java.util.List;
+public final class pz3 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public pz3(nk nkVar) {
-        this.a = nkVar;
+    public pz3(List list, int i, Throwable th) {
+        i5f.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
     }
 
     @Override
-    public final void a(Throwable th) {
-        ((tz3) this.a.b).d(th);
-    }
-
-    @Override
-    public final void b(t7d t7dVar) {
-        nk nkVar = this.a;
-        nkVar.c = t7dVar;
-        nkVar.a = new jj2((t7d) nkVar.c, new pl2((byte) 19), ((tz3) nkVar.b).h);
-        tz3 tz3Var = (tz3) nkVar.b;
-        ArrayList arrayList = new ArrayList();
-        tz3Var.a.writeLock().lock();
-        try {
-            tz3Var.c = (byte) 1;
-            arrayList.addAll(tz3Var.b);
-            tz3Var.b.clear();
-            tz3Var.a.writeLock().unlock();
-            tz3Var.d.post(new rz3(arrayList, tz3Var.c, null));
-        } catch (Throwable th) {
-            tz3Var.a.writeLock().unlock();
-            throw th;
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((oz3) arrayList.get(i)).getClass();
+                i++;
+            }
+            return;
+        }
+        while (i < size) {
+            ((oz3) arrayList.get(i)).a();
+            i++;
         }
     }
 }

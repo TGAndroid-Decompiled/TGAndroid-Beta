@@ -1,37 +1,31 @@
 package defpackage;
-public abstract class q86 {
-    public static final int[] a;
+public final class q86 {
+    public static final q86 a;
+    public static final q86 b;
+    public static final q86 c;
+    public static final q86 d;
+    public static final q86 e;
+    public static final q86[] f;
 
     static {
-        int[] iArr = new int[r86.values().length];
-        try {
-            iArr[r86.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            iArr[r86.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[r86.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[r86.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[r86.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[r86.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[r86.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        ?? r0 = new Enum("DESTROYED", 0);
+        a = r0;
+        ?? r1 = new Enum("INITIALIZED", 1);
+        b = r1;
+        ?? r3 = new Enum("CREATED", 2);
+        c = r3;
+        ?? r5 = new Enum("STARTED", 3);
+        d = r5;
+        ?? r7 = new Enum("RESUMED", 4);
+        e = r7;
+        f = new q86[]{r0, r1, r3, r5, r7};
+    }
+
+    public static q86 valueOf(String str) {
+        return (q86) Enum.valueOf(q86.class, str);
+    }
+
+    public static q86[] values() {
+        return (q86[]) f.clone();
     }
 }

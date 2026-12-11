@@ -1,17 +1,8 @@
 package defpackage;
-public final class twd implements sy7 {
-    public static final twd a = new Object();
+public interface twd {
+    public static final int D = 0;
 
     static {
-        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        gwd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", qxe.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", qxe.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", qxe.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

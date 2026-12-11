@@ -1,8 +1,20 @@
 package defpackage;
-
-import android.os.Trace;
-public abstract class y9c {
-    public static boolean a() {
-        return Trace.isEnabled();
-    }
+public final class y9c {
+    public xe3 a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public boolean k;
+    public x9c m;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public long[] f = new long[0];
+    public int[] g = new int[0];
+    public int[] h = new int[0];
+    public long[] i = new long[0];
+    public boolean[] j = new boolean[0];
+    public boolean[] l = new boolean[0];
+    public final o58 n = new o58();
 }

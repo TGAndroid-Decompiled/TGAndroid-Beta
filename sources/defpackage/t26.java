@@ -1,23 +1,12 @@
 package defpackage;
+public interface t26 extends r26, sv4 {
+    boolean isExternal();
 
-import java.util.List;
-import java.util.Map;
-public interface t26 extends s26 {
-    Object call(Object... objArr);
+    boolean isInfix();
 
-    Object callBy(Map map);
+    boolean isInline();
 
-    List getParameters();
+    boolean isOperator();
 
-    y26 getReturnType();
-
-    List getTypeParameters();
-
-    z26 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    boolean isSuspend();
 }

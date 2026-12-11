@@ -6,19 +6,19 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class t51 extends EditTextBoldCursor {
-    public final fm N1;
+    public final em N1;
     public int O1;
     public final ho P1;
-    public final iwb Q1;
+    public final ewb Q1;
 
-    public t51(Activity activity, iwb iwbVar) {
+    public t51(Activity activity, ewb ewbVar) {
         super(activity);
-        this.Q1 = iwbVar;
-        this.N1 = new fm(this);
+        this.Q1 = ewbVar;
+        this.N1 = new em(this);
         ho hoVar = new ho(false, true, true);
         this.P1 = hoVar;
-        hoVar.n(0.2f, 160L, t63.h);
-        hoVar.w(bm.M(15.33f));
+        hoVar.n(0.2f, 160L, r63.h);
+        hoVar.w(am.M(15.33f));
         hoVar.setCallback(this);
         hoVar.b = 5;
     }
@@ -28,11 +28,11 @@ public final class t51 extends EditTextBoldCursor {
         int i;
         super.dispatchDraw(canvas);
         if (this.O1 < 0) {
-            i = nwb.p7;
+            i = jwb.p7;
         } else {
-            i = nwb.P5;
+            i = jwb.P5;
         }
-        int a = this.N1.a(nwb.w0(i, this.Q1), false);
+        int a = this.N1.a(jwb.w0(i, this.Q1), false);
         ho hoVar = this.P1;
         hoVar.u(a);
         hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
@@ -41,7 +41,7 @@ public final class t51 extends EditTextBoldCursor {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(36.0f), 1073741824));
     }
 
     @Override

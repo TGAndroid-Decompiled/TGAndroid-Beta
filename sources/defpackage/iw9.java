@@ -1,58 +1,33 @@
 package defpackage;
+public final class iw9 implements Runnable {
+    public final byte a;
+    public final ww9 b;
+    public final Exception c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class iw9 extends FrameLayout {
-    public final Paint a;
-    public final ky8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
-
-    public iw9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        ky8 ky8Var = new ky8(this, (byte) 1);
-        this.b = ky8Var;
-        this.c = new RectF();
-        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
-        a(paint, 0.2f);
-        a(ky8Var, 1.0f);
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public iw9(ww9 ww9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = ww9Var;
+        this.c = exc;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, getWidth() - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        ww9 ww9Var = this.b;
+        switch (b) {
+            case 0:
+                ww9Var.h(exc);
+                return;
+            case 1:
+                ww9Var.h(exc);
+                return;
+            case 2:
+                ww9Var.h(exc);
+                return;
+            default:
+                ww9Var.h(exc);
+                return;
         }
-        this.e = max;
-        invalidate();
     }
 }

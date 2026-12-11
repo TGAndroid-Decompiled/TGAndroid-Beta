@@ -1,66 +1,43 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.widget.FrameLayout;
 public final class k20 implements Runnable {
     public final byte a;
-    public final wz5 b;
-    public final wz5 c;
+    public final p30 b;
+    public final uz5 c;
 
-    public k20(wz5 wz5Var, wz5 wz5Var2, byte b) {
+    public k20(p30 p30Var, uz5 uz5Var, byte b) {
         this.a = b;
-        this.b = wz5Var;
-        this.c = wz5Var2;
+        this.b = p30Var;
+        this.c = uz5Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        wz5 wz5Var = this.c;
-        wz5 wz5Var2 = this.b;
+        uz5 uz5Var = this.c;
+        p30 p30Var = this.b;
         switch (b) {
             case 0:
-                wz5Var2.N(wz5Var);
+                uz5Var.v();
+                p30Var.E0(1);
                 return;
             case 1:
-                wz5Var2.N(wz5Var);
+                uz5Var.v();
+                p30Var.E0(2);
                 return;
             case 2:
-                wz5Var2.N(wz5Var);
+                uz5Var.v();
+                p30Var.E0(4);
                 return;
             case 3:
-                wz5Var2.N(wz5Var);
-                return;
-            case 4:
-                wz5Var2.N(wz5Var);
-                return;
-            case 5:
-                wz5Var2.N(wz5Var);
-                return;
-            case 6:
-                wz5Var2.N(wz5Var);
-                return;
-            case 7:
-                wz5Var2.N(wz5Var);
-                return;
-            case 8:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                wz5Var2.N(wz5Var);
-                return;
-            case 9:
-                wz5Var2.N(wz5Var);
-                return;
-            case 10:
-                wz5Var2.N(wz5Var);
-                return;
-            case 11:
-                wz5Var2.N(wz5Var);
-                return;
-            case 12:
-                wz5Var2.N(wz5Var);
+                uz5Var.v();
+                p30Var.E0(7);
                 return;
             default:
-                wz5Var2.N(wz5Var);
+                p30Var.J0(true);
+                ku2.u(null, 2131753898, new m41((FrameLayout) p30Var.b, p30Var.H0), 2131624188, 36);
+                uz5Var.v();
                 return;
         }
     }

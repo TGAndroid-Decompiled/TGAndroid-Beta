@@ -1,61 +1,43 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class vdb implements glc {
-    public final byte a;
-    public final reb b;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class vdb implements RequestDelegate {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public vdb(reb rebVar, byte b) {
-        this.a = b;
-        this.b = rebVar;
+    public vdb(meb mebVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
+        this.d = mebVar;
+        this.b = z;
+        this.e = tL_stories_getAllStories;
+        this.c = z2;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        reb rebVar = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                keb kebVar = (keb) obj;
-                HashMap hashMap = rebVar.H;
-                byte b2 = kebVar.e;
-                int i = kebVar.f;
-                long j = kebVar.d;
-                if (b2 == 0 && i > 0) {
-                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
-                    if (hashMap2 != null) {
-                        hashMap2.remove(Integer.valueOf(i));
-                        if (hashMap2.isEmpty()) {
-                            hashMap.remove(Long.valueOf(j));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                HashMap hashMap3 = rebVar.G[b2];
-                if (hashMap3 != null) {
-                    hashMap3.remove(Long.valueOf(j));
-                    return;
-                }
-                return;
-            case 1:
-                rebVar.f = (LongSparseIntArray) obj;
+                am.f3(new s37((meb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
                 return;
             default:
-                TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) obj;
-                rebVar.n = false;
-                if (tL_stories_allStories != null) {
-                    rebVar.a0(tL_stories_allStories, false, true, false);
-                    rebVar.S(false);
-                    rebVar.S(true);
-                    return;
-                }
-                rebVar.p();
-                rebVar.V();
+                am.f3(new jg7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
                 return;
         }
+    }
+
+    public vdb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

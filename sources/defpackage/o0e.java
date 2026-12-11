@@ -1,31 +1,60 @@
 package defpackage;
-public abstract class o0e {
-    public static final int a(qt qtVar, Object obj, int i) {
-        int i2 = qtVar.c;
-        if (i2 == 0) {
-            return -1;
+
+import java.util.Iterator;
+public final class o0e extends cwd {
+    public final transient Object s;
+
+    public o0e(Object obj) {
+        super((byte) 4);
+        this.s = obj;
+    }
+
+    @Override
+    public final nvd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            ttd ttdVar = nvd.n;
+            if (objArr[i] == null) {
+                t8d.i(gp9.k(i, "at index "));
+                return null;
+            }
         }
-        try {
-            int a = at3.a(i2, i, qtVar.a);
-            if (a < 0 || hx5.a(obj, qtVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && qtVar.a[i3] == i) {
-                if (hx5.a(obj, qtVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && qtVar.a[i4] == i; i4--) {
-                if (hx5.a(obj, qtVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            vg.b();
-            return 0;
-        }
+        return nvd.A(1, objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new wxd(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return ah4.y("[", this.s.toString(), "]");
+    }
+
+    @Override
+    public final bic u() {
+        return new wxd(this.s);
     }
 }

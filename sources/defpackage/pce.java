@@ -1,20 +1,17 @@
 package defpackage;
+public final class pce implements fy7 {
+    public static final pce a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pce extends c4 {
-    public static final Parcelable.Creator<pce> CREATOR = new mce((byte) 11);
-    public final int a;
-
-    public pce(int i) {
-        this.a = i;
+    static {
+        gwb.y(gwb.n(wkd.class, new tjd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        r7f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

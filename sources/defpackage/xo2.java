@@ -1,5 +1,5 @@
 package defpackage;
-public final class xo2 implements tv4 {
+public final class xo2 implements rv4 {
     public final byte a;
 
     public xo2(byte b) {
@@ -12,58 +12,58 @@ public final class xo2 implements tv4 {
         switch (this.a) {
             case 0:
                 String str = (String) obj;
-                rz2 rz2Var = (rz2) obj2;
+                oz2 oz2Var = (oz2) obj2;
                 str.getClass();
-                rz2Var.getClass();
+                oz2Var.getClass();
                 if (str.length() == 0) {
-                    return rz2Var.toString();
+                    return oz2Var.toString();
                 }
-                return str + ", " + rz2Var;
+                return str + ", " + oz2Var;
             case 1:
-                tz2 tz2Var = (tz2) obj;
-                rz2 rz2Var2 = (rz2) obj2;
-                tz2Var.getClass();
-                rz2Var2.getClass();
-                tz2 minusKey = tz2Var.minusKey(rz2Var2.getKey());
-                g54 g54Var = g54.a;
-                if (minusKey != g54Var) {
+                qz2 qz2Var = (qz2) obj;
+                oz2 oz2Var2 = (oz2) obj2;
+                qz2Var.getClass();
+                oz2Var2.getClass();
+                qz2 minusKey = qz2Var.minusKey(oz2Var2.getKey());
+                e54 e54Var = e54.a;
+                if (minusKey != e54Var) {
                     pl2 pl2Var = pl2.b;
-                    wz2 wz2Var = (wz2) minusKey.get(pl2Var);
-                    if (wz2Var == null) {
-                        yo2Var = new yo2(rz2Var2, minusKey);
+                    tz2 tz2Var = (tz2) minusKey.get(pl2Var);
+                    if (tz2Var == null) {
+                        yo2Var = new yo2(oz2Var2, minusKey);
                     } else {
-                        tz2 minusKey2 = minusKey.minusKey(pl2Var);
-                        if (minusKey2 == g54Var) {
-                            return new yo2(wz2Var, rz2Var2);
+                        qz2 minusKey2 = minusKey.minusKey(pl2Var);
+                        if (minusKey2 == e54Var) {
+                            return new yo2(tz2Var, oz2Var2);
                         }
-                        yo2Var = new yo2(wz2Var, new yo2(rz2Var2, minusKey2));
+                        yo2Var = new yo2(tz2Var, new yo2(oz2Var2, minusKey2));
                     }
                     return yo2Var;
                 }
-                return rz2Var2;
+                return oz2Var2;
             case 2:
-                rz2 rz2Var3 = (rz2) obj2;
+                oz2 oz2Var3 = (oz2) obj2;
                 return Boolean.valueOf(((Boolean) obj).booleanValue());
             case 3:
-                return ((tz2) obj).plus((rz2) obj2);
+                return ((qz2) obj).plus((oz2) obj2);
             case 4:
-                return ((tz2) obj).plus((rz2) obj2);
+                return ((qz2) obj).plus((oz2) obj2);
             case 5:
-                rz2 rz2Var4 = (rz2) obj2;
+                oz2 oz2Var4 = (oz2) obj2;
                 return Integer.valueOf(((Integer) obj).intValue() + 1);
             case 6:
-                rz2 rz2Var5 = (rz2) obj2;
+                oz2 oz2Var5 = (oz2) obj2;
                 return obj;
             case 7:
                 if (obj == null) {
-                    rz2 rz2Var6 = (rz2) obj2;
+                    oz2 oz2Var6 = (oz2) obj2;
                     return null;
                 }
-                ffc.d();
+                odc.d();
                 return null;
             default:
-                rz2 rz2Var7 = (rz2) obj2;
-                return (tzb) obj;
+                oz2 oz2Var7 = (oz2) obj2;
+                return (ozb) obj;
         }
     }
 }

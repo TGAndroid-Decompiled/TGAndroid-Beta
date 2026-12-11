@@ -1,61 +1,56 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import org.telegram.ui.PhotoViewer;
-public final class hk8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ik8 b;
+public final class hk8 extends cbb {
+    private final Path t0;
+    public boolean u0;
+    public final fn v0;
+    public final PhotoViewer w0;
 
-    public hk8(ik8 ik8Var, byte b) {
-        this.a = b;
-        this.b = ik8Var;
+    public hk8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new fn(this, 0L, 420L, r63.h);
+    }
+
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
+        }
+        invalidate();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ik8 ik8Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) ik8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                fk8 fk8Var = photoViewer.U1;
-                fk8Var.l0 = false;
-                if (fk8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) fk8Var.o0.getLayoutParams()).topMargin = fk8Var.m0;
-                    fk8Var.m0 = -1;
-                    fk8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((PhotoViewer) ik8Var.b).R1.setTranslationY(0.0f);
-                return;
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.t0.addRoundRect(this.n0, am.M(this.r0), am.M(this.r0), direction);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
+        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(jwb.r1(d, -1));
+        }
+        setTextColor(vo2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                fk8 fk8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = fk8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(fk8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        mf4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

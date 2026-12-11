@@ -1,44 +1,65 @@
 package defpackage;
-public final class cb9 {
-    public final ly4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public cb9(ly4 ly4Var, String str, Object[] objArr) {
-        this.a = ly4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class cb9 implements me9 {
+    public final byte a;
+    public final Object b;
+
+    public cb9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final void a(int i, View view) {
+        Boolean bool;
+        s8c s8cVar = (s8c) this.b;
+        ArrayList arrayList = s8cVar.U;
+        if (i >= 0 && i < arrayList.size()) {
+            p8c p8cVar = (p8c) arrayList.get(i);
+            long j = p8cVar.a;
+            if (j != 0) {
+                if (s8cVar.V == j) {
+                    j = 0;
+                }
+                s8cVar.V = j;
             } else {
-                this.d = i | (charAt2 << i2);
-                return;
+                if (p8cVar.b.equals(s8cVar.W)) {
+                    bool = null;
+                } else {
+                    bool = p8cVar.b;
+                }
+                s8cVar.W = bool;
             }
+            am.e0(s8cVar.S, new ahc((byte) 1));
+            s8cVar.l(false);
+            s8cVar.n();
         }
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    private final void b(int i, View view) {
+        TLRPC.StickerSetCovered stickerSetCovered;
+        kec kecVar = (kec) this.b;
+        df9 adapter = kecVar.n.getAdapter();
+        hdb hdbVar = kecVar.w;
+        if (adapter == hdbVar) {
+            stickerSetCovered = (TLRPC.StickerSetCovered) hdbVar.L.get(i);
+        } else {
+            jec jecVar = kecVar.s;
+            if (i < jecVar.x) {
+                stickerSetCovered = (TLRPC.StickerSetCovered) jecVar.f.get(i);
+            } else {
+                stickerSetCovered = null;
+            }
         }
-        if ((i & 4) == 4) {
-            return 3;
+        if (stickerSetCovered != null) {
+            kecVar.b(stickerSetCovered.set, null);
         }
-        return 2;
+    }
+
+    @Override
+    public final void d(int r26, android.view.View r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cb9.d(int, android.view.View):void");
     }
 }

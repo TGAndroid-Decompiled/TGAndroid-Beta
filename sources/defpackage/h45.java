@@ -4,20 +4,20 @@ import android.graphics.RectF;
 import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class h45 implements h87 {
-    public final nh0 a;
-    public final im0 b;
-    public final iwb c;
+public final class h45 implements v77 {
+    public final oh0 a;
+    public final jm0 b;
+    public final ewb c;
     public final int d;
     public FrameLayout e;
     public View f;
-    public gua h;
+    public zta h;
     public boolean n;
 
-    public h45(nh0 nh0Var, im0 im0Var, iwb iwbVar, int i) {
-        this.a = nh0Var;
-        this.b = im0Var;
-        this.c = iwbVar;
+    public h45(oh0 oh0Var, jm0 jm0Var, ewb ewbVar, int i) {
+        this.a = oh0Var;
+        this.b = jm0Var;
+        this.c = ewbVar;
         this.d = i;
     }
 
@@ -27,10 +27,10 @@ public final class h45 implements h87 {
     }
 
     @Override
-    public final void b(gua guaVar, t7 t7Var) {
+    public final void b(zta ztaVar, t7 t7Var) {
         boolean z;
         int i = 0;
-        if (guaVar != null) {
+        if (ztaVar != null) {
             z = true;
         } else {
             z = false;
@@ -50,9 +50,9 @@ public final class h45 implements h87 {
         return true;
     }
 
-    public final boolean d(FrameLayout frameLayout, View view, gua guaVar, wz5 wz5Var) {
+    public final boolean d(FrameLayout frameLayout, View view, zta ztaVar, uz5 uz5Var) {
         FrameLayout frameLayout2;
-        if (guaVar == null || guaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(wz5Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+        if (ztaVar == null || ztaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(uz5Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
             return false;
         }
         if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
@@ -60,9 +60,9 @@ public final class h45 implements h87 {
         }
         this.e = frameLayout;
         this.f = view;
-        this.h = guaVar;
-        wz5Var.p = new ky0(guaVar, (byte) 2);
-        guaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) wz5Var.H);
+        this.h = ztaVar;
+        uz5Var.p = new ky0(ztaVar, (byte) 2);
+        ztaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) uz5Var.H);
         return true;
     }
 
@@ -83,11 +83,11 @@ public final class h45 implements h87 {
 
     @Override
     public final int getButtonsGlassBackgroundColor() {
-        return this.b.Z1();
+        return this.b.b2();
     }
 
     @Override
-    public final im0 getButtonsGlassColorProvider() {
+    public final jm0 getButtonsGlassColorProvider() {
         return this.b;
     }
 
@@ -107,7 +107,7 @@ public final class h45 implements h87 {
     }
 
     @Override
-    public final im0 getMenuGlassColorProvider() {
+    public final jm0 getMenuGlassColorProvider() {
         return this.b;
     }
 
@@ -122,13 +122,23 @@ public final class h45 implements h87 {
     }
 
     @Override
-    public final iwb getMenuResourcesProvider() {
+    public final ewb getMenuResourcesProvider() {
         return this.c;
     }
 
     @Override
     public final int getMenuRise() {
-        return bm.M(8.0f);
+        return am.M(8.0f);
+    }
+
+    @Override
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftY() {
+        return 0;
     }
 
     @Override
@@ -137,7 +147,7 @@ public final class h45 implements h87 {
     }
 
     @Override
-    public final gua getOpenMenuOverlay() {
+    public final zta getOpenMenuOverlay() {
         if (this.n) {
             return this.h;
         }
@@ -160,10 +170,10 @@ public final class h45 implements h87 {
     }
 
     @Override
-    public final qm0 k(gua guaVar) {
-        qm0 c = this.a.e.c(guaVar, null, false);
+    public final rm0 k(zta ztaVar) {
+        rm0 c = this.a.e.c(ztaVar, null, false);
         c.q(this.b);
-        js8.r(c, bm.M(23.0f), 6.0f);
+        zr8.r(c, am.M(23.0f), 6.0f);
         return c;
     }
 

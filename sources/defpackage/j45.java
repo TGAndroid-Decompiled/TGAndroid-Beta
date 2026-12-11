@@ -10,7 +10,7 @@ public final class j45 {
             this.b = z;
             return;
         }
-        jh6.j("distance must be >= 0");
+        ih6.i("distance must be >= 0");
         throw null;
     }
 }

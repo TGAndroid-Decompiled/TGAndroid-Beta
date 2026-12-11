@@ -1,30 +1,3 @@
 package defpackage;
-public final class qy5 implements Runnable {
-    public final byte a;
-    public final n7 b;
-
-    public qy5(n7 n7Var, byte b) {
-        this.a = b;
-        this.b = n7Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        n7 n7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.H3(n7Var);
-                return;
-            case 1:
-                bm.H3(n7Var);
-                return;
-            case 2:
-                bm.H3(n7Var);
-                return;
-            default:
-                bm.H3(n7Var);
-                return;
-        }
-    }
+public final class qy5 extends he3 {
 }

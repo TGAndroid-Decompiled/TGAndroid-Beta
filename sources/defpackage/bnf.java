@@ -1,22 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.widget.RemoteViews;
-public final class bnf extends c4 {
-    public static final Parcelable.Creator<bnf> CREATOR = new ydf((byte) 17);
-    public String[] a;
-    public int[] b;
-    public RemoteViews c;
-    public byte[] d;
+import java.util.HashMap;
+public abstract class bnf {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = r7f.r(parcel, 20293);
-        r7f.m(parcel, 1, this.a);
-        r7f.g(parcel, 2, this.b);
-        r7f.k(parcel, 3, this.c, i);
-        r7f.c(parcel, 4, this.d);
-        r7f.s(parcel, r);
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i < 10) {
+                b.put(strArr[i], Integer.valueOf(i));
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

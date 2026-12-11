@@ -1,15 +1,7 @@
 package defpackage;
 
-import java.net.Socket;
-public final class w7d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
-
-    public w7d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
-    }
+import android.net.Uri;
+import android.webkit.WebView;
+public interface w7d {
+    void h(WebView webView, ny nyVar, Uri uri, boolean z, r06 r06Var);
 }

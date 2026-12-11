@@ -1,301 +1,231 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class wqa extends gf9 {
-    public int F;
-    public final kra H;
-    public final Context c;
-    public final int d;
-    public boolean r;
-    public String x;
-    public bd9 y;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public boolean s = false;
-    public int w = 0;
-    public int E = -1;
-    public final jea G = new jea(this, (byte) 11);
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class wqa implements nu7 {
+    public boolean E;
+    public final k7d F;
+    public boolean f;
+    public boolean h;
+    public final tqa[] n;
+    public final long r;
+    public final long s;
+    public long w;
+    public final e x;
+    public int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public int[] b = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] c = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] d = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] e = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final ArrayList y = new ArrayList();
 
-    public wqa(kra kraVar, Context context) {
-        this.H = kraVar;
-        this.c = context;
-        this.d = kraVar.y1.getCurrentAccount();
-        C(true);
-    }
+    public wqa(e eVar) {
+        int i;
+        TLRPC.ChatFull N0;
+        this.x = eVar;
+        if (eVar instanceof r02) {
+            r02 r02Var = (r02) eVar;
+            long a = r02Var.a();
+            this.r = a;
+            this.w = r02Var.N();
+            this.s = r02Var.c();
+            if (a != eVar.getUserConfig().e()) {
+                eVar.getMessagesController().F1().f(a, new xkc(this) {
+                    public final wqa b;
 
-    @Override
-    public final boolean D(ig9 ig9Var) {
-        return true;
-    }
-
-    public final void E(bd9 bd9Var, String str) {
-        long j;
-        String str2;
-        if (TextUtils.equals(str, this.x)) {
-            bd9 bd9Var2 = this.y;
-            if (bd9Var2 == null) {
-                if (bd9Var == null) {
-                    return;
-                }
-            } else if (bd9Var2.equals(bd9Var)) {
-                return;
-            }
-        }
-        this.x = str;
-        this.y = bd9Var;
-        int i = this.E;
-        int i2 = this.d;
-        if (i >= 0) {
-            ConnectionsManager.getInstance(i2).cancelRequest(this.E, true);
-            this.E = -1;
-        }
-        this.n.clear();
-        this.h.clear();
-        this.f.clear();
-        int i3 = 0;
-        this.w = 0;
-        this.s = false;
-        this.r = true;
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        if (this.y == null) {
-            k1a F1 = xi7.s1(i2).F1();
-            int i4 = F1.a;
-            ArrayList arrayList2 = F1.j;
-            ArrayList arrayList3 = new ArrayList();
-            if (!TextUtils.isEmpty(str)) {
-                String L3 = bm.L3(str.toLowerCase());
-                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                    j1a j1aVar = (j1a) arrayList2.get(i5);
-                    long j2 = j1aVar.a;
-                    String str3 = null;
-                    if (j2 == 2666000) {
-                        str2 = kh6.M0(2131754237, null);
-                    } else if (j2 == njc.h(i4).e()) {
-                        str2 = kh6.M0(2131748038, null);
-                        str3 = kh6.M0(2131745565, null);
-                    } else if (j1aVar.a >= 0) {
-                        str2 = bkc.r(xi7.s1(i4).X1(Long.valueOf(j1aVar.a)));
-                    } else {
-                        TLRPC.Chat M0 = xi7.s1(i4).M0(Long.valueOf(-j1aVar.a));
-                        if (M0 != null) {
-                            str2 = M0.title;
-                        } else {
-                            str2 = "";
-                        }
+                    {
+                        this.b = this;
                     }
-                    if (str2 != null) {
-                        String L32 = bm.L3(str2.toLowerCase());
-                        if (!L32.startsWith(L3) && !L32.contains(" ".concat(L3))) {
-                            if (str3 != null) {
-                                String L33 = bm.L3(str3.toLowerCase());
-                                if (L33.startsWith(L3) || L33.contains(" ".concat(L3))) {
-                                    arrayList3.add(j1aVar);
+
+                    @Override
+                    public final void a(Object obj) {
+                        byte b = r2;
+                        int i2 = 0;
+                        wqa wqaVar = this.b;
+                        Boolean bool = (Boolean) obj;
+                        switch (b) {
+                            case 0:
+                                ArrayList arrayList = wqaVar.y;
+                                boolean booleanValue = bool.booleanValue();
+                                wqaVar.f = booleanValue;
+                                wqaVar.h = true;
+                                if (booleanValue) {
+                                    int size = arrayList.size();
+                                    while (i2 < size) {
+                                        ((xqa) arrayList.get(i2)).R();
+                                        i2++;
+                                    }
+                                    return;
                                 }
-                            }
-                        } else {
-                            arrayList3.add(j1aVar);
+                                return;
+                            default:
+                                ArrayList arrayList2 = wqaVar.y;
+                                boolean booleanValue2 = bool.booleanValue();
+                                wqaVar.f = booleanValue2;
+                                wqaVar.h = true;
+                                if (booleanValue2) {
+                                    int size2 = arrayList2.size();
+                                    while (i2 < size2) {
+                                        ((xqa) arrayList2.get(i2)).R();
+                                        i2++;
+                                    }
+                                    return;
+                                }
+                                return;
                         }
                     }
+                });
+            }
+        } else if (eVar instanceof ProfileActivity) {
+            ProfileActivity profileActivity = (ProfileActivity) eVar;
+            if (profileActivity.h1) {
+                this.r = profileActivity.getUserConfig().e();
+                this.s = profileActivity.a();
+            } else {
+                long a2 = profileActivity.a();
+                this.r = a2;
+                this.s = profileActivity.g1;
+                TLRPC.ChatFull chatFull = profileActivity.v2;
+                if (chatFull != null) {
+                    c(chatFull);
+                }
+                if (a2 != eVar.getUserConfig().e()) {
+                    eVar.getMessagesController().F1().f(a2, new xkc(this) {
+                        public final wqa b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void a(Object obj) {
+                            byte b = r2;
+                            int i2 = 0;
+                            wqa wqaVar = this.b;
+                            Boolean bool = (Boolean) obj;
+                            switch (b) {
+                                case 0:
+                                    ArrayList arrayList = wqaVar.y;
+                                    boolean booleanValue = bool.booleanValue();
+                                    wqaVar.f = booleanValue;
+                                    wqaVar.h = true;
+                                    if (booleanValue) {
+                                        int size = arrayList.size();
+                                        while (i2 < size) {
+                                            ((xqa) arrayList.get(i2)).R();
+                                            i2++;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    ArrayList arrayList2 = wqaVar.y;
+                                    boolean booleanValue2 = bool.booleanValue();
+                                    wqaVar.f = booleanValue2;
+                                    wqaVar.h = true;
+                                    if (booleanValue2) {
+                                        int size2 = arrayList2.size();
+                                        while (i2 < size2) {
+                                            ((xqa) arrayList2.get(i2)).R();
+                                            i2++;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
                 }
             }
-            arrayList.addAll(arrayList3);
+        } else if (eVar instanceof zr6) {
+            this.r = ((zr6) eVar).e;
+        } else if (eVar instanceof am3) {
+            this.r = eVar.getUserConfig().e();
         }
-        while (true) {
-            eqa[] eqaVarArr = this.H.n0;
-            if (i3 >= eqaVarArr.length) {
-                break;
+        if (this.w == 0 && fi3.y(this.r) && (N0 = eVar.getMessagesController().N0(-this.r)) != null) {
+            long j = N0.migrated_from_chat_id;
+            if (j != 0) {
+                this.w = -j;
             }
-            eqa eqaVar = eqaVarArr[i3];
-            if (eqaVar.F == 11) {
-                eqaVar.w.e(true, true);
-            }
-            i3++;
         }
-        if (this.y == null) {
-            f();
-        }
-        jea jeaVar = this.G;
-        bm.r(jeaVar);
-        if (this.y != null) {
-            j = 60;
-        } else {
-            j = 600;
-        }
-        bm.g3(jeaVar, j);
-    }
-
-    public final void F() {
-        if (TextUtils.isEmpty(this.x) && this.y == null) {
-            this.r = false;
-            return;
-        }
-        TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-        int i = this.d;
-        tL_messages_search.peer = xi7.s1(i).j1(njc.h(i).e());
-        tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        tL_messages_search.q = this.x;
-        bd9 bd9Var = this.y;
-        if (bd9Var != null) {
-            tL_messages_search.flags |= 8;
-            tL_messages_search.saved_reaction.add(bd9Var.g());
-        }
-        ArrayList arrayList = this.h;
-        if (arrayList.size() > 0) {
-            tL_messages_search.offset_id = ((pa7) k10.g(1, arrayList)).f1();
-        }
-        tL_messages_search.limit = 10;
-        this.s = false;
-        int i2 = this.F + 1;
-        this.F = i2;
-        qz8 qz8Var = new qz8(this, i2, tL_messages_search, (byte) 12);
-        if (this.y != null) {
-            ml7 a0 = ml7.a0(i);
-            a0.a.b(new zk7(a0, this.x, 0L, this.y.g(), 100, this.n.size(), false, new q75(this, qz8Var, (byte) 2)));
-            return;
-        }
-        qz8Var.run();
-    }
-
-    public final void G(boolean z) {
-        ArrayList arrayList;
-        CharSequence a0;
-        CharSequence charSequence;
-        eqa[] eqaVarArr = this.H.n0;
-        ArrayList arrayList2 = this.f;
-        arrayList2.clear();
-        HashSet hashSet = new HashSet();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList3 = this.h;
-            if (i >= arrayList3.size()) {
-                break;
-            }
-            pa7 pa7Var = (pa7) arrayList3.get(i);
-            if (pa7Var != null && !hashSet.contains(Integer.valueOf(pa7Var.f1()))) {
-                hashSet.add(Integer.valueOf(pa7Var.f1()));
-                arrayList2.add(pa7Var);
-            }
-            i++;
-        }
+        this.n = new tqa[9];
         int i2 = 0;
         while (true) {
-            arrayList = this.n;
-            if (i2 >= arrayList.size()) {
+            tqa[] tqaVarArr = this.n;
+            if (i2 >= tqaVarArr.length) {
                 break;
             }
-            pa7 pa7Var2 = (pa7) arrayList.get(i2);
-            if (pa7Var2 != null && !hashSet.contains(Integer.valueOf(pa7Var2.f1()))) {
-                hashSet.add(Integer.valueOf(pa7Var2.f1()));
-                arrayList2.add(pa7Var2);
+            tqaVarArr[i2] = new tqa();
+            tqa tqaVar = this.n[i2];
+            if (fi3.B(this.r)) {
+                i = Integer.MIN_VALUE;
+            } else {
+                i = Integer.MAX_VALUE;
             }
+            tqaVar.j[0] = i;
+            this.n[i2].j[1] = Integer.MAX_VALUE;
             i2++;
         }
-        if (!z || !arrayList.isEmpty()) {
-            for (int i3 = 0; i3 < eqaVarArr.length; i3++) {
-                if (eqaVarArr[i3].F == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
-                    dya dyaVar = eqaVarArr[i3].w.d;
-                    if (this.y != null && TextUtils.isEmpty(this.x)) {
-                        String M0 = kh6.M0(2131747834, null);
-                        bd9 bd9Var = this.y;
-                        Paint.FontMetricsInt fontMetricsInt = eqaVarArr[i3].w.d.getPaint().getFontMetricsInt();
-                        if (!TextUtils.isEmpty(bd9Var.f)) {
-                            charSequence = bd9Var.f;
-                        } else {
-                            SpannableString spannableString = new SpannableString("😀");
-                            spannableString.setSpan(new bn(bd9Var.g, fontMetricsInt), 0, spannableString.length(), 17);
-                            charSequence = spannableString;
-                        }
-                        a0 = bm.J2(M0, charSequence, "%s");
-                    } else {
-                        a0 = kh6.a0(null, null, 2131747836, this.x);
-                    }
-                    dyaVar.setText(a0);
-                    eqaVarArr[i3].w.f.setVisibility(8);
-                    eqaVarArr[i3].w.e(false, true);
-                }
+        a();
+        e eVar2 = this.x;
+        if (eVar2 == null) {
+            this.F = null;
+            return;
+        }
+        ru7 notificationCenter = eVar2.getNotificationCenter();
+        notificationCenter.getClass();
+        k7d k7dVar = new k7d(notificationCenter, this);
+        k7dVar.b(ru7.Z);
+        k7dVar.b(ru7.Y);
+        k7dVar.b(1);
+        k7dVar.b(ru7.J);
+        k7dVar.b(ru7.X);
+        k7dVar.b(ru7.v);
+        k7dVar.b(ru7.o0);
+        k7dVar.b(ru7.V);
+        k7dVar.b(ru7.a2);
+        k7dVar.b(ru7.C5);
+        k7dVar.b(ru7.j3);
+        this.F = k7dVar;
+    }
+
+    public final void a() {
+        e eVar = this.x;
+        if (eVar != null) {
+            rx6 mediaDataController = eVar.getMediaDataController();
+            long j = this.s;
+            mediaDataController.g0(this.r, eVar.getClassGuid(), j);
+            if (this.w != 0) {
+                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
             }
         }
-        f();
     }
 
-    @Override
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        int hash;
-        if (i >= 0) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                hash = Objects.hash(1, Long.valueOf(((j1a) arrayList.get(i)).a));
-            } else {
-                i -= arrayList.size();
-                ArrayList arrayList2 = this.f;
-                if (i < arrayList2.size()) {
-                    hash = Objects.hash(2, Long.valueOf(((pa7) arrayList2.get(i)).Q1()), Integer.valueOf(((pa7) arrayList2.get(i)).f1()));
-                }
+    public final void b(e eVar) {
+        if (eVar == this.x) {
+            this.y.clear();
+            k7d k7dVar = this.F;
+            if (k7dVar != null) {
+                k7dVar.a();
             }
-            return hash;
         }
-        return i;
     }
 
-    @Override
-    public final int d(int i) {
-        return 23;
-    }
-
-    @Override
-    public final void t(ig9 ig9Var, int i) {
-        boolean z;
-        if (i >= 0) {
-            View view = ig9Var.a;
-            if (view instanceof yh3) {
-                yh3 yh3Var = (yh3) view;
-                if (i + 1 < b()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                yh3Var.s2 = z;
-                ArrayList arrayList = this.e;
-                if (i < arrayList.size()) {
-                    j1a j1aVar = (j1a) arrayList.get(i);
-                    yh3Var.d0(j1aVar.a, j1aVar.d, j1aVar.c(), false, false);
-                    return;
-                }
-                int size = i - arrayList.size();
-                ArrayList arrayList2 = this.f;
-                if (size < arrayList2.size()) {
-                    pa7 pa7Var = (pa7) arrayList2.get(size);
-                    yh3Var.d0(pa7Var.Q1(), pa7Var, pa7Var.k.date, false, false);
-                }
+    public final void c(TLRPC.ChatFull chatFull) {
+        e eVar = this.x;
+        if (eVar != null && chatFull != null) {
+            long j = chatFull.migrated_from_chat_id;
+            if (j != 0 && this.w == 0) {
+                this.w = -j;
+                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
             }
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        kra kraVar = this.H;
-        tn3 tn3Var = new tn3(null, this.c, true, kraVar.y1.getCurrentAccount(), kraVar.I1);
-        tn3Var.setDialogCellDelegate(kraVar);
-        tn3Var.r0 = true;
-        lxb.h(nwb.d6, kraVar.I1, tn3Var);
-        return new ig9(tn3Var);
+    public final void didReceivedNotification(int r27, int r28, java.lang.Object... r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wqa.didReceivedNotification(int, int, java.lang.Object[]):void");
     }
 }

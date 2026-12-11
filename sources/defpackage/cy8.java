@@ -1,55 +1,52 @@
 package defpackage;
 
-import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class cy8 implements q7, h80 {
-    public final ProfileActivity a;
+public final class cy8 implements lf2 {
+    public final TLRPC.Chat a;
+    public final of2 b;
+    public final ProfileActivity c;
 
-    public cy8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public cy8(ProfileActivity profileActivity, TLRPC.Chat chat, of2 of2Var) {
+        this.c = profileActivity;
+        this.a = chat;
+        this.b = of2Var;
     }
 
     @Override
-    public final void B() {
-        this.a.presentFragment(new e80());
-        dismiss();
-    }
-
-    @Override
-    public final void X() {
-        RectF rectF = ProfileActivity.s7;
-        j2a.d(new mq8(this.a, (byte) 5));
-    }
-
-    @Override
-    public final void dismiss() {
-        this.a.T0.U(null, null);
-    }
-
-    @Override
-    public final void l(int i, int i2) {
-        int i3;
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().W4(i, a);
-        if (profileActivity.w2 == null && profileActivity.v2 == null) {
-            return;
-        }
+    public final void a(TLRPC.User user) {
+        int i;
+        ProfileActivity profileActivity = this.c;
         UndoView undoView = profileActivity.M;
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
-        TLRPC.UserFull userFull = profileActivity.w2;
-        if (userFull != null) {
-            i3 = userFull.ttl_period;
+        long j = -profileActivity.f1;
+        if (profileActivity.F2.megagroup) {
+            i = 10;
         } else {
-            i3 = profileActivity.v2.ttl_period;
+            i = 9;
         }
-        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
+        undoView.m(j, user, i);
     }
 
     @Override
-    public final void r() {
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
+            of2 of2Var = this.b;
+            if (of2Var.R && of2Var.getParentLayout() != null) {
+                for (e eVar : of2Var.getParentLayout().getFragmentStack()) {
+                    if (eVar instanceof fh1) {
+                        fh1 fh1Var = (fh1) eVar;
+                        fh1Var.a1();
+                        am.f3(new p98(fh1Var, X1, chat, (byte) 16));
+                        return;
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,150 +1,92 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class vt8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public xw8 f;
-    public ww8 g;
-    public int h;
+public final class vt8 extends FrameLayout {
+    public float a;
+    public final ut8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final is8 w;
 
-    public vt8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public vt8(is8 is8Var, Context context) {
+        super(context);
+        this.w = is8Var;
+        this.f = true;
+        ut8 ut8Var = new ut8(this, context);
+        this.b = ut8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(ut8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(ut8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(ut8Var, b1f.e(-1, -2, 21));
     }
 
-    public final void a() {
-        xw8 xw8Var = this.f;
-        if (xw8Var != null && this.g == null) {
-            ArrayList arrayList = xw8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ww8 ww8Var = (ww8) obj;
-                String str = ((vw8) ww8Var.b.b.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = ww8Var;
-                        return;
-                    }
+    public final void a(boolean z, boolean z2, boolean z3) {
+        float f;
+        boolean z4 = this.e;
+        ut8 ut8Var = this.b;
+        float f2 = 0.0f;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                if (z2) {
+                    f = 1.0f;
                 } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = ww8Var;
-                        return;
-                    }
+                    f = 0.0f;
                 }
+                this.h = f;
             }
+            ut8Var.invalidate();
         }
-    }
-
-    public final String b() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                ww8 ww8Var = this.g;
-                if (ww8Var == null) {
-                    return "";
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                if (z) {
+                    f2 = 1.0f;
                 }
-                return ((vw8) ww8Var.b.b.get(0)).c;
+                this.n = f2;
             }
-            return "";
+            ut8Var.invalidate();
         }
-        return tL_premiumSubscriptionOption.currency;
     }
 
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
     }
 
-    public final String d() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            lj0.h();
-            return lj0.f(b(), 6, g(), false);
-        }
-        return lj0.h().e(g(), b());
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
     }
 
-    public final String e() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            lj0.h();
-            return lj0.f(b(), 6, h(), false);
-        }
-        return lj0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            lj0.h();
-            return lj0.f(b(), 6, i(), false);
-        }
-        return lj0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                ww8 ww8Var = this.g;
-                if (ww8Var == null) {
-                    return 0L;
-                }
-                return ((vw8) ww8Var.b.b.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.t3 * 0.6f);
+        ut8 ut8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = ut8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = ut8Var.getLayoutParams();
+        int M = i3 - am.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

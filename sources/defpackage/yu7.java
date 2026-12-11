@@ -1,10 +1,46 @@
 package defpackage;
-public final class yu7 {
-    public final int a;
-    public final Object[] b;
 
-    public yu7(int i, Object[] objArr) {
-        this.a = i;
-        this.b = objArr;
+import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+public final class yu7 extends nv7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
+
+    @Override
+    public final void b(z41 z41Var) {
+        Context context = (Context) z41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                xu7.a(bigContentTitle, pye.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
+        }
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                wu7.a(bigContentTitle, pye.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            xu7.c(bigContentTitle, false);
+            xu7.b(bigContentTitle, null);
+        }
+    }
+
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

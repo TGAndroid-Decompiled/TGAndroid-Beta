@@ -1,33 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class o9c extends Drawable {
-    public Paint a;
-    public RectF b;
+import android.animation.ValueAnimator;
+public final class o9c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final q9c b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
+    public o9c(q9c q9cVar, byte b) {
+        this.a = b;
+        this.b = q9cVar;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        q9c q9cVar = this.b;
+        switch (b) {
+            case 0:
+                q9cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q9cVar.h();
+                q9cVar.g();
+                return;
+            default:
+                q9cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                q9cVar.h.invalidate();
+                return;
+        }
     }
 }

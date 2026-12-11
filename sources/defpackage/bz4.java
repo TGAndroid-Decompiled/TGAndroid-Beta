@@ -1,6 +1,8 @@
 package defpackage;
-public final class bz4 extends az4 {
-    public bz4(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_INTERRUPTED");
+public final class bz4 {
+    public final k43 a;
+
+    public bz4(k43 k43Var) {
+        this.a = k43Var;
     }
 }

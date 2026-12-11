@@ -1,26 +1,35 @@
 package defpackage;
-public enum a4c extends g5c {
+public enum a4c extends a5c {
     public a4c() {
-        super("SelfClosingStartTag", 41);
+        super("CommentEndDash", 47);
     }
 
     @Override
-    public final void c(q2c q2cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        b3c b3cVar = g5c.a;
-        if (d != '>') {
-            if (d != 65535) {
-                q2cVar.m(this);
-                ul1Var.q();
-                q2cVar.c = g5c.X;
+    public final void c(k2c k2cVar, rl1 rl1Var) {
+        a2c a2cVar = k2cVar.n;
+        char d = rl1Var.d();
+        z3c z3cVar = a5c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != 65535) {
+                    StringBuilder sb = a2cVar.e;
+                    sb.append('-');
+                    sb.append(d);
+                    k2cVar.c = z3cVar;
+                    return;
+                }
+                k2cVar.l(this);
+                k2cVar.i();
+                k2cVar.c = a5c.a;
                 return;
             }
-            q2cVar.l(this);
-            q2cVar.c = b3cVar;
+            k2cVar.c = a5c.m0;
             return;
         }
-        q2cVar.i.l = true;
-        q2cVar.k();
-        q2cVar.c = b3cVar;
+        k2cVar.m(this);
+        StringBuilder sb2 = a2cVar.e;
+        sb2.append('-');
+        sb2.append((char) 65533);
+        k2cVar.c = z3cVar;
     }
 }

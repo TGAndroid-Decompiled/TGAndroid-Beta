@@ -1,11 +1,17 @@
 package defpackage;
+public final class dcf implements fy7 {
+    public static final dcf a = new Object();
 
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class dcf {
-    public static boolean a() {
-        if (xi7.e1().getBoolean("asr_live_text", true) && DictationAsr.N()) {
-            return true;
+    static {
+        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

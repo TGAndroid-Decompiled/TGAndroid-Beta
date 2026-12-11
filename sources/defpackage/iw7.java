@@ -1,81 +1,22 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
-public final class iw7 {
-    public static String d;
-    public static hw7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class iw7 implements Runnable {
+    public final byte a;
+    public final pw7 b;
+    public final LongSparseIntArray c;
+    public final ArrayList d;
 
-    public iw7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
+    public iw7(pw7 pw7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = pw7Var;
+        this.c = longSparseIntArray;
+        this.d = arrayList;
     }
 
-    public static iw7 c(Context context) {
-        return new iw7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return ti0.a(this.b);
-        }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
-    }
-
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
-            ew7 ew7Var = new ew7(this.a.getPackageName(), i, str, notification);
-            synchronized (f) {
-                hw7 hw7Var = g;
-                if (hw7Var == null) {
-                    hw7Var = new hw7(this.a.getApplicationContext());
-                    g = hw7Var;
-                }
-                hw7Var.b.obtainMessage(0, ew7Var).sendToTarget();
-            }
-            this.b.cancel(str, i);
-            return;
-        }
-        this.b.notify(str, i, notification);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iw7.run():void");
     }
 }

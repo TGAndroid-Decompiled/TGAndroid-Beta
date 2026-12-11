@@ -1,80 +1,84 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.ui.PhotoViewer;
-public final class vj8 extends VideoPlayerRewinder {
-    public final PhotoViewer a;
+public final class vj8 extends l46 {
+    public boolean S1;
+    public final PhotoViewer T1;
 
-    public vj8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+    public vj8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, nt6 nt6Var, kh8 kh8Var, ewb ewbVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, nt6Var, kh8Var, ewbVar);
+        this.T1 = photoViewer;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        gp4 gp4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.h1(obtain);
-        photoViewer.A1.d(false);
-        nm8 nm8Var = photoViewer.W8;
-        if (nm8Var != null && (gp4Var = nm8Var.e) != null) {
-            gp4Var.I.d(false);
-        }
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.T1.f0;
     }
 
     @Override
-    public final void onRewindStart(boolean z) {
-        gp4 gp4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
-        photoViewer.f0.invalidate();
-        nm8 nm8Var = photoViewer.W8;
-        if (nm8Var != null && (gp4Var = nm8Var.e) != null) {
-            knc kncVar = gp4Var.I;
-            kncVar.c(false);
-            kncVar.b(z2);
-            kncVar.d(true);
-            ep4 ep4Var = gp4Var.q;
-            if (ep4Var != null) {
-                ep4Var.invalidate();
-            }
-            yo4 yo4Var = gp4Var.o;
-            if (yo4Var != null) {
-                yo4Var.invalidate();
-            }
+    public final long getCaptionsTrimEnd() {
+        PhotoViewer photoViewer = this.T1;
+        yi8 yi8Var = photoViewer.Z7;
+        if (yi8Var == null) {
+            return 0L;
         }
+        return yi8Var.getRightProgress() * ((float) photoViewer.z0());
     }
 
     @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        gp4 gp4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
-        if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
+    public final long getCaptionsTrimStart() {
+        PhotoViewer photoViewer = this.T1;
+        yi8 yi8Var = photoViewer.Z7;
+        if (yi8Var == null) {
+            return 0L;
         }
-        nm8 nm8Var = photoViewer.W8;
-        if (nm8Var != null && (gp4Var = nm8Var.e) != null) {
-            gp4Var.I.e(0L);
+        return yi8Var.getLeftProgress() * ((float) photoViewer.z0());
+    }
+
+    @Override
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.T1;
+        if (photoViewer.s1 && photoViewer.d5 != null && (i = photoViewer.d2) != 1 && i != 11) {
+            return new File(photoViewer.d5);
+        }
+        return null;
+    }
+
+    @Override
+    public final long getCaptionsVideoPosition() {
+        tnc tncVar = this.T1.G2;
+        if (tncVar != null) {
+            return tncVar.S();
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int getPKeyboardHeight() {
+        f36 f36Var = this.T1.L1;
+        if (f36Var != null) {
+            return f36Var.l;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.T1;
+        if (photoViewer.G2 != null) {
+            photoViewer.H2 = false;
+            photoViewer.m();
             if (z) {
-                gp4Var.L = f;
-                ep4 ep4Var = gp4Var.q;
-                if (ep4Var != null) {
-                    ep4Var.invalidate();
-                }
-                yo4 yo4Var = gp4Var.o;
-                if (yo4Var != null) {
-                    yo4Var.invalidate();
-                }
+                photoViewer.G2.f0();
+            } else if (!photoViewer.T0()) {
+                photoViewer.G2.g0();
             }
         }
     }

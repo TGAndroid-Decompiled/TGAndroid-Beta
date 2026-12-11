@@ -1,41 +1,34 @@
 package defpackage;
-public final class wp7 implements ec1, hxc {
-    public final gc1 a;
-    public final xp7 b;
 
-    public wp7(xp7 xp7Var, gc1 gc1Var) {
-        this.b = xp7Var;
-        this.a = gc1Var;
-    }
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class wp7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
 
-    @Override
-    public final void a(e7a e7aVar, int i) {
-        this.a.a(e7aVar, i);
-    }
-
-    @Override
-    public final sv2 b(Object obj, vv4 vv4Var) {
-        xp7 xp7Var = this.b;
-        fc1 fc1Var = new fc1(xp7Var, this);
-        sv2 E = this.a.E((whc) obj, fc1Var);
-        if (E != null) {
-            xp7.h.set(xp7Var, null);
+    public wp7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
         }
-        return E;
+    }
+
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw xz6.l(it);
     }
 
     @Override
-    public final void e(Object obj) {
-        this.a.e(obj);
-    }
-
-    @Override
-    public final tz2 getContext() {
-        return this.a.e;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

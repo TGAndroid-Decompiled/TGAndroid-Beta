@@ -1,49 +1,52 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Rect;
-public final class koa extends r39 {
-    public final kra y;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class koa extends jf9 {
+    public final eoa a;
 
-    public koa(kra kraVar, Context context, geb gebVar, joa joaVar, iwb iwbVar) {
-        super(context, gebVar, joaVar, iwbVar);
-        this.y = kraVar;
+    public koa(eoa eoaVar) {
+        this.a = eoaVar;
     }
 
     @Override
-    public final void c() {
-        ooa ooaVar;
-        Rect rect = this.w;
-        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
-        setClipBounds(rect);
-        invalidate();
-        kra kraVar = this.y;
-        eqa[] eqaVarArr = kraVar.n0;
-        if (eqaVarArr != null) {
-            for (eqa eqaVar : eqaVarArr) {
-                if (eqaVar != null && (ooaVar = eqaVar.h) != null) {
-                    int paddingTop = ooaVar.getPaddingTop();
-                    ooa ooaVar2 = eqaVar.h;
-                    int paddingLeft = ooaVar2.getPaddingLeft();
-                    int V = kraVar.V(eqaVar.F);
-                    int paddingRight = eqaVar.h.getPaddingRight();
-                    ooa ooaVar3 = eqaVar.h;
-                    int U = kraVar.U(kraVar.w0());
-                    ooaVar3.j3 = U;
-                    ooaVar2.setPadding(paddingLeft, V, paddingRight, U);
-                    int paddingTop2 = paddingTop - eqaVar.h.getPaddingTop();
-                    if (paddingTop2 != 0) {
-                        bm.K(eqaVar.h, new nna(eqaVar, paddingTop2, (byte) 2));
-                    }
-                }
-                if (eqaVar != null && eqaVar.s != null) {
-                    kraVar.N1(eqaVar);
-                }
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+        boolean z;
+        boolean z2;
+        if (view instanceof hra) {
+            hra hraVar = (hra) view;
+            eoa eoaVar = this.a;
+            eoaVar.n.getClass();
+            int S = RecyclerView.S(hraVar);
+            int i = eoaVar.r.J;
+            boolean z3 = true;
+            if (S < i) {
+                z = true;
+            } else {
+                z = false;
             }
+            hraVar.b0 = z;
+            int i2 = S % i;
+            if (i2 == 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            hraVar.W = z2;
+            if (i2 != i - 1) {
+                z3 = false;
+            }
+            hraVar.a0 = z3;
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
         }
-        em3 em3Var = kraVar.S0;
-        if (em3Var != null) {
-            em3Var.setTranslationY(kraVar.Q1);
-        }
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

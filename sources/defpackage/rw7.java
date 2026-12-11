@@ -1,69 +1,123 @@
 package defpackage;
 
-import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PopupNotificationActivity;
-public final class rw7 implements Runnable {
-    public final byte a;
-    public final cx7 b;
-    public final ArrayList c;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class rw7 implements ul3, ud, y29 {
+    public final NotificationsCustomSettingsActivity a;
 
-    public rw7(cx7 cx7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = cx7Var;
-        this.c = arrayList;
+    public rw7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                cx7 cx7Var = this.b;
-                cx7Var.x = this.c;
-                Intent intent = new Intent(a.b, PopupNotificationActivity.class);
-                intent.putExtra("force", true);
-                intent.putExtra("currentAccount", cx7Var.currentAccount);
-                intent.setFlags(268763140);
-                a.b.startActivity(intent);
-                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
-                return;
-            case 1:
-                cx7 cx7Var2 = this.b;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    cx7Var2.w.remove(arrayList.get(i));
-                }
-                dv7.e().k(260, new Object[0]);
-                return;
-            case 2:
-                cx7 cx7Var3 = this.b;
-                ArrayList arrayList2 = this.c;
-                int size2 = arrayList2.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    cx7Var3.w.remove(arrayList2.get(i2));
-                }
-                dv7.e().k(260, new Object[0]);
-                return;
-            case 3:
-                cx7 cx7Var4 = this.b;
-                ArrayList arrayList3 = this.c;
-                int size3 = arrayList3.size();
-                for (int i3 = 0; i3 < size3; i3++) {
-                    cx7Var4.w.remove(arrayList3.get(i3));
-                }
-                dv7.e().k(260, new Object[0]);
-                return;
-            default:
-                cx7 cx7Var5 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size4 = arrayList4.size();
-                for (int i4 = 0; i4 < size4; i4++) {
-                    cx7Var5.w.remove(arrayList4.get(i4));
-                }
-                dv7.e().k(260, new Object[0]);
-                return;
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final void b(cx7 cx7Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, cx7Var);
+        notificationsCustomSettingsActivity.r0(true);
+    }
+
+    @Override
+    public final void p(ce ceVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            cx7 cx7Var = (cx7) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + cx7Var.d);
+            } else {
+                edit.remove("notify2_" + cx7Var.d).remove("custom_" + cx7Var.d);
+            }
+            notificationsCustomSettingsActivity.getMessagesStorage().H1(cx7Var.d, 0L);
+            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().T.f(cx7Var.d);
+            if (dialog != null) {
+                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+            }
         }
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 < size2) {
+                notificationsCustomSettingsActivity.getNotificationsController().c0(((cx7) arrayList.get(i3)).d, 0L, false);
+                i3++;
+            } else {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.r0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(ru7.h0, new Object[0]);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean t(am3 am3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z7c z7cVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.getClass();
+        int i3 = 0;
+        long j = ((yk7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s == 3) {
+            ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+            if (arrayList2 != null) {
+                Iterator it = arrayList2.iterator();
+                while (it.hasNext()) {
+                    if (((cx7) it.next()).d == j) {
+                        it.remove();
+                    }
+                }
+            }
+            ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+            if (arrayList3 != null) {
+                Iterator it2 = arrayList3.iterator();
+                while (it2.hasNext()) {
+                    if (((cx7) it2.next()).d == j) {
+                        it2.remove();
+                    }
+                }
+            }
+            ?? obj = new Object();
+            obj.d = j;
+            obj.e = true;
+            Boolean bool = notificationsCustomSettingsActivity.n;
+            if (bool != null && bool.booleanValue()) {
+                i3 = Integer.MAX_VALUE;
+            }
+            obj.c = i3;
+            ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+            if (arrayList4 == null) {
+                arrayList4 = new ArrayList();
+                notificationsCustomSettingsActivity.x = arrayList4;
+            }
+            arrayList4.add(obj);
+            notificationsCustomSettingsActivity.r0(true);
+            return true;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", j);
+        bundle.putBoolean("exception", true);
+        z29 z29Var = new z29(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+        z29Var.s = new rw7(notificationsCustomSettingsActivity);
+        notificationsCustomSettingsActivity.presentFragment(z29Var, true);
+        return true;
+    }
+
+    @Override
+    public final boolean u(am3 am3Var) {
+        return false;
+    }
+
+    @Override
+    public final void e() {
     }
 }

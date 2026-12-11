@@ -1,24 +1,25 @@
 package defpackage;
-public final class q36 implements vv2 {
-    public final byte a;
-    public final ek8 b;
 
-    public q36(ek8 ek8Var, byte b) {
+import android.animation.ValueAnimator;
+public final class q36 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final l46 b;
+
+    public q36(l46 l46Var, byte b) {
         this.a = b;
-        this.b = ek8Var;
+        this.b = l46Var;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ek8 ek8Var = this.b;
-        Integer num = (Integer) obj;
+        l46 l46Var = this.b;
         switch (b) {
             case 0:
-                ek8Var.g0(num);
+                l46Var.J1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                ek8Var.f0(num);
+                l46Var.J1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

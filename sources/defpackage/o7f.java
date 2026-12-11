@@ -1,297 +1,32 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.util.Base64;
+import android.util.Log;
 public abstract class o7f {
-    public static void A(Parcel parcel, int i, int i2) {
-        int x = x(parcel, i);
-        if (x == i2) {
-            return;
-        }
-        String hexString = Integer.toHexString(x);
-        int length = String.valueOf(i2).length();
-        int length2 = String.valueOf(x).length();
-        StringBuilder sb = new StringBuilder(String.valueOf(hexString).length() + length + 19 + length2 + 4 + 1);
-        sb.append("Expected size ");
-        sb.append(i2);
-        sb.append(" got ");
-        sb.append(x);
-        throw new zr2(j07.o(" (0x", hexString, ")", sb), parcel);
-    }
-
-    public static void B(Parcel parcel, int i, int i2) {
-        if (i == i2) {
-            return;
-        }
-        String hexString = Integer.toHexString(i);
-        int length = String.valueOf(i2).length();
-        int length2 = String.valueOf(i).length();
-        StringBuilder sb = new StringBuilder(String.valueOf(hexString).length() + length + 19 + length2 + 4 + 1);
-        sb.append("Expected size ");
-        sb.append(i2);
-        sb.append(" got ");
-        sb.append(i);
-        throw new zr2(j07.o(" (0x", hexString, ")", sb), parcel);
-    }
-
-    public static Bundle a(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        Bundle readBundle = parcel.readBundle();
-        parcel.setDataPosition(dataPosition + x);
-        return readBundle;
-    }
-
-    public static byte[] b(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        byte[] createByteArray = parcel.createByteArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createByteArray;
-    }
-
-    public static byte[][] c(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        int readInt = parcel.readInt();
-        byte[][] bArr = new byte[readInt];
-        for (int i2 = 0; i2 < readInt; i2++) {
-            bArr[i2] = parcel.createByteArray();
-        }
-        parcel.setDataPosition(dataPosition + x);
-        return bArr;
-    }
-
-    public static int[] d(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        int[] createIntArray = parcel.createIntArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createIntArray;
-    }
-
-    public static ArrayList e(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        int readInt = parcel.readInt();
-        for (int i2 = 0; i2 < readInt; i2++) {
-            arrayList.add(Integer.valueOf(parcel.readInt()));
-        }
-        parcel.setDataPosition(dataPosition + x);
-        return arrayList;
-    }
-
-    public static long[] f(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        long[] createLongArray = parcel.createLongArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createLongArray;
-    }
-
-    public static Parcelable g(Parcel parcel, int i, Parcelable.Creator creator) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        Parcelable parcelable = (Parcelable) creator.createFromParcel(parcel);
-        parcel.setDataPosition(dataPosition + x);
-        return parcelable;
-    }
-
-    public static String h(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        String readString = parcel.readString();
-        parcel.setDataPosition(dataPosition + x);
-        return readString;
-    }
-
-    public static String[] i(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        String[] createStringArray = parcel.createStringArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createStringArray;
-    }
-
-    public static ArrayList j(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        ArrayList<String> createStringArrayList = parcel.createStringArrayList();
-        parcel.setDataPosition(dataPosition + x);
-        return createStringArrayList;
-    }
-
-    public static Object[] k(Parcel parcel, int i, Parcelable.Creator creator) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        Object[] createTypedArray = parcel.createTypedArray(creator);
-        parcel.setDataPosition(dataPosition + x);
-        return createTypedArray;
-    }
-
-    public static ArrayList l(Parcel parcel, int i, Parcelable.Creator creator) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        ArrayList createTypedArrayList = parcel.createTypedArrayList(creator);
-        parcel.setDataPosition(dataPosition + x);
-        return createTypedArrayList;
-    }
-
-    public static void m(Parcel parcel, int i) {
-        if (parcel.dataPosition() == i) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 26);
-        sb.append("Overread allowed size end=");
-        sb.append(i);
-        throw new zr2(sb.toString(), parcel);
-    }
-
-    public static boolean n(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        if (parcel.readInt() != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static Boolean o(Parcel parcel, int i) {
-        boolean z;
-        int x = x(parcel, i);
-        if (x == 0) {
-            return null;
-        }
-        B(parcel, x, 4);
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    public static byte p(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        return (byte) parcel.readInt();
-    }
-
-    public static double q(Parcel parcel, int i) {
-        A(parcel, i, 8);
-        return parcel.readDouble();
-    }
-
-    public static float r(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        return parcel.readFloat();
-    }
-
-    public static Float s(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        if (x == 0) {
-            return null;
-        }
-        B(parcel, x, 4);
-        return Float.valueOf(parcel.readFloat());
-    }
-
-    public static IBinder t(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        IBinder readStrongBinder = parcel.readStrongBinder();
-        parcel.setDataPosition(dataPosition + x);
-        return readStrongBinder;
-    }
-
-    public static int u(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        return parcel.readInt();
-    }
-
-    public static Integer v(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        if (x == 0) {
-            return null;
-        }
-        B(parcel, x, 4);
-        return Integer.valueOf(parcel.readInt());
-    }
-
-    public static long w(Parcel parcel, int i) {
-        A(parcel, i, 8);
-        return parcel.readLong();
-    }
-
-    public static int x(Parcel parcel, int i) {
-        if ((i & (-65536)) != -65536) {
-            return (char) (i >> 16);
-        }
-        return parcel.readInt();
-    }
-
-    public static void y(Parcel parcel, int i) {
-        parcel.setDataPosition(parcel.dataPosition() + x(parcel, i));
-    }
-
-    public static int z(Parcel parcel) {
-        int readInt = parcel.readInt();
-        int x = x(parcel, readInt);
-        char c = (char) readInt;
-        int dataPosition = parcel.dataPosition();
-        if (c == 20293) {
-            int i = x + dataPosition;
-            if (i >= dataPosition && i <= parcel.dataSize()) {
-                return i;
+    public static boolean a(w2a w2aVar, String str) {
+        try {
+            Signature[] signatureArr = w2aVar.getPackageManager().getPackageInfo(str, 64).signatures;
+            if (signatureArr != null && signatureArr.length == 1) {
+                String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
+                boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
+                boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
+                Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
+                if (!equals && !equals2) {
+                    return false;
+                }
+                return true;
             }
-            StringBuilder sb = new StringBuilder(String.valueOf(dataPosition).length() + 32 + String.valueOf(i).length());
-            sb.append("Size read is invalid start=");
-            sb.append(dataPosition);
-            sb.append(" end=");
-            sb.append(i);
-            throw new zr2(sb.toString(), parcel);
+            Log.d("SAVerificationClientU", "Wrong number of signatures returned");
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            String valueOf = String.valueOf(e);
+            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
+            sb.append("Unexpected NameNotFoundException: ");
+            sb.append(valueOf);
+            Log.d("SAVerificationClientU", sb.toString());
+            return false;
         }
-        throw new zr2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
     }
 }

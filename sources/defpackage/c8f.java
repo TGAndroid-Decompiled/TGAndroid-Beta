@@ -1,17 +1,19 @@
 package defpackage;
-public final class c8f implements sy7 {
-    public static final c8f a = new Object();
 
-    static {
-        kwb.y(kwb.p(dwd.class, new xtd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class c8f {
+    public final kl7 a(ml7 ml7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = ml7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        g5f.f(z);
+        return b(ml7Var, byteBuffer);
     }
+
+    public abstract kl7 b(ml7 ml7Var, ByteBuffer byteBuffer);
 }

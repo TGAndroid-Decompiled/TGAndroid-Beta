@@ -1,13 +1,6 @@
 package defpackage;
-public final class pt4 implements yt4 {
-    public final qs4 a;
 
-    public pt4(qs4 qs4Var) {
-        this.a = qs4Var;
-    }
-
-    @Override
-    public final void a() {
-        this.a.getClass();
-    }
+import java.util.ArrayList;
+public interface pt4 {
+    boolean a(ArrayList arrayList, ArrayList arrayList2);
 }

@@ -1,73 +1,121 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class imb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final ya0 i;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+public final class imb extends m77 implements SubMenu {
+    public final q77 A;
+    public final m77 z;
 
-    public imb(ya0 ya0Var, int i) {
-        this.i = ya0Var;
-        this.a = i;
+    public imb(Context context, m77 m77Var, q77 q77Var) {
+        super(context);
+        this.z = m77Var;
+        this.A = q77Var;
     }
 
-    public final void a() {
-        Object l;
-        Object obj;
-        ya0 ya0Var = this.i;
-        kpb kpbVar = (kpb) ya0Var.f;
-        b94 b94Var = (b94) ya0Var.a;
-        if (b94Var.h() == 2 && b94Var.s() && b94Var.v0() == 0) {
-            o0c y0 = b94Var.y0();
-            if (y0.p()) {
-                l = null;
-            } else {
-                l = y0.l(b94Var.A());
-            }
-            int k0 = b94Var.k0();
-            int L = b94Var.L();
-            long b0 = b94Var.b0();
-            long max = Math.max(0L, b94Var.o() - Math.max(0L, b0 - b94Var.k()));
-            if (l != null && k0 == -1) {
-                b0 -= wkc.i0(y0.g(l, (l0c) ya0Var.e).e);
-            }
-            ((ipb) ya0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.g;
-            int i = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                obj = l;
-                if (b0 == this.e && max == this.f) {
-                    if (elapsedRealtime - this.h >= i) {
-                        ((w84) ya0Var.c).a.t1(new n84(2, new mmb(1, i), 1003));
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                obj = l;
-            }
-            this.g = true;
-            this.h = elapsedRealtime;
-            this.b = obj;
-            this.c = k0;
-            this.d = L;
-            this.e = b0;
-            this.f = max;
-            kpbVar.g(1);
-            kpbVar.a.sendEmptyMessageDelayed(1, i);
-            return;
+    @Override
+    public final boolean d(q77 q77Var) {
+        return this.z.d(q77Var);
+    }
+
+    @Override
+    public final boolean e(m77 m77Var, MenuItem menuItem) {
+        if (!super.e(m77Var, menuItem) && !this.z.e(m77Var, menuItem)) {
+            return false;
         }
-        if (this.g) {
-            kpbVar.g(1);
+        return true;
+    }
+
+    @Override
+    public final boolean f(q77 q77Var) {
+        return this.z.f(q77Var);
+    }
+
+    @Override
+    public final MenuItem getItem() {
+        return this.A;
+    }
+
+    @Override
+    public final String j() {
+        int i = this.A.a;
+        if (i == 0) {
+            return null;
         }
-        this.g = false;
+        return gp9.k(i, "android:menu:actionviewstates:");
+    }
+
+    @Override
+    public final m77 k() {
+        return this.z.k();
+    }
+
+    @Override
+    public final boolean m() {
+        return this.z.m();
+    }
+
+    @Override
+    public final boolean n() {
+        return this.z.n();
+    }
+
+    @Override
+    public final boolean o() {
+        return this.z.o();
+    }
+
+    @Override
+    public final void setGroupDividerEnabled(boolean z) {
+        this.z.setGroupDividerEnabled(z);
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(Drawable drawable) {
+        u(0, null, 0, drawable, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(CharSequence charSequence) {
+        u(0, charSequence, 0, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderView(View view) {
+        u(0, null, 0, null, view);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setIcon(Drawable drawable) {
+        this.A.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+        this.z.setQwertyMode(z);
+    }
+
+    @Override
+    public final SubMenu setIcon(int i) {
+        this.A.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(int i) {
+        u(0, null, i, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(int i) {
+        u(i, null, 0, null, null);
+        return this;
     }
 }

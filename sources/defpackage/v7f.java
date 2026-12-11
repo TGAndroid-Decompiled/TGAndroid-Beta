@@ -1,38 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.SortedSet;
 public abstract class v7f {
-    public static l1a a(Bundle bundle, Bundle bundle2) {
-        if (bundle == null) {
-            if (bundle2 == null) {
-                return new l1a();
+    public static boolean a(Set set, Object obj) {
+        if (set != obj) {
+            if (obj instanceof Set) {
+                Set set2 = (Set) obj;
+                try {
+                    if (set.size() == set2.size()) {
+                        if (set.containsAll(set2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
             }
-            HashMap hashMap = new HashMap();
-            for (String str : bundle2.keySet()) {
-                str.getClass();
-                hashMap.put(str, bundle2.get(str));
-            }
-            return new l1a(hashMap);
+            return false;
         }
-        ClassLoader classLoader = l1a.class.getClassLoader();
-        classLoader.getClass();
-        bundle.setClassLoader(classLoader);
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
-        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
-        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            int size = parcelableArrayList.size();
-            for (int i = 0; i < size; i++) {
-                Object obj = parcelableArrayList.get(i);
-                obj.getClass();
-                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+        return true;
+    }
+
+    public static wia b(Set set, gr8 gr8Var) {
+        if (set instanceof SortedSet) {
+            SortedSet sortedSet = (SortedSet) set;
+            if (sortedSet instanceof wia) {
+                wia wiaVar = (wia) sortedSet;
+                gr8 gr8Var2 = wiaVar.b;
+                gr8Var2.getClass();
+                return new wia((SortedSet) wiaVar.a, new hr8(Arrays.asList(gr8Var2, gr8Var)));
             }
-            return new l1a(linkedHashMap);
+            return new wia(sortedSet, gr8Var);
+        } else if (set instanceof wia) {
+            wia wiaVar2 = (wia) set;
+            gr8 gr8Var3 = wiaVar2.b;
+            gr8Var3.getClass();
+            return new wia(wiaVar2.a, new hr8(Arrays.asList(gr8Var3, gr8Var)));
+        } else {
+            set.getClass();
+            return new wia(set, gr8Var);
         }
-        bqb.d("Invalid bundle passed as restored state");
-        return null;
+    }
+
+    public static int c(Set set) {
+        int i;
+        int i2 = 0;
+        for (Object obj : set) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 = ~(~(i2 + i));
+        }
+        return i2;
+    }
+
+    public static via d(nu5 nu5Var, nu5 nu5Var2) {
+        g5f.l(nu5Var, "set1");
+        g5f.l(nu5Var2, "set2");
+        return new via(nu5Var, nu5Var2);
     }
 }

@@ -1,105 +1,85 @@
 package defpackage;
 
-import java.util.List;
-public final class qq4 implements ma4 {
-    public final z58 a = new z58(4);
-    public final z58 b = new z58(9);
-    public final z58 c = new z58(11);
-    public final z58 d = new z58();
-    public final k2a e;
-    public oa4 f;
-    public byte g;
-    public boolean h;
-    public long i;
-    public int j;
-    public short k;
-    public int l;
-    public long m;
-    public boolean n;
-    public h50 o;
-    public apc p;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class qq4 extends xe9 {
+    public final xq4 c;
 
-    public qq4() {
-        ?? m43Var = new m43(new zq3());
-        m43Var.b = -9223372036854775807L;
-        m43Var.c = new long[0];
-        m43Var.d = new long[0];
-        this.e = m43Var;
-        this.g = (byte) 1;
+    public qq4(xq4 xq4Var) {
+        this.c = xq4Var;
     }
 
     @Override
-    public final int b(defpackage.na4 r34, defpackage.e31 r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq4.b(na4, e31):int");
-    }
-
-    @Override
-    public final boolean c(na4 na4Var) {
-        z58 z58Var = this.a;
-        md3 md3Var = (md3) na4Var;
-        md3Var.d(z58Var.a, 0, 3, false);
-        z58Var.N(0);
-        if (z58Var.D() == 4607062) {
-            md3Var.d(z58Var.a, 0, 2, false);
-            z58Var.N(0);
-            if ((z58Var.H() & 250) == 0) {
-                md3Var.d(z58Var.a, 0, 4, false);
-                z58Var.N(0);
-                int m = z58Var.m();
-                md3Var.f = 0;
-                md3Var.a(m, false);
-                md3Var.d(z58Var.a, 0, 4, false);
-                z58Var.N(0);
-                if (z58Var.m() == 0) {
-                    return true;
-                }
+    public final boolean D(zf9 zf9Var) {
+        if (zf9Var.f == 2) {
+            int b = zf9Var.b();
+            xq4 xq4Var = this.c;
+            if (b >= xq4Var.i2 && zf9Var.b() <= xq4Var.j2) {
+                return true;
             }
+            return false;
         }
         return false;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.g = (byte) 1;
-            this.h = false;
-        } else {
-            this.g = (byte) 3;
+    public final int b() {
+        return this.c.f2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
-        this.j = 0;
-    }
-
-    @Override
-    public final List e() {
-        au5 au5Var = cu5.b;
-        return mh9.e;
-    }
-
-    @Override
-    public final void f(oa4 oa4Var) {
-        this.f = oa4Var;
-    }
-
-    public final z58 g(md3 md3Var) {
-        int i = this.l;
-        z58 z58Var = this.d;
-        byte[] bArr = z58Var.a;
-        if (i > bArr.length) {
-            z58Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
-        } else {
-            z58Var.N(0);
+        xq4 xq4Var = this.c;
+        if (i != xq4Var.g2 && i != xq4Var.k2 && i != xq4Var.o2) {
+            if (i != xq4Var.h2 && i != xq4Var.l2) {
+                return 2;
+            }
+            return 3;
         }
-        z58Var.M(this.l);
-        md3Var.c(z58Var.a, 0, this.l, false);
-        return z58Var;
+        return 1;
     }
 
     @Override
-    public final ma4 a() {
-        return this;
+    public final void t(defpackage.zf9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq4.t(zf9, int):void");
     }
 
     @Override
-    public final void release() {
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        wq4 wq4Var;
+        wq4 wq4Var2;
+        boolean z;
+        xq4 xq4Var = this.c;
+        if (i == 0) {
+            Context context = xq4Var.getContext();
+            if (!(xq4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) && xq4Var.R1 == null) {
+                z = false;
+            } else {
+                z = true;
+            }
+            wq4Var = new wq4(xq4Var, context, z, xq4Var.W1, xq4Var.U1, xq4Var.V1);
+            xq4Var.e2 = wq4Var;
+        } else {
+            wq4Var = null;
+            if (i == 1) {
+                ?? rtbVar = new rtb(xq4Var.getContext());
+                hxb.h(jwb.a7, null, rtbVar);
+                wq4Var2 = rtbVar;
+            } else if (i == 2) {
+                ?? mi5Var = new mi5(xq4Var.getContext(), 1, 0, false);
+                hxb.h(jwb.d6, null, mi5Var);
+                wq4Var2 = mi5Var;
+            } else if (i == 3) {
+                ?? uq4Var = new uq4(xq4Var.getContext());
+                hxb.h(jwb.d6, null, uq4Var);
+                wq4Var2 = uq4Var;
+            }
+            wq4Var = wq4Var2;
+        }
+        return new zf9(wq4Var);
     }
 }

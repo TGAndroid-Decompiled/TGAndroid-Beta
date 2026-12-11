@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import android.widget.TextView;
 import org.telegram.ui.LaunchActivity;
-public final class kc5 extends k30 {
+public final class kc5 extends j30 {
     public final LaunchActivity E;
     public final xe5 F;
 
@@ -16,11 +16,11 @@ public final class kc5 extends k30 {
     @Override
     public final TextView a() {
         TextView textView = new TextView(this.E);
-        bh4.w(textView, nwb.Wg, null, 1, 20.0f);
+        ah4.w(textView, jwb.Wg, null, 1, 20.0f);
         textView.setGravity(51);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new tg3(this, textView, (byte) 26));
+        textView.setOnClickListener(new sg3(this, textView, (byte) 26));
         return textView;
     }
 }

@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class k71 extends oa {
+public final class k71 extends na {
     public final m71 d;
 
     public k71(m71 m71Var) {
@@ -13,8 +13,8 @@ public final class k71 extends oa {
     }
 
     @Override
-    public final boolean D(ig9 ig9Var) {
-        int i = ig9Var.f;
+    public final boolean D(zf9 zf9Var) {
+        int i = zf9Var.f;
         if (i == 1 || i == 2 || i == 4) {
             return true;
         }
@@ -32,12 +32,12 @@ public final class k71 extends oa {
     }
 
     @Override
-    public final void t(ig9 ig9Var, int i) {
+    public final void t(zf9 zf9Var, int i) {
         String m;
         m71 m71Var = this.d;
         ArrayList arrayList = m71Var.c;
         if (((l71) arrayList.get(i)).a == 2) {
-            kjc kjcVar = (kjc) ig9Var.a;
+            ajc ajcVar = (ajc) zf9Var.a;
             d71 d71Var = ((l71) arrayList.get(i)).c;
             TLObject b2 = m71Var.getMessagesController().b2(d71Var.a);
             boolean z = false;
@@ -45,53 +45,53 @@ public final class k71 extends oa {
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
                 if (user.self) {
-                    m = kh6.M0(2131745565, null);
+                    m = jh6.M0(2131745557, null);
                 } else {
-                    m = sx2.m(0, user.first_name, user.last_name);
+                    m = px2.m(0, user.first_name, user.last_name);
                 }
                 str = m;
             } else if (b2 instanceof TLRPC.Chat) {
                 str = ((TLRPC.Chat) b2).title;
             }
-            kjcVar.setSelfAsSavedMessages(true);
+            ajcVar.setSelfAsSavedMessages(true);
             String f = f71.f(d71Var.b);
             if (i == arrayList.size() - 1 || ((l71) arrayList.get(i + 1)).a == 2) {
                 z = true;
             }
-            kjcVar.d(b2, str, f, z);
+            ajcVar.d(b2, str, f, z);
         }
     }
 
     @Override
-    public final ig9 x(ViewGroup viewGroup, int i) {
-        gtb gtbVar;
+    public final zf9 x(ViewGroup viewGroup, int i) {
+        btb btbVar;
         View view = null;
         if (i != 1) {
             if (i != 2) {
                 if (i != 3) {
                     if (i == 4) {
-                        gtb gtbVar2 = new gtb(viewGroup.getContext());
-                        gtbVar2.k(kh6.M0(2131747581, null), false);
-                        gtbVar2.g(-1, nwb.p7);
-                        lxb.h(nwb.d6, null, gtbVar2);
-                        gtbVar = gtbVar2;
+                        btb btbVar2 = new btb(viewGroup.getContext());
+                        btbVar2.k(jh6.M0(2131747573, null), false);
+                        btbVar2.g(-1, jwb.p7);
+                        hxb.h(jwb.d6, null, btbVar2);
+                        btbVar = btbVar2;
                     }
                 } else {
-                    gtbVar = new ska(viewGroup.getContext(), (op9) null);
+                    btbVar = new mka(viewGroup.getContext(), (gp9) null);
                 }
             } else {
-                View kjcVar = new kjc(4, 0, null, viewGroup.getContext(), false, false);
-                lxb.h(nwb.d6, null, kjcVar);
-                view = kjcVar;
+                View ajcVar = new ajc(4, 0, null, viewGroup.getContext(), false, false);
+                hxb.h(jwb.d6, null, ajcVar);
+                view = ajcVar;
             }
-            return j07.h(view, view, -1, -2);
+            return xz6.h(view, view, -1, -2);
         }
-        gtb gtbVar3 = new gtb(viewGroup.getContext());
-        gtbVar3.o(2131232109, kh6.M0(2131747589, null), true);
-        gtbVar3.g(nwb.v6, nwb.u6);
-        lxb.h(nwb.d6, null, gtbVar3);
-        gtbVar = gtbVar3;
-        view = gtbVar;
-        return j07.h(view, view, -1, -2);
+        btb btbVar3 = new btb(viewGroup.getContext());
+        btbVar3.o(2131232109, jh6.M0(2131747581, null), true);
+        btbVar3.g(jwb.v6, jwb.u6);
+        hxb.h(jwb.d6, null, btbVar3);
+        btbVar = btbVar3;
+        view = btbVar;
+        return xz6.h(view, view, -1, -2);
     }
 }

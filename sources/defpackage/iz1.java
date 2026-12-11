@@ -1,138 +1,75 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class iz1 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public String c;
-    public boolean d;
-    public boolean e;
-    public final ChatActivityEnterView f;
+import org.telegram.ui.Components.c;
+public final class iz1 implements v05 {
+    public final byte a;
+    public final c b;
+    public final FrameLayout c;
 
-    public iz1(ChatActivityEnterView chatActivityEnterView) {
-        this.f = chatActivityEnterView;
+    public iz1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz1.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        lp3 lp3Var;
-        if (!this.d) {
-            ChatActivityEnterView chatActivityEnterView = this.f;
-            if (chatActivityEnterView.u3) {
-                if (chatActivityEnterView.l1 && (lp3Var = chatActivityEnterView.j1) != null && lp3Var.r()) {
-                    return;
+    public final void b(Canvas canvas) {
+        byte b = this.a;
+        fs1 fs1Var = null;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                frameLayout.getLocationInWindow(iArr);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                bva bvaVar = chatActivityEnterView.b2;
+                bvaVar.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                Drawable backgroundImage = bvaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
                 }
-                this.c = charSequence.toString();
-            }
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int currentPage;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        if (!this.d) {
-            ChatActivityEnterView chatActivityEnterView = this.f;
-            xz1 xz1Var = chatActivityEnterView.V0;
-            if (xz1Var == null) {
-                currentPage = xi7.d1().getInt("selected_page", 0);
-            } else {
-                currentPage = xz1Var.getCurrentPage();
-            }
-            if (currentPage != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3)) {
-                z = true;
-            } else {
-                z = false;
-            }
-            boolean isEmpty = TextUtils.isEmpty(charSequence);
-            if (i2 != 0 ? isEmpty : !isEmpty) {
-                if (z) {
-                    chatActivityEnterView.N1(false, true);
+                hw1 hw1Var = chatActivityEnterView.E3;
+                if (hw1Var != null) {
+                    fs1Var = hw1Var.A0;
                 }
-            }
-            if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
-                if (chatActivityEnterView.F0.getLineCount() >= 4) {
-                    z3 = true;
-                } else {
-                    z3 = false;
+                if (fs1Var != null && fs1Var.getWidth() > 0) {
+                    canvas.translate(fs1Var.getX(), fs1Var.getY());
+                    fs1Var.draw(canvas);
                 }
-                if (chatActivityEnterView.U >= 4) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                if (z3 != z4) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                this.e = z5;
-                if (!chatActivityEnterView.T && chatActivityEnterView.F0.getMeasuredWidth() > 0) {
-                    chatActivityEnterView.g1(chatActivityEnterView.U, chatActivityEnterView.F0.getLineCount());
-                }
-                int lineCount = chatActivityEnterView.F0.getLineCount();
-                chatActivityEnterView.U = lineCount;
-                if (lineCount > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
-                    z6 = true;
-                } else {
-                    z6 = false;
-                }
-                chatActivityEnterView.c2(z6);
-                if (chatActivityEnterView.U > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
-                    z7 = true;
-                } else {
-                    z7 = false;
-                }
-                chatActivityEnterView.j2(z7);
-            } else {
-                this.e = false;
-            }
-            if (chatActivityEnterView.H3 == 1) {
+                canvas.restore();
                 return;
-            }
-            if (chatActivityEnterView.q3 && !chatActivityEnterView.D0 && !chatActivityEnterView.E0 && !chatActivityEnterView.G3 && !chatActivityEnterView.M2 && chatActivityEnterView.O2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
-                this.b = true;
-            }
-            chatActivityEnterView.M2 = false;
-            chatActivityEnterView.Q(true);
-            CharSequence p1 = bm.p1(charSequence.toString());
-            if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
-                int i4 = i3 + 1;
-                if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
-                    chatActivityEnterView.N3 = true;
+            default:
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                frameLayout.getLocationInWindow(iArr3);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                bva bvaVar2 = chatActivityEnterView2.b2;
+                bvaVar2.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
+                Drawable backgroundImage2 = bvaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
                 }
-                i02 i02Var = chatActivityEnterView.O3;
-                if (i2 <= i4 && i3 - i2 <= 2) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                hw1 hw1Var2 = chatActivityEnterView2.E3;
+                if (hw1Var2 != null) {
+                    fs1Var = hw1Var2.A0;
                 }
-                i02Var.T0(charSequence, z2, false);
-            }
-            if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
-                this.a = true;
-            }
-            if (chatActivityEnterView.O2 == null && !chatActivityEnterView.W2 && p1.length() != 0 && chatActivityEnterView.r3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.G3) {
-                chatActivityEnterView.r3 = System.currentTimeMillis();
-                i02 i02Var2 = chatActivityEnterView.O3;
-                if (i02Var2 != null) {
-                    i02Var2.s1();
+                if (fs1Var != null && fs1Var.getWidth() > 0) {
+                    canvas.translate(fs1Var.getX(), fs1Var.getY());
+                    fs1Var.draw(canvas);
                 }
-            }
-            chatActivityEnterView.H2();
+                canvas.restore();
+                return;
         }
     }
 }

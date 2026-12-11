@@ -1,7 +1,7 @@
 package defpackage;
-public final class pt0 extends vd2 {
+public final class pt0 extends td2 {
     @Override
-    public final boolean y2() {
+    public final boolean B2() {
         return false;
     }
 }

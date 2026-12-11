@@ -1,26 +1,26 @@
 package defpackage;
 public final class pf implements Runnable {
     public final byte a;
-    public final dl7 b;
+    public final xkc b;
+    public final long c;
 
-    public pf(dl7 dl7Var, byte b) {
+    public pf(xkc xkcVar, long j, byte b) {
         this.a = b;
-        this.b = dl7Var;
+        this.b = xkcVar;
+        this.c = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        dl7 dl7Var = this.b;
+        long j = this.c;
+        xkc xkcVar = this.b;
         switch (b) {
             case 0:
-                dl7Var.g(false);
-                return;
-            case 1:
-                dl7Var.g(false);
+                xkcVar.a(Long.valueOf(j));
                 return;
             default:
-                dl7Var.g(true);
+                xkcVar.a(Long.valueOf(j));
                 return;
         }
     }

@@ -1,28 +1,17 @@
 package defpackage;
-public final class rie extends lic {
-    public boolean b;
-    public final Object c;
+public final class rie implements fy7 {
+    public static final rie a = new Object();
 
-    public rie(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        pb5.o();
-        return null;
+        throw new ClassCastException();
     }
 }

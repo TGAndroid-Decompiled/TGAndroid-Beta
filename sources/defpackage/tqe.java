@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class tqe extends hie implements Cloneable {
-    public static volatile tqe[] a;
+public final class tqe implements fy7 {
+    public static final tqe a = new Object();
+
+    static {
+        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gy7 gy7Var = (gy7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

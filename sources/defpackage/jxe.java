@@ -1,17 +1,6 @@
 package defpackage;
-public final class jxe implements sy7 {
-    public static final jxe a = new Object();
-
-    static {
-        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ty7 ty7Var = (ty7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class jxe {
+    public static boolean a(defpackage.kd3 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jxe.a(kd3, boolean):boolean");
     }
 }

@@ -1,31 +1,24 @@
 package defpackage;
-public final class h83 extends n98 {
-    public final byte c;
-    public final float d;
 
-    public h83(float f, byte b) {
-        super(0, Float.valueOf(Math.max(f, 0.0f)));
-        this.c = b;
-        switch (b) {
-            case 1:
-                super(2, Float.valueOf(Math.max(f, 0.0f)));
-                this.d = Math.max(f, 0.0f);
-                return;
-            default:
-                this.d = Math.max(f, 0.0f);
-                return;
-        }
-    }
+import java.util.ArrayList;
+public final class h83 {
+    public final sr4 a;
+    public final bu5 b;
+    public final e7a c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    @Override
-    public final String toString() {
-        byte b = this.c;
-        float f = this.d;
-        switch (b) {
-            case 0:
-                return "[Dash: length=" + f + "]";
-            default:
-                return "[Gap: length=" + f + "]";
-        }
+    public h83(sr4 sr4Var, ArrayList arrayList, e7a e7aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = sr4Var;
+        this.b = bu5.q(arrayList);
+        this.c = e7aVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

@@ -1,10 +1,6 @@
 package defpackage;
 
-import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicReference;
 public final class r8b {
-    public static final HashSet a = new HashSet();
-
-    public r8b() {
-        a.add(this);
-    }
+    public final AtomicReference a = new AtomicReference(null);
 }

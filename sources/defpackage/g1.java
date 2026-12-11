@@ -1,3 +1,3 @@
 package defpackage;
-public final class g1 extends emb {
+public final class g1 extends zlb {
 }

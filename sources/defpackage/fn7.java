@@ -1,44 +1,61 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class fn7 extends cn7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import j$.util.Objects;
+public final class fn7 implements il7 {
+    public final float a;
+    public final en7 b;
+    public final en7 c;
 
-    public fn7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public fn7(float f, en7 en7Var, en7 en7Var2) {
+        this.a = f;
+        this.b = en7Var;
+        this.c = en7Var2;
     }
 
     @Override
-    public final void close() {
-        a3.g(this);
+    public final sr4 a() {
+        return null;
     }
 
     @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        uec uecVar = new uec(Executors.callable(runnable, null));
-        return new dn7(uecVar, this.b.schedule(uecVar, j, timeUnit));
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fn7)) {
+            return false;
+        }
+        fn7 fn7Var = (fn7) obj;
+        if (Float.compare(this.a, fn7Var.a) != 0 || !Objects.equals(this.b, fn7Var.b) || !Objects.equals(this.c, fn7Var.c)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        int i2 = 0;
+        en7 en7Var = this.b;
+        if (en7Var != null) {
+            i = en7Var.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (floatToIntBits + i) * 31;
+        en7 en7Var2 = this.c;
+        if (en7Var2 != null) {
+            i2 = en7Var2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    public final String toString() {
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
     }
 
     @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        en7 en7Var = new en7(runnable);
-        return new dn7(en7Var, this.b.scheduleAtFixedRate(en7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        en7 en7Var = new en7(runnable);
-        return new dn7(en7Var, this.b.scheduleWithFixedDelay(en7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        uec uecVar = new uec(callable);
-        return new dn7(uecVar, this.b.schedule(uecVar, j, timeUnit));
+    public final void b(sy6 sy6Var) {
     }
 }

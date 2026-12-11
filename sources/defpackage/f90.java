@@ -9,7 +9,7 @@ public final class f90 {
             this.b = j;
             return;
         }
-        c9d.i("Null status");
+        t8d.i("Null status");
         throw null;
     }
 
@@ -17,7 +17,7 @@ public final class f90 {
         if (obj != this) {
             if (obj instanceof f90) {
                 f90 f90Var = (f90) obj;
-                if (js8.c(this.a, f90Var.a) && this.b == f90Var.b) {
+                if (zr8.c(this.a, f90Var.a) && this.b == f90Var.b) {
                     return true;
                 }
                 return false;
@@ -29,7 +29,7 @@ public final class f90 {
 
     public final int hashCode() {
         long j = this.b;
-        return ((js8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        return ((zr8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
@@ -55,6 +55,6 @@ public final class f90 {
         }
         sb.append(str);
         sb.append(", nextRequestWaitMillis=");
-        return j07.p(sb, this.b, "}");
+        return xz6.p(sb, this.b, "}");
     }
 }

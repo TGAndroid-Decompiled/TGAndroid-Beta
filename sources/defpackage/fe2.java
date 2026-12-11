@@ -1,196 +1,88 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
-public final class fe2 {
-    public final kw1 a;
-    public final ArrayList b = new ArrayList(10);
-    public final ArrayList c = new ArrayList(10);
-    public final ArrayList d = new ArrayList(10);
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
+import org.telegram.tgnet.tl.TL_bots;
+public final class fe2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public fe2(kw1 kw1Var) {
-        this.a = kw1Var;
+    public fe2(uz5 uz5Var, int i, long j, long j2, hw1 hw1Var, ewb ewbVar) {
+        this.a = (byte) 0;
+        this.e = uz5Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = hw1Var;
+        this.h = ewbVar;
     }
 
-    public final void a(tu1 tu1Var, int i, int i2, long j) {
-        TL_stories.StoryItem storyItem;
-        TL_stories.StoryItem storyItem2;
-        TLRPC.MessageMedia messageMedia;
-        final fe2 fe2Var = this;
-        ArrayList G = tu1Var.G();
-        kw1 kw1Var = fe2Var.a;
-        if (!kw1Var.W7() && i >= 0 && i2 >= 0) {
-            int i3 = tu1Var.K;
-            int i4 = (i2 - i3) - 10;
-            int i5 = (i - i3) + 10;
-            if (i4 < 0) {
-                i4 = 0;
-            }
-            if (i5 > G.size()) {
-                i5 = G.size();
-            }
-            ArrayList arrayList = fe2Var.b;
-            arrayList.clear();
-            ArrayList arrayList2 = fe2Var.c;
-            arrayList2.clear();
-            ArrayList arrayList3 = fe2Var.d;
-            arrayList3.clear();
-            while (i4 < i5) {
-                pa7 pa7Var = (pa7) G.get(i4);
-                if (kw1Var.m4 != pa7Var && pa7Var.f1() > 0 && ((pa7Var.k.action == null || pa7Var.z()) && j - pa7Var.E > 15000)) {
-                    pa7Var.E = j;
-                    arrayList.add(pa7Var);
-                }
-                if (kw1Var.m4 != pa7Var && pa7Var.f1() > 0 && ((pa7Var.r2() || ((messageMedia = pa7Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (pa7Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - pa7Var.F > 30000)) {
-                    pa7Var.F = j;
-                    arrayList2.add(pa7Var);
-                }
-                int i6 = pa7Var.D;
-                if (i6 == 23 || i6 == 24 || pa7Var.k.replyStory != null) {
-                    if (i6 != 23 && i6 != 24) {
-                        storyItem2 = pa7Var.k.replyStory;
-                    } else {
-                        storyItem2 = pa7Var.k.media.storyItem;
-                    }
-                    if (storyItem2 != null && !(storyItem2 instanceof TL_stories.TL_storyItemDeleted) && j - storyItem2.lastUpdateTime > 300000) {
-                        storyItem2.lastUpdateTime = j;
-                        arrayList3.add(pa7Var);
-                    }
-                }
-                i4++;
-            }
-            long a = kw1Var.a();
-            if (!arrayList.isEmpty()) {
-                TLRPC.TL_messages_getMessagesReactions tL_messages_getMessagesReactions = new TLRPC.TL_messages_getMessagesReactions();
-                tL_messages_getMessagesReactions.peer = kw1Var.getMessagesController().j1(a);
-                for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                    tL_messages_getMessagesReactions.id.add(Integer.valueOf(((pa7) arrayList.get(i7)).f1()));
-                }
-                Integer valueOf = Integer.valueOf(kw1Var.getConnectionsManager().sendRequest(tL_messages_getMessagesReactions, new RequestDelegate(fe2Var) {
-                    public final fe2 b;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.run():void");
+    }
 
-                    {
-                        this.b = fe2Var;
-                    }
+    public fe2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.e = obj;
+        this.c = j;
+        this.d = j2;
+        this.f = obj2;
+        this.h = obj3;
+    }
 
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        byte b = r2;
-                        fe2 fe2Var2 = this.b;
-                        switch (b) {
-                            case 0:
-                                if (tL_error == null) {
-                                    fe2Var2.a.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tL_error == null) {
-                                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                                    for (int i8 = 0; i8 < updates.updates.size(); i8++) {
-                                        if (updates.updates.get(i8) instanceof TL_update.TL_updateMessageReactions) {
-                                            ((TL_update.TL_updateMessageReactions) updates.updates.get(i8)).updateUnreadState = false;
-                                        }
-                                    }
-                                    fe2Var2.a.getMessagesController().Z3(updates, false);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }));
-                ArrayList arrayList4 = fe2Var.e;
-                arrayList4.add(valueOf);
-                if (arrayList4.size() > 5) {
-                    kw1Var.getConnectionsManager().cancelRequest(((Integer) arrayList4.remove(0)).intValue(), true);
-                }
-            }
-            long a2 = kw1Var.a();
-            boolean isEmpty = arrayList2.isEmpty();
-            ArrayList arrayList5 = fe2Var.f;
-            if (!isEmpty) {
-                TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
-                tL_messages_getExtendedMedia.peer = kw1Var.getMessagesController().j1(a2);
-                for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                    tL_messages_getExtendedMedia.id.add(Integer.valueOf(((pa7) arrayList2.get(i8)).f1()));
-                }
-                arrayList5.add(Integer.valueOf(kw1Var.getConnectionsManager().sendRequest(tL_messages_getExtendedMedia, new RequestDelegate(fe2Var) {
-                    public final fe2 b;
+    public fe2(jf6 jf6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.a = (byte) 1;
+        this.e = jf6Var;
+        this.b = i;
+        this.f = tL_error;
+        this.c = j;
+        this.d = j2;
+        this.h = tL_textWithEntities;
+    }
 
-                    {
-                        this.b = fe2Var;
-                    }
+    public fe2(rx6 rx6Var, long j, long j2, TL_bots.BotInfo botInfo, oe7 oe7Var, int i) {
+        this.a = (byte) 2;
+        this.e = rx6Var;
+        this.c = j;
+        this.d = j2;
+        this.f = botInfo;
+        this.h = oe7Var;
+        this.b = i;
+    }
 
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        byte b = r2;
-                        fe2 fe2Var2 = this.b;
-                        switch (b) {
-                            case 0:
-                                if (tL_error == null) {
-                                    fe2Var2.a.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tL_error == null) {
-                                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                                    for (int i82 = 0; i82 < updates.updates.size(); i82++) {
-                                        if (updates.updates.get(i82) instanceof TL_update.TL_updateMessageReactions) {
-                                            ((TL_update.TL_updateMessageReactions) updates.updates.get(i82)).updateUnreadState = false;
-                                        }
-                                    }
-                                    fe2Var2.a.getMessagesController().Z3(updates, false);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                })));
-                if (arrayList5.size() > 10) {
-                    kw1Var.getConnectionsManager().cancelRequest(((Integer) arrayList5.remove(0)).intValue(), false);
-                }
-            }
-            if (!arrayList3.isEmpty()) {
-                int i9 = 0;
-                while (i9 < arrayList3.size()) {
-                    TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-                    pa7 pa7Var2 = (pa7) arrayList3.get(i9);
-                    new TL_stories.TL_storyItem();
-                    int i10 = pa7Var2.D;
-                    if (i10 != 23 && i10 != 24) {
-                        TLRPC.Message message = pa7Var2.k;
-                        TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
-                        if (messageReplyHeader != null) {
-                            storyItem = message.replyStory;
-                            storyItem.dialogId = gi3.n(messageReplyHeader.peer);
-                        } else {
-                            i9++;
-                            fe2Var = this;
-                        }
-                    } else {
-                        TLRPC.MessageMedia messageMedia2 = pa7Var2.k.media;
-                        TL_stories.StoryItem storyItem3 = messageMedia2.storyItem;
-                        storyItem3.dialogId = messageMedia2.user_id;
-                        storyItem = storyItem3;
-                    }
-                    long j2 = storyItem.dialogId;
-                    tL_stories_getStoriesByID.peer = kw1Var.getMessagesController().j1(j2);
-                    tL_stories_getStoriesByID.id.add(Integer.valueOf(storyItem.id));
-                    arrayList5.add(Integer.valueOf(kw1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new ah(fe2Var, storyItem.id, pa7Var2, j2, (byte) 2))));
-                    i9++;
-                    fe2Var = this;
-                }
-                if (arrayList5.size() > 10) {
-                    kw1Var.getConnectionsManager().cancelRequest(((Integer) arrayList5.remove(0)).intValue(), false);
-                }
-            }
-        }
+    public fe2(li7 li7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+        this.a = (byte) 3;
+        this.e = li7Var;
+        this.c = j;
+        this.d = j2;
+        this.f = inputPeer;
+        this.b = i;
+        this.h = iArr;
+    }
+
+    public fe2(zk7 zk7Var, int i, long j, String str, long j2, String str2) {
+        this.a = (byte) 5;
+        this.e = zk7Var;
+        this.b = i;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.h = str2;
+    }
+
+    public fe2(zk7 zk7Var, long j, String str, long j2, int i, qs7 qs7Var) {
+        this.a = (byte) 4;
+        this.e = zk7Var;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.b = i;
+        this.h = qs7Var;
     }
 }
